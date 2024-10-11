@@ -1,49 +1,63 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "Felix Uhl" <github@mail.felix-uhl.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] disko: 1.8.0 -> 1.8.2 and add iFreilicht as maintainer
-Date: Fri, 11 Oct 2024 20:02:54 +0000
-Message-ID: <347978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] disko: 1.8.0 -> 1.8.2
+Date: Fri, 11 Oct 2024 20:02:55 +0000
+Message-ID: <347978.patch.1cff75029839@nixpkgs.nixlore.dev>
+In-Reply-To: <347978@nixpkgs.nixlore.dev>
+References: <347978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347978/commits/1cff75029839c6ec11f7692bf2a7f3eb290cfee0
 X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/nix-community/disko/releases/tag/v1.8.2
-
-For the change regarding the `DISKO_VERSION` env variable, see https://github.com/nix-community/disko/pull/819 (specifically [the changes to package.nix](https://github.com/nix-community/disko/pull/819/files#diff-16cddcd6b987528aee0e3d6930f04e9413e1e349c66d385fdc93290af456800d))
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/di/disko/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/347978
-base-commit: d5851f2120f2607da30e2967216efab662fc7f9d
+diff --git a/pkgs/by-name/di/disko/package.nix b/pkgs/by-name/di/disko/package.nix
+index f7553a70fc27..0883a9bc46b0 100644
+--- a/pkgs/by-name/di/disko/package.nix
++++ b/pkgs/by-name/di/disko/package.nix
+@@ -6,16 +6,17 @@
+ , nix
+ , nixos-install
+ , coreutils
++, testers
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "disko";
+-  version = "1.8.0";
++  version = "1.8.2";
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "disko";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-5zShvCy9S4tuISFjNSjb+TWpPtORqPbRZ0XwbLbPLho=";
++    hash = "sha256-O0QVhsj9I/hmcIqJ4qCqFyzvjYL+dtzJP0C5MFd8O/Y=";
+   };
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ bash ];
+@@ -27,7 +28,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     for i in disko disko-install; do
+       sed -e "s|libexec_dir=\".*\"|libexec_dir=\"$out/share/disko\"|" "$i" > "$out/bin/$i"
+       chmod 755 "$out/bin/$i"
+-      wrapProgram "$out/bin/$i" --prefix PATH : ${lib.makeBinPath [ nix coreutils nixos-install ]}
++      wrapProgram "$out/bin/$i" \
++        --set DISKO_VERSION "${finalAttrs.version}" \
++        --prefix PATH : ${lib.makeBinPath [ nix coreutils nixos-install ]}
+     done
+     runHook postInstall
+   '';
+@@ -38,6 +41,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     $out/bin/disko-install --help
+     runHook postInstallCheck
+   '';
++
++  passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
++
+   meta = {
+     homepage = "https://github.com/nix-community/disko";
+     description = "Declarative disk partitioning and formatting using nix";

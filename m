@@ -1,62 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.txtai: 7.3.0 -> 7.4.0 plus fixes
-Date: Fri, 11 Oct 2024 07:36:56 +0000
-Message-ID: <347622.c2406734218@nixpkgs.nixlore.dev>
-In-Reply-To: <347622@nixpkgs.nixlore.dev>
-References: <347622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libspatialite: added patch to wrap call to xmlNanoHTTPCleanup()
+Date: Fri, 11 Oct 2024 07:37:39 +0000
+Message-ID: <347724.c2406735298@nixpkgs.nixlore.dev>
+In-Reply-To: <347724@nixpkgs.nixlore.dev>
+References: <347724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347622#issuecomment-2406734218
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347724#issuecomment-2406735298
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I exaggerated for comedic effect: it just stays frozen forever and I need to manually shut it down.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 347622`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- python312Packages.txtai
-- python312Packages.txtai.dist
-
-  :white_check_mark: 2 packages built:
-
-- python311Packages.txtai
-- python311Packages.txtai.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
+aha, comedic effect successfull ;-) So my bet is that you've exhausted your memory and swap. Solution is to reduce the number of jobs * cores, so that the memory usage is also reduced.

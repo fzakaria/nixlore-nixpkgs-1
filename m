@@ -1,46 +1,48 @@
-From: "Emily" <vcs@emily.moe>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3{11,12}Packages.mhcflurry: remove nose dependency
-Date: Fri, 11 Oct 2024 21:03:52 +0000
-Message-ID: <347990.patch.b9a003c52859@nixpkgs.nixlore.dev>
-In-Reply-To: <347990@nixpkgs.nixlore.dev>
-References: <347990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/headscale: don't set deprecated options in config
+Date: Fri, 11 Oct 2024 21:03:54 +0000
+Message-ID: <347991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347990/commits/b9a003c52859439c3bf8994b9ed9dda0041233ef
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347991
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package is currently broken anyway, but I have sent an untested
-PR upstream to migrate their tests to pytest in the hopes that it
-will be merged by the time we can build this again. If we fix the
-package before the PR is merged, hopefully we can use it as a basis
-for a vendored patch.
----
- pkgs/development/python-modules/mhcflurry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+We cannot use `mkRenamedOptionModule` or `mkRemovedOptionModule` inside a freeform option. Thus we have to manually assert these deprecated options aren't used rather than aliasing them to their replacement.
+See https://github.com/NixOS/nixpkgs/pull/340054#discussion_r1796110820.
 
-diff --git a/pkgs/development/python-modules/mhcflurry/default.nix b/pkgs/development/python-modules/mhcflurry/default.nix
-index 68b4624125a4..78d50df712a7 100644
---- a/pkgs/development/python-modules/mhcflurry/default.nix
-+++ b/pkgs/development/python-modules/mhcflurry/default.nix
-@@ -5,7 +5,6 @@
-   keras,
-   lib,
-   mhcgnomes,
--  nose,
-   pandas,
-   pytestCheckHook,
-   pyyaml,
-@@ -38,8 +37,9 @@ buildPythonPackage rec {
-     tqdm
-   ];
- 
-+  # Tests currently depend on nose; see
-+  # <https://github.com/openvax/mhcflurry/pull/244>.
-   nativeCheckInputs = [
--    nose
-     pytestCheckHook
-   ];
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/347991
+base-commit: d4c28e77c38d73b23346656c102a94d90af3cf60

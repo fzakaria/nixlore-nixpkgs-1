@@ -1,15 +1,21 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "nebunebu" <nebunebu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_bakelite:_unstable-2022-02-12_=E2=86=92_unstabl?= =?utf-8?q?e-2023-03-30?=
-Date: Fri, 11 Oct 2024 15:56:46 +0000
-Message-ID: <347555.merged.1728662206@nixpkgs.nixlore.dev>
-In-Reply-To: <347555@nixpkgs.nixlore.dev>
-References: <347555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotube: 3.8.2 -> 3.8.3
+Date: Fri, 11 Oct 2024 16:33:53 +0000
+Message-ID: <347541.c2407760942@nixpkgs.nixlore.dev>
+In-Reply-To: <347541@nixpkgs.nixlore.dev>
+References: <347541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347555
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347541#issuecomment-2407760942
+X-GitHub-Login: nebunebu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73f76c981670e29df1d71181f29c0f98708512f5.
+Application builds with `nix-build -E 'with import <nixpkgs> {}; callPackage ./spotube.nix {}'` and I can play and skip tracks via the systray tooltip, but the gui does not display. I get the following error:
+```sh
+❯ ./result/bin/spotube
+
+(spotube:2672451): Atk-CRITICAL **: 12:31:25.009: atk_socket_embed: assertion 'plug_id != NULL' failed
+package:media_kit_libs_linux registered.
+```

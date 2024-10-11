@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] slack: 4.39.95 -> 4.40.128
-Date: Fri, 11 Oct 2024 16:26:25 +0000
-Message-ID: <347854.r2363182713@nixpkgs.nixlore.dev>
-In-Reply-To: <347854@nixpkgs.nixlore.dev>
-References: <347854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsm: fix cross with Clang
+Date: Fri, 11 Oct 2024 16:28:07 +0000
+Message-ID: <347711.c2407751395@nixpkgs.nixlore.dev>
+In-Reply-To: <347711@nixpkgs.nixlore.dev>
+References: <347711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347854#pullrequestreview-2363182713
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347711#issuecomment-2407751395
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Do you feel strongly about this going to master not staging? Apparently this triggers a non-cross Linux rebuild of all the heavy stuff (LibreOffice, Chromium, …)

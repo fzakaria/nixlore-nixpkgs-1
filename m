@@ -1,21 +1,26 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lilv: add meson options to include Nix and NixOS specific paths for the default lv2 plugin search
-Date: Fri, 11 Oct 2024 18:31:55 +0000
-Message-ID: <346713.c2407934757@nixpkgs.nixlore.dev>
-In-Reply-To: <346713@nixpkgs.nixlore.dev>
-References: <346713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm: fix build on Darwin
+Date: Fri, 11 Oct 2024 22:52:04 +0000
+Message-ID: <346967.rc1797480739@nixpkgs.nixlore.dev>
+In-Reply-To: <346967.patch.718741995339@nixpkgs.nixlore.dev>
+References: <346967@nixpkgs.nixlore.dev> <346967.patch.718741995339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346713#issuecomment-2407934757
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346967#discussion_r1797480739
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok, I think with staging you mean the staging-next branch
+> diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
+> @@ -92,9 +115,6 @@ stdenv.mkDerivation rec {
+>      license = with licenses; [ gpl2Plus lgpl21Plus ];
+>      description = "RPM Package Manager";
+>      maintainers = with maintainers; [ copumpkin ];
+> -    platforms = platforms.linux;
+> -    # Support for darwin was removed in https://github.com/NixOS/nixpkgs/pull/196350.
+> -    # This can be re-enables for apple_sdk.version >= 13.0.
+> -    badPlatforms = platforms.darwin;
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-I mean the https://github.com/NixOS/nixpkgs/tree/staging not the https://github.com/NixOS/nixpkgs/tree/staging-next branch, you can follow the guide at https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging to rebase the pr.
-
-> running nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD" is not practical on a private machine, its way too much that wants to be build.
-
-Just testing some important reverse decencies should be enough.
+BTW, I’m guessing this can be `platforms.unix`.

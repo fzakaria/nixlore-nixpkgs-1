@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/pr-tracker: init module
-Date: Fri, 11 Oct 2024 09:52:47 +0000
-Message-ID: <334482.rc1796720451@nixpkgs.nixlore.dev>
-In-Reply-To: <334482.rc1795815312@nixpkgs.nixlore.dev>
-References: <334482@nixpkgs.nixlore.dev> <334482.rc1795815312@nixpkgs.nixlore.dev>
+Subject: Re: Can not sign with package `qdigidoc` and eID card
+Date: Fri, 11 Oct 2024 15:30:39 +0000
+Message-ID: <334397.c2407656188@nixpkgs.nixlore.dev>
+In-Reply-To: <334397@nixpkgs.nixlore.dev>
+References: <334397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334482#discussion_r1796720451
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334397#issuecomment-2407656188
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/pr-tracker.nix b/nixos/modules/services/web-apps/pr-tracker.nix
-> @@ -0,0 +1,315 @@
-> [...]
-> +          How often to fetch nixpkgs if `cfg.nixpkgsClone.managedByModule` is true.
-> +        '';
-> +      };
-> +    };
-> +
-> +    userAgent = mkOption {
-> +      type = types.str;
-> +      example = "my pr-tracker";
+Do you have some funny MITM proxy between your connection with `eid-dd.ria.ee:443`?
 
-```suggestion
-      example = "pr-tracker run by a NixOS user";
-```
+Even though I cannot reproduce your store path (and still not know which nixpkgs revision you're on) it suggests https://github.com/presto8/nixpkgs/commit/6fe31b59dda4539905e16b4f287f32f2c0f41016 is applied. At least if the config is indeed cleared / reset to defaults.

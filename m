@@ -1,15 +1,22 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.torchmetrics: 1.4.2 -> 1.4.3
-Date: Fri, 11 Oct 2024 11:18:13 +0000
-Message-ID: <347723.merged.1728645493@nixpkgs.nixlore.dev>
-In-Reply-To: <347723@nixpkgs.nixlore.dev>
-References: <347723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discord: update all discord packages
+Date: Fri, 11 Oct 2024 11:19:25 +0000
+Message-ID: <347886.c2407199452@nixpkgs.nixlore.dev>
+In-Reply-To: <347886@nixpkgs.nixlore.dev>
+References: <347886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347723
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347886#issuecomment-2407199452
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce5c0904330b44954ad5983711fb33a791e7be90.
+Result of `nixpkgs-review pr 347886` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- discord
+- discord-canary
+- discord-development
+- discord-ptb

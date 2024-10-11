@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adcskiller: init at 0-unstable-2024-05-19
-Date: Thu, 10 Oct 2024 22:24:06 +0000
-Message-ID: <344732.merged.1728599046@nixpkgs.nixlore.dev>
-In-Reply-To: <344732@nixpkgs.nixlore.dev>
-References: <344732@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 24.11 - Feature Freeze & Release Blockers
+Date: Fri, 11 Oct 2024 03:04:14 +0000
+Message-ID: <344920.c2406469768@nixpkgs.nixlore.dev>
+In-Reply-To: <344920@nixpkgs.nixlore.dev>
+References: <344920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344732
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344920#issuecomment-2406469768
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8edec1bdba46370f3acc1b318b306ee2c4d7b14.
+As per the release schedule, all [release critical packages](https://nixos.github.io/release-wiki/Release-Critical-Packages.html) are blocked.

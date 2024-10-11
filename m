@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python312Packages.opower: 0.8.2 -> 0.8.3
-Date: Fri, 11 Oct 2024 19:11:50 +0000
-Message-ID: <347970.patch.c71496505d5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python312Packages.pysmlight: 0.1.2 -> 0.1.3
+Date: Fri, 11 Oct 2024 19:11:51 +0000
+Message-ID: <347970.patch.ed8291da276c@nixpkgs.nixlore.dev>
 In-Reply-To: <347970@nixpkgs.nixlore.dev>
 References: <347970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347970/commits/c71496505d5e196392285f63c1f0aa3d2ef4abda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347970/commits/ed8291da276cf6e81ad6beddcbfee3da89b16410
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tronikos/opower/releases/tag/v0.8.3
+https://github.com/smlight-tech/pysmlight/releases/tag/v0.1.3
 ---
- pkgs/development/python-modules/opower/default.nix | 4 ++--
+ pkgs/development/python-modules/pysmlight/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
-index 6f8ec1fb2a89..998eeb79aadd 100644
---- a/pkgs/development/python-modules/opower/default.nix
-+++ b/pkgs/development/python-modules/opower/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/pysmlight/default.nix b/pkgs/development/python-modules/pysmlight/default.nix
+index 907fbad8fd67..316908f546c0 100644
+--- a/pkgs/development/python-modules/pysmlight/default.nix
++++ b/pkgs/development/python-modules/pysmlight/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "opower";
--  version = "0.8.2";
-+  version = "0.8.3";
+   pname = "pysmlight";
+-  version = "0.1.2";
++  version = "0.1.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "tronikos";
-     repo = "opower";
+   src = fetchFromGitHub {
+     owner = "smlight-tech";
+     repo = "pysmlight";
      rev = "refs/tags/v${version}";
--    hash = "sha256-p1fvfAQVmizfsW+6F3gKkNQTYUF+A0cafh3PZZTpTRw=";
-+    hash = "sha256-W/EsiSNFPSJj81ykcEM3YRnRZDJDKvfOUuV98Sk4Gwo=";
+-    hash = "sha256-ouPUNKlTlF2t2K7RMG7oDSfeITjNPoGb5pNC7oUyGDI=";
++    hash = "sha256-U5/pKlnRt+OQeE/RQabTcnZLiLBIGqBinXdI7yc//30=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ poetry-core ];

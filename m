@@ -1,19 +1,27 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bump and fix nextjs-ollama-llm-ui
-Date: Fri, 11 Oct 2024 10:43:36 +0000
-Message-ID: <347856.c2407140327@nixpkgs.nixlore.dev>
-In-Reply-To: <347856@nixpkgs.nixlore.dev>
-References: <347856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] czkawka: 7.0.0 -> 8.0.0
+Date: Fri, 11 Oct 2024 10:44:06 +0000
+Message-ID: <347878.rc1796777692@nixpkgs.nixlore.dev>
+In-Reply-To: <347878.patch.68dfd7a17498@nixpkgs.nixlore.dev>
+References: <347878@nixpkgs.nixlore.dev> <347878.patch.68dfd7a17498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347856#issuecomment-2407140327
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347878#discussion_r1796777692
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for doing this!
+> diff --git a/pkgs/by-name/cz/czkawka/package.nix b/pkgs/by-name/cz/czkawka/package.nix
+> @@ -1,22 +1,33 @@
+> [...]
+> +
+> +  # nativeCheckInputs
+>    xvfb-run,
+> +
+> +  # nativeInstallCheckInputs
+> +  versionCheckHook,
+> +
+> +  # passthru
 
-I tested this on my machine. It works and fixes https://github.com/NixOS/nixpkgs/issues/344316.
-
-LGTM
+Why such redundancy?

@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coercer: modernize
-Date: Fri, 11 Oct 2024 06:44:05 +0000
-Message-ID: <347812.merged.1728629045@nixpkgs.nixlore.dev>
-In-Reply-To: <347812@nixpkgs.nixlore.dev>
-References: <347812@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_`gnome-shell`_46.4_=E2=86=92_46.5?=
+Date: Fri, 11 Oct 2024 06:44:08 +0000
+Message-ID: <347838.c2406658891@nixpkgs.nixlore.dev>
+In-Reply-To: <347838@nixpkgs.nixlore.dev>
+References: <347838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347812
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347838#issuecomment-2406658891
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 933f01794ce7864b836af1cf2685b1b6a334ca9a.
+We are working on GNOME 47 bump in #333911, we do not have the resources to bump to 46.5.

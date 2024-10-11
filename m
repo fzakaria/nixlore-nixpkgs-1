@@ -1,49 +1,56 @@
-From: "jsz4n" <jsz4n@users.noreply.github.com>
+From: "jsz4n" <jsz4n@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vlang: 0.4.4 -> 0.4.8
-Date: Fri, 11 Oct 2024 22:52:00 +0000
-Message-ID: <348011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vlang: 0.4.4 -> 0.4.8
+Date: Fri, 11 Oct 2024 22:52:01 +0000
+Message-ID: <348011.patch.ffbde0e20770@nixpkgs.nixlore.dev>
+In-Reply-To: <348011@nixpkgs.nixlore.dev>
+References: <348011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348011/commits/ffbde0e2077042cc4347ad7ce1d5ff133d3414e9
 X-GitHub-Login: jsz4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update v lang version to 0.4.8
-
-See https://github.com/vlang/v/releases/tag/0.4.8
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/vlang/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348011
-base-commit: 8ca8ec38e27268f052ee8f6754e703e709e0c149
+diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
+index 267f473274a5..62077a7e4f85 100644
+--- a/pkgs/development/compilers/vlang/default.nix
++++ b/pkgs/development/compilers/vlang/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchFromGitHub, glfw, freetype, openssl, makeWrapper, upx, boehmgc, xorg, binaryen, darwin }:
+ 
+ let
+-  version = "0.4.4";
++  version = "0.4.8";
+   ptraceSubstitution = ''
+     #include <sys/types.h>
+     #include <sys/ptrace.h>
+@@ -10,12 +10,12 @@ let
+   # So we fix its rev to correspond to the V version.
+   vc = stdenv.mkDerivation {
+     pname = "v.c";
+-    version = "0.4.4";
++    version = "0.4.8";
+     src = fetchFromGitHub {
+       owner = "vlang";
+       repo = "vc";
+-      rev = "66eb8eae253d31fa5622e35a69580d9ad8efcccb";
+-      hash = "sha256-YGlzr0Qq7+NtrnbaFPBuclzjOZBOnTe3BOhsuwdsQ5c=";
++      rev = "54beb1f416b404a06b894e6883a0e2368d80bc3e";
++      hash = "sha256-hofganRnWPRCjjsItwF2BKam4dCqzMCrjgWSjZLSrlo=";
+     };
+ 
+     # patch the ptrace reference for darwin
+@@ -46,7 +46,7 @@ stdenv.mkDerivation {
+     owner = "vlang";
+     repo = "v";
+     rev = version;
+-    hash = "sha256-Aqecw8K+igHx5R34lQiWtdNfeGn+umcjcS4w0vXgpLM=";
++    hash = "sha256-V4f14TcuKW8unzlo6i/tE6MzSb3HAll478OU2LxiTPQ=";
+   };
+ 
+   propagatedBuildInputs = [ glfw freetype openssl ]

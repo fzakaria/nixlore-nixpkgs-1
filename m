@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_`gnome-shell`_46.4_=E2=86=92_46.5?=
-Date: Fri, 11 Oct 2024 06:44:08 +0000
-Message-ID: <347838.closed.1728629048@nixpkgs.nixlore.dev>
-In-Reply-To: <347838@nixpkgs.nixlore.dev>
-References: <347838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baddns: init at 1.1.869
+Date: Fri, 11 Oct 2024 06:44:39 +0000
+Message-ID: <347811.merged.1728629079@nixpkgs.nixlore.dev>
+In-Reply-To: <347811@nixpkgs.nixlore.dev>
+References: <347811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347838
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347811
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Merged into master as 641327d80e59f9334b032114a303847ef52abfb9.

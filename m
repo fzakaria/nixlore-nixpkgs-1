@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.faiss: skip broken distutils branch on aarch64-linux
-Date: Fri, 11 Oct 2024 06:30:19 +0000
-Message-ID: <347735.c2406642170@nixpkgs.nixlore.dev>
-In-Reply-To: <347735@nixpkgs.nixlore.dev>
-References: <347735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] azure-cli-extensions.confcom: init at 1.0.0
+Date: Fri, 11 Oct 2024 06:32:31 +0000
+Message-ID: <347738.r2362049163@nixpkgs.nixlore.dev>
+In-Reply-To: <347738@nixpkgs.nixlore.dev>
+References: <347738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347735#issuecomment-2406642170
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347738#pullrequestreview-2362049163
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge any objection for merging ?
+Approved.
+
+Looks good to me, thanks! And welcome as nixpkgs maintainer!
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

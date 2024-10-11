@@ -1,17 +1,15 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctune: init at 1.3.2
-Date: Fri, 11 Oct 2024 16:14:14 +0000
-Message-ID: <346944.r2363162430@nixpkgs.nixlore.dev>
-In-Reply-To: <346944@nixpkgs.nixlore.dev>
-References: <346944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apko: 0.14.1 -> 0.19.1, fix go tests
+Date: Fri, 11 Oct 2024 17:09:03 +0000
+Message-ID: <346667.merged.1728666543@nixpkgs.nixlore.dev>
+In-Reply-To: <346667@nixpkgs.nixlore.dev>
+References: <346667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346944#pullrequestreview-2363162430
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346667
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nartsisss <nartsisss@users.noreply.github.com>
+Merged into master as 659f95ed9edc2cf696e21d89abcde80fde979a0f.

@@ -1,48 +1,15 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/request-reviews: Fix for branches starting with "pr"
-Date: Fri, 11 Oct 2024 01:45:54 +0000
-Message-ID: <347831.patch.299a18147732@nixpkgs.nixlore.dev>
-In-Reply-To: <347831@nixpkgs.nixlore.dev>
-References: <347831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Mass pings be gone, code owners for all
+Date: Fri, 11 Oct 2024 01:46:34 +0000
+Message-ID: <347610.c2406373573@nixpkgs.nixlore.dev>
+In-Reply-To: <347610@nixpkgs.nixlore.dev>
+References: <347610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347831/commits/299a181477322181573d6014c995c2e1db05c844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347610#issuecomment-2406373573
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out if :<something> is passed, a local branch is updated, which
-can conflict if the PR branch starts with "pr". I tried to avoid that
-with the original code but apparently that didn't work!
-
-https://github.com/NixOS/nixpkgs/actions/runs/11284183639/job/31384967152?pr=347822
-
-    Fetching the PR commit history
-    From https://github.com/linj-fork/nixpkgs
-     * [new branch]            pr/kanata-add-version-check -> fork/pr
-    error: cannot lock ref 'refs/remotes/fork/pr/kanata-add-version-check': 'refs/remotes/fork/pr' exists; cannot create 'refs/remotes/fork/pr/kanata-add-version-check'
-     ! [new branch]            pr/kanata-add-version-check -> fork/pr/kanata-add-version-check  (unable to update local ref)
-    error: some local refs could not be updated; try running
----
- ci/request-reviews/request-reviews.sh | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/ci/request-reviews/request-reviews.sh b/ci/request-reviews/request-reviews.sh
-index a70a95a65b3a..8a3d78a50d5f 100755
---- a/ci/request-reviews/request-reviews.sh
-+++ b/ci/request-reviews/request-reviews.sh
-@@ -60,10 +60,9 @@ git -C "$tmp/nixpkgs.git" remote add fork https://github.com/"$prRepo".git
- git -C "$tmp/nixpkgs.git" config remote.fork.partialclonefilter tree:0
- git -C "$tmp/nixpkgs.git" config remote.fork.promisor true
- 
--# This should not conflict with any refs in Nixpkgs
--headRef=refs/remotes/fork/pr
--# Only fetch into a remote ref, because the local ref namespace is used by Nixpkgs, don't want any conflicts
--git -C "$tmp/nixpkgs.git" fetch --no-tags fork "$prBranch":"$headRef"
-+# Our local branches mirror Nixpkgs, so make sure to not try to update any to avoid conflicts
-+git -C "$tmp/nixpkgs.git" fetch --no-tags fork "$prBranch"
-+headRef=$(git -C "$tmp/nixpkgs.git" rev-parse HEAD)
- 
- log "Checking correctness of the base branch"
- if ! "$SCRIPT_DIR"/verify-base-branch.sh "$tmp/nixpkgs.git" "$headRef" "$baseRepo" "$baseBranch" "$prRepo" "$prBranch" | tee "$tmp/invalid-base-error" >&2; then
+@jian-lin Damn yup, fix: https://github.com/NixOS/nixpkgs/pull/347831

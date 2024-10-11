@@ -1,17 +1,22 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/request-reviews: fix headRef to point to the PR head
-Date: Fri, 11 Oct 2024 22:18:46 +0000
-Message-ID: <348004.c2408188852@nixpkgs.nixlore.dev>
-In-Reply-To: <348004@nixpkgs.nixlore.dev>
-References: <348004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-jsonrpc-server: refactor
+Date: Fri, 11 Oct 2024 22:20:10 +0000
+Message-ID: <348005.c2408189966@nixpkgs.nixlore.dev>
+In-Reply-To: <348005@nixpkgs.nixlore.dev>
+References: <348005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348004#issuecomment-2408188852
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348005#issuecomment-2408189966
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `Codeowner` check of this PR passes without requesting any review also demonstrates the problem this PR tries to fix :)
+Result of `nixpkgs-review pr 348005` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I like it -- it's like a quine!
+  4 packages built:
+
+- python311Packages.python-jsonrpc-server
+- python311Packages.python-jsonrpc-server.dist
+- python312Packages.python-jsonrpc-server
+- python312Packages.python-jsonrpc-server.dist

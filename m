@@ -1,19 +1,25 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "HannesGitH" <HannesGitH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] legcord: init at 1.0.0, armcord: remove, add throw with migration details
-Date: Fri, 11 Oct 2024 21:43:08 +0000
-Message-ID: <347971.c2408157988@nixpkgs.nixlore.dev>
-In-Reply-To: <347971@nixpkgs.nixlore.dev>
-References: <347971@nixpkgs.nixlore.dev>
+Subject: buildGoModule workspace support
+Date: Fri, 11 Oct 2024 21:43:38 +0000
+Message-ID: <347998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347971#issuecomment-2408157988
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347998
+X-GitHub-Login: HannesGitH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 347971` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  1 package built:
+`go` supports `go.work` workspaces and with normal go everything works fine, but i cant figure out how to `buildGoModule` within a workspace as the dependencies are defined in the `go.work` and not the `go.mod` of each module..
 
-- legcord
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/347998

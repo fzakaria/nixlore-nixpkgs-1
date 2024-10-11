@@ -1,26 +1,30 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libnvidia-container: 1.9.0 -> 1.16.2
-Date: Fri, 11 Oct 2024 09:44:00 +0000
-Message-ID: <347867.rc1796709775@nixpkgs.nixlore.dev>
-In-Reply-To: <347867.patch.60b56abc6df0@nixpkgs.nixlore.dev>
-References: <347867@nixpkgs.nixlore.dev> <347867.patch.60b56abc6df0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libspatialite: added patch to wrap call to xmlNanoHTTPCleanup()
+Date: Fri, 11 Oct 2024 09:50:14 +0000
+Message-ID: <347724.c2407050869@nixpkgs.nixlore.dev>
+In-Reply-To: <347724@nixpkgs.nixlore.dev>
+References: <347724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347867#discussion_r1796709775
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347724#issuecomment-2407050869
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libnvidia-container/package.nix b/pkgs/by-name/li/libnvidia-container/package.nix
-> @@ -103,10 +125,14 @@ stdenv.mkDerivation rec {
->    postInstall =
->      let
->        inherit (addDriverRunpath) driverLink;
-> -      libraryPath = lib.makeLibraryPath [ "$out" driverLink "${driverLink}-32" ];
-> +      libraryPath = lib.makeLibraryPath [
-> +        "$out"
-> +        driverLink
-> +        "${driverLink}-32"
+And also 
 
-Note on legacy: as noted above, on 32-bit `hostPlatform`s this would evaluate into `/run/opengl-driver-32-32`
+- `pdal`
+- `gmt`
+- `mysql-workbench`
+- `grass`
+- `mapserver`
+- `librasterlite2`
+- `mapnik`
+- `postgresql`
+
+as in, they build successfully at least.
+
+Packages where this is not enough:
+
+- `armagetronad` (looks like a fun game btw)

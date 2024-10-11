@@ -1,41 +1,48 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/tests/headscale: set dns.base_domain
-Date: Fri, 11 Oct 2024 21:03:57 +0000
-Message-ID: <347991.patch.b5cb8fb06306@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/headscale: update option descriptions
+Date: Fri, 11 Oct 2024 21:03:58 +0000
+Message-ID: <347991.patch.0673e982484e@nixpkgs.nixlore.dev>
 In-Reply-To: <347991@nixpkgs.nixlore.dev>
 References: <347991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347991/commits/b5cb8fb063065d7c6ddaacc33f28d2cf5e0049cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347991/commits/0673e982484e96fe1dbf29ff5c698ddd038dcde7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise the test fails with
-
-    dns.base_domain must be set when using MagicDNS
 ---
- nixos/tests/headscale.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/modules/services/networking/headscale.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/tests/headscale.nix b/nixos/tests/headscale.nix
-index 80188b65dbfc..15f7c7be2ae5 100644
---- a/nixos/tests/headscale.nix
-+++ b/nixos/tests/headscale.nix
-@@ -38,6 +38,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
-                 region_id = 999;
-                 stun_listen_addr = "0.0.0.0:${toString stunPort}";
+diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
+index fd2fd8dbede9..aac6d331a027 100644
+--- a/nixos/modules/services/networking/headscale.nix
++++ b/nixos/modules/services/networking/headscale.nix
+@@ -289,7 +289,6 @@ in {
+                 default = true;
+                 description = ''
+                   Whether to use [MagicDNS](https://tailscale.com/kb/1081/magicdns/).
+-                  Only works if there is at least a nameserver defined.
+                 '';
+                 example = false;
                };
-+              dns.base_domain = "tailnet";
-             };
-           };
-           nginx = {
-@@ -77,6 +78,6 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
+@@ -299,11 +298,13 @@ in {
+                 default = "";
+                 description = ''
+                   Defines the base domain to create the hostnames for MagicDNS.
+-                  {option}`baseDomain` must be a FQDNs, without the trailing dot.
+-                  The FQDN of the hosts will be
+-                  `hostname.namespace.base_domain` (e.g.
+-                  `myhost.mynamespace.example.com`).
++                  This domain must be different from the {option}`server_url`
++                  domain.
++                  {option}`base_domain` must be a FQDN, without the trailing dot.
++                  The FQDN of the hosts will be `hostname.base_domain` (e.g.
++                  `myhost.tailnet.example.com`).
+                 '';
++                example = "tailnet.example.com";
+               };
  
-       # Check that they are reachable from the tailnet
-       peer1.wait_until_succeeds("tailscale ping peer2")
--      peer2.wait_until_succeeds("tailscale ping peer1")
-+      peer2.wait_until_succeeds("tailscale ping peer1.tailnet")
-     '';
-   })
+               nameservers = {

@@ -1,32 +1,20 @@
-From: "mnv" <manavrj.07@gmail.com>
+From: "trim21" <trim21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pkgs/shells/zsh/zsh-nix-shell/default.nix: improve description
-Date: Fri, 11 Oct 2024 14:40:15 +0000
-Message-ID: <347938.patch.1c44e546e25b@nixpkgs.nixlore.dev>
-In-Reply-To: <347938@nixpkgs.nixlore.dev>
-References: <347938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: remove patch from go-task build file
+Date: Fri, 11 Oct 2024 14:42:18 +0000
+Message-ID: <347731.c2407563268@nixpkgs.nixlore.dev>
+In-Reply-To: <347731@nixpkgs.nixlore.dev>
+References: <347731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347938/commits/1c44e546e25bf4f45204cdb1d4df2a9a9da03630
-X-GitHub-Login: qxrein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347731#issuecomment-2407563268
+X-GitHub-Login: trim21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
----
- pkgs/shells/zsh/zsh-nix-shell/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> > Please squash both commits into one.
+> 
+> @trim21 did it already, yay!
 
-diff --git a/pkgs/shells/zsh/zsh-nix-shell/default.nix b/pkgs/shells/zsh/zsh-nix-shell/default.nix
-index aa2fffd63c37..2fd72219f22f 100644
---- a/pkgs/shells/zsh/zsh-nix-shell/default.nix
-+++ b/pkgs/shells/zsh/zsh-nix-shell/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    description = "zsh plugin that lets you use Zsh in nix-shell shell";
-+    description = "Plugin that lets you use zsh in nix-shell shell";
-     homepage = "https://github.com/chisui/zsh-nix-shell";
-     license = licenses.bsd3;
-     platforms = platforms.unix;
+
+that's a "requested changes viewer" so I guess it's talking about me? or it's a message want maintainer to merge this PR with squash?

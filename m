@@ -1,13 +1,13 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos-firewall-tool: add nftables support
-Date: Fri, 11 Oct 2024 14:46:56 +0000
-Message-ID: <324615.rc1797066204@nixpkgs.nixlore.dev>
-In-Reply-To: <324615.patch.cabbab19e218@nixpkgs.nixlore.dev>
-References: <324615@nixpkgs.nixlore.dev> <324615.patch.cabbab19e218@nixpkgs.nixlore.dev>
+Date: Fri, 11 Oct 2024 15:39:43 +0000
+Message-ID: <324615.rc1797132274@nixpkgs.nixlore.dev>
+In-Reply-To: <324615.rc1797066204@nixpkgs.nixlore.dev>
+References: <324615@nixpkgs.nixlore.dev> <324615.rc1797066204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324615#discussion_r1797066204
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324615#discussion_r1797132274
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        nftables)
 > +            nft flush set inet nixos-fw "temp-ports"
 
-Note: This implementation differs from the one with iptables. With iptables, all rules are being reset to the definitions done with nix. With nftables only temporarily opened ports are flushed. 
+It's intentional, since otherwise it's very disruptive. It's especially so when you uses nft sets, everything added there will also be lost.
 
-I appreciate the nftables implementation more, as it respects dynamic rules done by other tools like Docker, but maybe this should be highlighted, or the subcommands for nftables should be renamed, and a notice added that reset only works with iptables and for nftables the unit should be restarted manually.
-Alternatively, reset could be implemented for nftables with the same functionality, and the current implementation gets moved into another separate subcommand.
-
-Although I am also fine with the implementation as it is right now.
+Arguably the same should be done for iptables by setting up a separate chain, but I don't have bandwidth for it now, I just want to get nftables functionality to work on par with iptables so more people can switch over.

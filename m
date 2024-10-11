@@ -1,31 +1,44 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] czkawka: 7.0.0 -> 8.0.0
-Date: Fri, 11 Oct 2024 16:42:42 +0000
-Message-ID: <347878.rc1797202781@nixpkgs.nixlore.dev>
-In-Reply-To: <347878.rc1797094520@nixpkgs.nixlore.dev>
-References: <347878@nixpkgs.nixlore.dev> <347878.rc1797094520@nixpkgs.nixlore.dev>
+Subject: Formalize creation of the stdenv team
+Date: Fri, 11 Oct 2024 16:43:03 +0000
+Message-ID: <347955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347878#discussion_r1797202781
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347955
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cz/czkawka/package.nix b/pkgs/by-name/cz/czkawka/package.nix
-> @@ -85,11 +91,14 @@ let
-> [...]
-> +      versionCheckHook
-> +    ];
-> +    versionCheckProgram = "${placeholder "out"}/bin/czkawka_cli";
-> +    versionCheckProgramArg = [ "--version" ];
-> +    doInstallCheck = true;
-> +
->      passthru = {
-> -      tests.version = testers.testVersion {
+Rather than having people just jump in and do whatever with stdenv, it might be best to have a team dedicated to reviewing PR's, improving, and maintaining the stdenv and the core logic behind it.
 
-Generalizing this a bit, check hooks are more limited than passthru test derivations.
+## Why not wait for the Steering Committee?
 
-Two examples from memory:
-- live555 has a passthru test that just builds VLC. Building VLC during a check hook is too cumbersome.
-- handbrake has a passthru tests that fetches and reencodes Big Buck Bunny movie. Again a too cumbersome thing to be done during a check hook.
+Because this is just focusing on the creation, all work involving the actual organization is something the SC should be involved in. I'm only looking for the team to be created.
+
+## What files are relevant?
+
+Mainly files in `pkgs/stdenv` and `lib/systems`.
+
+## Who can join?
+
+Anyone who is wanting to be involved in the work with stdenv is open.
+
+## Who owns the stdenv team?
+
+For now, whoever creates the team will own it until the SC is able to figure that out. If they wish for the original creator to still own the team, that is fine..
+
+## What about existing PR's touching stdenv?
+
+The hope is the stdenv team will work through these. It may be up to the SC to decide how to prioritize. Until then, I guess the stdenv will discuss amongst each other to work out what should be worked on.
+
+## Where would discussion and work take place?
+
+[#stdenv:nixos.org](https://matrix.to/#/#stdenv:nixos.org) on Matrix.
+
+## CC on raising awareness amongst people who have had prior involvement 
+
+@Mic92 @philiptaron @Ericson2314 @vcunat @sternenseemann @reckenrode
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/347955

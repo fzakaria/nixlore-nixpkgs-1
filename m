@@ -1,48 +1,24 @@
-From: "Lin Jian" <me@linj.tech>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/request-reviews: fix headRef to point to the PR head
-Date: Fri, 11 Oct 2024 22:13:45 +0000
-Message-ID: <348004.patch.f4c6e1174c8e@nixpkgs.nixlore.dev>
-In-Reply-To: <348004@nixpkgs.nixlore.dev>
-References: <348004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] legcord: init at 1.0.0, armcord: remove, add throw with migration details
+Date: Fri, 11 Oct 2024 22:13:58 +0000
+Message-ID: <347971.c2408184943@nixpkgs.nixlore.dev>
+In-Reply-To: <347971@nixpkgs.nixlore.dev>
+References: <347971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348004/commits/f4c6e1174c8ece4de32fcee3ab7ccb267b640ea7
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347971#issuecomment-2408184943
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, headRef points to the master branch of Nixpkgs, which
-basically means no code owner review will be requested.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-The problem can be verified using the following command.
-
-$ DRY_MODE=1 ./ci/request-reviews/request-reviews.sh NixOS/nixpkgs 347973 ci/OWNERS
-[...]
-This PR touches 0 files
-Requesting reviews from: {
-  "reviewers": []
-}
-[...]
-
-Additionally, the comment about conflicts is removed thanks to the
-unambiguous way of specifying ref.
----
- ci/request-reviews/request-reviews.sh | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/ci/request-reviews/request-reviews.sh b/ci/request-reviews/request-reviews.sh
-index 8a3d78a50d5f..b21354560242 100755
---- a/ci/request-reviews/request-reviews.sh
-+++ b/ci/request-reviews/request-reviews.sh
-@@ -60,9 +60,8 @@ git -C "$tmp/nixpkgs.git" remote add fork https://github.com/"$prRepo".git
- git -C "$tmp/nixpkgs.git" config remote.fork.partialclonefilter tree:0
- git -C "$tmp/nixpkgs.git" config remote.fork.promisor true
- 
--# Our local branches mirror Nixpkgs, so make sure to not try to update any to avoid conflicts
- git -C "$tmp/nixpkgs.git" fetch --no-tags fork "$prBranch"
--headRef=$(git -C "$tmp/nixpkgs.git" rev-parse HEAD)
-+headRef=$(git -C "$tmp/nixpkgs.git" rev-parse refs/remotes/fork/"$prBranch")
- 
- log "Checking correctness of the base branch"
- if ! "$SCRIPT_DIR"/verify-base-branch.sh "$tmp/nixpkgs.git" "$headRef" "$baseRepo" "$baseBranch" "$prRepo" "$prBranch" | tee "$tmp/invalid-base-error" >&2; then
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-347971-to-release-24.05 origin/release-24.05
+cd .worktree/backport-347971-to-release-24.05
+git switch --create backport-347971-to-release-24.05
+git cherry-pick -x b09274abf6c7a65789c06935eefa1915ddb21413 cda7f752c25492322eb38c54dddb38fa381b9d85
+```

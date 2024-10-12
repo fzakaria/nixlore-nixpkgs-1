@@ -1,60 +1,90 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/58] linux: mark <6.12 with Rust as broken, assert on <6.7 with Rust
-Date: Sat, 12 Oct 2024 17:24:53 +0000
-Message-ID: <348119.patch.bea3eea465c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/58] python312Packages.azure-mgmt-billing: 6.0.0 -> 7.0.0
+Date: Sat, 12 Oct 2024 17:24:54 +0000
+Message-ID: <348119.patch.fcbb14afdd97@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/bea3eea465c78a09d5b9a14477381941b15e9437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/fcbb14afdd977e01be56223ae47f284808cb0625
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linux 6.7 is the oldest kernel with Rust support, so the config part
-should fail hard if 6.6 or older requests the Rust feature. Until now
-this was silently ignored[1].
-
-It turned out that Rust for Linux 6.11 or older fails for unknown
-reasons[2]. We decided to not bother since it's not a longterm kernel
-and 6.12 seems fine again. As a result, marking this as broken.
-
-[1] https://github.com/NixOS/nixpkgs/pull/345534#discussion_r1781392312
-[2] https://github.com/NixOS/nixpkgs/pull/345534#issuecomment-2391238381
+Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-billing_7.0.0/sdk/billing/azure-mgmt-billing/CHANGELOG.md
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 6 +++++-
- pkgs/os-specific/linux/kernel/manual-config.nix | 3 +++
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ .../azure-mgmt-billing/default.nix            | 41 ++++++++++---------
+ 1 file changed, 21 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index ee3862052135..8051876960b8 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -34,7 +34,11 @@ let
+diff --git a/pkgs/development/python-modules/azure-mgmt-billing/default.nix b/pkgs/development/python-modules/azure-mgmt-billing/default.nix
+index db243f585759..dfef1554ecc4 100644
+--- a/pkgs/development/python-modules/azure-mgmt-billing/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-billing/default.nix
+@@ -1,45 +1,46 @@
+ {
+   lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  msrestazure,
+   azure-common,
+   azure-mgmt-core,
+-  azure-mgmt-nspkg,
++  buildPythonPackage,
++  fetchPypi,
++  isodate,
++  pythonOlder,
++  setuptools,
++  typing-extensions,
+ }:
  
-   # Currently not enabling Rust by default, as upstream requires rustc 1.81
-   defaultRust = false;
--  withRust = (forceRust || defaultRust) && kernelSupportsRust;
-+  withRust =
-+    assert lib.assertMsg (!(forceRust && !kernelSupportsRust)) ''
-+      Kernels below 6.7 (the kernel being built is ${version}) don't support Rust.
-+    '';
-+    (forceRust || defaultRust) && kernelSupportsRust;
- 
-   options = {
- 
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 5544409a74d6..f69de86fd1a6 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -396,6 +396,9 @@ let
-       requiredSystemFeatures = [ "big-parallel" ];
- 
-       meta = {
-+        # https://github.com/NixOS/nixpkgs/pull/345534#issuecomment-2391238381
-+        broken = withRust && lib.versionOlder version "6.12";
+ buildPythonPackage rec {
+   pname = "azure-mgmt-billing";
+-  version = "6.0.0"; # pypi's 0.2.0 doesn't build ootb
+-  format = "setuptools";
++  version = "7.0.0";
++  pyproject = true;
 +
-         description =
-           "The Linux kernel" +
-           (if kernelPatches == [] then "" else
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "d4f5c5a4188a456fe1eb32b6c45f55ca2069c74be41eb76921840b39f2f5c07f";
+-    extension = "zip";
++    pname = "azure_mgmt_billing";
++    inherit version;
++    hash = "sha256-jgplxlEQtTpCk35b7WrgDvydYgaXLZa/1KdOgMhcLXs=";
+   };
+ 
+-  propagatedBuildInputs = [
+-    msrestazure
++  build-system = [ setuptools ];
++
++  dependencies = [
+     azure-common
+     azure-mgmt-core
+-    azure-mgmt-nspkg
++    isodate
++    typing-extensions
+   ];
+ 
+-  preBuild = ''
+-    rm -rf azure_bdist_wheel.py
+-    substituteInPlace setup.cfg \
+-      --replace "azure-namespace-package = azure-mgmt-nspkg" ""
+-  '';
+-
+   pythonNamespaces = [ "azure.mgmt" ];
+ 
+-  # has no tests
++  # Module has no tests
+   doCheck = false;
+ 
+   meta = with lib; {
+     description = "This is the Microsoft Azure Billing Client Library";
+-    homepage = "https://github.com/Azure/azure-sdk-for-python";
++    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/billing/azure-mgmt-billing";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-billing_${version}/sdk/billing/azure-mgmt-billing/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ maxwilson ];
+   };

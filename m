@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: 15.1.0 -> 15.6.0
-Date: Sat, 12 Oct 2024 20:15:45 +0000
-Message-ID: <348143.r2364417006@nixpkgs.nixlore.dev>
-In-Reply-To: <348143@nixpkgs.nixlore.dev>
-References: <348143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.tauri-apps.tauri-vscode: init at 0.2.9
+Date: Sat, 12 Oct 2024 20:16:00 +0000
+Message-ID: <348126.r2364417436@nixpkgs.nixlore.dev>
+In-Reply-To: <348126@nixpkgs.nixlore.dev>
+References: <348126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348143#pullrequestreview-2364417006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348126#pullrequestreview-2364417436
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

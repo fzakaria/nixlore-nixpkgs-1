@@ -1,19 +1,19 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] eslint_d: 14.0.3 -> 14.1.1
-Date: Sat, 12 Oct 2024 14:04:16 +0000
-Message-ID: <348097.c2408576199@nixpkgs.nixlore.dev>
-In-Reply-To: <348097@nixpkgs.nixlore.dev>
-References: <348097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: fix build
+Date: Sat, 12 Oct 2024 14:04:18 +0000
+Message-ID: <348095.r2363916594@nixpkgs.nixlore.dev>
+In-Reply-To: <348095@nixpkgs.nixlore.dev>
+References: <348095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348097#issuecomment-2408576199
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348095#pullrequestreview-2363916594
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 348097` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM
 
-- eslint_d
+Reviewed-by: K900 <K900@users.noreply.github.com>

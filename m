@@ -1,19 +1,20 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] koboldcpp: 1.75.2 -> 1.76, add `meta.homepage`
-Date: Sat, 12 Oct 2024 11:50:39 +0000
-Message-ID: <348063.c2408535570@nixpkgs.nixlore.dev>
-In-Reply-To: <348063@nixpkgs.nixlore.dev>
-References: <348063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] alt-tab-macos: 6.71.0 -> 6.73.0
+Date: Sat, 12 Oct 2024 11:52:23 +0000
+Message-ID: <348080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348063#issuecomment-2408535570
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348080
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 348063` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #347590.
 
-  1 package built:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- koboldcpp
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348080
+base-commit: 138474277cc4b56b5e1ca7fad0e113aff93e8780

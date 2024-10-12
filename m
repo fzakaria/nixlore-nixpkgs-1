@@ -1,39 +1,52 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/58] workflows/codeowners: Cache codeowner validator build
-Date: Sat, 12 Oct 2024 17:24:59 +0000
-Message-ID: <348119.patch.e773045e0c6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/58] alpaca: 2.0.6 -> 2.6.0
+Date: Sat, 12 Oct 2024 17:25:00 +0000
+Message-ID: <348119.patch.16c92bbf0ff3@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/e773045e0c6d91c7f07e75c707772adb10218120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/16c92bbf0ff3c3b2df4f5473f70acee2135a156b
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The codeowner-validator build declared in ci/codeowners-validator was
-not cached before and needed to be built for every PR, which is slow and
-wasteful: https://github.com/NixOS/nixpkgs/actions/runs/11280533037/job/31373720922
 ---
- .github/workflows/codeowners.yml | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/al/alpaca/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/.github/workflows/codeowners.yml b/.github/workflows/codeowners.yml
-index 164b5a1136f2..56588d45c9cd 100644
---- a/.github/workflows/codeowners.yml
-+++ b/.github/workflows/codeowners.yml
-@@ -25,6 +25,13 @@ jobs:
-     steps:
-     - uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
+diff --git a/pkgs/by-name/al/alpaca/package.nix b/pkgs/by-name/al/alpaca/package.nix
+index ab0bb3a83331..88a3dc8fc502 100644
+--- a/pkgs/by-name/al/alpaca/package.nix
++++ b/pkgs/by-name/al/alpaca/package.nix
+@@ -13,18 +13,19 @@
+   gtksourceview5,
+   xdg-utils,
+   ollama,
++  vte-gtk4,
+ }:
  
-+    - uses: cachix/cachix-action@ad2ddac53f961de1989924296a1f236fcfbaa4fc # v15
-+      if: github.repository_owner == 'NixOS'
-+      with:
-+        # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
-+        name: nixpkgs-ci
-+        authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
-+
-     # Important: Because we use pull_request_target, this checks out the base branch of the PR, not the PR itself.
-     # We later build and run code from the base branch with access to secrets,
-     # so it's important this is not the PRs code.
+ python3Packages.buildPythonApplication rec {
+   pname = "alpaca";
+-  version = "2.0.6";
++  version = "2.6.0";
+   pyproject = false; # Built with meson
+ 
+   src = fetchFromGitHub {
+     owner = "Jeffser";
+     repo = "Alpaca";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-4c6pisd3o7mycivHd1QZ2N7s8pYzrQXiZMbVvl5ciPA=";
++    hash = "sha256-XXxfbchQ1l6L8KflqjlGIiyRbG/dI5ok0ExlROavXYg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -40,6 +41,7 @@ python3Packages.buildPythonApplication rec {
+   buildInputs = [
+     libadwaita
+     gtksourceview5
++    vte-gtk4
+   ];
+ 
+   dependencies = with python3Packages; [

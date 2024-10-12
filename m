@@ -1,132 +1,47 @@
-From: "Nick Hu" <me@nickhu.co.uk>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: add darwin support
-Date: Sat, 12 Oct 2024 22:49:44 +0000
-Message-ID: <348165.patch.94efc3271543@nixpkgs.nixlore.dev>
-In-Reply-To: <348165@nixpkgs.nixlore.dev>
-References: <348165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/roundcube: add example for `database.passwordFile`
+Date: Sat, 12 Oct 2024 22:56:40 +0000
+Message-ID: <348166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348165/commits/94efc3271543f5d896e56b076a5f7d271eaf6548
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348166
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../signal-desktop/default.nix                |  2 +
- .../signal-desktop/generic.nix                |  2 +-
- .../signal-desktop/signal-desktop-darwin.nix  | 61 +++++++++++++++++++
- .../signal-desktop/update.sh                  |  6 ++
- 4 files changed, 70 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-darwin.nix
+Add an example showing how `services.roundcube.database.passwordFile` should look like. This is described in the description as well, but is easy to overlook due to the name of the option and the format is probably not going to change anytime soon.
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 57185f5e42e5..f7a3a80dff62 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -3,6 +3,8 @@
-   signal-desktop =
-     if hostPlatform.system == "aarch64-linux" then
-       callPackage ./signal-desktop-aarch64.nix { }
-+    else if hostPlatform.isDarwin then
-+      callPackage ./signal-desktop-darwin.nix { }
-     else
-       callPackage ./signal-desktop.nix { };
-   signal-desktop-beta = (callPackage ./signal-desktop-beta.nix { }).overrideAttrs (old: {
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-index 97abf0e749f6..85e9b9c9f667 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-@@ -273,7 +273,7 @@ stdenv.mkDerivation rec {
-       emily
-     ];
-     mainProgram = pname;
--    platforms = [ "x86_64-linux" "aarch64-linux" ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
- }
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-darwin.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-darwin.nix
-new file mode 100644
-index 000000000000..01a0aaff1eee
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-darwin.nix
-@@ -0,0 +1,61 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchurl,
-+  _7zz,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "signal-desktop";
-+  version = "7.28.0";
-+
-+  src = fetchurl {
-+    url = "https://updates.signal.org/desktop/signal-desktop-mac-universal-${finalAttrs.version}.dmg";
-+    hash = "sha256-yPObHZPCXRycuf9VexooWkXDJLReEiTuFSmCxlHA/OU=";
-+  };
-+  sourceRoot = ".";
-+
-+  nativeBuildInputs = [ _7zz ];
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications
-+    cp -r Signal.app $out/Applications
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    updateScript.command = [ ./update.sh ];
-+  };
-+
-+  meta = {
-+    description = "Private, simple, and secure messenger";
-+    longDescription = ''
-+      Signal Desktop is an Electron application that links with your
-+      "Signal Android" or "Signal iOS" app.
-+    '';
-+    homepage = "https://signal.org/";
-+    downloadPage = "https://signal.org/download/macos/";
-+    changelog = "https://github.com/signalapp/Signal-Desktop/releases/tag/v${finalAttrs.version}";
-+    license = with lib.licenses; [
-+      agpl3Only
-+
-+      # Various npm packages
-+      free
-+
-+      # has non-redistributable Apple emoji packaged, see main derivation
-+      unfree
-+    ];
-+    maintainers = with lib.maintainers; [ nickhu ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+    ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/update.sh b/pkgs/applications/networking/instant-messengers/signal-desktop/update.sh
-index 37c0f33d12f7..1c5f2386da29 100755
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/update.sh
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/update.sh
-@@ -26,6 +26,12 @@ signal-desktop)
-     --system aarch64-linux \
-     --override-filename "$SCRIPT_DIR/signal-desktop-aarch64.nix" \
-     signal-desktop
-+
-+  echo "Updating signal-desktop for darwin"
-+  nix-update --version "$latestVersion" \
-+    --system aarch64-darwin \
-+    --override-filename "$SCRIPT_DIR/signal-desktop-darwin.nix" \
-+    signal-desktop
-   ;;
- signal-desktop-beta)
-   latestTagBeta=$(curl_github https://api.github.com/repos/signalapp/Signal-Desktop/releases | jq -r ".[0].tag_name")
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348166
+base-commit: b1ea4a36d6f1bb62734bce3483994df69910e6d9

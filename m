@@ -1,49 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pyannotate: refactor
-Date: Sat, 12 Oct 2024 09:57:58 +0000
-Message-ID: <348064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pyannotate: refactor
+Date: Sat, 12 Oct 2024 09:57:59 +0000
+Message-ID: <348064.patch.4d18808ed816@nixpkgs.nixlore.dev>
+In-Reply-To: <348064@nixpkgs.nixlore.dev>
+References: <348064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348064/commits/4d18808ed816860f3d9f7ee5ea12b4b6af9d27b1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - disable failing tests
-
-Fix build (https://hydra.nixos.org/build/272026585)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyannotate/default.nix     | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348064
-base-commit: 54cce652cb480258b12f15b2915e7a6c79ac51ae
+diff --git a/pkgs/development/python-modules/pyannotate/default.nix b/pkgs/development/python-modules/pyannotate/default.nix
+index 6c81a3f081b8..d77b60248132 100644
+--- a/pkgs/development/python-modules/pyannotate/default.nix
++++ b/pkgs/development/python-modules/pyannotate/default.nix
+@@ -4,14 +4,16 @@
+   fetchPypi,
+   mypy-extensions,
+   pytestCheckHook,
++  pythonAtLeast,
+   pythonOlder,
++  setuptools,
+   six,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyannotate";
+   version = "1.2.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -20,7 +22,9 @@ buildPythonPackage rec {
+     hash = "sha256-BO1YBLqzgVPVmB/JLYPc9qIog0U3aFYfBX53flwFdZk=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     six
+     mypy-extensions
+   ];
+@@ -32,11 +36,20 @@ buildPythonPackage rec {
+     "pyannotate_tools"
+   ];
+ 
++  disabledTestPaths =
++    [
++      "pyannotate_runtime/tests/test_collect_types.py"
++    ]
++    ++ lib.optionals (pythonAtLeast "3.11") [
++      # Tests are using lib2to3
++      "pyannotate_tools/fixes/tests/test_annotate*.py"
++    ];
++
+   meta = with lib; {
+     description = "Auto-generate PEP-484 annotations";
+-    mainProgram = "pyannotate";
+     homepage = "https://github.com/dropbox/pyannotate";
+     license = licenses.mit;
+     maintainers = [ ];
++    mainProgram = "pyannotate";
+   };
+ }

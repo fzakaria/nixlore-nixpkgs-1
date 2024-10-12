@@ -1,19 +1,15 @@
-From: "bastaynav" <bastaynav@users.noreply.github.com>
+From: "thtrf" <thtrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-kvantum: unstable-2022-07-04 -> 0-unstable-2024-10-10
-Date: Sat, 12 Oct 2024 18:08:16 +0000
-Message-ID: <348071.r2364164406@nixpkgs.nixlore.dev>
-In-Reply-To: <348071@nixpkgs.nixlore.dev>
-References: <348071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/58] vscode-extensions.tauri-apps.tauri-vscode: init at 0.2.9
+Date: Sat, 12 Oct 2024 18:09:35 +0000
+Message-ID: <348119.closed.1728756575@nixpkgs.nixlore.dev>
+In-Reply-To: <348119@nixpkgs.nixlore.dev>
+References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348071#pullrequestreview-2364164406
-X-GitHub-Login: bastaynav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119
+X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, but one moment
-
-Reviewed-by: bastaynav <bastaynav@users.noreply.github.com>
+Closed without merging.

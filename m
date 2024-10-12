@@ -1,60 +1,60 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/58] python312Packages.jdatetime: refactor
-Date: Sat, 12 Oct 2024 17:24:52 +0000
-Message-ID: <348119.patch.0009d05da19d@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/58] linux: mark <6.12 with Rust as broken, assert on <6.7 with Rust
+Date: Sat, 12 Oct 2024 17:24:53 +0000
+Message-ID: <348119.patch.bea3eea465c7@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/0009d05da19dcac00e7ecc1eedaaed0fb1113d5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/bea3eea465c78a09d5b9a14477381941b15e9437
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/jdatetime/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Linux 6.7 is the oldest kernel with Rust support, so the config part
+should fail hard if 6.6 or older requests the Rust feature. Until now
+this was silently ignored[1].
 
-diff --git a/pkgs/development/python-modules/jdatetime/default.nix b/pkgs/development/python-modules/jdatetime/default.nix
-index 553500c47be6..acc5dca6a825 100644
---- a/pkgs/development/python-modules/jdatetime/default.nix
-+++ b/pkgs/development/python-modules/jdatetime/default.nix
-@@ -2,29 +2,33 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  six,
-+  jalali-core,
-   pythonOlder,
-+  setuptools,
- }:
+It turned out that Rust for Linux 6.11 or older fails for unknown
+reasons[2]. We decided to not bother since it's not a longterm kernel
+and 6.12 seems fine again. As a result, marking this as broken.
+
+[1] https://github.com/NixOS/nixpkgs/pull/345534#discussion_r1781392312
+[2] https://github.com/NixOS/nixpkgs/pull/345534#issuecomment-2391238381
+---
+ pkgs/os-specific/linux/kernel/common-config.nix | 6 +++++-
+ pkgs/os-specific/linux/kernel/manual-config.nix | 3 +++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index ee3862052135..8051876960b8 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -34,7 +34,11 @@ let
  
- buildPythonPackage rec {
-   pname = "jdatetime";
-   version = "5.0.0";
--  format = "setuptools";
-+  pyproject = true;
+   # Currently not enabling Rust by default, as upstream requires rustc 1.81
+   defaultRust = false;
+-  withRust = (forceRust || defaultRust) && kernelSupportsRust;
++  withRust =
++    assert lib.assertMsg (!(forceRust && !kernelSupportsRust)) ''
++      Kernels below 6.7 (the kernel being built is ${version}) don't support Rust.
++    '';
++    (forceRust || defaultRust) && kernelSupportsRust;
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
+   options = {
  
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-LMYD2RPA2OMokoRU09KVJhywN+mVAif2fJYpq0cQ/fk=";
-   };
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 5544409a74d6..f69de86fd1a6 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -396,6 +396,9 @@ let
+       requiredSystemFeatures = [ "big-parallel" ];
  
--  propagatedBuildInputs = [ six ];
-+  build-system = [ setuptools ];
+       meta = {
++        # https://github.com/NixOS/nixpkgs/pull/345534#issuecomment-2391238381
++        broken = withRust && lib.versionOlder version "6.12";
 +
-+  dependencies = [ jalali-core ];
- 
-   pythonImportsCheck = [ "jdatetime" ];
- 
-   meta = with lib; {
-     description = "Jalali datetime binding";
-     homepage = "https://github.com/slashmili/python-jalali";
-+    changelog = "https://github.com/slashmili/python-jalali/blob/v${version}/CHANGELOG.md";
-     license = licenses.psfl;
-     maintainers = [ ];
-   };
+         description =
+           "The Linux kernel" +
+           (if kernelPatches == [] then "" else

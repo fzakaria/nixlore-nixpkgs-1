@@ -1,27 +1,59 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cruft: init at 2.15.0
-Date: Sat, 12 Oct 2024 09:45:53 +0000
-Message-ID: <299346.rc1797644266@nixpkgs.nixlore.dev>
-In-Reply-To: <299346.rc1607794819@nixpkgs.nixlore.dev>
-References: <299346@nixpkgs.nixlore.dev> <299346.rc1607794819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.examples: init at 1.0.2
+Date: Sat, 12 Oct 2024 11:14:25 +0000
+Message-ID: <299322.c2408526260@nixpkgs.nixlore.dev>
+In-Reply-To: <299322@nixpkgs.nixlore.dev>
+References: <299322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299346#discussion_r1797644266
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299322#issuecomment-2408526260
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cruft/default.nix b/pkgs/development/python-modules/cruft/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  disabledTestPaths = [
-> +    "tests/test_api.py" # only 2 tests pass, and 24 fail. I am going to ignore entire file
-> +    "tests/test_cli.py"
-> +  ];
-> +
-> +  meta = {
-> +    changelog = "https://github.com/cruft/cruft/blob/${version}/CHANGELOG.md";
-> +    description = "Allows you to maintain all the necessary cruft for packaging and building projects separate from the code you intentionally write. Built on-top of, and fully compatible with, CookieCutter.";
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Fixed, thanks!
+## `nixpkgs-review` result
+
+:white_check_mark: 4 packages built:
+
+- python311Packages.examples
+- python311Packages.examples.dist
+- python312Packages.examples
+- python312Packages.examples.dist
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+python311Packages.examples-x86_64-linux:
+
+Package is missing a meta section.
+If the package is using runCommand please make sure to inherit or create a meta section.
+
+error: AttrPathNotFound
+Packages in ‘/nix/store/x49bwnd8arrzr17r04f0aj407cxk8hia-nixpkgs’ do not contain ‘python311Packages.examples-x86_64-linux’ attribute.
+
+python311Packages.examples.dist-x86_64-linux:
+
+Package is missing a meta section.
+If the package is using runCommand please make sure to inherit or create a meta section.
+
+error: AttrPathNotFound
+Packages in ‘/nix/store/x49bwnd8arrzr17r04f0aj407cxk8hia-nixpkgs’ do not contain ‘python311Packages.examples.dist-x86_64-linux’ attribute.
+
+python312Packages.examples-x86_64-linux:
+
+Package is missing a meta section.
+If the package is using runCommand please make sure to inherit or create a meta section.
+
+error: AttrPathNotFound
+Packages in ‘/nix/store/x49bwnd8arrzr17r04f0aj407cxk8hia-nixpkgs’ do not contain ‘python312Packages.examples-x86_64-linux’ attribute.
+
+python312Packages.examples.dist-x86_64-linux:
+
+Package is missing a meta section.
+If the package is using runCommand please make sure to inherit or create a meta section.
+
+error: AttrPathNotFound
+Packages in ‘/nix/store/x49bwnd8arrzr17r04f0aj407cxk8hia-nixpkgs’ do not contain ‘python312Packages.examples.dist-x86_64-linux’ attribute.

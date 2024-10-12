@@ -1,52 +1,51 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] doc/stdenv/passthru.chapter.md: expand Package tests section
-Date: Sat, 12 Oct 2024 02:19:43 +0000
-Message-ID: <348025.patch.fc65e45ad605@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] doc/build-helpers/testers.chapter.md: expand testVersion
+Date: Sat, 12 Oct 2024 02:19:44 +0000
+Message-ID: <348025.patch.ef4531d58347@nixpkgs.nixlore.dev>
 In-Reply-To: <348025@nixpkgs.nixlore.dev>
 References: <348025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025/commits/fc65e45ad6056f261f0f27282337edab9889b05f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025/commits/ef4531d58347fb619accbc8f262605e0738e6b26
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Reword the paragraphs
-- Remove the comparison with `versionCheckHook`
-  - It will be moved to  `versionCheckHook.section.md`
 ---
- doc/stdenv/passthru.chapter.md | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ doc/build-helpers/testers.chapter.md | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/doc/stdenv/passthru.chapter.md b/doc/stdenv/passthru.chapter.md
-index 0c0b03fd0dc2..97a0cdc58a14 100644
---- a/doc/stdenv/passthru.chapter.md
-+++ b/doc/stdenv/passthru.chapter.md
-@@ -75,17 +75,18 @@ The Nixpkgs systems for continuous integration [Hydra](https://hydra.nixos.org/)
- #### Package tests {#var-passthru-tests-packages}
- []{#var-meta-tests-packages} <!-- legacy anchor -->
+diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+index 5c1b704655cf..dfea5048ef85 100644
+--- a/doc/build-helpers/testers.chapter.md
++++ b/doc/build-helpers/testers.chapter.md
+@@ -169,15 +169,23 @@ The build will fail if `shellcheck` finds any issues.
  
--Besides tests provided by upstream, that you run in the [`checkPhase`](#ssec-check-phase), you may want to define tests derivations in the `passthru.tests` attribute, which won't change the build. `passthru.tests` have several advantages over running tests during any of the [standard phases](#sec-stdenv-phases):
-+Besides tests provided by upstream, usually executed during the [`checkPhase`](#ssec-check-phase), you may want to define test derivations in the `passthru.tests` attribute, which won't change the build. `passthru.tests` have several advantages over running tests during any of the [standard phases](#sec-stdenv-phases):
+ Checks that the output from running a command contains the specified version string in it as a whole word.
  
--- They access the package as consumers would, independently from the environment in which it was built
--- They can be run and debugged without rebuilding the package, which is useful if that takes a long time
--- They don't add overhead to each build, as opposed checks added to the [`installCheckPhase`](#ssec-installCheck-phase), such as [`versionCheckHook`](#versioncheckhook).
-+- They are derivations themselves, therefore they have access to the whole feature set provided by Nix and Nixpkgs.
-+  - For example, they can invoke extra tools, build reverse dependencies, fetch external files etc.
-+- They access the package as consumers would, independently from the environment in which it was built.
-+- They can be executed and debugged without rebuilding the package, which is useful when that rebuild takes a long time.
-+- For content-addressed derivations, they test the executable __after__ rewriting instead of _before_, catching cases when the rewriting would break the executable.
-+- They don't add overhead to each build, as opposed to checks added by the [`installCheckPhase`](#ssec-installCheck-phase), such as [`versionCheckHook`](#versioncheckhook).
+-NOTE: In most cases, [`versionCheckHook`](#versioncheckhook) should be preferred, but this function is provided and documented here anyway. The motivation for adding either tests would be:
++Note: Given the current limitations of Nixpkgs's tooling and CI, `versionCheckHook` fits better than `testers.testVersion` in most of typical situations.
  
--It is also possible to use `passthru.tests` to test the version with [`testVersion`](#tester-testVersion), but since that is pretty trivial and recommended thing to do, we recommend using [`versionCheckHook`](#versioncheckhook) for that, which has the following advantages over `passthru.tests`:
-+Note: Especifically for version-testing, Nixpkgs provides [`testers.testVersion`](#tester-testVersion), traditionally used as `passthru.tests.version` attribute, as well as the `versionCheckHook` mentioned above.
+-- Catch dynamic linking errors and such and missing environment variables that should be added by wrapping.
+-- Probable protection against accidentally building the wrong version, for example when using an "old" hash in a fixed-output derivation.
++Although being very simple and naive, this test is useful:
++
++- It assures the main program can run.
++- It brings awareness to dynamic linking errors, missing or malformed environment variables and other runtime errors.
++- It provides a minor protection against fixed-output hash errors that usually happen when forgetting to update hashes.
++
++By default, the command to be run will be inferred from the given `package` attribute: it will check `meta.mainProgram` first, falling back to `pname` or `name`.
  
--- If the `versionCheckPhase` (the phase defined by [`versionCheckHook`](#versioncheckhook)) fails, it triggers a failure which can't be ignored if you use the package, or if you find out about it in a [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review) report.
--- Sometimes packages become silently broken - meaning they fail to launch but their build passes because they don't perform any tests in the `checkPhase`. If you use this tool infrequently, such a silent breakage may rot in your system / profile configuration, and you will not notice the failure until you will want to use this package. Testing such basic functionality ensures you have to deal with the failure when you update your system / profile.
--- When you open a PR, [ofborg](https://github.com/NixOS/ofborg)'s CI _will_ run `passthru.tests` of [packages that are directly changed by your PR (according to your commits' messages)](https://github.com/NixOS/ofborg?tab=readme-ov-file#automatic-building), but if you'd want to use the [`@ofborg build`](https://github.com/NixOS/ofborg?tab=readme-ov-file#build) command for dependent packages, you won't have to specify in addition the `.tests` attribute of the packages you want to build, and no body will be able to avoid these tests.
-+Note: As shown in this [comparison](#versioncheckhook-comparison-testversion), `versionCheckHook` fits better than `testers.testVersion` in most of typical situations.
+-By default, the command to be run will be inferred from the given `package` attribute:
+-it will check `meta.mainProgram` first, and fall back to `pname` or `name`.
+ The default argument to the command is `--version`, and the version to be checked will be inferred from the given `package` attribute as well.
  
- <!-- NOTE(@fricklerhandwerk): one may argue whether that testing guide should rather be in the user's manual -->
- For more on how to write and run package tests for Nixpkgs, see the [testing section in the package contributor guide](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests).
++Note: see also:
++
++- [`versionCheckHook`](#versioncheckhook), an independent hook with similar functionality.
++  - [A comparison between both](#versioncheckhook-comparison-testversion).
++
+ :::{.example #ex-testversion-hello}
+ 
+ # Check a program version using all the default values

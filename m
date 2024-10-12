@@ -1,15 +1,15 @@
-From: "spudnut2000" <spudnut2000@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unityhub: Unity Hub logging out after fully closing every time
-Date: Sat, 12 Oct 2024 19:39:30 +0000
-Message-ID: <348032.c2408680065@nixpkgs.nixlore.dev>
-In-Reply-To: <348032@nixpkgs.nixlore.dev>
-References: <348032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] disko: 1.8.0 -> 1.8.2 and add iFreilicht as maintainer
+Date: Sat, 12 Oct 2024 19:44:26 +0000
+Message-ID: <347978.merged.1728762266@nixpkgs.nixlore.dev>
+In-Reply-To: <347978@nixpkgs.nixlore.dev>
+References: <347978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348032#issuecomment-2408680065
-X-GitHub-Login: spudnut2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347978
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I am just using i3wm.
+Merged into master as 9592a4b627b89b5b1ebd0cdb55176b3f55ec24c5.

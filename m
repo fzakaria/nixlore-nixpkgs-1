@@ -1,28 +1,27 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "max-niederman" <max-niederman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/atticd: init module
-Date: Sat, 12 Oct 2024 21:30:57 +0000
-Message-ID: <347749.rc1797779611@nixpkgs.nixlore.dev>
-In-Reply-To: <347749.patch.8d4f3f2b3e9e@nixpkgs.nixlore.dev>
-References: <347749@nixpkgs.nixlore.dev> <347749.patch.8d4f3f2b3e9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wolfram: rename from mathematica for version >= 14.1.0
+Date: Sat, 12 Oct 2024 21:36:11 +0000
+Message-ID: <347648.rc1797780217@nixpkgs.nixlore.dev>
+In-Reply-To: <347648.patch.78a947962492@nixpkgs.nixlore.dev>
+References: <347648@nixpkgs.nixlore.dev> <347648.patch.78a947962492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347749#discussion_r1797779611
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347648#discussion_r1797780217
+X-GitHub-Login: max-niederman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/atticd.nix b/nixos/modules/services/networking/atticd.nix
-> @@ -0,0 +1,241 @@
+> diff --git a/pkgs/applications/science/math/wolfram/default.nix b/pkgs/applications/science/math/wolfram/default.nix
+> @@ -58,14 +58,23 @@ let versions = callPackage ./versions.nix { };
 > [...]
-> +            ];
-> +            UMask = "0077";
-> +          };
-> +        };
+>    inherit cudaSupport cudaPackages;
 > +
-> +        environment.systemPackages = [
-> +          atticadmWrapper
-> +          pkgs.attic-client
+>    inherit (found-version) version lang;
+> +
+>    src = if source == null then found-version.src else source;
+> -  name = ("mathematica"
+> +
+> +  basename = if lib.versionAtLeast found-version.version "14.1.0"
 
-is it really intended to install the client also on the server? i have the client just installed on those machines that act as builders and not on every machine.
-Also upstream module does not include a client
+This causes evaluation to error because `basename` is not a valid argument to `generic.nix`.

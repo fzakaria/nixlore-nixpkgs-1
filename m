@@ -1,49 +1,63 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] time: Fix implicit function declaration
-Date: Sat, 12 Oct 2024 22:01:57 +0000
-Message-ID: <348159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] time: Fix implicit function declaration
+Date: Sat, 12 Oct 2024 22:01:58 +0000
+Message-ID: <348159.patch.7b9b1a2d1cbf@nixpkgs.nixlore.dev>
+In-Reply-To: <348159@nixpkgs.nixlore.dev>
+References: <348159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348159/commits/7b9b1a2d1cbfba642cde74cc309ae8a4ebd3d347
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`memset()` is used implicitly without inclusion of the `<string.h>` header, resulting in a compiler warning with GCC and an error with recent versions of Clang.
-
-This change applies a trivial patch from [Gentoo Portage](https://gitweb.gentoo.org/repo/gentoo.git/plain/sys-process/time/files/time-1.9-implicit-func-decl-clang.patch) to correct the error. The patch has been submitted upstream [two years ago](https://lists.gnu.org/archive/html/bug-time/2022-08/msg00001.html), but so far nobody has bothered to apply it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/time/default.nix              |  2 ++
+ .../time-1.9-implicit-func-decl-clang.patch   | 24 +++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/misc/time/time-1.9-implicit-func-decl-clang.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348159
-base-commit: b1ea4a36d6f1bb62734bce3483994df69910e6d9
+diff --git a/pkgs/tools/misc/time/default.nix b/pkgs/tools/misc/time/default.nix
+index 1df89b323838..b987131b3cac 100644
+--- a/pkgs/tools/misc/time/default.nix
++++ b/pkgs/tools/misc/time/default.nix
+@@ -9,6 +9,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-+6zwyB5iQp3z4zvaTO44dWYE8Y4B2XczjiMwaj47Uh4=";
+   };
+ 
++  patches = [ ./time-1.9-implicit-func-decl-clang.patch ];
++
+   meta = {
+     description = "Tool that runs programs and summarizes the system resources they use";
+     longDescription = ''
+diff --git a/pkgs/tools/misc/time/time-1.9-implicit-func-decl-clang.patch b/pkgs/tools/misc/time/time-1.9-implicit-func-decl-clang.patch
+new file mode 100644
+index 000000000000..ca76b5a50050
+--- /dev/null
++++ b/pkgs/tools/misc/time/time-1.9-implicit-func-decl-clang.patch
+@@ -0,0 +1,24 @@
++https://lists.gnu.org/archive/html/bug-time/2022-08/msg00001.html
++
++From c8deae54f92d636878097063b411af9fb5262ad3 Mon Sep 17 00:00:00 2001
++From: Khem Raj <raj.khem@gmail.com>
++Date: Mon, 15 Aug 2022 07:24:24 -0700
++Subject: [PATCH] include string.h for memset()
++
++Fixes implicit function declaration warning e.g.
++
++resuse.c:103:3: error: call to undeclared library function 'memset' with type 'void *(void *, int, unsigned long)'
++
++Upstream-Status: Submitted [https://lists.gnu.org/archive/html/bug-time/2022-08/msg00001.html]
++Signed-off-by: Khem Raj <raj.khem@gmail.com>
++--- a/src/resuse.c
+++++ b/src/resuse.c
++@@ -22,6 +22,7 @@
++ */ 
++ 
++ #include "config.h"
+++#include <string.h>
++ #include <sys/time.h>
++ #include <sys/wait.h>
++ #include <sys/resource.h>
++

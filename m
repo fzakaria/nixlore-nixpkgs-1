@@ -1,34 +1,26 @@
-From: "blyoa" <blyoa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leetcode-cli: fix build failure on macOS
-Date: Sat, 12 Oct 2024 08:27:24 +0000
-Message-ID: <348049.patch.5b04c7aec8a6@nixpkgs.nixlore.dev>
-In-Reply-To: <348049@nixpkgs.nixlore.dev>
-References: <348049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.jalali-core: init at 1.0.0, python312Packages.jdatetime: refactor
+Date: Sat, 12 Oct 2024 08:28:15 +0000
+Message-ID: <348048.c2408456745@nixpkgs.nixlore.dev>
+In-Reply-To: <348048@nixpkgs.nixlore.dev>
+References: <348048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348049/commits/5b04c7aec8a65ac828b5d32534168943336429b8
-X-GitHub-Login: blyoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348048#issuecomment-2408456745
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/leetcode-cli/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 348048` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/leetcode-cli/default.nix b/pkgs/applications/misc/leetcode-cli/default.nix
-index 24d7faf40722..dbad8d651247 100644
---- a/pkgs/applications/misc/leetcode-cli/default.nix
-+++ b/pkgs/applications/misc/leetcode-cli/default.nix
-@@ -32,7 +32,10 @@ rustPlatform.buildRustPackage rec {
-     openssl
-     dbus
-     sqlite
--  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.Security ];
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    darwin.apple_sdk.frameworks.Security
-+    darwin.apple_sdk.frameworks.SystemConfiguration
-+  ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd leetcode \
+  8 packages built:
+
+- python311Packages.jalali-core
+- python311Packages.jalali-core.dist
+- python311Packages.jdatetime
+- python311Packages.jdatetime.dist
+- python312Packages.jalali-core
+- python312Packages.jalali-core.dist
+- python312Packages.jdatetime
+- python312Packages.jdatetime.dist

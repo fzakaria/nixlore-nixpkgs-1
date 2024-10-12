@@ -1,15 +1,19 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh-abbr does not include completions
-Date: Sat, 12 Oct 2024 17:19:43 +0000
-Message-ID: <348110.c2408632345@nixpkgs.nixlore.dev>
-In-Reply-To: <348110@nixpkgs.nixlore.dev>
-References: <348110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.10.08.08.02.stable_01 -> 0.2024.10.08.08.02.stable_02
+Date: Sat, 12 Oct 2024 17:21:42 +0000
+Message-ID: <348065.c2408632859@nixpkgs.nixlore.dev>
+In-Reply-To: <348065@nixpkgs.nixlore.dev>
+References: <348065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348110#issuecomment-2408632345
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348065#issuecomment-2408632859
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also what does `echo $ABBR_USER_ABBREVIATIONS_FILE` return?
+Result of `nixpkgs-review pr 348065` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- warp-terminal

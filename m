@@ -1,41 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.azure-storage-file-share: 12.18.0 -> 12.19.0
-Date: Sat, 12 Oct 2024 08:32:01 +0000
-Message-ID: <348051.patch.1becabfc8fc0@nixpkgs.nixlore.dev>
-In-Reply-To: <348051@nixpkgs.nixlore.dev>
-References: <348051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-cbindgen: fix test failures due to env vars
+Date: Sat, 12 Oct 2024 08:32:33 +0000
+Message-ID: <348031.rc1797634014@nixpkgs.nixlore.dev>
+In-Reply-To: <348031.patch.4b856fdad728@nixpkgs.nixlore.dev>
+References: <348031@nixpkgs.nixlore.dev> <348031.patch.4b856fdad728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348051/commits/1becabfc8fc0815d3596db1bbaace8849fee9770
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348031#discussion_r1797634014
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-storage-file-share_12.19.0/sdk/storage/azure-storage-file-share/CHANGELOG.md
----
- .../python-modules/azure-storage-file-share/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
+> @@ -23,6 +24,16 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch2 {
+> +      # open PR: https://github.com/mozilla/cbindgen/pull/1010
+> +      # see also: https://github.com/NixOS/nixpkgs/pull/298108
+> +      name = "1010-fix-test-failures-due-to-CARGO_BUILD_TARGET";
+> +      url = "https://patch-diff.githubusercontent.com/raw/mozilla/cbindgen/pull/1010.patch";
 
-diff --git a/pkgs/development/python-modules/azure-storage-file-share/default.nix b/pkgs/development/python-modules/azure-storage-file-share/default.nix
-index 5169b9a73366..04e4ee8bf5a8 100644
---- a/pkgs/development/python-modules/azure-storage-file-share/default.nix
-+++ b/pkgs/development/python-modules/azure-storage-file-share/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-storage-file-share";
--  version = "12.18.0";
-+  version = "12.19.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "azure_storage_file_share";
-     inherit version;
--    hash = "sha256-CoHa7l4TWYrM3jxzsa7Mxu39zsXpV79AFQwGIvuV3HY=";
-+    hash = "sha256-6npBdNxsUvUKyMMPIoFZ/MNnXR+Lp3G40O/LwxB0Ang=";
-   };
- 
-   build-system = [ setuptools ];
+this needs to be a stable url, like: `https://github.com/mozilla/cbindgen/commit/f8efe01d7f23c56b593ec686f0b430e6d47404e0.patch?full_index=1`, and the other commit, but also needs to be merged in the tree otherwise the commits can get garbage collected -- so with unmerged PRs we are just vendoring the patch rather than using `fetchpatch`.

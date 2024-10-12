@@ -1,15 +1,26 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] alire: 2.0.1 -> 2.0.2
-Date: Sat, 12 Oct 2024 08:48:31 +0000
-Message-ID: <348016.merged.1728722911@nixpkgs.nixlore.dev>
-In-Reply-To: <348016@nixpkgs.nixlore.dev>
-References: <348016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.azure-storage-file-share: 12.18.0 -> 12.19.0
+Date: Sat, 12 Oct 2024 08:50:26 +0000
+Message-ID: <348051.c2408463133@nixpkgs.nixlore.dev>
+In-Reply-To: <348051@nixpkgs.nixlore.dev>
+References: <348051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348016
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348051#issuecomment-2408463133
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 138474277cc4b56b5e1ca7fad0e113aff93e8780.
+Result of `nixpkgs-review pr 348051` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python311Packages.azure-storage-file-share
+- python311Packages.azure-storage-file-share.dist
+- python311Packages.kserve
+- python311Packages.kserve.dist
+- python312Packages.azure-storage-file-share
+- python312Packages.azure-storage-file-share.dist
+- python312Packages.kserve
+- python312Packages.kserve.dist

@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmod-blacklist-ubuntu: 30+20230519-1ubuntu3 -> 31+20240202-2ubuntu8
-Date: Sat, 12 Oct 2024 09:53:34 +0000
-Message-ID: <347927.merged.1728726814@nixpkgs.nixlore.dev>
-In-Reply-To: <347927@nixpkgs.nixlore.dev>
-References: <347927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-mdeditor: patch out polyfill.io usage, bump KaTeX
+Date: Sat, 12 Oct 2024 09:55:18 +0000
+Message-ID: <347565.rc1797670566@nixpkgs.nixlore.dev>
+In-Reply-To: <347565.patch.ced695af7883@nixpkgs.nixlore.dev>
+References: <347565@nixpkgs.nixlore.dev> <347565.patch.ced695af7883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347927
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347565#discussion_r1797670566
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45c1c5415afa83c528a8eb8c2e439465de16e8f3.
+> diff --git a/pkgs/development/python-modules/django-mdeditor/Bump-KaTeX-and-replace-bootcdn-with-jsdelivr.patch b/pkgs/development/python-modules/django-mdeditor/Bump-KaTeX-and-replace-bootcdn-with-jsdelivr.patch
+> @@ -0,0 +1,63 @@
+> [...]
+> ++++ b/mdeditor/static/mdeditor/js/editormd.js
+> +@@ -4179,8 +4179,8 @@
+> +     // 使用国外的CDN，加载速度有时会很慢，或者自定义URL
+> +     // You can custom KaTeX load url.
+> +     editormd.katexURL  = {
+> +-        css : "//cdn.bootcdn.net/ajax/libs/KaTeX/0.3.0/katex.min",
+> +-        js  : "//cdn.bootcdn.net/ajax/libs/KaTeX/0.3.0/katex.min"
+> ++        css : "//cdn.bootcdn.net/ajax/libs/KaTeX/0.7.1/katex.min",
+
+I'm guessing you want to depend on cdn.jsdelivr.net here instead :)

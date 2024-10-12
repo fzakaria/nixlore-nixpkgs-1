@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] python312Packages.mypy-boto3-codepipeline: 1.35.33 -> 1.35.37
-Date: Sat, 12 Oct 2024 14:55:10 +0000
-Message-ID: <348102.patch.cd7fa235d5d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] python312Packages.mypy-boto3-dms: 1.35.0 -> 1.35.38
+Date: Sat, 12 Oct 2024 14:55:11 +0000
+Message-ID: <348102.patch.66320c08ea3d@nixpkgs.nixlore.dev>
 In-Reply-To: <348102@nixpkgs.nixlore.dev>
 References: <348102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348102/commits/cd7fa235d5d1adb9ce6442435f2e478c312ad4f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348102/commits/66320c08ea3db0712a02b8848b5a67e7d8f7e9a5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 171f71916aff..5ad4f91397f8 100644
+index 5ad4f91397f8..3c0969ad408d 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -294,8 +294,8 @@ rec {
-       "sha256-UJmPVW20ofQmmer9/IYwaFIU2+xhXcT+0s2aUxFDGZY=";
+@@ -414,8 +414,8 @@ rec {
+       "sha256-yJ3ApQy6xeEdxNcRQG5mekfK1aP7FPdR79TfbRZkESo=";
  
-   mypy-boto3-codepipeline =
--    buildMypyBoto3Package "codepipeline" "1.35.33"
--      "sha256-hnmb6+m1iiVfzNjm1AxGlAkEjSbAslPe4st7i52Kj3w=";
-+    buildMypyBoto3Package "codepipeline" "1.35.37"
-+      "sha256-DHNj6IzWxg5qHpT0QaHQHNPkYk344fo/2/vUGLl8Kfg=";
+   mypy-boto3-dms =
+-    buildMypyBoto3Package "dms" "1.35.0"
+-      "sha256-mTwE5mn8GTCMuidyk8cYnZEk3PkrnP2ykVZgn2geMTo=";
++    buildMypyBoto3Package "dms" "1.35.38"
++      "sha256-b9AA9n1WWgk4HV1U/3L/eVl4eualNyhYCjbFw+QvHV4=";
  
-   mypy-boto3-codestar =
-     buildMypyBoto3Package "codestar" "1.35.0"
+   mypy-boto3-docdb =
+     buildMypyBoto3Package "docdb" "1.35.0"

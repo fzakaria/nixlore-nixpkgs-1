@@ -1,68 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.connexion: disable failing tests
-Date: Sat, 12 Oct 2024 09:26:08 +0000
-Message-ID: <348056.patch.9c3eafa2d44d@nixpkgs.nixlore.dev>
-In-Reply-To: <348056@nixpkgs.nixlore.dev>
-References: <348056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] amd-blis: 4.2 -> 5.0
+Date: Sat, 12 Oct 2024 09:28:25 +0000
+Message-ID: <348057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348056/commits/9c3eafa2d44d7d33c43c3b848d333b9ff57ac451
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348057
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/connexion/default.nix          | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Changelog: https://www.amd.com/en/developer/aocl/dense.html
+Applied nixfmt
 
-diff --git a/pkgs/development/python-modules/connexion/default.nix b/pkgs/development/python-modules/connexion/default.nix
-index a43fccb0170e..bd19ae31caa2 100644
---- a/pkgs/development/python-modules/connexion/default.nix
-+++ b/pkgs/development/python-modules/connexion/default.nix
-@@ -37,18 +37,18 @@ buildPythonPackage rec {
-   version = "3.1.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "spec-first";
--    repo = pname;
-+    repo = "connexion";
-     rev = "refs/tags/${version}";
-     hash = "sha256-rngQDU9kXw/Z+Al0SCVnWN8xnphueTtZ0+xPBR5MbEM=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     asgiref
-     httpx
-     inflection
-@@ -80,6 +80,10 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "connexion" ];
- 
-   disabledTests = [
-+    "test_build_example"
-+    "test_mock_resolver_no_example"
-+    # Tests require network access
-+    "test_remote_api"
-     # AssertionError
-     "test_headers"
-     # waiter.acquire() deadlock
-@@ -91,9 +95,10 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Swagger/OpenAPI First framework on top of Flask";
--    mainProgram = "connexion";
-     homepage = "https://github.com/spec-first/connexion";
-     changelog = "https://github.com/spec-first/connexion/releases/tag/${version}";
-     license = licenses.asl20;
-+    maintainers = [ ];
-+    mainProgram = "connexion";
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348057
+base-commit: 07f12edf382e32b756f8749e990fcb3061756ce6

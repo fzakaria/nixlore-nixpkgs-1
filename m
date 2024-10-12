@@ -1,119 +1,77 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/58] ci/get-merge-commit.sh: Add documentation
-Date: Sat, 12 Oct 2024 17:25:03 +0000
-Message-ID: <348119.patch.2830615c7971@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/58] harbor-cli: init at 0.0.1
+Date: Sat, 12 Oct 2024 17:25:04 +0000
+Message-ID: <348119.patch.caede47e1fc0@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/2830615c79716fa3b14b93695989eb0c419957f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/caede47e1fc070ebc253311c1b3793304bf8edd6
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And distinguish exit codes
 ---
- ci/README.md           | 55 ++++++++++++++++++++++++++++++++++++++++++
- ci/get-merge-commit.sh |  9 +++----
- 2 files changed, 59 insertions(+), 5 deletions(-)
+ pkgs/by-name/ha/harbor-cli/package.nix | 52 ++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/ha/harbor-cli/package.nix
 
-diff --git a/ci/README.md b/ci/README.md
-index 40c3d0ed344b..11b53c6095e6 100644
---- a/ci/README.md
-+++ b/ci/README.md
-@@ -41,3 +41,58 @@ Why not just build the tooling right from the PRs Nixpkgs version?
- - Because it improves security, since we don't have to build potentially untrusted code from PRs.
-   The tool only needs a very minimal Nix evaluation at runtime, which can work with [readonly-mode](https://nixos.org/manual/nix/stable/command-ref/opt-common.html#opt-readonly-mode) and [restrict-eval](https://nixos.org/manual/nix/stable/command-ref/conf-file.html#conf-restrict-eval).
- 
-+## `get-merge-commit.sh GITHUB_REPO PR_NUMBER`
+diff --git a/pkgs/by-name/ha/harbor-cli/package.nix b/pkgs/by-name/ha/harbor-cli/package.nix
+new file mode 100644
+index 000000000000..c47f50ecc2aa
+--- /dev/null
++++ b/pkgs/by-name/ha/harbor-cli/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  testers,
++  harbor-cli,
++  installShellFiles,
++}:
 +
-+Check whether a PR is mergeable and return the test merge commit as
-+[computed by GitHub](https://docs.github.com/en/rest/guides/using-the-rest-api-to-interact-with-your-git-database?apiVersion=2022-11-28#checking-mergeability-of-pull-requests).
++buildGoModule rec {
++  pname = "harbor-cli";
++  version = "0.0.1";
 +
-+Arguments:
-+- `GITHUB_REPO`: The repository of the PR, e.g. `NixOS/nixpkgs`
-+- `PR_NUMBER`: The PR number, e.g. `1234`
++  src = fetchFromGitHub {
++    owner = "goharbor";
++    repo = "harbor-cli";
++    rev = "v${version}";
++    hash = "sha256-WSADuhr6p8N0Oh1xIG7yItM6t0EWUiAkzNbdKsSc4WA=";
++  };
 +
-+Exit codes:
-+- 0: The PR can be merged, the test merge commit hash is returned on stdout
-+- 1: The PR cannot be merged because it's not open anymore
-+- 2: The PR cannot be merged because it has a merge conflict
-+- 3: The merge commit isn't being computed, GitHub is likely having internal issues, unknown if the PR is mergeable
++  vendorHash = "sha256-UUD9/5+McR1t5oO4/6TSScT7hhSKM0OpBf94LVQG1Pw=";
 +
-+### Usage
++  nativeBuildInputs = [ installShellFiles ];
 +
-+This script can be used in GitHub Actions workflows as follows:
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/goharbor/harbor-cli/cmd/harbor/internal/version.Version=${version}"
++  ];
 +
-+```yaml
-+on: pull_request_target
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd harbor \
++      --bash <($out/bin/harbor completion bash) \
++      --fish <($out/bin/harbor completion fish) \
++      --zsh <($out/bin/harbor completion zsh)
++  '';
 +
-+# We need a token to query the API, but it doesn't need any special permissions
-+permissions: {}
++  passthru.tests.version = testers.testVersion {
++    package = harbor-cli;
++    command = "harbor version";
++  };
 +
-+jobs:
-+  build:
-+    name: Build
-+    runs-on: ubuntu-latest
-+    steps:
-+      # Important: Because of `pull_request_target`, this doesn't check out the PR,
-+      # but rather the base branch of the PR, which is needed so we don't run untrusted code
-+      - uses: actions/checkout@<VERSION>
-+        with:
-+          path: base
-+          sparse-checkout: ci
-+      - name: Resolving the merge commit
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+        run: |
-+          if mergedSha=$(base/ci/get-merge-commit.sh ${{ github.repository }} ${{ github.event.number }}); then
-+            echo "Checking the merge commit $mergedSha"
-+            echo "mergedSha=$mergedSha" >> "$GITHUB_ENV"
-+          else
-+            # Skipping so that no notifications are sent
-+            echo "Skipping the rest..."
-+          fi
-+          rm -rf base
-+      - uses: actions/checkout@<VERSION>
-+        # Add this to _all_ subsequent steps to skip them
-+        if: env.mergedSha
-+        with:
-+          ref: ${{ env.mergedSha }}
-+      - ...
-+```
-diff --git a/ci/get-merge-commit.sh b/ci/get-merge-commit.sh
-index 75fc7fcbe60f..c62bb56dd993 100755
---- a/ci/get-merge-commit.sh
-+++ b/ci/get-merge-commit.sh
-@@ -1,6 +1,5 @@
- #!/usr/bin/env bash
--# This checks for mergeability of a pull request as recommended in
--# https://docs.github.com/en/rest/guides/using-the-rest-api-to-interact-with-your-git-database?apiVersion=2022-11-28#checking-mergeability-of-pull-requests
-+# See ./README.md for docs
- 
- set -euo pipefail
- 
-@@ -31,14 +30,14 @@ while true; do
-     state=$(jq -r .state <<< "$prInfo")
-     if [[ "$state" != open ]]; then
-         log "PR is not open anymore"
--        exit 2
-+        exit 1
-     fi
- 
-     mergeable=$(jq -r .mergeable <<< "$prInfo")
-     if [[ "$mergeable" == "null" ]]; then
-         if (( retryCount == 0 )); then
-             log "Not retrying anymore. It's likely that GitHub is having internal issues: check https://www.githubstatus.com/"
--            exit 1
-+            exit 3
-         else
-             (( retryCount -= 1 )) || true
- 
-@@ -59,5 +58,5 @@ if [[ "$mergeable" == "true" ]]; then
-     jq -r .merge_commit_sha <<< "$prInfo"
- else
-     log "The PR has a merge conflict"
--    exit 1
-+    exit 2
- fi
++  meta = {
++    homepage = "https://github.com/goharbor/harbor-cli";
++    description = "Command-line tool facilitates seamless interaction with the Harbor container registry";
++    changelog = "https://github.com/goharbor/harbor-cli/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ aaronjheng ];
++    mainProgram = "harbor";
++  };
++}

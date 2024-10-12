@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] faiss: restore `passthru` attributes
-Date: Sat, 12 Oct 2024 15:09:15 +0000
-Message-ID: <348104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] faiss: restore `passthru` attributes
+Date: Sat, 12 Oct 2024 15:09:16 +0000
+Message-ID: <348104.patch.adcc088cb97a@nixpkgs.nixlore.dev>
+In-Reply-To: <348104@nixpkgs.nixlore.dev>
+References: <348104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348104/commits/adcc088cb97aa88ecd14e57c5e657c2d11a8820f
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,37 +19,22 @@ Without the change the `python3Packages.faiss.passthru` are broken:
       cudaPackages = «error: attribute 'cudaPackages' missing»;
       cudaSupport = «error: attribute 'cudaSupport' missing»;
       pythonSupport = «error: attribute 'pythonSupport' missing»;
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/science/math/faiss/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348104
-base-commit: e4c2f26e9d35fb8b434df82c7221e062ab451b32
+diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
+index 689349fb05ac..750735ba6786 100644
+--- a/pkgs/development/libraries/science/math/faiss/default.nix
++++ b/pkgs/development/libraries/science/math/faiss/default.nix
+@@ -105,6 +105,10 @@ stdenv.mkDerivation {
+     cp faiss/python/dist/*.whl "$dist/"
+   '';
+ 
++  passthru = {
++    inherit cudaSupport cudaPackages pythonSupport;
++  };
++
+   meta = {
+     description = "Library for efficient similarity search and clustering of dense vectors by Facebook Research";
+     mainProgram = "demo_ivfpq_indexing";

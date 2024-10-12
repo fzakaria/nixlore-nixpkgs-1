@@ -1,32 +1,29 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "bastaynav" <bastaynav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: gfn-electron
-Date: Sat, 12 Oct 2024 17:51:44 +0000
-Message-ID: <348122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-kvantum: unstable-2022-07-04 -> 0-unstable-2024-10-10
+Date: Sat, 12 Oct 2024 18:07:16 +0000
+Message-ID: <348071.rc1797745417@nixpkgs.nixlore.dev>
+In-Reply-To: <348071.patch.8248bb94fa63@nixpkgs.nixlore.dev>
+References: <348071@nixpkgs.nixlore.dev> <348071.patch.8248bb94fa63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348122
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348071#discussion_r1797745417
+X-GitHub-Login: bastaynav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/data/themes/catppuccin-kvantum/default.nix b/pkgs/data/themes/catppuccin-kvantum/default.nix
+> @@ -2,37 +2,40 @@
+> [...]
+>        mkdir -p $out/share/Kvantum
+> -      cp -a src/Catppuccin-${variant}-${accent} $out/share/Kvantum
+> +      cp -a themes/catppuccin-${variant}-${accent} $out/share/Kvantum
+>        runHook postInstall
+>      '';
+>  
+> -    meta = with lib; {
+> +  passthru.updateScript = unstableGitUpdater { };
 
-GeForce NOW client using electron
-
-**Metadata**
-
-* homepage URL: https://github.com/hmlendea/gfn-electron
-* source URL: https://github.com/hmlendea/gfn-electron
-* license: gpl3
-* platforms: unix
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/348122
+```suggestion
+    passthru.updateScript = unstableGitUpdater { };
+```

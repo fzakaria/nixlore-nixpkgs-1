@@ -1,19 +1,15 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/victoriametrics: add storageLocation setting
-Date: Sat, 12 Oct 2024 21:42:57 +0000
-Message-ID: <347597.c2408707752@nixpkgs.nixlore.dev>
-In-Reply-To: <347597@nixpkgs.nixlore.dev>
-References: <347597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git: fix darwin to linux cross-compilation
+Date: Sat, 12 Oct 2024 22:03:20 +0000
+Message-ID: <348010.c2408712105@nixpkgs.nixlore.dev>
+In-Reply-To: <348010@nixpkgs.nixlore.dev>
+References: <348010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347597#issuecomment-2408707752
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348010#issuecomment-2408712105
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if i understand StateDirectory correctly its name just defines what name it should have in `/var/lib`. 
-I think we need to set ReadWritePath in case we want to select a non default storageLocation.
-
-As you said that you are trying to use VM in an impermanence setup and want to move it, have you tested that out? 
-I  suggest that we verify that the option does actually work instead of adding it (untested?) for possible future use, as others might fall into deep rabbit holes when trying to use that option.
+I guess the question is whether that’s intended as a public API or not. If it is, then I agree that we should consider simply having encodings of the relevant strings in `stdenv`, that could be used by the deterministic `uname` thing as well as by derivations like this. Anyway, going to merge this for now, but it would be great to follow up with the Git maintainers. Thanks!

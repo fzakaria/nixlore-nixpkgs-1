@@ -1,18 +1,32 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alcom: init at 1.8.1
-Date: Sat, 12 Oct 2024 17:49:21 +0000
-Message-ID: <348118.c2408641523@nixpkgs.nixlore.dev>
-In-Reply-To: <348118@nixpkgs.nixlore.dev>
-References: <348118@nixpkgs.nixlore.dev>
+Subject: Package request: gfn-electron
+Date: Sat, 12 Oct 2024 17:51:44 +0000
+Message-ID: <348122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348118#issuecomment-2408641523
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348122
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, thanks for the PR!
+**Project description**
 
-Seems to work as expected with a few minor visual bugs but those might very well be some Wayland moments.
-![image](https://github.com/user-attachments/assets/245c72cd-33d9-45f4-bdb7-0d8ff8487ec7)
+GeForce NOW client using electron
+
+**Metadata**
+
+* homepage URL: https://github.com/hmlendea/gfn-electron
+* source URL: https://github.com/hmlendea/gfn-electron
+* license: gpl3
+* platforms: unix
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/348122

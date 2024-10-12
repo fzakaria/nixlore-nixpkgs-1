@@ -1,47 +1,59 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] local-ai: 2.21.1 -> 2.22.0
-Date: Sat, 12 Oct 2024 21:32:29 +0000
-Message-ID: <348154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] local-ai: 2.21.1 -> 2.22.0
+Date: Sat, 12 Oct 2024 21:32:30 +0000
+Message-ID: <348154.patch.afadf9510376@nixpkgs.nixlore.dev>
+In-Reply-To: <348154@nixpkgs.nixlore.dev>
+References: <348154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348154/commits/afadf951037609bea76a2fd854a070cf9725e615
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update package local-ai to latest version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lo/local-ai/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348154
-base-commit: b1ea4a36d6f1bb62734bce3483994df69910e6d9
+diff --git a/pkgs/by-name/lo/local-ai/package.nix b/pkgs/by-name/lo/local-ai/package.nix
+index c423a0d8c74f..766720dfd65b 100644
+--- a/pkgs/by-name/lo/local-ai/package.nix
++++ b/pkgs/by-name/lo/local-ai/package.nix
+@@ -147,8 +147,8 @@ let
+         src = fetchFromGitHub {
+           owner = "ggerganov";
+           repo = "llama.cpp";
+-          rev = "70392f1f81470607ba3afef04aa56c9f65587664";
+-          hash = "sha256-PgdH3Q4lM45a7aLeN/19i0Ld4NuTfzh/caYOSdooFao=";
++          rev = "96776405a17034dcfd53d3ddf5d142d34bdbb657";
++          hash = "sha256-V5Z+8cpllhDR0s4InoXyEU59a/qo2b5Xj8oeZd0rtGk=";
+           fetchSubmodules = true;
+         };
+         postPatch =
+@@ -299,8 +299,8 @@ let
+     src = fetchFromGitHub {
+       owner = "ggerganov";
+       repo = "whisper.cpp";
+-      rev = "0d2e2aed80109e8696791083bde3b58e190b7812";
+-      hash = "sha256-HE9FLwLGVCggEF7VjWtdNhNnhe7c1RQp30spEIkK4TI=";
++      rev = "fdbfb460ed546452a5d53611bba66d10d842e719";
++      hash = "sha256-ZLSVPQUw1sp7sETk2w38qKq8ut7XNGuof2TUvFzjdPk=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -431,12 +431,12 @@ let
+       stdenv;
+ 
+   pname = "local-ai";
+-  version = "2.21.1";
++  version = "2.22.0";
+   src = fetchFromGitHub {
+     owner = "go-skynet";
+     repo = "LocalAI";
+     rev = "v${version}";
+-    hash = "sha256-UlXBg/FKv/GNz2PCEVvzhILNdyQvTfkw157sNpunf2I=";
++    hash = "sha256-EwBgw0WXnK3E3ZyA1+Xk/o7Te7OCJWi7njefA4PDUJ0=";
+   };
+ 
+   prepare-sources =

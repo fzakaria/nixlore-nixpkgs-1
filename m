@@ -1,15 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinygo: 0.32.0 -> 0.33.0
-Date: Sat, 12 Oct 2024 12:10:06 +0000
-Message-ID: <341170.c2408541297@nixpkgs.nixlore.dev>
-In-Reply-To: <341170@nixpkgs.nixlore.dev>
-References: <341170@nixpkgs.nixlore.dev>
+Subject: Re: zoom quits immediately with `INTERPRETER PANIC - Unable to load font`
+Date: Sat, 12 Oct 2024 14:15:51 +0000
+Message-ID: <341200.c2408580060@nixpkgs.nixlore.dev>
+In-Reply-To: <341200@nixpkgs.nixlore.dev>
+References: <341200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341170#issuecomment-2408541297
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341200#issuecomment-2408580060
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would just leave it as it is in this case. I would expect that the attribute name without any version is always the latest. This will soon be the case for `buildGoModule` on master as well, as it is already the on staging. By pinning it to `buildGo123Module` we might forget about it when go 1.24 comes out.
+I have seen messages like `Unable to load font -*-helvetica-medium-r-*-*-14-*-*-*-*-*-*-*` in other apps too, now that I am using KDE Wayland.

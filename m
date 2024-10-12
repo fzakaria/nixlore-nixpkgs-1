@@ -1,47 +1,68 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.hypothesis-auto: relax dependencies
-Date: Sat, 12 Oct 2024 09:38:33 +0000
-Message-ID: <348060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.hypothesis-auto: relax dependencies
+Date: Sat, 12 Oct 2024 09:38:34 +0000
+Message-ID: <348060.patch.d9984214d81e@nixpkgs.nixlore.dev>
+In-Reply-To: <348060@nixpkgs.nixlore.dev>
+References: <348060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348060/commits/d9984214d81e7b535f2240147d1f41404c2b5c75
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix build (https://hydra.nixos.org/build/272128430)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/hypothesis-auto/default.nix   | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348060
-base-commit: 60158f917b16c134f73a59b5afe64474cda7e381
+diff --git a/pkgs/development/python-modules/hypothesis-auto/default.nix b/pkgs/development/python-modules/hypothesis-auto/default.nix
+index eca2ca101457..7dcaf5cd0578 100644
+--- a/pkgs/development/python-modules/hypothesis-auto/default.nix
++++ b/pkgs/development/python-modules/hypothesis-auto/default.nix
+@@ -5,7 +5,6 @@
+   hypothesis,
+   poetry-core,
+   pydantic,
+-  pytest,
+   pytestCheckHook,
+   pythonOlder,
+ }:
+@@ -13,7 +12,7 @@
+ buildPythonPackage rec {
+   pname = "hypothesis-auto";
+   version = "1.1.5";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -23,12 +22,16 @@ buildPythonPackage rec {
+     hash = "sha256-U0vcOB9jXmUV5v2IwybVu2arY1FpPnKkP7m2kbD1kRw=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  pythonRelaxDeps = [
++    "hypothesis"
++    "pydantic"
++  ];
+ 
+-  propagatedBuildInputs = [
+-    pydantic
++  build-system = [ poetry-core ];
++
++  dependencies = [
+     hypothesis
+-    pytest
++    pydantic
+   ];
+ 
+   pythonImportsCheck = [ "hypothesis_auto" ];
+@@ -38,6 +41,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Enables fully automatic tests for type annotated functions";
+     homepage = "https://github.com/timothycrosley/hypothesis-auto/";
++    changelog = "https://github.com/timothycrosley/hypothesis-auto/blob/master/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = [ ];
+   };

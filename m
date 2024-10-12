@@ -1,28 +1,21 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] time: Fix implicit function declaration
-Date: Sat, 12 Oct 2024 22:32:19 +0000
-Message-ID: <348159.c2408718416@nixpkgs.nixlore.dev>
-In-Reply-To: <348159@nixpkgs.nixlore.dev>
-References: <348159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cmp-nixpkgs-maintainers: init at 2024-10-12
+Date: Sat, 12 Oct 2024 22:33:16 +0000
+Message-ID: <348096.r2364656298@nixpkgs.nixlore.dev>
+In-Reply-To: <348096@nixpkgs.nixlore.dev>
+References: <348096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348159#issuecomment-2408718416
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348096#pullrequestreview-2364656298
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+For me, it always results in this error, but I guess this is not something that should be fixed inside nixpkgs
 
-Command: `nixpkgs-review pr 348159`
+![image](https://github.com/user-attachments/assets/46edf433-a542-486c-833b-c1d02d9e877d)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- retdec
-- time
-- xfstests
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

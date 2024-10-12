@@ -1,27 +1,30 @@
-From: "max-niederman" <max-niederman@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wolfram: rename from mathematica for version >= 14.1.0
-Date: Sat, 12 Oct 2024 21:37:44 +0000
-Message-ID: <347648.rc1797780358@nixpkgs.nixlore.dev>
-In-Reply-To: <347648.rc1796204079@nixpkgs.nixlore.dev>
-References: <347648@nixpkgs.nixlore.dev> <347648.rc1796204079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atticd: init module
+Date: Sat, 12 Oct 2024 21:37:51 +0000
+Message-ID: <347749.rc1797780366@nixpkgs.nixlore.dev>
+In-Reply-To: <347749.patch.8d4f3f2b3e9e@nixpkgs.nixlore.dev>
+References: <347749@nixpkgs.nixlore.dev> <347749.patch.8d4f3f2b3e9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347648#discussion_r1797780358
-X-GitHub-Login: max-niederman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347749#discussion_r1797780366
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -36183,17 +36183,37 @@ with pkgs;
+> diff --git a/nixos/modules/services/networking/atticd.nix b/nixos/modules/services/networking/atticd.nix
+> @@ -0,0 +1,241 @@
 > [...]
-> +    cudaSupport = true;
-> +  };
 > +
-> +  mathematica-webdoc-cuda = callPackage ../applications/science/math/wolfram {
-> +    version = "14.0.0";
-> +    webdoc = true;
-> +    cudaSupport = true;
-> +  };
+> +        systemd.services.atticd = {
+> +          wantedBy = [ "multi-user.target" ];
+> +          after =
+> +            [ "network.target" ]
+> +            ++ lib.optionals hasLocalPostgresDB [
+> +              "postgresql.service"
+> +              "nss-lookup.target"
 
-I'm in favor of an alias with a warning here, because at least in the near future "Mathematica" is still going to be the more recognizable name, and it seems undesirable for people to accidentally install the old version because they weren't aware of the rebrand.
+i know that upstream sets the same, but i dont really see why we need nss just in case we use a local postgres but no remote database.
+Isnt nss-lookup.target making sure we can resolve hostnames? if i remember that correctly i think it make sense to run always after nss-lookup.target (or on any non sqlite setup) and not just when we are using a local postgres.
+
+But also for connecting to s3 storage nss-lookup might be useful

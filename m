@@ -1,19 +1,19 @@
 From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.10.08.08.02.stable_01 -> 0.2024.10.08.08.02.stable_02
-Date: Sat, 12 Oct 2024 17:21:42 +0000
-Message-ID: <348065.c2408632859@nixpkgs.nixlore.dev>
-In-Reply-To: <348065@nixpkgs.nixlore.dev>
-References: <348065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] koboldcpp: 1.75.2 -> 1.76, add `meta.homepage`
+Date: Sat, 12 Oct 2024 17:21:46 +0000
+Message-ID: <348063.c2408632877@nixpkgs.nixlore.dev>
+In-Reply-To: <348063@nixpkgs.nixlore.dev>
+References: <348063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348065#issuecomment-2408632859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348063#issuecomment-2408632877
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 348065` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 348063` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- warp-terminal
+- koboldcpp

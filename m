@@ -1,17 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OWNERS: make the LLVM team own all of LLVM
-Date: Sat, 12 Oct 2024 00:02:46 +0000
-Message-ID: <347961.r2363682782@nixpkgs.nixlore.dev>
-In-Reply-To: <347961@nixpkgs.nixlore.dev>
-References: <347961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] legcord: init at 1.0.1, armcord: remove, add throw with migration details
+Date: Sat, 12 Oct 2024 00:11:34 +0000
+Message-ID: <347988.c2408256485@nixpkgs.nixlore.dev>
+In-Reply-To: <347988@nixpkgs.nixlore.dev>
+References: <347988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347961#pullrequestreview-2363682782
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347988#issuecomment-2408256485
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Not quite sure what’s going on there (source vs. binary package difference?).
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+I must have had something cached locally when I tested, thanks for the catch on this. Not knowing what else we will encounter between a source build on 24.05 vs on master, I am going to just revert to the deb-based packaging that we were doing with armcord/legcord already on 24.05 and let it be retired when 24.05 goes out of support.

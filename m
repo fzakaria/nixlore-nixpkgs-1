@@ -1,65 +1,109 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/58] discord: fix parsing versions in updateScripts
-Date: Sat, 12 Oct 2024 17:25:12 +0000
-Message-ID: <348119.patch.8429191e15d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/58] discord: update all discord packages
+Date: Sat, 12 Oct 2024 17:25:13 +0000
+Message-ID: <348119.patch.a28c6821ea90@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/8429191e15d336fb3ea4dc219cde3b574aa51438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/a28c6821ea9039556a17929453632672cc3193ab
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discord changed their download URLs and the new code is now more lenient
-regarding the actual download URL, as all we care about is the version
-in the URL path.
-
-Example:
-https://ptb.dl2.discordapp.net/apps/linux/0.0.110/discord-ptb-0.0.110.tar.gz
-                                          ^-----^
-                                     This is what we need
-
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- .../networking/instant-messengers/discord/darwin.nix       | 7 ++-----
- .../networking/instant-messengers/discord/linux.nix        | 7 ++-----
- 2 files changed, 4 insertions(+), 10 deletions(-)
+ .../instant-messengers/discord/default.nix    | 50 +++++++++----------
+ 1 file changed, 25 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-index aff995a1cee4..06957341a3bb 100644
---- a/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-@@ -54,11 +54,8 @@ stdenv.mkDerivation {
-       #!nix-shell -i bash -p curl gnugrep common-updater-scripts
-       set -x
-       set -eou pipefail;
--      url=$(curl -sI "https://discordapp.com/api/download/${
--        builtins.replaceStrings [ "discord-" "discord" ] [ "" "stable" ] pname
--      }?platform=osx&format=dmg" | grep -oP 'location: \K\S+')
--      version=''${url##https://dl*.discordapp.net/apps/osx/}
--      version=''${version%%/*.dmg}
-+      url=$(curl -sI -o /dev/null -w '%header{location}' "https://discord.com/api/download/${branch}?platform=osx&format=dmg")
-+      version=$(echo $url | grep -oP '/\K(\d+\.){2}\d+')
-       update-source-version ${lib.optionalString (!stdenv.buildPlatform.isDarwin) "pkgsCross.aarch64-darwin."}${pname} "$version" --file=./pkgs/applications/networking/instant-messengers/discord/default.nix --version-key=${branch}
-     '';
-   };
-diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-index e0375ecf7b89..3c67d578013b 100644
---- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-@@ -151,11 +151,8 @@ stdenv.mkDerivation rec {
-       #!/usr/bin/env nix-shell
-       #!nix-shell -i bash -p curl gnugrep common-updater-scripts
-       set -eou pipefail;
--      url=$(curl -sI "https://discordapp.com/api/download/${
--        builtins.replaceStrings [ "discord-" "discord" ] [ "" "stable" ] pname
--      }?platform=linux&format=tar.gz" | grep -oP 'location: \K\S+')
--      version=''${url##https://dl*.discordapp.net/apps/linux/}
--      version=''${version%%/*.tar.gz}
-+      url=$(curl -sI -o /dev/null -w '%header{location}' "https://discord.com/api/download/${branch}?platform=linux&format=tar.gz")
-+      version=$(echo $url | grep -oP '/\K(\d+\.){2}\d+')
-       update-source-version ${pname} "$version" --file=./pkgs/applications/networking/instant-messengers/discord/default.nix --version-key=${branch}
-     '';
-   };
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 500b0a28f18e..8c5410ce8328 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -2,52 +2,52 @@
+ let
+   versions =
+     if stdenv.hostPlatform.isLinux then {
+-      stable = "0.0.70";
+-      ptb = "0.0.105";
+-      canary = "0.0.492";
+-      development = "0.0.28";
++      stable = "0.0.71";
++      ptb = "0.0.110";
++      canary = "0.0.502";
++      development = "0.0.30";
+     } else {
+-      stable = "0.0.318";
+-      ptb = "0.0.133";
+-      canary = "0.0.591";
+-      development = "0.0.49";
++      stable = "0.0.322";
++      ptb = "0.0.140";
++      canary = "0.0.611";
++      development = "0.0.53";
+     };
+   version = versions.${branch};
+   srcs = rec {
+     x86_64-linux = {
+       stable = fetchurl {
+-        url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
+-        hash = "sha256-Ujlewrhbqal97hCG6+Iu+OqntWZJ/oY6ZHeL+HmoU38=";
++        url = "https://stable.dl2.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
++        hash = "sha256-PMcavgUhL8c1YFaWsooZObDa7APMqCD1IaysED5fWac=";
+       };
+       ptb = fetchurl {
+-        url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+-        hash = "sha256-u/4wWssZxKlHrRW/Vd9pqUfqN2VQGYv1SDktpRsOayM=";
++        url = "https://ptb.dl2.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
++        hash = "sha256-NV/0YKn1rG54Zkc9qAmpeb+4YbKjxhjTCdPOd84Lcc8=";
+       };
+       canary = fetchurl {
+-        url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+-        hash = "sha256-NjcNgKYm1Twm8nN3sFlZCG/3x5fcSmX7X2On7CeZm0M=";
++        url = "https://canary.dl2.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
++        hash = "sha256-2DE7p3eT/mVGC+ejnTcTEhF7sEWyhfUfzj0gYTh+6Dw=";
+       };
+       development = fetchurl {
+-        url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
+-        hash = "sha256-326KAuqt3VQSgyJAdsdc7YgrdF3vCVoJoKUCVC2UdaU=";
++        url = "https://development.dl2.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
++        hash = "sha256-HxMJQd5fM1VNfrBey4SbnnBkFQYZgbxg4YTy6FIC9Ps=";
+       };
+     };
+     x86_64-darwin = {
+       stable = fetchurl {
+-        url = "https://dl.discordapp.net/apps/osx/${version}/Discord.dmg";
+-        hash = "sha256-Ot6IM6EAg4MQPp0JqvUOZNAor6Nr6luc6pGY+722GMo=";
++        url = "https://stable.dl2.discordapp.net/apps/osx/${version}/Discord.dmg";
++        hash = "sha256-RLAdcCcRrUtDSdaj/RdVLJGvufpIjZoMAKxp0Jyu17A=";
+       };
+       ptb = fetchurl {
+-        url = "https://dl-ptb.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
+-        hash = "sha256-FFp6CRgD/kpCVxJ4+es0DaOGaW5v2Aa+lzJdG2Zu8eY=";
++        url = "https://ptb.dl2.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
++        hash = "sha256-VGhvykujfzI7jwXE+lHTzqT0t08GaON6gCuf13po7wY=";
+       };
+       canary = fetchurl {
+-        url = "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
+-        hash = "sha256-TIXe8cy6feME0900R5aWyItZfUrUA8zXo0pqwQ79yAM=";
++        url = "https://canary.dl2.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
++        hash = "sha256-QC8RANqoyMAGKjTF0NNhz7wMt65D5LI1xYtd++dHXC4=";
+       };
+       development = fetchurl {
+-        url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
+-        hash = "sha256-kfHnS1NHuPD7UR7XvMdtY2LPsDRJVQHk7/Nm+cR/KGc=";
++        url = "https://development.dl2.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
++        hash = "sha256-DhY8s7Mhzos0ygB/WuoE07WK6hoIh/FcETeIsffw+e0=";
+       };
+     };
+     aarch64-darwin = x86_64-darwin;
+@@ -78,7 +78,7 @@ let
+           meta = meta // { mainProgram = value.binaryName; };
+         }))
+       {
+-        stable = rec {
++        stable = {
+           pname = "discord";
+           binaryName = "Discord";
+           desktopName = "Discord";

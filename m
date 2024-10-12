@@ -1,17 +1,33 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/pam: Check against absolute module paths
-Date: Fri, 11 Oct 2024 23:44:20 +0000
-Message-ID: <347945.r2363676823@nixpkgs.nixlore.dev>
-In-Reply-To: <347945@nixpkgs.nixlore.dev>
-References: <347945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyfaidx: 0.8.1.2 -> 0.8.1.3
+Date: Sat, 12 Oct 2024 00:00:06 +0000
+Message-ID: <347866.c2408250055@nixpkgs.nixlore.dev>
+In-Reply-To: <347866@nixpkgs.nixlore.dev>
+References: <347866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347945#pullrequestreview-2363676823
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347866#issuecomment-2408250055
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Majiir <Majiir@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 347866`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.cnvkit
+- python311Packages.cnvkit.dist
+- python311Packages.pyfaidx
+- python311Packages.pyfaidx.dist
+- python312Packages.cnvkit
+- python312Packages.cnvkit.dist
+- python312Packages.pyfaidx
+- python312Packages.pyfaidx.dist

@@ -1,43 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/58] python312Packages.pylint-django: refactor
-Date: Sat, 12 Oct 2024 17:24:22 +0000
-Message-ID: <348119.patch.82d62826d10f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/58] release-lib: add exception to build olm on hydra
+Date: Sat, 12 Oct 2024 17:24:23 +0000
+Message-ID: <348119.patch.c74fe2f1abc4@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/82d62826d10f051073c7460246b74f8f36c3df8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/c74fe2f1abc45de96d6beb6a1c33d21584b8aca0
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylint-django/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Olm was marked as vulnerable in e4767b47.
 
-diff --git a/pkgs/development/python-modules/pylint-django/default.nix b/pkgs/development/python-modules/pylint-django/default.nix
-index 0bac1f4037ce..170fb0af1d60 100644
---- a/pkgs/development/python-modules/pylint-django/default.nix
-+++ b/pkgs/development/python-modules/pylint-django/default.nix
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   version = "2.6.0";
-   pyproject = true;
+The issue, however, is controversial and the practical ability to
+exploit its vulnerabilities has not been demostrated: ultimately the
+users are invited to decide for themselves.
+
+Given that, hydra should still build and distribute the packages
+depending on olm to avoid expensive builds in the event the users
+decide it's acceptable to continue using these packages.
+---
+ pkgs/top-level/release.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 0f5974d83cb8..bf69d13c98f1 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -31,6 +31,11 @@
+ , nixpkgsArgs ? { config = {
+     allowUnfree = false;
+     inHydra = true;
++    # Exceptional unsafe packages that we still build and distribute,
++    # so users choosing to allow don't have to rebuild them every time.
++    permittedInsecurePackages = [
++      "olm-3.2.16" # see PR #347899
++    ];
+   }; }
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "PyCQA";
-@@ -26,9 +26,9 @@ buildPythonPackage rec {
-     hash = "sha256-Rnty8ryKd5PxFFVYcvB8p9VS3qlHCprxR8+/ySY5qC8=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [ pylint-plugin-utils ];
-+  dependencies = [ pylint-plugin-utils ];
- 
-   optional-dependencies = {
-     with_django = [ django ];
+   # This flag, if set to true, will inhibit the use of `mapTestOn`

@@ -1,42 +1,66 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/swraid: enable it by default
-Date: Sat, 12 Oct 2024 19:25:40 +0000
-Message-ID: <348134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/swraid: enable it by default
+Date: Sat, 12 Oct 2024 19:25:41 +0000
+Message-ID: <348134.patch.cbce36b79257@nixpkgs.nixlore.dev>
+In-Reply-To: <348134@nixpkgs.nixlore.dev>
+References: <348134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348134/commits/cbce36b792572cf6bfb04ddf1eb118dcac98fbd9
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is detected automatically now according to https://github.com/NixOS/nixpkgs/pull/343760#issuecomment-2366875162, so enable it by default
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+it is detected automatically now according to https://github.com/NixOS/nixpkgs/pull/343760#issuecomment-2366875162, so enable it by default
 ---
+ nixos/doc/manual/release-notes/rl-2411.section.md | 3 +++
+ nixos/modules/tasks/swraid.nix                    | 7 ++-----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348134
-base-commit: 9643acc6a49fe6adb44d2badded753b9360af559
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index b2930f3b6f29..67818e251b94 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -268,6 +268,9 @@
+   Processes also now run as a dynamically allocated user by default instead of
+   root.
+ 
++- Software raid is enabled by default now, and is controlled by `boot.swraid.enable`.
++  This was previously disabled in 23.11.
++
+ - The `mautrix-signal` module was adapted to incorporate the configuration rearrangement that resulted from the update to the mautrix bridgev2 architecture. Pre-0.7.0 configurations should continue to work.
+   In case you want to update your configuration make sure to check the NixOS manual.
+ 
+diff --git a/nixos/modules/tasks/swraid.nix b/nixos/modules/tasks/swraid.nix
+index ad9b1ab0fa1a..04573747d36f 100644
+--- a/nixos/modules/tasks/swraid.nix
++++ b/nixos/modules/tasks/swraid.nix
+@@ -4,8 +4,6 @@
+ 
+   mdadm_conf = config.environment.etc."mdadm.conf";
+ 
+-  enable_implicitly_for_old_state_versions = lib.versionOlder config.system.stateVersion "23.11";
+-
+   minimum_config_is_set = config_text:
+     (builtins.match ".*(MAILADDR|PROGRAM).*" mdadm_conf.text) != null;
+ 
+@@ -31,7 +29,7 @@ in {
+         should detect it correctly in the standard installation
+         procedure.
+       '';
+-      default = enable_implicitly_for_old_state_versions;
++      default = true;
+       defaultText = "`true` if stateVersion is older than 23.11";
+     };
+ 
+@@ -43,8 +41,7 @@ in {
+   };
+ 
+   config = lib.mkIf cfg.enable {
+-    warnings = lib.mkIf
+-        ( !enable_implicitly_for_old_state_versions && !minimum_config_is_set mdadm_conf)
++    warnings = lib.mkIf (!minimum_config_is_set mdadm_conf)
+         [ "mdadm: Neither MAILADDR nor PROGRAM has been set. This will cause the `mdmon` service to crash." ];
+ 
+     environment.systemPackages = [ pkgs.mdadm ];

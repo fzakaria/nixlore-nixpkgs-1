@@ -1,47 +1,90 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/bees: sync service configuration with upstream
-Date: Sat, 12 Oct 2024 08:43:29 +0000
-Message-ID: <348054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/bees: use the upstream service file
+Date: Sat, 12 Oct 2024 08:43:30 +0000
+Message-ID: <348054.patch.71204983bd21@nixpkgs.nixlore.dev>
+In-Reply-To: <348054@nixpkgs.nixlore.dev>
+References: <348054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348054/commits/71204983bd2194d7bba3753799c2bcaf0c7a97d1
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Several hardening options have been added to the upstream service file since it has last been synchronised. Perhaps most importantly, its mount is not globally visible any more, so that it can't be used for bypassing nosuid and the like.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Instead of duplicating the options from the upstream service file and letting
+them get out of sync, use the file directly and only configure the needed
+overrides. In particular, the upstream improvements include the mounts not
+being globally visible any more, so they can't be used for bypassing nosuid and
+the like, and the custom cleanup script that performed the unmount becomes
+unnecessary.
 ---
+ nixos/modules/services/misc/bees.nix | 51 +++++++++++-----------------
+ 1 file changed, 19 insertions(+), 32 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348054
-base-commit: 1975dcba8ace7f39d9215d910f8fd010f4e1e925
+diff --git a/nixos/modules/services/misc/bees.nix b/nixos/modules/services/misc/bees.nix
+index b16552a8eecd..2815bb035cb7 100644
+--- a/nixos/modules/services/misc/bees.nix
++++ b/nixos/modules/services/misc/bees.nix
+@@ -97,42 +97,29 @@ in
+       '';
+     };
+   };
+-  config = {
++  config = lib.mkIf (cfg.filesystems != { }) {
++    systemd.packages = [ pkgs.bees ];
+     systemd.services = lib.mapAttrs' (
+       name: fs:
+       lib.nameValuePair "beesd@${name}" {
+-        description = "Block-level BTRFS deduplication for %i";
+-        after = [ "sysinit.target" ];
+-
+-        serviceConfig =
+-          let
+-            configOpts = [
+-              fs.spec
+-              "verbosity=${toString fs.verbosity}"
+-              "idxSizeMB=${toString fs.hashTableSizeMB}"
+-              "workDir=${fs.workDir}"
++        overrideStrategy = "asDropin";
++        serviceConfig = {
++          ExecStart =
++            let
++              configOpts = [
++                fs.spec
++                "verbosity=${toString fs.verbosity}"
++                "idxSizeMB=${toString fs.hashTableSizeMB}"
++                "workDir=${fs.workDir}"
++              ];
++              configOptsStr = lib.escapeShellArgs configOpts;
++            in
++            [
++              ""
++              "${pkgs.bees}/bin/bees-service-wrapper run ${configOptsStr} -- --no-timestamps ${lib.escapeShellArgs fs.extraOptions}"
+             ];
+-            configOptsStr = lib.escapeShellArgs configOpts;
+-          in
+-          {
+-            # Values from https://github.com/Zygo/bees/blob/v0.6.5/scripts/beesd@.service.in
+-            ExecStart = "${pkgs.bees}/bin/bees-service-wrapper run ${configOptsStr} -- --no-timestamps ${lib.escapeShellArgs fs.extraOptions}";
+-            ExecStopPost = "${pkgs.bees}/bin/bees-service-wrapper cleanup ${configOptsStr}";
+-            CPUAccounting = true;
+-            CPUSchedulingPolicy = "batch";
+-            CPUWeight = 12;
+-            IOSchedulingClass = "idle";
+-            IOSchedulingPriority = 7;
+-            IOWeight = 10;
+-            KillMode = "control-group";
+-            KillSignal = "SIGTERM";
+-            MemoryAccounting = true;
+-            Nice = 19;
+-            Restart = "on-abnormal";
+-            StartupCPUWeight = 25;
+-            StartupIOWeight = 25;
+-            SyslogIdentifier = "beesd"; # would otherwise be "bees-service-wrapper"
+-          };
++          SyslogIdentifier = "beesd"; # would otherwise be "bees-service-wrapper"
++        };
+         unitConfig.RequiresMountsFor = lib.mkIf (lib.hasPrefix "/" fs.spec) fs.spec;
+         wantedBy = [ "multi-user.target" ];
+       }

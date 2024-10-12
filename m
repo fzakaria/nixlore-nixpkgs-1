@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nextjs-ollama-llm-ui: Failed to write image to cache ... Error: ENOENT: no such file or directory
-Date: Sat, 12 Oct 2024 08:42:55 +0000
-Message-ID: <344316.closed.1728722575@nixpkgs.nixlore.dev>
-In-Reply-To: <344316@nixpkgs.nixlore.dev>
-References: <344316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] discord: various updates
+Date: Sat, 12 Oct 2024 17:13:34 +0000
+Message-ID: <344204.c2408630658@nixpkgs.nixlore.dev>
+In-Reply-To: <344204@nixpkgs.nixlore.dev>
+References: <344204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344316
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344204#issuecomment-2408630658
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by https://github.com/NixOS/nixpkgs/pull/347886

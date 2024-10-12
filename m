@@ -1,76 +1,49 @@
-From: "diniamo" <diniamo53@gmail.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catppuccin-kvantum: unstable-2022-07-04 -> 0-unstable-2024-10-10
-Date: Sat, 12 Oct 2024 10:44:50 +0000
-Message-ID: <348071.patch.8248bb94fa63@nixpkgs.nixlore.dev>
-In-Reply-To: <348071@nixpkgs.nixlore.dev>
-References: <348071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] gzdoom: 4.12.2 -> 4.13.0; zmusic: 1.1.13 -> 1.1.14, add Gliczy as maintainer, reformat
+Date: Sat, 12 Oct 2024 10:49:33 +0000
+Message-ID: <348072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348071/commits/8248bb94fa6335c5f0cd1314380a0f0b133efb3c
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348072
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also removes `with lib;`.
----
- .../themes/catppuccin-kvantum/default.nix     | 27 ++++++++++---------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+`gzdoom` changelog: https://github.com/ZDoom/gzdoom/releases/tag/g4.13.0
 
-diff --git a/pkgs/data/themes/catppuccin-kvantum/default.nix b/pkgs/data/themes/catppuccin-kvantum/default.nix
-index 0588695b5bdf..169ac2147151 100644
---- a/pkgs/data/themes/catppuccin-kvantum/default.nix
-+++ b/pkgs/data/themes/catppuccin-kvantum/default.nix
-@@ -2,37 +2,40 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
--  accent ? "Blue",
--  variant ? "Frappe",
-+  unstableGitUpdater,
-+  accent ? "blue",
-+  variant ? "frappe",
- }: let
-   pname = "catppuccin-kvantum";
- in
--  lib.checkListOfEnum "${pname}: theme accent" ["Blue" "Flamingo" "Green" "Lavender" "Maroon" "Mauve" "Peach" "Pink" "Red" "Rosewater" "Sapphire" "Sky" "Teal" "Yellow"] [accent]
--  lib.checkListOfEnum "${pname}: color variant" ["Latte" "Frappe" "Macchiato" "Mocha"] [variant]
-+  lib.checkListOfEnum "${pname}: theme accent" ["blue" "flamingo" "green" "lavender" "maroon" "mauve" "peach" "pink" "red" "rosewater" "sapphire" "sky" "teal" "yellow"] [accent]
-+  lib.checkListOfEnum "${pname}: color variant" ["latte" "frappe" "macchiato" "mocha"] [variant]
- 
-   stdenvNoCC.mkDerivation {
-     inherit pname;
--    version = "unstable-2022-07-04";
-+    version = "0-unstable-2024-10-10";
- 
-     src = fetchFromGitHub {
-       owner = "catppuccin";
-       repo = "Kvantum";
--      rev = "d1e174c85311de9715aefc1eba4b8efd6b2730fc";
--      sha256 = "sha256-IrHo8pnR3u90bq12m7FEXucUF79+iub3I9vgH5h86Lk=";
-+      rev = "bdaa531318d5756cea5674a750a99134dad0bbbc";
-+      hash = "sha256-O85y8Gg0l+xQP1eQi9GizuKfLEGePZ3wPdBNR+0V4ZQ=";
-     };
- 
-     installPhase = ''
-       runHook preInstall
-       mkdir -p $out/share/Kvantum
--      cp -a src/Catppuccin-${variant}-${accent} $out/share/Kvantum
-+      cp -a themes/catppuccin-${variant}-${accent} $out/share/Kvantum
-       runHook postInstall
-     '';
- 
--    meta = with lib; {
-+    passthru.updateScript = unstableGitUpdater { };
-+
-+    meta = {
-       description = "Soothing pastel theme for Kvantum";
-       homepage = "https://github.com/catppuccin/Kvantum";
--      license = licenses.mit;
--      platforms = platforms.linux;
--      maintainers = with maintainers; [ bastaynav ];
-+      license = lib.licenses.mit;
-+      platforms = lib.platforms.linux;
-+      maintainers = [ lib.maintainers.bastaynav ];
-     };
-   }
+I have adapted the `zmusic` so that it applies to the current code.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348072
+base-commit: 69151ff73d838b6844f085550d3957278cb63446

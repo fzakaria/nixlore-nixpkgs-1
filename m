@@ -1,16 +1,15 @@
-From: "niggowai" <niggowai@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plymouth stopped showing presumable after the systemd 256 update
-Date: Wed, 09 Oct 2024 18:16:36 +0000
-Message-ID: <332812.c2402981686@nixpkgs.nixlore.dev>
-In-Reply-To: <332812@nixpkgs.nixlore.dev>
-References: <332812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 9.0.5 -> 10.0.10
+Date: Sat, 12 Oct 2024 10:52:35 +0000
+Message-ID: <332671.c2408520244@nixpkgs.nixlore.dev>
+In-Reply-To: <332671@nixpkgs.nixlore.dev>
+References: <332671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332812#issuecomment-2402981686
-X-GitHub-Login: niggowai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332671#issuecomment-2408520244
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
-I was quite confused since the system didn't came up after enabling plymouth, but I thought I verified the change with `nixos-rebuild build-vm-with-bootloader`, where the system worked without any problem.
+Closing this in favor of #344818

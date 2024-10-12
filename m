@@ -1,38 +1,81 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/58] lomiri.qqc2-suru-style: 0.20230206 -> 0.20230630
-Date: Sat, 12 Oct 2024 17:24:38 +0000
-Message-ID: <348119.patch.c9eb95a52465@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/58] lomiri.qqc2-suru-style: nixfmt, modernise abit
+Date: Sat, 12 Oct 2024 17:24:39 +0000
+Message-ID: <348119.patch.d0f3e36522ef@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/c9eb95a524652dc8166905a4635d800ea95e1e75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/d0f3e36522ef0c8a39fb5b4a6d1e8b3a425c1634
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../lomiri/qml/qqc2-suru-style/default.nix    | 33 ++++++++++---------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix b/pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix
-index 5717ae35f113..a46199d57072 100644
+index a46199d57072..967485fcf403 100644
 --- a/pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix
 +++ b/pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix
-@@ -9,13 +9,13 @@
+@@ -1,10 +1,11 @@
+-{ stdenv
+-, lib
+-, fetchFromGitLab
+-, gitUpdater
+-, qmake
+-, qtdeclarative
+-, qtquickcontrols2
++{
++  stdenv,
++  lib,
++  fetchFromGitLab,
++  gitUpdater,
++  qmake,
++  qtdeclarative,
++  qtquickcontrols2,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "qqc2-suru-style";
--  version = "0.20230206";
-+  version = "0.20230630";
- 
+@@ -14,16 +15,14 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitLab {
      owner = "ubports";
      repo = "development/core/qqc2-suru-style";
-     rev = finalAttrs.version;
--    hash = "sha256-ZLPuXnhlR1IDhGnprcdWHLnOeS6ZzVkFhQML0iKMjO8=";
-+    hash = "sha256-kAgHsNWwUWxHg26bTMmlq8m9DR4+ob4pl/oUX7516hM=";
+-    rev = finalAttrs.version;
++    rev = "refs/tags/${finalAttrs.version}";
+     hash = "sha256-kAgHsNWwUWxHg26bTMmlq8m9DR4+ob4pl/oUX7516hM=";
    };
  
    # QMake can't find Qt modules from buildInputs
+   strictDeps = false;
+ 
+-  nativeBuildInputs = [
+-    qmake
+-  ];
++  nativeBuildInputs = [ qmake ];
+ 
+   buildInputs = [
+     qtdeclarative
+@@ -34,12 +33,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.updateScript = gitUpdater { };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Suru Style for QtQuick Controls 2";
+     homepage = "https://gitlab.com/ubports/development/core/qqc2-suru-style";
+     changelog = "https://gitlab.com/ubports/development/core/qqc2-suru-style/-/blob/${finalAttrs.version}/ChangeLog";
+-    license = with licenses; [ gpl2Plus lgpl3Only cc-by-sa-30 ];
+-    maintainers = teams.lomiri.members;
+-    platforms = platforms.unix;
++    license = with lib.licenses; [
++      gpl2Plus
++      lgpl3Only
++      cc-by-sa-30
++    ];
++    maintainers = lib.teams.lomiri.members;
++    platforms = lib.platforms.unix;
+   };
+ })

@@ -1,19 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] webkitgtk: refactor top-level to deprecate default ABI version
-Date: Sat, 12 Oct 2024 00:33:46 +0000
-Message-ID: <345611.r2363691334@nixpkgs.nixlore.dev>
+Date: Sat, 12 Oct 2024 00:53:44 +0000
+Message-ID: <345611.c2408276277@nixpkgs.nixlore.dev>
 In-Reply-To: <345611@nixpkgs.nixlore.dev>
 References: <345611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345611#pullrequestreview-2363691334
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345611#issuecomment-2408276277
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Detects the webkitgtk_4_0 as a new package so hasn't reported 0. :c
 
-LGTM conceptually, want to see 0 rebuilds confirmed.
-
-Reviewed-by: K900 <K900@users.noreply.github.com>
+Labelled as 1 rebuild on previous evals

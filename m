@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pacjo" <pacjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.azure-mgmt-billing: 6.0.0 -> 7.0.0
-Date: Sat, 12 Oct 2024 06:55:09 +0000
-Message-ID: <341342.c2408425997@nixpkgs.nixlore.dev>
-In-Reply-To: <341342@nixpkgs.nixlore.dev>
-References: <341342@nixpkgs.nixlore.dev>
+Subject: Re: zoom quits immediately with `INTERPRETER PANIC - Unable to load font`
+Date: Sat, 12 Oct 2024 08:17:44 +0000
+Message-ID: <341200.c2408453942@nixpkgs.nixlore.dev>
+In-Reply-To: <341200@nixpkgs.nixlore.dev>
+References: <341200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341342#issuecomment-2408425997
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341200#issuecomment-2408453942
+X-GitHub-Login: pacjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341342` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- azure-cli
-- azure-cli.dist
-- python311Packages.azure-mgmt-billing
-- python311Packages.azure-mgmt-billing.dist
-- python312Packages.azure-mgmt-billing
-- python312Packages.azure-mgmt-billing.dist
+I know, thanks. I specifically want to get zoom the zmachine, not zoom the source of endless suffering in online meetings.

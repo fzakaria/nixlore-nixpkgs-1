@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] python312Packages.mypy-boto3-guardduty: 1.35.22 -> 1.35.39
-Date: Sat, 12 Oct 2024 14:55:17 +0000
-Message-ID: <348102.patch.7fc568cd2fdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] python312Packages.mypy-boto3-iotfleetwise: 1.35.0 -> 1.35.38
+Date: Sat, 12 Oct 2024 14:55:18 +0000
+Message-ID: <348102.patch.e9cea4262d65@nixpkgs.nixlore.dev>
 In-Reply-To: <348102@nixpkgs.nixlore.dev>
 References: <348102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348102/commits/7fc568cd2fdf3cbfba0b7ff549dae5bf93a767e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348102/commits/e9cea4262d656576db5d81a6078a76d558d9a09c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index feb3e78eccae..323a354e96f8 100644
+index 323a354e96f8..8cacfeefbd99 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -594,8 +594,8 @@ rec {
-       "sha256-U0sYInE/1XsjwQCxmcYLVvmEQf4R6drtdSqTr0b+3OM=";
+@@ -674,8 +674,8 @@ rec {
+       "sha256-Hse02blZttIxqJovJ3h6yCEi+jN3e+pfznIXjBAid1k=";
  
-   mypy-boto3-guardduty =
--    buildMypyBoto3Package "guardduty" "1.35.22"
--      "sha256-+Ro4QM8DwrDlbroFb6YV6fZGYPieHB0B5+EgdNrnIzQ=";
-+    buildMypyBoto3Package "guardduty" "1.35.39"
-+      "sha256-6+k3i6IdCsHW8xTy/AG2JcfDqpGGj67JSihC6OPjXYE=";
+   mypy-boto3-iotfleetwise =
+-    buildMypyBoto3Package "iotfleetwise" "1.35.0"
+-      "sha256-VQCFJX2wZYKWey8yxEBoAK29uDxb/xn5+EuZH739DV8=";
++    buildMypyBoto3Package "iotfleetwise" "1.35.38"
++      "sha256-vkQmyoPMcf2ZBnJ1TJba2uNJL3GaVVZI9h3R75C3uR8=";
  
-   mypy-boto3-health =
-     buildMypyBoto3Package "health" "1.35.0"
+   mypy-boto3-iotsecuretunneling =
+     buildMypyBoto3Package "iotsecuretunneling" "1.35.0"

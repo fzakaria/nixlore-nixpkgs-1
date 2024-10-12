@@ -1,33 +1,33 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aocl-utils: apply nixfmt
-Date: Sat, 12 Oct 2024 09:32:02 +0000
-Message-ID: <348059.patch.ed49a126f155@nixpkgs.nixlore.dev>
-In-Reply-To: <348059@nixpkgs.nixlore.dev>
-References: <348059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.tableauserverclient: 0.31 -> 0.33
+Date: Sat, 12 Oct 2024 09:36:43 +0000
+Message-ID: <348056.c2408477079@nixpkgs.nixlore.dev>
+In-Reply-To: <348056@nixpkgs.nixlore.dev>
+References: <348056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348059/commits/ed49a126f1551dc3d64e24f0a3d17e32a90f3da2
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348056#issuecomment-2408477079
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ao/aocl-utils/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 348056` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ao/aocl-utils/package.nix b/pkgs/by-name/ao/aocl-utils/package.nix
-index 6bb0dc69601a..1dc44ad7c08c 100644
---- a/pkgs/by-name/ao/aocl-utils/package.nix
-+++ b/pkgs/by-name/ao/aocl-utils/package.nix
-@@ -1,4 +1,9 @@
--{ lib, stdenv, fetchFromGitHub, cmake } :
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "aocl-utils";
+  4 packages marked as broken and skipped:
+
+- python311Packages.tabcmd
+- python311Packages.tabcmd.dist
+- python312Packages.tabcmd
+- python312Packages.tabcmd.dist
+
+  8 packages built:
+
+- python311Packages.connexion
+- python311Packages.connexion.dist
+- python311Packages.tableauserverclient
+- python311Packages.tableauserverclient.dist
+- python312Packages.connexion
+- python312Packages.connexion.dist
+- python312Packages.tableauserverclient
+- python312Packages.tableauserverclient.dist

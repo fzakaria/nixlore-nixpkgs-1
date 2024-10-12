@@ -1,15 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] grafanaPlugins.marcusolsson-dynamictext-panel: init at 5.4.0
-Date: Sat, 12 Oct 2024 13:21:37 +0000
-Message-ID: <347709.merged.1728739297@nixpkgs.nixlore.dev>
-In-Reply-To: <347709@nixpkgs.nixlore.dev>
-References: <347709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-cbindgen: fix test failures due to env vars
+Date: Sat, 12 Oct 2024 14:07:43 +0000
+Message-ID: <348031.rc1797707573@nixpkgs.nixlore.dev>
+In-Reply-To: <348031.rc1797634014@nixpkgs.nixlore.dev>
+References: <348031@nixpkgs.nixlore.dev> <348031.rc1797634014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347709
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348031#discussion_r1797707573
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as d735c5b9f2e2b1a9ec0aa72b3843088c5ed67916.
+> diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
+> @@ -23,6 +24,16 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch2 {
+> +      # open PR: https://github.com/mozilla/cbindgen/pull/1010
+> +      # see also: https://github.com/NixOS/nixpkgs/pull/298108
+> +      name = "1010-fix-test-failures-due-to-CARGO_BUILD_TARGET";
+> +      url = "https://patch-diff.githubusercontent.com/raw/mozilla/cbindgen/pull/1010.patch";
+
+ https://github.com/mozilla/cbindgen/pull/1010.patch will change when the PR is updated, thus creating hash mismatch and breaking the package.

@@ -1,77 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/58] python312Packages.jalali-core: init at 1.0.0
-Date: Sat, 12 Oct 2024 17:24:51 +0000
-Message-ID: <348119.patch.fb728983d04a@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/58] python312Packages.jdatetime: refactor
+Date: Sat, 12 Oct 2024 17:24:52 +0000
+Message-ID: <348119.patch.0009d05da19d@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/fb728983d04ac1c7e0bfbbfe1ccb0b7c55e7e9c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/0009d05da19dcac00e7ecc1eedaaed0fb1113d5b
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to convert Gregorian to Jalali and inverse dates
-
-https://pypi.org/project/jalali-core/
 ---
- .../python-modules/jalali-core/default.nix    | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/jalali-core/default.nix
+ .../development/python-modules/jdatetime/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jalali-core/default.nix b/pkgs/development/python-modules/jalali-core/default.nix
-new file mode 100644
-index 000000000000..69c613d0417c
---- /dev/null
-+++ b/pkgs/development/python-modules/jalali-core/default.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  pythonOlder,
+diff --git a/pkgs/development/python-modules/jdatetime/default.nix b/pkgs/development/python-modules/jdatetime/default.nix
+index 553500c47be6..acc5dca6a825 100644
+--- a/pkgs/development/python-modules/jdatetime/default.nix
++++ b/pkgs/development/python-modules/jdatetime/default.nix
+@@ -2,29 +2,33 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  six,
++  jalali-core,
+   pythonOlder,
 +  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "jalali-core";
-+  version = "1.0.0";
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "jdatetime";
+   version = "5.0.0";
+-  format = "setuptools";
 +  pyproject = true;
-+
+ 
+-  disabled = pythonOlder "3.7";
 +  disabled = pythonOlder "3.8";
-+
-+  src = fetchPypi {
-+    pname = "jalali_core";
-+    inherit version;
-+    hash = "sha256-9Ch8cMYwMj3PCjqybfkFuk1FHiMKwfZbO7L3d5eJSis=";
-+  };
-+
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-LMYD2RPA2OMokoRU09KVJhywN+mVAif2fJYpq0cQ/fk=";
+   };
+ 
+-  propagatedBuildInputs = [ six ];
 +  build-system = [ setuptools ];
 +
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "jalali_core" ];
-+
-+  meta = {
-+    description = "Module to convert Gregorian to Jalali and inverse dates";
-+    homepage = "https://pypi.org/project/jalali-core/";
-+    license = lib.licenses.lgpl2Only;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9993849c1234..a7b7b2892cd2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6333,6 +6333,8 @@ self: super: with self; {
++  dependencies = [ jalali-core ];
  
-   jaeger-client = callPackage ../development/python-modules/jaeger-client { };
+   pythonImportsCheck = [ "jdatetime" ];
  
-+  jalali-core = callPackage ../development/python-modules/jalali-core { };
-+
-   jamo = callPackage ../development/python-modules/jamo { };
- 
-   janus = callPackage ../development/python-modules/janus { };
+   meta = with lib; {
+     description = "Jalali datetime binding";
+     homepage = "https://github.com/slashmili/python-jalali";
++    changelog = "https://github.com/slashmili/python-jalali/blob/v${version}/CHANGELOG.md";
+     license = licenses.psfl;
+     maintainers = [ ];
+   };

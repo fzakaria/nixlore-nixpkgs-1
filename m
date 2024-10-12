@@ -1,42 +1,55 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.switchboard-plug-datetime: 8.0.0 -> 8.1.0
-Date: Sat, 12 Oct 2024 13:09:44 +0000
-Message-ID: <348087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.switchboard-plug-datetime: 8.0.0 -> 8.1.0
+Date: Sat, 12 Oct 2024 13:09:45 +0000
+Message-ID: <348087.patch.a6fcbb44549b@nixpkgs.nixlore.dev>
+In-Reply-To: <348087@nixpkgs.nixlore.dev>
+References: <348087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348087/commits/a6fcbb44549b2a30997919ad7b627c9cde15b789
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/elementary/switchboard-plug-datetime/compare/8.0.0...8.1.0
-
-cc #312449
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/348087
-base-commit: 54cce652cb480258b12f15b2915e7a6c79ac51ae
+ .../pantheon/apps/switchboard-plugs/datetime/default.nix    | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
+index 5b874aca3d86..5f6874f49b9b 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
+@@ -9,6 +9,7 @@
+ , vala
+ , libadwaita
+ , libgee
++, libical
+ , granite7
+ , gtk4
+ , libxml2
+@@ -18,13 +19,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "switchboard-plug-datetime";
+-  version = "8.0.0";
++  version = "8.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-PE1ig8p9H4MfipIpN3ubXAJNzLwGVW89adn+SF3rEuQ=";
++    sha256 = "sha256-VOL0F0obuXVz0G5hMI/hpUf2T3H8XUw64wu4MxRi57g=";
+   };
+ 
+   patches = [
+@@ -47,6 +48,7 @@ stdenv.mkDerivation rec {
+     gtk4
+     libadwaita
+     libgee
++    libical
+     switchboard
+   ];
+ 

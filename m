@@ -1,15 +1,17 @@
 From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/automatic-timezoned: set `time.timeZone` to `null` to avoid silent overriding
-Date: Sat, 12 Oct 2024 09:12:27 +0000
-Message-ID: <347217.merged.1728724347@nixpkgs.nixlore.dev>
-In-Reply-To: <347217@nixpkgs.nixlore.dev>
-References: <347217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] niri: refactor & cleanup
+Date: Sat, 12 Oct 2024 11:19:53 +0000
+Message-ID: <347232.c2408527655@nixpkgs.nixlore.dev>
+In-Reply-To: <347232@nixpkgs.nixlore.dev>
+References: <347232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347232#issuecomment-2408527655
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1e4854ecbd68bee1060de847a4617875a9b5411.
+@sodiboo if you approve this PR, I'll merge it.
+
+Feel free to make a follow-up PR to change `toString` to `concatStringsSep`, if you'd like. I don't suppose that others would be opposed to this change.

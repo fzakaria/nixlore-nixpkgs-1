@@ -1,30 +1,46 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "A1029384756" <A1029384756@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] satisfactorymodmanager: init at 3.0.3
-Date: Sat, 12 Oct 2024 19:32:38 +0000
-Message-ID: <348137.patch.aea3e21b65f5@nixpkgs.nixlore.dev>
-In-Reply-To: <348137@nixpkgs.nixlore.dev>
-References: <348137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] odin: 0-unstable-2024-08-05 -> 0-unstable-2024-10-12
+Date: Sat, 12 Oct 2024 19:47:53 +0000
+Message-ID: <348138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348137/commits/aea3e21b65f558a41cb47459a30fddacc840d520
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348138
+X-GitHub-Login: A1029384756
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## Things done
+Updates Odin and OLS to the latest tagged releases.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../add-generated-files.patch                 | 9727 +++++++++++++++++
- .../dont-vendor-remote-fonts.patch            |   19 +
- .../sa/satisfactorymodmanager/package.nix     |   93 +
- 3 files changed, 9839 insertions(+)
- create mode 100644 pkgs/by-name/sa/satisfactorymodmanager/add-generated-files.patch
- create mode 100644 pkgs/by-name/sa/satisfactorymodmanager/dont-vendor-remote-fonts.patch
- create mode 100644 pkgs/by-name/sa/satisfactorymodmanager/package.nix
 
-[nixlore: this patch is 417448 bytes, so its hunks are left out. The file headers below are complete.]
+Add a :+1: [reaction] to [pull requests you find important].
 
-diff --git a/pkgs/by-name/sa/satisfactorymodmanager/add-generated-files.patch b/pkgs/by-name/sa/satisfactorymodmanager/add-generated-files.patch
-diff --git a/pkgs/by-name/sa/satisfactorymodmanager/dont-vendor-remote-fonts.patch b/pkgs/by-name/sa/satisfactorymodmanager/dont-vendor-remote-fonts.patch
-diff --git a/pkgs/by-name/sa/satisfactorymodmanager/package.nix b/pkgs/by-name/sa/satisfactorymodmanager/package.nix
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/aea3e21b65f558a41cb47459a30fddacc840d520.patch
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348138
+base-commit: 9592a4b627b89b5b1ebd0cdb55176b3f55ec24c5

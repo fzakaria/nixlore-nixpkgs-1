@@ -1,17 +1,25 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: libfiveStudio
-Date: Fri, 11 Oct 2024 21:46:44 +0000
-Message-ID: <302906.c2408161317@nixpkgs.nixlore.dev>
-In-Reply-To: <302906@nixpkgs.nixlore.dev>
-References: <302906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowlarr: expose configuration of data directory
+Date: Sat, 12 Oct 2024 21:54:12 +0000
+Message-ID: <302919.rc1797782217@nixpkgs.nixlore.dev>
+In-Reply-To: <302919.patch.1cf88e68bd10@nixpkgs.nixlore.dev>
+References: <302919@nixpkgs.nixlore.dev> <302919.patch.1cf88e68bd10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302906#issuecomment-2408161317
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302919#discussion_r1797782217
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe it should be renamed now?
+> diff --git a/nixos/modules/services/misc/prowlarr.nix b/nixos/modules/services/misc/prowlarr.nix
+> @@ -31,7 +37,7 @@ in
+>          Type = "simple";
+>          DynamicUser = true;
+>          StateDirectory = "prowlarr";
 
-It was "renamed" in [this commit](https://github.com/NixOS/nixpkgs/commit/3e6d7a2329974ce63c4b6ee31c30ed576d94015b). I see now that it is appearing as `ao` in the package search. The proper way to do this nowadays is to add it into `pkgs/top-level/aliases.nix`. See #347997.
+Systemd probaly doesn't need to create a state directory if the data dir is not the default.
+
+```suggestion
+        StateDirectory = lib.mkIf (cfg.dataDir == "/var/lib/prowlarr"") "prowlarr";
+```

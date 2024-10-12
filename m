@@ -1,18 +1,27 @@
-From: "peigongdsd" <peigongdsd@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_46_=E2=86=92_47?=
-Date: Sat, 12 Oct 2024 19:48:17 +0000
-Message-ID: <333911.c2408682351@nixpkgs.nixlore.dev>
-In-Reply-To: <333911@nixpkgs.nixlore.dev>
-References: <333911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codecompanion.nvim: init at 2024-10-09
+Date: Sat, 12 Oct 2024 20:57:35 +0000
+Message-ID: <334011.rc1797775977@nixpkgs.nixlore.dev>
+In-Reply-To: <334011.patch.e2b00fcccce4@nixpkgs.nixlore.dev>
+References: <334011@nixpkgs.nixlore.dev> <334011.patch.e2b00fcccce4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911#issuecomment-2408682351
-X-GitHub-Login: peigongdsd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334011#discussion_r1797775977
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like some images are missing for the settings app. Maybe this is a bug or maybe just on my side. ![image](https://private-user-images.githubusercontent.com/51317171/375930191-a9df72cd-3e87-4020-a6a2-a8b51c52139c.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Mjg3NjI3NTIsIm5iZiI6MTcyODc2MjQ1MiwicGF0aCI6Ii81MTMxNzE3MS8zNzU5MzAxOTEtYTlkZjcyY2QtM2U4Ny00MDIwLWE2YTItYThiNTFjNTIxMzljLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDEwMTIlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQxMDEyVDE5NDczMlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTlhOWJjOGVjMjc2NGIxN2Q4NmY0MDY4YjY1NmNlMWNiY2ZjZmExZTJhMDAyMDEzZTFhMzQ4NmI3N2YzZTU5Y2ImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.GYwmtwQEDcNGdiQn4lH8Vjwq5SWPQagu6CRd3VbtYbg)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -478,6 +478,18 @@ in
+> [...]
+> +    dependencies = with self; [
+> +      plenary-nvim
+> +      nvim-treesitter
+> +    ];
+> +    postFixup = ''
+> +      mkdir -p $target/binaries/${curl.version}
+> +      ln -s ${curl}/bin/ $target/binaries/${curl.version}/curl
+> +    '';
 
-Confirm fixed
-![image](https://github.com/user-attachments/assets/4bad7e8f-9146-4259-86dc-4ca2407c1e6b)
+Can we add a `nvimRequire` check ?

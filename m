@@ -1,38 +1,33 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "lordkekz" <lordkekz@lkekz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/58] nixos/nginx: expand proxyResolveWhileRunning's description
-Date: Sat, 12 Oct 2024 17:24:56 +0000
-Message-ID: <348119.patch.af21a491a899@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/58] zenmonitor: inherit meta.homepage from new src
+Date: Sat, 12 Oct 2024 17:24:57 +0000
+Message-ID: <348119.patch.801bd0988430@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/af21a491a899a0714dd868e0b087d82afec4c75e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/801bd09884309adcbfd3c4063516c9585b878fc3
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-servers/nginx/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/zenmonitor/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index d49ee0eba115..1a58662adafa 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -853,9 +853,12 @@ in
-         type = types.bool;
-         default = false;
-         description = ''
--          Resolves domains of proxyPass targets at runtime
--          and not only at start, you have to set
--          services.nginx.resolver, too.
-+          Resolves domains of proxyPass targets at runtime and not only at startup.
-+          This can be used as a workaround if nginx fails to start because of not-yet-working DNS.
-+
-+          :::{.warn}
-+          `services.nginx.resolver` must be set for this option to work.
-+          :::
-         '';
-       };
+diff --git a/pkgs/os-specific/linux/zenmonitor/default.nix b/pkgs/os-specific/linux/zenmonitor/default.nix
+index bf9ddbc5fec5..837785c4d5a2 100644
+--- a/pkgs/os-specific/linux/zenmonitor/default.nix
++++ b/pkgs/os-specific/linux/zenmonitor/default.nix
+@@ -18,9 +18,9 @@ stdenv.mkDerivation rec {
+   makeFlags = [ "PREFIX=${placeholder "out"}" ];
  
+   meta = with lib; {
++    inherit (src.meta) homepage;
+     description = "Monitoring software for AMD Zen-based CPUs";
+     mainProgram = "zenmonitor";
+-    homepage = "https://github.com/Ta180m/zenmonitor3";
+     license = licenses.mit;
+     platforms = [ "i686-linux" "x86_64-linux" ];
+     maintainers = with maintainers; [ alexbakker artturin ];

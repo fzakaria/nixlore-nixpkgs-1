@@ -1,68 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/58] python312Packages.connexion: disable failing tests
-Date: Sat, 12 Oct 2024 17:24:47 +0000
-Message-ID: <348119.patch.e16eabb7768c@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/58] python312Packages.hypothesis-auto: relax dependencies
+Date: Sat, 12 Oct 2024 17:24:48 +0000
+Message-ID: <348119.patch.74a74a5add45@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/e16eabb7768cb6407626cd992ae9a9337151c472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/74a74a5add455d129487f415bf656e33478f7702
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/connexion/default.nix          | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ .../python-modules/hypothesis-auto/default.nix   | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/connexion/default.nix b/pkgs/development/python-modules/connexion/default.nix
-index a43fccb0170e..bd19ae31caa2 100644
---- a/pkgs/development/python-modules/connexion/default.nix
-+++ b/pkgs/development/python-modules/connexion/default.nix
-@@ -37,18 +37,18 @@ buildPythonPackage rec {
-   version = "3.1.0";
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/hypothesis-auto/default.nix b/pkgs/development/python-modules/hypothesis-auto/default.nix
+index eca2ca101457..7dcaf5cd0578 100644
+--- a/pkgs/development/python-modules/hypothesis-auto/default.nix
++++ b/pkgs/development/python-modules/hypothesis-auto/default.nix
+@@ -5,7 +5,6 @@
+   hypothesis,
+   poetry-core,
+   pydantic,
+-  pytest,
+   pytestCheckHook,
+   pythonOlder,
+ }:
+@@ -13,7 +12,7 @@
+ buildPythonPackage rec {
+   pname = "hypothesis-auto";
+   version = "1.1.5";
+-  format = "pyproject";
++  pyproject = true;
  
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
-     owner = "spec-first";
--    repo = pname;
-+    repo = "connexion";
-     rev = "refs/tags/${version}";
-     hash = "sha256-rngQDU9kXw/Z+Al0SCVnWN8xnphueTtZ0+xPBR5MbEM=";
+@@ -23,12 +22,16 @@ buildPythonPackage rec {
+     hash = "sha256-U0vcOB9jXmUV5v2IwybVu2arY1FpPnKkP7m2kbD1kRw=";
    };
  
 -  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
++  pythonRelaxDeps = [
++    "hypothesis"
++    "pydantic"
++  ];
  
 -  propagatedBuildInputs = [
+-    pydantic
++  build-system = [ poetry-core ];
++
 +  dependencies = [
-     asgiref
-     httpx
-     inflection
-@@ -80,6 +80,10 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "connexion" ];
+     hypothesis
+-    pytest
++    pydantic
+   ];
  
-   disabledTests = [
-+    "test_build_example"
-+    "test_mock_resolver_no_example"
-+    # Tests require network access
-+    "test_remote_api"
-     # AssertionError
-     "test_headers"
-     # waiter.acquire() deadlock
-@@ -91,9 +95,10 @@ buildPythonPackage rec {
- 
+   pythonImportsCheck = [ "hypothesis_auto" ];
+@@ -38,6 +41,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Swagger/OpenAPI First framework on top of Flask";
--    mainProgram = "connexion";
-     homepage = "https://github.com/spec-first/connexion";
-     changelog = "https://github.com/spec-first/connexion/releases/tag/${version}";
-     license = licenses.asl20;
-+    maintainers = [ ];
-+    mainProgram = "connexion";
+     description = "Enables fully automatic tests for type annotated functions";
+     homepage = "https://github.com/timothycrosley/hypothesis-auto/";
++    changelog = "https://github.com/timothycrosley/hypothesis-auto/blob/master/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = [ ];
    };
- }

@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: allow building with ld.lld (for LTO)
-Date: Sat, 12 Oct 2024 15:21:44 +0000
-Message-ID: <344665.c2408599755@nixpkgs.nixlore.dev>
-In-Reply-To: <344665@nixpkgs.nixlore.dev>
-References: <344665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/ups: shutdown UPS at host shutdown
+Date: Sat, 12 Oct 2024 15:24:00 +0000
+Message-ID: <344940.c2408600417@nixpkgs.nixlore.dev>
+In-Reply-To: <344940@nixpkgs.nixlore.dev>
+References: <344940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344665#issuecomment-2408599755
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344940#issuecomment-2408600417
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also wondering whether LD etc would be better set as environment variables in stdenv.  Would you be interested in exploring that as followup? It would likely fix other packages with similar problems.
+> (as I wrote in the PR message)
+
+Whoops. :smile: LGTM!

@@ -1,122 +1,121 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/58] lomiri.lomiri-gallery-app: 3.0.2 -> 3.1.0
-Date: Sat, 12 Oct 2024 17:24:29 +0000
-Message-ID: <348119.patch.f942109549c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/58] lomiri.lomiri-docviewer-app: 3.0.4 -> 3.1.0
+Date: Sat, 12 Oct 2024 17:24:30 +0000
+Message-ID: <348119.patch.a9ca2ce1395b@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/f942109549c55cf130d038989c93f2e8212613bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/a9ca2ce1395b6a9425e97577c97e94defcda5397
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lomiri-gallery-app/default.nix            | 77 ++-----------------
- 1 file changed, 8 insertions(+), 69 deletions(-)
+ .../lomiri-docviewer-app/default.nix          | 61 +++----------------
+ 1 file changed, 7 insertions(+), 54 deletions(-)
 
-diff --git a/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
-index eedf4c6a7ac3..817ce9b69bfc 100644
---- a/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
-+++ b/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
-@@ -25,91 +25,30 @@
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-docviewer-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-docviewer-app/default.nix
+index 58168edbc594..6c5ce2a57cf8 100644
+--- a/pkgs/desktops/lomiri/applications/lomiri-docviewer-app/default.nix
++++ b/pkgs/desktops/lomiri/applications/lomiri-docviewer-app/default.nix
+@@ -21,61 +21,16 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-gallery-app";
--  version = "3.0.2";
+   pname = "lomiri-docviewer-app";
+-  version = "3.0.4";
 +  version = "3.1.0";
  
    src = fetchFromGitLab {
      owner = "ubports";
-     repo = "development/apps/lomiri-gallery-app";
+     repo = "development/apps/lomiri-docviewer-app";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-nX9dTL4W0WxrwvszGd4AUIx4yUrghMM7ZMtGZLhZE/8=";
-+    hash = "sha256-uKGPic9XYUj0rLA05i6GjLM+n17MYgiFJMWnLXHKmIU=";
+-    hash = "sha256-xUBE+eSAfG2yMlE/DI+6JHQx+3HiNwtSTv/P4YOAE7Y=";
++    hash = "sha256-zesBZmaMiMJwHtj3SoaNeHPiM9VNGEa4nTIiG8nskqI=";
    };
  
    patches = [
--    # Remove when version > 3.0.2
+-    # Remove when version > 3.0.4
 -    (fetchpatch {
--      name = "0001-lomiri-gallery-app-Newer-Evix2-compat.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/afa019b5e9071fbafaa9afb3b4effdae6e0774c5.patch";
--      hash = "sha256-gBc++6EQ7t3VcBZTknkIpC0bJ/P15oI+G0YoQWtjnSY=";
+-      name = "0001-lomiri-docviewer-app-Set-gettext-domain.patch";
+-      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/8dc2c911817c45451ff341e4ae4b841bcc134945.patch";
+-      hash = "sha256-vP6MYl7qhJzkgtnVelMMIbc0ZkHxC1s3abUXJ2zVi4w=";
+-    })
+-    (fetchpatch {
+-      name = "0002-lomiri-docviewer-app-Install-splash-file.patch";
+-      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/ef20bbdd5e80040bf11273a5fc2964400086fdc9.patch";
+-      hash = "sha256-ylPFn53PJRyyzhN1SxtmNFMFeDsV9UxyQhAqULA5PJM=";
 -    })
 -
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/147 merged & in release
+-    # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/72 merged & in release
 -    (fetchpatch {
--      name = "0002-lomiri-gallery-app-Stop-using-qt5_use_modules.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/0149c8d422c3e0889d7d523789dc65776a52c4f9.patch";
--      hash = "sha256-jS81F7KNbAn5J8sDDXzhXARNYAu6dEKcbNHpHp/3MaI=";
+-      name = "1001-lomiri-docviewer-app-Stop-using-qt5_use_modules.patch";
+-      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/120c81dd71356f2e06ef5c44d114b665236a7382.patch";
+-      hash = "sha256-4VCw90qYnQ/o67ndp9o8h+wUl2IUpmVGb9xyY55AMIQ=";
+-    })
+-    (fetchpatch {
+-      name = "1002-lomiri-docviewer-app-Move-Qt-find_package-to-top-level.patch";
+-      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/43ee96a3a33b7a8f04e95f434982bcc60ba4b257.patch";
+-      hash = "sha256-3LggdNo4Yak4SVAD/4/mMCl8PjZy1dIx9i5hKHM5fJU=";
 -    })
 -
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/148 merged & in release
+-    # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/73 merged & in release
 -    (fetchpatch {
--      name = "0003-lomiri-gallery-app-Fix-GNUInstallDirs.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/805121b362a9b486094e570053884b9ffa92b152.patch";
--      hash = "sha256-fyAqKjZ0g7Sw7fWP1IW4SpZ+g0xi/pH6RJie1K3doP0=";
+-      name = "1011-lomiri-docviewer-app-Call-i18n-bindtextdomain.patch";
+-      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/67599a841917304f76ffa1167a217718542a8b46.patch";
+-      hash = "sha256-nbi3qX14kWtFcXrxAD41IeybDIRTNfUdRgSP1vDI/Hs=";
 -    })
 -
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/149 merged & in release
+-    # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/74 merged & in release
 -    (fetchpatch {
--      name = "0004-lomiri-gallery-app-Fix-icons.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/906966536363e80fe9906dee935d991955e8f842.patch";
--      hash = "sha256-LJ+ILhokceXFUvP/G1BEBE/J1/XUAmNBxu551x0Q6nk=";
+-      name = "1021-lomiri-docviewer-app-Use-GNUInstallDirs-more-better.patch";
+-      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/40a860a118077c05692002db694be77ea62dc5b3.patch";
+-      hash = "sha256-/zhpIdqZ7WsU4tx4/AZs5w8kEopjH2boiHdHaJk5RXk=";
 -    })
 -
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/150 merged & in release
+-    # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/75 merged & in release
 -    (fetchpatch {
--      name = "0005-lomiri-gallery-app-Add-ENABLE_WERROR.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/fe32a3453b88cc3563e53ab124f669ce307e9688.patch";
--      hash = "sha256-nFCtY3857D5e66rIME+lj6x4exEfx9D2XGEgyWhemgI=";
+-      name = "1031-lomiri-docviewer-app-Use-BUILD_TESTING.patch";
+-      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/6f1eb739a3e0bf0ba847f94f8ea8411e0a385c2d.patch";
+-      hash = "sha256-yVuYG+1JGo/I4TVRZ3UQeO/TJ8GiFO5BJ9Bs7glK7hg=";
 -    })
 -
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/151 merged & in release
--    (fetchpatch {
--      name = "0006-lomiri-gallery-app-BUILD_TESTING.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/51f3d5e643db5576b051da63c58ba3492c851e44.patch";
--      hash = "sha256-5aGx2xfCDgq/khgkzGsvUOmTIYALjyfn6W7IR5dldr8=";
--    })
--    (fetchpatch {
--      name = "0007-lomiri-gallery-app-Top-level-Qt5Test.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/c308c689c2841d71554ff6397a110d1a12016b70.patch";
--      hash = "sha256-fXVOKjnj4EPeby9iEp3mZRqx9MLqdF8SUVEouCkyDRc=";
--    })
--
-     # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/152 merged & in release
-     (fetchpatch {
--      name = "0008-lomiri-gallery-app-bindtextdomain.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/90a79972741ee0c5dc734dba6c42afeb3ee6a699.patch";
--      hash = "sha256-YAmH0he5/rZYKWFyPzUFAKJuHhUTxB3q8zbLL7Spz/c=";
--    })
--
--    # Remove when version >= 3.1.0
--    (fetchpatch {
--      name = "0101-lomiri-gallery-app-Updated-content-hub-peer-name.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/9a3376760ea6825d9915262264f98d7faf94bf81.patch";
--      hash = "sha256-aKRtKUNDhQNJPW5MkohXw1lTnKvZwz4LnRMqp2pKMpU=";
-+      name = "0001-lomiri-gallery-app-bindtextdomain.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/592eff118cb5056886b73e6698f8941c7a16f2e0.patch";
-+      hash = "sha256-aR/Lnzvq4RuRLI75mMd4xTGMAcijm1adSAGVFZZ++No=";
+     # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/76 merged & in release
+     # fetchpatch2 because there's a file rename
+     (fetchpatch2 {
+@@ -84,11 +39,11 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-KdHyKXM0hMMIFkuDn5JZJOEuitWAXT2QQOuR+1AolP0=";
      })
+ 
+-    # Remove when version > 3.0.4
++    # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/81 merged & in release
      (fetchpatch {
--      name = "0102-lomiri-gallery-app-lomiri-content-hub-rename.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/cb6eb0ffdf8d67de97572450447df277ce56a226.patch";
--      hash = "sha256-32QNWmZU1DmXeGkwYUH4g4nPMkYId9k6IdOKm+KfSuE=";
-+      name = "0002-lomiri-gallery-app-C++ify-i18n.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/a7582abbe0acef4d49c77a4395bc22dbd1707ef3.patch";
-+      hash = "sha256-qzqTXqIYX+enoOwwV9d9fxe7tVYLuh1WkL8Ij/Qx0H0=";
+-      name = "1051-lomiri-docviewer-app-Install-content-hub-lomiri-url-dispatcher-files.patch";
+-      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/d6731f6d00050b42d561d63ae91751761f7fd278.patch";
+-      hash = "sha256-EFuQ+pMI8fwYM0lgapi/XeAagFbXUzLWzAx0bPkEdzA=";
++      name = "1051-lomiri-docviewer-app-XDGify-icon.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/a319e648ba15a7868d9ceb3a77ea15ad196e515b.patch";
++      hash = "sha256-JMSnN8EyWPHhqHzaJxy3JIhNaOvPLYkVDnNCrPGbO4E=";
      })
    ];
  
-   postPatch = ''
--    # 0003-lomiri-gallery-app-Fix-icons.patch cannot be fully applied via patches due to binary diffs
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/149 merged & in release
--    for size in 64x64 128x128 256x256; do
--      rm desktop/icons/hicolor/"$size"/apps/gallery-app.png
--      magick desktop/lomiri-gallery-app.svg -resize "$size" desktop/icons/hicolor/"$size"/apps/lomiri-gallery-app.png
--    done
--
-     # Make splash path in desktop file relative
-     substituteInPlace desktop/lomiri-gallery-app.desktop.in.in \
-       --replace-fail 'X-Lomiri-Splash-Image=@SPLASH@' 'X-Lomiri-Splash-Image=lomiri-app-launch/splash/lomiri-gallery-app.svg'
+@@ -98,7 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # We don't want absolute paths in desktop files
+     substituteInPlace data/CMakeLists.txt \
+-      --replace-fail 'ICON "''${DATA_DIR}/''${ICON_FILE}"' 'ICON lomiri-docviewer-app' \
+       --replace-fail 'SPLASH "''${DATA_DIR}/''${SPLASH_FILE}"' 'SPLASH "lomiri-app-launch/splash/lomiri-docviewer-app.svg"'
+   '';
+ 
+@@ -133,9 +87,8 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = false;
+ 
+   postInstall = ''
+-    mkdir -p $out/share/{icons/hicolor/scalable/apps,lomiri-app-launch/splash}
++    mkdir -p $out/share/lomiri-app-launch/splash
+ 
+-    ln -s $out/share/{lomiri-docviewer-app/docviewer-app.svg,icons/hicolor/scalable/apps/lomiri-docviewer-app.svg}
+     ln -s $out/share/{lomiri-docviewer-app/docviewer-app-splash.svg,lomiri-app-launch/splash/lomiri-docviewer-app.svg}
+   '';
+ 

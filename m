@@ -1,15 +1,27 @@
-From: "ehllie" <ehllie@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] eslint_d: 14.0.3 -> 14.1.1
-Date: Sat, 12 Oct 2024 20:05:35 +0000
-Message-ID: <348097.c2408686322@nixpkgs.nixlore.dev>
-In-Reply-To: <348097@nixpkgs.nixlore.dev>
-References: <348097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crow: init at 1.2
+Date: Sat, 12 Oct 2024 20:07:02 +0000
+Message-ID: <348112.rc1797769770@nixpkgs.nixlore.dev>
+In-Reply-To: <348112.rc1797768148@nixpkgs.nixlore.dev>
+References: <348112@nixpkgs.nixlore.dev> <348112.rc1797768148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348097#issuecomment-2408686322
-X-GitHub-Login: ehllie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348112#discussion_r1797769770
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we maybe move this to `pkgs/by-name/es/eslint_d`? It would involve renaming `default.nix` to to `package.nix` and removing explicit callPackage in [`all-packages.nix`](https://github.com/NixOS/nixpkgs/blob/ef3d1248f861a07d7096ddac6a28ccb9f21b38f1/pkgs/top-level/all-packages.nix#L748-L749). Beyond that everything seems fine to me
+> diff --git a/pkgs/by-name/cr/crow/package.nix b/pkgs/by-name/cr/crow/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  doCheck = true;
+> +
+> +  meta = with lib; {
+> +    description = "A Fast and Easy to use microframework for the web";
+> +    homepage = "https://crowcpp.org/";
+> +    maintainers = with maintainers; [ l33tname ];
+> +    platforms = platforms.all;
+> +    license = licenses.bsd3;
+
+I lifted that from [pkgs/development/libraries/argparse/default.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/argparse/default.nix) is there a link or something explaining why i should not use `with` there?

@@ -1,8 +1,8 @@
 From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qtcreator: 14.0.1 -> 14.0.2
-Date: Sat, 12 Oct 2024 05:51:04 +0000
-Message-ID: <348036.closed.1728712264@nixpkgs.nixlore.dev>
+Date: Sat, 12 Oct 2024 05:54:00 +0000
+Message-ID: <348036.reopened.1728712440@nixpkgs.nixlore.dev>
 In-Reply-To: <348036@nixpkgs.nixlore.dev>
 References: <348036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,121 +1,62 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/58] lomiri.lomiri-docviewer-app: 3.0.4 -> 3.1.0
-Date: Sat, 12 Oct 2024 17:24:30 +0000
-Message-ID: <348119.patch.a9ca2ce1395b@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/58] lomiri.lomiri-filemanager-app: 1.1.1 -> 1.1.2
+Date: Sat, 12 Oct 2024 17:24:31 +0000
+Message-ID: <348119.patch.09320c5e0b5f@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/a9ca2ce1395b6a9425e97577c97e94defcda5397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/09320c5e0b5fb259c3a27be24f72df62cd23cf6b
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lomiri-docviewer-app/default.nix          | 61 +++----------------
- 1 file changed, 7 insertions(+), 54 deletions(-)
+ .../lomiri-filemanager-app/default.nix        | 19 ++-----------------
+ 1 file changed, 2 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/desktops/lomiri/applications/lomiri-docviewer-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-docviewer-app/default.nix
-index 58168edbc594..6c5ce2a57cf8 100644
---- a/pkgs/desktops/lomiri/applications/lomiri-docviewer-app/default.nix
-+++ b/pkgs/desktops/lomiri/applications/lomiri-docviewer-app/default.nix
-@@ -21,61 +21,16 @@
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-filemanager-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-filemanager-app/default.nix
+index 28d3c23f6ee9..9ad6cee361f9 100644
+--- a/pkgs/desktops/lomiri/applications/lomiri-filemanager-app/default.nix
++++ b/pkgs/desktops/lomiri/applications/lomiri-filemanager-app/default.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromGitLab,
+-  fetchpatch,
+   gitUpdater,
+   nixosTests,
+   biometryd,
+@@ -22,29 +21,15 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-docviewer-app";
--  version = "3.0.4";
-+  version = "3.1.0";
+   pname = "lomiri-filemanager-app";
+-  version = "1.1.1";
++  version = "1.1.2";
  
    src = fetchFromGitLab {
      owner = "ubports";
-     repo = "development/apps/lomiri-docviewer-app";
+     repo = "development/apps/lomiri-filemanager-app";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-xUBE+eSAfG2yMlE/DI+6JHQx+3HiNwtSTv/P4YOAE7Y=";
-+    hash = "sha256-zesBZmaMiMJwHtj3SoaNeHPiM9VNGEa4nTIiG8nskqI=";
+-    hash = "sha256-KZzkD+h2yUeBvNFn9xLLtc4Iukk6maimFjIdpGCWLOE=";
++    hash = "sha256-XA1Gdb0Kpc3BEifmgHhQ38moKkCkYbhpr8wptnddZlk=";
    };
  
-   patches = [
--    # Remove when version > 3.0.4
+-  patches = [
+-    # Remove when https://gitlab.com/ubports/development/apps/lomiri-filemanager-app/-/merge_requests/117 merged & in release
 -    (fetchpatch {
--      name = "0001-lomiri-docviewer-app-Set-gettext-domain.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/8dc2c911817c45451ff341e4ae4b841bcc134945.patch";
--      hash = "sha256-vP6MYl7qhJzkgtnVelMMIbc0ZkHxC1s3abUXJ2zVi4w=";
+-      name = "0001-lomiri-filemanager-app-Install-content-hub-and-url-dispatcher-files.patch";
+-      url = "https://gitlab.com/ubports/development/apps/lomiri-filemanager-app/-/commit/e15dc7c5b4dd0b9e5df3e4e99da8f28bd760e093.patch";
+-      hash = "sha256-MXuQXpZcf5fJP4aenl5KDOtdaDFTTnkzIfem9BpE5ig=";
 -    })
 -    (fetchpatch {
--      name = "0002-lomiri-docviewer-app-Install-splash-file.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/ef20bbdd5e80040bf11273a5fc2964400086fdc9.patch";
--      hash = "sha256-ylPFn53PJRyyzhN1SxtmNFMFeDsV9UxyQhAqULA5PJM=";
+-      name = "0002-lomiri-filemanager-app-Let-desktop-icon-be-found-via-lookup.patch";
+-      url = "https://gitlab.com/ubports/development/apps/lomiri-filemanager-app/-/commit/8c38f30ac099609379b95079fac771a61d73e7d6.patch";
+-      hash = "sha256-I3hB+W/5JW08HcLiNrSpZ7rTeQyKNoMNINVrFbF/Uiw=";
 -    })
+-  ];
 -
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/72 merged & in release
--    (fetchpatch {
--      name = "1001-lomiri-docviewer-app-Stop-using-qt5_use_modules.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/120c81dd71356f2e06ef5c44d114b665236a7382.patch";
--      hash = "sha256-4VCw90qYnQ/o67ndp9o8h+wUl2IUpmVGb9xyY55AMIQ=";
--    })
--    (fetchpatch {
--      name = "1002-lomiri-docviewer-app-Move-Qt-find_package-to-top-level.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/43ee96a3a33b7a8f04e95f434982bcc60ba4b257.patch";
--      hash = "sha256-3LggdNo4Yak4SVAD/4/mMCl8PjZy1dIx9i5hKHM5fJU=";
--    })
--
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/73 merged & in release
--    (fetchpatch {
--      name = "1011-lomiri-docviewer-app-Call-i18n-bindtextdomain.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/67599a841917304f76ffa1167a217718542a8b46.patch";
--      hash = "sha256-nbi3qX14kWtFcXrxAD41IeybDIRTNfUdRgSP1vDI/Hs=";
--    })
--
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/74 merged & in release
--    (fetchpatch {
--      name = "1021-lomiri-docviewer-app-Use-GNUInstallDirs-more-better.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/40a860a118077c05692002db694be77ea62dc5b3.patch";
--      hash = "sha256-/zhpIdqZ7WsU4tx4/AZs5w8kEopjH2boiHdHaJk5RXk=";
--    })
--
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/75 merged & in release
--    (fetchpatch {
--      name = "1031-lomiri-docviewer-app-Use-BUILD_TESTING.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/6f1eb739a3e0bf0ba847f94f8ea8411e0a385c2d.patch";
--      hash = "sha256-yVuYG+1JGo/I4TVRZ3UQeO/TJ8GiFO5BJ9Bs7glK7hg=";
--    })
--
-     # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/76 merged & in release
-     # fetchpatch2 because there's a file rename
-     (fetchpatch2 {
-@@ -84,11 +39,11 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-KdHyKXM0hMMIFkuDn5JZJOEuitWAXT2QQOuR+1AolP0=";
-     })
- 
--    # Remove when version > 3.0.4
-+    # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/81 merged & in release
-     (fetchpatch {
--      name = "1051-lomiri-docviewer-app-Install-content-hub-lomiri-url-dispatcher-files.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/d6731f6d00050b42d561d63ae91751761f7fd278.patch";
--      hash = "sha256-EFuQ+pMI8fwYM0lgapi/XeAagFbXUzLWzAx0bPkEdzA=";
-+      name = "1051-lomiri-docviewer-app-XDGify-icon.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/a319e648ba15a7868d9ceb3a77ea15ad196e515b.patch";
-+      hash = "sha256-JMSnN8EyWPHhqHzaJxy3JIhNaOvPLYkVDnNCrPGbO4E=";
-     })
-   ];
- 
-@@ -98,7 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # We don't want absolute paths in desktop files
-     substituteInPlace data/CMakeLists.txt \
--      --replace-fail 'ICON "''${DATA_DIR}/''${ICON_FILE}"' 'ICON lomiri-docviewer-app' \
-       --replace-fail 'SPLASH "''${DATA_DIR}/''${SPLASH_FILE}"' 'SPLASH "lomiri-app-launch/splash/lomiri-docviewer-app.svg"'
-   '';
- 
-@@ -133,9 +87,8 @@ stdenv.mkDerivation (finalAttrs: {
-   doCheck = false;
- 
-   postInstall = ''
--    mkdir -p $out/share/{icons/hicolor/scalable/apps,lomiri-app-launch/splash}
-+    mkdir -p $out/share/lomiri-app-launch/splash
- 
--    ln -s $out/share/{lomiri-docviewer-app/docviewer-app.svg,icons/hicolor/scalable/apps/lomiri-docviewer-app.svg}
-     ln -s $out/share/{lomiri-docviewer-app/docviewer-app-splash.svg,lomiri-app-launch/splash/lomiri-docviewer-app.svg}
-   '';
- 
+   postPatch = ''
+     # Use correct QML install path, don't pull in autopilot test code (we can't run that system)
+     # Remove absolute paths from desktop file, https://github.com/NixOS/nixpkgs/issues/308324

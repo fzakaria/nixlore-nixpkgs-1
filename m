@@ -1,44 +1,24 @@
-From: "LostAttractor" <LostAttractor@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python312Packages.mat2
-Date: Sat, 12 Oct 2024 11:52:53 +0000
-Message-ID: <348081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] dotnet: october 2024 releases
+Date: Sat, 12 Oct 2024 11:55:30 +0000
+Message-ID: <348077.c2408536947@nixpkgs.nixlore.dev>
+In-Reply-To: <348077@nixpkgs.nixlore.dev>
+References: <348077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348081
-X-GitHub-Login: LostAttractor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348077#issuecomment-2408536947
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+@jtojnar This includes a fix for a deadlock in update.py.  I could move it to a separate PR if you prefer.
 
-Steps to reproduce the behavior:
-1. build `python312Packages.mat2`
-2. failed at `pytestCheckPhase`
+It could be reproduced by rolling back dotnet 9 to rc.1 and running `nix-shell maintainers/scripts/update.nix --argstr package dotnetCorePackages.dotnet_8.vmr`.  I assume it's just because the upgrade process writes enough to stderr to cause it.
 
-### Build log
+I tested:
 
-[81dvyhvgb53izxssa0z0q9li141lhxdf-python3.12-mat2-0.13.4.txt](https://github.com/user-attachments/files/17349869/81dvyhvgb53izxssa0z0q9li141lhxdf-python3.12-mat2-0.13.4.txt)
-
-### Additional context
-
-https://gitlab.alpinelinux.org/alpine/aports/-/merge_requests/72661
-It seems that apline linux has the same problem.
-
-### Notify maintainers
-
-@dotlambda
-
-### Metadata
-
-https://hydra.lostattractor.net/build/73827
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/348081
+- updating dotnet 8/9
+- updating `mailpit` in order to cover `'commit' in package['supportedFeatures']`.
+- forcing a failure to make sure stderr gets printed and goes in the log file
+- removing `newVersion` and `files` from the output to test those fallback code paths

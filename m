@@ -1,47 +1,70 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.cmp-nixpkgs-maintainers: init at 2024-10-12
-Date: Sat, 12 Oct 2024 13:45:18 +0000
-Message-ID: <348096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.cmp-nixpkgs-maintainers: init at 2024-10-12
+Date: Sat, 12 Oct 2024 13:45:19 +0000
+Message-ID: <348096.patch.03ec128cdee5@nixpkgs.nixlore.dev>
+In-Reply-To: <348096@nixpkgs.nixlore.dev>
+References: <348096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348096/commits/03ec128cdee58a379fc492d3f97ee6cf240d2e8a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [cmp-nixpkgs-maintainers](https://github.com/GaetanLepage/cmp-nixpkgs-maintainers), an `nvim-cmp` source completing nixpkgs maintainers github handles.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  5 +++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348096
-base-commit: b1ea4a36d6f1bb62734bce3483994df69910e6d9
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 582cda171e71..ebe88208beeb 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -18600,5 +18600,17 @@ final: prev:
+     meta.homepage = "https://github.com/jhradilek/vim-snippets/";
+   };
+ 
++  cmp-nixpkgs-maintainers = buildVimPlugin {
++    pname = "cmp-nixpkgs-maintainers";
++    version = "2024-10-12";
++    src = fetchFromGitHub {
++      owner = "GaetanLepage";
++      repo = "cmp-nixpkgs-maintainers";
++      rev = "da6a5050bc6be7a55c333d0009ae87d909e30b3f";
++      sha256 = "sha256-z/k7lC2tZvll+BlXoj5N7EwOGN3f3Lu4gT6YWocCL8c=";
++    };
++    meta.homepage = "https://github.com/GaetanLepage/cmp-nixpkgs-maintainers/";
++  };
++
+ 
+ }
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 453101e011ee..3addfab29459 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -370,6 +370,11 @@ in
+     nvimRequireCheck = "cmp_neosnippet";
+   };
+ 
++  cmp-nixpkgs-maintainers = super.cmp-nixpkgs-maintainers.overrideAttrs {
++    dependencies = with self; [ nvim-cmp ];
++    nvimRequireCheck = "cmp_nixpkgs_maintainers";
++  };
++
+   cmp-npm = super.cmp-npm.overrideAttrs {
+     dependencies = with self; [
+       nvim-cmp
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 987772e36724..0501f68e2e60 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -159,6 +159,7 @@ https://github.com/max397574/cmp-greek/,HEAD,
+ https://github.com/kdheepak/cmp-latex-symbols/,,
+ https://github.com/octaltree/cmp-look/,HEAD,
+ https://github.com/notomo/cmp-neosnippet/,HEAD,
++https://github.com/GaetanLepage/cmp-nixpkgs-maintainers/,HEAD,
+ https://github.com/David-Kunz/cmp-npm/,HEAD,
+ https://github.com/hrsh7th/cmp-nvim-lsp/,,
+ https://github.com/hrsh7th/cmp-nvim-lsp-document-symbol/,,

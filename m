@@ -1,17 +1,15 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `patchShebangs` fails for paths located in `/nix/store` on sandboxed Darwin
-Date: Sat, 12 Oct 2024 15:42:08 +0000
-Message-ID: <343576.c2408605309@nixpkgs.nixlore.dev>
-In-Reply-To: <343576@nixpkgs.nixlore.dev>
-References: <343576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/{bcache,lvm}: enable when using systemd in stage 1 initrd
+Date: Sat, 12 Oct 2024 19:26:45 +0000
+Message-ID: <343760.c2408668549@nixpkgs.nixlore.dev>
+In-Reply-To: <343760@nixpkgs.nixlore.dev>
+References: <343760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343576#issuecomment-2408605309
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343760#issuecomment-2408668549
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reading the nixpkgs reference manual on mkDerivation-- and the fixup phase where autoPatchElf and patchSheBangs occurs after the files have been installed in the store. I think this means that the code samples listed here should work. 
-
-This is all to say I'm not sure why you'd be having a problem with either the code listings or the example you provide. I'm on Linux (sandbox enabled), but your flake example works just fine there (when adjusted for x86_64-linux).
+@ElvishJerricco Done, opened https://github.com/NixOS/nixpkgs/pull/348134. I don't use this feature/and don't know how it works, so further action on my part won't be possible.

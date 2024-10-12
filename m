@@ -1,63 +1,42 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] totp-cli: init at 1.8.7
-Date: Sat, 12 Oct 2024 13:04:47 +0000
-Message-ID: <348086.patch.103d2c9fd923@nixpkgs.nixlore.dev>
-In-Reply-To: <348086@nixpkgs.nixlore.dev>
-References: <348086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.switchboard-plug-datetime: 8.0.0 -> 8.1.0
+Date: Sat, 12 Oct 2024 13:09:44 +0000
+Message-ID: <348087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348086/commits/103d2c9fd923693baa00e78c6f53b6d683d73822
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348087
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/totp-cli/package.nix | 38 ++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/to/totp-cli/package.nix
+https://github.com/elementary/switchboard-plug-datetime/compare/8.0.0...8.1.0
 
-diff --git a/pkgs/by-name/to/totp-cli/package.nix b/pkgs/by-name/to/totp-cli/package.nix
-new file mode 100644
-index 000000000000..39db0a9682cc
---- /dev/null
-+++ b/pkgs/by-name/to/totp-cli/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+}:
-+let
-+  pname = "totp-cli";
-+  version = "1.8.7";
-+in
-+buildGoModule {
-+  inherit pname version;
-+
-+  src = fetchFromGitHub {
-+    owner = "yitsushi";
-+    repo = "totp-cli";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-WCPDrKGIRrYJFeozXtf8YPgHJ8m6DAsMBD8Xgjvclvc=";
-+  };
-+
-+  vendorHash = "sha256-VTlSnw3TyVOQPU+nMDhRtyUrBID2zesGeG2CgDyjwWY=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installShellCompletion --bash autocomplete/bash_autocomplete
-+    installShellCompletion --zsh autocomplete/zsh_autocomplete
-+  '';
-+
-+  meta = {
-+    description = "Authy/Google Authenticator like TOTP CLI tool written in Go";
-+    changelog = "https://github.com/yitsushi/totp-cli/releases/";
-+    homepage = "https://yitsushi.github.io/totp-cli/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ luftmensch-luftmensch ];
-+    mainProgram = "totp-cli";
-+  };
-+}
+cc #312449
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348087
+base-commit: 54cce652cb480258b12f15b2915e7a6c79ac51ae

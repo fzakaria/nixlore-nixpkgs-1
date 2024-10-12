@@ -1,52 +1,53 @@
-From: "x123" <x123@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tmux: versions later than 3.4 break default shell behaviour on darwin
-Date: Sat, 12 Oct 2024 15:06:34 +0000
-Message-ID: <348103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] faiss: restore `passthru` attributes
+Date: Sat, 12 Oct 2024 15:09:15 +0000
+Message-ID: <348104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348103
-X-GitHub-Login: x123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348104
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The following commit 80931ba844da56228943f61b655a061f7f8a06a3 pushing tmux to 3.5 appears to cause the users shell to not be respected inside of a tmux session on nix-darwin, always falling back to `/bin/sh` no matter if the `default-shell` option is set correctly or not.
+Without the change the `python3Packages.faiss.passthru` are broken:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use tmux 3.5 or later (commit 80931ba844da56228943f61b655a061f7f8a06a3 or newer) on a nix-darwin system
-2. Observe that you are always defaulted to `/bin/sh`, despite having another shell defined as default (both natively via `chsh` or by forcing `default-shell` in tmux)
+    $ nix repl -f.
+    nix-repl> python3Packages.faiss.passthru
+      cudaPackages = «error: attribute 'cudaPackages' missing»;
+      cudaSupport = «error: attribute 'cudaSupport' missing»;
+      pythonSupport = «error: attribute 'pythonSupport' missing»;
 
-### Expected behavior
-tmux respects and uses the correct user shell as it did in 3.4 and below.
+## Things done
 
-### Additional context
-For now I need to revert to tmux 3.4, and I'm using the following overlay:
-https://github.com/x123/dotfiles/commit/1808a2e5d3fb960d66317d2232a150f23e3b5db3#diff-4c16758b5c5c0626884ec3692e2130e50cc772d436e95e2e0257fbee75b9cfe9R6
-
-### Notify maintainers
-
-@matthiasbeyer 
-
-### Metadata
-```console
-$ nix run nixpkgs#nix-info -- -m
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.0.0, macOS 15.0.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.8`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/fpivx4sjcp2vk4rp9nhliln5cwcp3kc6-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/348103
+GitHub: https://github.com/NixOS/nixpkgs/pull/348104
+base-commit: e4c2f26e9d35fb8b434df82c7221e062ab451b32

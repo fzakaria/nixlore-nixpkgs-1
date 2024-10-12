@@ -1,15 +1,19 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "xyven1" <xyven1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git: fix darwin to linux cross-compilation
-Date: Sat, 12 Oct 2024 21:10:13 +0000
-Message-ID: <348010.c2408701057@nixpkgs.nixlore.dev>
-In-Reply-To: <348010@nixpkgs.nixlore.dev>
-References: <348010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: fix typo in darwin build steps
+Date: Sat, 12 Oct 2024 21:11:09 +0000
+Message-ID: <348045.r2364516794@nixpkgs.nixlore.dev>
+In-Reply-To: <348045@nixpkgs.nixlore.dev>
+References: <348045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348010#issuecomment-2408701057
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348045#pullrequestreview-2364516794
+X-GitHub-Login: xyven1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if this actually needs an upstream issue. Contrary to what I initially believed, the platform _can_ actually be overwritten through `uname_*` make flags. Though it would sure be nice if this was documented at least.
+Approved.
+
+Yeah that is really unfortunate. I still can't test on MacOS, but these changes look good to me
+
+Reviewed-by: xyven1 <xyven1@users.noreply.github.com>

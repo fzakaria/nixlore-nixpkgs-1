@@ -1,15 +1,20 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh-abbr does not include completions
-Date: Sat, 12 Oct 2024 16:46:35 +0000
-Message-ID: <348110.c2408623467@nixpkgs.nixlore.dev>
-In-Reply-To: <348110@nixpkgs.nixlore.dev>
-References: <348110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.27.5 -> 1.27.6
+Date: Sat, 12 Oct 2024 16:47:05 +0000
+Message-ID: <348067.c2408623614@nixpkgs.nixlore.dev>
+In-Reply-To: <348067@nixpkgs.nixlore.dev>
+References: <348067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348110#issuecomment-2408623467
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348067#issuecomment-2408623614
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure you are sourcing the right file because when I updated the latest package and sourced it to my zsh, the completions worked just fine.
+Result of `nixpkgs-review pr 348067` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- gallery-dl
+- gallery-dl.dist

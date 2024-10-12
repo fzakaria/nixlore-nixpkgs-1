@@ -1,16 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Delta456" <Delta456@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dae: 0.7.4 -> 0.8.0
-Date: Sat, 12 Oct 2024 11:43:23 +0000
-Message-ID: <347962.c2408533666@nixpkgs.nixlore.dev>
-In-Reply-To: <347962@nixpkgs.nixlore.dev>
-References: <347962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlang: 0.4.4 -> 0.4.8
+Date: Sat, 12 Oct 2024 11:50:28 +0000
+Message-ID: <348011.r2363899510@nixpkgs.nixlore.dev>
+In-Reply-To: <348011@nixpkgs.nixlore.dev>
+References: <348011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347962#issuecomment-2408533666
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348011#pullrequestreview-2363899510
+X-GitHub-Login: Delta456
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pokon548 merge not permitted (#305350): 
-pkgs/tools/networking/dae/default.nix is not in pkgs/by-name/
+Approved.
+
+Thanks for the update!
+
+Reviewed-by: Delta456 <Delta456@users.noreply.github.com>

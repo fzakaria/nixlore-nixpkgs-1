@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegraf: 1.32.0 -> 1.32.1
-Date: Sat, 12 Oct 2024 07:54:53 +0000
-Message-ID: <347876.merged.1728719693@nixpkgs.nixlore.dev>
-In-Reply-To: <347876@nixpkgs.nixlore.dev>
-References: <347876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.term-image: init at 0.7.2
+Date: Sat, 12 Oct 2024 07:57:58 +0000
+Message-ID: <347924.c2408447545@nixpkgs.nixlore.dev>
+In-Reply-To: <347924@nixpkgs.nixlore.dev>
+References: <347924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347876
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347924#issuecomment-2408447545
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97f0c067f3d10b7dff87881de8bbc9710ab8a51e.
+Thanks for the review, @fabaff, I’ve applied your suggestions.

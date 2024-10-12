@@ -1,13 +1,13 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6.qtbase: build with `apple-sdk_15`, propagate `apple-sdk_12`
-Date: Sat, 12 Oct 2024 02:43:11 +0000
-Message-ID: <348027.rc1797534993@nixpkgs.nixlore.dev>
-In-Reply-To: <348027.patch.19d35002e4c9@nixpkgs.nixlore.dev>
-References: <348027@nixpkgs.nixlore.dev> <348027.patch.19d35002e4c9@nixpkgs.nixlore.dev>
+Date: Sat, 12 Oct 2024 02:53:28 +0000
+Message-ID: <348027.rc1797536107@nixpkgs.nixlore.dev>
+In-Reply-To: <348027.rc1797534993@nixpkgs.nixlore.dev>
+References: <348027@nixpkgs.nixlore.dev> <348027.rc1797534993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348027#discussion_r1797534993
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348027#discussion_r1797536107
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    apple-sdk_15
 > +    (darwinMinVersionHook "12.0")
 
-Now that I think about it, this hook isn’t needed. The propagated hook does the same thing. Maybe there should be a comment to that effect? (That the propagated SDK and hook are setting the minimum version even though Qt itself is building with a newer SDK version.)
+Yeah, makes sense, and I can do that. A possible alternative would be to define this stuff in a `let` at the top so that the target and build version are defined together and we can have only one comment linking to the place to look for updates; what do you think of that? It would also be more prominent so that we’re less likely to forget to bump it in future.

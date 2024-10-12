@@ -1,47 +1,75 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.opentelemetry-instrumentation-logging: init at 0.47b0
-Date: Sat, 12 Oct 2024 15:59:41 +0000
-Message-ID: <348109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.opentelemetry-instrumentation-logging: init at 0.47b0
+Date: Sat, 12 Oct 2024 15:59:42 +0000
+Message-ID: <348109.patch.7ffeca78dc6f@nixpkgs.nixlore.dev>
+In-Reply-To: <348109@nixpkgs.nixlore.dev>
+References: <348109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348109/commits/7ffeca78dc6fd8fc7097b37c387d9bf1106ae4c3
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding logging instrumentation for the Opentelemetry https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-logging
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../default.nix                               | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-logging/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348109
-base-commit: a29d2f9a2a4fb54532cb1f996038ef34f7682ed2
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-logging/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-logging/default.nix
+new file mode 100644
+index 000000000000..5d0e946bd1b5
+--- /dev/null
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-logging/default.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  buildPythonPackage,
++  hatchling,
++  opentelemetry-api,
++  opentelemetry-instrumentation,
++  opentelemetry-test-utils,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  inherit (opentelemetry-instrumentation) version src;
++  pname = "opentelemetry-instrumentation-logging";
++  pyproject = true;
++
++  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-logging";
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    opentelemetry-api
++    opentelemetry-instrumentation
++  ];
++
++  nativeCheckInputs = [
++    opentelemetry-test-utils
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "opentelemetry.instrumentation.logging" ];
++
++  meta = opentelemetry-instrumentation.meta // {
++    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-logging";
++    description = "Logging instrumentation for OpenTelemetry";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 247dae388924..09206a88c358 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9407,6 +9407,8 @@ self: super: with self; {
+ 
+   opentelemetry-instrumentation-grpc = callPackage ../development/python-modules/opentelemetry-instrumentation-grpc { };
+ 
++  opentelemetry-instrumentation-logging = callPackage ../development/python-modules/opentelemetry-instrumentation-logging { };
++
+   opentelemetry-instrumentation-psycopg2 = callPackage ../development/python-modules/opentelemetry-instrumentation-psycopg2 { };
+ 
+   opentelemetry-instrumentation-requests = callPackage ../development/python-modules/opentelemetry-instrumentation-requests { };

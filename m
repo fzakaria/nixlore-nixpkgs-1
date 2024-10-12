@@ -1,17 +1,16 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ao: move to aliases
-Date: Sat, 12 Oct 2024 03:27:47 +0000
-Message-ID: <347997.r2363728550@nixpkgs.nixlore.dev>
-In-Reply-To: <347997@nixpkgs.nixlore.dev>
-References: <347997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] circt: fix build failure on darwin platform and refactor
+Date: Sat, 12 Oct 2024 03:30:58 +0000
+Message-ID: <348019.c2408332431@nixpkgs.nixlore.dev>
+In-Reply-To: <348019@nixpkgs.nixlore.dev>
+References: <348019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347997#pullrequestreview-2363728550
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348019#issuecomment-2408332431
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+After rebuilding everything on my machine, it seems like some tests are still failing...
+If it is the same with the ofborg evaluation, I will close this PR and open a new one when I figure out what is causing it to fail.

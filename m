@@ -1,41 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/58] python312Packages.azure-storage-file-share: 12.18.0 -> 12.19.0
-Date: Sat, 12 Oct 2024 17:24:45 +0000
-Message-ID: <348119.patch.d1f6d05fbe1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/58] python312Packages.tableauserverclient: 0.31 -> 0.33
+Date: Sat, 12 Oct 2024 17:24:46 +0000
+Message-ID: <348119.patch.4507d42f13ed@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/d1f6d05fbe1e9b2df861b3ffb9675c78931f4413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/4507d42f13edc1e019698ca90bf7f897c5110e98
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-storage-file-share_12.19.0/sdk/storage/azure-storage-file-share/CHANGELOG.md
+Changelog: https://github.com/tableau/server-client-python/releases/tag/v0.33
 ---
- .../python-modules/azure-storage-file-share/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/tableauserverclient/default.nix    | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-storage-file-share/default.nix b/pkgs/development/python-modules/azure-storage-file-share/default.nix
-index 5169b9a73366..04e4ee8bf5a8 100644
---- a/pkgs/development/python-modules/azure-storage-file-share/default.nix
-+++ b/pkgs/development/python-modules/azure-storage-file-share/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/tableauserverclient/default.nix b/pkgs/development/python-modules/tableauserverclient/default.nix
+index 032b4e189b70..910fd59d0683 100644
+--- a/pkgs/development/python-modules/tableauserverclient/default.nix
++++ b/pkgs/development/python-modules/tableauserverclient/default.nix
+@@ -9,19 +9,20 @@
+   requests,
+   requests-mock,
+   setuptools,
++  typing-extensions,
+   versioneer,
+ }:
  
  buildPythonPackage rec {
-   pname = "azure-storage-file-share";
--  version = "12.18.0";
-+  version = "12.19.0";
+   pname = "tableauserverclient";
+-  version = "0.31";
++  version = "0.33";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.7";
+ 
    src = fetchPypi {
-     pname = "azure_storage_file_share";
-     inherit version;
--    hash = "sha256-CoHa7l4TWYrM3jxzsa7Mxu39zsXpV79AFQwGIvuV3HY=";
-+    hash = "sha256-6npBdNxsUvUKyMMPIoFZ/MNnXR+Lp3G40O/LwxB0Ang=";
+     inherit pname version;
+-    hash = "sha256-e00/+yVKg7dGGq3Os+oWu/F93j5e9dnwWZxKwm+soqM=";
++    hash = "sha256-7yj/Ey3mIR2GZ0gtNkrrtoKEmuA5LihZlM9qPhbROQw=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
+@@ -29,7 +30,10 @@ buildPythonPackage rec {
+     rm versioneer.py
+   '';
+ 
+-  pythonRelaxDeps = [ "urllib3" ];
++  pythonRelaxDeps = [
++    "defusedxml"
++    "urllib3"
++  ];
+ 
+   nativeBuildInputs = [
+     setuptools
+@@ -40,6 +44,7 @@ buildPythonPackage rec {
+     defusedxml
+     requests
+     packaging
++    typing-extensions
+   ];
+ 
+   nativeCheckInputs = [

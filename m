@@ -1,15 +1,16 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: 2.13.4 -> 2.14.0
-Date: Sat, 12 Oct 2024 14:45:12 +0000
-Message-ID: <347736.merged.1728744312@nixpkgs.nixlore.dev>
-In-Reply-To: <347736@nixpkgs.nixlore.dev>
-References: <347736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] gitea: mark as insecure
+Date: Sat, 12 Oct 2024 14:46:30 +0000
+Message-ID: <347957.c2408589678@nixpkgs.nixlore.dev>
+In-Reply-To: <347957@nixpkgs.nixlore.dev>
+References: <347957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347736
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347957#issuecomment-2408589678
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23e578dde3490ebca2b0797e6f60727821c6914d.
+I'd really like to have a review from @techknowlogick for that, then.
+But since we all seem to agree that marking as insecure isn't needed, I'll close.

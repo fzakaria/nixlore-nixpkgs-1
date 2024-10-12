@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.67 -> 0.0.70
-Date: Sat, 12 Oct 2024 17:37:21 +0000
-Message-ID: <346822.c2408638404@nixpkgs.nixlore.dev>
-In-Reply-To: <346822@nixpkgs.nixlore.dev>
-References: <346822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dae: use nix-update-script
+Date: Sat, 12 Oct 2024 18:37:12 +0000
+Message-ID: <346869.closed.1728758232@nixpkgs.nixlore.dev>
+In-Reply-To: <346869@nixpkgs.nixlore.dev>
+References: <346869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346822#issuecomment-2408638404
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346869
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/348120
+Closed without merging.

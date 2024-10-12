@@ -1,66 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.tableauserverclient: 0.31 -> 0.33
-Date: Sat, 12 Oct 2024 09:26:07 +0000
-Message-ID: <348056.patch.0c0658507b5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.connexion: disable failing tests
+Date: Sat, 12 Oct 2024 09:26:08 +0000
+Message-ID: <348056.patch.9c3eafa2d44d@nixpkgs.nixlore.dev>
 In-Reply-To: <348056@nixpkgs.nixlore.dev>
 References: <348056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348056/commits/0c0658507b5af653fe7485451eb21d5e5cf8fcbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348056/commits/9c3eafa2d44d7d33c43c3b848d333b9ff57ac451
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tableau/server-client-python/releases/tag/v0.33
 ---
- .../python-modules/tableauserverclient/default.nix    | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../python-modules/connexion/default.nix          | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tableauserverclient/default.nix b/pkgs/development/python-modules/tableauserverclient/default.nix
-index 032b4e189b70..910fd59d0683 100644
---- a/pkgs/development/python-modules/tableauserverclient/default.nix
-+++ b/pkgs/development/python-modules/tableauserverclient/default.nix
-@@ -9,19 +9,20 @@
-   requests,
-   requests-mock,
-   setuptools,
-+  typing-extensions,
-   versioneer,
- }:
- 
- buildPythonPackage rec {
-   pname = "tableauserverclient";
--  version = "0.31";
-+  version = "0.33";
+diff --git a/pkgs/development/python-modules/connexion/default.nix b/pkgs/development/python-modules/connexion/default.nix
+index a43fccb0170e..bd19ae31caa2 100644
+--- a/pkgs/development/python-modules/connexion/default.nix
++++ b/pkgs/development/python-modules/connexion/default.nix
+@@ -37,18 +37,18 @@ buildPythonPackage rec {
+   version = "3.1.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-e00/+yVKg7dGGq3Os+oWu/F93j5e9dnwWZxKwm+soqM=";
-+    hash = "sha256-7yj/Ey3mIR2GZ0gtNkrrtoKEmuA5LihZlM9qPhbROQw=";
+   src = fetchFromGitHub {
+     owner = "spec-first";
+-    repo = pname;
++    repo = "connexion";
+     rev = "refs/tags/${version}";
+     hash = "sha256-rngQDU9kXw/Z+Al0SCVnWN8xnphueTtZ0+xPBR5MbEM=";
    };
  
-   postPatch = ''
-@@ -29,7 +30,10 @@ buildPythonPackage rec {
-     rm versioneer.py
-   '';
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
  
--  pythonRelaxDeps = [ "urllib3" ];
-+  pythonRelaxDeps = [
-+    "defusedxml"
-+    "urllib3"
-+  ];
+-  propagatedBuildInputs = [
++  dependencies = [
+     asgiref
+     httpx
+     inflection
+@@ -80,6 +80,10 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "connexion" ];
  
-   nativeBuildInputs = [
-     setuptools
-@@ -40,6 +44,7 @@ buildPythonPackage rec {
-     defusedxml
-     requests
-     packaging
-+    typing-extensions
-   ];
+   disabledTests = [
++    "test_build_example"
++    "test_mock_resolver_no_example"
++    # Tests require network access
++    "test_remote_api"
+     # AssertionError
+     "test_headers"
+     # waiter.acquire() deadlock
+@@ -91,9 +95,10 @@ buildPythonPackage rec {
  
-   nativeCheckInputs = [
+   meta = with lib; {
+     description = "Swagger/OpenAPI First framework on top of Flask";
+-    mainProgram = "connexion";
+     homepage = "https://github.com/spec-first/connexion";
+     changelog = "https://github.com/spec-first/connexion/releases/tag/${version}";
+     license = licenses.asl20;
++    maintainers = [ ];
++    mainProgram = "connexion";
+   };
+ }

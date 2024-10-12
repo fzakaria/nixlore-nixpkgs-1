@@ -1,45 +1,125 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fop: 2.8 -> 2.10
-Date: Sat, 12 Oct 2024 16:55:11 +0000
-Message-ID: <348116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fop: 2.8 -> 2.10
+Date: Sat, 12 Oct 2024 16:55:12 +0000
+Message-ID: <348116.patch.031bb6a8eb42@nixpkgs.nixlore.dev>
+In-Reply-To: <348116@nixpkgs.nixlore.dev>
+References: <348116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348116/commits/031bb6a8eb42904060c49ecd985a2af97e510ba3
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fo/fop/package.nix | 74 +++++++++++++--------------------
+ 1 file changed, 30 insertions(+), 44 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348116
-base-commit: 25628a6ed53a3684302d62a2f8930076226fdc15
+diff --git a/pkgs/by-name/fo/fop/package.nix b/pkgs/by-name/fo/fop/package.nix
+index 4981ec2a7a0c..10f09ee5514f 100644
+--- a/pkgs/by-name/fo/fop/package.nix
++++ b/pkgs/by-name/fo/fop/package.nix
+@@ -1,60 +1,43 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, fetchpatch
+-, ant
+-, jdk
+-, jre
+-, makeWrapper
+-, stripJavaArchivesHook
++{
++  lib,
++  fetchFromGitHub,
++  maven,
++  jre,
++  makeWrapper,
++  stripJavaArchivesHook,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++maven.buildMavenPackage rec {
+   pname = "fop";
+-  version = "2.8";
++  version = "2.10";
+ 
+-  src = fetchurl {
+-    url = "mirror://apache/xmlgraphics/fop/fop-${finalAttrs.version}-src.tar.gz";
+-    hash = "sha256-b7Av17wu6Ar/npKOiwYqzlvBFSIuXTpqTacM1sxtBvc=";
++  src = fetchFromGitHub {
++    owner = "apache";
++    repo = "xmlgraphics-fop";
++    rev = "refs/tags/${lib.replaceStrings [ "." ] [ "_" ] version}";
++    hash = "sha256-vp2+RTARdTRuuXBlB956tn7qsKc6baG4qEYe3c4XtFk=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2024-28168.patch";
+-      url = "https://github.com/apache/xmlgraphics-fop/commit/d96ba9a11710d02716b6f4f6107ebfa9ccec7134.patch";
+-      hash = "sha256-zmUA1Tq6iZtvNECCiXebXodp6AikBn10NTZnVHpPMlw=";
+-    })
+-  ];
++  # Note: the hash changes if we disable/enable testing
++  mvnHash = "sha256-J4SgJfd6gdMMJetrzDhXgIhVgpsZJ+kXDdA97PAoW/A=";
++
++  mvnParameters = "-DskipTests";
+ 
+   nativeBuildInputs = [
+-    ant
+-    jdk
+     makeWrapper
+-    stripJavaArchivesHook
++    # stripJavaArchivesHook
+   ];
+ 
+-  # Note: not sure if this is needed anymore
+-  env.JAVA_TOOL_OPTIONS = "-Dfile.encoding=UTF8";
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    # build only the "package" target, which generates the fop command.
+-    ant -f fop/build.xml package
+-
+-    runHook postBuild
+-  '';
+-
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/lib $out/share/doc/fop
+-    cp fop/build/*.jar fop/lib/*.jar $out/lib/
+-    cp -r README fop/examples/ $out/share/doc/fop/
++    install -Dm644 fop*/target/*.jar -t "$out/lib"
++    install -Dm644 README -t "$out/share/doc/fop"
++    cp -r fop/examples/ "$out/share/doc/fop"
+ 
+-    # There is a fop script in the source archive, but it has many impurities.
+-    # Instead of patching out 90 % of the script, we write our own.
+-    makeWrapper ${jre}/bin/java $out/bin/fop \
++    # fop-transcoder-allinone bundles dependencies that will be used by fop-core
++    # we might need to figure out a way to not have to abuse this
++    makeWrapper ${lib.getExe jre} "$out/bin/fop" \
+         --add-flags "-Djava.awt.headless=true" \
+         --add-flags "-classpath $out/lib/\*" \
+         --add-flags "org.apache.fop.cli.Main"
+@@ -80,11 +63,14 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://xmlgraphics.apache.org/fop/";
+     license = lib.licenses.asl20;
+     mainProgram = "fop";
+-    maintainers = with lib.maintainers; [ bjornfor tomasajt ];
++    maintainers = with lib.maintainers; [
++      bjornfor
++      tomasajt
++    ];
+     platforms = jre.meta.platforms;
+     sourceProvenance = with lib.sourceTypes; [
+       fromSource
+       binaryBytecode # source bundles dependencies as jars
+     ];
+   };
+-})
++}

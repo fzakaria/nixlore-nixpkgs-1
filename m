@@ -1,47 +1,91 @@
-From: "Balssh" <Balssh@users.noreply.github.com>
+From: "Balssh" <george.bals25@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.blink-cmp: init at 0.3.1
-Date: Sat, 12 Oct 2024 15:11:26 +0000
-Message-ID: <348105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainer: add balssh
+Date: Sat, 12 Oct 2024 15:11:27 +0000
+Message-ID: <348105.patch.8552adf4476b@nixpkgs.nixlore.dev>
+In-Reply-To: <348105@nixpkgs.nixlore.dev>
+References: <348105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348105/commits/8552adf4476b934844e4380513a94555d1bc62c1
 X-GitHub-Login: Balssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding https://github.com/Saghen/blink.cmp/tree/main as neovim plugin
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix               |  6 +++
+ .../editors/vim/plugins/blink-cmp/default.nix | 48 +++++++++++++++++++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/applications/editors/vim/plugins/blink-cmp/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348105
-base-commit: 3483fc9b108b014218db5f05128b5666fa07d30d
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8f2b91874d43..656fa4c1444c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2328,6 +2328,12 @@
+     githubId = 18467667;
+     name = "Alexander Bantyev";
+   };
++  balssh = {
++    email = "george.bals25@gmail.com";
++    github = "balssh";
++    githubId = 82440615;
++    name = "George Bals";
++  };
+   bananad3v = {
+     email = "banana@banana.is-cool.dev";
+     github = "BANanaD3V";
+diff --git a/pkgs/applications/editors/vim/plugins/blink-cmp/default.nix b/pkgs/applications/editors/vim/plugins/blink-cmp/default.nix
+new file mode 100644
+index 000000000000..c695209459b8
+--- /dev/null
++++ b/pkgs/applications/editors/vim/plugins/blink-cmp/default.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  stdenv,
++  vimUtils,
++}:
++let
++  version = "0.3.1";
++  src = fetchFromGitHub {
++    owner = "Saghen";
++    repo = "blink.cmp";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-bvhLOM0NMx5S069uX2OecEpzYaR3hV4r8nCIPD0f0XQ=";
++  };
++  libExt = if stdenv.hostPlatform.isDarwin then "dylib" else "so";
++  blink-fuzzy-lib = rustPlatform.buildRustPackage {
++    inherit version src;
++    pname = "blink-fuzzy-lib";
++    env = {
++      # TODO: remove this if plugin stops using nightly rust
++      RUSTC_BOOTSTRAP = true;
++    };
++    cargoLock = {
++      lockFile = ./Cargo.lock;
++      outputHashes = {
++        "c-marshalling-0.2.0" = "sha256-eL6nkZOtuLLQ0r31X7uroUUDYZsWOJ9KNXl4NCVNRuw=";
++        "frizbee-0.1.0" = "sha256-zO2S282DVCjnALMXu3GxmAfjCXsPNUZ7+xgiqITfGmU=";
++      };
++    };
++  };
++in
++vimUtils.buildVimPlugin {
++  pname = "blink-cmp";
++  inherit version src;
++  preInstall = ''
++    mkdir -p target/release
++    ln -s ${blink-fuzzy-lib}/lib/libblink_cmp_fuzzy.${libExt} target/release/libblink_cmp_fuzzy.${libExt}
++  '';
++  meta = {
++    description = "Performant, batteries-included completion plugin for Neovim";
++    homepage = "https://github.com/saghen/blink.cmp";
++    maintainers = with lib.maintainers; [ balssh redxtech ];
++  };
++  doInstallCheck = true;
++  nvimRequireCheck = "blink-cmp";
++}

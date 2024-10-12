@@ -1,228 +1,38 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/58] tests/lomiri: Test keymap switch, make keymap OCR more consistent
-Date: Sat, 12 Oct 2024 17:24:36 +0000
-Message-ID: <348119.patch.e703b7bb3b58@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/58] lomiri.mediascanner2: 0.116 -> 0.117
+Date: Sat, 12 Oct 2024 17:24:37 +0000
+Message-ID: <348119.patch.aee59eb2e779@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/e703b7bb3b582ba2186fdfb11d697f8a5525734d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/aee59eb2e779fea182d29255a800948eb8bdc380
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/lomiri.nix | 171 +++++++++++++++++++++--------------------
- 1 file changed, 87 insertions(+), 84 deletions(-)
+ pkgs/desktops/lomiri/services/mediascanner2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
-index 66f921610460..1ff68e85b94d 100644
---- a/nixos/tests/lomiri.nix
-+++ b/nixos/tests/lomiri.nix
-@@ -4,6 +4,52 @@ let
-   user = "alice";
-   description = "Alice Foobar";
-   password = "foobar";
-+
-+  # tmpfiles setup to make OCRing on terminal output more reliable
-+  terminalOcrTmpfilesSetup =
-+    {
-+      pkgs,
-+      lib,
-+      config,
-+    }:
-+    let
-+      white = "255, 255, 255";
-+      black = "0, 0, 0";
-+      colorSection = color: {
-+        Color = color;
-+        Bold = true;
-+        Transparency = false;
-+      };
-+      terminalColors = pkgs.writeText "customized.colorscheme" (
-+        lib.generators.toINI { } {
-+          Background = colorSection white;
-+          Foreground = colorSection black;
-+          Color2 = colorSection black;
-+          Color2Intense = colorSection black;
-+        }
-+      );
-+      terminalConfig = pkgs.writeText "terminal.ubports.conf" (
-+        lib.generators.toINI { } {
-+          General = {
-+            colorScheme = "customized";
-+            fontSize = "16";
-+            fontStyle = "Inconsolata";
-+          };
-+        }
-+      );
-+      confBase = "${config.users.users.${user}.home}/.config";
-+      userDirArgs = {
-+        mode = "0700";
-+        user = user;
-+        group = "users";
-+      };
-+    in
-+    {
-+      "${confBase}".d = userDirArgs;
-+      "${confBase}/terminal.ubports".d = userDirArgs;
-+      "${confBase}/terminal.ubports/customized.colorscheme".L.argument = "${terminalColors}";
-+      "${confBase}/terminal.ubports/terminal.ubports.conf".L.argument = "${terminalConfig}";
-+    };
- in
- {
-   greeter = makeTest (
-@@ -154,47 +200,9 @@ in
-           };
+diff --git a/pkgs/desktops/lomiri/services/mediascanner2/default.nix b/pkgs/desktops/lomiri/services/mediascanner2/default.nix
+index 79670a8eb499..3a1fbe01221a 100644
+--- a/pkgs/desktops/lomiri/services/mediascanner2/default.nix
++++ b/pkgs/desktops/lomiri/services/mediascanner2/default.nix
+@@ -28,13 +28,13 @@
  
-           # Help with OCR
--          systemd.tmpfiles.settings =
--            let
--              white = "255, 255, 255";
--              black = "0, 0, 0";
--              colorSection = color: {
--                Color = color;
--                Bold = true;
--                Transparency = false;
--              };
--              terminalColors = pkgs.writeText "customized.colorscheme" (
--                lib.generators.toINI { } {
--                  Background = colorSection white;
--                  Foreground = colorSection black;
--                  Color2 = colorSection black;
--                  Color2Intense = colorSection black;
--                }
--              );
--              terminalConfig = pkgs.writeText "terminal.ubports.conf" (
--                lib.generators.toINI { } {
--                  General = {
--                    colorScheme = "customized";
--                    fontSize = "16";
--                    fontStyle = "Inconsolata";
--                  };
--                }
--              );
--              confBase = "${config.users.users.${user}.home}/.config";
--              userDirArgs = {
--                mode = "0700";
--                user = user;
--                group = "users";
--              };
--            in
--            {
--              "10-lomiri-test-setup" = {
--                "${confBase}".d = userDirArgs;
--                "${confBase}/terminal.ubports".d = userDirArgs;
--                "${confBase}/terminal.ubports/customized.colorscheme".L.argument = "${terminalColors}";
--                "${confBase}/terminal.ubports/terminal.ubports.conf".L.argument = "${terminalConfig}";
--              };
--            };
-+          systemd.tmpfiles.settings = {
-+            "10-lomiri-test-setup" = terminalOcrTmpfilesSetup { inherit pkgs lib config; };
-+          };
-         };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mediascanner2";
+-  version = "0.116";
++  version = "0.117";
  
-       enableOCR = true;
-@@ -371,47 +379,9 @@ in
-           };
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/mediascanner2";
+     rev = finalAttrs.version;
+-    hash = "sha256-aRNT3DSPxz/vf6gqipf5Qc5zyDGFMHWONevAslwOrCY=";
++    hash = "sha256-e1vDPnIIfevXj9ODEEKJ2y4TiU0H+08aTf2vU+emdQk=";
+   };
  
-           # Help with OCR
--          systemd.tmpfiles.settings =
--            let
--              white = "255, 255, 255";
--              black = "0, 0, 0";
--              colorSection = color: {
--                Color = color;
--                Bold = true;
--                Transparency = false;
--              };
--              terminalColors = pkgs.writeText "customized.colorscheme" (
--                lib.generators.toINI { } {
--                  Background = colorSection white;
--                  Foreground = colorSection black;
--                  Color2 = colorSection black;
--                  Color2Intense = colorSection black;
--                }
--              );
--              terminalConfig = pkgs.writeText "terminal.ubports.conf" (
--                lib.generators.toINI { } {
--                  General = {
--                    colorScheme = "customized";
--                    fontSize = "16";
--                    fontStyle = "Inconsolata";
--                  };
--                }
--              );
--              confBase = "${config.users.users.${user}.home}/.config";
--              userDirArgs = {
--                mode = "0700";
--                user = user;
--                group = "users";
--              };
--            in
--            {
--              "10-lomiri-test-setup" = {
--                "${confBase}".d = userDirArgs;
--                "${confBase}/terminal.ubports".d = userDirArgs;
--                "${confBase}/terminal.ubports/customized.colorscheme".L.argument = "${terminalColors}";
--                "${confBase}/terminal.ubports/terminal.ubports.conf".L.argument = "${terminalConfig}";
--              };
--            };
-+          systemd.tmpfiles.settings = {
-+            "10-lomiri-test-setup" = terminalOcrTmpfilesSetup { inherit pkgs lib config; };
-+          };
-         };
- 
-       enableOCR = true;
-@@ -732,8 +702,17 @@ in
-             # Help with OCR
-             fonts.packages = [ pkgs.inconsolata ];
- 
--            # Non-QWERTY keymap to test keymap patch
--            services.xserver.xkb.layout = "de";
-+            services.xserver.xkb.layout = lib.strings.concatStringsSep "," [
-+              # Start with a non-QWERTY keymap to test keymap patch
-+              "de"
-+              # Then a QWERTY one to test switching
-+              "us"
-+            ];
-+
-+            # Help with OCR
-+            systemd.tmpfiles.settings = {
-+              "10-lomiri-test-setup" = terminalOcrTmpfilesSetup { inherit pkgs lib config; };
-+            };
-           };
- 
-         enableOCR = true;
-@@ -784,6 +763,30 @@ in
-                 machine.send_chars("touch ${pwInput}\n")
-                 machine.wait_for_file("/home/alice/${pwOutput}", 10)
- 
-+                # Issues with this keybind: input leaks to focused surface, may open launcher
-+                # Don't have the keyboard indicator to handle this better
-+                machine.send_key("meta_l-spc")
-+                machine.wait_for_console_text('SET KEYMAP "us"')
-+
-+                # Handle keybind fallout
-+                machine.sleep(10) # wait for everything to settle
-+                machine.send_key("esc") # close launcher in case it was opened
-+                machine.sleep(2) # wait for animation to finish
-+                # Make sure input leaks are gone
-+                machine.send_key("backspace")
-+                machine.send_key("backspace")
-+                machine.send_key("backspace")
-+                machine.send_key("backspace")
-+                machine.send_key("backspace")
-+                machine.send_key("backspace")
-+                machine.send_key("backspace")
-+                machine.send_key("backspace")
-+                machine.send_key("backspace")
-+                machine.send_key("backspace")
-+
-+                machine.send_chars("touch ${pwInput}\n")
-+                machine.wait_for_file("/home/alice/${pwInput}", 10)
-+
-                 machine.send_key("alt-f4")
-           '';
-       }
+   outputs = [

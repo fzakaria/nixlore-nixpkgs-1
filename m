@@ -1,32 +1,121 @@
-From: "K900" <me@0upti.me>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/58] nixos/tests/nixos-rebuild-target-host: fix test
-Date: Sat, 12 Oct 2024 17:24:25 +0000
-Message-ID: <348119.patch.0fb07c98f099@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/58] lomiri.u1db-qt: 0.1.7 -> 0.1.8
+Date: Sat, 12 Oct 2024 17:24:26 +0000
+Message-ID: <348119.patch.93be9f963d4d@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/0fb07c98f0998d9bd450d51e99717d01ca73ce76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/93be9f963d4d12ad5f08433dddbea154274cc1e6
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #348043
 ---
- nixos/tests/nixos-rebuild-target-host.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../lomiri/development/u1db-qt/default.nix    | 56 ++++++++-----------
+ 1 file changed, 24 insertions(+), 32 deletions(-)
 
-diff --git a/nixos/tests/nixos-rebuild-target-host.nix b/nixos/tests/nixos-rebuild-target-host.nix
-index bf80b2fa6606..4a210f94fd22 100644
---- a/nixos/tests/nixos-rebuild-target-host.nix
-+++ b/nixos/tests/nixos-rebuild-target-host.nix
-@@ -24,6 +24,8 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+diff --git a/pkgs/desktops/lomiri/development/u1db-qt/default.nix b/pkgs/desktops/lomiri/development/u1db-qt/default.nix
+index 8eeffa84ce35..9bba0d914c7a 100644
+--- a/pkgs/desktops/lomiri/development/u1db-qt/default.nix
++++ b/pkgs/desktops/lomiri/development/u1db-qt/default.nix
+@@ -1,25 +1,26 @@
+-{ stdenv
+-, lib
+-, fetchFromGitLab
+-, fetchpatch
+-, gitUpdater
+-, testers
+-, cmake
+-, dbus-test-runner
+-, pkg-config
+-, qtbase
+-, qtdeclarative
++{
++  stdenv,
++  lib,
++  fetchFromGitLab,
++  fetchpatch,
++  gitUpdater,
++  testers,
++  cmake,
++  dbus-test-runner,
++  pkg-config,
++  qtbase,
++  qtdeclarative,
+ }:
  
-       system.build.privateKey = snakeOilPrivateKey;
-       system.build.publicKey = snakeOilPublicKey;
-+      # needed to provide STC implementation for target
-+      system.switch.enable = true;
-     };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "u1db-qt";
+-  version = "0.1.7";
++  version = "0.1.8";
  
-     target = { nodes, lib, ... }: let
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/u1db-qt";
+     rev = finalAttrs.version;
+-    hash = "sha256-qlWkxpiVEUbpsKhzR0s7SKaEFCLM2RH+v9XmJ3qLoGY=";
++    hash = "sha256-KmAEgnWHY0cDKJqRhZpY0fzVjNlEU67e559XEbAPpJI=";
+   };
+ 
+   outputs = [
+@@ -29,12 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   patches = [
+-    # Fixes some issues with the pkg-config file
+-    # Remove when https://gitlab.com/ubports/development/core/u1db-qt/-/merge_requests/7 merged & in release
++    # Remove when https://gitlab.com/ubports/development/core/u1db-qt/-/merge_requests/8 merged & in release
+     (fetchpatch {
+-      name = "0001-u1db-qt-Fix-pkg-config-files-includedir-variable.patch";
+-      url = "https://gitlab.com/ubports/development/core/u1db-qt/-/commit/ddafbfadfad6dfc508a866835354a4701dda1fe1.patch";
+-      hash = "sha256-entwjU9TiHuSuht7Cdl0k1v0cP7350a04/FXgTVhGmk=";
++      name = "0001-u1db-qt-Use-BUILD_TESTING.patch";
++      url = "https://gitlab.com/ubports/development/core/u1db-qt/-/commit/df5d526df26c056d54bfa532a3a3fa025d655690.patch";
++      hash = "sha256-CILMcvqXrTbEL/N2Tic4IsKLnTtmFJ2QbV3r4PsQ5t0=";
+     })
+   ];
+ 
+@@ -48,10 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # For our automatic pkg-config output patcher to work, prefix must be used here
+     substituteInPlace libu1db-qt.pc.in \
+       --replace-fail 'libdir=''${exec_prefix}/lib' 'libdir=''${prefix}/lib'
+-  '' + lib.optionalString (!finalAttrs.finalPackage.doCheck) ''
+-    # Other locations add dependencies to custom check target from tests
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail 'add_subdirectory(tests)' 'add_custom_target(check COMMAND "echo check dummy")'
+   '';
+ 
+   strictDeps = true;
+@@ -67,9 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+     qtdeclarative
+   ];
+ 
+-  nativeCheckInputs = [
+-    dbus-test-runner
+-  ];
++  nativeCheckInputs = [ dbus-test-runner ];
+ 
+   cmakeFlags = [
+     # Needs qdoc, see https://github.com/NixOS/nixpkgs/pull/245379
+@@ -104,14 +98,12 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = gitUpdater { };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Qt5 binding and QtQuick2 plugin for U1DB";
+     homepage = "https://gitlab.com/ubports/development/core/u1db-qt";
+-    license = licenses.lgpl3Only;
+-    maintainers = teams.lomiri.members;
+-    platforms = platforms.linux;
+-    pkgConfigModules = [
+-      "libu1db-qt5"
+-    ];
++    license = lib.licenses.lgpl3Only;
++    maintainers = lib.teams.lomiri.members;
++    platforms = lib.platforms.linux;
++    pkgConfigModules = [ "libu1db-qt5" ];
+   };
+ })

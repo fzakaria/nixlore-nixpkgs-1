@@ -1,17 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogs: remove
-Date: Sat, 12 Oct 2024 09:33:06 +0000
-Message-ID: <348053.r2363839990@nixpkgs.nixlore.dev>
-In-Reply-To: <348053@nixpkgs.nixlore.dev>
-References: <348053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nfs-ganesha: build man pages
+Date: Sat, 12 Oct 2024 09:33:09 +0000
+Message-ID: <347791.merged.1728725589@nixpkgs.nixlore.dev>
+In-Reply-To: <347791@nixpkgs.nixlore.dev>
+References: <347791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348053#pullrequestreview-2363839990
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347791
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Merged into master as 60158f917b16c134f73a59b5afe64474cda7e381.

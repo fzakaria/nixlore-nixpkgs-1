@@ -1,37 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_24: 2.24.8 -> 2.24.9
-Date: Sat, 12 Oct 2024 07:05:55 +0000
-Message-ID: <348038.c2408428932@nixpkgs.nixlore.dev>
-In-Reply-To: <348038@nixpkgs.nixlore.dev>
-References: <348038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiortm: 0.9.11 -> 0.9.12
+Date: Sat, 12 Oct 2024 07:08:23 +0000
+Message-ID: <348041.c2408429641@nixpkgs.nixlore.dev>
+In-Reply-To: <348041@nixpkgs.nixlore.dev>
+References: <348041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348038#issuecomment-2408428932
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348041#issuecomment-2408429641
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Result of `nixpkgs-review pr 348041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+  2 packages built:
 
-Command: `nixpkgs-review pr 348038`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- colmena
-- harmonia
-- nil
-- nix-eval-jobs
-- nix-fast-build
-- nix-fast-build.dist
-- nix-serve
-- nixVersions.latest
-- nixVersions.latest.debug
-- nixVersions.latest.dev
-- nixVersions.latest.doc
-- nixVersions.latest.man
+- python312Packages.aiortm
+- python312Packages.aiortm.dist

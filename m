@@ -1,77 +1,42 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/58] harbor-cli: init at 0.0.1
-Date: Sat, 12 Oct 2024 17:25:04 +0000
-Message-ID: <348119.patch.caede47e1fc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/58] boxbuddy: 2.2.12 -> 2.2.13
+Date: Sat, 12 Oct 2024 17:25:05 +0000
+Message-ID: <348119.patch.d230b762e9e7@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/caede47e1fc070ebc253311c1b3793304bf8edd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/d230b762e9e7fd658b533ce9e229cd6d127f25b5
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/harbor-cli/package.nix | 52 ++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/ha/harbor-cli/package.nix
+ pkgs/by-name/bo/boxbuddy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ha/harbor-cli/package.nix b/pkgs/by-name/ha/harbor-cli/package.nix
-new file mode 100644
-index 000000000000..c47f50ecc2aa
---- /dev/null
-+++ b/pkgs/by-name/ha/harbor-cli/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  testers,
-+  harbor-cli,
-+  installShellFiles,
-+}:
-+
-+buildGoModule rec {
-+  pname = "harbor-cli";
-+  version = "0.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "goharbor";
-+    repo = "harbor-cli";
-+    rev = "v${version}";
-+    hash = "sha256-WSADuhr6p8N0Oh1xIG7yItM6t0EWUiAkzNbdKsSc4WA=";
-+  };
-+
-+  vendorHash = "sha256-UUD9/5+McR1t5oO4/6TSScT7hhSKM0OpBf94LVQG1Pw=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/goharbor/harbor-cli/cmd/harbor/internal/version.Version=${version}"
-+  ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd harbor \
-+      --bash <($out/bin/harbor completion bash) \
-+      --fish <($out/bin/harbor completion fish) \
-+      --zsh <($out/bin/harbor completion zsh)
-+  '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = harbor-cli;
-+    command = "harbor version";
-+  };
-+
-+  meta = {
-+    homepage = "https://github.com/goharbor/harbor-cli";
-+    description = "Command-line tool facilitates seamless interaction with the Harbor container registry";
-+    changelog = "https://github.com/goharbor/harbor-cli/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ aaronjheng ];
-+    mainProgram = "harbor";
-+  };
-+}
+diff --git a/pkgs/by-name/bo/boxbuddy/package.nix b/pkgs/by-name/bo/boxbuddy/package.nix
+index db8e357899f6..34c3cd1911ac 100644
+--- a/pkgs/by-name/bo/boxbuddy/package.nix
++++ b/pkgs/by-name/bo/boxbuddy/package.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "boxbuddy";
+-  version = "2.2.12";
++  version = "2.2.13";
+ 
+   src = fetchFromGitHub {
+     owner = "Dvlv";
+     repo = "BoxBuddyRS";
+     rev = version;
+-    hash = "sha256-PoPIIwe2SlK/iQTyqIhMG0dRobU98L5hnOciMmi9coo=";
++    hash = "sha256-47LOwBm7ql3Nvx6PZ2+x5aR9LSpzc8xuixdvKGdNS94=";
+   };
+ 
+-  cargoHash = "sha256-En5TVCW/URJEry4sTd+vdi8K1YO2L0X5pYu/TGsrx6U=";
++  cargoHash = "sha256-W4W2tnnNgBcGD0/t5pobj4ca/YrRkHE1l5dIVe21KPU=";
+ 
+   # The software assumes it is installed either in flatpak or in the home directory
+   # so the xdg data path needs to be patched here

@@ -1,65 +1,45 @@
-From: "Liam Murphy" <liampm32@gmail.com>
+From: "thtrf" <thtrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isabelle: fix darwin build
-Date: Sat, 12 Oct 2024 13:28:10 +0000
-Message-ID: <348092.patch.d7c4d4acad13@nixpkgs.nixlore.dev>
-In-Reply-To: <348092@nixpkgs.nixlore.dev>
-References: <348092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.tauri-apps.tauri-vscode: init at 0.2.9
+Date: Sat, 12 Oct 2024 13:34:27 +0000
+Message-ID: <348093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348092/commits/d7c4d4acad13462f716579897006e3c0faeac6f6
-X-GitHub-Login: Liamolucko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348093
+X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes to isabelle-sha1 were necessary due to #349555: it results
-in needing to pass `-syslibroot $SDKROOT` in addition to `-lSystem` when
-invoking ld64 directly. But a simpler solution was to use $CC instead,
-since it passes all those flags automatically, which is also how it's
-built upstream (their build script sets `LD="gcc"`).
----
- pkgs/by-name/is/isabelle/package.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
-index 504213a29ad0..50e0a70fcca4 100644
---- a/pkgs/by-name/is/isabelle/package.nix
-+++ b/pkgs/by-name/is/isabelle/package.nix
-@@ -30,14 +30,11 @@ let
-       hash = "sha256-DB/ETVZhbT82IMZA97TmHG6gJcGpFavxDKDTwPzIF80=";
-     };
- 
--    buildPhase = (if stdenv.hostPlatform.isDarwin then ''
--      LDFLAGS="-dynamic -undefined dynamic_lookup -lSystem"
--    '' else ''
--      LDFLAGS="-fPIC -shared"
--    '') + ''
-+    buildPhase = ''
-       CFLAGS="-fPIC -I."
-+      LDFLAGS="-fPIC -shared"
-       $CC $CFLAGS -c sha1.c -o sha1.o
--      $LD $LDFLAGS sha1.o -o libsha1.so
-+      $CC $LDFLAGS sha1.o -o libsha1.so
-     '';
- 
-     installPhase = ''
-@@ -73,8 +70,9 @@ in stdenv.mkDerivation (finalAttrs: rec {
- 
-   nativeBuildInputs = [ java ];
- 
--  buildInputs = [ polyml veriT vampire eprover-ho nettools ]
--    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ java procps ];
-+  buildInputs = [ polyml veriT vampire eprover-ho nettools ];
-+
-+  propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ procps ];
- 
-   sourceRoot = "${dirname}${lib.optionalString stdenv.hostPlatform.isDarwin ".app"}";
- 
-@@ -221,7 +219,6 @@ in stdenv.mkDerivation (finalAttrs: rec {
-     license = licenses.bsd3;
-     maintainers = [ maintainers.jwiegley maintainers.jvanbruegge ];
-     platforms = platforms.unix;
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- 
-   passthru.withComponents = f:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348093
+base-commit: fe17be0af8ff0de556b774b0fb176e96cb0ab080

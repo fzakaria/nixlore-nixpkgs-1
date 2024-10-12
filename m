@@ -1,16 +1,22 @@
-From: "peigongdsd" <peigongdsd@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_46_=E2=86=92_47?=
-Date: Sat, 12 Oct 2024 06:06:39 +0000
-Message-ID: <333911.c2408410318@nixpkgs.nixlore.dev>
-In-Reply-To: <333911@nixpkgs.nixlore.dev>
-References: <333911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-rebuild: Support `system.nix` by default
+Date: Sat, 12 Oct 2024 07:59:03 +0000
+Message-ID: <333788.c2408447800@nixpkgs.nixlore.dev>
+In-Reply-To: <333788@nixpkgs.nixlore.dev>
+References: <333788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911#issuecomment-2408410318
-X-GitHub-Login: peigongdsd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333788#issuecomment-2408447800
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like some images are missing for the settings app. Maybe this is a bug or maybe just on my side.
-![image](https://github.com/user-attachments/assets/a9df72cd-3e87-4020-a6a2-a8b51c52139c)
+@infinisil I have force-updated the branch on my fork that I linked before.
+[permalink](https://github.com/amozeo/nixpkgs/tree/ec906113ced73d2368edeb3e96b8fd58cdd89225), [latest](https://github.com/amozeo/nixpkgs/tree/pkgs/nixos-rebuild/test-configuration-detection), [permalink diff](https://github.com/nixos/nixpkgs/compare/master...ec906113ced73d2368edeb3e96b8fd58cdd89225), [latest diff](https://github.com/infinisil/nixpkgs/compare/nixos-rebuild-improvements...amozeo:nixpkgs:pkgs/nixos-rebuild/test-configuration-detection).
+I want to make sure before I do something. Are you sure that I should make 4 separate pull requests for each feature that this batch of commits brings?
+These pull requests would be named:
+- nixos-{rebuild, install}: Support `system.nix` by default and improve configuration detection
+- lib/version-info-fixup: create
+- nixos-generate-config: Introduce templates
+- nixos-rebuild: Add test for configuration detection

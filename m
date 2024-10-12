@@ -1,81 +1,45 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Tomo" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/58] lomiri.qqc2-suru-style: nixfmt, modernise abit
-Date: Sat, 12 Oct 2024 17:24:39 +0000
-Message-ID: <348119.patch.d0f3e36522ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/58] hop-cli: move throw to top-level/aliases.nix
+Date: Sat, 12 Oct 2024 17:24:40 +0000
+Message-ID: <348119.patch.bd16c700bf0e@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/d0f3e36522ef0c8a39fb5b4a6d1e8b3a425c1634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/bd16c700bf0e7bd13e7ec99e206757a371777aee
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also fixed the spacing in the comment for consistency.
 ---
- .../lomiri/qml/qqc2-suru-style/default.nix    | 33 ++++++++++---------
- 1 file changed, 18 insertions(+), 15 deletions(-)
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 2 --
+ 2 files changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix b/pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix
-index a46199d57072..967485fcf403 100644
---- a/pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix
-+++ b/pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix
-@@ -1,10 +1,11 @@
--{ stdenv
--, lib
--, fetchFromGitLab
--, gitUpdater
--, qmake
--, qtdeclarative
--, qtquickcontrols2
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitLab,
-+  gitUpdater,
-+  qmake,
-+  qtdeclarative,
-+  qtquickcontrols2,
- }:
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index e9f08fe3c06e..20d0cbbf86ad 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -719,6 +719,7 @@ mapAliases {
+   hip-common = throw "'hip-common' has been replaced with 'rocmPackages.hip-common'"; # Added 2023-10-08
+   hip-nvidia = throw "'hip-nvidia' has been removed in favor of 'rocmPackages.clr'"; # Added 2023-10-08
+   hll2390dw-cups = throw "The hll2390dw-cups package was dropped since it was unmaintained."; # Added 2024-06-21
++  hop-cli = throw "hop-cli has been removed as the service has been shut-down"; # Added 2024-08-13
+   ht-rust = xh; # Added 2021-02-13
+   hydra_unstable = hydra; # Added 2024-08-22
+   hydron = throw "hydron has been removed as the project has been archived upstream since 2022 and is affected by a severe remote code execution vulnerability";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3107d86d81c3..dca6653f586c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14998,8 +14998,6 @@ with pkgs;
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -14,16 +15,14 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/qqc2-suru-style";
--    rev = finalAttrs.version;
-+    rev = "refs/tags/${finalAttrs.version}";
-     hash = "sha256-kAgHsNWwUWxHg26bTMmlq8m9DR4+ob4pl/oUX7516hM=";
+   hop = callPackage ../development/compilers/hop { };
+ 
+-  hop-cli = throw "hop-cli has been removed as the service has been shut-down"; #Added 2024-08-13
+-
+   falcon = callPackage ../development/interpreters/falcon {
+     stdenv = gcc10Stdenv;
    };
- 
-   # QMake can't find Qt modules from buildInputs
-   strictDeps = false;
- 
--  nativeBuildInputs = [
--    qmake
--  ];
-+  nativeBuildInputs = [ qmake ];
- 
-   buildInputs = [
-     qtdeclarative
-@@ -34,12 +33,16 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru.updateScript = gitUpdater { };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Suru Style for QtQuick Controls 2";
-     homepage = "https://gitlab.com/ubports/development/core/qqc2-suru-style";
-     changelog = "https://gitlab.com/ubports/development/core/qqc2-suru-style/-/blob/${finalAttrs.version}/ChangeLog";
--    license = with licenses; [ gpl2Plus lgpl3Only cc-by-sa-30 ];
--    maintainers = teams.lomiri.members;
--    platforms = platforms.unix;
-+    license = with lib.licenses; [
-+      gpl2Plus
-+      lgpl3Only
-+      cc-by-sa-30
-+    ];
-+    maintainers = lib.teams.lomiri.members;
-+    platforms = lib.platforms.unix;
-   };
- })

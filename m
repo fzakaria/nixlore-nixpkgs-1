@@ -1,53 +1,185 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3.pkgs.home-assistant-chip-*: build from source
-Date: Sat, 12 Oct 2024 21:04:21 +0000
-Message-ID: <348149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zap-chip: init at 2024.09.27
+Date: Sat, 12 Oct 2024 21:04:22 +0000
+Message-ID: <348149.patch.1d1c704b2eec@nixpkgs.nixlore.dev>
+In-Reply-To: <348149@nixpkgs.nixlore.dev>
+References: <348149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348149/commits/1d1c704b2eec67ebdccecf2a81d5956fbd05b77f
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently home assistant relies on prebuilt wheels for some components. this packages the necessary components from source.
-
-The build is quite complex and took me quite some time. The good news is that in between a new version was released and I had to adapt nothing, which is a sign that the expression should be maintainable in the long run, I hope.
-
-I left the same maintainers on the package containing the wheels and added myself to the build tool.
-
-Note that my install of home-assistant does not rely on this particular python module so this is not tested beyond the nixos test.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ ...ont-download-copyfiles-to-copy-files.patch | 42 +++++++++++
+ .../zap-chip/dont-get-version-from-git.patch  | 28 +++++++
+ pkgs/by-name/za/zap-chip/package.nix          | 74 +++++++++++++++++++
+ 3 files changed, 144 insertions(+)
+ create mode 100644 pkgs/by-name/za/zap-chip/dont-download-copyfiles-to-copy-files.patch
+ create mode 100644 pkgs/by-name/za/zap-chip/dont-get-version-from-git.patch
+ create mode 100644 pkgs/by-name/za/zap-chip/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348149
-base-commit: 4a7b05c9891d0bb582f80a08e3d5feea6cd41b38
+diff --git a/pkgs/by-name/za/zap-chip/dont-download-copyfiles-to-copy-files.patch b/pkgs/by-name/za/zap-chip/dont-download-copyfiles-to-copy-files.patch
+new file mode 100644
+index 000000000000..6b6e0307f48f
+--- /dev/null
++++ b/pkgs/by-name/za/zap-chip/dont-download-copyfiles-to-copy-files.patch
+@@ -0,0 +1,42 @@
++diff --git a/src-script/pack-apack-win-linux.js b/src-script/pack-apack-win-linux.js
++index 0120f9f9..41fcf99c 100644
++--- a/src-script/pack-apack-win-linux.js
+++++ b/src-script/pack-apack-win-linux.js
++@@ -6,12 +6,12 @@ exports.default = async function (context) {
++     context.electronPlatformName === 'win32' ||
++     context.electronPlatformName === 'linux'
++   ) {
++-    return scriptUtil.executeCmd({}, 'npx', [
++-      'copyfiles',
++-      '-V',
++-      '-f',
++-      path.resolve(context.outDir, '../apack.json'),
++-      context.appOutDir
+++    return scriptUtil.executeCmd({}, 'install', [
+++      '-m466',
+++      '-v',
+++      '-Dt',
+++      context.appOutDir,
+++      path.resolve(context.outDir, '../apack.json')
++     ])
++   }
++ }
++diff --git a/src-script/script-util.js b/src-script/script-util.js
++index 1897c2b8..9faa5f20 100644
++--- a/src-script/script-util.js
+++++ b/src-script/script-util.js
++@@ -181,11 +181,9 @@ async function rebuildBackendIfNeeded() {
++   return scriptUtil
++     .executeCmd({}, 'npx', ['tsc', '--build', './tsconfig.json'])
++     .then(() =>
++-      scriptUtil.executeCmd({}, 'npx', [
++-        'copyfiles',
++-        './src-electron/**/*.sql',
++-        './src-electron/icons/*',
++-        './dist/'
+++      scriptUtil.executeCmd({}, 'bash', [
+++        '-xec',
+++        'for i in ./src-electron/**/*.sql ./src-electron/icons/*; do install -m 644 -Dt dist/$(dirname $i) $i; done'
++       ])
++     )
++ }
+diff --git a/pkgs/by-name/za/zap-chip/dont-get-version-from-git.patch b/pkgs/by-name/za/zap-chip/dont-get-version-from-git.patch
+new file mode 100644
+index 000000000000..ec31cab794fc
+--- /dev/null
++++ b/pkgs/by-name/za/zap-chip/dont-get-version-from-git.patch
+@@ -0,0 +1,28 @@
++diff --git a/src-script/script-util.js b/src-script/script-util.js
++index 1897c2b8..aaf9a08b 100644
++--- a/src-script/script-util.js
+++++ b/src-script/script-util.js
++@@ -196,23 +194,6 @@ async function rebuildBackendIfNeeded() {
++  * ads the timestamp and saves it into .version.json
++  */
++ async function stampVersion() {
++-  try {
++-    let out = await getStdout('{"hash": null,"date": null}', 'git', [
++-      'log',
++-      '-1',
++-      '--format={"hash": "%H","timestamp": %ct}'
++-    ])
++-    let version = JSON.parse(out)
++-    let d = new Date(version.timestamp * 1000) // git gives seconds, Date needs milliseconds
++-    let result = await setPackageJsonVersion(d, 'real')
++-    version.date = d
++-    version.zapVersion = result.version
++-    let versionFile = path.join(__dirname, '../.version.json')
++-    console.log(`🔍 Git commit: ${version.hash} from ${version.date}`)
++-    await fsp.writeFile(versionFile, JSON.stringify(version))
++-  } catch (err) {
++-    console.log(`Error retrieving version: ${err}`)
++-  }
++ }
++ 
++ /**
+diff --git a/pkgs/by-name/za/zap-chip/package.nix b/pkgs/by-name/za/zap-chip/package.nix
+new file mode 100644
+index 000000000000..e2e8f2e896ae
+--- /dev/null
++++ b/pkgs/by-name/za/zap-chip/package.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  buildNpmPackage,
++  electron_31,
++  fetchFromGitHub,
++  writers,
++}:
++
++let
++  electron = electron_31;
++in
++buildNpmPackage rec {
++  pname = "zap-chip";
++  version = "2024.09.27";
++
++  src = fetchFromGitHub {
++    owner = "project-chip";
++    repo = "zap";
++    rev = "v${version}";
++    hash = "sha256-Dc5rU4jJ6aJpk8mwL+XNSmtisYxF86VzXd/Aacd4p0o=";
++  };
++
++  npmDepsHash = "sha256-ZFksGwKlXkz6XTs2QdalGB0hR16HfB69XQOFWI9X/KY=";
++
++  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++  env.CYPRESS_INSTALL_BINARY = "0";
++
++  patches = [
++    # the build system creates a file `.version.json` from a git command
++    # as we don't build from a git repo, we create the file manually in postPatch
++    # and this patch disables the logic running git
++    ./dont-get-version-from-git.patch
++    # some files are installed via `npx copyfiles` which tries to download
++    # code from the internet. This fails in the sandbox. This patch replaces the
++    # logic by running "normal" commands instead of `npx copyfiles`
++    ./dont-download-copyfiles-to-copy-files.patch
++  ];
++
++  postPatch =
++    let
++      versionJson = {
++        hash = version;
++        timestamp = 1;
++        date = version;
++        zapVersion = version;
++      };
++    in
++    ''
++      cp ${writers.writeJSON "zapversion.json" versionJson} .version.json
++      cat .version.json
++    '';
++
++  postBuild = ''
++    npm exec electron-builder -- \
++      --dir \
++      -c.electronDist=${electron.dist} \
++      -c.electronVersion=${electron.version}
++  '';
++
++  postInstall = ''
++    # this file is also used at runtime
++    install -m644 .version.json $out/lib/node_modules/zap/
++    # home-assistant chip-* python packages need the executable under the name zap-cli
++    ln -s $out/bin/zap $out/bin/zap-cli
++  '';
++
++  meta = {
++    description = "Generic generation engine and user interface for applications and libraries based on Zigbee Cluster Library (ZCL)";
++    changelog = "https://github.com/project-chip/zap/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ symphorien ];
++    mainProgram = "zap-cli";
++  };
++}

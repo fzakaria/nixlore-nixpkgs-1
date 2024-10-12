@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer-bin: fix hash for the second time
-Date: Sat, 12 Oct 2024 09:55:37 +0000
-Message-ID: <347784.merged.1728726937@nixpkgs.nixlore.dev>
-In-Reply-To: <347784@nixpkgs.nixlore.dev>
-References: <347784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/nixos-rebuild-target-host: fix test
+Date: Sat, 12 Oct 2024 10:05:51 +0000
+Message-ID: <348044.r2363884869@nixpkgs.nixlore.dev>
+In-Reply-To: <348044@nixpkgs.nixlore.dev>
+References: <348044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347784
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348044#pullrequestreview-2363884869
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f913e5d30699a4b8fbd58c558b42406cf29f2a8.
+Approved.
+
+Reviewed-by: amozeo <amozeo@users.noreply.github.com>

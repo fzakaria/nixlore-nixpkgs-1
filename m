@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: mark <6.12 with Rust as broken, assert on <6.7 with Rust
-Date: Sat, 12 Oct 2024 15:04:58 +0000
-Message-ID: <346648.merged.1728745498@nixpkgs.nixlore.dev>
-In-Reply-To: <346648@nixpkgs.nixlore.dev>
-References: <346648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.67 -> 0.0.70
+Date: Sat, 12 Oct 2024 17:37:21 +0000
+Message-ID: <346822.c2408638404@nixpkgs.nixlore.dev>
+In-Reply-To: <346822@nixpkgs.nixlore.dev>
+References: <346822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346648
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346822#issuecomment-2408638404
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db56cecb0ddb315c04cbb6712dbb80afb7ea12fe.
+https://github.com/NixOS/nixpkgs/pull/348120

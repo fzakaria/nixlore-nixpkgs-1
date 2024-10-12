@@ -1,28 +1,22 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cruft: init at 2.15.0
-Date: Sat, 12 Oct 2024 07:42:17 +0000
-Message-ID: <299346.rc1797626783@nixpkgs.nixlore.dev>
-In-Reply-To: <299346.rc1607794819@nixpkgs.nixlore.dev>
-References: <299346@nixpkgs.nixlore.dev> <299346.rc1607794819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.examples: init at 1.0.2
+Date: Sat, 12 Oct 2024 09:39:56 +0000
+Message-ID: <299322.c2408478029@nixpkgs.nixlore.dev>
+In-Reply-To: <299322@nixpkgs.nixlore.dev>
+References: <299322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299346#discussion_r1797626783
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299322#issuecomment-2408478029
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cruft/default.nix b/pkgs/development/python-modules/cruft/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  disabledTestPaths = [
-> +    "tests/test_api.py" # only 2 tests pass, and 24 fail. I am going to ignore entire file
-> +    "tests/test_cli.py"
-> +  ];
-> +
-> +  meta = {
-> +    changelog = "https://github.com/cruft/cruft/blob/${version}/CHANGELOG.md";
-> +    description = "Allows you to maintain all the necessary cruft for packaging and building projects separate from the code you intentionally write. Built on-top of, and fully compatible with, CookieCutter.";
+> Do we really want to package an abandoned project which hasn't been updated in three years?
 
-Doesn't matter what upstream preffers in an `nixpkgs` description. Please see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
-(Use capitalized beginning, do not start with the package name)
+
+People still use, but I am okay if this will be closed and someone in the future will reopen this PR with better use-case
+![image](https://github.com/user-attachments/assets/65e0099c-41e5-48f0-9bb9-ed61fcd8e56b)
+![image](https://github.com/user-attachments/assets/1ecf7403-300f-4640-a661-7fac88cdba19)
+
+Thanks for the review! Implemented everything [here](https://github.com/NixOS/nixpkgs/compare/faf1caf55dec1e75eee66e593ba0167986677043..6891110a9063cebc468d0c3c9ced05709799abfb)

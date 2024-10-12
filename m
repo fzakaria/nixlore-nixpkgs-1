@@ -1,68 +1,53 @@
-From: "Kjetil Orbekk" <kj@orbekk.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencpn: 5.8.4 -> 5.10.2
-Date: Sat, 12 Oct 2024 21:02:47 +0000
-Message-ID: <348148.patch.885ec4f591c5@nixpkgs.nixlore.dev>
-In-Reply-To: <348148@nixpkgs.nixlore.dev>
-References: <348148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3.pkgs.home-assistant-chip-*: build from source
+Date: Sat, 12 Oct 2024 21:04:21 +0000
+Message-ID: <348149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348148/commits/885ec4f591c5046baf9fe42f79d2603ef0133451
-X-GitHub-Login: orbekk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348149
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/opencpn/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+currently home assistant relies on prebuilt wheels for some components. this packages the necessary components from source.
 
-diff --git a/pkgs/applications/misc/opencpn/default.nix b/pkgs/applications/misc/opencpn/default.nix
-index 479fe1bcb076..8e5009d440c4 100644
---- a/pkgs/applications/misc/opencpn/default.nix
-+++ b/pkgs/applications/misc/opencpn/default.nix
-@@ -10,6 +10,7 @@
- , elfutils
- , fetchFromGitHub
- , flac
-+, gitMinimal
- , gtk3
- , glew
- , gtest
-@@ -48,13 +49,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opencpn";
--  version = "5.8.4";
-+  version = "5.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "OpenCPN";
-     repo = "OpenCPN";
-     rev = "Release_${finalAttrs.version}";
--    hash = "sha256-axRI3sssj2Q6IBfIeyvOa494b0EgKFP+lFL/QrGIybQ=";
-+    hash = "sha256-VuMClQ5k1mTMF5yWstTi9YTF4tEN68acH5OPhjdzIwM=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-@@ -77,6 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
-     curl
-     dbus
-     flac
-+    gitMinimal
-   ] ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-     AppKit
-   ] ++ [
-@@ -118,7 +120,12 @@ stdenv.mkDerivation (finalAttrs: {
-     lame
-   ];
- 
--  cmakeFlags = [ "-DOCPN_BUNDLE_DOCS=true" ];
-+  cmakeFlags = [
-+    "-DOCPN_BUNDLE_DOCS=true"
-+  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    # Override OpenCPN platform detection.
-+    "-DOCPN_TARGET_TUPLE=unknown;unknown;${stdenv.hostPlatform.linuxArch}"
-+  ];
- 
-   env.NIX_CFLAGS_COMPILE = toString (lib.optionals (!stdenv.hostPlatform.isx86) [
-     "-DSQUISH_USE_SSE=0"
+The build is quite complex and took me quite some time. The good news is that in between a new version was released and I had to adapt nothing, which is a sign that the expression should be maintainable in the long run, I hope.
+
+I left the same maintainers on the package containing the wheels and added myself to the build tool.
+
+Note that my install of home-assistant does not rely on this particular python module so this is not tested beyond the nixos test.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348149
+base-commit: 4a7b05c9891d0bb582f80a08e3d5feea6cd41b38

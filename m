@@ -1,15 +1,51 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] fop: apply patch for CVE-2024-28168
-Date: Sat, 12 Oct 2024 13:47:44 +0000
-Message-ID: <348073.merged.1728740864@nixpkgs.nixlore.dev>
-In-Reply-To: <348073@nixpkgs.nixlore.dev>
-References: <348073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cmp-nixpkgs-maintainers: init at 2024-10-12
+Date: Sat, 12 Oct 2024 13:51:39 +0000
+Message-ID: <348096.c2408572455@nixpkgs.nixlore.dev>
+In-Reply-To: <348096@nixpkgs.nixlore.dev>
+References: <348096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348073
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348096#issuecomment-2408572455
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as a3f9ad65a0bf298ed5847629a57808b97e6e8077.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 348096`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.cmp-nixpkgs-maintainers
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.cmp-nixpkgs-maintainers
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.cmp-nixpkgs-maintainers
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.cmp-nixpkgs-maintainers
+- vimPluginsUpdater

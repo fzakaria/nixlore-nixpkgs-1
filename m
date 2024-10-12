@@ -1,63 +1,65 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/58] python312Packages.catboost: clean derivation
-Date: Sat, 12 Oct 2024 17:25:11 +0000
-Message-ID: <348119.patch.131f899366c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/58] discord: fix parsing versions in updateScripts
+Date: Sat, 12 Oct 2024 17:25:12 +0000
+Message-ID: <348119.patch.8429191e15d3@nixpkgs.nixlore.dev>
 In-Reply-To: <348119@nixpkgs.nixlore.dev>
 References: <348119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/131f899366c213bb9de2385d8f9d768d438f3e56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348119/commits/8429191e15d336fb3ea4dc219cde3b574aa51438
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/catboost/default.nix            | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+Discord changed their download URLs and the new code is now more lenient
+regarding the actual download URL, as all we care about is the version
+in the URL path.
 
-diff --git a/pkgs/development/python-modules/catboost/default.nix b/pkgs/development/python-modules/catboost/default.nix
-index 98e4f0869ccb..d0fc77b70038 100644
---- a/pkgs/development/python-modules/catboost/default.nix
-+++ b/pkgs/development/python-modules/catboost/default.nix
-@@ -3,15 +3,18 @@
-   buildPythonPackage,
-   catboost,
-   python,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-   graphviz,
-   matplotlib,
-   numpy,
-   pandas,
-   plotly,
-   scipy,
--  setuptools,
-   six,
--  wheel,
- }:
- 
- buildPythonPackage rec {
-@@ -21,16 +24,15 @@ buildPythonPackage rec {
-     src
-     meta
-     ;
--  format = "pyproject";
-+  pyproject = true;
- 
-   sourceRoot = "${src.name}/catboost/python-package";
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
--    wheel
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     graphviz
-     matplotlib
-     numpy
+Example:
+https://ptb.dl2.discordapp.net/apps/linux/0.0.110/discord-ptb-0.0.110.tar.gz
+                                          ^-----^
+                                     This is what we need
+
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+---
+ .../networking/instant-messengers/discord/darwin.nix       | 7 ++-----
+ .../networking/instant-messengers/discord/linux.nix        | 7 ++-----
+ 2 files changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
+index aff995a1cee4..06957341a3bb 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/darwin.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
+@@ -54,11 +54,8 @@ stdenv.mkDerivation {
+       #!nix-shell -i bash -p curl gnugrep common-updater-scripts
+       set -x
+       set -eou pipefail;
+-      url=$(curl -sI "https://discordapp.com/api/download/${
+-        builtins.replaceStrings [ "discord-" "discord" ] [ "" "stable" ] pname
+-      }?platform=osx&format=dmg" | grep -oP 'location: \K\S+')
+-      version=''${url##https://dl*.discordapp.net/apps/osx/}
+-      version=''${version%%/*.dmg}
++      url=$(curl -sI -o /dev/null -w '%header{location}' "https://discord.com/api/download/${branch}?platform=osx&format=dmg")
++      version=$(echo $url | grep -oP '/\K(\d+\.){2}\d+')
+       update-source-version ${lib.optionalString (!stdenv.buildPlatform.isDarwin) "pkgsCross.aarch64-darwin."}${pname} "$version" --file=./pkgs/applications/networking/instant-messengers/discord/default.nix --version-key=${branch}
+     '';
+   };
+diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+index e0375ecf7b89..3c67d578013b 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+@@ -151,11 +151,8 @@ stdenv.mkDerivation rec {
+       #!/usr/bin/env nix-shell
+       #!nix-shell -i bash -p curl gnugrep common-updater-scripts
+       set -eou pipefail;
+-      url=$(curl -sI "https://discordapp.com/api/download/${
+-        builtins.replaceStrings [ "discord-" "discord" ] [ "" "stable" ] pname
+-      }?platform=linux&format=tar.gz" | grep -oP 'location: \K\S+')
+-      version=''${url##https://dl*.discordapp.net/apps/linux/}
+-      version=''${version%%/*.tar.gz}
++      url=$(curl -sI -o /dev/null -w '%header{location}' "https://discord.com/api/download/${branch}?platform=linux&format=tar.gz")
++      version=$(echo $url | grep -oP '/\K(\d+\.){2}\d+')
+       update-source-version ${pname} "$version" --file=./pkgs/applications/networking/instant-messengers/discord/default.nix --version-key=${branch}
+     '';
+   };

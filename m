@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pylitejet: init at 0.3.0
-Date: Sat, 12 Oct 2024 06:37:18 +0000
-Message-ID: <347809.merged.1728715038@nixpkgs.nixlore.dev>
-In-Reply-To: <347809@nixpkgs.nixlore.dev>
-References: <347809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-cbindgen: fix test failures due to env vars
+Date: Sat, 12 Oct 2024 06:44:55 +0000
+Message-ID: <348031.c2408422206@nixpkgs.nixlore.dev>
+In-Reply-To: <348031@nixpkgs.nixlore.dev>
+References: <348031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347809
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348031#issuecomment-2408422206
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a95d695c2064455b124142105b6ef1e3bd32f1d.
+It fixes `rust-cbindgen` build on `staging` for `x86_64-linux`. Thank you!

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smug: 0.3.3 -> 0.3.5
-Date: Sat, 12 Oct 2024 18:28:46 +0000
-Message-ID: <348083.merged.1728757726@nixpkgs.nixlore.dev>
-In-Reply-To: <348083@nixpkgs.nixlore.dev>
-References: <348083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memorado: 0.3 -> 0.4
+Date: Sat, 12 Oct 2024 18:29:27 +0000
+Message-ID: <348078.r2364204699@nixpkgs.nixlore.dev>
+In-Reply-To: <348078@nixpkgs.nixlore.dev>
+References: <348078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348078#pullrequestreview-2364204699
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5f95ffc0050b937e6aa74dad9ef7b12a3300a21.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

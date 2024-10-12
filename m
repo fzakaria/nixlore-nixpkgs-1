@@ -1,47 +1,37 @@
-From: "QuincePie" <flaky@quincepie.dev>
+From: "WGrav01" <WGrav01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdxgen: 10.9.6 -> 10.10.4
-Date: Sat, 12 Oct 2024 23:31:37 +0000
-Message-ID: <348169.patch.2888f6a80c6f@nixpkgs.nixlore.dev>
-In-Reply-To: <348169@nixpkgs.nixlore.dev>
-References: <348169@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_Librewolf_130.0_=E2=86=92_131.0.2-1_(NixOS_Unst?= =?utf-8?q?able)?=
+Date: Sat, 12 Oct 2024 23:42:48 +0000
+Message-ID: <348170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348169/commits/2888f6a80c6fe96a91f46e8b5d25f3feec4b56ee
-X-GitHub-Login: Quince-Pie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348170
+X-GitHub-Login: WGrav01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cdxgen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: Librewolf
+- Latest released version: 131.0.2-1
 
-diff --git a/pkgs/tools/security/cdxgen/default.nix b/pkgs/tools/security/cdxgen/default.nix
-index 6ea34ed4a834..c9f85d0327fc 100644
---- a/pkgs/tools/security/cdxgen/default.nix
-+++ b/pkgs/tools/security/cdxgen/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cdxgen";
--  version = "10.9.6";
-+  version = "10.10.4";
- 
-   src = fetchFromGitHub {
-     owner = "CycloneDX";
-     repo = "cdxgen";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-WgY0soHwedYbQNDvDIqtaxMSzVcaOVV2/22wOXU2nbA=";
-+    hash = "sha256-5FxH9cAJ9FoSn1euimKOvxlAEny+LUqj/EH80+l1v04=";
-   };
- 
-   nativeBuildInputs = [
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   pnpmDeps = pnpm_9.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-IgmTYmCmZ65Da5zL6Tx7P4bt2o+YhX0UvU0DEONmr7w=";
-+    hash = "sha256-skgRkj6LrzRN5diQVbGU0KeJBklGWM6dksbr2njMDk0=";
-   };
- 
-   buildPhase = ''
+- Current version on the unstable channel: 130.0-3
+- Current version on the stable/release channel: 131.0.2-1
+
+Librewolf is on v130 for NixOS/Nixpkgs unstable while it's on 131 for stable. This is a problem as Librewolf/Firefox 131.0.2 fixes the critical vulnerability [CVE-2024-9680](https://www.mozilla.org/en-US/security/advisories/mfsa2024-51).
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers** @dotlambda @squalus
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/348170

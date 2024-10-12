@@ -1,41 +1,34 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cpplint: 1.7.0 -> 2.0.0
-Date: Sat, 12 Oct 2024 08:14:32 +0000
-Message-ID: <347694.rc1797631320@nixpkgs.nixlore.dev>
-In-Reply-To: <347694.rc1797516116@nixpkgs.nixlore.dev>
-References: <347694@nixpkgs.nixlore.dev> <347694.rc1797516116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.flow-record: 3.15 -> 3.17, python312Packages.dissect-target: 3.18 -> 3.19, python312Packages.dissect-volume: 3.11 -> 3.12
+Date: Sat, 12 Oct 2024 08:17:08 +0000
+Message-ID: <348046.c2408453760@nixpkgs.nixlore.dev>
+In-Reply-To: <348046@nixpkgs.nixlore.dev>
+References: <348046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347694#discussion_r1797631320
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348046#issuecomment-2408453760
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cp/cpplint/package.nix b/pkgs/by-name/cp/cpplint/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-076363ZwcriPb+Fn9S5jay8oL+LlBTNh+IqQRCAndRo=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace setup.cfg \
-> +      --replace-fail "pytest-cov" "" \
-> +      --replace-fail "--cov-fail-under=90 --cov=cpplint" ""
+Result of `nixpkgs-review pr 348046` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I tried the following:
+  16 packages built:
 
-1) Adding `pytest-cov-stub` (and not `pytest-cov`):
-```
-Executing pytestCheckPhase
-ERROR: Missing required plugins: pytest-cov
-```
-
-2) Having both `pytest-cov` and `pytest-cov-stub`:
-The tests do run but still fail at the end with
-```
-FAIL Required test coverage of 90% not reached. Total coverage: 89.56%
-```
-
-Is there something I missed ?
+- acquire (python312Packages.acquire)
+- acquire.dist (python312Packages.acquire.dist)
+- python311Packages.dissect-cobaltstrike
+- python311Packages.dissect-cobaltstrike.dist
+- python311Packages.flow-record
+- python311Packages.flow-record.dist
+- python312Packages.dissect
+- python312Packages.dissect-cobaltstrike
+- python312Packages.dissect-cobaltstrike.dist
+- python312Packages.dissect-target
+- python312Packages.dissect-target.dist
+- python312Packages.dissect-volume
+- python312Packages.dissect-volume.dist
+- python312Packages.dissect.dist
+- python312Packages.flow-record
+- python312Packages.flow-record.dist

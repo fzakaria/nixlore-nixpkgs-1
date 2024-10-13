@@ -1,21 +1,19 @@
-From: "lordkiwiz" <lordkiwiz@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Maltego not launching
-Date: Sat, 12 Oct 2024 15:15:46 +0000
-Message-ID: <330846.c2408597892@nixpkgs.nixlore.dev>
-In-Reply-To: <330846@nixpkgs.nixlore.dev>
-References: <330846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rosetta: Support AOT caching
+Date: Sun, 13 Oct 2024 16:33:56 +0000
+Message-ID: <330829.c2409042844@nixpkgs.nixlore.dev>
+In-Reply-To: <330829@nixpkgs.nixlore.dev>
+References: <330829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330846#issuecomment-2408597892
-X-GitHub-Login: lordkiwiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330829#issuecomment-2409042844
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CDaut 
-I had the same issue. In my case it was because the config file in my home directory was missing.
-Creating the config file is easy though.
-`mkdir -p ~/.maltego/v4.7.0/etc`
-`touch ~/.maltego/v4.7.0/etc/maltego.conf`
+@arianvp I can confirm your findings. I am using the following module in my config with Parallels as the hypervisor:
 
-After running the commands maltego starts.
+https://gist.github.com/stv0g/f8d472d6d4df453057fe597cc78abf90
+
+Note the different socket path which has the Parallels specific prefix (`prl`).

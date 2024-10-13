@@ -1,161 +1,61 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] justbuild: format
-Date: Sun, 13 Oct 2024 13:05:05 +0000
-Message-ID: <348256.patch.8669e2b6dc90@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] justbuild: 1.3.1 -> 1.3.2
+Date: Sun, 13 Oct 2024 13:05:06 +0000
+Message-ID: <348256.patch.6a54423afe7d@nixpkgs.nixlore.dev>
 In-Reply-To: <348256@nixpkgs.nixlore.dev>
 References: <348256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348256/commits/8669e2b6dc90c67365693f8485c38bd4d519191f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348256/commits/6a54423afe7d809493fa46097b47b9a567156b15
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff:
+https://github.com/just-buildsystem/justbuild/compare/v1.3.1...v1.3.2
+
+Changelog:
+https://github.com/just-buildsystem/justbuild/releases/tag/v1.3.2
 ---
- pkgs/by-name/ju/justbuild/package.nix | 112 +++++++++++++-------------
- 1 file changed, 57 insertions(+), 55 deletions(-)
+ pkgs/by-name/ju/justbuild/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ju/justbuild/package.nix b/pkgs/by-name/ju/justbuild/package.nix
-index 86274edd4f3e..89ab1be89b99 100644
+index 89ab1be89b99..89dc1b6f2d50 100644
 --- a/pkgs/by-name/ju/justbuild/package.nix
 +++ b/pkgs/by-name/ju/justbuild/package.nix
-@@ -24,7 +24,8 @@
-   curl,
-   libarchive,
- }:
--let stdenv = gccStdenv;
-+let
-+  stdenv = gccStdenv;
+@@ -29,13 +29,13 @@ let
  in
  stdenv.mkDerivation rec {
    pname = "justbuild";
-@@ -47,31 +48,30 @@ stdenv.mkDerivation rec {
-     hash = "sha256-W7awJTzPZLU9bHJJYlp+P2w7xkAqvVLTd4v6SCWHA6A=";
+-  version = "1.3.1";
++  version = "1.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "just-buildsystem";
+     repo = "justbuild";
+-    rev = "v${version}";
+-    hash = "sha256-kv7HpDEYZml5uk06s8Cxt5rEpxaJBz9s+or6Od1q4Io=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-N9K1n2ttxhD0q2BXprt/nQdQseUtpaFmEZUcxRJV5C8=";
    };
  
--  nativeBuildInputs =
--    [
--      # Tools for the bootstrap process
--      jq
--      pkg-config
--      python3
--      unzip
--      wget
--      coreutils
--
--      # Dependencies of just
--      cli11
--      # Using fmt 10 because this is the same version upstream currently
--      # uses for bundled builds
--      # For future updates: The currently used version can be found in the file
--      # etc/repos.json: https://github.com/just-buildsystem/justbuild/blob/master/etc/repos.json
--      # under the key .repositories.fmt
--      fmt_10
--      microsoft-gsl
--      nlohmann_json
--
--      # Dependencies of the compiled just-mr
--      curl
--      libarchive
--    ];
-+  nativeBuildInputs = [
-+    # Tools for the bootstrap process
-+    jq
-+    pkg-config
-+    python3
-+    unzip
-+    wget
-+    coreutils
-+
-+    # Dependencies of just
-+    cli11
-+    # Using fmt 10 because this is the same version upstream currently
-+    # uses for bundled builds
-+    # For future updates: The currently used version can be found in the file
-+    # etc/repos.json: https://github.com/just-buildsystem/justbuild/blob/master/etc/repos.json
-+    # under the key .repositories.fmt
-+    fmt_10
-+    microsoft-gsl
-+    nlohmann_json
-+
-+    # Dependencies of the compiled just-mr
-+    curl
-+    libarchive
-+  ];
+   bazelapi = fetchurl {
+@@ -167,11 +167,13 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
  
-   buildInputs = [
-     grpc
-@@ -81,34 +81,36 @@ stdenv.mkDerivation rec {
-     python3
-   ];
- 
--  postPatch = ''
--    sed -ie 's|\./bin/just-mr.py|${python3}/bin/python3 ./bin/just-mr.py|' bin/bootstrap.py
--    sed -ie 's|#!/usr/bin/env python3|#!${python3}/bin/python3|' bin/parallel-bootstrap-traverser.py
--    jq '.repositories.protobuf.pkg_bootstrap.local_path = "${protobuf_25}"' etc/repos.json > etc/repos.json.patched
--    mv etc/repos.json.patched etc/repos.json
--    jq '.repositories.com_github_grpc_grpc.pkg_bootstrap.local_path = "${grpc}"' etc/repos.json > etc/repos.json.patched
--    mv etc/repos.json.patched etc/repos.json
--    jq '.unknown.PATH = []' etc/toolchain/CC/TARGETS > etc/toolchain/CC/TARGETS.patched
--    mv etc/toolchain/CC/TARGETS.patched etc/toolchain/CC/TARGETS
--  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
--    sed -ie 's|-Wl,-z,stack-size=8388608|-Wl,-stack_size,0x800000|' bin/bootstrap.py
--  '';
--
--  /* The build phase follows the bootstrap procedure that is explained in
--     https://github.com/just-buildsystem/justbuild/blob/master/INSTALL.md
--
--     The bootstrap of the just binary depends on two proto libraries, which are
--     supplied as external distfiles.
--
--     The microsoft-gsl library does not provide a pkg-config file, so one is
--     created here. In case also the GNU Scientific Library would be used (which
--     has also the pkg-config name gsl) this would cause a conflict. However, it
--     is very unlikely that a build tool will ever depend on a GPL math library.
--
--     The extra build flags (ADD_CFLAGS and ADD_CXXFLAGS) are only needed in the
--     current version of just, the next release will contain a fix from upstream.
--     https://github.com/just-buildsystem/justbuild/commit/5abcd4140a91236c7bda1c21ce69e76a28da7c8a
--
-+  postPatch =
-+    ''
-+      sed -ie 's|\./bin/just-mr.py|${python3}/bin/python3 ./bin/just-mr.py|' bin/bootstrap.py
-+      sed -ie 's|#!/usr/bin/env python3|#!${python3}/bin/python3|' bin/parallel-bootstrap-traverser.py
-+      jq '.repositories.protobuf.pkg_bootstrap.local_path = "${protobuf_25}"' etc/repos.json > etc/repos.json.patched
-+      mv etc/repos.json.patched etc/repos.json
-+      jq '.repositories.com_github_grpc_grpc.pkg_bootstrap.local_path = "${grpc}"' etc/repos.json > etc/repos.json.patched
-+      mv etc/repos.json.patched etc/repos.json
-+      jq '.unknown.PATH = []' etc/toolchain/CC/TARGETS > etc/toolchain/CC/TARGETS.patched
-+      mv etc/toolchain/CC/TARGETS.patched etc/toolchain/CC/TARGETS
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      sed -ie 's|-Wl,-z,stack-size=8388608|-Wl,-stack_size,0x800000|' bin/bootstrap.py
-+    '';
-+
-+  /*
-+    The build phase follows the bootstrap procedure that is explained in
-+    https://github.com/just-buildsystem/justbuild/blob/master/INSTALL.md
-+
-+    The bootstrap of the just binary depends on two proto libraries, which are
-+    supplied as external distfiles.
-+
-+    The microsoft-gsl library does not provide a pkg-config file, so one is
-+    created here. In case also the GNU Scientific Library would be used (which
-+    has also the pkg-config name gsl) this would cause a conflict. However, it
-+    is very unlikely that a build tool will ever depend on a GPL math library.
-+
-+    The extra build flags (ADD_CFLAGS and ADD_CXXFLAGS) are only needed in the
-+    current version of just, the next release will contain a fix from upstream.
-+    https://github.com/just-buildsystem/justbuild/commit/5abcd4140a91236c7bda1c21ce69e76a28da7c8a
-   */
- 
-   buildPhase = ''
-@@ -170,6 +172,6 @@ stdenv.mkDerivation rec {
+-  meta = with lib; {
++  meta = {
+     broken = stdenv.hostPlatform.isDarwin;
      description = "Generic build tool";
      homepage = "https://github.com/just-buildsystem/justbuild";
-     license = licenses.asl20;
--    maintainers = with maintainers; [clkamp];
-+    maintainers = with maintainers; [ clkamp ];
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ clkamp ];
++    changelog = "https://github.com/just-buildsystem/justbuild/releases/tag/v${version}";
++    mainProgram = "just";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ clkamp ];
    };
  }

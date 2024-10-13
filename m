@@ -1,69 +1,33 @@
-From: "jestro" <jestro@users.noreply.github.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenVPN3 oauth2: failed to disconnect tunnel
-Date: Sun, 13 Oct 2024 14:17:50 +0000
-Message-ID: <348274@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_littlegptracker_0-unstable-2020-11-26_=E2=86=92?= =?utf-8?q?_1.4.2?=
+Date: Sun, 13 Oct 2024 14:32:51 +0000
+Message-ID: <348275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348274
-X-GitHub-Login: jestro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348275
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Whenever running a config with oauth2 (microsoft) web-authentication:
-```console
-openvpn3 session-start --config ~/VPN/some.ovpn && openvpn3 session-auth
-Using configuration profile from file: /home/jestro/VPN/some.ovpn
-Session path: /net/openvpn/v3/sessions/2581d7f4s1246s412esb9a0s8e2181ff3630
-Auth User name: correctuser
-Auth Password: correctpass
-** Aborted **
-** ERROR ** Failed to disconnect tunnel (object does not exist)
-```
 
-### Steps To Reproduce
-1. Have openvpn3 enabled as a program within your NixOS build.
-```nix
-  programs.openvpn3.enable = true;
-```
-2. Have openvpn3 as a package in systemPackages.
-3. session-start a .ovpn config with oauth2 web authentication
+**Littlegptracker has been forked by [djdiskmachine](https://github.com/djdiskmachine/littlegptracker).**
+It's being actively maintained and promises not to introduce breaking changes.
+I don't insist on this fork, but I'm informing you about it :)
 
-### Expected behavior
-Normally running this command should give:
-```console
-Using configuration profile from file: /home/debian/VPN/some.ovpn
-Session path: /net/openvpn/v3/sessions/1be6f596sd7bas47e0saa43sb1b4f0245abc
-Auth User name: correctuser
-Auth Password: correctpass
-Web based authentication required.
-Could not open the URL automatically.
-Open this URL to complete the connection: 
-     auth url
+- Package name: `littlegptracker`
+- Latest released version: _1.4.2_
+- Current version on the unstable channel: `0-unstable-2020-11-26`
+- Current version on the stable/release channel: `0-unstable-2020-11-26`
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-Further manage this session using 'openvpn3 session-auth'
-...
-```
-**Note: this was done in a Debian VM.**
+**Notify maintainers**
 
-### Additional context
-- I tried turning off firewall.
+@fgaz
 
-### Notify maintainers
-- @SCOTT-HAMILTON 
-- @KFearsoff 
+-----
 
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.44, NixOS, 24.11 (Vicuna), 24.11.20240809.5e0ca22`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/store/0jr2kk95c34c0b6yxi75q4fqgb43kqkm-source`
-```
+Note for maintainers: Please tag this issue in your PR.
 
 ---
 
@@ -73,4 +37,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/348274
+GitHub: https://github.com/NixOS/nixpkgs/issues/348275

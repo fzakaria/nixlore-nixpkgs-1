@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrong timezone in Proton
-Date: Sun, 13 Oct 2024 16:04:42 +0000
-Message-ID: <338266.closed.1728835482@nixpkgs.nixlore.dev>
-In-Reply-To: <338266@nixpkgs.nixlore.dev>
-References: <338266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nekoray: refactor source fetching and geodata copying
+Date: Sun, 13 Oct 2024 20:18:47 +0000
+Message-ID: <338390.c2409111559@nixpkgs.nixlore.dev>
+In-Reply-To: <338390@nixpkgs.nixlore.dev>
+References: <338390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338266
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338390#issuecomment-2409111559
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+how old is this PR.. ohmy

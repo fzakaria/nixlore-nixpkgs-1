@@ -1,15 +1,25 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MozillaVPN cannot connect - segmentation fault
-Date: Sun, 13 Oct 2024 18:59:30 +0000
-Message-ID: <348286.c2409087320@nixpkgs.nixlore.dev>
-In-Reply-To: <348286@nixpkgs.nixlore.dev>
-References: <348286@nixpkgs.nixlore.dev>
+Subject: Package request: open-tv
+Date: Sun, 13 Oct 2024 19:02:39 +0000
+Message-ID: <348333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348286#issuecomment-2409087320
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348333
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have any additional information? Try `coredumpctl info`, `journalctl -u mozillavpn`, and `cat /var/log/mozillavpn.log`, for a start.
+**Project description**
+
+Ultra-fast, simple and powerful cross-platform IPTV app.
+
+**Metadata**
+
+* homepage URL: https://github.com/Fredolx/open-tv
+* source URL: https://github.com/Fredolx/open-tv
+* license: gpl-2.0
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/348333

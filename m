@@ -1,13 +1,13 @@
-From: "philipmw" <philipmw@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] monero-cli: update submodule version; disable aarch64-darwin
-Date: Sun, 13 Oct 2024 06:53:05 +0000
-Message-ID: <341980.rc1798103488@nixpkgs.nixlore.dev>
+Date: Sun, 13 Oct 2024 07:10:50 +0000
+Message-ID: <341980.rc1798113288@nixpkgs.nixlore.dev>
 In-Reply-To: <341980.rc1797145697@nixpkgs.nixlore.dev>
 References: <341980@nixpkgs.nixlore.dev> <341980.rc1797145697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341980#discussion_r1798103488
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341980#discussion_r1798113288
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    # because of https://github.com/monero-project/monero/issues/9486
 > +    badPlatforms = [ "aarch64-darwin" ];
 
-Sorry, can you clarify what you are asking me to change? Right now the list of supported platforms is `linux` and not `darwin` because `aarch64-darwin` is broken for me. I don't see a way to improve on this.
+There is still x86_64-darwin
+
+Your earlier change is a regression because now the package is not available for this platform
+
+I suggest to change the platforms to [ linux darwin ] for both monero-cli and monero-gui.

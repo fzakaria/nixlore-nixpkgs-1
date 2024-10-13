@@ -1,47 +1,74 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simpleini: init at 4.22
-Date: Sun, 13 Oct 2024 16:29:30 +0000
-Message-ID: <348304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simpleini: init at 4.22
+Date: Sun, 13 Oct 2024 16:29:31 +0000
+Message-ID: <348304.patch.d0c165250e01@nixpkgs.nixlore.dev>
+In-Reply-To: <348304@nixpkgs.nixlore.dev>
+References: <348304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348304/commits/d0c165250e017231719a287da03b8cb666e6b22f
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the dependencies of [suyu](https://github.com/NixOS/nixpkgs/pull/347775)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/si/simpleini/package.nix | 49 +++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/si/simpleini/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348304
-base-commit: a693354ccc3f2ba92a00e1d53d841b1f22d502ff
+diff --git a/pkgs/by-name/si/simpleini/package.nix b/pkgs/by-name/si/simpleini/package.nix
+new file mode 100644
+index 000000000000..4d12b48f7c99
+--- /dev/null
++++ b/pkgs/by-name/si/simpleini/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  cmake,
++  gtest,
++  fetchFromGitHub,
++  stdenv,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "simpleini";
++  version = "4.22";
++
++  src = fetchFromGitHub {
++    name = "simpleini-sources-${finalAttrs.version}";
++    owner = "brofield";
++    repo = "simpleini";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-H4J4+v/3A8ZTOp4iMeiZ0OClu68oP4vUZ8YOFZbllcM=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    gtest
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "SIMPLEINI_USE_SYSTEM_GTEST" true)
++  ];
++
++  strictDeps = true;
++
++  meta = {
++    homepage = "https://github.com/brofield/simpleini";
++    description = "Cross-platform C++ library providing a simple API to read and write INI-style configuration files";
++    longDescription = ''
++      A cross-platform library that provides a simple API to read and write
++      INI-style configuration files. It supports data files in ASCII, MBCS and
++      Unicode. It is designed explicitly to be portable to any platform and has
++      been tested on Windows, WinCE and Linux. Released as open-source and free
++      using the MIT licence.
++    '';
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.all;
++  };
++})

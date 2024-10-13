@@ -1,68 +1,83 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.systems.examples: Fix deprecated attr
-Date: Sun, 13 Oct 2024 20:16:03 +0000
-Message-ID: <348341.patch.04e7fe78c0c7@nixpkgs.nixlore.dev>
-In-Reply-To: <348341@nixpkgs.nixlore.dev>
-References: <348341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.pymdown-extensions: 10.8.1 -> 10.11.2, python312Packages.mkdocstrings-python: 1.11.1 -> 1.12.0
+Date: Sun, 13 Oct 2024 20:16:48 +0000
+Message-ID: <348269.c2409110987@nixpkgs.nixlore.dev>
+In-Reply-To: <348269@nixpkgs.nixlore.dev>
+References: <348269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348341/commits/04e7fe78c0c76c1032d6653b22ff9bcd5be8d55a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348269#issuecomment-2409110987
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`For android 'sdkVer' has been renamed to 'androidSdkVersion'`
+Result of `nixpkgs-review pr 348269` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-While doing the above rename I forgot to consider if there were still
-darwin platforms in `lib.systems.examples` using `sdkVer`
+  2 packages failed to build:
 
-These still fail eval, but that happened before the renaming too.
+- hydrus
+- hydrus.doc
 
-`error: Unsupported sdk: 14.3`
+  60 packages built:
 
-(cherry picked from commit aed1142d79b080aa7ace6c458ae88a986275561e)
----
- lib/systems/examples.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index ae76569ad859..f942ab9f7153 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -256,7 +256,7 @@ rec {
-   iphone64 = {
-     config = "aarch64-apple-ios";
-     # config = "aarch64-apple-darwin14";
--    sdkVer = "14.3";
-+    darwinSdkVersion = "14.3";
-     xcodeVer = "12.3";
-     xcodePlatform = "iPhoneOS";
-     useiOSPrebuilt = true;
-@@ -265,7 +265,7 @@ rec {
-   iphone32 = {
-     config = "armv7a-apple-ios";
-     # config = "arm-apple-darwin10";
--    sdkVer = "14.3";
-+    darwinSdkVersion = "14.3";
-     xcodeVer = "12.3";
-     xcodePlatform = "iPhoneOS";
-     useiOSPrebuilt = true;
-@@ -274,7 +274,7 @@ rec {
-   iphone64-simulator = {
-     config = "x86_64-apple-ios";
-     # config = "x86_64-apple-darwin14";
--    sdkVer = "14.3";
-+    darwinSdkVersion = "14.3";
-     xcodeVer = "12.3";
-     xcodePlatform = "iPhoneSimulator";
-     darwinPlatform = "ios-simulator";
-@@ -284,7 +284,7 @@ rec {
-   iphone32-simulator = {
-     config = "i686-apple-ios";
-     # config = "i386-apple-darwin11";
--    sdkVer = "14.3";
-+    darwinSdkVersion = "14.3";
-     xcodeVer = "12.3";
-     xcodePlatform = "iPhoneSimulator";
-     darwinPlatform = "ios-simulator";
+- copier
+- copier.dist
+- griffe (python312Packages.griffe)
+- griffe.dist (python312Packages.griffe.dist)
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- netbox (netbox_3_7)
+- ntfy-sh
+- python311Packages.aggdraw
+- python311Packages.aggdraw.dist
+- python311Packages.canals
+- python311Packages.canals.dist
+- python311Packages.griffe
+- python311Packages.griffe.dist
+- python311Packages.marimo
+- python311Packages.marimo.dist
+- python311Packages.mkdocs-jupyter
+- python311Packages.mkdocs-jupyter.dist
+- python311Packages.mkdocs-material
+- python311Packages.mkdocs-material.dist
+- python311Packages.mkdocs-mermaid2-plugin
+- python311Packages.mkdocs-mermaid2-plugin.dist
+- python311Packages.mkdocs-redoc-tag
+- python311Packages.mkdocs-redoc-tag.dist
+- python311Packages.mkdocstrings
+- python311Packages.mkdocstrings-python
+- python311Packages.mkdocstrings-python.dist
+- python311Packages.mkdocstrings.dist
+- python311Packages.netbox-documents
+- python311Packages.netbox-documents.dist
+- python311Packages.netbox-reorder-rack
+- python311Packages.netbox-reorder-rack.dist
+- python311Packages.psd-tools
+- python311Packages.psd-tools.dist
+- python311Packages.pymdown-extensions
+- python311Packages.pymdown-extensions.dist
+- python312Packages.aggdraw
+- python312Packages.aggdraw.dist
+- python312Packages.canals
+- python312Packages.canals.dist
+- python312Packages.mkdocs-jupyter
+- python312Packages.mkdocs-jupyter.dist
+- python312Packages.mkdocs-material
+- python312Packages.mkdocs-material.dist
+- python312Packages.mkdocs-mermaid2-plugin
+- python312Packages.mkdocs-mermaid2-plugin.dist
+- python312Packages.mkdocs-redoc-tag
+- python312Packages.mkdocs-redoc-tag.dist
+- python312Packages.mkdocstrings
+- python312Packages.mkdocstrings-python
+- python312Packages.mkdocstrings-python.dist
+- python312Packages.mkdocstrings.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- python312Packages.psd-tools
+- python312Packages.psd-tools.dist
+- python312Packages.pymdown-extensions
+- python312Packages.pymdown-extensions.dist

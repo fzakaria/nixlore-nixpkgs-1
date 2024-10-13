@@ -1,17 +1,15 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libastyle: 3.5.2 -> 3.6.3
-Date: Sun, 13 Oct 2024 20:31:24 +0000
-Message-ID: <348332.r2364986344@nixpkgs.nixlore.dev>
-In-Reply-To: <348332@nixpkgs.nixlore.dev>
-References: <348332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcpr: 1.10.5 -> 1.11.0
+Date: Sun, 13 Oct 2024 20:33:11 +0000
+Message-ID: <348271.c2409115593@nixpkgs.nixlore.dev>
+In-Reply-To: <348271@nixpkgs.nixlore.dev>
+References: <348271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348332#pullrequestreview-2364986344
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348271#issuecomment-2409115593
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: karstx <karstx@users.noreply.github.com>
+The dependency failures seem to be due to <https://github.com/libcpr/cpr/pull/1104>. Will update the package to build shared or static based on `stdenv.hostPlatform.isStatic`.

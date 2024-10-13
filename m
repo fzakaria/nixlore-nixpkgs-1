@@ -1,34 +1,35 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crow: init at 1.2
-Date: Sun, 13 Oct 2024 03:22:50 +0000
-Message-ID: <348112.rc1797981933@nixpkgs.nixlore.dev>
-In-Reply-To: <348112.rc1797768148@nixpkgs.nixlore.dev>
-References: <348112@nixpkgs.nixlore.dev> <348112.rc1797768148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] git-blame-someone-else: init at 0-unstable-2018-06-13
+Date: Sun, 13 Oct 2024 03:23:11 +0000
+Message-ID: <348184.rc1797982124@nixpkgs.nixlore.dev>
+In-Reply-To: <348184.patch.c5081831ec63@nixpkgs.nixlore.dev>
+References: <348184@nixpkgs.nixlore.dev> <348184.patch.c5081831ec63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348112#discussion_r1797981933
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348184#discussion_r1797982124
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crow/package.nix b/pkgs/by-name/cr/crow/package.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/by-name/gi/git-blame-someone-else/package.nix b/pkgs/by-name/gi/git-blame-someone-else/package.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +  doCheck = true;
 > +
 > +  meta = with lib; {
-> +    description = "A Fast and Easy to use microframework for the web";
-> +    homepage = "https://crowcpp.org/";
-> +    maintainers = with maintainers; [ l33tname ];
-> +    platforms = platforms.all;
-> +    license = licenses.bsd3;
+> +    description = "Blame someone else for your bad code.";
+> +    longDescription = ''
+> +      A simple script to spoof a git commit as someone else. Created as a joke, not recommended for production use.
+> +    '';
+> +    homepage = "https://github.com/jayphelps/git-blame-someone-else";
+> +    license = licenses.mit;
 
-https://github.com/NixOS/nixpkgs/issues/208242
-
-It's generally fine to have it in a small scope like this but still.
-
-Let's say you are trying to use `version` variable from the package attrset, if `rec` is not used and the expression is in the scope of `with lib;`, the expression will still eval, instead of erroring out, having got the `version` from `lib`.
-
-
-As for `rec` itself, it is [discouraged to use](https://github.com/NixOS/nixpkgs/issues/315337#issuecomment-2138814370), `finalAttrs` should be used whenever possible as `rec` may cause problems when overriding the package. It's not a perfect solution but still better than `rec`ursion.
+```suggestion
+  meta = {
+    description = "Blame someone else for your bad code.";
+    longDescription = ''
+      A simple script to spoof a git commit as someone else. Created as a joke, not recommended for production use.
+    '';
+    homepage = "https://github.com/jayphelps/git-blame-someone-else";
+    license = lib.licenses.mit;
+```

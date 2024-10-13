@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests/srcOnly: init
-Date: Sat, 12 Oct 2024 00:54:58 +0000
-Message-ID: <347548.c2408276726@nixpkgs.nixlore.dev>
-In-Reply-To: <347548@nixpkgs.nixlore.dev>
-References: <347548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.rtf-tokenize: init at 1.0.0
+Date: Sun, 13 Oct 2024 19:53:13 +0000
+Message-ID: <347510.c2409103629@nixpkgs.nixlore.dev>
+In-Reply-To: <347510@nixpkgs.nixlore.dev>
+References: <347510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347548#issuecomment-2408276726
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347510#issuecomment-2409103629
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I swear that wasn't there :|
+Hi @natsukium, any further thoughts on this?

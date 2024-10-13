@@ -1,79 +1,75 @@
-From: "Xelef2000" <Xelef2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: go-task
-Date: Sun, 13 Oct 2024 17:06:10 +0000
-Message-ID: <348309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.sagemaker-mlflow: init at 0.1.0; python312Packages.sagemaker: 2.232.1 -> 2.232.2
+Date: Sun, 13 Oct 2024 17:07:11 +0000
+Message-ID: <348307.c2409053239@nixpkgs.nixlore.dev>
+In-Reply-To: <348307@nixpkgs.nixlore.dev>
+References: <348307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348309
-X-GitHub-Login: Xelef2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348307#issuecomment-2409053239
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## `nixpkgs-review` result
 
-Steps to reproduce the behavior:
-1. build go-task
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Build log
-
-```
-this derivation will be built:
-  /nix/store/ldgk6wl4m0nrp5648va3kvrn2w5a17j5-go-task-3.39.2.drv
-building '/nix/store/ldgk6wl4m0nrp5648va3kvrn2w5a17j5-go-task-3.39.2.drv'...
-Running phase: unpackPhase
-unpacking source archive /nix/store/w611p6wgzs5x0zvs68w6yzxzlv6kkdnq-source
-source root is source
-Running phase: patchPhase
-applying patch /nix/store/y5jgbbdi3jwpaidyq3yf9cn8spf0507q-fix-ldflags-version.patch
-patching file internal/version/version.go
-Reversed (or previously applied) patch detected!  Assume -R? [n] 
-Apply anyway? [n] 
-Skipping patch.
-1 out of 1 hunk ignored -- saving rejects to file internal/version/version.go.rej
-error: builder for '/nix/store/ldgk6wl4m0nrp5648va3kvrn2w5a17j5-go-task-3.39.2.drv' failed with exit code 1;
-       last 10 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/w611p6wgzs5x0zvs68w6yzxzlv6kkdnq-source
-       > source root is source
-       > Running phase: patchPhase
-       > applying patch /nix/store/y5jgbbdi3jwpaidyq3yf9cn8spf0507q-fix-ldflags-version.patch
-       > patching file internal/version/version.go
-       > Reversed (or previously applied) patch detected!  Assume -R? [n]
-       > Apply anyway? [n]
-       > Skipping patch.
-       > 1 out of 1 hunk ignored -- saving rejects to file internal/version/version.go.rej
-       For full logs, run 'nix log /nix/store/ldgk6wl4m0nrp5648va3kvrn2w5a17j5-go-task-3.39.2.drv'.
-
-```
-
-
-
-### Notify maintainers
-
-@Parasrah 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.54, NixOS, 24.11 (Vicuna), 24.11.20241009.5633bcf`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - nixpkgs: `/nix/store/60sn02zhawl3kwn0r515zff3h6hg6ydz-source`
-
-```
+Command: `nixpkgs-review pr 348307`
 
 ---
+### `x86_64-linux`
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 8 packages built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- python311Packages.sagemaker
+- python311Packages.sagemaker-mlflow
+- python311Packages.sagemaker-mlflow.dist
+- python311Packages.sagemaker.dist
+- python312Packages.sagemaker
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.sagemaker.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/348309
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.sagemaker
+- python311Packages.sagemaker-mlflow
+- python311Packages.sagemaker-mlflow.dist
+- python311Packages.sagemaker.dist
+- python312Packages.sagemaker
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.sagemaker.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.sagemaker
+- python311Packages.sagemaker-mlflow
+- python311Packages.sagemaker-mlflow.dist
+- python311Packages.sagemaker.dist
+- python312Packages.sagemaker
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.sagemaker.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.sagemaker
+- python311Packages.sagemaker-mlflow
+- python311Packages.sagemaker-mlflow.dist
+- python311Packages.sagemaker.dist
+- python312Packages.sagemaker
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.sagemaker.dist

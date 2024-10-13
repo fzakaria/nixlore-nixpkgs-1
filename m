@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] python3Packages.dbf: fix build on Darwin
-Date: Sun, 13 Oct 2024 07:36:19 +0000
-Message-ID: <348204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.dbf: Fix not running hooks in checkPhase
+Date: Sun, 13 Oct 2024 07:36:20 +0000
+Message-ID: <348204.patch.c78221a3eb85@nixpkgs.nixlore.dev>
+In-Reply-To: <348204@nixpkgs.nixlore.dev>
+References: <348204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348204/commits/c78221a3eb850c564be1d44cdc9c05bc097ee87e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #298070.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 923d79c8e239033b6cd78a344e46e577e2cb00bf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/348204
-base-commit: a3f9ad65a0bf298ed5847629a57808b97e6e8077
+ pkgs/development/python-modules/dbf/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/dbf/default.nix b/pkgs/development/python-modules/dbf/default.nix
+index ebe64fa28a50..10c448335b8f 100644
+--- a/pkgs/development/python-modules/dbf/default.nix
++++ b/pkgs/development/python-modules/dbf/default.nix
+@@ -22,7 +22,9 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ aenum ];
+ 
+   checkPhase = ''
++    runHook preCheck
+     ${python.interpreter} -m dbf.test
++    runHook postCheck
+   '';
+ 
+   pythonImportsCheck = [ "dbf" ];

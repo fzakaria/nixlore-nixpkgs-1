@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: grub2
-Date: Sun, 13 Oct 2024 15:47:20 +0000
-Message-ID: <346264.c2409027973@nixpkgs.nixlore.dev>
-In-Reply-To: <346264@nixpkgs.nixlore.dev>
-References: <346264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.4.11 -> 0.4.18
+Date: Sun, 13 Oct 2024 15:57:00 +0000
+Message-ID: <346367.c2409030639@nixpkgs.nixlore.dev>
+In-Reply-To: <346367@nixpkgs.nixlore.dev>
+References: <346367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346264#issuecomment-2409027973
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346367#issuecomment-2409030639
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should really fix fetchFromSavanna instead.
+Failures are not regressions. Merging !

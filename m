@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Emacs: use --replace-warn instead of deprecated --replace
-Date: Sat, 12 Oct 2024 14:46:33 +0000
-Message-ID: <341656.c2408589691@nixpkgs.nixlore.dev>
-In-Reply-To: <341656@nixpkgs.nixlore.dev>
-References: <341656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero-cli: update submodule version; disable aarch64-darwin
+Date: Sun, 13 Oct 2024 05:53:59 +0000
+Message-ID: <341980.rc1798068016@nixpkgs.nixlore.dev>
+In-Reply-To: <341980.rc1797145697@nixpkgs.nixlore.dev>
+References: <341980@nixpkgs.nixlore.dev> <341980.rc1797145697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341656#issuecomment-2408589691
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341980#discussion_r1798068016
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will postpone the hammering to Master branch.
+> diff --git a/pkgs/applications/blockchains/monero-cli/default.nix b/pkgs/applications/blockchains/monero-cli/default.nix
+> @@ -111,14 +110,28 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +    platforms = with lib.platforms; linux;
+> +
+> +    # macOS/ARM has a working `monerod` (at least), but `monero-wallet-cli`
+> +    # segfaults on start after entering the wallet password, when built in release mode.
+> +    # Building the same revision in debug mode to root-cause the above problem doesn't work
+> +    # because of https://github.com/monero-project/monero/issues/9486
+> +    badPlatforms = [ "aarch64-darwin" ];
+
+@prusnak, I don't have any environment besides Linux and macOS to test, so I don't think it would be right for me to advertise a capability that I cannot validate. Can you validate?

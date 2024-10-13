@@ -1,15 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tmux: versions later than 3.4 break default shell behaviour on darwin
-Date: Sun, 13 Oct 2024 08:28:07 +0000
-Message-ID: <348103.c2408881814@nixpkgs.nixlore.dev>
-In-Reply-To: <348103@nixpkgs.nixlore.dev>
-References: <348103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] binsider: 0.1.0 -> 0.2.0
+Date: Sun, 13 Oct 2024 08:38:17 +0000
+Message-ID: <348196.r2364866628@nixpkgs.nixlore.dev>
+In-Reply-To: <348196@nixpkgs.nixlore.dev>
+References: <348196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348103#issuecomment-2408881814
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348196#pullrequestreview-2364866628
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this an upstream bug?
+Approved.
+
+LGTM
+
+Reviewed-by: samueltardieu <samueltardieu@users.noreply.github.com>

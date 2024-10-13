@@ -1,27 +1,22 @@
-From: "WGrav01" <WGrav01@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] git-blame-someone-else: init at 0-unstable-2018-06-13
-Date: Sun, 13 Oct 2024 03:10:45 +0000
-Message-ID: <348184.rc1797975529@nixpkgs.nixlore.dev>
-In-Reply-To: <348184.rc1797967074@nixpkgs.nixlore.dev>
-References: <348184@nixpkgs.nixlore.dev> <348184.rc1797967074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainers/team-list: establish the Darwin team
+Date: Sun, 13 Oct 2024 03:11:26 +0000
+Message-ID: <348183.rc1797975892@nixpkgs.nixlore.dev>
+In-Reply-To: <348183.patch.3cbf89bf29d4@nixpkgs.nixlore.dev>
+References: <348183@nixpkgs.nixlore.dev> <348183.patch.3cbf89bf29d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348184#discussion_r1797975529
-X-GitHub-Login: WGrav01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348183#discussion_r1797975892
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-blame-someone-else/package.nix b/pkgs/by-name/gi/git-blame-someone-else/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +      A simple script to spoof a git commit as someone else. Created as a joke, not recommended for production use.
-> +    '';
-> +    homepage = "https://github.com/jayphelps/git-blame-someone-else";
-> +    license = licenses.mit;
-> +    maintainers = ["https://github.com/WGrav01"];
-> +    mainProgram = "git-blame-someone-else";
-> +    platforms = platforms.all;
-> +  };
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -197,9 +197,10 @@ with lib.maintainers;
+>      members = [
+>        reckenrode
+>        toonn
+> +      emily
 
-Also for context the original creator of the script put that in their disclaimer so I figured it would be best I put it in the long description, should it stay then?
+A minor nitpick, but you should be at the top to preserve the order. (Otherwise, I wouldn’t have added myself first if I weren’t alphabetically ordering the members list.)

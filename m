@@ -1,15 +1,17 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcre2: man pages like `pcre2syntax` are not installed
-Date: Sun, 13 Oct 2024 07:13:00 +0000
-Message-ID: <348167.reopened.1728803580@nixpkgs.nixlore.dev>
-In-Reply-To: <348167@nixpkgs.nixlore.dev>
-References: <348167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.05] Discord backports
+Date: Sun, 13 Oct 2024 07:31:03 +0000
+Message-ID: <348120.r2364840620@nixpkgs.nixlore.dev>
+In-Reply-To: <348120@nixpkgs.nixlore.dev>
+References: <348120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348167
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348120#pullrequestreview-2364840620
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

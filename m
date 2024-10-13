@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.tsdl: 1.0.0 -> 1.1.0
-Date: Sun, 13 Oct 2024 16:58:06 +0000
-Message-ID: <348308.patch.14af09c55d4b@nixpkgs.nixlore.dev>
-In-Reply-To: <348308@nixpkgs.nixlore.dev>
-References: <348308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: fix race between namespace setup and resolvconf
+Date: Sun, 13 Oct 2024 17:05:24 +0000
+Message-ID: <348305.c2409052644@nixpkgs.nixlore.dev>
+In-Reply-To: <348305@nixpkgs.nixlore.dev>
+References: <348305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348308/commits/14af09c55d4b2be2dcbe1b8665ef3baa46a0c931
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348305#issuecomment-2409052644
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/tsdl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> and there is apparently no way to control this with the usual After=, Wants= etc.
 
-diff --git a/pkgs/development/ocaml-modules/tsdl/default.nix b/pkgs/development/ocaml-modules/tsdl/default.nix
-index 1395a37c69d3..0e4b1cf83e2c 100644
---- a/pkgs/development/ocaml-modules/tsdl/default.nix
-+++ b/pkgs/development/ocaml-modules/tsdl/default.nix
-@@ -7,7 +7,7 @@ else
- 
- let
-   pname = "tsdl";
--  version = "1.0.0";
-+  version = "1.1.0";
-   webpage = "https://erratique.ch/software/${pname}";
- in
- 
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "${webpage}/releases/${pname}-${version}.tbz";
--    hash = "sha256-XdgzCj9Uqplt/8Jk8rSFaQf8zu+9SZa8b9ZIlW/gjyE=";
-+    hash = "sha256-ZN4+trqesU1IREKcwm1Ro37jszKG8XcVigoE4BdGhzs=";
-   };
- 
-   strictDeps = true;
+I think the bug here is that `resolvconf.service` incorrectly uses `Type=simple`.
+
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/config/resolvconf.nix#L141
+
+`Type=simple` are considered "started up" after `fork()`. At that point the file doesn't exist yet.  Ordering on `Type=simple` and `Type=exec` units is mostly non-sensical
+
+
+Ordering only works on `Type=notify`, `Type=forking` and `Type=oneshot`. It looks to me like `resolvconf.service` could be a `Type=oneshot`?  Then you're usre that the file exists at the moment it is considered "started up"

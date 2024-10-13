@@ -1,41 +1,20 @@
-From: "K900" <me@0upti.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.smartthinq-sensors: 0.40.0 -> 0.40.1
-Date: Sun, 13 Oct 2024 18:29:30 +0000
-Message-ID: <348323.patch.fb12a8942d05@nixpkgs.nixlore.dev>
-In-Reply-To: <348323@nixpkgs.nixlore.dev>
-References: <348323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] mathematica: 14.0.0 -> 14.1.0
+Date: Sun, 13 Oct 2024 18:30:39 +0000
+Message-ID: <348324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348323/commits/fb12a8942d05d454f7560b434fadbab7b64e2265
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348324
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ollo69/ha-smartthinq-sensors/compare/v0.40.0...v0.40.1
+Bot-based backport to `release-24.05`, triggered by a label in #343491.
 
-Changelog: https://github.com/ollo69/ha-smartthinq-sensors/releases/tag/v0.40.1
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- .../custom-components/smartthinq-sensors/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/smartthinq-sensors/default.nix b/pkgs/servers/home-assistant/custom-components/smartthinq-sensors/default.nix
-index 5ee30efeaa3c..348b6aa7d288 100644
---- a/pkgs/servers/home-assistant/custom-components/smartthinq-sensors/default.nix
-+++ b/pkgs/servers/home-assistant/custom-components/smartthinq-sensors/default.nix
-@@ -9,13 +9,13 @@
- buildHomeAssistantComponent rec {
-   owner = "ollo69";
-   domain = "smartthinq_sensors";
--  version = "0.40.0";
-+  version = "0.40.1";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "ha-smartthinq-sensors";
-     rev = "v${version}";
--    hash = "sha256-2uahTfRmhEqcazz6SzG2abR0e15POsIe/gKs62AITB8=";
-+    hash = "sha256-15s4xQKNsjrhae8Cp6U0Ay3s/o8L9BjLvc+1Tu+ss1s=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/348324
+base-commit: 414e01b61f0015e49353a6104824b9385a430a5d

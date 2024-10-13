@@ -1,27 +1,33 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librealsense: add udev rules
-Date: Sun, 13 Oct 2024 22:55:50 +0000
-Message-ID: <348173.rc1798611424@nixpkgs.nixlore.dev>
-In-Reply-To: <348173.rc1798465201@nixpkgs.nixlore.dev>
-References: <348173@nixpkgs.nixlore.dev> <348173.rc1798465201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/niri: init module
+Date: Sun, 13 Oct 2024 23:07:24 +0000
+Message-ID: <348193.rc1798615702@nixpkgs.nixlore.dev>
+In-Reply-To: <348193.rc1798427749@nixpkgs.nixlore.dev>
+References: <348193@nixpkgs.nixlore.dev> <348193.rc1798427749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348173#discussion_r1798611424
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348193#discussion_r1798615702
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
-> @@ -80,8 +80,13 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/programs/wayland/niri.nix b/nixos/modules/programs/wayland/niri.nix
+> @@ -0,0 +1,73 @@
 > [...]
->      --replace-fail "\''${_IMPORT_PREFIX}/include" "$dev/include"
-> -  '' + lib.optionalString enablePython  ''
-> +  '' + lib.optionalString enablePython ''
->      cp ../wrappers/python/pyrealsense2/__init__.py $out/${pythonPackages.python.sitePackages}/pyrealsense2
-> +  '' + ''
-> +    # install udev rules
-> +    # based on scripts/setup_udev_rules.sh
-> +    install -Dm644 -t $out/lib/udev/rules.d/ ../config/99-realsense-libusb.rules
+> +        };
+> +
+> +        systemd = {
+> +          packages = [ cfg.package ];
+> +
+> +          # Recommended by upstream
+> +          # https://github.com/YaLTeR/niri/wiki/Important-Software#authentication-agent
+> +          user.services.niri-polkit-agent = lib.mkIf config.security.polkit.enable {
 
-you're right, i didn't consider that the rules would want to shell out
+> is this really suitable for nixpkgs?
+
+Considering this is actually a 1:1 copy of `${pkgs.polkit-kde-agent}/lib/systemd/user/plasma-polkit-agent.service`, I'd assume so
+
+> Are you confident that this works smoothly?
+
+I can use `pkexec` and `run0` just fine. This should work the same as it does in the Plasma module

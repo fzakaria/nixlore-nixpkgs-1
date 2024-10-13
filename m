@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{bcache,lvm}: enable when using systemd in stage 1 initrd
-Date: Sat, 12 Oct 2024 19:26:45 +0000
-Message-ID: <343760.c2408668549@nixpkgs.nixlore.dev>
-In-Reply-To: <343760@nixpkgs.nixlore.dev>
-References: <343760@nixpkgs.nixlore.dev>
+Subject: Re: `patchShebangs` fails for paths located in `/nix/store` on sandboxed Darwin
+Date: Sun, 13 Oct 2024 02:09:53 +0000
+Message-ID: <343576.c2408786836@nixpkgs.nixlore.dev>
+In-Reply-To: <343576@nixpkgs.nixlore.dev>
+References: <343576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343760#issuecomment-2408668549
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343576#issuecomment-2408786836
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco Done, opened https://github.com/NixOS/nixpkgs/pull/348134. I don't use this feature/and don't know how it works, so further action on my part won't be possible.
+I haven't looked at the Linux sandbox code but AFAICT the Darwin sandbox profile only allows RW access to child directories of dependencies under `/nix/store`.`/nix/store` itself only gets read access: https://gist.github.com/al3xtjames/7a01839dee4f369bebdc9542772b532b#file-sandbox-log-L183

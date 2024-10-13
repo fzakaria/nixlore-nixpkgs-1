@@ -1,23 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.blink-cmp: init at 0.3.1
-Date: Sun, 13 Oct 2024 12:22:56 +0000
-Message-ID: <348105.r2364907247@nixpkgs.nixlore.dev>
-In-Reply-To: <348105@nixpkgs.nixlore.dev>
-References: <348105@nixpkgs.nixlore.dev>
+Subject: Re: tmux: versions later than 3.4 break default shell behaviour on darwin
+Date: Sun, 13 Oct 2024 12:23:37 +0000
+Message-ID: <348103.c2408959018@nixpkgs.nixlore.dev>
+In-Reply-To: <348103@nixpkgs.nixlore.dev>
+References: <348103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348105#pullrequestreview-2364907247
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348103#issuecomment-2408959018
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Good point, I don't have a way to replicate it ATM because all my machines are nixos or nix-darwin. There is a comment here that I think may be involved in the issue:
 
-Thanks for your first contribution!
+"Revert to using /bin/sh for #(), run-shell and if-shell - only popups change to use default-shell." (in https://github.com/tmux/tmux/issues/4162)
 
-The tooling around vim is a bit rough for adding new plugins without updating others. To avoid merge conflicts with other PRs, can you please remove unrelated package updates? By this I mean remove all `vim/plugins/nvim-treesitter/generated.nix` changes and `vim/plugins/generated.nix` changes except the addition of `blink-cmp`.
-
-Please rename the title to `vimPlugins.blink-cmp: init at 2024-10-11`.
-
-Feel free to ask for help if you're stuck.
+I will comment on this issue and see if anyone else notices this behavior.

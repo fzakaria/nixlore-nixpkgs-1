@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "takeda" <takeda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 24.11 - Feature Freeze & Release Blockers
-Date: Sun, 13 Oct 2024 13:38:06 +0000
-Message-ID: <344920.c2408984000@nixpkgs.nixlore.dev>
-In-Reply-To: <344920@nixpkgs.nixlore.dev>
-References: <344920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postgresql: set up sandboxing
+Date: Sun, 13 Oct 2024 15:25:22 +0000
+Message-ID: <344925.c2409020621@nixpkgs.nixlore.dev>
+In-Reply-To: <344925@nixpkgs.nixlore.dev>
+References: <344925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344920#issuecomment-2408984000
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#issuecomment-2409020621
+X-GitHub-Login: takeda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Plasma 6.2 is good to go on master now, and given how long the staging cycle was, we also squeezed in Qt 6.8, which seems to be fine so far, and a big improvement on 6.7 in terms of Wayland stability. I think this was the right call after all.
+I currently don't have NixOS running to test, but regarding pgmq which I just added, that extension only contains sql files, nothing extra is built, so if any extension work I would expect this one would too.

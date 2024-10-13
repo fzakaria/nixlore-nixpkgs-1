@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "voronind-com" <voronind-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] corerad: 1.3.0 -> 1.3.1, refactors
-Date: Sun, 13 Oct 2024 19:07:41 +0000
-Message-ID: <347280.merged.1728846461@nixpkgs.nixlore.dev>
-In-Reply-To: <347280@nixpkgs.nixlore.dev>
-References: <347280@nixpkgs.nixlore.dev>
+Subject: Re: nixos-upgrade.service and nixos-rebuild-switch-configuration.service (system.autoUpgrade) hang and do not exit
+Date: Sun, 13 Oct 2024 19:40:28 +0000
+Message-ID: <347315.c2409099867@nixpkgs.nixlore.dev>
+In-Reply-To: <347315@nixpkgs.nixlore.dev>
+References: <347315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347280
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347315#issuecomment-2409099867
+X-GitHub-Login: voronind-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b70f5d7d8a3d77ab224820a2195e35bba589309a.
+I have my own service that checks git commit sign and then runs nixos-rebuild switch. It started hanging, too. So it just hangs on a clean nixos-rebuild call w/o hardening or whatever. Module can be found [here](https://git.voronind.com/voronind/nix/src/branch/main/module/AutoUpdateSigned.nix).

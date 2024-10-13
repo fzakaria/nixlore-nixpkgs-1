@@ -1,80 +1,107 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/niri: init module
-Date: Sun, 13 Oct 2024 05:02:23 +0000
-Message-ID: <348193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/niri: init module
+Date: Sun, 13 Oct 2024 05:02:24 +0000
+Message-ID: <348193.patch.942b12cabae1@nixpkgs.nixlore.dev>
+In-Reply-To: <348193@nixpkgs.nixlore.dev>
+References: <348193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348193/commits/942b12cabae1cd4414c7177472d759731de92cb4
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a basic module for setting up Niri and its related services/dependencies. Options for `config.kdl` should be made after #295211
-
-I tested this with the following locally and it worked well :)
-```nix
-{
-  environment = {
-    sessionVariables = {
-      NIXOS_OZONE_WL = "1"; # Niri doesn't have native XWayland support
-    };
-
-    systemPackages = with pkgs; [
-      alacritty
-      fuzzel
-      grim
-      mako
-      slurp
-      swaylock
-      xwayland-satellite
-    ];
-  };
-
-  programs.niri.enable = true;
-
-  services.greetd = {
-    enable = true;
-    settings = {
-      default_session.command = toString [
-        (lib.getExe pkgs.greetd.tuigreet)
-        "--time"
-      ];
-    };
-  };
-
-}
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2411.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/wayland/niri.nix       | 55 +++++++++++++++++++
+ 3 files changed, 58 insertions(+)
+ create mode 100644 nixos/modules/programs/wayland/niri.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348193
-base-commit: 50db3b6fbb23087df9984f380a83bd0fed13146b
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index b2930f3b6f29..f49a0b4472b3 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -102,6 +102,8 @@
+ 
+ - [Flood](https://flood.js.org/), a beautiful WebUI for various torrent clients. Available as [services.flood](options.html#opt-services.flood).
+ 
++- [Niri](https://github.com/YaLTeR/niri), a scrollable-tiling Wayland compositor. Available as [programs.niri](options.html#opt-programs.niri.enable).
++
+ - [Firefly-iii Data Importer](https://github.com/firefly-iii/data-importer), a data importer for Firefly-III. Available as [services.firefly-iii-data-importer](options.html#opt-services.firefly-iii-data-importer)
+ 
+ - [QGroundControl], a ground station support and configuration manager for the PX4 and APM Flight Stacks. Available as [programs.qgroundcontrol](options.html#opt-programs.qgroundcontrol.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 6f5357382dc5..0d12789ebc79 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -311,6 +311,7 @@
+   ./programs/wayland/hyprland.nix
+   ./programs/wayland/labwc.nix
+   ./programs/wayland/miracle-wm.nix
++  ./programs/wayland/niri.nix
+   ./programs/wayland/river.nix
+   ./programs/wayland/sway.nix
+   ./programs/wayland/uwsm.nix
+diff --git a/nixos/modules/programs/wayland/niri.nix b/nixos/modules/programs/wayland/niri.nix
+new file mode 100644
+index 000000000000..4092969a3e45
+--- /dev/null
++++ b/nixos/modules/programs/wayland/niri.nix
+@@ -0,0 +1,55 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  cfg = config.programs.niri;
++in
++{
++  options.programs.niri = {
++    enable = lib.mkEnableOption "Niri, a scrollable-tiling Wayland compositor";
++
++    package = lib.mkPackageOption pkgs "niri" { };
++  };
++
++  config = lib.mkIf cfg.enable (
++    lib.mkMerge [
++      {
++        environment.systemPackages = [ cfg.package ];
++
++        services = {
++          displayManager.sessionPackages = [ cfg.package ];
++
++          # Recommended by upstream
++          # https://github.com/YaLTeR/niri/wiki/Important-Software#portals
++          gnome.gnome-keyring.enable = lib.mkDefault true;
++        };
++
++        systemd.packages = [ cfg.package ];
++
++        xdg.portal = {
++          enable = lib.mkDefault true;
++
++          configPackages = [ cfg.package ];
++
++          # Recommended by upstream, required for screencast support
++          # https://github.com/YaLTeR/niri/wiki/Important-Software#portals
++          extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
++        };
++      }
++
++      (import ./wayland-session.nix {
++        inherit lib pkgs;
++        enableWlrPortal = false;
++        enableXWayland = false;
++      })
++    ]
++  );
++
++  meta.maintainers = with lib.maintainers; [
++    getchoo
++    sodiboo
++  ];
++}

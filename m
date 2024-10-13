@@ -1,65 +1,45 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] openshot-qt: change python3 inputs
-Date: Sun, 13 Oct 2024 13:33:00 +0000
-Message-ID: <348263.patch.d242bb49ea39@nixpkgs.nixlore.dev>
-In-Reply-To: <348263@nixpkgs.nixlore.dev>
-References: <348263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kid3: migrate to by-name
+Date: Sun, 13 Oct 2024 13:37:22 +0000
+Message-ID: <348264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348263/commits/d242bb49ea396f545f2555b8f915b308042c0989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348264
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/openshot-qt/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix                 | 4 +---
- 2 files changed, 4 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
-index ec6e309e9b82..1b5ce81d6443 100644
---- a/pkgs/applications/video/openshot-qt/default.nix
-+++ b/pkgs/applications/video/openshot-qt/default.nix
-@@ -5,7 +5,7 @@
- , doxygen
- , gtk3
- , libopenshot
--, python3
-+, python311
- , qtbase
- , qtsvg
- , qtwayland
-@@ -24,7 +24,7 @@ let
-     hash = "sha256-zZZ7C/1+Qh7KS1WJ8YWkhFgw0+UHJhjk+145u9/TBcI=";
-   };
- in
--mkDerivationWith python3.pkgs.buildPythonApplication {
-+mkDerivationWith python311.pkgs.buildPythonApplication {
-   inherit pname version src;
- 
-   outputs = [ "out" ]; # "lib" can't be split
-@@ -41,7 +41,7 @@ mkDerivationWith python3.pkgs.buildPythonApplication {
-     wayland
-   ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  propagatedBuildInputs = with python311.pkgs; [
-     httplib2
-     libopenshot
-     pyqtwebengine
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b15df4f0cfde..6fd289f15169 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15119,9 +15119,7 @@ with pkgs;
-     graalvmDrv = graalvm-ce;
-   }).override;
- 
--  openshot-qt = libsForQt5.callPackage ../applications/video/openshot-qt {
--    python3 = python311;
--  };
-+  openshot-qt = libsForQt5.callPackage ../applications/video/openshot-qt { };
- 
-   lingua-franca = callPackage ../development/compilers/lingua-franca { };
- 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348264
+base-commit: 11cf80ae321c35132c1aff950f026e9783f06fec

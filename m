@@ -1,47 +1,70 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: initialize appconfig
-Date: Sun, 13 Oct 2024 09:19:39 +0000
-Message-ID: <348222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: initialize appconfig
+Date: Sun, 13 Oct 2024 09:19:40 +0000
+Message-ID: <348222.patch.769de9cd485e@nixpkgs.nixlore.dev>
+In-Reply-To: <348222@nixpkgs.nixlore.dev>
+References: <348222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348222/commits/769de9cd485ec6a8621986c4ae1ea0acf71f3bd9
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Allow app-specific configuration options to be set from the config on startup.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/nextcloud.nix | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348222
-base-commit: af2e71bd629093dcd2001755a2e6924dd6386b6e
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index fcaca9244c76..69742cd226d5 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -281,6 +281,19 @@ in {
+         If set to false, apps need to be enabled in the Nextcloud web user interface or with `nextcloud-occ app:enable`.
+       '';
+     };
++    appConfig = mkOption {
++      type = with types; attrsOf (attrsOf (oneOf [ str int bool ]));
++      default = {};
++      example = ''
++        theming = {
++          name = "My Nextcloud";
++        };
++      '';
++      description = ''
++        App configuration, to be applied at startup with 'occ <appid>:config <configkey> <configvalue>',
++        e.g. 'occ theming:config name "My Nextcloud"'.
++      '';
++    };
+     appstoreEnable = mkOption {
+       type = types.nullOr types.bool;
+       default = null;
+@@ -961,6 +974,17 @@ in {
+             ${occ}/bin/nextcloud-occ maintenance:install \
+                 ${installFlags}
+           '';
++          occApplyAppConfig = concatStringsSep "\n" (
++            concatMap (
++              appid:
++              (map (
++                configkey:
++                "${occ}/bin/nextcloud-occ ${appid}:config ${configkey} ${
++                  escapeShellArg cfg.appConfig.${appid}.${configkey}
++                }"
++              ) (attrNames cfg.appConfig.${appid}))
++            ) (attrNames cfg.appConfig)
++          );
+           occSetTrustedDomainsCmd = concatStringsSep "\n" (imap0
+             (i: v: ''
+               ${occ}/bin/nextcloud-occ config:system:set trusted_domains \
+@@ -1016,6 +1040,8 @@ in {
+                 ${occ}/bin/nextcloud-occ app:enable ${concatStringsSep " " (attrNames cfg.extraApps)}
+             ''}
+ 
++            ${occApplyAppConfig}
++
+             ${occSetTrustedDomainsCmd}
+           '';
+           serviceConfig.Type = "oneshot";

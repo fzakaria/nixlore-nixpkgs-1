@@ -1,32 +1,80 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] lib.systems.inspect: handle string to prevent failure with CuboCore.corepdf
-Date: Sun, 13 Oct 2024 05:01:31 +0000
-Message-ID: <348192.patch.b5d529d99148@nixpkgs.nixlore.dev>
-In-Reply-To: <348192@nixpkgs.nixlore.dev>
-References: <348192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/niri: init module
+Date: Sun, 13 Oct 2024 05:02:23 +0000
+Message-ID: <348193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348192/commits/b5d529d9914893950848a89168c8b6a8058cd227
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348193
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/inspect.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+This adds a basic module for setting up Niri and its related services/dependencies. Options for `config.kdl` should be made after #295211
 
-diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
-index bc6cb2fbc075..4e7a0edd2b00 100644
---- a/lib/systems/inspect.nix
-+++ b/lib/systems/inspect.nix
-@@ -141,7 +141,8 @@ rec {
-         map (attr2:
-           recursiveUpdateUntil
-             (path: subattr1: subattr2:
--              if (builtins.intersectAttrs subattr1 subattr2) == {} || subattr1 == subattr2
-+              if (builtins.isString subattr2) then true
-+              else if (builtins.intersectAttrs subattr1 subattr2) == {} || subattr1 == subattr2
-               then true
-               else throw ''
-                 pattern conflict at path ${toString path}:
+I tested this with the following locally and it worked well :)
+```nix
+{
+  environment = {
+    sessionVariables = {
+      NIXOS_OZONE_WL = "1"; # Niri doesn't have native XWayland support
+    };
+
+    systemPackages = with pkgs; [
+      alacritty
+      fuzzel
+      grim
+      mako
+      slurp
+      swaylock
+      xwayland-satellite
+    ];
+  };
+
+  programs.niri.enable = true;
+
+  services.greetd = {
+    enable = true;
+    settings = {
+      default_session.command = toString [
+        (lib.getExe pkgs.greetd.tuigreet)
+        "--time"
+      ];
+    };
+  };
+
+}
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348193
+base-commit: 50db3b6fbb23087df9984f380a83bd0fed13146b

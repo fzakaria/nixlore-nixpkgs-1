@@ -1,17 +1,27 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifi8: 8.4.62 -> 8.5.6
-Date: Sun, 13 Oct 2024 05:37:20 +0000
-Message-ID: <348139.r2364817281@nixpkgs.nixlore.dev>
-In-Reply-To: <348139@nixpkgs.nixlore.dev>
-References: <348139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crow: init at 1.2
+Date: Sun, 13 Oct 2024 05:43:53 +0000
+Message-ID: <348112.rc1798062296@nixpkgs.nixlore.dev>
+In-Reply-To: <348112.rc1797768148@nixpkgs.nixlore.dev>
+References: <348112@nixpkgs.nixlore.dev> <348112.rc1797768148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348139#pullrequestreview-2364817281
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348112#discussion_r1798062296
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cr/crow/package.nix b/pkgs/by-name/cr/crow/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  doCheck = true;
+> +
+> +  meta = with lib; {
+> +    description = "A Fast and Easy to use microframework for the web";
+> +    homepage = "https://crowcpp.org/";
+> +    maintainers = with maintainers; [ l33tname ];
+> +    platforms = platforms.all;
+> +    license = licenses.bsd3;
 
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+updated to use finalAttrs :+1:

@@ -1,33 +1,33 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.krb5: fix build
-Date: Sun, 13 Oct 2024 03:12:30 +0000
-Message-ID: <348188.patch.73056028755c@nixpkgs.nixlore.dev>
-In-Reply-To: <348188@nixpkgs.nixlore.dev>
-References: <348188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] git-blame-someone-else: init at 0-unstable-2018-06-13
+Date: Sun, 13 Oct 2024 03:14:16 +0000
+Message-ID: <348184.rc1797977378@nixpkgs.nixlore.dev>
+In-Reply-To: <348184.rc1797967074@nixpkgs.nixlore.dev>
+References: <348184@nixpkgs.nixlore.dev> <348184.rc1797967074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348188/commits/73056028755cb9e482e7e0501a84789d7b3a728e
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348184#discussion_r1797977378
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kerberos/krb5.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/by-name/gi/git-blame-someone-else/package.nix b/pkgs/by-name/gi/git-blame-someone-else/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +      A simple script to spoof a git commit as someone else. Created as a joke, not recommended for production use.
+> +    '';
+> +    homepage = "https://github.com/jayphelps/git-blame-someone-else";
+> +    license = licenses.mit;
+> +    maintainers = ["https://github.com/WGrav01"];
+> +    mainProgram = "git-blame-someone-else";
+> +    platforms = platforms.all;
+> +  };
 
-diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
-index a384d49fed03..cf429432c447 100644
---- a/pkgs/development/libraries/kerberos/krb5.nix
-+++ b/pkgs/development/libraries/kerberos/krb5.nix
-@@ -43,6 +43,10 @@ stdenv.mkDerivation rec {
-   # stdenv will take care of overriding bindir, sbindir, etc. such that "out" contains the binaries.
-   prefix = builtins.placeholder "lib";
- 
-+  env = lib.optionalAttrs stdenv.hostPlatform.isStatic {
-+    NIX_CFLAGS_COMPILE = "-fcommon";
-+  };
-+
-   configureFlags = [
-       "--localstatedir=/var/lib"
-       (lib.withFeature withLdap "ldap")
+> Also for context the original creator of the script put that in their disclaimer so I figured it would be best I put it in the long description, should it stay then?
+
+oh i didn't see that change, seems good to have there.
+
+> I was sloppy and lost that commit somehow, sorry
+
+git is not known to be user friendly, so shit happens.

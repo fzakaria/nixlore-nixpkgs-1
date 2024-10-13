@@ -1,47 +1,88 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "Duncan Steele" <steeleduncan@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] objfw: init at 1.1.7
-Date: Sun, 13 Oct 2024 21:56:45 +0000
-Message-ID: <348363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] objfw: init at 1.1.7
+Date: Sun, 13 Oct 2024 21:56:46 +0000
+Message-ID: <348363.patch.4108348b2261@nixpkgs.nixlore.dev>
+In-Reply-To: <348363@nixpkgs.nixlore.dev>
+References: <348363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348363/commits/4108348b2261e3ce3341eed0f1660d75e37a91c4
 X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ObjectiveFW (https://objfw.nil.im/home) is an Objective C runtime supported by Clang. This package contains the runtime and the standard library
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix   |  6 +++++
+ pkgs/by-name/ob/objfw/package.nix | 45 +++++++++++++++++++++++++++++++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/ob/objfw/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348363
-base-commit: dd34eb55bef12e02ba3eac902de1d9f0c22c08aa
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 723f7611268b..db4119f6f6ce 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -20357,6 +20357,12 @@
+     githubId = 94006354;
+     name = "steamwalker";
+   };
++  steeleduncan = {
++    email = "steeleduncan@hotmail.com";
++    github = "steeleduncan";
++    githubId = 866573;
++    name = "Duncan Steele";
++  };
+   steell = {
+     email = "steve@steellworks.com";
+     github = "Steell";
+diff --git a/pkgs/by-name/ob/objfw/package.nix b/pkgs/by-name/ob/objfw/package.nix
+new file mode 100644
+index 000000000000..949403ac7c6e
+--- /dev/null
++++ b/pkgs/by-name/ob/objfw/package.nix
+@@ -0,0 +1,45 @@
++{
++  autoconf,
++  autogen,
++  automake,
++  clang,
++  fetchFromGitHub,
++  lib,
++  stdenv,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "objfw";
++  version = "1.1.7";
++
++  src = fetchFromGitHub {
++    owner = "ObjFW";
++    repo = "ObjFW";
++    rev = "f33bd5b5dec1c30ba0a1f0d8ad8fbfa15a6ef3ff";
++    hash = "sha256-0ylG/2ZSO3b8zdh6W9QJH5OJW9V344CCik1DduV5mhI=";
++  };
++
++  nativeBuildInputs = [
++    clang
++    automake
++    autogen
++    autoconf
++  ];
++
++  buildPhase = ''
++    ./autogen.sh
++    ./configure --prefix=$out --without-tls
++    make
++  '';
++
++  doCheck = true;
++  checkPhase = "make check";
++  installPhase = "make install";
++  meta = with lib; {
++    description = "A portable framework for the Objective-C language";
++    homepage = "https://github.com/ObjFW/ObjFW";
++    license = licenses.lgpl3;
++    maintainers = [ maintainers.steeleduncan ];
++    platforms = platforms.linux;
++  };
++})

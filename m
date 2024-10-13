@@ -1,163 +1,45 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "michaelvanstraten" <michaelvanstraten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] luakit: hammer
-Date: Sun, 13 Oct 2024 15:31:15 +0000
-Message-ID: <348289.patch.3539d051c121@nixpkgs.nixlore.dev>
-In-Reply-To: <348289@nixpkgs.nixlore.dev>
-References: <348289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/godns: init module
+Date: Sun, 13 Oct 2024 15:31:24 +0000
+Message-ID: <348290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348289/commits/3539d051c12187589158f2b0af68b5c57101887e
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348290
+X-GitHub-Login: michaelvanstraten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- nixfmt-rfc-style
-- finalAttrs
-- strictDeps
-- no nested with
----
- pkgs/by-name/lu/luakit/package.nix | 99 ++++++++++++++++--------------
- 1 file changed, 53 insertions(+), 46 deletions(-)
+Added a new NixOS module for the GoDNS service, which allows users to enable and configure the GoDNS service on their NixOS system.
 
-diff --git a/pkgs/by-name/lu/luakit/package.nix b/pkgs/by-name/lu/luakit/package.nix
-index dbdf7bd97988..d9f46d3b79b9 100644
---- a/pkgs/by-name/lu/luakit/package.nix
-+++ b/pkgs/by-name/lu/luakit/package.nix
-@@ -1,53 +1,58 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, pkg-config
--, wrapGAppsHook3
--, help2man
--, glib-networking
--, gst_all_1
--, gtk3
--, luajitPackages
--, luajit
--, sqlite
--, webkitgtk_4_0
-+{
-+  lib,
-+  fetchFromGitHub,
-+  glib-networking,
-+  gst_all_1,
-+  gtk3,
-+  help2man,
-+  luajit,
-+  luajitPackages,
-+  pkg-config,
-+  sqlite,
-+  stdenv,
-+  webkitgtk_4_0,
-+  wrapGAppsHook3,
- }:
- 
- let
-   inherit (luajitPackages) luafilesystem;
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "luakit";
-   version = "2.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "luakit";
--    repo = pname;
--    rev = version;
-+    repo = "luakit";
-+    rev = finalAttrs.version;
-     hash = "sha256-DtoixcLq+ddbacTAo+Qq6q4k1i6thirACw1zqUeOxXo=";
-   };
- 
-   nativeBuildInputs = [
-+    luajit
-     pkg-config
-     help2man
-     wrapGAppsHook3
-   ];
--  buildInputs = [
--    gtk3
--    glib-networking # TLS support
--    luafilesystem
--    luajit
--    sqlite
--    webkitgtk_4_0
--  ] ++ ( with gst_all_1; [
--    gstreamer
--    gst-plugins-base
--    gst-plugins-good
--    gst-plugins-bad
--    gst-plugins-ugly
--    gst-libav
--  ]);
- 
-+  buildInputs =
-+    [
-+      glib-networking # TLS support
-+      gtk3
-+      luafilesystem
-+      sqlite
-+      webkitgtk_4_0
-+    ]
-+    ++ (with gst_all_1; [
-+      gst-libav
-+      gst-plugins-bad
-+      gst-plugins-base
-+      gst-plugins-good
-+      gst-plugins-ugly
-+      gstreamer
-+    ]);
-+
-+  strictDeps = true;
- 
-   # build-utils/docgen/gen.lua:2: module 'lib.lousy.util' not found
-   # TODO: why is not this the default? The test runner adds
-@@ -66,20 +71,21 @@ stdenv.mkDerivation rec {
-     "XDGPREFIX=${placeholder "out"}/etc/xdg"
-   ];
- 
--  preFixup = let
--    luaKitPath = "$out/share/luakit/lib/?/init.lua;$out/share/luakit/lib/?.lua";
--  in ''
--    gappsWrapperArgs+=(
--      --prefix XDG_CONFIG_DIRS : "$out/etc/xdg"
--      --prefix LUA_PATH ';' "${luaKitPath};$LUA_PATH"
--      --prefix LUA_CPATH ';' "$LUA_CPATH"
--    )
--  '';
-+  preFixup =
-+    let
-+      luaKitPath = "$out/share/luakit/lib/?/init.lua;$out/share/luakit/lib/?.lua";
-+    in
-+    ''
-+      gappsWrapperArgs+=(
-+        --prefix XDG_CONFIG_DIRS : "$out/etc/xdg"
-+        --prefix LUA_PATH ';' "${luaKitPath};$LUA_PATH"
-+        --prefix LUA_CPATH ';' "$LUA_CPATH"
-+      )
-+    '';
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://luakit.github.io/";
-     description = "Fast, small, webkit-based browser framework extensible in Lua";
--    mainProgram = "luakit";
-     longDescription = ''
-       Luakit is a highly configurable browser framework based on the WebKit web
-       content engine and the GTK+ toolkit. It is very fast, extensible with Lua,
-@@ -87,8 +93,9 @@ stdenv.mkDerivation rec {
-       power users, developers and anyone who wants to have fine-grained control
-       over their web browser’s behaviour and interface.
-     '';
--    license     = licenses.gpl3Only;
--    maintainers = [ maintainers.AndersonTorres ];
--    platforms   = platforms.unix;
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "luakit";
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = lib.platforms.unix;
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348290
+base-commit: 66290f9eb9613f6350e319a6713a7ea0cd140b00

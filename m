@@ -1,35 +1,31 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] discord: sort `meta.maintainers` alphabetically
-Date: Sun, 13 Oct 2024 16:27:30 +0000
-Message-ID: <348303.patch.335e3151b319@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] discord: add maintainer donteatoreo
+Date: Sun, 13 Oct 2024 16:27:31 +0000
+Message-ID: <348303.patch.694f99a43f89@nixpkgs.nixlore.dev>
 In-Reply-To: <348303@nixpkgs.nixlore.dev>
 References: <348303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348303/commits/335e3151b319db7c5b87026f0630a7188f47e96f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348303/commits/694f99a43f898619fe35969646e63559fa8e987c
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 403b09768a7376fff6a4861d94bb0a83591524d5)
+(cherry picked from commit db661a422d8ed7a0a048850a185db62f69141770)
 ---
- .../networking/instant-messengers/discord/default.nix           | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/instant-messengers/discord/default.nix            | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index a7746dadf836..c13ad9153313 100644
+index c13ad9153313..3d328281ef02 100644
 --- a/pkgs/applications/networking/instant-messengers/discord/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -72,10 +72,10 @@ let
-     license = licenses.unfree;
+@@ -73,6 +73,7 @@ let
      mainProgram = "discord";
      maintainers = with maintainers; [
--      Scrumplex
        artturin
++      donteatoreo
        infinidoge
        jopejoe1
-+      Scrumplex
-     ];
-     platforms = [
-       "x86_64-linux"
+       Scrumplex

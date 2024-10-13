@@ -1,15 +1,16 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "thundertheidiot" <thundertheidiot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.macholib: build on all platforms
-Date: Sun, 13 Oct 2024 18:09:13 +0000
-Message-ID: <346455.c2409071900@nixpkgs.nixlore.dev>
-In-Reply-To: <346455@nixpkgs.nixlore.dev>
-References: <346455@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: grub2
+Date: Sun, 13 Oct 2024 18:46:19 +0000
+Message-ID: <346264.c2409083488@nixpkgs.nixlore.dev>
+In-Reply-To: <346264@nixpkgs.nixlore.dev>
+References: <346264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346455#issuecomment-2409071900
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346264#issuecomment-2409083488
+X-GitHub-Login: thundertheidiot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nvm it works on linux.
+I am pretty sure I have fixed fetchFromSavannah
+[https://github.com/NixOS/nixpkgs/pull/348328](https://github.com/NixOS/nixpkgs/pull/348328)

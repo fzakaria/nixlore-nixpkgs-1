@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.rns: 0.8.3 -> 0.8.4
-Date: Sun, 13 Oct 2024 07:51:16 +0000
-Message-ID: <348206.patch.95873cc318e8@nixpkgs.nixlore.dev>
-In-Reply-To: <348206@nixpkgs.nixlore.dev>
-References: <348206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texinfo: fix reference to build platform coreutils
+Date: Sun, 13 Oct 2024 07:55:20 +0000
+Message-ID: <348156.c2408870396@nixpkgs.nixlore.dev>
+In-Reply-To: <348156@nixpkgs.nixlore.dev>
+References: <348156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348206/commits/95873cc318e8ace6ea512300fca0d047a7d5c8d2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348156#issuecomment-2408870396
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/markqvist/Reticulum/compare/refs/tags/0.8.3...0.8.4
-
-Changelog: https://github.com/markqvist/Reticulum/releases/tag/0.8.4
----
- pkgs/development/python-modules/rns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
-index 64d63ce24f97..684c06255dfc 100644
---- a/pkgs/development/python-modules/rns/default.nix
-+++ b/pkgs/development/python-modules/rns/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "rns";
--  version = "0.8.3";
-+  version = "0.8.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "markqvist";
-     repo = "Reticulum";
-     rev = "refs/tags/${version}";
--    hash = "sha256-A1ZDyYHjbC2jz+m4EHRPlOMzkpwCCxo902bMK4I/+I4=";
-+    hash = "sha256-uonOifCGvSKJhxTAqD49BOHDdN69pRexcb2ny1GwqjA=";
-   };
- 
-   patches = [
+LGTM, but do you know what’s up with it installing non‐executable files with a `#!/bin/false` shebang in the first place?

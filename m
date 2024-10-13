@@ -1,15 +1,20 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] git-blame-someone-else: init at 0-unstable-2018-06-13
-Date: Sun, 13 Oct 2024 17:44:46 +0000
-Message-ID: <348184.r2364963170@nixpkgs.nixlore.dev>
-In-Reply-To: <348184@nixpkgs.nixlore.dev>
-References: <348184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixedit: init at 1.0.0
+Date: Sun, 13 Oct 2024 17:47:53 +0000
+Message-ID: <348231.rc1798470450@nixpkgs.nixlore.dev>
+In-Reply-To: <348231.patch.bb9cf5f8379e@nixpkgs.nixlore.dev>
+References: <348231@nixpkgs.nixlore.dev> <348231.patch.bb9cf5f8379e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348184#pullrequestreview-2364963170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348231#discussion_r1798470450
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/nix/nixedit/default.nix b/pkgs/tools/nix/nixedit/default.nix
+> @@ -0,0 +1,60 @@
+> +{
+> +  pkgs ? import <nixpkgs> { },
+
+Don't pass `pkgs`, see an example: https://github.com/NixOS/nixpkgs/pull/348180/files

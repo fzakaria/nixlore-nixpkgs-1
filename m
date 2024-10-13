@@ -1,47 +1,99 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-esr-115-unwrapped: drop
-Date: Sun, 13 Oct 2024 18:19:41 +0000
-Message-ID: <348318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-esr-115-unwrapped: drop
+Date: Sun, 13 Oct 2024 18:19:42 +0000
+Message-ID: <348318.patch.4ac131ac4917@nixpkgs.nixlore.dev>
+In-Reply-To: <348318@nixpkgs.nixlore.dev>
+References: <348318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348318/commits/4ac131ac49173049a06da68605bae17af6d98510
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release series has reached its end of life. Users need to upgrade to either the 128 release series or mainline.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This release series has reached its end of life. Users need to upgrade to
+either the 128 release series or mainline.
 ---
+ .../networking/browsers/firefox/packages.nix  | 30 -------------------
+ pkgs/top-level/aliases.nix                    |  2 ++
+ pkgs/top-level/all-packages.nix               |  7 -----
+ 3 files changed, 2 insertions(+), 37 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348318
-base-commit: adb2833f4a349cd7d9dc08261479d2ededcd38a9
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 74504e0ede53..382ae3e10a65 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -122,34 +122,4 @@
+       versionSuffix = "esr";
+     };
+   };
+-
+-  firefox-esr-115 = (buildMozillaMach rec {
+-    pname = "firefox-esr-115";
+-    version = "115.16.1esr";
+-    applicationName = "Mozilla Firefox ESR";
+-    src = fetchurl {
+-      url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "eca42b3494fdab73e67d5c8e8b76520729adb75b5cad85172953dba56b225b0f05dcfea70fe8cc3e1bf1cd3d7103159cc20095d5480bb1b0e6d3ec90588988a8";
+-    };
+-
+-    meta = {
+-      changelog = "https://www.mozilla.org/en-US/firefox/${lib.removeSuffix "esr" version}/releasenotes/";
+-      description = "Web browser built from Firefox Extended Support Release source tree";
+-      homepage = "http://www.mozilla.com/en-US/firefox/";
+-      maintainers = with lib.maintainers; [ hexa ];
+-      platforms = lib.platforms.unix;
+-      badPlatforms = lib.platforms.darwin;
+-      broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
+-                                             # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
+-      license = lib.licenses.mpl20;
+-      mainProgram = "firefox";
+-    };
+-    tests = [ nixosTests.firefox-esr-115 ];
+-    updateScript = callPackage ./update.nix {
+-      attrPath = "firefox-esr-115-unwrapped";
+-      versionPrefix = "115";
+-      versionSuffix = "esr";
+-    };
+-  })
+-   .override { python3 = python311; };
+ }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 44e8fd7a7982..3fd0f241dc6f 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -491,6 +491,8 @@ mapAliases {
+   findimagedupes = throw "findimagedupes has been removed because the perl bindings are no longer compatible"; # Added 2023-07-10
+   finger_bsd = bsd-finger;
+   fingerd_bsd = bsd-fingerd;
++  firefox-esr-115 = throw "The Firefox 115 ESR series has reached its end of life. Upgrade to `firefox-esr` or `firefox-esr-128` instead.";
++  firefox-esr-115-unwrapped = throw "The Firefox 115 ESR series has reached its end of life. Upgrade to `firefox-esr-unwrapped` or `firefox-esr-128-unwrapped` instead.";
+   firefox-wayland = firefox; # Added 2022-11-15
+   firmwareLinuxNonfree = linux-firmware; # Added 2022-01-09
+   fishfight = jumpy; # Added 2022-08-03
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2d21ffc081ef..ab6282dbc474 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29386,7 +29386,6 @@ with pkgs;
+   firefox-unwrapped = firefoxPackages.firefox;
+   firefox-beta-unwrapped = firefoxPackages.firefox-beta;
+   firefox-devedition-unwrapped = firefoxPackages.firefox-devedition;
+-  firefox-esr-115-unwrapped = firefoxPackages.firefox-esr-115;
+   firefox-esr-128-unwrapped = firefoxPackages.firefox-esr-128;
+   firefox-esr-unwrapped = firefoxPackages.firefox-esr-128;
+ 
+@@ -29412,12 +29411,6 @@ with pkgs;
+     wmClass = "firefox-esr";
+     icon = "firefox-esr";
+   };
+-  firefox-esr-115 = wrapFirefox firefox-esr-115-unwrapped {
+-    nameSuffix = "-esr";
+-    desktopName = "Firefox ESR";
+-    wmClass = "firefox-esr";
+-    icon = "firefox-esr";
+-  };
+   firefox-esr = firefox-esr-128;
+ 
+   firefox-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin {

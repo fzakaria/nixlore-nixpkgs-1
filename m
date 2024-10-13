@@ -1,13 +1,13 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] CONTRIBUTING: add section on getting your PR merged
-Date: Sun, 13 Oct 2024 19:45:00 +0000
-Message-ID: <345033.rc1798527876@nixpkgs.nixlore.dev>
+Date: Sun, 13 Oct 2024 19:57:49 +0000
+Message-ID: <345033.rc1798535310@nixpkgs.nixlore.dev>
 In-Reply-To: <345033.rc1780171850@nixpkgs.nixlore.dev>
 References: <345033@nixpkgs.nixlore.dev> <345033.rc1780171850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345033#discussion_r1798527876
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345033#discussion_r1798535310
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +- Provide smoke tests that the committer can run without much research or setup.
 
-Pro tip: make things a reality by simply saying they are.
-
-This is what the suggestion is about. If providing relevant information about a piece of software will help reviewers, it will help users too. Just let people put it into predictable places (such as a by-name README) and we'll see from there. And if people ask why one can't find examples, say "it's a new thing, trust me and do it".
-
-If you want it to be more specific, make it. It's just a suggestion. :)
+I won't be pursuing this in this PR.

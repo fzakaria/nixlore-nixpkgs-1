@@ -1,17 +1,17 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "ilyagr" <ilyagr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] git-blame-someone-else: init at 0-unstable-2018-06-13
-Date: Sun, 13 Oct 2024 03:21:18 +0000
-Message-ID: <348184.c2408802732@nixpkgs.nixlore.dev>
-In-Reply-To: <348184@nixpkgs.nixlore.dev>
-References: <348184@nixpkgs.nixlore.dev>
+Subject: Re: pcre2: man pages like `pcre2syntax` are not installed
+Date: Sun, 13 Oct 2024 03:21:29 +0000
+Message-ID: <348167.c2408802763@nixpkgs.nixlore.dev>
+In-Reply-To: <348167@nixpkgs.nixlore.dev>
+References: <348167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348184#issuecomment-2408802732
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348167#issuecomment-2408802763
+X-GitHub-Login: ilyagr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should also add yourself as a `maintainer` see https://github.com/NixOS/nixpkgs/pull/345111/commits/0ea582475dc48b834ce00bd38b0e64db5b7507fb if you need a reference. And your git-history needs some `git rebase -i HEAD~11`
+*Some* manpages are installed correctly, e.g. `pcre2test` (which is a man page for a *binary* in the pcre2 package). However, the docs for the *library* (e.g. `pcre2syntax`) are not installed.
 
-EDIT: grammar is hard apparently.
+I believe, therefore, that this is a nixpkgs issue, as I believe the nixpkgs package defines which man pages are part of the package.

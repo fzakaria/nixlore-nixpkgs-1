@@ -1,18 +1,30 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform: cargo test is now called with the same environment variables as cargo build
-Date: Fri, 11 Oct 2024 13:40:18 +0000
-Message-ID: <298108.c2407440070@nixpkgs.nixlore.dev>
-In-Reply-To: <298108@nixpkgs.nixlore.dev>
-References: <298108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dbf: fix build on Darwin
+Date: Sun, 13 Oct 2024 07:35:42 +0000
+Message-ID: <298070.c2408862926@nixpkgs.nixlore.dev>
+In-Reply-To: <298070@nixpkgs.nixlore.dev>
+References: <298070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298108#issuecomment-2407440070
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298070#issuecomment-2408862926
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have sent a patch upstream: 
-- https://github.com/mozilla/cbindgen/pull/1010
+Since the original author seems unavailable, I'll merge this as is. (PR doesn't allow non-author edits so not adding the requested one)
 
-and they have already responded kindly. A downstream nixpkgs PR #348031 is also created, as shown below.
+Result of `nixpkgs-review pr 298070` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- csvkit
+- csvkit.dist
+- python311Packages.agate-dbf
+- python311Packages.agate-dbf.dist
+- python311Packages.dbf
+- python311Packages.dbf.dist
+- python312Packages.agate-dbf
+- python312Packages.agate-dbf.dist
+- python312Packages.dbf
+- python312Packages.dbf.dist

@@ -1,70 +1,47 @@
-From: "Logger" <ido.samuelson@gmail.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lenovo-legion-app: 0.0.12 -> 0.0.18
-Date: Sun, 13 Oct 2024 01:35:01 +0000
-Message-ID: <348177.patch.66a0d987fa91@nixpkgs.nixlore.dev>
-In-Reply-To: <348177@nixpkgs.nixlore.dev>
-References: <348177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/redmine: Limit platforms to supported ones
+Date: Sun, 13 Oct 2024 01:36:44 +0000
+Message-ID: <348178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348177/commits/66a0d987fa9197ec9e20a35f56afd374bd8f84c5
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348178
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/lenovo-legion/app.nix | 23 +++++++++++++-------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+In order to avoid unnecessary CI errors regarding unsupported architectures, limit the target architectures to the supported ones by the Redmine package.
 
-diff --git a/pkgs/os-specific/linux/lenovo-legion/app.nix b/pkgs/os-specific/linux/lenovo-legion/app.nix
-index 66212124e987..affd5ebb1845 100644
---- a/pkgs/os-specific/linux/lenovo-legion/app.nix
-+++ b/pkgs/os-specific/linux/lenovo-legion/app.nix
-@@ -1,14 +1,21 @@
--{ lib, fetchFromGitHub, xorg, libsForQt5, wrapQtAppsHook, python3 }:
-+{
-+  lib,
-+  fetchFromGitHub,
-+  xorg,
-+  libsForQt5,
-+  wrapQtAppsHook,
-+  python3,
-+}:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "lenovo-legion-app";
--  version = "0.0.12";
-+  version = "0.0.18";
- 
-   src = fetchFromGitHub {
-     owner = "johnfanv2";
-     repo = "LenovoLegionLinux";
--    rev = "v${version}-prerelease";
--    hash = "sha256-BNrRv9EBmNINQbAw+BzVxKl/XoDgH1tsNZHJxfSpNoU=";
-+    rev = "v${version}";
-+    hash = "sha256-Tn94oW400XMwWde1G3OR7Eyrc0LVPAo9UA1daIChjVo=";
-   };
- 
-   sourceRoot = "${src.name}/python/legion_linux";
-@@ -28,8 +35,6 @@ python3.pkgs.buildPythonApplication rec {
-   postPatch = ''
-     substituteInPlace ./setup.cfg \
-       --replace-fail "_VERSION" "${version}"
--    substituteInPlace ../../extra/service/fancurve-set \
--      --replace-fail "FOLDER=/etc/legion_linux/" "FOLDER=$out/share/legion_linux"
-     substituteInPlace ./legion_linux/legion.py \
-       --replace-fail "/etc/legion_linux" "$out/share/legion_linux"
-     substituteInPlace ./legion_linux/legion_gui.desktop \
-@@ -47,8 +52,10 @@ python3.pkgs.buildPythonApplication rec {
-     homepage = "https://github.com/johnfanv2/LenovoLegionLinux";
-     license = lib.licenses.gpl2Only;
-     platforms = lib.platforms.linux;
--    maintainers = [ lib.maintainers.ulrikstrid ];
-+    maintainers = with lib.maintainers; [
-+      ulrikstrid
-+      realsnick
-+    ];
-     mainProgram = "legion_gui";
-   };
- }
--
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348178
+base-commit: ac8b46d1c227faa48d0ce2c55d53d99fa6c10887

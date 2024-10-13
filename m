@@ -1,47 +1,71 @@
-From: "Piotr Dobrowolski" <admin@tastycode.pl>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/acme: do not limit credentials functionality to DNS/S3 config
-Date: Sun, 13 Oct 2024 20:30:09 +0000
-Message-ID: <348344.patch.6e6fc7ca2658@nixpkgs.nixlore.dev>
-In-Reply-To: <348344@nixpkgs.nixlore.dev>
-References: <348344@nixpkgs.nixlore.dev>
+Subject: localsend: fails to launch
+Date: Sun, 13 Oct 2024 20:30:15 +0000
+Message-ID: <348345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348344/commits/6e6fc7ca26581b916483d6de35cd1425ee3aa764
-X-GitHub-Login: Informatic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348345
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/acme/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+### Describe the bug
+localsend hangs on startup. The window never shows up. Here is a log:
+```
+$ localsend_app 
 
-diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
-index a9cb396f13fd..40722e381e1d 100644
---- a/nixos/modules/security/acme/default.nix
-+++ b/nixos/modules/security/acme/default.nix
-@@ -183,7 +183,6 @@ let
-   certToConfig = cert: data: let
-     acmeServer = data.server;
-     useDns = data.dnsProvider != null;
--    useDnsOrS3 = useDns || data.s3Bucket != null;
-     destPath = "/var/lib/acme/${cert}";
-     selfsignedDeps = lib.optionals (cfg.preliminarySelfsigned) [ "acme-selfsigned-${cert}.service" ];
- 
-@@ -367,13 +366,11 @@ let
-           "/var/lib/acme/.lego/${cert}/${certDir}:/tmp/certificates"
-         ];
- 
--        EnvironmentFile = lib.mkIf useDnsOrS3 data.environmentFile;
-+        EnvironmentFile = lib.mkIf (data.environmentFile != null) data.environmentFile;
- 
--        Environment = lib.mkIf useDnsOrS3
--          (lib.mapAttrsToList (k: v: ''"${k}=%d/${k}"'') data.credentialFiles);
-+        Environment = lib.mapAttrsToList (k: v: ''"${k}=%d/${k}"'') data.credentialFiles;
- 
--        LoadCredential = lib.mkIf useDnsOrS3
--          (lib.mapAttrsToList (k: v: "${k}:${v}") data.credentialFiles);
-+        LoadCredential = lib.mapAttrsToList (k: v: "${k}:${v}") data.credentialFiles;
- 
-         # Run as root (Prefixed with +)
-         ExecStartPost = "+" + (pkgs.writeShellScript "acme-postrun" ''
+** (localsend_app:115217): WARNING **: 23:54:20.320: gtk.dart: failed to call method: No engine to send to
+
+** (localsend_app:115217): WARNING **: 23:54:20.320: gtk.dart: failed to call method: No engine to send to
+
+** (localsend_app:115217): WARNING **: 23:54:20.320: gtk.dart: failed to call method: No engine to send to
+
+** (localsend_app:115217): WARNING **: 23:54:20.328: gtk.dart: failed to call method: No engine to send to
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run `localsend_app`.
+
+### Expected behavior
+LocalSend should run.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Unreproducible with Flatpak (tested).
+
+This bug wasn't present with this derivation a few months ago; not sure about when exactly.
+
+Reproducible with either `programs.localsend.enable` or `localsend` in `systemPackages`.
+
+### Notify maintainers
+@sikmir
+@linsui
+@pandapip1
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.02 MiB download, 0.06 MiB unpacked):
+  /nix/store/91d27rjqlhkzx7mhzxrir1jcr40nyc7p-stdenv-linux
+copying path '/nix/store/91d27rjqlhkzx7mhzxrir1jcr40nyc7p-stdenv-linux' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.2, NixOS, 24.11 (Vicuna), 24.11pre690827.5633bcff0c61`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/348345

@@ -1,42 +1,35 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] snipes: use meta.badPlatforms over meta.broken
-Date: Sun, 13 Oct 2024 05:01:28 +0000
-Message-ID: <348192.patch.afe34bff5986@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] space-orbit: use meta.badPlatforms over meta.broken
+Date: Sun, 13 Oct 2024 05:01:29 +0000
+Message-ID: <348192.patch.fb8b3bf66e1d@nixpkgs.nixlore.dev>
 In-Reply-To: <348192@nixpkgs.nixlore.dev>
 References: <348192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348192/commits/afe34bff5986b71cbc9dc89ddc2b7d6c51d4c6b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348192/commits/fb8b3bf66e1d9fe891cb539a3544810d916cd5df
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sn/snipes/package.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/by-name/sp/space-orbit/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sn/snipes/package.nix b/pkgs/by-name/sn/snipes/package.nix
-index 7212d6d81670..1794a5177f5b 100644
---- a/pkgs/by-name/sn/snipes/package.nix
-+++ b/pkgs/by-name/sn/snipes/package.nix
-@@ -37,11 +37,14 @@ in stdenv.mkDerivation {
+diff --git a/pkgs/by-name/sp/space-orbit/package.nix b/pkgs/by-name/sp/space-orbit/package.nix
+index c5bd6fdf77f0..e904b3e90fa6 100644
+--- a/pkgs/by-name/sp/space-orbit/package.nix
++++ b/pkgs/by-name/sp/space-orbit/package.nix
+@@ -38,10 +38,12 @@ EOF
    '';
  
    meta = with lib; {
--    description = "Modern port of the classic 1982 text-mode game Snipes";
--    mainProgram = "snipes";
--    homepage    = "https://www.vogons.org/viewtopic.php?f=7&t=49073";
--    license     = licenses.free; # This reverse-engineered source code is released with the original authors' permission.
--    maintainers = with maintainers; [ peterhoeg cybershadow ];
--    broken      = stdenv.hostPlatform.isDarwin; # not supported upstream - https://github.com/Davidebyzero/Snipes/issues/8#issuecomment-433720046
-+    description  = "Modern port of the classic 1982 text-mode game Snipes";
-+    mainProgram  = "snipes";
-+    homepage     = "https://www.vogons.org/viewtopic.php?f=7&t=49073";
-+    license      = licenses.free; # This reverse-engineered source code is released with the original authors' permission.
-+    maintainers  = with maintainers; [ peterhoeg cybershadow ];
+-    broken = stdenv.hostPlatform.isDarwin;
+     description = "Space combat simulator";
+     mainProgram = "space-orbit";
+     license = licenses.gpl2Plus;
+     platforms = platforms.all;
 +    badPlatforms = [
-+      # not supported upstream - https://github.com/Davidebyzero/Snipes/issues/8#issuecomment-433720046
 +      { isDarwin = true; }
 +    ];
    };

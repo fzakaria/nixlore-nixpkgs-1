@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jython: 2.7.3 -> 2.7.4
-Date: Sun, 13 Oct 2024 12:17:30 +0000
-Message-ID: <348250.patch.c15d92791c60@nixpkgs.nixlore.dev>
-In-Reply-To: <348250@nixpkgs.nixlore.dev>
-References: <348250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.blink-cmp: init at 0.3.1
+Date: Sun, 13 Oct 2024 12:21:16 +0000
+Message-ID: <348105.rc1798298490@nixpkgs.nixlore.dev>
+In-Reply-To: <348105.patch.79bb6a739116@nixpkgs.nixlore.dev>
+References: <348105@nixpkgs.nixlore.dev> <348105.patch.79bb6a739116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348250/commits/c15d92791c600a0b40aa9210c1ee2b2633394704
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348105#discussion_r1798298490
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/jython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -199,6 +199,51 @@ in
+> [...]
+> +        rev = "deba523406f45eb0a227c33d57a8d75a79abb4cf";
+> +        hash = "sha256-0lsyk03bjz4564j9k10vkwcc301vlz8xib86hfc527lbhba2jham";
+> +      };
+> +      blink-fuzzy-lib = rustPlatform.buildRustPackage {
+> +        pname = "blink-fuzzy-lib";
+> +        inherit version src;
+> +
+> +        sourceRoot = "./.";
 
-diff --git a/pkgs/development/interpreters/jython/default.nix b/pkgs/development/interpreters/jython/default.nix
-index 157ad76e6f8a..83852d91760b 100644
---- a/pkgs/development/interpreters/jython/default.nix
-+++ b/pkgs/development/interpreters/jython/default.nix
-@@ -3,11 +3,11 @@
- stdenv.mkDerivation rec {
-   pname = "jython";
- 
--  version = "2.7.3";
-+  version = "2.7.4";
- 
-   src = fetchurl {
-     url = "http://search.maven.org/remotecontent?filepath=org/python/jython-standalone/${version}/jython-standalone-${version}.jar";
--    sha256 = "sha256-2n89gpsUi8+oawWdyWTjqFVv7bAhCWyNsH4wxm+qubQ=";
-+    sha256 = "sha256-H7oXae/8yLGfXhBDa8gnShWM6YhVnyV5J8JMc7sTfzw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+You can test whether the package builds by running `nix-build -A vimPlugins.blink-cmp` in the root of your local nixpkgs fork.
+
+Currently it fails with `error: getting status of 'error: getting status of [...]/nixpkgs/pkgs/applications/editors/vim/plugins/Cargo.lock': No such file or directory
+`. The reason for this error is In the upstream flake, there's a Cargo.lock file next to the flake.nix, but it's not the case in nixpkgs.
+
+Copying the upstream flake is a good starting point, but you need to modify a few things to make it work in nixpkgs. Consider looking at another nvim plugin that has a rust dependency like [nvim-spectre](https://github.com/nixos/nixpkgs/blob/ad770642546822d5146f23f739c4bd57d850f13e/pkgs/applications/editors/vim/plugins/overrides.nix#L1629-L1656).

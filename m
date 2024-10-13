@@ -1,27 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librealsense: add udev rules
-Date: Sun, 13 Oct 2024 17:15:03 +0000
-Message-ID: <348173.rc1798465201@nixpkgs.nixlore.dev>
-In-Reply-To: <348173.patch.964bb6b56835@nixpkgs.nixlore.dev>
-References: <348173@nixpkgs.nixlore.dev> <348173.patch.964bb6b56835@nixpkgs.nixlore.dev>
+Subject: Re: tmux: versions later than 3.4 break default shell behaviour on darwin
+Date: Sun, 13 Oct 2024 17:20:29 +0000
+Message-ID: <348103.c2409057378@nixpkgs.nixlore.dev>
+In-Reply-To: <348103@nixpkgs.nixlore.dev>
+References: <348103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348173#discussion_r1798465201
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348103#issuecomment-2409057378
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
-> @@ -80,8 +80,13 @@ stdenv.mkDerivation rec {
-> [...]
->      --replace-fail "\''${_IMPORT_PREFIX}/include" "$dev/include"
-> -  '' + lib.optionalString enablePython  ''
-> +  '' + lib.optionalString enablePython ''
->      cp ../wrappers/python/pyrealsense2/__init__.py $out/${pythonPackages.python.sitePackages}/pyrealsense2
-> +  '' + ''
-> +    # install udev rules
-> +    # based on scripts/setup_udev_rules.sh
-> +    install -Dm644 -t $out/lib/udev/rules.d/ ../config/99-realsense-libusb.rules
+According to upstream tmux (https://github.com/tmux/tmux/issues/4162) this appears to be a bug in `tmux-sensible` which is being implemented in my case by the `home-manager` `programs.tmux` directives.
 
-Looking at the installed files, there are references to FHS path like `/bin/bash` and `/usr/local/bin/usb-R200-in_udev` and also expects `rs_ipu6_d457_bind.sh` on `PATH` so this will not be enough.
+"Note that a fix in 3.5 and 3.5a to correctly set SHELL for run-shell and if-shell reveals a bug in the tmux-sensible script, causing it to set default-shell to /bin/sh. This can be worked around by adding this to .tmux.conf after the tmux-sensible script is invoked:"
+
+There is already a bug report in with home-manager: https://github.com/nix-community/home-manager/issues/5952
+
+Probably possible to close this one now, and wait for the HM fix.

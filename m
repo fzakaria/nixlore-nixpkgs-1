@@ -1,74 +1,45 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simpleini: init at 4.22
-Date: Sun, 13 Oct 2024 16:29:31 +0000
-Message-ID: <348304.patch.d0c165250e01@nixpkgs.nixlore.dev>
-In-Reply-To: <348304@nixpkgs.nixlore.dev>
-References: <348304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dhcpcd: fix race between namespace setup and resolvconf
+Date: Sun, 13 Oct 2024 16:34:23 +0000
+Message-ID: <348305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348304/commits/d0c165250e017231719a287da03b8cb666e6b22f
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348305
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simpleini/package.nix | 49 +++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/si/simpleini/package.nix
+systemd requires paths in `ReadWritePaths=` to exist before setting up the service sandbox ~~and there is apparently no way to control this with the usual `After=`, `Wants=` etc.
+Instead, we have to mark all the paths as optional, even if they're not, then manually check if they exist, fail if they don't and wait for the service to be restarted.~~
+so dhcpcd should be ordered after resolvconf. Making resolvconf a oneshot service ensure `After=resolvconf.service` works correctly.
 
-diff --git a/pkgs/by-name/si/simpleini/package.nix b/pkgs/by-name/si/simpleini/package.nix
-new file mode 100644
-index 000000000000..4d12b48f7c99
---- /dev/null
-+++ b/pkgs/by-name/si/simpleini/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  cmake,
-+  gtest,
-+  fetchFromGitHub,
-+  stdenv,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "simpleini";
-+  version = "4.22";
-+
-+  src = fetchFromGitHub {
-+    name = "simpleini-sources-${finalAttrs.version}";
-+    owner = "brofield";
-+    repo = "simpleini";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-H4J4+v/3A8ZTOp4iMeiZ0OClu68oP4vUZ8YOFZbllcM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  buildInputs = [
-+    gtest
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "SIMPLEINI_USE_SYSTEM_GTEST" true)
-+  ];
-+
-+  strictDeps = true;
-+
-+  meta = {
-+    homepage = "https://github.com/brofield/simpleini";
-+    description = "Cross-platform C++ library providing a simple API to read and write INI-style configuration files";
-+    longDescription = ''
-+      A cross-platform library that provides a simple API to read and write
-+      INI-style configuration files. It supports data files in ASCII, MBCS and
-+      Unicode. It is designed explicitly to be portable to any platform and has
-+      been tested on Windows, WinCE and Linux. Released as open-source and free
-+      using the MIT licence.
-+    '';
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested via `dhcpcd.tests` and `--rebuild` a few times
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348305
+base-commit: 7e823e977e894a8a6d56eb4630478f11c1d0f34b

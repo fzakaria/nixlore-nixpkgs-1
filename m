@@ -1,17 +1,19 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jtbl: init at 1.6.0
-Date: Sun, 13 Oct 2024 10:29:54 +0000
-Message-ID: <346699.r2364883236@nixpkgs.nixlore.dev>
-In-Reply-To: <346699@nixpkgs.nixlore.dev>
-References: <346699@nixpkgs.nixlore.dev>
+Subject: Re: Postgres service module blocks WAL restoration
+Date: Sun, 13 Oct 2024 12:49:39 +0000
+Message-ID: <346886.c2408967692@nixpkgs.nixlore.dev>
+In-Reply-To: <346886@nixpkgs.nixlore.dev>
+References: <346886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346699#pullrequestreview-2364883236
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346886#issuecomment-2408967692
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Hmm, these ensure clauses are in `ExecStartPost`, so invoked _after_ postgresql notified systemd that its ready even though it's only available for read-only connections.
 
-Please remove the [Apply suggestions from code review](https://github.com/NixOS/nixpkgs/pull/346699/commits/8930c4e6e5b4d2dce553ca9cb32b02fca5195b2c) commit and rewrite [jtbl: init at 1.6.0](https://github.com/NixOS/nixpkgs/pull/346699/commits/196727316f033ff7574f831f17fa4cc3d6643833) to include the changes instead.
+First, we should discuss what the expected behavior is. Just waiting in ExecStartPost is perhaps not ideal since the post-hook must be finished before services in the same transaction with after dependency on postgresql get started and I think this also has a timeout?
+
+cc @wolfgangwalther for opinions.

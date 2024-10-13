@@ -1,12 +1,12 @@
 From: "WGrav01" <WGrav01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] git-blame-someone-else: init at 0-unstable-2018-06-13
-Date: Sun, 13 Oct 2024 03:06:43 +0000
-Message-ID: <348184.rc1797973531@nixpkgs.nixlore.dev>
+Date: Sun, 13 Oct 2024 03:10:45 +0000
+Message-ID: <348184.rc1797975529@nixpkgs.nixlore.dev>
 In-Reply-To: <348184.rc1797967074@nixpkgs.nixlore.dev>
 References: <348184@nixpkgs.nixlore.dev> <348184.rc1797967074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348184#discussion_r1797973531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348184#discussion_r1797975529
 X-GitHub-Login: WGrav01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = platforms.all;
 > +  };
 
-I was sloppy and lost that commit somehow, sorry
+Also for context the original creator of the script put that in their disclaimer so I figured it would be best I put it in the long description, should it stay then?

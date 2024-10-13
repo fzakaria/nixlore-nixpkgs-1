@@ -1,13 +1,13 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] CONTRIBUTING: add section on getting your PR merged
-Date: Sun, 13 Oct 2024 09:12:15 +0000
-Message-ID: <345033.rc1798187792@nixpkgs.nixlore.dev>
+Date: Sun, 13 Oct 2024 13:01:26 +0000
+Message-ID: <345033.rc1798322170@nixpkgs.nixlore.dev>
 In-Reply-To: <345033.rc1780171850@nixpkgs.nixlore.dev>
 References: <345033@nixpkgs.nixlore.dev> <345033.rc1780171850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345033#discussion_r1798187792
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345033#discussion_r1798322170
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +- Provide smoke tests that the committer can run without much research or setup.
 
-Oh but I thought to put it into package documentation. With pkgs/by-name we even have a canonical place to put a per-package README.
+If you don't know an established "standard" place to put such documentation either, I can't expect other committers to look for it either. 
+
+Remember, the purpose of this document is to inform about the status quo and give recommendations on how to work with it, not provide new policies (that's what RFCs are for).
+
+Until we have such an established place, we should recommend other ways of conveying the information that would be put into package documentation such as asking people to provide it every time.

@@ -1,55 +1,68 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib/systems/architectures: Define inferiors for ARM64
-Date: Sun, 13 Oct 2024 13:52:02 +0000
-Message-ID: <348267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/systems/architectures: Define generic ARM64 inferiors
+Date: Sun, 13 Oct 2024 13:52:03 +0000
+Message-ID: <348267.patch.7786e022edb5@nixpkgs.nixlore.dev>
+In-Reply-To: <348267@nixpkgs.nixlore.dev>
+References: <348267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348267/commits/7786e022edb59cc0fd57961b2e5e52ec309a0269
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Define inferiors for generic ARM64 (AArch64) instruction set variants and some common CPUs.
-
-Information sources:
-- https://gcc.gnu.org/onlinedocs/gcc/AArch64-Options.html
-- <https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=gcc/config/aarch64/aarch64-cores.def;h=cc2260036887721d0727548f96532fa9b5514a89;hb=HEAD>
-
-It should be possible to derive these relations programmatically from extension flags, but that may only be reasonable if we wanted to support a larger set of ARM64 CPUs.
-
-In addition GCC supports specification of individual ISA extensions to the base ISA, but the combinatorial complexity is probably not suitable for the purpose of `lib.systems.architecture.inferiors`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/systems/architectures.nix | 35 ++++++++++++++++++++++++++++++++++-
+ 1 file changed, 34 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348267
-base-commit: a48ac61656b816988a8620237fc590b68ae81136
+diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
+index e4f67e3d8e9f..47576cf1da95 100644
+--- a/lib/systems/architectures.nix
++++ b/lib/systems/architectures.nix
+@@ -426,11 +426,44 @@ rec {
+     );
+     znver5 = [ "znver4" ] ++ inferiors.znver4;
+ 
++    # ARM64 (AArch64)
++    armv8-a = [ ];
++    "armv8.1-a" = [ "armv8-a" ];
++    "armv8.2-a" = [ "armv8.1-a" ] ++ inferiors."armv8.1-a";
++    "armv8.3-a" = [ "armv8.2-a" ] ++ inferiors."armv8.2-a";
++    "armv8.4-a" = [ "armv8.3-a" ] ++ inferiors."armv8.3-a";
++    "armv8.5-a" = [ "armv8.4-a" ] ++ inferiors."armv8.4-a";
++    "armv8.6-a" = [ "armv8.5-a" ] ++ inferiors."armv8.5-a";
++    "armv8.7-a" = [ "armv8.6-a" ] ++ inferiors."armv8.6-a";
++    "armv8.8-a" = [ "armv8.7-a" ] ++ inferiors."armv8.7-a";
++    "armv8.9-a" = [ "armv8.8-a" ] ++ inferiors."armv8.8-a";
++    armv9-a = [ "armv8.5-a" ] ++ inferiors."armv8.5-a";
++    "armv9.1-a" = [
++      "armv9-a"
++      "armv8.6-a"
++    ] ++ inferiors."armv8.6-a";
++    "armv9.2-a" = lib.unique (
++      [
++        "armv9.1-a"
++        "armv8.7-a"
++      ]
++      ++ inferiors."armv9.1-a"
++      ++ inferiors."armv8.7-a"
++    );
++    "armv9.3-a" = lib.unique (
++      [
++        "armv9.2-a"
++        "armv8.8-a"
++      ]
++      ++ inferiors."armv9.2-a"
++      ++ inferiors."armv8.8-a"
++    );
++    "armv9.4-a" = [ "armv9.3-a" ] ++ inferiors."armv9.3-a";
++
+     # other
+     armv5te = [ ];
+     armv6 = [ ];
+     armv7-a = [ ];
+-    armv8-a = [ ];
+     mips32 = [ ];
+     loongson2f = [ ];
+   };

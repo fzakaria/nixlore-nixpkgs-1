@@ -1,19 +1,23 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/dhcpcd: harden and run as unprivileged user
-Date: Fri, 11 Oct 2024 17:41:51 +0000
-Message-ID: <336988.c2407866033@nixpkgs.nixlore.dev>
+Date: Sun, 13 Oct 2024 12:29:28 +0000
+Message-ID: <336988.c2408960783@nixpkgs.nixlore.dev>
 In-Reply-To: <336988@nixpkgs.nixlore.dev>
 References: <336988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336988#issuecomment-2407866033
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336988#issuecomment-2408960783
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`NoNewPrivileges = true` has the effect of restricting `CapInh` to be <= `CapPrm` in all of the places in which `CapInh` is actually _used_. i.e. try making a setcap binary for one of the bits that are in `CapInh` but not `CapPrm`. it won't actually grant those caps, so in _effect_ the two capability sets you show are equivalent, given NoNewPrivileges.
-
-i don't think there's much harm in setting CapabilityBoundingSet, but if you trust that the capability system behaves as described, there's no need.
-
-see: `man PR_SET_NO_NEW_PRIVS` and `man capabilities` (in the section for `Inheritable`)
+There are errors in the logs of the dhcpcd service:
+```
+(e-dhcpcd)[761]: dhcpcd.service: Failed to set up mount namespacing: /run/resolvconf: No such file or directory
+(e-dhcpcd)[761]: dhcpcd.service: Failed at step NAMESPACE spawning /nix/store/yr3ywvhmbcpd6w2hm0jbgj09y7saij6g-migrate-dhcpcd: No such file or directory
+```
+and
+```
+dhcpcd[910]: /nix/store/waiskclr9v15ws56hb33n82wyixgp6pz-openresolv-3.13.2/sbin/.resolvconf-wrapped: line 945: /run/resolvconf/metrics/0001002 enp1s0.dhcp: Permission denied
+```

@@ -1,15 +1,17 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: telegram-desktop (after staging-next 2024-09-21 #343421)
-Date: Sun, 13 Oct 2024 16:08:46 +0000
-Message-ID: <348211.closed.1728835726@nixpkgs.nixlore.dev>
-In-Reply-To: <348211@nixpkgs.nixlore.dev>
-References: <348211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gptcommit: 0.5.16 -> 0.5.17
+Date: Sun, 13 Oct 2024 16:11:04 +0000
+Message-ID: <348174.r2364949482@nixpkgs.nixlore.dev>
+In-Reply-To: <348174@nixpkgs.nixlore.dev>
+References: <348174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348211
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348174#pullrequestreview-2364949482
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

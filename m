@@ -1,17 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib/meta: add platform constraints algebra
-Date: Sun, 13 Oct 2024 12:45:26 +0000
-Message-ID: <348238.c2408966122@nixpkgs.nixlore.dev>
-In-Reply-To: <348238@nixpkgs.nixlore.dev>
-References: <348238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ida-free: remove icon due to hash mismatch
+Date: Sun, 13 Oct 2024 12:52:12 +0000
+Message-ID: <348232.c2408968567@nixpkgs.nixlore.dev>
+In-Reply-To: <348232@nixpkgs.nixlore.dev>
+References: <348232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348238#issuecomment-2408966122
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348232#issuecomment-2408968567
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, I have also realised that their approach trades off the ability to insert arbitrary custom constraints too as all constraints must be wrapped inside of a function that takes the platform as a parameter.
+We sometimes use the internet archive or related services to pull a snapshot of things that keep changing, that might be a good alternative.
 
-This is an admittedly fringe case and could be remedied using a simple helper function around the custom constraint that applies the same wrapping.
+I see actually that there's an archive service url inside already. What if only that one is kept?

@@ -1,21 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pluginupdate.py: add support for adding/updating individual plugins
-Date: Thu, 10 Oct 2024 19:58:41 +0000
-Message-ID: <336137.r2361266544@nixpkgs.nixlore.dev>
+Date: Sun, 13 Oct 2024 10:25:25 +0000
+Message-ID: <336137.c2408920068@nixpkgs.nixlore.dev>
 In-Reply-To: <336137@nixpkgs.nixlore.dev>
 References: <336137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336137#pullrequestreview-2361266544
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336137#issuecomment-2408920068
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'm not too familiar, but I don't see any major issues!
-
-As requested, I've left a suggestion for documentation wording. Take as much or as little from that as you please :slightly_smiling_face:
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+https://discourse.nixos.org/t/new-rfc-draft-standardize-updater-scripts-successor-of-rfc-109/54290/1

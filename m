@@ -1,53 +1,81 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomo" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] craftos-pc: add update script, use regular buildPhase, install headers into $dev
-Date: Sun, 13 Oct 2024 22:19:09 +0000
-Message-ID: <348367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] craftos-pc: create update script
+Date: Sun, 13 Oct 2024 22:19:10 +0000
+Message-ID: <348367.patch.ed292dd5a59b@nixpkgs.nixlore.dev>
+In-Reply-To: <348367@nixpkgs.nixlore.dev>
+References: <348367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348367/commits/ed292dd5a59bcb781c2d9427e0601d743230ed2b
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added an update script, use the regular `buildPhase`, and install development headers into `$dev`.
-
-Outdated
-
-~~Made package contents consistent with what upstream has, using https://github.com/MCJack123/craftos2-release-resources/blob/524cdf0c47f3f59174f3f180a682f4701ed6a068/ubuntu/debian_craftos-pc/rules as a reference.~~
-
-~~This resolves all of the prerequisites needed for work to begin on #346758.~~
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cr/craftos-pc/package.nix |  9 ++++---
+ pkgs/by-name/cr/craftos-pc/update.sh   | 35 ++++++++++++++++++++++++++
+ 2 files changed, 41 insertions(+), 3 deletions(-)
+ create mode 100755 pkgs/by-name/cr/craftos-pc/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348367
-base-commit: 88769ebda3de495037eda3b6f29484a07b006017
+diff --git a/pkgs/by-name/cr/craftos-pc/package.nix b/pkgs/by-name/cr/craftos-pc/package.nix
+index 764623f671fb..591d9a0742a6 100644
+--- a/pkgs/by-name/cr/craftos-pc/package.nix
++++ b/pkgs/by-name/cr/craftos-pc/package.nix
+@@ -112,9 +112,12 @@ stdenv.mkDerivation rec {
+     ''}
+   '';
+ 
+-  passthru.tests = {
+-    eval-hello-world = callPackage ./test-eval-hello-world { };
+-    eval-periphemu = callPackage ./test-eval-periphemu { };
++  passthru = {
++    updateScript = ./update.sh;
++    tests = {
++      eval-hello-world = callPackage ./test-eval-hello-world { };
++      eval-periphemu = callPackage ./test-eval-periphemu { };
++    };
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/by-name/cr/craftos-pc/update.sh b/pkgs/by-name/cr/craftos-pc/update.sh
+new file mode 100755
+index 000000000000..e32d919918b9
+--- /dev/null
++++ b/pkgs/by-name/cr/craftos-pc/update.sh
+@@ -0,0 +1,35 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq nix-prefetch-github
++set -euo pipefail
++
++package_file="$(dirname "$0")/default.nix"
++
++latest_tag=$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
++    https://api.github.com/repos/MCJack123/craftos2/releases/latest | jq -e -r ".tag_name")
++
++version="${latest_tag:1}"
++
++function get_old_hash() {
++    local reponame="$1"
++    # HACK: We assume that the hash we want is within four lines of the first occurrence of reponame
++    grep "$reponame = fetchFromGitHub {\$" -A 4 "$package_file" | sed -n 's/.*hash = "\(.*\)".*/\1/p'
++}
++
++function get_new_hash() {
++    local reponame="$1"
++    # We assume that all repositories of interest are owned by MCJack123
++    nix-prefetch-github --json --rev "v$version" MCJack123 "$reponame" | jq -r ".hash"
++}
++
++old_src_hash="$(get_old_hash src)"
++old_lua_hash="$(get_old_hash craftos2-lua)"
++old_rom_hash="$(get_old_hash craftos2-rom)"
++
++new_src_hash="$(get_new_hash craftos2)"
++new_lua_hash="$(get_new_hash craftos2-lua)"
++new_rom_hash="$(get_new_hash craftos2-rom)"
++
++sed -i 's/version = ".*";/version = "'"$version"'";/g' "$package_file"
++sed -i "s|$old_src_hash|$new_src_hash|g" "$package_file"
++sed -i "s|$old_lua_hash|$new_lua_hash|g" "$package_file"
++sed -i "s|$old_rom_hash|$new_rom_hash|g" "$package_file"

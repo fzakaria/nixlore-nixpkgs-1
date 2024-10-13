@@ -1,52 +1,197 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hdf4: modernize, fix cross
-Date: Sun, 13 Oct 2024 19:16:54 +0000
-Message-ID: <348334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hdf4: format with nixfmt
+Date: Sun, 13 Oct 2024 19:16:55 +0000
+Message-ID: <348334.patch.521b04f3c86a@nixpkgs.nixlore.dev>
+In-Reply-To: <348334@nixpkgs.nixlore.dev>
+References: <348334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348334/commits/521b04f3c86a64d7d18c9226d0c17b06edf5abc0
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- format
-- use `hash`
-- use `finalAttrs`
-- use `--replace-fail`
-- use `lib.cmake*` utility functions
-  - the logic was changed a bit: if a toggle is disabled, the cmake flag is set to false instead of being unset.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/hdf4/default.nix | 143 ++++++++++++++++++-------------
+ 1 file changed, 82 insertions(+), 61 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348334
-base-commit: 225211d8031e252e5019bcc001554f971b7d0618
+diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
+index 6553c1c70d65..d0a37f4b7766 100644
+--- a/pkgs/tools/misc/hdf4/default.nix
++++ b/pkgs/tools/misc/hdf4/default.nix
+@@ -1,24 +1,27 @@
+-{ lib
+-, stdenv
+-, fetchpatch
+-, fetchurl
+-, fixDarwinDylibNames
+-, cmake
+-, libjpeg
+-, uselibtirpc ? stdenv.hostPlatform.isLinux
+-, libtirpc
+-, zlib
+-, szipSupport ? false
+-, szip
+-, javaSupport ? false
+-, jdk
+-, fortranSupport ? false
+-, gfortran
+-, netcdfSupport ? false
++{
++  lib,
++  stdenv,
++  fetchpatch,
++  fetchurl,
++  fixDarwinDylibNames,
++  cmake,
++  libjpeg,
++  uselibtirpc ? stdenv.hostPlatform.isLinux,
++  libtirpc,
++  zlib,
++  szipSupport ? false,
++  szip,
++  javaSupport ? false,
++  jdk,
++  fortranSupport ? false,
++  gfortran,
++  netcdfSupport ? false,
+ }:
++
+ stdenv.mkDerivation rec {
+   pname = "hdf";
+   version = "4.2.15";
++
+   src = fetchurl {
+     url = "https://support.hdfgroup.org/ftp/HDF/releases/HDF${version}/src/hdf-${version}.tar.bz2";
+     sha256 = "04nbgfxyj5jg4d6sr28162cxbfwqgv0sa7vz1ayzvm8wbbpkbq5x";
+@@ -49,51 +52,63 @@ stdenv.mkDerivation rec {
+     ./darwin-aarch64.patch
+   ];
+ 
+-  nativeBuildInputs = [
+-    cmake
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    fixDarwinDylibNames
+-  ] ++ lib.optional fortranSupport gfortran;
++  nativeBuildInputs =
++    [
++      cmake
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      fixDarwinDylibNames
++    ]
++    ++ lib.optional fortranSupport gfortran;
+ 
+-  buildInputs = [
+-    libjpeg
+-    zlib
+-  ]
+-  ++ lib.optional javaSupport jdk
+-  ++ lib.optional szipSupport szip
+-  ++ lib.optional uselibtirpc libtirpc;
++  buildInputs =
++    [
++      libjpeg
++      zlib
++    ]
++    ++ lib.optional javaSupport jdk
++    ++ lib.optional szipSupport szip
++    ++ lib.optional uselibtirpc libtirpc;
+ 
+-  preConfigure = lib.optionalString uselibtirpc ''
+-    # Make tirpc discovery work with CMAKE_PREFIX_PATH
+-    substituteInPlace config/cmake/FindXDR.cmake \
+-      --replace 'find_path(XDR_INCLUDE_DIR NAMES rpc/types.h PATHS "/usr/include" "/usr/include/tirpc")' \
+-                'find_path(XDR_INCLUDE_DIR NAMES rpc/types.h PATH_SUFFIXES include/tirpc)'
+-  '' + lib.optionalString szipSupport ''
+-    export SZIP_INSTALL=${szip}
+-  '';
++  preConfigure =
++    lib.optionalString uselibtirpc ''
++      # Make tirpc discovery work with CMAKE_PREFIX_PATH
++      substituteInPlace config/cmake/FindXDR.cmake \
++        --replace 'find_path(XDR_INCLUDE_DIR NAMES rpc/types.h PATHS "/usr/include" "/usr/include/tirpc")' \
++                  'find_path(XDR_INCLUDE_DIR NAMES rpc/types.h PATH_SUFFIXES include/tirpc)'
++    ''
++    + lib.optionalString szipSupport ''
++      export SZIP_INSTALL=${szip}
++    '';
+ 
+-  cmakeFlags = [
+-    "-DBUILD_SHARED_LIBS=ON"
+-    "-DHDF4_BUILD_TOOLS=ON"
+-    "-DHDF4_BUILD_UTILS=ON"
+-    "-DHDF4_BUILD_WITH_INSTALL_NAME=OFF"
+-    "-DHDF4_ENABLE_JPEG_LIB_SUPPORT=ON"
+-    "-DHDF4_ENABLE_NETCDF=${if netcdfSupport then "ON" else "OFF"}"
+-    "-DHDF4_ENABLE_Z_LIB_SUPPORT=ON"
+-    "-DJPEG_DIR=${libjpeg}"
+-  ] ++ lib.optionals javaSupport [
+-    "-DHDF4_BUILD_JAVA=ON"
+-    "-DJAVA_HOME=${jdk}"
+-  ] ++ lib.optionals szipSupport [
+-    "-DHDF4_ENABLE_SZIP_ENCODING=ON"
+-    "-DHDF4_ENABLE_SZIP_SUPPORT=ON"
+-  ] ++ (if fortranSupport
+-  then [
+-    "-DHDF4_BUILD_FORTRAN=ON"
+-    "-DCMAKE_Fortran_FLAGS=-fallow-argument-mismatch"
+-  ]
+-  else [ "-DHDF4_BUILD_FORTRAN=OFF" ]
+-  );
++  cmakeFlags =
++    [
++      "-DBUILD_SHARED_LIBS=ON"
++      "-DHDF4_BUILD_TOOLS=ON"
++      "-DHDF4_BUILD_UTILS=ON"
++      "-DHDF4_BUILD_WITH_INSTALL_NAME=OFF"
++      "-DHDF4_ENABLE_JPEG_LIB_SUPPORT=ON"
++      "-DHDF4_ENABLE_NETCDF=${if netcdfSupport then "ON" else "OFF"}"
++      "-DHDF4_ENABLE_Z_LIB_SUPPORT=ON"
++      "-DJPEG_DIR=${libjpeg}"
++    ]
++    ++ lib.optionals javaSupport [
++      "-DHDF4_BUILD_JAVA=ON"
++      "-DJAVA_HOME=${jdk}"
++    ]
++    ++ lib.optionals szipSupport [
++      "-DHDF4_ENABLE_SZIP_ENCODING=ON"
++      "-DHDF4_ENABLE_SZIP_SUPPORT=ON"
++    ]
++    ++ (
++      if fortranSupport then
++        [
++          "-DHDF4_BUILD_FORTRAN=ON"
++          "-DCMAKE_Fortran_FLAGS=-fallow-argument-mismatch"
++        ]
++      else
++        [ "-DHDF4_BUILD_FORTRAN=OFF" ]
++    );
+ 
+   env = lib.optionalAttrs stdenv.cc.isClang {
+     NIX_CFLAGS_COMPILE = toString [
+@@ -113,7 +128,9 @@ stdenv.mkDerivation rec {
+ 
+   checkPhase =
+     let
+-      excludedTestsRegex = lib.optionalString (excludedTests != [ ]) "(${lib.concatStringsSep "|" excludedTests})";
++      excludedTestsRegex = lib.optionalString (
++        excludedTests != [ ]
++      ) "(${lib.concatStringsSep "|" excludedTests})";
+     in
+     ''
+       runHook preCheck
+@@ -121,7 +138,11 @@ stdenv.mkDerivation rec {
+       runHook postCheck
+     '';
+ 
+-  outputs = [ "bin" "dev" "out" ];
++  outputs = [
++    "bin"
++    "dev"
++    "out"
++  ];
+ 
+   postInstall = ''
+     moveToOutput bin "$bin"

@@ -1,98 +1,131 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] lib.platform: optimise platform constraint algebra
-Date: Sun, 13 Oct 2024 11:05:17 +0000
-Message-ID: <348238.patch.cafb30bfd1fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] lib.generators: add customPrinters support to toPretty
+Date: Sun, 13 Oct 2024 11:05:18 +0000
+Message-ID: <348238.patch.e4647d04a88e@nixpkgs.nixlore.dev>
 In-Reply-To: <348238@nixpkgs.nixlore.dev>
 References: <348238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348238/commits/cafb30bfd1fa6cd91fd0d32da75ad1d999f5e09f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348238/commits/e4647d04a88e94f4468917bf1d7e99ee8a7eaae7
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This originally had some more opinionated changes and was based on an older
-state of my patches. I only kept the performance optimisations.
-
-I was not able to measure a significant change in perf but these look like
-they'd be better for perf to me and also improve the code.
-
-Co-authored-by: Atemu <git@atemu.net>
 ---
- lib/meta.nix     |  3 ++-
- lib/platform.nix | 35 ++++++++++++++++++-----------------
- 2 files changed, 20 insertions(+), 18 deletions(-)
+ lib/generators.nix | 31 ++++++++++++++++++++++++++++++-
+ lib/tests/misc.nix | 44 ++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 74 insertions(+), 1 deletion(-)
 
-diff --git a/lib/meta.nix b/lib/meta.nix
-index ad00241e7fd1..92d9aa8f800e 100644
---- a/lib/meta.nix
-+++ b/lib/meta.nix
-@@ -15,6 +15,7 @@ let
-     assertMsg
-     ;
-   inherit (lib.attrsets) mapAttrs' filterAttrs;
-+  inherit (lib.meta.platform) evalConstraints;
-   inherit (builtins) isString match typeOf;
- 
- in
-@@ -295,7 +296,7 @@ rec {
-   availableOn =
-     platform: pkg:
-     if pkg ? meta.platformConstraints then
--      lib.meta.platform.evalConstraints platform pkg.meta.platformConstraints
-+      evalConstraints platform pkg.meta.platformConstraints
-     else if pkg ? meta.platforms then
-       # Legacy platform declarations
-       any (platformMatch platform) pkg.meta.platforms
-diff --git a/lib/platform.nix b/lib/platform.nix
-index f999fef30120..d129ca5531ea 100644
---- a/lib/platform.nix
-+++ b/lib/platform.nix
-@@ -24,7 +24,19 @@
- #   (NOT isMusl)
- # ]
- 
--{
-+let
-+  inherit (lib.meta) platformMatch;
-+  inherit (lib) head;
+diff --git a/lib/generators.nix b/lib/generators.nix
+index 9f9fb834ca07..54966fa72542 100644
+--- a/lib/generators.nix
++++ b/lib/generators.nix
+@@ -516,6 +516,28 @@ rec {
+       : If this option is true, the output is indented with newlines for attribute sets and lists
+     : indent
+       : Initial indentation level
++    : customPrinters
++      : A set of custom pretty printers. Using these you can add pretty printers
++        for your own custom abstract data types or override existing
++        pretty-prints.
 +
-+  operations = {
-+    OR = lib.any lib.id;
-+    AND = lib.all lib.id;
-+    NOT = x: !(head x);
++        ```
++        {
++          myCustomThing = {
++            # A function that determines whether the current value should be printed using this printer
++            check = _: false;
++            # A function that returns the current value as a pretty string
++            print =
++              {
++                v, # The current value
++                indent, # The current indent
++                go, # The recursive function taking indent and value as parameters
++                ...
++              }:
++              "";
++          };
++        }
++        ```
+ 
+     Value
+     : The value to be pretty printed
+@@ -525,6 +547,7 @@ rec {
+       allowPrettyValues ? false,
+       multiline ? true,
+       indent ? "",
++      customPrinters ? { },
+     }:
+     let
+       go =
+@@ -532,8 +555,14 @@ rec {
+         let
+           introSpace = if multiline then "\n${indent}  " else " ";
+           outroSpace = if multiline then "\n${indent}" else " ";
++          customMatches = lib.pipe customPrinters [
++            lib.attrValues
++            (lib.filter (it: it.check v))
++          ];
+         in
+-        if isInt v then
++        if lib.length customMatches >= 1 then
++          (lib.head customMatches).print { inherit indent v go; }
++        else if isInt v then
+           toString v
+         # toString loses precision on floats, so we use toJSON instead. This isn't perfect
+         # as the resulting string may not parse back as a float (e.g. 42, 1e-06), but for
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 437714a2822e..b47c1babba59 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -2727,6 +2727,50 @@ runTests {
+     };
+     expected = "«foo»";
+   };
++  testToPrettyCustomPrinters = {
++    expr =
++      generators.toPretty
++        {
++          customPrinters.special = {
++            check = v: lib.isAttrs v && v.type or null == "special" && v ? special;
++            print = { v, ... }: "<<special: ${v.special}>>";
++          };
++        }
++        {
++          foo = [
++            {
++              bar = {
++                type = "special";
++                special = "with value";
++              };
++            }
++            {
++              type = "not special";
++              special = "but still with value";
++            }
++            {
++              type = "special";
++              no = "value";
++            }
++          ];
++        };
++    expected = ''
++      {
++        foo = [
++          {
++            bar = <<special: with value>>;
++          }
++          {
++            special = "but still with value";
++            type = "not special";
++          }
++          {
++            no = "value";
++            type = "special";
++          }
++        ];
++      }'';
 +  };
-+
-+in
-+
-+rec {
-   /**
-     A DSL to declare which platform properties constrain a package's function.
-     Many packages only work on some platforms, CPUs or other properties of a platform.
-@@ -128,20 +140,9 @@
  
-   */
-   evalConstraints =
--    platform: initialValue:
--    let
--      operations = {
--        OR = lib.any lib.id;
--        AND = lib.all lib.id;
--        NOT = x: !(lib.head x); # We have a list with one value
--      };
--      platformMatch' = lib.meta.platformMatch platform;
--      recurse =
--        expression:
--        if expression ? __operation then
--          operations.${expression.__operation} (map recurse expression.value)
--        else
--          platformMatch' expression;
--    in
--    recurse initialValue;
-+    platform: constraint:
-+    if constraint ? __operation then
-+      operations.${constraint.__operation} (map (evalConstraints platform) constraint.value)
-+    else
-+      platformMatch platform constraint;
- }
+   testToPlistUnescaped = {
+     expr = mapAttrs (const (generators.toPlist { })) {

@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] git-blame-someone-else: init at 0-unstable-2018-06-13
-Date: Sun, 13 Oct 2024 17:43:57 +0000
-Message-ID: <348184.rc1798469728@nixpkgs.nixlore.dev>
+Date: Sun, 13 Oct 2024 17:44:03 +0000
+Message-ID: <348184.rc1798469745@nixpkgs.nixlore.dev>
 In-Reply-To: <348184.patch.c5081831ec63@nixpkgs.nixlore.dev>
 References: <348184@nixpkgs.nixlore.dev> <348184.patch.c5081831ec63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348184#discussion_r1798469728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348184#discussion_r1798469745
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/gi/git-blame-someone-else/package.nix b/pkgs/by-name/gi/git-blame-someone-else/package.nix
 > @@ -0,0 +1,31 @@
 > [...]
-> +  lib,
-> +  stdenv,
 > +  fetchurl,
 > +}:
 > +
 > +stdenv.mkDerivation {
 > +  pname = "git-blame-someone-else";
 > +  version = "0";
+> +
+> +  src = fetchurl {
 
-`0` as version is not valid.
+Use `fetchFromGitHub`, lock the version using a commit ID.
+
+Example: https://github.com/NixOS/nixpkgs/pull/348180/files

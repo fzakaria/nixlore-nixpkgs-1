@@ -1,77 +1,50 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] librealsense: add udev rules
-Date: Sun, 13 Oct 2024 00:15:38 +0000
-Message-ID: <348173.patch.964bb6b56835@nixpkgs.nixlore.dev>
-In-Reply-To: <348173@nixpkgs.nixlore.dev>
-References: <348173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gptcommit: 0.5.16 -> 0.5.17
+Date: Sun, 13 Oct 2024 00:31:33 +0000
+Message-ID: <348174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348173/commits/964bb6b5683502447b59dc19d4c8839c43d0b09c
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348174
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/librealsense/default.nix        | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
+The time crate patch from https://github.com/NixOS/nixpkgs/pull/348085 has been upstreamed + some dependency updates.
 
-diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
-index d29a853e994b..6c070627655c 100644
---- a/pkgs/development/libraries/librealsense/default.nix
-+++ b/pkgs/development/libraries/librealsense/default.nix
-@@ -1,7 +1,13 @@
- { stdenv
- , config
- , lib
-+, makeWrapper
-+, v4l-utils
-+, coreutils
-+, gnugrep
-+, gawk
- , fetchFromGitHub
-+, runtimeShell
- , cmake
- , libusb1
- , nlohmann_json
-@@ -59,6 +65,7 @@ stdenv.mkDerivation rec {
-     cmake
-     ninja
-     pkg-config
-+    makeWrapper
-   ] ++ lib.optionals cudaSupport [
-     cudaPackages.cuda_nvcc
-   ];
-@@ -87,6 +94,32 @@ stdenv.mkDerivation rec {
-     # based on scripts/setup_udev_rules.sh
-     install -Dm644 -t $out/lib/udev/rules.d/ ../config/99-realsense-libusb.rules
-     install -Dm644 -t $out/lib/udev/rules.d/ ../config/99-realsense-d4xx-mipi-dfu.rules
-+
-+    substituteInPlace $out/lib/udev/rules.d/99-realsense-libusb.rules \
-+      --replace-fail "/bin/sh" "${runtimeShell}" \
-+      --replace-fail "chmod" "${coreutils}/bin/chmod" \
-+      --replace-fail "uname" "${coreutils}/bin/uname" \
-+      --replace-fail "sleep" "${coreutils}/bin/sleep" \
-+      --replace-fail "cut" "${coreutils}/bin/cut" \
-+      --replace-fail "/usr/local/bin/usb-R200-in_udev" "$out/opt/librealsense/usb-R200-in_udev"
-+    substituteInPlace $out/lib/udev/rules.d/99-realsense-d4xx-mipi-dfu.rules \
-+      --replace-fail "/bin/bash" "${runtimeShell}" \
-+      --replace-fail "rs-enum.sh" "$out/bin/rs-enum.sh" \
-+      --replace-fail "rs_ipu6_d457_bind.sh" "$out/bin/rs_ipu6_d457_bind.sh"
-+
-+    # install udev-required binaries, we avoid putting some of them in PATH
-+    install -Dm755 -t $out/opt/librealsense/ ../config/usb-R200-in_udev
-+    install -Dm755 -t $out/opt/librealsense/ ../config/usb-R200-in
-+    install -Dm755 -t $out/bin/ ../scripts/rs-enum.sh
-+    install -Dm755 -t $out/bin/ ../scripts/rs_ipu6_d457_bind.sh
-+
-+    substituteInPlace $out/opt/librealsense/usb-R200-in_udev \
-+      --replace-fail "/usr/local/bin/usb-R200-in" "$out/opt/librealsense/usb-R200-in"
-+    wrapProgram "$out/bin/rs-enum.sh" \
-+      --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep gawk v4l-utils ]}
-+    wrapProgram "$out/bin/rs_ipu6_d457_bind.sh" \
-+      --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep v4l-utils ]}
-+    patchShebangs $out/opt/librealsense/
-   '';
- 
-   meta = with lib; {
+Release notes: https://github.com/zurawiki/gptcommit/releases/tag/v0.5.17
+Changelog: https://github.com/zurawiki/gptcommit/compare/v0.5.16...v0.5.17
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348174
+base-commit: ac8b46d1c227faa48d0ce2c55d53d99fa6c10887

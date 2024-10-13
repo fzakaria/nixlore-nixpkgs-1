@@ -1,305 +1,47 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib/systems/architectures: Define inferiors for common ARM64 CPUs
-Date: Sun, 13 Oct 2024 13:52:04 +0000
-Message-ID: <348267.patch.bf85ba4d624c@nixpkgs.nixlore.dev>
-In-Reply-To: <348267@nixpkgs.nixlore.dev>
-References: <348267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] easytier: 2.0.0 -> 2.0.3
+Date: Sun, 13 Oct 2024 13:55:30 +0000
+Message-ID: <348268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348267/commits/bf85ba4d624c6e10c828dd2e21d6890705f17f38
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348268
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/architectures.nix | 269 +++++++++++++++++++---------------
- 1 file changed, 148 insertions(+), 121 deletions(-)
+Update easytier from 2.0.0 to 2.0.3
 
-diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
-index 47576cf1da95..87cec7ec89e0 100644
---- a/lib/systems/architectures.nix
-+++ b/lib/systems/architectures.nix
-@@ -339,134 +339,161 @@ rec {
-   };
- 
-   # a superior CPU has all the features of an inferior and is able to build and test code for it
--  inferiors = {
--    # x86_64 Generic
--    default = [ ];
--    x86-64 = [ ];
--    x86-64-v2 = [ "x86-64" ];
--    x86-64-v3 = [ "x86-64-v2" ] ++ inferiors.x86-64-v2;
--    x86-64-v4 = [ "x86-64-v3" ] ++ inferiors.x86-64-v3;
-+  inferiors =
-+    let
-+      withInferiors = archs: lib.unique (archs ++ lib.flatten (lib.attrVals archs inferiors));
-+    in
-+    {
-+      # x86_64 Generic
-+      default = [ ];
-+      x86-64 = [ ];
-+      x86-64-v2 = [ "x86-64" ];
-+      x86-64-v3 = [ "x86-64-v2" ] ++ inferiors.x86-64-v2;
-+      x86-64-v4 = [ "x86-64-v3" ] ++ inferiors.x86-64-v3;
- 
--    # x86_64 Intel
--    # https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html
--    nehalem = [ "x86-64-v2" ] ++ inferiors.x86-64-v2;
--    westmere = [ "nehalem" ] ++ inferiors.nehalem;
--    sandybridge = [ "westmere" ] ++ inferiors.westmere;
--    ivybridge = [ "sandybridge" ] ++ inferiors.sandybridge;
-+      # x86_64 Intel
-+      # https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html
-+      nehalem = [ "x86-64-v2" ] ++ inferiors.x86-64-v2;
-+      westmere = [ "nehalem" ] ++ inferiors.nehalem;
-+      sandybridge = [ "westmere" ] ++ inferiors.westmere;
-+      ivybridge = [ "sandybridge" ] ++ inferiors.sandybridge;
- 
--    haswell = lib.unique (
--      [
--        "ivybridge"
--        "x86-64-v3"
--      ]
--      ++ inferiors.ivybridge
--      ++ inferiors.x86-64-v3
--    );
--    broadwell = [ "haswell" ] ++ inferiors.haswell;
--    skylake = [ "broadwell" ] ++ inferiors.broadwell;
-+      haswell = lib.unique (
-+        [
-+          "ivybridge"
-+          "x86-64-v3"
-+        ]
-+        ++ inferiors.ivybridge
-+        ++ inferiors.x86-64-v3
-+      );
-+      broadwell = [ "haswell" ] ++ inferiors.haswell;
-+      skylake = [ "broadwell" ] ++ inferiors.broadwell;
- 
--    skylake-avx512 = lib.unique (
--      [
--        "skylake"
--        "x86-64-v4"
--      ]
--      ++ inferiors.skylake
--      ++ inferiors.x86-64-v4
--    );
--    cannonlake = [ "skylake-avx512" ] ++ inferiors.skylake-avx512;
--    icelake-client = [ "cannonlake" ] ++ inferiors.cannonlake;
--    icelake-server = [ "icelake-client" ] ++ inferiors.icelake-client;
--    cascadelake = [ "cannonlake" ] ++ inferiors.cannonlake;
--    cooperlake = [ "cascadelake" ] ++ inferiors.cascadelake;
--    tigerlake = [ "icelake-server" ] ++ inferiors.icelake-server;
--    sapphirerapids = [ "tigerlake" ] ++ inferiors.tigerlake;
--    emeraldrapids = [ "sapphirerapids" ] ++ inferiors.sapphirerapids;
-+      skylake-avx512 = lib.unique (
-+        [
-+          "skylake"
-+          "x86-64-v4"
-+        ]
-+        ++ inferiors.skylake
-+        ++ inferiors.x86-64-v4
-+      );
-+      cannonlake = [ "skylake-avx512" ] ++ inferiors.skylake-avx512;
-+      icelake-client = [ "cannonlake" ] ++ inferiors.cannonlake;
-+      icelake-server = [ "icelake-client" ] ++ inferiors.icelake-client;
-+      cascadelake = [ "cannonlake" ] ++ inferiors.cannonlake;
-+      cooperlake = [ "cascadelake" ] ++ inferiors.cascadelake;
-+      tigerlake = [ "icelake-server" ] ++ inferiors.icelake-server;
-+      sapphirerapids = [ "tigerlake" ] ++ inferiors.tigerlake;
-+      emeraldrapids = [ "sapphirerapids" ] ++ inferiors.sapphirerapids;
- 
--    # CX16 does not exist on alderlake, while it does on nearly all other intel CPUs
--    alderlake = [ ];
--    sierraforest = [ "alderlake" ] ++ inferiors.alderlake;
-+      # CX16 does not exist on alderlake, while it does on nearly all other intel CPUs
-+      alderlake = [ ];
-+      sierraforest = [ "alderlake" ] ++ inferiors.alderlake;
- 
--    # x86_64 AMD
--    # TODO: fill this (need testing)
--    btver1 = [ ];
--    btver2 = [ ];
--    bdver1 = [ ];
--    bdver2 = [ ];
--    bdver3 = [ ];
--    bdver4 = [ ];
--    # Regarding `skylake` as inferior of `znver1`, there are reports of
--    # successful usage by Gentoo users and Phoronix benchmarking of different
--    # `-march` targets.
--    #
--    # The GCC documentation on extensions used and wikichip documentation
--    # regarding supperted extensions on znver1 and skylake was used to create
--    # this partial order.
--    #
--    # Note:
--    #
--    # - The successors of `skylake` (`cannonlake`, `icelake`, etc) use `avx512`
--    #   which no current AMD Zen michroarch support.
--    # - `znver1` uses `ABM`, `CLZERO`, `CX16`, `MWAITX`, and `SSE4A` which no
--    #   current Intel microarch support.
--    #
--    # https://www.phoronix.com/scan.php?page=article&item=amd-znver3-gcc11&num=1
--    # https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html
--    # https://en.wikichip.org/wiki/amd/microarchitectures/zen
--    # https://en.wikichip.org/wiki/intel/microarchitectures/skylake
--    znver1 = [ "skylake" ] ++ inferiors.skylake; # Includes haswell and x86-64-v3
--    znver2 = [ "znver1" ] ++ inferiors.znver1;
--    znver3 = [ "znver2" ] ++ inferiors.znver2;
--    znver4 = lib.unique (
--      [
--        "znver3"
--        "x86-64-v4"
--      ]
--      ++ inferiors.znver3
--      ++ inferiors.x86-64-v4
--    );
--    znver5 = [ "znver4" ] ++ inferiors.znver4;
-+      # x86_64 AMD
-+      # TODO: fill this (need testing)
-+      btver1 = [ ];
-+      btver2 = [ ];
-+      bdver1 = [ ];
-+      bdver2 = [ ];
-+      bdver3 = [ ];
-+      bdver4 = [ ];
-+      # Regarding `skylake` as inferior of `znver1`, there are reports of
-+      # successful usage by Gentoo users and Phoronix benchmarking of different
-+      # `-march` targets.
-+      #
-+      # The GCC documentation on extensions used and wikichip documentation
-+      # regarding supperted extensions on znver1 and skylake was used to create
-+      # this partial order.
-+      #
-+      # Note:
-+      #
-+      # - The successors of `skylake` (`cannonlake`, `icelake`, etc) use `avx512`
-+      #   which no current AMD Zen michroarch support.
-+      # - `znver1` uses `ABM`, `CLZERO`, `CX16`, `MWAITX`, and `SSE4A` which no
-+      #   current Intel microarch support.
-+      #
-+      # https://www.phoronix.com/scan.php?page=article&item=amd-znver3-gcc11&num=1
-+      # https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html
-+      # https://en.wikichip.org/wiki/amd/microarchitectures/zen
-+      # https://en.wikichip.org/wiki/intel/microarchitectures/skylake
-+      znver1 = [ "skylake" ] ++ inferiors.skylake; # Includes haswell and x86-64-v3
-+      znver2 = [ "znver1" ] ++ inferiors.znver1;
-+      znver3 = [ "znver2" ] ++ inferiors.znver2;
-+      znver4 = lib.unique (
-+        [
-+          "znver3"
-+          "x86-64-v4"
-+        ]
-+        ++ inferiors.znver3
-+        ++ inferiors.x86-64-v4
-+      );
-+      znver5 = [ "znver4" ] ++ inferiors.znver4;
- 
--    # ARM64 (AArch64)
--    armv8-a = [ ];
--    "armv8.1-a" = [ "armv8-a" ];
--    "armv8.2-a" = [ "armv8.1-a" ] ++ inferiors."armv8.1-a";
--    "armv8.3-a" = [ "armv8.2-a" ] ++ inferiors."armv8.2-a";
--    "armv8.4-a" = [ "armv8.3-a" ] ++ inferiors."armv8.3-a";
--    "armv8.5-a" = [ "armv8.4-a" ] ++ inferiors."armv8.4-a";
--    "armv8.6-a" = [ "armv8.5-a" ] ++ inferiors."armv8.5-a";
--    "armv8.7-a" = [ "armv8.6-a" ] ++ inferiors."armv8.6-a";
--    "armv8.8-a" = [ "armv8.7-a" ] ++ inferiors."armv8.7-a";
--    "armv8.9-a" = [ "armv8.8-a" ] ++ inferiors."armv8.8-a";
--    armv9-a = [ "armv8.5-a" ] ++ inferiors."armv8.5-a";
--    "armv9.1-a" = [
--      "armv9-a"
--      "armv8.6-a"
--    ] ++ inferiors."armv8.6-a";
--    "armv9.2-a" = lib.unique (
--      [
--        "armv9.1-a"
--        "armv8.7-a"
--      ]
--      ++ inferiors."armv9.1-a"
--      ++ inferiors."armv8.7-a"
--    );
--    "armv9.3-a" = lib.unique (
--      [
--        "armv9.2-a"
--        "armv8.8-a"
--      ]
--      ++ inferiors."armv9.2-a"
--      ++ inferiors."armv8.8-a"
--    );
--    "armv9.4-a" = [ "armv9.3-a" ] ++ inferiors."armv9.3-a";
-+      # ARM64 (AArch64)
-+      armv8-a = [ ];
-+      "armv8.1-a" = [ "armv8-a" ];
-+      "armv8.2-a" = [ "armv8.1-a" ] ++ inferiors."armv8.1-a";
-+      "armv8.3-a" = [ "armv8.2-a" ] ++ inferiors."armv8.2-a";
-+      "armv8.4-a" = [ "armv8.3-a" ] ++ inferiors."armv8.3-a";
-+      "armv8.5-a" = [ "armv8.4-a" ] ++ inferiors."armv8.4-a";
-+      "armv8.6-a" = [ "armv8.5-a" ] ++ inferiors."armv8.5-a";
-+      "armv8.7-a" = [ "armv8.6-a" ] ++ inferiors."armv8.6-a";
-+      "armv8.8-a" = [ "armv8.7-a" ] ++ inferiors."armv8.7-a";
-+      "armv8.9-a" = [ "armv8.8-a" ] ++ inferiors."armv8.8-a";
-+      armv9-a = [ "armv8.5-a" ] ++ inferiors."armv8.5-a";
-+      "armv9.1-a" = [
-+        "armv9-a"
-+        "armv8.6-a"
-+      ] ++ inferiors."armv8.6-a";
-+      "armv9.2-a" = lib.unique (
-+        [
-+          "armv9.1-a"
-+          "armv8.7-a"
-+        ]
-+        ++ inferiors."armv9.1-a"
-+        ++ inferiors."armv8.7-a"
-+      );
-+      "armv9.3-a" = lib.unique (
-+        [
-+          "armv9.2-a"
-+          "armv8.8-a"
-+        ]
-+        ++ inferiors."armv9.2-a"
-+        ++ inferiors."armv8.8-a"
-+      );
-+      "armv9.4-a" = [ "armv9.3-a" ] ++ inferiors."armv9.3-a";
- 
--    # other
--    armv5te = [ ];
--    armv6 = [ ];
--    armv7-a = [ ];
--    mips32 = [ ];
--    loongson2f = [ ];
--  };
-+      # ARM
-+      cortex-a53 = [ "armv8-a" ];
-+      cortex-a72 = [ "armv8-a" ];
-+      cortex-a55 = [
-+        "armv8.2-a"
-+        "cortex-a53"
-+        "cortex-a72"
-+      ] ++ inferiors."armv8.2-a";
-+      cortex-a76 = [
-+        "armv8.2-a"
-+        "cortex-a53"
-+        "cortex-a72"
-+      ] ++ inferiors."armv8.2-a";
-+
-+      # Ampere
-+      ampere1 = withInferiors [
-+        "armv8.6-a"
-+        "cortex-a55"
-+        "cortex-a76"
-+      ];
-+      ampere1a = [ "ampere1" ] ++ inferiors.ampere1;
-+      ampere1b = [ "ampere1a" ] ++ inferiors.ampere1a;
-+
-+      # other
-+      armv5te = [ ];
-+      armv6 = [ ];
-+      armv7-a = [ ];
-+      mips32 = [ ];
-+      loongson2f = [ ];
-+    };
- 
-   predicates =
-     let
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348268
+base-commit: d2d9d9f00535875766ce8f8c725eeeb9b7f1cdb1

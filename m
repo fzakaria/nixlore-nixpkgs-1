@@ -1,17 +1,20 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: TriliumNext-server and TriliumNext-desktop
-Date: Sat, 12 Oct 2024 20:45:32 +0000
-Message-ID: <339237.c2408695556@nixpkgs.nixlore.dev>
-In-Reply-To: <339237@nixpkgs.nixlore.dev>
-References: <339237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conduwuit: init at 0.4.6
+Date: Sun, 13 Oct 2024 14:17:35 +0000
+Message-ID: <339260.c2408997770@nixpkgs.nixlore.dev>
+In-Reply-To: <339260@nixpkgs.nixlore.dev>
+References: <339260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339237#issuecomment-2408695556
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339260#issuecomment-2408997770
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any updates on this? i think a user called @eliandoran was going to upload the package. I can take care of it if necessary tho.
+> > Personally I would love to see us having our own module so we can detach further from Conduit. I only mention using Conduit's module in the docs because no one's made our own dedicated module. I would be more than eager to remove usage of the Conduit module from the docs if we have our own module.
+> > Hope that clarifies my stance on a conduwuit module.
+> 
+> I see, thanks for chiming in! I'll look into it when I return home again next week, if no one else did until then.
 
-@fabian-mv , I've made the package available: https://github.com/NixOS/nixpkgs/pull/348144
+Any updates? :3

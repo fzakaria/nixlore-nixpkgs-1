@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qutebrowser: 3.2.1 -> 3.3.1
-Date: Sun, 13 Oct 2024 01:36:52 +0000
-Message-ID: <348179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qutebrowser: 3.2.1 -> 3.3.1
+Date: Sun, 13 Oct 2024 01:36:53 +0000
+Message-ID: <348179.patch.44d4e4f60a5f@nixpkgs.nixlore.dev>
+In-Reply-To: <348179@nixpkgs.nixlore.dev>
+References: <348179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348179/commits/44d4e4f60a5f03c0e1b220692b7bcb01dcf7bed4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,42 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/qutebrowser/qutebrowser/compare/v3.2.1...v3.3.1
 
 Changelog: https://github.com/qutebrowser/qutebrowser/blob/v3.3.1/doc/changelog.asciidoc
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/qutebrowser/default.nix        | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348179
-base-commit: ac8b46d1c227faa48d0ce2c55d53d99fa6c10887
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index 64fee95385cc..0586d6cc5fc9 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -26,15 +26,17 @@ let
+     stripRoot = false;
+   };
+ 
+-  version = "3.2.1";
++  version = "3.3.1";
+ in
+ 
+ python3.pkgs.buildPythonApplication {
+   pname = "qutebrowser" + lib.optionalString (!isQt6) "-qt5";
+   inherit version;
++  pyproject = true;
++
+   src = fetchurl {
+     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/qutebrowser-${version}.tar.gz";
+-    hash = "sha256-AqevKmxds42HsiWwuEEsgNmDgzXzLQ6KOPbX+804iX0=";
++    hash = "sha256-qttkrMxzC8mhXONByaBYCx82OD7Uh09U0xzh2r6U4Xo=";
+   };
+ 
+   # Needs tox
+@@ -47,6 +49,10 @@ python3.pkgs.buildPythonApplication {
+     qtwayland
+   ];
+ 
++  build-system = with python3.pkgs; [
++    setuptools
++  ];
++
+   nativeBuildInputs = [
+     wrapQtAppsHook asciidoc
+     docbook_xml_dtd_45 docbook_xsl libxml2 libxslt

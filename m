@@ -1,113 +1,89 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.sagemaker-mlflow: init at 0.1.0
-Date: Sun, 13 Oct 2024 16:50:29 +0000
-Message-ID: <348307.patch.b8ec1309e699@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.sagemaker: 2.232.1 -> 2.232.2
+Date: Sun, 13 Oct 2024 16:50:30 +0000
+Message-ID: <348307.patch.59adbcdfb508@nixpkgs.nixlore.dev>
 In-Reply-To: <348307@nixpkgs.nixlore.dev>
 References: <348307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348307/commits/b8ec1309e6995dd5504b5b6f69b7a5ac256115e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348307/commits/59adbcdfb5086dd0ba2c571a44ac93ae846ed582
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../sagemaker-mlflow/default.nix              | 74 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 76 insertions(+)
- create mode 100644 pkgs/development/python-modules/sagemaker-mlflow/default.nix
+Diff: https://github.com/aws/sagemaker-python-sdk/compare/refs/tags/v2.232.1...v2.232.2
 
-diff --git a/pkgs/development/python-modules/sagemaker-mlflow/default.nix b/pkgs/development/python-modules/sagemaker-mlflow/default.nix
-new file mode 100644
-index 000000000000..152ef3b78eb3
---- /dev/null
-+++ b/pkgs/development/python-modules/sagemaker-mlflow/default.nix
-@@ -0,0 +1,74 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  boto3,
-+  mlflow,
-+
-+  # tests
-+  pytestCheckHook,
-+  scikit-learn,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "sagemaker-mlflow";
-+  version = "0.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "aws";
-+    repo = "sagemaker-mlflow";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-1bonIqZ+cFxCOxoFWn1MLBOIiB1wUX69/lUTPPupJaw=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace VERSION \
-+      --replace-fail "${version}.dev0" "${version}"
-+  '';
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    boto3
-+    mlflow
-+  ];
-+
-+  pythonImportsCheck = [
-+    "sagemaker_mlflow"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    scikit-learn
-+  ];
-+
-+  disabledTests = [
-+    # AssertionError: assert 's3' in '/build/source/not implemented/0/d3c16d2bad4245bf9fc68f86d2e7599d/artifacts'
-+    "test_log_metric"
-+
-+    # AssertionError: assert 'not implemented' == 'mw'
-+    "test_request_header"
-+
-+    # Require internet access
-+    "test_auth_provider_returns_correct_sigv4"
-+    "test_log_artifact"
-+    "test_presigned_url"
-+    "test_presigned_url_with_fields"
-+  ];
-+
-+  meta = {
-+    description = "MLFlow plugin for SageMaker";
-+    homepage = "https://github.com/aws/sagemaker-mlflow";
-+    changelog = "https://github.com/aws/sagemaker-mlflow/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b3a7fb14646b..ab4e0784c5b8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13962,6 +13962,8 @@ self: super: with self; {
+Changelog: https://github.com/aws/sagemaker-python-sdk/blob/v2.232.2/CHANGELOG.md
+---
+ .../python-modules/sagemaker/default.nix      | 21 +++++--------------
+ 1 file changed, 5 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
+index 7c3b26cbb25c..582ddd93f0f2 100644
+--- a/pkgs/development/python-modules/sagemaker/default.nix
++++ b/pkgs/development/python-modules/sagemaker/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
  
-   sagemaker-core = callPackage ../development/python-modules/sagemaker-core { };
+   # build-system
+   hatchling,
+@@ -25,6 +24,7 @@
+   pyyaml,
+   requests,
+   sagemaker-core,
++  sagemaker-mlflow,
+   schema,
+   smdebug-rulesconfig,
+   tblib,
+@@ -38,29 +38,16 @@
  
-+  sagemaker-mlflow = callPackage ../development/python-modules/sagemaker-mlflow { };
-+
-   salib = callPackage ../development/python-modules/salib { };
+ buildPythonPackage rec {
+   pname = "sagemaker";
+-  version = "2.232.1";
++  version = "2.232.2";
+   pyproject = true;
  
-   salmon-mail = callPackage ../development/python-modules/salmon-mail { };
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "sagemaker-python-sdk";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-I+iZKx1CnZIGYgYuYhhs8BnY84KPyKOGw8M0He26DGU=";
++    hash = "sha256-q0JxQi1kUnp5L/hexxpGhR4t0v53l8iVuc9H6N0K6Y4=";
+   };
+ 
+-  patches = [
+-    # Distutils removal, fix build with python 3.12
+-    # https://github.com/aws/sagemaker-python-sdk/pull/4544
+-    (fetchpatch {
+-      url = "https://github.com/aws/sagemaker-python-sdk/commit/84447ba59e544c810aeb842fd058e20d89e3fc74.patch";
+-      hash = "sha256-B8Q18ViB7xYy1F5LoL1NvXj2lnFPgt+C9wssSODyAXM=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/aws/sagemaker-python-sdk/commit/e9e08a30cb42d4b2d7299c1c4b42d680a8c78110.patch";
+-      hash = "sha256-uGPtXSXfeaIvt9kkZZKQDuiZfoRgw3teffuxai1kKlY=";
+-    })
+-  ];
+-
+   build-system = [
+     hatchling
+   ];
+@@ -69,6 +56,7 @@ buildPythonPackage rec {
+     "boto3"
+     "cloudpickle"
+     "importlib-metadata"
++    "protobuf"
+   ];
+ 
+   dependencies = [
+@@ -89,6 +77,7 @@ buildPythonPackage rec {
+     pyyaml
+     requests
+     sagemaker-core
++    sagemaker-mlflow
+     schema
+     smdebug-rulesconfig
+     tblib

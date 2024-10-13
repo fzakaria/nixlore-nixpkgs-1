@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] git-blame-someone-else: init at 0-unstable-2018-06-13
-Date: Sun, 13 Oct 2024 18:05:16 +0000
-Message-ID: <348184.r2364965778@nixpkgs.nixlore.dev>
-In-Reply-To: <348184@nixpkgs.nixlore.dev>
-References: <348184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pbpctrl: 0.1.5 -> 0.1.6
+Date: Sun, 13 Oct 2024 18:06:23 +0000
+Message-ID: <348228.r2364965951@nixpkgs.nixlore.dev>
+In-Reply-To: <348228@nixpkgs.nixlore.dev>
+References: <348228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348184#pullrequestreview-2364965778
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348228#pullrequestreview-2364965951
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

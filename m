@@ -1,25 +1,47 @@
-From: "eihqnh" <eihqnh@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcre2: man pages like `pcre2syntax` are not installed
-Date: Sun, 13 Oct 2024 06:25:32 +0000
-Message-ID: <348167.c2408843616@nixpkgs.nixlore.dev>
-In-Reply-To: <348167@nixpkgs.nixlore.dev>
-References: <348167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.xtrans: 1.5.0 -> 1.5.1
+Date: Sun, 13 Oct 2024 06:27:09 +0000
+Message-ID: <348197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348167#issuecomment-2408843616
-X-GitHub-Login: eihqnh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348197
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another issue is that I have no idea how I could have found out without asking. But, I guess, I knew about `.man` targets, so now I can just know to try `.devdoc`.
+Changes: https://lists.x.org/archives/xorg-announce/2024-October/003541.html
 
- Maybe we can use nix-locate?
-```
-  $ nix-locate -r 'man/.*pcre2.*'
+## Things done
 
-pcre2.devdoc                                      7,615 r /nix/store/zlbg60j42j4k1kz3c1xi8g8sghmqflm5-pcre2-10.44-devdoc/share/man/man3/pcre2jit.3.gz
-pcre2.devdoc                                      1,525 r /nix/store/zlbg60j42j4k1kz3c1xi8g8sghmqflm5-pcre2-10.44-devdoc/share/man/man3/pcre2imits.3.gz
-pcre2.devdoc                                      3,750 r /nix/store/zlbg60j42j4k1kz3c1xi8g8sghmqflm5-pcre2-10.44-devdoc/share/man/man3/pcre2matching.3.gz
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348197
+base-commit: 197eb560037c97054647ab821ec2d6b1ee66038b

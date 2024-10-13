@@ -1,68 +1,33 @@
-From: "thundertheidiot" <thundertheidiot@users.noreply.github.com>
+From: "Thundertheidiot" <58880811+Thundertheidiot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix fetchFromSavannah
-Date: Sun, 13 Oct 2024 18:45:12 +0000
-Message-ID: <348328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix fetchFromSavannah
+Date: Sun, 13 Oct 2024 18:45:13 +0000
+Message-ID: <348328.patch.b3fa8747e161@nixpkgs.nixlore.dev>
+In-Reply-To: <348328@nixpkgs.nixlore.dev>
+References: <348328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348328/commits/b3fa8747e161ef3c62b0936913318d5ecf9ae618
 X-GitHub-Login: thundertheidiot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GNU Savannah broke/changed their snapshot api, this makes fetchFromSavannah work again. Sorry if the PR is bad, this is my first one here, and I definitely don't know what I'm doing.
-
-## Things done
-
-I tested the existing fetch of gnulib from the grub package using nix repl, the hash matches.
-```
-nix-repl> :l .
-
-nix-repl> gnulib = pkgs.fetchFromSavannah { name = "forceRefetch"; repo = "gnulib"; rev = "9f48fb992a3d7e96610c4ce8be969cff2d61a01b"; hash = "sha256-mzbF66SNqcSlI+xmjpKpNMwzi13yEWoc1Fl7p4snTto="; }           
-
-nix-repl> gnulibwronghash = pkgs.fetchFromSavannah { name = "forceRefetch"; repo = "gnulib"; rev = "9f48fb992a3d7e96610c4ce8be969cff2d61a01b"; hash = "sha256-aaaaaaaaqcSlI+xmjpKpNMwzi13yEWoc1Fl7p4sfTto="; }  
-
-nix-repl> :b gnulib
-
-This derivation produced the following outputs:
-  out -> /nix/store/zpfli4mqxhp16zqczzhzhwvdjqzhqyhi-forceRefetch
-
-nix-repl> :b gnulibwronghash
-error: hash mismatch in fixed-output derivation '/nix/store/3rc54shr6473kakfnck4gvx4qgvyd4rd-forceRefetch.drv':
-        likely URL: https://git.savannah.gnu.org/gitweb/?p=gnulib.git;a=snapshot;h=9f48fb992a3d7e96610c4ce8be969cff2d61a01b;sf=tgz
-         specified: sha256-aaaaaaaaqcSlI+xmjpKpNMwzi13yEWoc1Fl7p4sfTto=
-            got:    sha256-mzbF66SNqcSlI+xmjpKpNMwzi13yEWoc1Fl7p4snTto=
-
-nix-repl>
-```
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+GNU Savannah broke/changed their snapshot api, this should work again
 ---
+ pkgs/build-support/fetchsavannah/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348328
-base-commit: e6f11b44ff131c0465832f508bdd7a318c9cc93d
+diff --git a/pkgs/build-support/fetchsavannah/default.nix b/pkgs/build-support/fetchsavannah/default.nix
+index e75e25fc1e70..c7e0897b82b3 100644
+--- a/pkgs/build-support/fetchsavannah/default.nix
++++ b/pkgs/build-support/fetchsavannah/default.nix
+@@ -6,7 +6,8 @@ lib.makeOverridable (
+ , ... # For hash agility
+ }@args: fetchzip ({
+   inherit name;
+-  url = "https://git.savannah.gnu.org/cgit/${repo}.git/snapshot/${repo}-${rev}.tar.gz";
++  url = "https://git.savannah.gnu.org/gitweb/?p=${repo}.git;a=snapshot;h=${rev};sf=tgz";
++  extension = "tar.gz";
+   meta.homepage = "https://git.savannah.gnu.org/cgit/${repo}.git/";
+ } // removeAttrs args [ "repo" "rev" ]) // { inherit rev; }
+ )

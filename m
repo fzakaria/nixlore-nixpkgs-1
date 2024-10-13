@@ -1,23 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] dotnet: october 2024 releases
-Date: Sun, 13 Oct 2024 13:31:35 +0000
-Message-ID: <348077.rc1798339799@nixpkgs.nixlore.dev>
-In-Reply-To: <348077.rc1798168825@nixpkgs.nixlore.dev>
-References: <348077@nixpkgs.nixlore.dev> <348077.rc1798168825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: update on 2024-10-13
+Date: Sun, 13 Oct 2024 13:31:43 +0000
+Message-ID: <348241.merged.1728826303@nixpkgs.nixlore.dev>
+In-Reply-To: <348241@nixpkgs.nixlore.dev>
+References: <348241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348077#discussion_r1798339799
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348241
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
-> @@ -24,15 +25,17 @@ async def check_subprocess(*args, **kwargs):
->      Emulate check argument of subprocess.run function.
->      """
->      process = await asyncio.create_subprocess_exec(*args, **kwargs)
-> +    stdout, stderr = await process.communicate()
->      returncode = await process.wait()
-
-Done
+Merged into master as 11cf80ae321c35132c1aff950f026e9783f06fec.

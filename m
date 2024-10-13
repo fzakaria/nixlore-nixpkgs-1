@@ -1,17 +1,17 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] less: adopt and rewrite (staging)
-Date: Sun, 13 Oct 2024 04:53:50 +0000
-Message-ID: <347958.r2363731114@nixpkgs.nixlore.dev>
-In-Reply-To: <347958@nixpkgs.nixlore.dev>
-References: <347958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monado: add conditional cmake flag for cudaSupport
+Date: Sun, 13 Oct 2024 07:28:52 +0000
+Message-ID: <347737.r2364840244@nixpkgs.nixlore.dev>
+In-Reply-To: <347737@nixpkgs.nixlore.dev>
+References: <347737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347958#pullrequestreview-2363731114
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347737#pullrequestreview-2364840244
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-LGTM, modulo pending comment.
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

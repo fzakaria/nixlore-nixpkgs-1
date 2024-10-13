@@ -1,47 +1,107 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Rework openshot
-Date: Sun, 13 Oct 2024 13:32:57 +0000
-Message-ID: <348263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] {libopenshot,libopenshot-audio}: change Darwin inputs
+Date: Sun, 13 Oct 2024 13:32:58 +0000
+Message-ID: <348263.patch.8394785e729d@nixpkgs.nixlore.dev>
+In-Reply-To: <348263@nixpkgs.nixlore.dev>
+References: <348263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348263/commits/8394785e729d5067683274bb70bf7ed518983bb0
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Triggered by https://github.com/NixOS/nixpkgs/issues/345314
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/libopenshot-audio/default.nix          |  8 ++++----
+ pkgs/development/libraries/libopenshot/default.nix   | 12 ++++++++----
+ pkgs/top-level/qt5-packages.nix                      |  9 ++-------
+ 3 files changed, 14 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348263
-base-commit: 11cf80ae321c35132c1aff950f026e9783f06fec
+diff --git a/pkgs/development/libraries/libopenshot-audio/default.nix b/pkgs/development/libraries/libopenshot-audio/default.nix
+index 2d8cec21b189..070306638f2e 100644
+--- a/pkgs/development/libraries/libopenshot-audio/default.nix
++++ b/pkgs/development/libraries/libopenshot-audio/default.nix
+@@ -12,12 +12,12 @@
+ , libXrandr
+ , pkg-config
+ , zlib
+-, Accelerate
+-, AGL
+-, Cocoa
+-, Foundation
++, darwin
+ }:
+ 
++let
++  inherit (darwin.apple_sdk.frameworks) Accelerate AGL Cocoa Foundation;
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libopenshot-audio";
+   version = "0.3.3";
+diff --git a/pkgs/development/libraries/libopenshot/default.nix b/pkgs/development/libraries/libopenshot/default.nix
+index 231b0cd109aa..2f69713dabb6 100644
+--- a/pkgs/development/libraries/libopenshot/default.nix
++++ b/pkgs/development/libraries/libopenshot/default.nix
+@@ -11,14 +11,18 @@
+ , libopenshot-audio
+ , llvmPackages
+ , pkg-config
+-, python3
++, python311Packages
+ , qtbase
+ , qtmultimedia
+ , swig
+ , zeromq
++, overrideSDK
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++let
++  inherit (if stdenv.hostPlatform.isDarwin then overrideSDK stdenv "11.0" else stdenv) mkDerivation;
++in
++mkDerivation (finalAttrs: {
+   pname = "libopenshot";
+   version = "0.3.3";
+ 
+@@ -47,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+     imagemagick
+     jsoncpp
+     libopenshot-audio
+-    python3
++    python311Packages.python
+     qtbase
+     qtmultimedia
+     zeromq
+@@ -65,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "ENABLE_RUBY" false)
+-    (lib.cmakeOptionType "filepath" "PYTHON_MODULE_PATH" python3.sitePackages)
++    (lib.cmakeOptionType "filepath" "PYTHON_MODULE_PATH" python311Packages.python.sitePackages)
+   ];
+ 
+   passthru = {
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index d5d6c87f9b47..71ca396c8481 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -153,16 +153,11 @@ in (noExtraAttrs (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdP
+ 
+   liblastfm = callPackage ../development/libraries/liblastfm { };
+ 
+-  libopenshot = callPackage ../development/libraries/libopenshot {
+-    stdenv = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.overrideSDK pkgs.stdenv "11.0" else pkgs.stdenv;
+-    python3 = pkgs.python311;
+-  };
++  libopenshot = callPackage ../development/libraries/libopenshot { };
+ 
+   packagekit-qt = callPackage ../tools/package-management/packagekit/qt.nix { };
+ 
+-  libopenshot-audio = callPackage ../development/libraries/libopenshot-audio {
+-    inherit (pkgs.darwin.apple_sdk.frameworks) Accelerate AGL Cocoa Foundation;
+-  };
++  libopenshot-audio = callPackage ../development/libraries/libopenshot-audio { };
+ 
+   libqglviewer = callPackage ../development/libraries/libqglviewer {
+     inherit (pkgs.darwin.apple_sdk.frameworks) AGL;

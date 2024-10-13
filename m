@@ -1,31 +1,27 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.timescaledb: fix build, bump postgres version
-Date: Sun, 13 Oct 2024 08:22:57 +0000
-Message-ID: <348214.patch.df3ae6ee5cc2@nixpkgs.nixlore.dev>
-In-Reply-To: <348214@nixpkgs.nixlore.dev>
-References: <348214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] dotnet: october 2024 releases
+Date: Sun, 13 Oct 2024 08:26:14 +0000
+Message-ID: <348077.rc1798160213@nixpkgs.nixlore.dev>
+In-Reply-To: <348077.patch.df3bbbebcd32@nixpkgs.nixlore.dev>
+References: <348077@nixpkgs.nixlore.dev> <348077.patch.df3bbbebcd32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348214/commits/df3ae6ee5cc21822d04755fd2baa3df00b75eacf
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348077#discussion_r1798160213
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/timescaledb.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+> @@ -194,9 +194,10 @@ mkCommon type rec {
+> [...]
+>          in
+> +        # We need to use toString so it runs the script in the local repo. The
+> +        # script uses BASH_SOURCE to find its output.
+>          writeShellScript "update-dotnet-${majorVersion}" ''
+> -          pushd pkgs/development/compilers/dotnet
+> -          exec ${./update.sh} "${majorVersion}"
+> +          exec ${lib.escapeShellArg (toString ./update.sh)} "${majorVersion}"
+>          '';
 
-diff --git a/nixos/tests/timescaledb.nix b/nixos/tests/timescaledb.nix
-index ba0a3cec6076..8ee788daeac7 100644
---- a/nixos/tests/timescaledb.nix
-+++ b/nixos/tests/timescaledb.nix
-@@ -83,7 +83,7 @@ let
-     '';
- 
-   };
--  applicablePostgresqlVersions = filterAttrs (_: value: versionAtLeast value.version "12") postgresql-versions;
-+  applicablePostgresqlVersions = filterAttrs (_: value: versionAtLeast value.version "14") postgresql-versions;
- in
- mapAttrs'
-   (name: package: {
+You should be able to just use `updateScript = let … in [ ./update.sh majorVersion ]`

@@ -1,152 +1,17 @@
-From: "romner-set" <admin@cynosure.red>
+From: "WGrav01" <WGrav01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vpp: init at 24.06
-Date: Sun, 13 Oct 2024 01:12:46 +0000
-Message-ID: <348175.patch.458ec07eadd8@nixpkgs.nixlore.dev>
-In-Reply-To: <348175@nixpkgs.nixlore.dev>
-References: <348175@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_Librewolf_130.0_=E2=86=92_131.0.2-1_(NixOS_?= =?utf-8?q?Unstable)?=
+Date: Sun, 13 Oct 2024 01:17:41 +0000
+Message-ID: <348170.c2408773304@nixpkgs.nixlore.dev>
+In-Reply-To: <348170@nixpkgs.nixlore.dev>
+References: <348170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348175/commits/458ec07eadd83346b0cd4e7d8ccf3abaed0f643c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348170#issuecomment-2408773304
+X-GitHub-Login: WGrav01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 54c14e4e858fa94503ba6a6a0225414ffcb07854)
----
- pkgs/by-name/vp/vpp/package.nix | 126 ++++++++++++++++++++++++++++++++
- 1 file changed, 126 insertions(+)
- create mode 100644 pkgs/by-name/vp/vpp/package.nix
+> #347598
 
-diff --git a/pkgs/by-name/vp/vpp/package.nix b/pkgs/by-name/vp/vpp/package.nix
-new file mode 100644
-index 000000000000..fafcb1784bc9
---- /dev/null
-+++ b/pkgs/by-name/vp/vpp/package.nix
-@@ -0,0 +1,126 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  cmake,
-+  pkg-config,
-+  check,
-+  openssl,
-+  python3,
-+  subunit,
-+  mbedtls_2,
-+  libpcap,
-+  libnl,
-+  libmnl,
-+  libelf,
-+  dpdk,
-+  jansson,
-+  zlib,
-+  rdma-core,
-+  libbpf,
-+  xdp-tools,
-+  enableDpdk ? true,
-+  enableRdma ? true,
-+  # FIXME: broken: af_xdp plugins - no working libbpf found - af_xdp plugin disabled
-+  enableAfXdp ? false,
-+}:
-+
-+let
-+  dpdk' = dpdk.overrideAttrs (old: {
-+    mesonFlags = old.mesonFlags ++ [ "-Denable_driver_sdk=true" ];
-+  });
-+
-+  rdma-core' = rdma-core.overrideAttrs (old: {
-+    cmakeFlags = old.cmakeFlags ++ [
-+      "-DENABLE_STATIC=1"
-+      "-DBUILD_SHARED_LIBS:BOOL=false"
-+    ];
-+  });
-+
-+  xdp-tools' = xdp-tools.overrideAttrs (old: {
-+    postInstall = "";
-+    dontDisableStatic = true;
-+  });
-+in
-+stdenv.mkDerivation rec {
-+  pname = "vpp";
-+  version = "24.06";
-+
-+  src = fetchFromGitHub {
-+    owner = "FDio";
-+    repo = "vpp";
-+    rev = "v${version}";
-+    hash = "sha256-AbdtH3ha/Bzj9tAkp4OhjRcUZilUEt+At0LukWN2LJU=";
-+  };
-+
-+  postPatch = ''
-+    patchShebangs scripts/
-+    substituteInPlace CMakeLists.txt \
-+      --replace "plugins tools/vppapigen tools/g2 tools/perftool cmake pkg" \
-+      "plugins tools/vppapigen tools/g2 tools/perftool cmake"
-+  '';
-+
-+  preConfigure = ''
-+    echo "${version}-nixos" > scripts/.version
-+    scripts/version
-+  '';
-+
-+  postConfigure = ''
-+    patchShebangs ../tools/
-+    patchShebangs ../vpp-api/
-+  '';
-+
-+  sourceRoot = "source/src";
-+
-+  enableParallelBuilding = true;
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error -Wno-array-bounds -Wno-maybe-uninitialized";
-+
-+  cmakeFlags = [
-+    "-DVPP_PLATFORM=default"
-+    "-DVPP_LIBRARY_DIR=lib"
-+  ] ++ lib.optional enableDpdk "-DVPP_USE_SYSTEM_DPDK=ON";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ] ++ lib.optional enableDpdk dpdk' ++ lib.optional enableRdma rdma-core'.dev;
-+
-+  buildInputs =
-+    [
-+      check
-+      openssl
-+      (python3.withPackages (ps: [ ps.ply ]))
-+
-+      subunit # vapi tests
-+      mbedtls_2 # tlsmbed plugin
-+      libpcap # bpf_trace_filter plugin
-+
-+      # linux-cp plugin
-+      libnl
-+      libmnl
-+    ]
-+    ++ lib.optionals enableDpdk [
-+      # dpdk plugin
-+      libelf
-+      jansson
-+      zlib
-+    ]
-+    ++ lib.optionals enableAfXdp [
-+      # af_xdp plugin
-+      libelf
-+      libbpf
-+      xdp-tools'
-+    ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Fast, scalable layer 2-4 multi-platform network stack running in user space";
-+    homepage = "https://s3-docs.fd.io/vpp/${version}/";
-+    license = [ lib.licenses.asl20 ];
-+    maintainers = with lib.maintainers; [ romner-set ];
-+    mainProgram = "vpp";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+I'm rather confused as that appears to show on Nixpkgs 24.05 but not unstable, why?

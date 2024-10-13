@@ -1,15 +1,23 @@
-From: "ehllie" <ehllie@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] eslint_d: 14.0.3 -> 14.1.1
-Date: Sun, 13 Oct 2024 13:58:59 +0000
-Message-ID: <348097.c2408990984@nixpkgs.nixlore.dev>
-In-Reply-To: <348097@nixpkgs.nixlore.dev>
-References: <348097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib/meta: add platform constraints algebra
+Date: Sun, 13 Oct 2024 14:11:49 +0000
+Message-ID: <348238.rc1798363194@nixpkgs.nixlore.dev>
+In-Reply-To: <348238.rc1798347224@nixpkgs.nixlore.dev>
+References: <348238@nixpkgs.nixlore.dev> <348238.rc1798347224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348097#issuecomment-2408990984
-X-GitHub-Login: ehllie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348238#discussion_r1798363194
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you forget to add `pkgs/by-name/es/eslint_d/package.nix` to VSC? Cause the changes only show you deleting `default.nix` in the last commit
+> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+> @@ -139,7 +139,7 @@ let
+>  
+>  in
+>  
+> -runTests {
+> +runTests ({
+
+Not redundant.

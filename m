@@ -1,15 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: initialize appconfig
-Date: Sun, 13 Oct 2024 10:13:10 +0000
-Message-ID: <348222.closed.1728814390@nixpkgs.nixlore.dev>
-In-Reply-To: <348222@nixpkgs.nixlore.dev>
-References: <348222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: add darwin support
+Date: Sun, 13 Oct 2024 10:14:47 +0000
+Message-ID: <348165.r2364883614@nixpkgs.nixlore.dev>
+In-Reply-To: <348165@nixpkgs.nixlore.dev>
+References: <348165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348222
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348165#pullrequestreview-2364883614
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

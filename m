@@ -1,32 +1,43 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib/system/architectures: Correct Alder Lake inferiors
-Date: Sun, 13 Oct 2024 11:04:25 +0000
-Message-ID: <348237.patch.9d84fb0584ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib/systems/architecures: Add generic inferiors for x86-64 AMD
+Date: Sun, 13 Oct 2024 11:04:26 +0000
+Message-ID: <348237.patch.0c2aebdadbd0@nixpkgs.nixlore.dev>
 In-Reply-To: <348237@nixpkgs.nixlore.dev>
 References: <348237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348237/commits/9d84fb0584ba2e1edf1a414335eecd7e4e73b4e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348237/commits/0c2aebdadbd0f8f715194b008b778a1e60d34f41
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/architectures.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ lib/systems/architectures.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
-index 87cec7ec89e0..119b99df1bed 100644
+index 119b99df1bed..615e5f6af56f 100644
 --- a/lib/systems/architectures.nix
 +++ b/lib/systems/architectures.nix
-@@ -386,8 +386,7 @@ rec {
-       sapphirerapids = [ "tigerlake" ] ++ inferiors.tigerlake;
-       emeraldrapids = [ "sapphirerapids" ] ++ inferiors.sapphirerapids;
- 
--      # CX16 does not exist on alderlake, while it does on nearly all other intel CPUs
--      alderlake = [ ];
-+      alderlake = [ "skylake" ] ++ inferiors.skylake;
+@@ -390,13 +390,13 @@ rec {
        sierraforest = [ "alderlake" ] ++ inferiors.alderlake;
  
        # x86_64 AMD
+-      # TODO: fill this (need testing)
+-      btver1 = [ ];
+-      btver2 = [ ];
+-      bdver1 = [ ];
+-      bdver2 = [ ];
+-      bdver3 = [ ];
+-      bdver4 = [ ];
++      # TODO: fill in specific CPU architecture inferiors
++      btver1 = [ "x86-64" ];
++      btver2 = [ "x86-64-v2" ] ++ inferiors.x86-64-v2;
++      bdver1 = [ "x86-64-v2" ] ++ inferiors.x86-64-v2;
++      bdver2 = [ "x86-64-v2" ] ++ inferiors.x86-64-v2;
++      bdver3 = [ "x86-64-v2" ] ++ inferiors.x86-64-v2;
++      bdver4 = [ "x86-64-v3" ] ++ inferiors.x86-64-v3;
+       # Regarding `skylake` as inferior of `znver1`, there are reports of
+       # successful usage by Gentoo users and Phoronix benchmarking of different
+       # `-march` targets.

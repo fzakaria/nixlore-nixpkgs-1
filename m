@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "gnull" <gnull@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.3.3 -> 0.3.4
-Date: Sun, 13 Oct 2024 19:07:12 +0000
-Message-ID: <347599.c2409089798@nixpkgs.nixlore.dev>
-In-Reply-To: <347599@nixpkgs.nixlore.dev>
-References: <347599@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: immich on aarch64-linux
+Date: Sun, 13 Oct 2024 19:10:24 +0000
+Message-ID: <347911.c2409090889@nixpkgs.nixlore.dev>
+In-Reply-To: <347911@nixpkgs.nixlore.dev>
+References: <347911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347599#issuecomment-2409089798
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347911#issuecomment-2409090889
+X-GitHub-Login: gnull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@crertel merge not permitted (#305350): 
-pr author is not in restricted authors list, in the list are: r-ryantm
+Immich and pgvecto-rs build successfully if I override the `services.postgres.package` to use the version from unstable. Seems that I raised a false alarm — thanks a lot for looking into this.

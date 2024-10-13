@@ -1,15 +1,15 @@
-From: "voronind-com" <voronind-com@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zapret: init
-Date: Sun, 13 Oct 2024 16:00:56 +0000
-Message-ID: <347805.c2409031803@nixpkgs.nixlore.dev>
-In-Reply-To: <347805@nixpkgs.nixlore.dev>
-References: <347805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtbase: build with `apple-sdk_15`, propagate `apple-sdk_12`
+Date: Sun, 13 Oct 2024 16:06:50 +0000
+Message-ID: <348027.merged.1728835610@nixpkgs.nixlore.dev>
+In-Reply-To: <348027@nixpkgs.nixlore.dev>
+References: <348027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347805#issuecomment-2409031803
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348027
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checks just passed. Darwin took like 3 days wow.
+Merged into staging as ee1929ff77512c8c310079a02fbf4547d7141a9c.

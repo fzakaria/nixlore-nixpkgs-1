@@ -1,69 +1,49 @@
-From: "jmir1" <joel@miramon.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Modify the `path` attribute in `systemd.services.ddclient` configuration to include `pkgs.iproute2` when `use`, `usev4`, or `usev6` have the `if` prefix
-Date: Sun, 13 Oct 2024 21:44:57 +0000
-Message-ID: <348361.patch.a763e3500349@nixpkgs.nixlore.dev>
-In-Reply-To: <348361@nixpkgs.nixlore.dev>
-References: <348361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.simple-websocket: 1.0.0 -> 1.1.0
+Date: Sun, 13 Oct 2024 21:46:54 +0000
+Message-ID: <348362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348361/commits/a763e3500349b618baa73c23b355370e00c5cc29
-X-GitHub-Login: jmir1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348362
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/ddclient.nix |  2 +-
- pkgs/applications/misc/input-leap/default.nix  | 13 ++++++-------
- 2 files changed, 7 insertions(+), 8 deletions(-)
+Diff: https://github.com/miguelgrinberg/simple-websocket/compare/refs/tags/v1.0.0...v1.1.0
 
-diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
-index da76ff5153d6..90a3993df686 100644
---- a/nixos/modules/services/networking/ddclient.nix
-+++ b/nixos/modules/services/networking/ddclient.nix
-@@ -222,7 +222,7 @@ in
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
-       restartTriggers = lib.optional (cfg.configFile != null) cfg.configFile;
--      path = lib.optional (lib.hasPrefix "if," cfg.use) pkgs.iproute2;
-+      path = lib.optional (lib.hasPrefix "if," cfg.use || lib.hasPrefix "if," cfg.usev4 || lib.hasPrefix "if," cfg.usev6) pkgs.iproute2;
- 
-       serviceConfig = {
-         DynamicUser = true;
-diff --git a/pkgs/applications/misc/input-leap/default.nix b/pkgs/applications/misc/input-leap/default.nix
-index 9f40735771fc..f9be36d0f2f7 100644
---- a/pkgs/applications/misc/input-leap/default.nix
-+++ b/pkgs/applications/misc/input-leap/default.nix
-@@ -19,26 +19,25 @@
- , libportal
- , openssl
- , pkg-config
--, qtbase
--, qttools
-+, kdePackages
- , wrapGAppsHook3
- }:
- 
- mkDerivation rec {
-   pname = "input-leap";
--  version = "unstable-2023-12-27";
-+  version = "v3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "input-leap";
-     repo = "input-leap";
--    rev = "ecf1fb6645af7b79e6ea984d3c9698ca0ab6f391";
--    hash = "sha256-TEv1xR1wUG3wXNATLLIZKOtW05X96wsPNOlE77OQK54=";
-+    rev = "v3.0.1";
-+    hash = "sha256-YF9WqIaI5SuLwU8KbN22kndJUG5eHoqy1mk8Yte0suE=";
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ pkg-config cmake wrapGAppsHook3 qttools ];
-+  nativeBuildInputs = [ pkg-config cmake wrapGAppsHook3 kdePackages.qttools ];
-   buildInputs = [
--    curl qtbase avahi
-+    curl kdePackages.qtbase avahi
-     libX11 libXext libXtst libXinerama libXrandr libXdmcp libICE libSM
-   ] ++ lib.optionals withLibei [ libei libportal ];
- 
+Changelog: https://github.com/miguelgrinberg/simple-websocket/blob/1.1.0/CHANGES.md
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348362
+base-commit: 564451a037500d67b2c798ef7bddf43772ab6096

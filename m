@@ -1,41 +1,30 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] lib.meta.platformMatch: expand to partial systems without parsed
-Date: Sun, 13 Oct 2024 05:01:21 +0000
-Message-ID: <348192.patch.4fc63459324c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] doc/stdenv/meta: add note about using badPlatforms over broken
+Date: Sun, 13 Oct 2024 05:01:22 +0000
+Message-ID: <348192.patch.f70ab2c687ed@nixpkgs.nixlore.dev>
 In-Reply-To: <348192@nixpkgs.nixlore.dev>
 References: <348192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348192/commits/4fc63459324caac299f0b0659251736efa8b58a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348192/commits/f70ab2c687edd6a3c2e1d2c06644e4c73e6da136
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/meta.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ doc/stdenv/meta.chapter.md | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/lib/meta.nix b/lib/meta.nix
-index 798e7e74918c..ab86f695a28a 100644
---- a/lib/meta.nix
-+++ b/lib/meta.nix
-@@ -211,6 +211,8 @@ rec {
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+index ddd5eb45441a..877d99311619 100644
+--- a/doc/stdenv/meta.chapter.md
++++ b/doc/stdenv/meta.chapter.md
+@@ -174,6 +174,7 @@ This means that `broken` can be used to express constraints, for example:
+   ```
  
-     3. (modern) a pattern for the platform `parsed` field (see `lib.systems.inspect.patterns`).
+ This makes `broken` strictly more powerful than `meta.badPlatforms`.
++It is recommended to use `meta.badPlatforms` when only checking for the platforms.
+ However `meta.availableOn` currently examines only `meta.platforms` and `meta.badPlatforms`, so `meta.broken` does not influence the default values for optional dependencies.
  
-+    4. (modern) a partial attribute set of the platform structure.
-+
-     We can inject these into a pattern for the whole of a structured platform,
-     and then match that.
- 
-@@ -249,7 +251,8 @@ rec {
-     else matchAttrs (
-       # Normalize platform attrset.
-       if elem ? parsed then elem
--      else { parsed = elem; }
-+      else if elem ? _type && elem._type == "system" then { parsed = elem; }
-+      else elem
-     ) platform
-   );
- 
+ ## Licenses {#sec-meta-license}

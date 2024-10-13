@@ -1,42 +1,152 @@
 From: "romner-set" <admin@cynosure.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add romner-set
-Date: Sun, 13 Oct 2024 01:12:45 +0000
-Message-ID: <348175.patch.0a3639583b7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vpp: init at 24.06
+Date: Sun, 13 Oct 2024 01:12:46 +0000
+Message-ID: <348175.patch.458ec07eadd8@nixpkgs.nixlore.dev>
 In-Reply-To: <348175@nixpkgs.nixlore.dev>
 References: <348175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348175/commits/0a3639583b7a5a4b22dc19b2f643040eac155136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348175/commits/458ec07eadd83346b0cd4e7d8ccf3abaed0f643c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5e5961ab42ce981752c100b1ecffa4cb6c925724)
+(cherry picked from commit 54c14e4e858fa94503ba6a6a0225414ffcb07854)
 ---
- maintainers/maintainer-list.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/by-name/vp/vpp/package.nix | 126 ++++++++++++++++++++++++++++++++
+ 1 file changed, 126 insertions(+)
+ create mode 100644 pkgs/by-name/vp/vpp/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e4addbb23e4c..1c59b372c2f4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17020,6 +17020,18 @@
-     githubId = 1217934;
-     name = "José Romildo Malaquias";
-   };
-+  romner-set = {
-+    email = "admin@cynosure.red";
-+    github = "romner-set";
-+    githubId = 41077433;
-+    name = "romner-set";
-+    keys = [
-+      {
-+        # uploaded to https://keys.openpgp.org
-+        fingerprint = "4B75 244B 0279 9598 FF3B  C21F 95FC 58F1 8CFD FAB0";
-+      }
+diff --git a/pkgs/by-name/vp/vpp/package.nix b/pkgs/by-name/vp/vpp/package.nix
+new file mode 100644
+index 000000000000..fafcb1784bc9
+--- /dev/null
++++ b/pkgs/by-name/vp/vpp/package.nix
+@@ -0,0 +1,126 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nix-update-script,
++  cmake,
++  pkg-config,
++  check,
++  openssl,
++  python3,
++  subunit,
++  mbedtls_2,
++  libpcap,
++  libnl,
++  libmnl,
++  libelf,
++  dpdk,
++  jansson,
++  zlib,
++  rdma-core,
++  libbpf,
++  xdp-tools,
++  enableDpdk ? true,
++  enableRdma ? true,
++  # FIXME: broken: af_xdp plugins - no working libbpf found - af_xdp plugin disabled
++  enableAfXdp ? false,
++}:
++
++let
++  dpdk' = dpdk.overrideAttrs (old: {
++    mesonFlags = old.mesonFlags ++ [ "-Denable_driver_sdk=true" ];
++  });
++
++  rdma-core' = rdma-core.overrideAttrs (old: {
++    cmakeFlags = old.cmakeFlags ++ [
++      "-DENABLE_STATIC=1"
++      "-DBUILD_SHARED_LIBS:BOOL=false"
 +    ];
++  });
++
++  xdp-tools' = xdp-tools.overrideAttrs (old: {
++    postInstall = "";
++    dontDisableStatic = true;
++  });
++in
++stdenv.mkDerivation rec {
++  pname = "vpp";
++  version = "24.06";
++
++  src = fetchFromGitHub {
++    owner = "FDio";
++    repo = "vpp";
++    rev = "v${version}";
++    hash = "sha256-AbdtH3ha/Bzj9tAkp4OhjRcUZilUEt+At0LukWN2LJU=";
 +  };
-   ronanmacf = {
-     email = "macfhlar@tcd.ie";
-     github = "RonanMacF";
++
++  postPatch = ''
++    patchShebangs scripts/
++    substituteInPlace CMakeLists.txt \
++      --replace "plugins tools/vppapigen tools/g2 tools/perftool cmake pkg" \
++      "plugins tools/vppapigen tools/g2 tools/perftool cmake"
++  '';
++
++  preConfigure = ''
++    echo "${version}-nixos" > scripts/.version
++    scripts/version
++  '';
++
++  postConfigure = ''
++    patchShebangs ../tools/
++    patchShebangs ../vpp-api/
++  '';
++
++  sourceRoot = "source/src";
++
++  enableParallelBuilding = true;
++  env.NIX_CFLAGS_COMPILE = "-Wno-error -Wno-array-bounds -Wno-maybe-uninitialized";
++
++  cmakeFlags = [
++    "-DVPP_PLATFORM=default"
++    "-DVPP_LIBRARY_DIR=lib"
++  ] ++ lib.optional enableDpdk "-DVPP_USE_SYSTEM_DPDK=ON";
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ] ++ lib.optional enableDpdk dpdk' ++ lib.optional enableRdma rdma-core'.dev;
++
++  buildInputs =
++    [
++      check
++      openssl
++      (python3.withPackages (ps: [ ps.ply ]))
++
++      subunit # vapi tests
++      mbedtls_2 # tlsmbed plugin
++      libpcap # bpf_trace_filter plugin
++
++      # linux-cp plugin
++      libnl
++      libmnl
++    ]
++    ++ lib.optionals enableDpdk [
++      # dpdk plugin
++      libelf
++      jansson
++      zlib
++    ]
++    ++ lib.optionals enableAfXdp [
++      # af_xdp plugin
++      libelf
++      libbpf
++      xdp-tools'
++    ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Fast, scalable layer 2-4 multi-platform network stack running in user space";
++    homepage = "https://s3-docs.fd.io/vpp/${version}/";
++    license = [ lib.licenses.asl20 ];
++    maintainers = with lib.maintainers; [ romner-set ];
++    mainProgram = "vpp";
++    platforms = lib.platforms.linux;
++  };
++}

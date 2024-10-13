@@ -1,53 +1,102 @@
-From: "ChristianBingman" <ChristianBingman@users.noreply.github.com>
+From: "ChristianBingman" <christianbingman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] usbipd: add usbipd service with autobind
-Date: Sun, 13 Oct 2024 16:16:51 +0000
-Message-ID: <348301@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] Create service for usbipd and automated mounting
+Date: Sun, 13 Oct 2024 16:16:52 +0000
+Message-ID: <348301.patch.6341462af8e0@nixpkgs.nixlore.dev>
+In-Reply-To: <348301@nixpkgs.nixlore.dev>
+References: <348301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348301/commits/6341462af8e0cf7cb2e6ceab0c8c6e1f0520e658
 X-GitHub-Login: ChristianBingman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manage usbip devices with a simple service!
-
-- Automatically installs and starts the usbip daemon
-- Automatically binds devices to be shared on the network using udev and systemd
-- Opens relevant ports
-
-tested on an x86 vm and a raspberry pi 4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Creates a service for usbipd to run via a unit and add systemd services
+for devices and automatically bind them via udev.
 ---
+ nixos/modules/services/hardware/usbipd.nix | 75 ++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100755 nixos/modules/services/hardware/usbipd.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348301
-base-commit: c1d35b1be9f43094433cfdcb140029b57f777e42
+diff --git a/nixos/modules/services/hardware/usbipd.nix b/nixos/modules/services/hardware/usbipd.nix
+new file mode 100755
+index 000000000000..64511058ad7b
+--- /dev/null
++++ b/nixos/modules/services/hardware/usbipd.nix
+@@ -0,0 +1,75 @@
++{ lib, pkgs, config, ... }:
++with lib;
++let
++  cfg = config.services.usbipd;
++  device = types.submodule {
++    options = {
++      productid = mkOption {
++        type = types.str;
++      };
++      vendorid = mkOption {
++        type = types.str;
++      };
++    };
++  };
++in {
++  options.services.usbipd = {
++    enable = mkEnableOption "usbip server";
++    kernelPackage = mkOption {
++      type = types.package;
++      default = config.boot.kernelPackages.usbip;
++      description = "The kernel module package to install.";
++    };
++    devices = mkOption {
++      type = types.listOf device;
++      default = [];
++      description = "List of USB devices to watch and automatically export.";
++      example = {
++        productid = "xxxx";
++        vendorid = "xxxx";
++      };
++    };
++    openFirewall = mkOption {
++      type = types.bool;
++      default = true;
++      description = "Open port 3240 for usbipd";
++      example = false;
++    };
++  };
++
++  config = mkIf cfg.enable {
++    boot.extraModulePackages = [ cfg.kernelPackage ];
++    boot.kernelModules = [ "usbip-core" "usbip-host" ];
++    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ 3240 ];
++    services.udev.extraRules = strings.concatLines 
++      ((map (dev: 
++        "ACTION==\"add\", SUBSYSTEM==\"usb\", ATTRS{idProduct}==\"${dev.productid}\", ATTRS{idVendor}==\"${dev.vendorid}\", RUN+=\"${pkgs.systemd}/bin/systemctl restart usbip-${dev.vendorid}:${dev.productid}.service\"") cfg.devices));
++
++    systemd.services = (builtins.listToAttrs (map (dev: { name = "usbip-${dev.vendorid}:${dev.productid}"; value = {
++          after = [ "usbipd.service" ];
++          script = ''
++            set +e
++            devices=$(${cfg.kernelPackage}/bin/usbip list -l | grep -E "^.*- busid.*(${dev.vendorid}:${dev.productid})" )
++            output=$(${cfg.kernelPackage}/bin/usbip -d bind -b $(echo $devices | ${pkgs.gawk}/bin/awk '{ print $3 }') 2>&1)
++            code=$?
++
++            echo $output
++            if [[ $output =~ "already bound" ]]; then
++              exit 0
++            else
++              exit $code
++            fi
++          '';
++          serviceConfig.Type = "oneshot";
++          serviceConfig.RemainAfterExit = true;
++          restartTriggers = [ "usbipd.service" ];
++        };
++      }) cfg.devices)) // {
++        usbipd = {
++          wantedBy = [ "multi-user.target" ];
++          serviceConfig.ExecStart = "${cfg.kernelPackage}/bin/usbipd -D";
++          serviceConfig.Type = "forking";
++        };
++      };
++  };
++}

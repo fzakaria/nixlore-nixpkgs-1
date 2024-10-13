@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Lewenhaupt" <Lewenhaupt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.blink-cmp: init at 0.3.1
-Date: Sun, 13 Oct 2024 11:53:35 +0000
-Message-ID: <348105.c2408948143@nixpkgs.nixlore.dev>
-In-Reply-To: <348105@nixpkgs.nixlore.dev>
-References: <348105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-abbr: adding completions + removing redudant bin directory
+Date: Sun, 13 Oct 2024 11:55:11 +0000
+Message-ID: <348162.c2408948656@nixpkgs.nixlore.dev>
+In-Reply-To: <348162@nixpkgs.nixlore.dev>
+References: <348162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348105#issuecomment-2408948143
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348162#issuecomment-2408948656
+X-GitHub-Login: Lewenhaupt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/347276
+The rename of the plugin breaks the home-manager module which relies on the old naming.

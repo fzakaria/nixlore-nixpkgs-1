@@ -1,17 +1,17 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager-wait-online.service times out
-Date: Sun, 06 Oct 2024 11:11:51 +0000
-Message-ID: <296953.c2395397492@nixpkgs.nixlore.dev>
-In-Reply-To: <296953@nixpkgs.nixlore.dev>
-References: <296953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] lib: add option parameter for default value priority
+Date: Sun, 13 Oct 2024 17:51:08 +0000
+Message-ID: <296979.c2409066401@nixpkgs.nixlore.dev>
+In-Reply-To: <296979@nixpkgs.nixlore.dev>
+References: <296979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296953#issuecomment-2395397492
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296979#issuecomment-2409066401
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is most likely a duplicate of https://github.com/NixOS/nixpkgs/issues/180175 which recently got fixed for Tailscale users with https://github.com/NixOS/nixpkgs/pull/344678
+I've changed the setting to take a priority value instead of a boolean and exposed the priority values in a sane manner.
 
-The fix has been backported to 24.05 in https://github.com/NixOS/nixpkgs/pull/344678 but is not available on the `nixos-24.05` channel yet
+Will take a look at docs and tests next.

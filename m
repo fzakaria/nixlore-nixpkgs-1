@@ -1,49 +1,66 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] discord: remove `with lib;` from `meta`
-Date: Sun, 13 Oct 2024 16:27:32 +0000
-Message-ID: <348303.patch.2bc67ad3e81e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] discord: fix parsing versions in updateScripts
+Date: Sun, 13 Oct 2024 16:27:33 +0000
+Message-ID: <348303.patch.2b3d38213152@nixpkgs.nixlore.dev>
 In-Reply-To: <348303@nixpkgs.nixlore.dev>
 References: <348303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348303/commits/2bc67ad3e81e54bdcc39d77dd5bbd37958f6d713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348303/commits/2b3d38213152195298a0b585bb1d9d923a1daced
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f5627723fb1905c4da936a93fb16ea6ee0f648ba)
----
- .../networking/instant-messengers/discord/default.nix     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Discord changed their download URLs and the new code is now more lenient
+regarding the actual download URL, as all we care about is the version
+in the URL path.
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 3d328281ef02..53c93340fe85 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -65,13 +65,13 @@ let
-     srcs.${stdenv.hostPlatform.system}.${branch}
-       or (throw "${stdenv.hostPlatform.system} not supported on ${branch}");
- 
--  meta = with lib; {
-+  meta = {
-     description = "All-in-one cross-platform voice and text chat for gamers";
-     downloadPage = "https://discordapp.com/download";
-     homepage = "https://discordapp.com/";
--    license = licenses.unfree;
-+    license = lib.licenses.unfree;
-     mainProgram = "discord";
--    maintainers = with maintainers; [
-+    maintainers = with lib.maintainers; [
-       artturin
-       donteatoreo
-       infinidoge
-@@ -83,7 +83,7 @@ let
-       "x86_64-darwin"
-       "aarch64-darwin"
-     ];
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+Example:
+https://ptb.dl2.discordapp.net/apps/linux/0.0.110/discord-ptb-0.0.110.tar.gz
+                                          ^-----^
+                                     This is what we need
+
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 19afd5603290706849c18ba5ad06684466c45ac9)
+---
+ .../networking/instant-messengers/discord/darwin.nix       | 7 ++-----
+ .../networking/instant-messengers/discord/linux.nix        | 7 ++-----
+ 2 files changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
+index aff995a1cee4..06957341a3bb 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/darwin.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
+@@ -54,11 +54,8 @@ stdenv.mkDerivation {
+       #!nix-shell -i bash -p curl gnugrep common-updater-scripts
+       set -x
+       set -eou pipefail;
+-      url=$(curl -sI "https://discordapp.com/api/download/${
+-        builtins.replaceStrings [ "discord-" "discord" ] [ "" "stable" ] pname
+-      }?platform=osx&format=dmg" | grep -oP 'location: \K\S+')
+-      version=''${url##https://dl*.discordapp.net/apps/osx/}
+-      version=''${version%%/*.dmg}
++      url=$(curl -sI -o /dev/null -w '%header{location}' "https://discord.com/api/download/${branch}?platform=osx&format=dmg")
++      version=$(echo $url | grep -oP '/\K(\d+\.){2}\d+')
+       update-source-version ${lib.optionalString (!stdenv.buildPlatform.isDarwin) "pkgsCross.aarch64-darwin."}${pname} "$version" --file=./pkgs/applications/networking/instant-messengers/discord/default.nix --version-key=${branch}
+     '';
    };
-   package = if stdenv.hostPlatform.isLinux then ./linux.nix else ./darwin.nix;
- 
+diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+index eb3f29cf2a39..d789953b4379 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+@@ -151,11 +151,8 @@ stdenv.mkDerivation rec {
+       #!/usr/bin/env nix-shell
+       #!nix-shell -i bash -p curl gnugrep common-updater-scripts
+       set -eou pipefail;
+-      url=$(curl -sI "https://discordapp.com/api/download/${
+-        builtins.replaceStrings [ "discord-" "discord" ] [ "" "stable" ] pname
+-      }?platform=linux&format=tar.gz" | grep -oP 'location: \K\S+')
+-      version=''${url##https://dl*.discordapp.net/apps/linux/}
+-      version=''${version%%/*.tar.gz}
++      url=$(curl -sI -o /dev/null -w '%header{location}' "https://discord.com/api/download/${branch}?platform=linux&format=tar.gz")
++      version=$(echo $url | grep -oP '/\K(\d+\.){2}\d+')
+       update-source-version ${pname} "$version" --file=./pkgs/applications/networking/instant-messengers/discord/default.nix --version-key=${branch}
+     '';
+   };

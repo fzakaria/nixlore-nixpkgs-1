@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "dec05eba" <dec05eba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-generate-config: observe device label if present
-Date: Sun, 13 Oct 2024 09:44:01 +0000
-Message-ID: <339995.c2408906136@nixpkgs.nixlore.dev>
-In-Reply-To: <339995@nixpkgs.nixlore.dev>
-References: <339995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] {nixos/gpu-screen-recorder,gpu-screen-recorder{-,gtk}}: update to 4.1.11, remove `cap_sys_nice`
+Date: Sun, 13 Oct 2024 17:47:38 +0000
+Message-ID: <339874.c2409065350@nixpkgs.nixlore.dev>
+In-Reply-To: <339874@nixpkgs.nixlore.dev>
+References: <339874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339995#issuecomment-2408906136
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339874#issuecomment-2409065350
+X-GitHub-Login: dec05eba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This doesn't change any packages; only newly generated hardware configurations are affected.
-
-Automated installations may still be affected by this, so this is worth adding to the release notes. Could you do that?
+vulkan-headers is a new dependency that should be added for gpu-screen-recorder (build dependency)

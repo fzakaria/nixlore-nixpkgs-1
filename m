@@ -1,19 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] taterclient-ddnet: init at 8.6.0
-Date: Sun, 13 Oct 2024 12:23:20 +0000
-Message-ID: <346206.r2364907666@nixpkgs.nixlore.dev>
-In-Reply-To: <346206@nixpkgs.nixlore.dev>
-References: <346206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] houdini: 20.5.332 -> 20.5.370
+Date: Sun, 13 Oct 2024 12:26:23 +0000
+Message-ID: <346204.r2364908268@nixpkgs.nixlore.dev>
+In-Reply-To: <346204@nixpkgs.nixlore.dev>
+References: <346204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346206#pullrequestreview-2364907666
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346204#pullrequestreview-2364908268
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Builds and runs
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Reviewed-by: gador <gador@users.noreply.github.com>

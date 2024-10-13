@@ -1,36 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trev-dev" <trev-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] okteta: 0.26.15 -> 0.26.18
-Date: Sun, 13 Oct 2024 15:20:30 +0000
-Message-ID: <348285.patch.a6bd9d55bda4@nixpkgs.nixlore.dev>
-In-Reply-To: <348285@nixpkgs.nixlore.dev>
-References: <348285@nixpkgs.nixlore.dev>
+Subject: MozillaVPN cannot connect - segmentation fault
+Date: Sun, 13 Oct 2024 15:21:25 +0000
+Message-ID: <348286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348285/commits/a6bd9d55bda4ca912b2b0399ccd364fdff5d392f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348286
+X-GitHub-Login: trev-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/okteta/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Mozilla VPN cannot connect to the VPN service. In the GUI we see "Background service error".  In the CLI we see segmentation fault.
 
-diff --git a/pkgs/applications/editors/okteta/default.nix b/pkgs/applications/editors/okteta/default.nix
-index 856626bf68b0..e210787327b9 100644
---- a/pkgs/applications/editors/okteta/default.nix
-+++ b/pkgs/applications/editors/okteta/default.nix
-@@ -4,11 +4,11 @@
- 
- mkDerivation rec {
-   pname = "okteta";
--  version = "0.26.15";
-+  version = "0.26.18";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/okteta/${version}/src/${pname}-${version}.tar.xz";
--    sha256 = "sha256-BTNQDvcGjBJG4hj1N69yboNth4/ydeOS7T2KiqbPfGM=";
-+    sha256 = "sha256-xAlhZtQuIRtvMaHflCr89lHH6ocqIRAECwHdRa+/imM=";
-   };
- 
-   nativeBuildInputs = [ qtscript extra-cmake-modules kdoctools ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install mozillavpn
+2. Try to use it
+
+### Expected behavior
+I expect the VPN client to work
+
+### Notify maintainers
+CC: @andersk
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.54, NixOS, 24.05 (Uakari), 24.05.5562.1bfbbbe5bbf8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/348286

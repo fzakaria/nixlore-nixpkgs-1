@@ -1,67 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.pymdown-extensions: 10.8.1 -> 10.11.2
-Date: Sun, 13 Oct 2024 14:03:01 +0000
-Message-ID: <348269.patch.65806d881ac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.mkdocstrings-python: 1.11.1 -> 1.12.0
+Date: Sun, 13 Oct 2024 14:03:02 +0000
+Message-ID: <348269.patch.24b8bee3a5f4@nixpkgs.nixlore.dev>
 In-Reply-To: <348269@nixpkgs.nixlore.dev>
 References: <348269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348269/commits/65806d881ac0cbf62a72f959b2c366201dac8875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348269/commits/24b8bee3a5f4eb4bf4ed5ae3aedc5a0b13600e3e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: facelessuser/pymdown-extensions@refs/tags/10.8.1...10.11.2
+Changelog: https://github.com/mkdocstrings/python/blob/1.12.0/CHANGELOG.md
 ---
- .../python-modules/pymdown-extensions/default.nix | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+ .../python-modules/mkdocstrings-python/default.nix       | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymdown-extensions/default.nix b/pkgs/development/python-modules/pymdown-extensions/default.nix
-index 627d5ad562dc..38774edd1971 100644
---- a/pkgs/development/python-modules/pymdown-extensions/default.nix
-+++ b/pkgs/development/python-modules/pymdown-extensions/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch2,
-   hatchling,
-   pytestCheckHook,
-   markdown,
-@@ -46,24 +45,16 @@ let
- in
+diff --git a/pkgs/development/python-modules/mkdocstrings-python/default.nix b/pkgs/development/python-modules/mkdocstrings-python/default.nix
+index 1b741ff73315..47b9e1bf4e67 100644
+--- a/pkgs/development/python-modules/mkdocstrings-python/default.nix
++++ b/pkgs/development/python-modules/mkdocstrings-python/default.nix
+@@ -12,7 +12,7 @@
+ 
  buildPythonPackage rec {
-   pname = "pymdown-extensions";
--  version = "10.8.1";
-+  version = "10.11.2";
+   pname = "mkdocstrings-python";
+-  version = "1.11.1";
++  version = "1.12.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "facelessuser";
-     repo = "pymdown-extensions";
+   disabled = pythonOlder "3.8";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "mkdocstrings";
+     repo = "python";
      rev = "refs/tags/${version}";
--    hash = "sha256-No0RDBgr40xSOiKXQRLRZnMdV+5i4eM8Jwp7c2Jw/ZY=";
-+    hash = "sha256-1AuN2kp7L6w8RvKky3IoX4ht9uQL6o2nm6dTDo/INC0=";
+-    hash = "sha256-g6F6xIFKLzNqgbWGZXdJeoqQz/GIlC3XmrG9Kjkr1rU=";
++    hash = "sha256-Dwh1MQuOjN/quxKlOMIadZ5MR8BrS/s6l4mwSBTfXQE=";
    };
  
--  patches = [
--    (fetchpatch2 {
--      name = "pymdown-extensions-pygments-compat.patch";
--      url = "https://github.com/facelessuser/pymdown-extensions/commit/f1e2fad862c9738e420b8451dfdfbd9e90e849fc.patch";
--      hash = "sha256-ENYTRXBJ76VPhhab8MdOh+bkcQNRklXT3thvPi+gHIY=";
--    })
--  ];
--
-   build-system = [ hatchling ];
+   build-system = [ pdm-backend ];
+@@ -38,6 +38,11 @@ buildPythonPackage rec {
  
-   dependencies = [
-@@ -79,6 +70,8 @@ buildPythonPackage rec {
-   disabledTests = [
-     # test artifact mismatch
-     "test_toc_tokens"
+   pythonImportsCheck = [ "mkdocstrings_handlers" ];
+ 
++  disabledTests = [
 +    # Tests fails with AssertionError
 +    "test_windows_root_conversion"
-   ];
- 
-   pythonImportsCheck = map (ext: "pymdownx.${ext}") extensions;
++  ];
++
+   meta = with lib; {
+     description = "Python handler for mkdocstrings";
+     homepage = "https://github.com/mkdocstrings/python";

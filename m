@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.05] raycast: 1.82.0 -> 1.84.2
-Date: Sun, 13 Oct 2024 18:12:12 +0000
-Message-ID: <348066.merged.1728843132@nixpkgs.nixlore.dev>
-In-Reply-To: <348066@nixpkgs.nixlore.dev>
-References: <348066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] git-blame-someone-else: init at 0-unstable-2018-06-13
+Date: Sun, 13 Oct 2024 18:13:12 +0000
+Message-ID: <348184.rc1798474278@nixpkgs.nixlore.dev>
+In-Reply-To: <348184.patch.c5081831ec63@nixpkgs.nixlore.dev>
+References: <348184@nixpkgs.nixlore.dev> <348184.patch.c5081831ec63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348066
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348184#discussion_r1798474278
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 414e01b61f0015e49353a6104824b9385a430a5d.
+> diff --git a/pkgs/by-name/gi/git-blame-someone-else/package.nix b/pkgs/by-name/gi/git-blame-someone-else/package.nix
+> @@ -0,0 +1,34 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchurl,
+
+Remove `fetchurl`.

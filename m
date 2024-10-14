@@ -1,49 +1,77 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] xwayland-satellite: 0.4 -> 0.4-unstable-2024-09-15
-Date: Mon, 14 Oct 2024 14:10:39 +0000
-Message-ID: <348543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] xwayland-satellite: format with nixfmt
+Date: Mon, 14 Oct 2024 14:10:40 +0000
+Message-ID: <348543.patch.5aa5a319b7d6@nixpkgs.nixlore.dev>
+In-Reply-To: <348543@nixpkgs.nixlore.dev>
+References: <348543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348543/commits/5aa5a319b7d6d2e1bf36967c9ead67be740dde5a
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Supreeeme/xwayland-satellite/compare/v0.4...b962a0f33b503aa39c9cf6919f488b664e5b79b4
-
-Along with the regular bug fixes, this adds support for running `xwayland-satellite` as a systemd service. It should go well with #348193
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../by-name/xw/xwayland-satellite/package.nix | 28 +++++++++++--------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348543
-base-commit: f67841950fe8e33ae6597cc2dac1bc179c3c2627
+diff --git a/pkgs/by-name/xw/xwayland-satellite/package.nix b/pkgs/by-name/xw/xwayland-satellite/package.nix
+index 428cc3a86598..21acf3a1373a 100644
+--- a/pkgs/by-name/xw/xwayland-satellite/package.nix
++++ b/pkgs/by-name/xw/xwayland-satellite/package.nix
+@@ -1,12 +1,13 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, pkg-config
+-, xwayland
+-, xcb-util-cursor
+-, libxcb
+-, nix-update-script
+-, makeWrapper
++{
++  lib,
++  fetchFromGitHub,
++  libxcb,
++  makeWrapper,
++  nix-update-script,
++  pkg-config,
++  rustPlatform,
++  xcb-util-cursor,
++  xwayland,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -23,9 +24,9 @@ rustPlatform.buildRustPackage rec {
+   cargoHash = "sha256-nKPSkHbh73xKWNpN/OpDmLnVmA3uygs3a+ejOhwU3yA=";
+ 
+   nativeBuildInputs = [
++    makeWrapper
+     pkg-config
+     rustPlatform.bindgenHook
+-    makeWrapper
+   ];
+ 
+   buildInputs = [
+@@ -46,7 +47,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   postInstall = ''
+     wrapProgram $out/bin/xwayland-satellite \
+-      --prefix PATH : "${lib.makeBinPath [xwayland]}"
++      --prefix PATH : "${lib.makeBinPath [ xwayland ]}"
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
+@@ -55,7 +56,10 @@ rustPlatform.buildRustPackage rec {
+     description = "Rootless Xwayland integration to any Wayland compositor implementing xdg_wm_base";
+     homepage = "https://github.com/Supreeeme/xwayland-satellite";
+     license = licenses.mpl20;
+-    maintainers = with maintainers; [ if-loop69420 sodiboo ];
++    maintainers = with maintainers; [
++      if-loop69420
++      sodiboo
++    ];
+     mainProgram = "xwayland-satellite";
+     platforms = platforms.linux;
+   };

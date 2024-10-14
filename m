@@ -1,66 +1,20 @@
-From: "EwuUwe" <xaver.oswald@protonmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnuradio3_8: fix swig version
-Date: Mon, 14 Oct 2024 08:05:36 +0000
-Message-ID: <348477.patch.26fe643ad8df@nixpkgs.nixlore.dev>
-In-Reply-To: <348477@nixpkgs.nixlore.dev>
-References: <348477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] python3Packages.django-mdeditor: patch out polyfill.io usage, bump KaTeX
+Date: Mon, 14 Oct 2024 08:06:42 +0000
+Message-ID: <348478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348477/commits/26fe643ad8df666c848d58566fac5f6026d69d0d
-X-GitHub-Login: EwuUwe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348478
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/gnuradio/3.8.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #347565.
 
-diff --git a/pkgs/applications/radio/gnuradio/3.8.nix b/pkgs/applications/radio/gnuradio/3.8.nix
-index eff84e655fdb..d18898190f9e 100644
---- a/pkgs/applications/radio/gnuradio/3.8.nix
-+++ b/pkgs/applications/radio/gnuradio/3.8.nix
-@@ -34,6 +34,7 @@
- , cairo
- , qt5
- , libsForQt5
-+, pcre
- # Features available to override, the list of them is in featuresInfo. They
- # are all turned on by default.
- , features ? {}
-@@ -44,6 +45,17 @@
- }:
- 
- let
-+  swig3 = ((swig.overrideAttrs (old: rec {
-+  version = "3.0.12";
-+  src = fetchFromGitHub {
-+    owner = "swig";
-+    repo = "swig";
-+    rev = "rel-${version}";
-+    sha256 = "1wyffskbkzj5zyhjnnpip80xzsjcr3p0q5486z3wdwabnysnhn8n";
-+  };
-+})).override
-+  { pcre2 = pcre; });
-+
-   sourceSha256 = "sha256-p4VFjTE0GXmdA7QGhWSUzO/WxJ+8Dq3JEnOABtQtJUU=";
-   featuresInfo = {
-     # Needed always
-@@ -83,7 +95,7 @@ let
-     python-support = {
-       pythonRuntime = [ python.pkgs.six ];
-       native = [
--        swig
-+        swig3
-         python
-       ];
-       cmakeEnableFlag = "PYTHON";
-@@ -98,7 +110,7 @@ let
-     gr-ctrlport = {
-       cmakeEnableFlag = "GR_CTRLPORT";
-       native = [
--        swig
-+        swig3
-       ];
-       runtime = [
-         thrift
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348478
+base-commit: 0a015d59305f02a8cb9b70bfa7d22d2ca6cb19c5

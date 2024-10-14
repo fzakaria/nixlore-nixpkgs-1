@@ -1,49 +1,76 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.imageio: 2.35.1 -> 2.36.0
-Date: Mon, 14 Oct 2024 06:23:23 +0000
-Message-ID: <348456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.imageio: 2.35.1 -> 2.36.0
+Date: Mon, 14 Oct 2024 06:23:24 +0000
+Message-ID: <348456.patch.b8143186204f@nixpkgs.nixlore.dev>
+In-Reply-To: <348456@nixpkgs.nixlore.dev>
+References: <348456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348456/commits/b8143186204f8b33b2ca6bbb96073c33d6c42e67
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/imageio/imageio/compare/refs/tags/v2.35.1...v2.36.0
 
 Changelog: https://github.com/imageio/imageio/blob/v2.36.0/CHANGELOG.md
-
-cc @Luflosi
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/imageio/default.nix        | 29 +++++--------------
+ 1 file changed, 8 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348456
-base-commit: 310061a7f9d3bf03c4bb762dc5dca99f7246979e
+diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
+index 5e2ab8366ef3..0c489b5c30d2 100644
+--- a/pkgs/development/python-modules/imageio/default.nix
++++ b/pkgs/development/python-modules/imageio/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchFromGitHub,
+   fetchpatch,
+   isPyPy,
+@@ -33,34 +32,22 @@
+ 
+ buildPythonPackage rec {
+   pname = "imageio";
+-  version = "2.35.1";
++  version = "2.36.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "imageio";
+     repo = "imageio";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-WeoZE2TPBAhzBBcZNQqoiqvribMCLSZWk/XpdMydvCQ=";
++    hash = "sha256-dQrAVPXtDdibaxxfqW29qY7j5LyegvmI0Y7/btXmsyY=";
+   };
+ 
+-  patches =
+-    [
+-      # Fix tests failing with new enough ffmpeg
+-      # Upstream PR: https://github.com/imageio/imageio/pull/1101
+-      # FIXME: remove when merged
+-      (fetchpatch {
+-        url = "https://github.com/imageio/imageio/commit/8d1bea4b560f3aa10ed2d250e483173f488f50fe.patch";
+-        hash = "sha256-68CzSoJzbr21N97gWu5qVYh6QeBS9zon8XmytcVK89c=";
+-      })
+-    ]
+-    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-      (substituteAll {
+-        src = ./libgl-path.patch;
+-        libgl = "${libGL.out}/lib/libGL${stdenv.hostPlatform.extensions.sharedLibrary}";
+-      })
+-    ];
++  patches = lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    (substituteAll {
++      src = ./libgl-path.patch;
++      libgl = "${libGL.out}/lib/libGL${stdenv.hostPlatform.extensions.sharedLibrary}";
++    })
++  ];
+ 
+   build-system = [ setuptools ];
+ 

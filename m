@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] sickgear: 3.32.7 -> 3.32.10
-Date: Mon, 14 Oct 2024 14:01:08 +0000
-Message-ID: <348537.patch.0f7ef0fd2781@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] elektroid: 3.0.1 -> 3.1
+Date: Mon, 14 Oct 2024 14:01:09 +0000
+Message-ID: <348537.patch.cd70baa713e6@nixpkgs.nixlore.dev>
 In-Reply-To: <348537@nixpkgs.nixlore.dev>
 References: <348537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/0f7ef0fd27819d5462f1bccc63bfdbfbd2c6bc2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/cd70baa713e684b6a73b0964ebae6a41ab09dd31
 X-GitHub-Login: yuanwang-wf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sickbeard/sickgear.nix | 4 ++--
+ pkgs/by-name/el/elektroid/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sickbeard/sickgear.nix b/pkgs/servers/sickbeard/sickgear.nix
-index 8210e252bdab..73b23ce6f940 100644
---- a/pkgs/servers/sickbeard/sickgear.nix
-+++ b/pkgs/servers/sickbeard/sickgear.nix
-@@ -4,13 +4,13 @@ let
-   pythonEnv = python3.withPackages(ps: with ps; [ cheetah3 lxml ]);
- in stdenv.mkDerivation rec {
-   pname = "sickgear";
--  version = "3.32.7";
-+  version = "3.32.10";
+diff --git a/pkgs/by-name/el/elektroid/package.nix b/pkgs/by-name/el/elektroid/package.nix
+index 75b6c83295f5..467f7987d8ca 100644
+--- a/pkgs/by-name/el/elektroid/package.nix
++++ b/pkgs/by-name/el/elektroid/package.nix
+@@ -14,7 +14,7 @@
+ }:
  
-   src = fetchFromGitHub {
-     owner = "SickGear";
-     repo = "SickGear";
-     rev = "release_${version}";
--    hash = "sha256-7kVT/aBL9EAx7oGeXEY9eL72dZGtuJUGlQ7bPyt/JZg=";
-+    hash = "sha256-dgaSFTrBg3CM320M75AA2qQaKDkh3LycNqNgO8ewSrw=";
+ let
+-  version = "3.0.1";
++  version = "3.1";
+ in
+ stdenv.mkDerivation {
+   inherit version;
+@@ -25,7 +25,7 @@ stdenv.mkDerivation {
+     owner = "dagargo";
+     repo = "elektroid";
+     rev = version;
+-    hash = "sha256-Qv4jvk6N0IMgYGCPWNYGDZJKGA+UPzhHeYfSrkq5hy4=";
++    hash = "sha256-YJcvJlnRUhwjQ6P3jgjyDtoJhuije1uY77mGNGZure0=";
    };
  
-   patches = [
+   nativeBuildInputs = [

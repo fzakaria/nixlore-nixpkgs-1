@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "blakesmith" <blakesmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ptime: 1.1.0 -> 1.2.0
-Date: Mon, 14 Oct 2024 03:13:49 +0000
-Message-ID: <348415.patch.38566e7ed6ae@nixpkgs.nixlore.dev>
-In-Reply-To: <348415@nixpkgs.nixlore.dev>
-References: <348415@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gotosocial
+Date: Mon, 14 Oct 2024 03:19:15 +0000
+Message-ID: <348366.c2409866953@nixpkgs.nixlore.dev>
+In-Reply-To: <348366@nixpkgs.nixlore.dev>
+References: <348366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348415/commits/38566e7ed6ae145c8ba46a42abb627b1c26484a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348366#issuecomment-2409866953
+X-GitHub-Login: blakesmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ptime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for the report @surfaceflinger. I'm able to reproduce. Hunting a little bit, I'm able to track down a related change in one of gotosocial's dependencies (go-fastcopy) to this commit: https://codeberg.org/gruf/go-fastcopy/commit/05491dc06f9527966e44eb2b9bb376031c4b24c9. The upstream dependency is referencing an `io` error value in the golang standard library here: https://github.com/golang/go/blob/b521ebb55a9b26c8824b219376c7f91f7cda6ec2/src/io/io.go#L32. 
 
-diff --git a/pkgs/development/ocaml-modules/ptime/default.nix b/pkgs/development/ocaml-modules/ptime/default.nix
-index 1f23194582a0..7110a66c8f60 100644
---- a/pkgs/development/ocaml-modules/ptime/default.nix
-+++ b/pkgs/development/ocaml-modules/ptime/default.nix
-@@ -11,12 +11,12 @@ lib.throwIfNot (lib.versionAtLeast ocaml.version "4.08")
-   "ptime is not available for OCaml ${ocaml.version}"
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.1.0";
-+  version = "1.2.0";
-   pname = "ocaml${ocaml.version}-ptime";
- 
-   src = fetchurl {
-     url = "https://erratique.ch/software/ptime/releases/ptime-${finalAttrs.version}.tbz";
--    hash = "sha256-y/WxVFT7JxBeLDNAI+HhHY+TnXF4hw9cvo7SbfcBPrE=";
-+    hash = "sha256-lhZ0f99JDsNugCTKsn7gHjoK9XfYojImY4+kA03nOrA=";
-   };
- 
-   nativeBuildInputs = [
+Regardless, I am able to make the build work again by explicitly building `gotosocial` with golang 1.22. Will put up a PR here shortly. Perhaps some issue or bug was fixed in golang 1.23 that's affecting this dependency.

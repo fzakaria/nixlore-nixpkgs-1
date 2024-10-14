@@ -1,25 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "hauskens" <hauskens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_deno_1.46.3_=E2=86=92_2.0.0?=
-Date: Mon, 14 Oct 2024 18:46:33 +0000
-Message-ID: <348599.c2411993307@nixpkgs.nixlore.dev>
-In-Reply-To: <348599@nixpkgs.nixlore.dev>
-References: <348599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seq-cli: init at 2024.3.922
+Date: Mon, 14 Oct 2024 18:50:12 +0000
+Message-ID: <348595.rc1799952356@nixpkgs.nixlore.dev>
+In-Reply-To: <348595.rc1799927182@nixpkgs.nixlore.dev>
+References: <348595@nixpkgs.nixlore.dev> <348595.rc1799927182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348599#issuecomment-2411993307
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348595#discussion_r1799952356
+X-GitHub-Login: hauskens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello. Deno 2 has been merged, it just hasn't reached unstable yet.
+> diff --git a/pkgs/by-name/se/seq-cli/deps.nix b/pkgs/by-name/se/seq-cli/deps.nix
 
-#347484
-
-I dont plan on backporting 2 for a few reasons.
-
-1. Stable is always fairly behind on Deno so for latest I would advise pulling in deno from unstable.
-2. Deno 2 introduces breaking changes which is against our policy for backports (might also require a rust backport)
-3. 24.11 will be released in the near future
-
-Thanks :)
+I was not aware of that, however now that i ran `nix-build -A seq-cli.fetch-deps && ./result pkgs/by-name/se/seq-cli/deps.nix` the build seems to complain about formatting. Is there anything i can do about that failing check?

@@ -1,29 +1,19 @@
-From: "Icy-Thought" <icy-thought@pm.me>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] galaxy-buds-client: mark package as broken
-Date: Mon, 14 Oct 2024 12:16:05 +0000
-Message-ID: <348520.patch.9e77b927707b@nixpkgs.nixlore.dev>
-In-Reply-To: <348520@nixpkgs.nixlore.dev>
-References: <348520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datefudge: 1.26 -> 1.27
+Date: Mon, 14 Oct 2024 12:17:06 +0000
+Message-ID: <348426.r2366453755@nixpkgs.nixlore.dev>
+In-Reply-To: <348426@nixpkgs.nixlore.dev>
+References: <348426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348520/commits/9e77b927707b7561a8ed250c5ce559fcee292eaa
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348426#pullrequestreview-2366453755
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/galaxy-buds-client/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/applications/audio/galaxy-buds-client/default.nix b/pkgs/applications/audio/galaxy-buds-client/default.nix
-index a1ac12d00757..fc95d9979e06 100644
---- a/pkgs/applications/audio/galaxy-buds-client/default.nix
-+++ b/pkgs/applications/audio/galaxy-buds-client/default.nix
-@@ -65,5 +65,6 @@ buildDotnetModule rec {
-     license = licenses.gpl3;
-     maintainers = [ maintainers.icy-thought ];
-     platforms = platforms.linux;
-+    broken = true;
-   };
- }
+Diff: https://salsa.debian.org/debian/datefudge/-/compare/debian%252F1.26...debian%252F1.27
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

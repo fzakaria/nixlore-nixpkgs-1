@@ -1,15 +1,75 @@
-From: "HU90m" <HU90m@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sv-lang: 3.0 -> 6.0
-Date: Thu, 10 Oct 2024 17:11:00 +0000
-Message-ID: <328308.c2405643605@nixpkgs.nixlore.dev>
-In-Reply-To: <328308@nixpkgs.nixlore.dev>
-References: <328308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python312Packages.icalendar: 5.0.13 -> 6.0.0
+Date: Mon, 14 Oct 2024 02:33:00 +0000
+Message-ID: <328227.c2409817982@nixpkgs.nixlore.dev>
+In-Reply-To: <328227@nixpkgs.nixlore.dev>
+References: <328227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328308#issuecomment-2405643605
-X-GitHub-Login: HU90m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328227#issuecomment-2409817982
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything I can do to help move this along?
+Result of `nixpkgs-review pr 328227` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- syncall
+- syncall.dist
+
+  1 package failed to build:
+
+- tandoor-recipes
+
+  48 packages built:
+
+- autosuspend
+- autosuspend.dist
+- calendar-cli
+- calendar-cli.dist
+- confy
+- errands
+- gtg
+- home-assistant-component-tests.caldav
+- home-assistant-custom-components.waste_collection_schedule
+- ical2orgpy
+- ical2orgpy.dist
+- khal
+- khal.dist
+- mutt-ics
+- mutt-ics.dist
+- python311Packages.caldav
+- python311Packages.caldav.dist
+- python311Packages.django-scheduler
+- python311Packages.django-scheduler.dist
+- python311Packages.icalendar
+- python311Packages.icalendar.dist
+- python311Packages.icalevents
+- python311Packages.icalevents.dist
+- python311Packages.recurring-ical-events
+- python311Packages.recurring-ical-events.dist
+- python311Packages.x-wr-timezone
+- python311Packages.x-wr-timezone.dist
+- python312Packages.caldav
+- python312Packages.caldav.dist
+- python312Packages.django-scheduler
+- python312Packages.django-scheduler.dist
+- python312Packages.icalendar
+- python312Packages.icalendar.dist
+- python312Packages.icalevents
+- python312Packages.icalevents.dist
+- python312Packages.recurring-ical-events
+- python312Packages.recurring-ical-events.dist
+- python312Packages.x-wr-timezone
+- python312Packages.x-wr-timezone.dist
+- timeline
+- todoman
+- todoman.dist
+- topydo
+- topydo.dist
+- xandikos
+- xandikos.dist
+- yokadi
+- yokadi.dist

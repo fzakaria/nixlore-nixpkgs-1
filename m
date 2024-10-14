@@ -1,92 +1,32 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "Solomon Victorino" <git@solomonvictorino.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python312Packages.pynitrokey: 0.4.50 -> 0.6.0
-Date: Mon, 14 Oct 2024 14:00:42 +0000
-Message-ID: <348537.patch.937520c1e1f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] oqs-provider: fix hash for retagged 0.7.0
+Date: Mon, 14 Oct 2024 14:00:43 +0000
+Message-ID: <348537.patch.4bdaa85e0a2a@nixpkgs.nixlore.dev>
 In-Reply-To: <348537@nixpkgs.nixlore.dev>
 References: <348537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/937520c1e1f87aa8ed9546b6cf03cd8ccce07568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/4bdaa85e0a2ad2da5672f1a64b8d9eaadae6162a
 X-GitHub-Login: yuanwang-wf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Nitrokey/pynitrokey/releases/tag/v0.5.0
-https://github.com/Nitrokey/pynitrokey/releases/tag/v0.6.0
+Diff: https://github.com/open-quantum-safe/oqs-provider/compare/7b6928e63d45cfb72487177748b63c7c8adc559d..f4a996fcf0a6fadcc11fde8c066ab95ec13223a0
 ---
- .../python-modules/pynitrokey/default.nix     | 27 +++++++++----------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+ pkgs/by-name/oq/oqs-provider/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pynitrokey/default.nix b/pkgs/development/python-modules/pynitrokey/default.nix
-index a144da100369..5334ff2bbfdc 100644
---- a/pkgs/development/python-modules/pynitrokey/default.nix
-+++ b/pkgs/development/python-modules/pynitrokey/default.nix
-@@ -16,21 +16,21 @@
-   python-dateutil,
-   pyusb,
-   requests,
--  spsdk,
-   tqdm,
-   tlv8,
-   typing-extensions,
--  pyserial,
--  protobuf,
-   click-aliases,
-   semver,
-   nethsm,
-   importlib-metadata,
-+  nitrokey,
-+  pyscard,
-+  asn1crypto,
- }:
- 
- let
-   pname = "pynitrokey";
--  version = "0.4.50";
-+  version = "0.6.0";
-   mainProgram = "nitropy";
- in
- 
-@@ -40,10 +40,14 @@ buildPythonPackage {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-BIBwIYxoUcK7E69REcu/qmrpNlyYwnA7Im3iRSsWlnA=";
-+    hash = "sha256-pY6ATORZDPGRnkN6dse1s/DzQRpplDbPAGUHU4E7U9M=";
+diff --git a/pkgs/by-name/oq/oqs-provider/package.nix b/pkgs/by-name/oq/oqs-provider/package.nix
+index 17f73913fcfb..105ce97a0684 100644
+--- a/pkgs/by-name/oq/oqs-provider/package.nix
++++ b/pkgs/by-name/oq/oqs-provider/package.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "open-quantum-safe";
+     repo  = "oqs-provider";
+     rev = finalAttrs.version;
+-    hash = "sha256-2+TpYpZwC8vx6tGgS2waD/BQDfnbq0PJIwvX5wDDBEg=";
++    hash = "sha256-v7YIE5uzBvQHfi2hqkkRrW0F3K4haZyuoKHxAtRqQDA=";
    };
  
--  propagatedBuildInputs = [
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  build-system = [ flit-core ];
-+
-+  dependencies = [
-     certifi
-     cffi
-     click
-@@ -55,21 +59,16 @@ buildPythonPackage {
-     python-dateutil
-     pyusb
-     requests
--    spsdk
-     tqdm
-     tlv8
-     typing-extensions
--    pyserial
--    protobuf
-     click-aliases
-     semver
-     nethsm
-     importlib-metadata
--  ];
--
--  nativeBuildInputs = [
--    flit-core
--    installShellFiles
-+    nitrokey
-+    pyscard
-+    asn1crypto
-   ];
- 
-   pythonRelaxDeps = true;
+   nativeBuildInputs = [

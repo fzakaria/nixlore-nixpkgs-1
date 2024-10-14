@@ -1,40 +1,37 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] gnome-maps: remove absolute path in desktop entry
+Subject: [PATCH 1/2] firefox-unwrapped: 131.0.2 -> 131.0.3
 Date: Mon, 14 Oct 2024 19:07:13 +0000
-Message-ID: <348601.patch.8816be7bdaa2@nixpkgs.nixlore.dev>
-In-Reply-To: <348601@nixpkgs.nixlore.dev>
-References: <348601@nixpkgs.nixlore.dev>
+Message-ID: <348602.patch.56f26728e385@nixpkgs.nixlore.dev>
+In-Reply-To: <348602@nixpkgs.nixlore.dev>
+References: <348602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348601/commits/8816be7bdaa297e6b4448473f8e23e08b0ed1a0b
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348602/commits/56f26728e38512c804d4a35be16fd4603d72ce4c
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+https://www.mozilla.org/en-US/firefox/131.0.3/releasenotes/
+(cherry picked from commit 068040bfa1e3f50841df30037a34a6adb9ed9d60)
 ---
- pkgs/by-name/gn/gnome-maps/package.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-maps/package.nix b/pkgs/by-name/gn/gnome-maps/package.nix
-index 233c0f2296ee..27eee47cbf61 100644
---- a/pkgs/by-name/gn/gnome-maps/package.nix
-+++ b/pkgs/by-name/gn/gnome-maps/package.nix
-@@ -68,16 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libsoup_3
-   ];
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index d841e0532864..25758e670106 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -3,10 +3,10 @@
+ {
+   firefox = buildMozillaMach rec {
+     pname = "firefox";
+-    version = "131.0.2";
++    version = "131.0.3";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "fb1a1179a8c62de975c93e1ac6f058cb5492e955bbb7ac2d4b83cdd14ba17bdb2450078bd6f626124b14542f3fda9514bea476aaa34ff4f5a2bee6b1625ec963";
++      sha512 = "3aa96db839f7a45e34c43b5e7e3333e1100ca11545ad26a8e42987fbc72df5ae7ebebe7dfc8c4e856d2bb4676c0516914a07c001f6047799f314146a3329c0ce";
+     };
  
--  postPatch = ''
--    # The .service file isn't wrapped with the correct environment
--    # so misses GIR files when started. By re-pointing from the gjs
--    # entry point to the wrapped binary we get back to a wrapped
--    # binary.
--    substituteInPlace "data/org.gnome.Maps.service.in" \
--      --replace-fail "Exec=@pkgdatadir@/@app-id@" \
--                     "Exec=$out/bin/gnome-maps"
--  '';
--
-   preCheck = ''
-     # “time.js” included by “timeTest” and “translationsTest” depends on “org.gnome.desktop.interface” schema.
-     export XDG_DATA_DIRS="${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:$XDG_DATA_DIRS"
+     extraPatches = [

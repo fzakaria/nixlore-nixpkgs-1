@@ -1,15 +1,46 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_042/100]_[Backport_release-24.05]_mozillavpn:_2.23.1_?= =?utf-8?q?=E2=86=92_2.24.0_(#345105)?=
-Date: Mon, 14 Oct 2024 18:06:44 +0000
-Message-ID: <348590.patch.c8257f4524ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] ungoogled-chromium: 129.0.6668.70-1 -> 129.0.6668.89-1
+Date: Mon, 14 Oct 2024 18:06:45 +0000
+Message-ID: <348590.patch.a880c59a31c6@nixpkgs.nixlore.dev>
 In-Reply-To: <348590@nixpkgs.nixlore.dev>
 References: <348590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348590/commits/c8257f4524ee5863ee3421508e8b9ed500decf48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348590/commits/a880c59a31c6a86c49d381111c191d2e9d5f9e38
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c8257f4524ee5863ee3421508e8b9ed500decf48 is a merge and has no patch of its own.]
+https://chromereleases.googleblog.com/2024/10/stable-channel-update-for-desktop.html
+
+This update includes 4 security fixes.
+
+CVEs:
+CVE-2024-7025 CVE-2024-9369 CVE-2024-9370
+
+(cherry picked from commit c194fbfa01b63f02585cea0c6ebb8bc6833e772f)
+---
+ .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 0582866e48b1..4c2ee8a3c357 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -27,11 +27,11 @@
+         version = "2024-08-19";
+       };
+       ungoogled-patches = {
+-        hash = "sha256-LKtkNFb0y1v+p6hInulR7CrRO5pPk5J5Jd4nlAwZRwI=";
+-        rev = "129.0.6668.70-1";
++        hash = "sha256-fKMa/TxQRzteLIYMy+gn5fDvxLyrqtSwXHWxle0bhsE=";
++        rev = "129.0.6668.89-1";
+       };
+     };
+-    hash = "sha256-L9h9jbwEMcUi/cu7FP2O/6wD0Br/3SzWCazu7m9ua+o=";
+-    version = "129.0.6668.70";
++    hash = "sha256-+n9LjRLFvVB/pYkSrRCxln/Xn2paFyoY+mJGD73NtII=";
++    version = "129.0.6668.89";
+   };
+ }

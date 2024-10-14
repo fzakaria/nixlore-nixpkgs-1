@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riscv-pk: 1.0.0 -> unstable-2024-10-09
-Date: Mon, 14 Oct 2024 12:37:59 +0000
-Message-ID: <348486.merged.1728909479@nixpkgs.nixlore.dev>
-In-Reply-To: <348486@nixpkgs.nixlore.dev>
-References: <348486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux-sessionizer: 0.4.2 -> 0.4.3
+Date: Mon, 14 Oct 2024 12:39:19 +0000
+Message-ID: <348463.r2366508533@nixpkgs.nixlore.dev>
+In-Reply-To: <348463@nixpkgs.nixlore.dev>
+References: <348463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348463#pullrequestreview-2366508533
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0075cbbb5885e39d91a363377b5075dce905a944.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,17 +1,249 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-upgrade.service and nixos-rebuild-switch-configuration.service (system.autoUpgrade) hang and do not exit
-Date: Mon, 14 Oct 2024 10:33:21 +0000
-Message-ID: <347315.c2410774168@nixpkgs.nixlore.dev>
-In-Reply-To: <347315@nixpkgs.nixlore.dev>
-References: <347315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.xarray: 2024.07.0 -> 2024.09.0
+Date: Mon, 14 Oct 2024 11:06:13 +0000
+Message-ID: <347355.c2410880308@nixpkgs.nixlore.dev>
+In-Reply-To: <347355@nixpkgs.nixlore.dev>
+References: <347355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347315#issuecomment-2410774168
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347355#issuecomment-2410880308
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that often "hanging" can often also just be waiting for a `Type=oneshot` unit being restarted.  If you are restarting a cron job that takes a few minutes to finish; nixos-rebuild switch will take a few minutes to finish.  Systemd waits synchronously for `Type=oneshot,dbus,notify,notify-reload,forking` units. 
+## `nixpkgs-review` result
 
-I've often seen people complain it's hanging only for there to be an active job in `systemctl list-jobs`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 347355`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+
+  :x: 18 packages failed to build:
+
+- python311Packages.cartopy
+- python311Packages.cartopy.dist
+- python311Packages.dask-ml
+- python311Packages.dask-ml.dist
+- python311Packages.labelbox
+- python311Packages.labelbox.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python312Packages.cartopy
+- python312Packages.cartopy.dist
+- python312Packages.dask-ml
+- python312Packages.dask-ml.dist
+- python312Packages.labelbox
+- python312Packages.labelbox.dist
+- python312Packages.opensfm
+- python312Packages.opensfm.dist
+- python312Packages.wrf-python
+- python312Packages.wrf-python.dist
+
+  :white_check_mark: 196 packages built:
+
+- mapproxy
+- mapproxy.dist
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.basemap
+- python311Packages.basemap.dist
+- python311Packages.bqplot
+- python311Packages.bqplot.dist
+- python311Packages.bqscales
+- python311Packages.bqscales.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.cf-xarray
+- python311Packages.cf-xarray.dist
+- python311Packages.cmdstanpy
+- python311Packages.cmdstanpy.dist
+- python311Packages.corner
+- python311Packages.corner.dist
+- python311Packages.dask-expr
+- python311Packages.dask-expr.dist
+- python311Packages.datashader
+- python311Packages.datashader.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.geodatasets
+- python311Packages.geodatasets.dist
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.geoparquet
+- python311Packages.geoparquet.dist
+- python311Packages.inequality
+- python311Packages.inequality.dist
+- python311Packages.ipydatawidgets
+- python311Packages.ipydatawidgets.dist
+- python311Packages.ipytablewidgets
+- python311Packages.ipytablewidgets.dist
+- python311Packages.layoutparser
+- python311Packages.layoutparser.dist
+- python311Packages.libpysal
+- python311Packages.libpysal.dist
+- python311Packages.mapclassify
+- python311Packages.mapclassify.dist
+- python311Packages.momepy
+- python311Packages.momepy.dist
+- python311Packages.morecantile
+- python311Packages.morecantile.dist
+- python311Packages.multiscale-spatial-image
+- python311Packages.multiscale-spatial-image.dist
+- python311Packages.opensfm
+- python311Packages.opensfm.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.osmpythontools
+- python311Packages.osmpythontools.dist
+- python311Packages.owslib
+- python311Packages.owslib.dist
+- python311Packages.pandantic
+- python311Packages.pandantic.dist
+- python311Packages.pandas-stubs
+- python311Packages.pandas-stubs.dist
+- python311Packages.pdfplumber
+- python311Packages.pdfplumber.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.prophet
+- python311Packages.prophet.dist
+- python311Packages.pygmt
+- python311Packages.pygmt.dist
+- python311Packages.pyproj
+- python311Packages.pyproj.dist
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes.dist
+- python311Packages.rio-tiler
+- python311Packages.rio-tiler.dist
+- python311Packages.rioxarray
+- python311Packages.rioxarray.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.spatial-image
+- python311Packages.spatial-image.dist
+- python311Packages.streamz
+- python311Packages.streamz.dist
+- python311Packages.traittypes
+- python311Packages.traittypes.dist
+- python311Packages.vega
+- python311Packages.vega.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist
+- python311Packages.wrf-python
+- python311Packages.wrf-python.dist
+- python311Packages.xarray
+- python311Packages.xarray-dataclasses
+- python311Packages.xarray-dataclasses.dist
+- python311Packages.xarray-datatree
+- python311Packages.xarray-datatree.dist
+- python311Packages.xarray-einstats
+- python311Packages.xarray-einstats.dist
+- python311Packages.xarray.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.basemap
+- python312Packages.basemap.dist
+- python312Packages.bqplot
+- python312Packages.bqplot.dist
+- python312Packages.bqscales
+- python312Packages.bqscales.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.cf-xarray
+- python312Packages.cf-xarray.dist
+- python312Packages.cmdstanpy
+- python312Packages.cmdstanpy.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dask-expr
+- python312Packages.dask-expr.dist
+- python312Packages.folium
+- python312Packages.folium.dist
+- python312Packages.geodatasets
+- python312Packages.geodatasets.dist
+- python312Packages.geopandas
+- python312Packages.geopandas.dist
+- python312Packages.geoparquet
+- python312Packages.geoparquet.dist
+- python312Packages.inequality
+- python312Packages.inequality.dist
+- python312Packages.ipydatawidgets
+- python312Packages.ipydatawidgets.dist
+- python312Packages.ipytablewidgets
+- python312Packages.ipytablewidgets.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.libpysal
+- python312Packages.libpysal.dist
+- python312Packages.mapclassify
+- python312Packages.mapclassify.dist
+- python312Packages.momepy
+- python312Packages.momepy.dist
+- python312Packages.morecantile
+- python312Packages.morecantile.dist
+- python312Packages.multiscale-spatial-image
+- python312Packages.multiscale-spatial-image.dist
+- python312Packages.osmnx
+- python312Packages.osmnx.dist
+- python312Packages.osmpythontools
+- python312Packages.osmpythontools.dist
+- python312Packages.owslib
+- python312Packages.owslib.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+- python312Packages.prophet
+- python312Packages.prophet.dist
+- python312Packages.pygmt
+- python312Packages.pygmt.dist
+- python312Packages.pyproj
+- python312Packages.pyproj.dist
+- python312Packages.qcodes
+- python312Packages.qcodes-contrib-drivers
+- python312Packages.qcodes-contrib-drivers.dist
+- python312Packages.qcodes.dist
+- python312Packages.rio-tiler
+- python312Packages.rio-tiler.dist
+- python312Packages.rioxarray
+- python312Packages.rioxarray.dist
+- python312Packages.spatial-image
+- python312Packages.spatial-image.dist
+- python312Packages.streamz
+- python312Packages.streamz.dist
+- python312Packages.traittypes
+- python312Packages.traittypes.dist
+- python312Packages.vega
+- python312Packages.vega.dist
+- python312Packages.wktutils
+- python312Packages.wktutils.dist
+- python312Packages.xarray
+- python312Packages.xarray-dataclasses
+- python312Packages.xarray-dataclasses.dist
+- python312Packages.xarray-datatree
+- python312Packages.xarray-datatree.dist
+- python312Packages.xarray-einstats
+- python312Packages.xarray-einstats.dist
+- python312Packages.xarray.dist
+- qgis
+- qgis-ltr
+- tocpdf
+- tocpdf.dist

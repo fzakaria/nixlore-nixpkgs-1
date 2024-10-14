@@ -1,29 +1,35 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/niri: init module
-Date: Mon, 14 Oct 2024 22:05:53 +0000
-Message-ID: <348193.rc1800180704@nixpkgs.nixlore.dev>
-In-Reply-To: <348193.rc1798418475@nixpkgs.nixlore.dev>
-References: <348193@nixpkgs.nixlore.dev> <348193.rc1798418475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.blink-cmp: init at 0.3.1
+Date: Mon, 14 Oct 2024 22:07:59 +0000
+Message-ID: <348105.c2412417128@nixpkgs.nixlore.dev>
+In-Reply-To: <348105@nixpkgs.nixlore.dev>
+References: <348105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348193#discussion_r1800180704
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348105#issuecomment-2412417128
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/niri.nix b/nixos/modules/programs/wayland/niri.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +          # Recommended by upstream
-> +          # https://github.com/YaLTeR/niri/wiki/Important-Software#portals
-> +          gnome.gnome-keyring.enable = lib.mkDefault true;
-> +        };
-> +
-> +        systemd = {
-> +          packages = [ cfg.package ];
+> Hey @gepbird I updated slightly my PR. I cannot use cargoHash as in your suggested example because this plugin requires some git dependencies.
 
-> User units from packages in `systemd.packages` do get included, see [here](https://github.com/NixOS/nixpkgs/blob/ae891b2c0934b8b0b75a31798b29001ad5af529d/nixos/modules/system/boot/systemd/user.nix#L176) and [here](https://github.com/NixOS/nixpkgs/blob/ae891b2c0934b8b0b75a31798b29001ad5af529d/nixos/lib/systemd-lib.nix#L300).
+You're absolutely right, according to [nixpkgs rust documentation](https://github.com/nixos/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md?plain=1#L66-L69), if we have git dependencies we can't have a single `cargoHash` and need to give a full `cargoLock`. In this case we need to vendor the lock file, you can check out [avente-nvim](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/editors/vim/plugins/avante-nvim) for reference.
 
-Those links are related to `systemd.user.units` and not `systemd.packages` though?
+> Anyhow, now when I run `nix-build -A vimPlugins.blink-cmp` I get this error and I'm a bit stuck with it:
+> 
+> ```nix
+> while evaluating attribute 'postInstall' of derivation 'vimplugin-blink-cmp-2024-10-11'
+> 
+>  at /home/balssh/Projects/nixpkgs/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix:28:16:
+> 
+>    27|         __structuredAttrs = true;
+>    28|         inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+>      |                ^
+>    29|
+> 
+> error: attribute 'name' missing
+> ```
+> 
+
+The error message doesn't really help here. I noticed before this error appeared (in https://github.com/NixOS/nixpkgs/commit/8fc1d9261c03fc3645b1232843f7149be2aafa56#diff-f1dfa85814fd1fb6e8b26a9c4b4f28585ba1020401c12600e17e781a931daadbR213), there was an `inherit src version;` line in `blink-fuzzy-lib`. Adding that back gets rid of the error, I assume you accidentally deleted it

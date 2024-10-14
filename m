@@ -1,111 +1,44 @@
-From: "Sarah Brofeldt" <sarah@qtr.dk>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] gitlab: 17.2.8 -> 17.2.9
-Date: Mon, 14 Oct 2024 14:00:27 +0000
-Message-ID: <348537.patch.431a2181d1cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] netdata: 1.47.3 -> 1.47.4
+Date: Mon, 14 Oct 2024 14:00:28 +0000
+Message-ID: <348537.patch.496972623ba0@nixpkgs.nixlore.dev>
 In-Reply-To: <348537@nixpkgs.nixlore.dev>
 References: <348537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/431a2181d1cf8207bf4225ddf3093faaaa50e69e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/496972623ba0781fd62bbb4a6f125eaf17c45f30
 X-GitHub-Login: yuanwang-wf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-9164
-Fixes CVE-2024-8970
-Fixes CVE-2024-8977
-Fixes CVE-2024-9631
-Fixes CVE-2024-6530
-Fixes CVE-2024-9623
-Fixes CVE-2024-5005
-Fixes CVE-2024-9596
 ---
- .../applications/version-management/gitlab/data.json | 12 ++++++------
- .../version-management/gitlab/gitaly/default.nix     |  4 ++--
- .../gitlab/gitlab-pages/default.nix                  |  4 ++--
- .../gitlab/gitlab-workhorse/default.nix              |  2 +-
- 4 files changed, 11 insertions(+), 11 deletions(-)
+ pkgs/tools/system/netdata/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index 9b4b7f2ae019..033870a4e421 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,15 +1,15 @@
- {
--  "version": "17.2.8",
--  "repo_hash": "172ba8vlaqphyhi6d5r9j3km7krxcis81dzlr5xch4i0apd0yyag",
-+  "version": "17.2.9",
-+  "repo_hash": "060d5rzbcnhr1fsvbaiirgjm5rjr5c5r6yi601lxvksffyn5hmxw",
-   "yarn_hash": "10y540bxwaz355p9r4q34199aibadrd5p4d9ck2y3n6735k0hm74",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
--  "rev": "v17.2.8-ee",
-+  "rev": "v17.2.9-ee",
-   "passthru": {
--    "GITALY_SERVER_VERSION": "17.2.8",
--    "GITLAB_PAGES_VERSION": "17.2.8",
-+    "GITALY_SERVER_VERSION": "17.2.9",
-+    "GITLAB_PAGES_VERSION": "17.2.9",
-     "GITLAB_SHELL_VERSION": "14.37.0",
-     "GITLAB_ELASTICSEARCH_INDEXER_VERSION": "5.2.0",
--    "GITLAB_WORKHORSE_VERSION": "17.2.8"
-+    "GITLAB_WORKHORSE_VERSION": "17.2.9"
-   }
- }
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index 3fe22d7050f0..45f5914852db 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -6,7 +6,7 @@
- }:
+diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+index 203531d0ef64..c8a729a5afe4 100644
+--- a/pkgs/tools/system/netdata/default.nix
++++ b/pkgs/tools/system/netdata/default.nix
+@@ -53,7 +53,7 @@ let
+   stdenv' = if stdenv.hostPlatform.isDarwin then overrideSDK stdenv "11.0" else stdenv;
+ in
+ stdenv'.mkDerivation (finalAttrs: {
+-  version = "1.47.3";
++  version = "1.47.4";
+   pname = "netdata";
  
- let
--  version = "17.2.8";
-+  version = "17.2.9";
-   package_version = "v${lib.versions.major version}";
-   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
+   src = fetchFromGitHub {
+@@ -62,10 +62,10 @@ stdenv'.mkDerivation (finalAttrs: {
+     rev = "v${finalAttrs.version}";
+     hash =
+       if withCloudUi then
+-        "sha256-rua4wDkTEQbH5fS6gVDF0y3QsQ+eG8Eki4JFxmiRN5k="
++        "sha256-PCaY6J3X4zUUJ8kRCGmLLbk2Pkp5CnH3rxOaoAdsKG4="
+       # we delete the v2 GUI after fetching
+       else
+-        "sha256-IR54OgYiOAmDgysm+3MLeMkxyNWkJe3BLKL9gaFHdvo=";
++        "sha256-W4g/ns+XfBSf6iACIW+6lfzZJLMktTfe5/n3egL27XE=";
+     fetchSubmodules = true;
  
-@@ -20,7 +20,7 @@ let
-       owner = "gitlab-org";
-       repo = "gitaly";
-       rev = "v${version}";
--      hash = "sha256-3LaBETnwWmiIi7r68NB8LeJ7fo6oP28fS3TbU5JanOE=";
-+      hash = "sha256-UgNQtM3NdAUJVP+vvTHtZWSjCmVzsHlEtXQroxKorIY=";
-     };
- 
-     vendorHash = "sha256-FqnGVRldhevJgBBvJcvGXzRaYWqSHzZiXIQmCNzJv+4=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-index e30dcebfd697..7fb674689237 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "gitlab-pages";
--  version = "17.2.8";
-+  version = "17.2.9";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-pages";
-     rev = "v${version}";
--    hash = "sha256-NaLRCLmgDI4ArJyntkmYICVEpwZtAU6XVTmXAh4kOSc=";
-+    hash = "sha256-ggfPZ/PMjgfRzzPZdVCVydd/4mdCfh2xh7QWGjp5U/0=";
-   };
- 
-   vendorHash = "sha256-yNHeM8MExcLwv2Ga4vtBmPFBt/Rj7Gd4QQYDlnAIo+c=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index ef6709b94540..235ddbf54aed 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -5,7 +5,7 @@ in
- buildGoModule rec {
-   pname = "gitlab-workhorse";
- 
--  version = "17.2.8";
-+  version = "17.2.9";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitLab {
+     # Remove v2 dashboard distributed under NCUL1. Make sure an empty

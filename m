@@ -1,15 +1,21 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mjmap: init at 0.1.0-unstable-2023-11-13
-Date: Mon, 14 Oct 2024 08:39:40 +0000
-Message-ID: <346977.merged.1728895180@nixpkgs.nixlore.dev>
-In-Reply-To: <346977@nixpkgs.nixlore.dev>
-References: <346977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pynitrokey: 0.4.50 -> 0.6.0
+Date: Mon, 14 Oct 2024 08:51:45 +0000
+Message-ID: <346709.c2410489864@nixpkgs.nixlore.dev>
+In-Reply-To: <346709@nixpkgs.nixlore.dev>
+References: <346709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346977
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346709#issuecomment-2410489864
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afec31f83564d8b9efd04e498ee0b756c5bc1f2f.
+Result of `nixpkgs-review pr 346709` at f4534b69 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  :white_check_mark: 3 packages built:
+
+- nitrokey-fido2-firmware
+- pynitrokey (python312Packages.pynitrokey)
+- python311Packages.pynitrokey

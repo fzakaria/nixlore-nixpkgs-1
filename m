@@ -1,22 +1,26 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maintainers/team-list: establish the Darwin team
-Date: Mon, 14 Oct 2024 02:10:17 +0000
-Message-ID: <348183.rc1798672226@nixpkgs.nixlore.dev>
-In-Reply-To: <348183.rc1797975892@nixpkgs.nixlore.dev>
-References: <348183@nixpkgs.nixlore.dev> <348183.rc1797975892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glamoroustoolkit: 1.1.2 -> 1.1.4
+Date: Mon, 14 Oct 2024 03:20:23 +0000
+Message-ID: <348089.c2409867692@nixpkgs.nixlore.dev>
+In-Reply-To: <348089@nixpkgs.nixlore.dev>
+References: <348089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348183#discussion_r1798672226
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348089#issuecomment-2409867692
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -197,9 +197,10 @@ with lib.maintainers;
->      members = [
->        reckenrode
->        toonn
-> +      emily
+## `nixpkgs-review` result
 
-Fixed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 348089`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- glamoroustoolkit

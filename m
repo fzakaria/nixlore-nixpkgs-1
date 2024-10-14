@@ -1,89 +1,105 @@
-From: "Konrad Malik" <konrad.malik@gmail.com>
+From: "Robin Mattheussen" <me@romatthe.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] mise: fix shell completion
-Date: Mon, 14 Oct 2024 14:00:16 +0000
-Message-ID: <348537.patch.ed866bafca65@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] exult: 1.8 -> 1.10.1
+Date: Mon, 14 Oct 2024 14:00:17 +0000
+Message-ID: <348537.patch.bae315790a56@nixpkgs.nixlore.dev>
 In-Reply-To: <348537@nixpkgs.nixlore.dev>
 References: <348537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/ed866bafca650f43229c05d2a0cb9506120d46e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/bae315790a56584f108d6dad6f9e140d387528cb
 X-GitHub-Login: yuanwang-wf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace 'usage' cmd in completion files with nix store path
 ---
- pkgs/tools/misc/mise/default.nix | 48 +++++++++++++++++++++-----------
- 1 file changed, 31 insertions(+), 17 deletions(-)
+ pkgs/games/exult/default.nix    | 24 +++++++++++++++++++-----
+ pkgs/top-level/all-packages.nix |  4 +++-
+ 2 files changed, 22 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/misc/mise/default.nix b/pkgs/tools/misc/mise/default.nix
-index ace598e053b7..6964083e631c 100644
---- a/pkgs/tools/misc/mise/default.nix
-+++ b/pkgs/tools/misc/mise/default.nix
-@@ -1,18 +1,20 @@
--{ lib
--, nix-update-script
--, rustPlatform
--, fetchFromGitHub
--, installShellFiles
--, stdenv
--, coreutils
--, bash
--, pkg-config
--, openssl
--, direnv
--, Security
--, SystemConfiguration
--, mise
--, testers
-+{
-+  lib,
-+  nix-update-script,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  stdenv,
-+  coreutils,
-+  bash,
-+  pkg-config,
-+  openssl,
-+  direnv,
-+  Security,
-+  SystemConfiguration,
-+  usage,
-+  mise,
-+  testers,
+diff --git a/pkgs/games/exult/default.nix b/pkgs/games/exult/default.nix
+index ab09e4efed40..cc32d13617dc 100644
+--- a/pkgs/games/exult/default.nix
++++ b/pkgs/games/exult/default.nix
+@@ -3,6 +3,8 @@
+ , fetchFromGitHub
+ , SDL2
+ , autoconf
++, autoconf-archive
++, autoreconfHook
+ , automake
+ , libogg
+ , libtool
+@@ -10,21 +12,31 @@
+ , pkg-config
+ , zlib
+ , enableTools ? false
++# Darwin-specific
++, AudioUnit
  }:
  
- rustPlatform.buildRustPackage rec {
-@@ -34,8 +36,16 @@ rustPlatform.buildRustPackage rec {
+ stdenv.mkDerivation rec {
+   pname = "exult";
+-  version = "1.8";
++  version = "1.10.1";
  
-   cargoHash = "sha256-jGqaGbue+AEK0YjhHMlm84XBgA20p8Um03TjctjXVz0=";
+   src = fetchFromGitHub {
+     owner = "exult";
+     repo = "exult";
+     rev = "v${version}";
+-    hash = "sha256-Y7FpgiGuqR4ZG/PNSfLcNcRWeeC7GebUTighXsCfy+E=";
++    hash = "sha256-NlvtYtmJNYhOC1BtIxIij3NEQHWAGOeD4XgRq7evjzE=";
+   };
  
--  nativeBuildInputs = [ installShellFiles pkg-config ];
--  buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security SystemConfiguration ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    pkg-config
-+  ];
-+  buildInputs =
-+    [ openssl ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      Security
-+      SystemConfiguration
-+    ];
- 
-   postPatch = ''
-     patchShebangs --build \
-@@ -70,6 +80,10 @@ rustPlatform.buildRustPackage rec {
-   postInstall = ''
-     installManPage ./man/man1/mise.1
- 
-+    substituteInPlace ./completions/{mise.bash,mise.fish,_mise}  \
-+      --replace-fail '-v usage' '-v ${usage}/bin/usage' \
-+      --replace-fail 'usage complete-word' '${usage}/bin/usage complete-word'
++  # We can't use just DESTDIR because with it we'll have /nix/store/...-exult-1.10.1/nix/store/...-exult-1.10.1/bin
++  postPatch = ''
++    substituteInPlace macosx/macosx.am \
++      --replace-fail DESTDIR NIX_DESTDIR
++  '';
 +
-     installShellCompletion \
-       --bash ./completions/mise.bash \
-       --fish ./completions/mise.fish \
+   nativeBuildInputs = [
+     autoconf
++    autoconf-archive
++    autoreconfHook
+     automake
+     libtool
+     pkg-config
+@@ -35,12 +47,13 @@ stdenv.mkDerivation rec {
+     libogg
+     libvorbis
+     zlib
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    AudioUnit
+   ];
+ 
+-  preConfigure = ''
+-    ./autogen.sh
+-  '';
++  enableParallelBuilding = true;
+ 
++  makeFlags = [ "NIX_DESTDIR=$(out)" ]; # see postPatch
+   configureFlags = lib.optional (!enableTools) "--disable-tools";
+ 
+   meta = with lib; {
+@@ -58,5 +71,6 @@ stdenv.mkDerivation rec {
+     homepage = "http://exult.info";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ azahi ];
++    mainProgram = "exult";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2a9e5eb64e4c..4f35c0caa0d3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34617,7 +34617,9 @@ with pkgs;
+ 
+   extremetuxracer = callPackage ../games/extremetuxracer { };
+ 
+-  exult = callPackage ../games/exult { };
++  exult = callPackage ../games/exult {
++    inherit (darwin.apple_sdk.frameworks) AudioUnit;
++  };
+ 
+   fallout-ce = callPackage ../games/fallout-ce/fallout-ce.nix { };
+   fallout2-ce = callPackage ../games/fallout-ce/fallout2-ce.nix { };

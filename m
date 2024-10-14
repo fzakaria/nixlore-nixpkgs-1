@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] rdma-core: 52.0 -> 52.1
-Date: Mon, 14 Oct 2024 09:28:38 +0000
-Message-ID: <347982.merged.1728898118@nixpkgs.nixlore.dev>
-In-Reply-To: <347982@nixpkgs.nixlore.dev>
-References: <347982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlab: 5.19.0 -> 5.20.0
+Date: Mon, 14 Oct 2024 09:31:44 +0000
+Message-ID: <347995.c2410584606@nixpkgs.nixlore.dev>
+In-Reply-To: <347995@nixpkgs.nixlore.dev>
+References: <347995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347982
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347995#issuecomment-2410584606
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as f5aad11b73735fd5d7c35f6ca342854f8f5a6ae5.
+> Upstream issue fixed locally :) - tested on nix-community aarch64-linux. Should be good to go when CI is green.
+
+I was wrong.. I tested it on x86_64-linux build box (no aarch64-linux build box is available yet :/). So let's wait for ofborg:
+
+@ofborg build texlab

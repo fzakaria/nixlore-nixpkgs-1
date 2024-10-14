@@ -1,15 +1,21 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: steam(?)
-Date: Mon, 14 Oct 2024 21:00:37 +0000
-Message-ID: <348369.c2412336930@nixpkgs.nixlore.dev>
-In-Reply-To: <348369@nixpkgs.nixlore.dev>
-References: <348369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] inkscape: 1.3.2 -> 1.4
+Date: Mon, 14 Oct 2024 21:06:20 +0000
+Message-ID: <348253.c2412344684@nixpkgs.nixlore.dev>
+In-Reply-To: <348253@nixpkgs.nixlore.dev>
+References: <348253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348369#issuecomment-2412336930
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348253#issuecomment-2412344684
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos-hardware is a repo of set of modules designed for specific hardwares. The modules themselves may import `pixmap` in your `hardware.graphics`, even if you explicitly did not do so in your configuration. Either way, this should be fixed when the channels are updated.
+I think the build on macOS is broken just because clang there is ancient:
+> The CXX compiler identification is Clang 13.0.1
+
+Maybe you can fix this by pulling new Clang stdenv explicitly, with `clang18Stdenv`.
+Why the hell it is so old there I don't know, it should be Clang 16 by default.
+
+Does it happen on real hardware also, it isn't broken only in CI right? Because for me it shows Clang 16 during eval at least (with `system = "x86_64-darwin"` set).

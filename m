@@ -1,27 +1,17 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/coturn: set up sandboxing
-Date: Mon, 14 Oct 2024 15:53:38 +0000
-Message-ID: <348396.rc1799754397@nixpkgs.nixlore.dev>
-In-Reply-To: <348396.patch.72dd22a02df8@nixpkgs.nixlore.dev>
-References: <348396@nixpkgs.nixlore.dev> <348396.patch.72dd22a02df8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakapi: 2.12.0 -> 2.12.1
+Date: Mon, 14 Oct 2024 15:54:18 +0000
+Message-ID: <348376.r2367060150@nixpkgs.nixlore.dev>
+In-Reply-To: <348376@nixpkgs.nixlore.dev>
+References: <348376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348396#discussion_r1799754397
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348376#pullrequestreview-2367060150
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/coturn.nix b/nixos/modules/services/networking/coturn.nix
-> @@ -341,25 +341,66 @@ in {
-> [...]
-> +            "AF_NETLINK"
-> +            "AF_UNSPEC"
-> +          ];
-> +          RestrictNamespaces = true;
-> +          RestrictRealtime = true;
-> +          RestrictSUIDSGID = true;
-> +          SystemCallArchitectures = "native";
-> +          SystemCallFilter = [
+Approved.
 
-`systemd-analyze` also (used to?) flag `@mount` and `@resources`, I think those can be excluded as well here.
+Reviewed-by: t4ccer <t4ccer@users.noreply.github.com>

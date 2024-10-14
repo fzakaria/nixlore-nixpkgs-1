@@ -1,21 +1,27 @@
-From: "kanashimia" <kanashimia@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] inkscape: 1.3.2 -> 1.4
+Subject: Re: [PATCH 0/3] dotultimate: init at 2025.2.4
 Date: Mon, 14 Oct 2024 21:06:20 +0000
-Message-ID: <348253.c2412344684@nixpkgs.nixlore.dev>
-In-Reply-To: <348253@nixpkgs.nixlore.dev>
-References: <348253@nixpkgs.nixlore.dev>
+Message-ID: <348402.rc1800137399@nixpkgs.nixlore.dev>
+In-Reply-To: <348402.rc1798936698@nixpkgs.nixlore.dev>
+References: <348402@nixpkgs.nixlore.dev> <348402.rc1798936698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348253#issuecomment-2412344684
-X-GitHub-Login: kanashimia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348402#discussion_r1800137399
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the build on macOS is broken just because clang there is ancient:
-> The CXX compiler identification is Clang 13.0.1
+> diff --git a/pkgs/development/tools/misc/dotultimate/default.nix b/pkgs/development/tools/misc/dotultimate/default.nix
+> @@ -0,0 +1,241 @@
+> [...]
+> +          local jetbrains_platform="$2"
+> +
+> +          local download=$(jq -r ".downloads[\"$jetbrains_platform\"]" <<< "$latest_release")
+> +          local download_url=$(jq -r '.link' <<< "$download")
+> +          local download_sha256=$(curl -s "$(jq -r ".checksumLink" <<< "$download")" | cut -d ' ' -f1)
+> +
+> +          update-source-version "$UPDATE_NIX_ATTR_PATH" "$version" "$download_sha256" "$download_url" \
+> +            --system="$system" --ignore-same-version
 
-Maybe you can fix this by pulling new Clang stdenv explicitly, with `clang18Stdenv`.
-Why the hell it is so old there I don't know, it should be Clang 16 by default.
-
-Does it happen on real hardware also, it isn't broken only in CI right? Because for me it shows Clang 16 during eval at least (with `system = "x86_64-darwin"` set).
+Hmm, might be the case that it works when a hash is specified, since that likely only needs eval. When hash is not provided, Nix will need to build the source derivation so that will fail without compatible builders.

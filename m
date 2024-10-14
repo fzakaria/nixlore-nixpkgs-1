@@ -1,15 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastjet-contrib: 1.053 -> 1.055
-Date: Mon, 14 Oct 2024 04:01:48 +0000
-Message-ID: <348372.merged.1728878508@nixpkgs.nixlore.dev>
-In-Reply-To: <348372@nixpkgs.nixlore.dev>
-References: <348372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xh: 0.22.2 -> 0.23.0
+Date: Mon, 14 Oct 2024 04:06:56 +0000
+Message-ID: <348400.c2409903163@nixpkgs.nixlore.dev>
+In-Reply-To: <348400@nixpkgs.nixlore.dev>
+References: <348400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348372
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348400#issuecomment-2409903163
+X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 383c4d132c704530af0daa2d57cc7ee670c898c6.
+LGTM.
+
+@aaronjheng can you please remove me from maintainers? I haven't used `xh` in a long while and that should be reflected in nixpkgs.
+
+If you wouldn't mind, please also add yourself in my place.

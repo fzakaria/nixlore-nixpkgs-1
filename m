@@ -1,30 +1,49 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] emacsPackages.psgml: add upstream bug link
-Date: Mon, 14 Oct 2024 13:59:31 +0000
-Message-ID: <348537.patch.9cce40a91b08@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] emacsPackages.chronometrist-key-values: override when only needed
+Date: Mon, 14 Oct 2024 13:59:32 +0000
+Message-ID: <348537.patch.5197f37795b7@nixpkgs.nixlore.dev>
 In-Reply-To: <348537@nixpkgs.nixlore.dev>
 References: <348537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/9cce40a91b085e68b77630ad401310095a2a3185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/5197f37795b7bb7feb088b8b7824e91e7efc0bbb
 X-GitHub-Login: yuanwang-wf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs/elisp-packages/elpa-common-overrides.nix       | 1 +
- 1 file changed, 1 insertion(+)
+ .../emacs/elisp-packages/melpa-packages.nix   | 20 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix
-index 84924fe42e5a..fc77ac423b0e 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix
-@@ -217,6 +217,7 @@ in
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index ed745d5708a8..06d8d086ef80 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -853,13 +853,19 @@ let
+         # one optional dependency spark is removed in https://github.com/melpa/melpa/pull/9151
+         chronometrist = ignoreCompilationError super.chronometrist;
  
-   preview-tailor = mkHome super.preview-tailor;
+-        # https://github.com/melpa/melpa/pull/9184
+-        chronometrist-key-values = super.chronometrist-key-values.overrideAttrs (old: {
+-          recipe = ''
+-            (chronometrist-key-values :fetcher git :url ""
+-             :files (:defaults "elisp/chronometrist-key-values.*"))
+-          '';
+-        });
++        chronometrist-key-values = super.chronometrist-key-values.overrideAttrs (
++          finalAttrs: previousAttrs: {
++            # https://github.com/melpa/melpa/pull/9184
++            recipe =
++              if lib.versionOlder finalAttrs.version "20241006.1831" then
++                ''
++                  (chronometrist-key-values :fetcher git :url ""
++                   :files (:defaults "elisp/chronometrist-key-values.*"))
++                ''
++              else
++                previousAttrs.recipe;
++          }
++        );
  
-+  # https://debbugs.gnu.org/cgi/bugreport.cgi?bug=73325
-   psgml = ignoreCompilationError super.psgml; # elisp error
- 
-   # native-ice https://github.com/mattiase/relint/issues/15
+         clingo-mode = super.clingo-mode.overrideAttrs (
+           finalAttrs: previousAttrs: {

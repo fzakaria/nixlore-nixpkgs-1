@@ -1,43 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] vaultwarden: 1.32.0 -> 1.32.1
-Date: Mon, 14 Oct 2024 18:07:06 +0000
-Message-ID: <348590.patch.12bbc612e8e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] tailscale: 1.66.4 -> 1.68.0
+Date: Mon, 14 Oct 2024 18:07:07 +0000
+Message-ID: <348590.patch.f57d9d540580@nixpkgs.nixlore.dev>
 In-Reply-To: <348590@nixpkgs.nixlore.dev>
 References: <348590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348590/commits/12bbc612e8e5332582c71d1282ae3ed49555eb1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348590/commits/f57d9d54058059b3f81a45b7af1ed1d5708b35b1
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ca74c4a6f52498bd17c6240f582f9768474470b2)
+(cherry picked from commit f9c317b8a5b941e5ffdd68cb45608c9a8e6e5adf)
 ---
- pkgs/tools/security/vaultwarden/default.nix | 6 +++---
+ pkgs/servers/tailscale/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/vaultwarden/default.nix b/pkgs/tools/security/vaultwarden/default.nix
-index 0487f82e1876..424e784c48b5 100644
---- a/pkgs/tools/security/vaultwarden/default.nix
-+++ b/pkgs/tools/security/vaultwarden/default.nix
-@@ -9,16 +9,16 @@ in
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index 216add099af5..81f270ebd9c6 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -13,7 +13,7 @@
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "vaultwarden";
--  version = "1.32.0";
-+  version = "1.32.1";
- 
-   src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = "vaultwarden";
-     rev = version;
--    hash = "sha256-y8+hkvUKj0leJJ5w72HOVDSOtKW6y2Y44VfOZSetn4M=";
-+    hash = "sha256-bjLa3/B+H49BHXU9xYAtoSsaJBtDJIm6+coGEplzxdM=";
+ let
+-  version = "1.66.4";
++  version = "1.68.0";
+ in
+ buildGoModule {
+   pname = "tailscale";
+@@ -23,7 +23,7 @@ buildGoModule {
+     owner = "tailscale";
+     repo = "tailscale";
+     rev = "v${version}";
+-    hash = "sha256-ETBca3qKO2iS30teIF5sr/oyJdRSKFqLFVO3+mmm7bo=";
++    hash = "sha256-GTl5RCwIoDuzbaigy0/++xaPPEMLRDbBi/z82xCDOZY=";
    };
  
--  cargoHash = "sha256-1Z0ba1FhxQ5qVpofi0XD1MYz02QCvdXGeuViW3lU6JQ=";
-+  cargoHash = "sha256-3JfdgGHhj2Fva9BB5vNYDX1eHk2EZl/7f6AeLRqkaGQ=";
+   patches = [
+@@ -35,7 +35,7 @@ buildGoModule {
+     })
+   ];
  
-   # used for "Server Installed" version in admin panel
-   env.VW_VERSION = version;
+-  vendorHash = "sha256-Hd77xy8stw0Y6sfk3/ItqRIbM/349M/4uf0iNy1xJGw=";
++  vendorHash = "sha256-SUjoeOFYz6zbEgv/vND7kEXbuWlZDrUKF2Dmqsf/KVw=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
+ 

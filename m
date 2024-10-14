@@ -1,169 +1,47 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "multivac61" <multivac61@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stern: move to pkgs/by-name
-Date: Mon, 14 Oct 2024 14:54:35 +0000
-Message-ID: <348546.patch.049ee0417517@nixpkgs.nixlore.dev>
-In-Reply-To: <348546@nixpkgs.nixlore.dev>
-References: <348546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fireplace: nix-darwin bugfix
+Date: Mon, 14 Oct 2024 14:56:18 +0000
+Message-ID: <348547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348546/commits/049ee0417517497be8537edf77c488c01932cc32
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348547
+X-GitHub-Login: multivac61
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/stern/default.nix      | 61 -------------------
- pkgs/by-name/st/stern/package.nix             | 61 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 61 insertions(+), 63 deletions(-)
- delete mode 100644 pkgs/applications/networking/cluster/stern/default.nix
- create mode 100644 pkgs/by-name/st/stern/package.nix
+The Darwin stdenv uses clang instead of gcc. When referring to the compiler $CC or cc will work in both cases. **Some builds hardcode gcc/g++ in their build scripts**, that can usually be fixed with using something like makeFlags = [ "CC=cc" ]; or by patching the build scripts.
 
-diff --git a/pkgs/applications/networking/cluster/stern/default.nix b/pkgs/applications/networking/cluster/stern/default.nix
-deleted file mode 100644
-index b12003f8008a..000000000000
---- a/pkgs/applications/networking/cluster/stern/default.nix
-+++ /dev/null
-@@ -1,61 +0,0 @@
--{
--  buildGoModule,
--  buildPackages,
--  fetchFromGitHub,
--  installShellFiles,
--  lib,
--  stdenv,
--  stern,
--  testers,
--}:
--
--buildGoModule rec {
--  pname = "stern";
--  version = "1.31.0";
--
--  src = fetchFromGitHub {
--    owner = "stern";
--    repo = "stern";
--    rev = "v${version}";
--    hash = "sha256-1jwjd9enO2rQnC+04brzfJKSutnkWLMPyZD0wAqHBfg=";
--  };
--
--  vendorHash = "sha256-IBOkx+y7EFQeQ0sumXiVRqKqHts4SOxB138Uz644cnc=";
--
--  subPackages = [ "." ];
--
--  ldflags = [
--    "-s"
--    "-w"
--    "-X github.com/stern/stern/cmd.version=${version}"
--  ];
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  postInstall =
--    let
--      stern = if stdenv.buildPlatform.canExecute stdenv.hostPlatform then "$out" else buildPackages.stern;
--    in
--    ''
--      for shell in bash zsh fish; do
--        ${stern}/bin/stern --completion $shell > stern.$shell
--        installShellCompletion stern.$shell
--      done
--    '';
--
--  passthru.tests.version = testers.testVersion {
--    package = stern;
--  };
--
--  meta = {
--    description = "Multi pod and container log tailing for Kubernetes";
--    changelog = "https://github.com/stern/stern/releases/tag/v${version}";
--    homepage = "https://github.com/stern/stern";
--    license = lib.licenses.asl20;
--    mainProgram = "stern";
--    maintainers = with lib.maintainers; [
--      mbode
--      preisschild
--    ];
--  };
--}
-diff --git a/pkgs/by-name/st/stern/package.nix b/pkgs/by-name/st/stern/package.nix
-new file mode 100644
-index 000000000000..b12003f8008a
---- /dev/null
-+++ b/pkgs/by-name/st/stern/package.nix
-@@ -0,0 +1,61 @@
-+{
-+  buildGoModule,
-+  buildPackages,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  lib,
-+  stdenv,
-+  stern,
-+  testers,
-+}:
-+
-+buildGoModule rec {
-+  pname = "stern";
-+  version = "1.31.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "stern";
-+    repo = "stern";
-+    rev = "v${version}";
-+    hash = "sha256-1jwjd9enO2rQnC+04brzfJKSutnkWLMPyZD0wAqHBfg=";
-+  };
-+
-+  vendorHash = "sha256-IBOkx+y7EFQeQ0sumXiVRqKqHts4SOxB138Uz644cnc=";
-+
-+  subPackages = [ "." ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/stern/stern/cmd.version=${version}"
-+  ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall =
-+    let
-+      stern = if stdenv.buildPlatform.canExecute stdenv.hostPlatform then "$out" else buildPackages.stern;
-+    in
-+    ''
-+      for shell in bash zsh fish; do
-+        ${stern}/bin/stern --completion $shell > stern.$shell
-+        installShellCompletion stern.$shell
-+      done
-+    '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = stern;
-+  };
-+
-+  meta = {
-+    description = "Multi pod and container log tailing for Kubernetes";
-+    changelog = "https://github.com/stern/stern/releases/tag/v${version}";
-+    homepage = "https://github.com/stern/stern";
-+    license = lib.licenses.asl20;
-+    mainProgram = "stern";
-+    maintainers = with lib.maintainers; [
-+      mbode
-+      preisschild
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 491f6c861dea..d6d18d1e978c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37921,8 +37921,6 @@ with pkgs;
- 
-   stepreduce = callPackage ../applications/misc/stepreduce { };
- 
--  stern = callPackage ../applications/networking/cluster/stern { };
--
-   streamripper = callPackage ../applications/audio/streamripper { };
- 
-   sqsh = callPackage ../development/tools/sqsh { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348547
+base-commit: 968e5b2ab2d1b95d57688adf1d862a77c5df5cd0

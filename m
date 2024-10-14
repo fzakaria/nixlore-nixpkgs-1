@@ -1,38 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] nng: 1.8.0 -> 1.9.0
-Date: Mon, 14 Oct 2024 14:00:49 +0000
-Message-ID: <348537.patch.65d0038bb12f@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] netscanner: 0.5.3 -> 0.6.0
+Date: Mon, 14 Oct 2024 14:00:50 +0000
+Message-ID: <348537.patch.c30873c33034@nixpkgs.nixlore.dev>
 In-Reply-To: <348537@nixpkgs.nixlore.dev>
 References: <348537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/65d0038bb12ffe19bad76643c8e13c1a51810bc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/c30873c330347704eb24c548e1b412c60caa301a
 X-GitHub-Login: yuanwang-wf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ne/netscanner/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/nng/default.nix b/pkgs/development/libraries/nng/default.nix
-index 612f8e384570..9016424d4b30 100644
---- a/pkgs/development/libraries/nng/default.nix
-+++ b/pkgs/development/libraries/nng/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nng";
--  version = "1.8.0";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "nanomsg";
-     repo = "nng";
-     rev = "v${version}";
--    hash = "sha256-E2uosZrmxO3fqwlLuu5e36P70iGj5xUlvhEb+1aSvOA=";
-+    hash = "sha256-N1ZMILrFhdkwU4PK/zlSCgGjOm0748fgvZRrk7I9YVg=";
+diff --git a/pkgs/by-name/ne/netscanner/package.nix b/pkgs/by-name/ne/netscanner/package.nix
+index 8bca17373560..77b242ec9058 100644
+--- a/pkgs/by-name/ne/netscanner/package.nix
++++ b/pkgs/by-name/ne/netscanner/package.nix
+@@ -6,7 +6,7 @@
+ }:
+ let
+   pname = "netscanner";
+-  version = "0.5.3";
++  version = "0.6.0";
+ in
+ rustPlatform.buildRustPackage {
+   inherit pname version;
+@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage {
+     owner = "Chleba";
+     repo = "netscanner";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-rqUGi7UF9y3VZ0KoctCesQVgJbR1WfqhFA6aYFFimNk=";
++    hash = "sha256-p7ajWY/eGWHPosxFXOKs2YeMAny+/PJ68IAU2NNgm0w=";
    };
  
-   nativeBuildInputs = [ cmake ninja ]
+-  cargoHash = "sha256-VP6L3lXDXadimSWC2L4yfzTRfTcUilJtZ7TeHARAKAY=";
++  cargoHash = "sha256-F6titbFM0zsbbwZKcSx3U4cknea83TCITiGm7rPXmFE=";
+ 
+   postFixup = ''
+     wrapProgram $out/bin/netscanner \

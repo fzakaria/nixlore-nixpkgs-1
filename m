@@ -1,15 +1,15 @@
-From: "naillizard" <naillizard@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] certbot-dns-azure: init at 2.5.0
-Date: Mon, 14 Oct 2024 19:42:03 +0000
-Message-ID: <348497.c2412074453@nixpkgs.nixlore.dev>
-In-Reply-To: <348497@nixpkgs.nixlore.dev>
-References: <348497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-prole: init at 0.1.1
+Date: Mon, 14 Oct 2024 19:44:55 +0000
+Message-ID: <348421.merged.1728935095@nixpkgs.nixlore.dev>
+In-Reply-To: <348421@nixpkgs.nixlore.dev>
+References: <348421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348497#issuecomment-2412074453
-X-GitHub-Login: naillizard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348421
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @NixOS/nix-formatting, I formatted the files affected by the PR with `nix-shell` and `nixfmt`, I verified that `nixfmt` did in-fact update the files. But for some reason it's still failing. Can you assist?
+Merged into master as 31be249534607ac2e481606d328c2cea0f8e2292.

@@ -1,24 +1,15 @@
-From: "prisonerr627" <prisonerr627@users.noreply.github.com>
+From: "hauskens" <hauskens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Microsoft Edge Sidebar and copilot doesn't work
-Date: Mon, 14 Oct 2024 15:25:48 +0000
-Message-ID: <345125.c2411592423@nixpkgs.nixlore.dev>
-In-Reply-To: <345125@nixpkgs.nixlore.dev>
-References: <345125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Chatterino7: init at 7.5.1
+Date: Mon, 14 Oct 2024 18:30:32 +0000
+Message-ID: <345298.c2411966263@nixpkgs.nixlore.dev>
+In-Reply-To: <345298@nixpkgs.nixlore.dev>
+References: <345298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345125#issuecomment-2411592423
-X-GitHub-Login: prisonerr627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345298#issuecomment-2411966263
+X-GitHub-Login: hauskens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I had the same issue as well, The solution for me was to downgrade to 129.0. -> Open the app and try to add a website (It might be helpful to mention that it took some time to load the default sidebar websites) then I upgraded back to the latest release after some testing with 130.0. 
-> 
-> I suggest, if that didn't work to downgrade to an even older release or try using the flatpak version.
-> 
-> (It worked on the Microsoft-edge dev version from flatpak)
-> 
-> Edit: hope I helped
-> 
-
-Would share the download link for that version ?
+Hi @Aleksanaa , do you have any input on this one?

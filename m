@@ -1,25 +1,19 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libqglviewer: fix on darwin + add to qt6Packages
-Date: Mon, 14 Oct 2024 15:11:17 +0000
-Message-ID: <348549.c2411555429@nixpkgs.nixlore.dev>
-In-Reply-To: <348549@nixpkgs.nixlore.dev>
-References: <348549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix fetchFromSavannah
+Date: Mon, 14 Oct 2024 15:12:14 +0000
+Message-ID: <348328.c2411557469@nixpkgs.nixlore.dev>
+In-Reply-To: <348328@nixpkgs.nixlore.dev>
+References: <348328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348549#issuecomment-2411555429
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348328#issuecomment-2411557469
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 348549` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+I'm not able to reproduce any failures to download from Savannah.
 
-  2 packages marked as broken and skipped:
+For instance, `nix-build -A grub2.src --check` proceeds with the current implementation.
 
-- g2o
-- g2o.dev
-
-  2 packages built:
-
-- kdePackages.libqglviewer (qt6Packages.libqglviewer)
-- libsForQt5.libqglviewer
+Could you give me an example of something that fails today that's fixed with this implementation?

@@ -1,49 +1,85 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "js6pak" <me@6pak.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] dnspy: init at 6.5.1
-Date: Mon, 14 Oct 2024 00:56:53 +0000
-Message-ID: <348390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] makeBinaryWrapper: add support for windows
+Date: Mon, 14 Oct 2024 00:56:54 +0000
+Message-ID: <348390.patch.1a7c0002c89a@nixpkgs.nixlore.dev>
+In-Reply-To: <348390@nixpkgs.nixlore.dev>
+References: <348390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390/commits/1a7c0002c89afe08c63beda24979eb249e40be6e
 X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dnSpyEx/dnSpy
-
-dnSpy(Ex) is a decompiler frontend and debugger for .NET assemblies. One small issue is that it's windows-only which makes this package a *little* cursed, but hey, it works. :)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../makeBinaryWrapper/make-binary-wrapper.sh  | 25 +++++++++++++++++++
+ pkgs/by-name/ma/makeBinaryWrapper/package.nix | 15 ++++++++++-
+ 2 files changed, 39 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348390
-base-commit: 8c9ee722fa040fa9a43bc609738d9ee9153819ae
+diff --git a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
+index 3948342a36fc..11bb2a0bf568 100644
+--- a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
++++ b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
+@@ -194,6 +194,31 @@ makeCWrapper() {
+     [ -z "$uses_stdio" ]    || printf '%s\n' "#include <stdio.h>"
+     [ -z "$uses_string" ]   || printf '%s\n' "#include <string.h>"
+     [ -z "$uses_assert_success" ] || printf '\n%s\n' "#define assert_success(e) do { if ((e) < 0) { perror(#e); abort(); } } while (0)"
++    printf '%s' '
++#ifdef _WIN32
++#include <windows.h>
++
++int setenv(const char *name, const char *value, int overwrite) {
++    if (!name || !*name || strchr(name, '\''='\'')) {
++        return -1;
++    }
++
++    if (!overwrite && GetEnvironmentVariable(name, NULL, 0)) {
++        return 0;
++    }
++
++    if (SetEnvironmentVariable(name, value) == 0) {
++        return -1;
++    }
++
++    return 0;
++}
++
++int unsetenv(const char *name) {
++    return setenv(name, NULL, 1);
++}
++#endif
++'
+     [ -z "$uses_prefix" ] || printf '\n%s\n' "$(setEnvPrefixFn)"
+     [ -z "$uses_suffix" ] || printf '\n%s\n' "$(setEnvSuffixFn)"
+     [ -z "$resolve_argv0" ] || printf '\n%s\n' "$(resolveArgv0Fn)"
+diff --git a/pkgs/by-name/ma/makeBinaryWrapper/package.nix b/pkgs/by-name/ma/makeBinaryWrapper/package.nix
+index 3ee645ad91f8..762b57ee3757 100644
+--- a/pkgs/by-name/ma/makeBinaryWrapper/package.nix
++++ b/pkgs/by-name/ma/makeBinaryWrapper/package.nix
+@@ -1,11 +1,24 @@
+ {
++  stdenv,
+   targetPackages,
+   lib,
+   makeSetupHook,
+   dieHook,
+   writeShellScript,
+   tests,
+-  cc ? targetPackages.stdenv.cc,
++  cc ?
++    if (stdenv.targetPlatform.isMinGW) then
++      targetPackages.stdenv.cc.override (old: {
++        cc = old.cc.override {
++          threadsCross = {
++            # Disable threading on mingw so we don't have to ship mcfgthreads
++            model = "single";
++            package = null;
++          };
++        };
++      })
++    else
++      targetPackages.stdenv.cc,
+   sanitizers ? [ ],
+ }:
+ 

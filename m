@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tomato-c:_2023-8-21_=E2=86=92_2024-4-19?=
-Date: Sun, 13 Oct 2024 23:44:06 +0000
-Message-ID: <347360.merged.1728863046@nixpkgs.nixlore.dev>
-In-Reply-To: <347360@nixpkgs.nixlore.dev>
-References: <347360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] mpc: 0.34 -> 0.35
+Date: Mon, 14 Oct 2024 03:07:37 +0000
+Message-ID: <347387.c2409858422@nixpkgs.nixlore.dev>
+In-Reply-To: <347387@nixpkgs.nixlore.dev>
+References: <347387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347360
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347387#issuecomment-2409858422
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4f247e89f6e10120f911e2e2d2254a050d0f732.
+I will revert the aliasing.

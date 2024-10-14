@@ -1,19 +1,30 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/atticd: init module
-Date: Mon, 14 Oct 2024 13:21:17 +0000
-Message-ID: <347749.r2366635290@nixpkgs.nixlore.dev>
-In-Reply-To: <347749@nixpkgs.nixlore.dev>
-References: <347749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] couchbase-shell: init at 1.0.0
+Date: Mon, 14 Oct 2024 13:27:52 +0000
+Message-ID: <347727.rc1799513376@nixpkgs.nixlore.dev>
+In-Reply-To: <347727.patch.58d3118e612e@nixpkgs.nixlore.dev>
+References: <347727@nixpkgs.nixlore.dev> <347727.patch.58d3118e612e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347749#pullrequestreview-2366635290
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347727#discussion_r1799513376
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/couchbase-shell/package.nix b/pkgs/by-name/co/couchbase-shell/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  fetchFromGitHub,
+> +  pkg-config,
+> +  openssl,
+> +  darwin,
+> +  testers,
+> +  nix-update-script,
+> +  couchbase-shell,
+> +}:
 
-LGTM, will replicate these changes in the Attic version as well :+1:
+```suggestion
+}:
 
-Reviewed-by: zhaofengli <zhaofengli@users.noreply.github.com>
+```

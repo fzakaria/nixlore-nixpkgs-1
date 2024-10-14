@@ -1,47 +1,61 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.scales: use pytestCheckHook; modernize
-Date: Mon, 14 Oct 2024 16:04:50 +0000
-Message-ID: <348559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.scales: run tests using pytestCheckHook
+Date: Mon, 14 Oct 2024 16:04:51 +0000
+Message-ID: <348559.patch.5b69bffd3ab7@nixpkgs.nixlore.dev>
+In-Reply-To: <348559@nixpkgs.nixlore.dev>
+References: <348559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348559/commits/5b69bffd3ab740aa34651ae672f86d22f0fb72de
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This builds on the work done in #334466 as part of #326513. This fixes outstanding notes about migrating to `pyproject` and modernizes the rest of the Nix code. I cherry-picked the commit from the previous PR to ensure proper authorship notices are retained.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/scales/default.nix         | 24 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348559
-base-commit: 03071e099e28763ce02c39feb7e9aa9e46927355
+diff --git a/pkgs/development/python-modules/scales/default.nix b/pkgs/development/python-modules/scales/default.nix
+index ff9ab853e5c9..c620c23119f1 100644
+--- a/pkgs/development/python-modules/scales/default.nix
++++ b/pkgs/development/python-modules/scales/default.nix
+@@ -2,7 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  nose,
++  pytestCheckHook,
++  fetchpatch2,
+   six,
+ }:
+ 
+@@ -16,11 +17,24 @@ buildPythonPackage rec {
+     sha256 = "8b6930f7d4bf115192290b44c757af5e254e3fcfcb75ff9a51f5c96a404e2753";
+   };
+ 
+-  nativeCheckInputs = [ nose ];
+-  propagatedBuildInputs = [ six ];
++  patches = [
++    # Use html module in Python 3 and cgi module in Python 2
++    # https://github.com/Cue/scales/pull/47
++    (fetchpatch2 {
++      url = "https://github.com/Cue/scales/commit/ee69d45f1a7f928f7b241702e9be06007444115e.patch?full_index=1";
++      hash = "sha256-xBlgkh1mf+3J7GtNI0zGb7Sum8UYbTpUmM12sxK/fSU=";
++    })
++  ];
++
++  postPatch = ''
++    for file in scales_test formats_test aggregation_test; do
++      substituteInPlace src/greplin/scales/$file.py \
++        --replace-fail "assertEquals" "assertEqual"
++    done;
++  '';
+ 
+-  # No tests included
+-  doCheck = false;
++  nativeCheckInputs = [ pytestCheckHook ];
++  propagatedBuildInputs = [ six ];
+ 
+   meta = with lib; {
+     description = "Stats for Python processes";

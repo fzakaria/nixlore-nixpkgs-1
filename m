@@ -1,17 +1,17 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] namida: init at 0.5.0
-Date: Mon, 14 Oct 2024 10:17:47 +0000
-Message-ID: <346285.r2365768099@nixpkgs.nixlore.dev>
-In-Reply-To: <346285@nixpkgs.nixlore.dev>
-References: <346285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-sitter: 0.23.0 -> 0.24.3
+Date: Mon, 14 Oct 2024 11:18:03 +0000
+Message-ID: <346198.c2410908529@nixpkgs.nixlore.dev>
+In-Reply-To: <346198@nixpkgs.nixlore.dev>
+References: <346198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346285#pullrequestreview-2365768099
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346198#issuecomment-2410908529
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Looks like they might be talking about https://github.com/NixOS/nixpkgs/pull/347612/files?diff=unified&w=0#diff-8075e8bc2f4964196151b271eae73d5f962146260cd712470560fdbfb32a9fc8L2-L7 and https://github.com/NixOS/nixpkgs/pull/347612/files?diff=unified&w=0#diff-380eb11bc1b25db921eca3698da3fc59c42bb7aff9d7b01ba8b04340c1f034aeL76 ?
 
-One nitpick about the set build date,  otherwise that should be all. I've also noticed that the upstream is a pretty niche project (4 stars on github, not a lot of activity) so I'm not sure it's wanted in nixpkgs, but that's up to a committer to decide.
+According to me, those changes have been made in the meantime and are already effective in my tree.

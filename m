@@ -1,15 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bcc: wrong PYTHONPATH
-Date: Mon, 14 Oct 2024 06:15:22 +0000
-Message-ID: <348354.c2410111084@nixpkgs.nixlore.dev>
-In-Reply-To: <348354@nixpkgs.nixlore.dev>
-References: <348354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: fix race between namespace setup and resolvconf
+Date: Mon, 14 Oct 2024 06:16:16 +0000
+Message-ID: <348305.rc1798804731@nixpkgs.nixlore.dev>
+In-Reply-To: <348305.rc1798481342@nixpkgs.nixlore.dev>
+References: <348305@nixpkgs.nixlore.dev> <348305.rc1798481342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348354#issuecomment-2410111084
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348305#discussion_r1798804731
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Explanation: python3.pkgs.bcc != bcc. The first one acts as a python module that will set the python path correctly whereas the later is more like a python application that doesn't pollute PYTHONPATH in case you want to mix it into a python project.
+> diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+> @@ -210,7 +210,8 @@ in
+>        { description = "DHCP Client";
+>  
+>          wantedBy = [ "multi-user.target" ] ++ lib.optional (!hasDefaultGatewaySet) "network-online.target";
+> -        wants = [ "network.target" ];
+> +        wants = [ "network.target" ] ++ lib.optional useResolvConf "resolvconf.service";
+> +        after = lib.optional useResolvConf "resolvconf.service";
+
+Seems ok, done.

@@ -1,43 +1,41 @@
 From: "Tomo" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] oscar: use stdenv.mkDerivation
-Date: Mon, 14 Oct 2024 17:14:18 +0000
-Message-ID: <348577.patch.99a939f44252@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] synology-drive-client: use stdenv.mkDerivation
+Date: Mon, 14 Oct 2024 17:14:19 +0000
+Message-ID: <348577.patch.989f10b02d3d@nixpkgs.nixlore.dev>
 In-Reply-To: <348577@nixpkgs.nixlore.dev>
 References: <348577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348577/commits/99a939f44252149263531ade3584d3fc700a4396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348577/commits/989f10b02d3d96f649802be47a048cb7e7ec4ae5
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Part of #180841
 ---
- pkgs/by-name/os/oscar/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../applications/networking/synology-drive-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/os/oscar/package.nix b/pkgs/by-name/os/oscar/package.nix
-index 1af7233bb20a..cdc9c267327d 100644
---- a/pkgs/by-name/os/oscar/package.nix
-+++ b/pkgs/by-name/os/oscar/package.nix
-@@ -5,7 +5,7 @@
-   fetchFromGitLab,
-   libGLU,
- }:
--qt5.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   pname = "oscar";
-   version = "1.5.1";
- 
-@@ -22,7 +22,10 @@ qt5.mkDerivation rec {
-     qt5.qtserialport
-     libGLU
-   ];
--  nativeBuildInputs = [ qt5.qmake ];
-+  nativeBuildInputs = [
-+    qt5.wrapQtAppsHook
-+    qt5.qmake
-+  ];
-   postPatch = ''
-     substituteInPlace oscar/oscar.pro --replace "/bin/bash" "${stdenv.shell}"
+diff --git a/pkgs/applications/networking/synology-drive-client/default.nix b/pkgs/applications/networking/synology-drive-client/default.nix
+index fb930edd1447..69f7b4d153c5 100644
+--- a/pkgs/applications/networking/synology-drive-client/default.nix
++++ b/pkgs/applications/networking/synology-drive-client/default.nix
+@@ -25,7 +25,7 @@ let
+     update-source-version synology-drive-client "$version"
    '';
+ 
+-  linux = qt5.mkDerivation {
++  linux = stdenv.mkDerivation {
+     inherit pname version meta passthru;
+ 
+     src = fetchurl {
+@@ -33,7 +33,7 @@ let
+       sha256 = "sha256-VeS5bPcMM4JDCSH5GXkl4OgQjrPKaNDh5PfX28/zqaU=";
+     };
+ 
+-    nativeBuildInputs = [ autoPatchelfHook dpkg ];
++    nativeBuildInputs = [ qt5.wrapQtAppsHook autoPatchelfHook dpkg ];
+ 
+     buildInputs = [ glibc gtk3 pango libxcb ];
+ 

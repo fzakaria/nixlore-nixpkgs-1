@@ -1,15 +1,36 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_005/100]_[Backport_release-24.05]_jbigkit:_add_patch_to_?= =?utf-8?q?fix_security_issue_CVE=E2=80=A6?=
-Date: Mon, 14 Oct 2024 18:06:07 +0000
-Message-ID: <348590.patch.36ac3afdab67@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python313: 3.13.0rc2 -> 3.13.0rc3
+Date: Mon, 14 Oct 2024 18:06:08 +0000
+Message-ID: <348590.patch.a7fe2c46d9c4@nixpkgs.nixlore.dev>
 In-Reply-To: <348590@nixpkgs.nixlore.dev>
 References: <348590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348590/commits/36ac3afdab6742dfbb315eefda11154743c4cc0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348590/commits/a7fe2c46d9c4d744cc6f729cad820817090cfa27
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 36ac3afdab6742dfbb315eefda11154743c4cc0f is a merge and has no patch of its own.]
+https://docs.python.org/3.13/whatsnew/changelog.html#python-3-13-0rc3
+(cherry picked from commit 62939616bcc4da119f15eed184b124a9383fcf56)
+---
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 25814f3da3f7..d6b5ac464772 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -93,9 +93,9 @@ in {
+       major = "3";
+       minor = "13";
+       patch = "0";
+-      suffix = "rc2";
++      suffix = "rc3";
+     };
+-    hash = "sha256-1g6LfBDeT3HS3/r3x76O+lTcHlMv6THbuE5fYlcJ4jc=";
++    hash = "sha256-yLx5AYWvHLd7dcAcvBqmQt/c+Xo3DS0QCQvHuqcNpX4=";
+     inherit (darwin) configd;
+     inherit passthruFun;
+   };

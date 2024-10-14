@@ -1,41 +1,105 @@
-From: "jfvillablanca" <31008330+jfvillablanca@users.noreply.github.com>
+From: "Tomo" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] pdm: 2.19.1 -> 2.19.2
-Date: Mon, 14 Oct 2024 14:00:25 +0000
-Message-ID: <348537.patch.e68442c5cde3@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.django-mdeditor: patch out polyfill.io usage, bump KaTeX
+Date: Mon, 14 Oct 2024 14:00:26 +0000
+Message-ID: <348537.patch.74debf835233@nixpkgs.nixlore.dev>
 In-Reply-To: <348537@nixpkgs.nixlore.dev>
 References: <348537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/e68442c5cde344275e87a8dd1193872013f9a1d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/74debf835233b74c1c1e4a96901497cf15b33bf2
 X-GitHub-Login: yuanwang-wf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pdm-project/pdm/releases/tag/2.19.2
+Part of #323379
 ---
- pkgs/tools/package-management/pdm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ ...eX-and-replace-bootcdn-with-jsdelivr.patch | 63 +++++++++++++++++++
+ .../django-mdeditor/default.nix               |  4 ++
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-mdeditor/Bump-KaTeX-and-replace-bootcdn-with-jsdelivr.patch
 
-diff --git a/pkgs/tools/package-management/pdm/default.nix b/pkgs/tools/package-management/pdm/default.nix
-index fe2cf57d19cf..f1af411fa5a0 100644
---- a/pkgs/tools/package-management/pdm/default.nix
-+++ b/pkgs/tools/package-management/pdm/default.nix
-@@ -10,7 +10,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "pdm";
--  version = "2.19.1";
-+  version = "2.19.2";
-   pyproject = true;
- 
-   disabled = python3.pkgs.pythonOlder "3.8";
-@@ -19,7 +19,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "pdm-project";
-     repo = "pdm";
-     rev = "refs/tags/${version}";
--    hash = "sha256-V2ZcXgRtL8zkCx5/d+L+3o0QQHVrPpFyjvjsc2auWDI=";
-+    hash = "sha256-m+ZVaAZZ4+/qqJs3B8/CEj+in/mrBKgfrx1OD3GpXLU=";
+diff --git a/pkgs/development/python-modules/django-mdeditor/Bump-KaTeX-and-replace-bootcdn-with-jsdelivr.patch b/pkgs/development/python-modules/django-mdeditor/Bump-KaTeX-and-replace-bootcdn-with-jsdelivr.patch
+new file mode 100644
+index 000000000000..28f7b182809f
+--- /dev/null
++++ b/pkgs/development/python-modules/django-mdeditor/Bump-KaTeX-and-replace-bootcdn-with-jsdelivr.patch
+@@ -0,0 +1,63 @@
++From c5af641cccf663dffb4a47d32e28404f609badce Mon Sep 17 00:00:00 2001
++From: Tomo <tomodachi94@protonmail.com>
++Date: Sat, 12 Oct 2024 03:39:12 +0000
++Subject: [PATCH 1/2] chore(KaTeX): bump to 0.7.1
++
++Many bugfixes. This KaTeX is still quite old,
++but versions beyond this have backwards-incompatibilities
++(starting in 0.8).
++---
++ mdeditor/static/mdeditor/js/editormd.js | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/mdeditor/static/mdeditor/js/editormd.js b/mdeditor/static/mdeditor/js/editormd.js
++index be0005d..8aacb56 100644
++--- a/mdeditor/static/mdeditor/js/editormd.js
+++++ b/mdeditor/static/mdeditor/js/editormd.js
++@@ -4179,8 +4179,8 @@
++     // 使用国外的CDN，加载速度有时会很慢，或者自定义URL
++     // You can custom KaTeX load url.
++     editormd.katexURL  = {
++-        css : "//cdn.bootcdn.net/ajax/libs/KaTeX/0.3.0/katex.min",
++-        js  : "//cdn.bootcdn.net/ajax/libs/KaTeX/0.3.0/katex.min"
+++        css : "//cdn.bootcdn.net/ajax/libs/KaTeX/0.7.1/katex.min",
+++        js  : "//cdn.bootcdn.net/ajax/libs/KaTeX/0.7.1/katex.min"
++     };
++     
++     editormd.kaTeXLoaded = false;
++-- 
++2.46.2
++
++
++From 3d082a738262b057d33b9aa8c777d50113143952 Mon Sep 17 00:00:00 2001
++From: Tomo <tomodachi94@protonmail.com>
++Date: Mon, 7 Oct 2024 17:44:39 -0700
++Subject: [PATCH 2/2] fix(KaTeX): Use jsdelivr instead of bootcdn
++
++Bootcdn was compromised by a malicious actor:
++https://sansec.io/research/polyfill-supply-chain-attack
++
++KaTeX recommends using jsdelivr, so I used that:
++https://katex.org/docs/browser
++---
++ mdeditor/static/mdeditor/js/editormd.js | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/mdeditor/static/mdeditor/js/editormd.js b/mdeditor/static/mdeditor/js/editormd.js
++index 8aacb56..a31e817 100644
++--- a/mdeditor/static/mdeditor/js/editormd.js
+++++ b/mdeditor/static/mdeditor/js/editormd.js
++@@ -4179,8 +4179,8 @@
++     // 使用国外的CDN，加载速度有时会很慢，或者自定义URL
++     // You can custom KaTeX load url.
++     editormd.katexURL  = {
++-        css : "//cdn.bootcdn.net/ajax/libs/KaTeX/0.7.1/katex.min",
++-        js  : "//cdn.bootcdn.net/ajax/libs/KaTeX/0.7.1/katex.min"
+++        css : "//cdn.jsdelivr.net/npm/katex@0.7.1/dist/katex.min.css",
+++        js  : "//cdn.jsdelivr.net/npm/katex@0.7.1/dist/katex.min.js"
++     };
++     
++     editormd.kaTeXLoaded = false;
++-- 
++2.46.2
++
+diff --git a/pkgs/development/python-modules/django-mdeditor/default.nix b/pkgs/development/python-modules/django-mdeditor/default.nix
+index 96b5c93bae2d..a495b41c892d 100644
+--- a/pkgs/development/python-modules/django-mdeditor/default.nix
++++ b/pkgs/development/python-modules/django-mdeditor/default.nix
+@@ -18,6 +18,10 @@ buildPythonPackage {
+     hash = "sha256-t57j1HhjNQtBwlbqe4mAHQ9WiNcIhMKYmrZkiqh+k5k=";
    };
  
-   nativeBuildInputs = [ installShellFiles ];
++  patches = [
++    ./Bump-KaTeX-and-replace-bootcdn-with-jsdelivr.patch
++  ];
++
+   propagatedBuildInputs = [ django ];
+ 
+   # no tests

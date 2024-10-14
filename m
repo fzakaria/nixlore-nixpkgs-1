@@ -1,15 +1,44 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] [Backport release-24.05] yt-dlp: 2024.8.6 -> 2024.9.27 (#345950)
-Date: Mon, 14 Oct 2024 18:06:04 +0000
-Message-ID: <348590.patch.df27247e6f3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] jbigkit: add patch to fix security issue CVE-2017-9937
+Date: Mon, 14 Oct 2024 18:06:05 +0000
+Message-ID: <348590.patch.d6c14ea8f6c7@nixpkgs.nixlore.dev>
 In-Reply-To: <348590@nixpkgs.nixlore.dev>
 References: <348590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348590/commits/df27247e6f3e636c119e2610bf12d38b5e98cc79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348590/commits/d6c14ea8f6c729d79e4029eea14b01c19d520ded
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit df27247e6f3e636c119e2610bf12d38b5e98cc79 is a merge and has no patch of its own.]
+(cherry picked from commit 820eb4f3a698ae7477f1338bade0536de909a58c)
+---
+ pkgs/development/libraries/jbigkit/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/jbigkit/default.nix b/pkgs/development/libraries/jbigkit/default.nix
+index 40a46041caa2..9b4566b3b25d 100644
+--- a/pkgs/development/libraries/jbigkit/default.nix
++++ b/pkgs/development/libraries/jbigkit/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchurl, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "jbigkit";
+@@ -9,6 +9,14 @@ stdenv.mkDerivation rec {
+     sha256 = "0cnrcdr1dwp7h7m0a56qw09bv08krb37mpf7cml5sjdgpyv0cwfy";
+   };
+ 
++  patches = [
++    # Archlinux patch: this helps users to reduce denial-of-service risks, as in CVE-2017-9937
++    (fetchpatch {
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/main/0013-new-jbig.c-limit-s-maxmem-maximum-decoded-image-size.patch";
++      hash = "sha256-Yq5qCTF7KZTrm4oeWbpctb+QLt3shJUGEReZvd0ey9k=";
++    })
++  ];
++
+   makeFlags = [
+     "CC=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
+     "AR=${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ar"

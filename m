@@ -1,36 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ivan Timokhin" <nixpkgs@ivan.timokhin.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] opkg: 0.6.3 -> 0.7.0
-Date: Mon, 14 Oct 2024 15:00:11 +0000
-Message-ID: <348548.patch.c9b673a9cd79@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] junicode: 2.208 -> 2.209
+Date: Mon, 14 Oct 2024 15:00:12 +0000
+Message-ID: <348548.patch.a0682e17b7a5@nixpkgs.nixlore.dev>
 In-Reply-To: <348548@nixpkgs.nixlore.dev>
 References: <348548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348548/commits/c9b673a9cd79e469bf621b0b4090a8935d6c4f91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348548/commits/a0682e17b7a5a98562391b989a8993b1a538e667
 X-GitHub-Login: tikisri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog:
+https://github.com/psb1558/Junicode-font/releases/tag/v2.209
 ---
- pkgs/tools/package-management/opkg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/fonts/junicode/default.nix         | 4 ++--
+ pkgs/data/fonts/junicode/tex-font-path.patch | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/package-management/opkg/default.nix b/pkgs/tools/package-management/opkg/default.nix
-index bced64f20d03..830a8c4c4dbb 100644
---- a/pkgs/tools/package-management/opkg/default.nix
-+++ b/pkgs/tools/package-management/opkg/default.nix
-@@ -15,11 +15,11 @@
+diff --git a/pkgs/data/fonts/junicode/default.nix b/pkgs/data/fonts/junicode/default.nix
+index c3d5fffb5a8e..5d88b2c0aed6 100644
+--- a/pkgs/data/fonts/junicode/default.nix
++++ b/pkgs/data/fonts/junicode/default.nix
+@@ -2,11 +2,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "opkg";
--  version = "0.6.3";
-+  version = "0.7.0";
+ stdenvNoCC.mkDerivation rec {
+   pname = "junicode";
+-  version = "2.208";
++  version = "2.209";
  
-   src = fetchurl {
-     url = "https://downloads.yoctoproject.org/releases/opkg/opkg-${version}.tar.gz";
--    hash = "sha256-85OONZZGtAbEDV1EKhRnx+cjV/kauCLkQml1KWQeBt4=";
-+    hash = "sha256-2XP9DxVo9Y+H1q7NmqlePh9gIUpFzuJnBL+P51fFRWc=";
+   src = fetchzip {
+     url = "https://github.com/psb1558/Junicode-font/releases/download/v${version}/Junicode_${version}.zip";
+-    hash = "sha256-uzPzZ6b/CxdcoXSsxf2Cfs9/MpcGn7pQfdwL37pbvXg=";
++    hash = "sha256-hdCDLwTiyE2ZpFgmYAX7YWCujUwozIozD+k/lCStJUg=";
    };
  
-   nativeBuildInputs = [
+   outputs = [ "out" "doc" "tex" ];
+diff --git a/pkgs/data/fonts/junicode/tex-font-path.patch b/pkgs/data/fonts/junicode/tex-font-path.patch
+index 13b311b39ce6..3e0fd69b36df 100644
+--- a/pkgs/data/fonts/junicode/tex-font-path.patch
++++ b/pkgs/data/fonts/junicode/tex-font-path.patch
+@@ -77,7 +77,7 @@ index c01ccaf..07a99ad 100644
+  
+  % DECLARE THE FONTS
+  
+--\setmainfont{Junicode VF}[
++-\setmainfont{JunicodeVF}[
+ -    ItalicFont =         {*-Italic},
+ -    BoldFont =           {*},
+ -    BoldItalicFont =     {*-Italic},

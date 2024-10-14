@@ -1,29 +1,29 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/coturn: set up sandboxing
-Date: Mon, 14 Oct 2024 22:54:19 +0000
-Message-ID: <348396.rc1800208216@nixpkgs.nixlore.dev>
-In-Reply-To: <348396.rc1799740991@nixpkgs.nixlore.dev>
-References: <348396@nixpkgs.nixlore.dev> <348396.rc1799740991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dnspy: init at 6.5.1
+Date: Mon, 14 Oct 2024 22:57:12 +0000
+Message-ID: <348390.rc1800209751@nixpkgs.nixlore.dev>
+In-Reply-To: <348390.rc1798648193@nixpkgs.nixlore.dev>
+References: <348390@nixpkgs.nixlore.dev> <348390.rc1798648193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348396#discussion_r1800208216
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390#discussion_r1800209751
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/coturn.nix b/nixos/modules/services/networking/coturn.nix
-> @@ -341,25 +341,66 @@ in {
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -38874,4 +38874,13 @@ with pkgs;
 > [...]
-> +          ProtectKernelTunables = true;
-> +          ProtectProc = "invisible";
-> +          ProtectSystem = "strict";
-> +          RemoveIPC = true;
-> +          RestrictAddressFamilies = [
-> +            "AF_INET"
-> +            "AF_INET6"
-> +            "AF_NETLINK"
+> +  dnspy = callPackage ../by-name/dn/dnspy/package.nix {
+> +    wine = wine64Packages.staging;
+> +  };
+> +
+> +  dnspy32 = callPackage ../by-name/dn/dnspy/package.nix {
+> +    wine = winePackages.staging;
+> +    is32bit = true;
+> +  };
 
-Its only used in a code path for bind address auto discovery, at least setting `listening-ip` avoids this.
+I guess logically all-packages takes precedence.  And I see why it would be tricky to do this in by-name with the way `wine` is handled.
 
-It should be fine to keep `AF_NETLINK` to enumerate interfaces but I guess it would be nice if glibc could use some syscall instead of netlink (iirc besides some old proposal for selinux, there's no way to restrain netlink access further than user permissions and maybe capabilities) :shrug:
+It's probably better for it not to be in by-name at all if it's going to be like this.

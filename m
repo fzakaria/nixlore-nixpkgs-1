@@ -1,15 +1,17 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsStatic.rsync
-Date: Mon, 14 Oct 2024 09:09:47 +0000
-Message-ID: <340923.c2410532185@nixpkgs.nixlore.dev>
-In-Reply-To: <340923@nixpkgs.nixlore.dev>
-References: <340923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camunda-modeler: 5.26.0 -> 5.28.0
+Date: Mon, 14 Oct 2024 12:33:31 +0000
+Message-ID: <340884.r2366493721@nixpkgs.nixlore.dev>
+In-Reply-To: <340884@nixpkgs.nixlore.dev>
+References: <340884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340923#issuecomment-2410532185
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340884#pullrequestreview-2366493721
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: https://nixpk.gs/pr-tracker.html?pr=341282
+Approved.
+
+Reviewed-by: vringar <vringar@users.noreply.github.com>

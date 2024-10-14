@@ -1,61 +1,38 @@
-From: "Oliver Schmidt" <os@flyingcircus.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] percona: correct licensing information
-Date: Mon, 14 Oct 2024 14:01:07 +0000
-Message-ID: <348537.patch.922b9ac6a68d@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] sickgear: 3.32.7 -> 3.32.10
+Date: Mon, 14 Oct 2024 14:01:08 +0000
+Message-ID: <348537.patch.0f7ef0fd2781@nixpkgs.nixlore.dev>
 In-Reply-To: <348537@nixpkgs.nixlore.dev>
 References: <348537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/922b9ac6a68dca51c86d65a159931f60e68a8f20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/0f7ef0fd27819d5462f1bccc63bfdbfbd2c6bc2b
 X-GitHub-Login: yuanwang-wf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Corrects the partially wrong change from #313931, all Oracle MySQL
-derivates are actually GPLv2 only.
 ---
- pkgs/servers/sql/percona-server/8_0.nix          | 2 +-
- pkgs/servers/sql/percona-server/8_4.nix          | 2 +-
- pkgs/tools/backup/percona-xtrabackup/generic.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/sickbeard/sickgear.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/percona-server/8_0.nix b/pkgs/servers/sql/percona-server/8_0.nix
-index a82a4fe8d7a7..1d1a64e31643 100644
---- a/pkgs/servers/sql/percona-server/8_0.nix
-+++ b/pkgs/servers/sql/percona-server/8_0.nix
-@@ -192,7 +192,7 @@ stdenv.mkDerivation (finalAttrs: {
-       MySQL® that provides superior performance, scalability and instrumentation.
-       Long-term support release.
-     '';
--    license = licenses.gpl2Plus;
-+    license = licenses.gpl2Only;
-     maintainers = teams.flyingcircus.members;
-     platforms = platforms.unix;
+diff --git a/pkgs/servers/sickbeard/sickgear.nix b/pkgs/servers/sickbeard/sickgear.nix
+index 8210e252bdab..73b23ce6f940 100644
+--- a/pkgs/servers/sickbeard/sickgear.nix
++++ b/pkgs/servers/sickbeard/sickgear.nix
+@@ -4,13 +4,13 @@ let
+   pythonEnv = python3.withPackages(ps: with ps; [ cheetah3 lxml ]);
+ in stdenv.mkDerivation rec {
+   pname = "sickgear";
+-  version = "3.32.7";
++  version = "3.32.10";
+ 
+   src = fetchFromGitHub {
+     owner = "SickGear";
+     repo = "SickGear";
+     rev = "release_${version}";
+-    hash = "sha256-7kVT/aBL9EAx7oGeXEY9eL72dZGtuJUGlQ7bPyt/JZg=";
++    hash = "sha256-dgaSFTrBg3CM320M75AA2qQaKDkh3LycNqNgO8ewSrw=";
    };
-diff --git a/pkgs/servers/sql/percona-server/8_4.nix b/pkgs/servers/sql/percona-server/8_4.nix
-index 6ed5e077b40a..0b68f84d4b12 100644
---- a/pkgs/servers/sql/percona-server/8_4.nix
-+++ b/pkgs/servers/sql/percona-server/8_4.nix
-@@ -214,7 +214,7 @@ stdenv.mkDerivation (finalAttrs: {
-       MySQL® that provides superior performance, scalability and instrumentation.
-       Long-term support release.
-     '';
--    license = licenses.gpl2;
-+    license = licenses.gpl2Only;
-     maintainers = teams.flyingcircus.members;
-     platforms = platforms.unix;
-   };
-diff --git a/pkgs/tools/backup/percona-xtrabackup/generic.nix b/pkgs/tools/backup/percona-xtrabackup/generic.nix
-index fdb5d9f701f4..3f4cdd86cf10 100644
---- a/pkgs/tools/backup/percona-xtrabackup/generic.nix
-+++ b/pkgs/tools/backup/percona-xtrabackup/generic.nix
-@@ -109,7 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = with lib; {
-     description = "Non-blocking backup tool for MySQL";
-     homepage = "http://www.percona.com/software/percona-xtrabackup";
--    license = licenses.lgpl2;
-+    license = licenses.gpl2Only;
-     platforms = platforms.linux;
-     maintainers = teams.flyingcircus.members ++ [ maintainers.izorkin ];
-   };
+ 
+   patches = [

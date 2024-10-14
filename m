@@ -1,45 +1,41 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Make arianvp codeowner of aws
-Date: Mon, 14 Oct 2024 10:23:26 +0000
-Message-ID: <348499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] OWNERS: Make arianvp owner of Amazon-related things
+Date: Mon, 14 Oct 2024 10:23:27 +0000
+Message-ID: <348499.patch.23e531fd000c@nixpkgs.nixlore.dev>
+In-Reply-To: <348499@nixpkgs.nixlore.dev>
+References: <348499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348499/commits/23e531fd000cbbca01bb6ca521deb453bcaabb59
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ ci/OWNERS | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348499
-base-commit: 782b08ba3d28fe62c9015790819bb2bf108e8e74
+diff --git a/ci/OWNERS b/ci/OWNERS
+index 2ad493fbc279..8decab10834d 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -128,6 +128,18 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
+ /nixos/modules/installer/cd-dvd/                @ElvishJerricco
+ /nixos/modules/installer/sd-card/
+ 
++# Amazon
++/nixos/modules/virtualisation/amazon-init.nix     @arianvp
++/nixos/modules/virtualisation/ec2-data.nix        @arianvp
++/nixos/modules/virtualisation/amazon-options.nix  @arianvp
++/nixos/modules/virtualisation/amazon-image.nix    @arianvp
++/nixos/maintainers/scripts/ec2/                   @arianvp
++/nixos/modules/services/misc/amazon-ssm-agent.nix @arianvp
++/nixos/tests/amazon-ssm-agent.nix                 @arianvp
++/nixos/modules/system/boot/grow-partition.nix     @arianvp
++
++
++
+ # Updaters
+ ## update.nix
+ /maintainers/scripts/update.nix   @jtojnar

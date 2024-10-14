@@ -1,62 +1,47 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.scales: modernize; adopt
-Date: Mon, 14 Oct 2024 16:04:52 +0000
-Message-ID: <348559.patch.6305fa4849e5@nixpkgs.nixlore.dev>
-In-Reply-To: <348559@nixpkgs.nixlore.dev>
-References: <348559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kics: 2.1.2 -> 2.1.3
+Date: Mon, 14 Oct 2024 16:05:48 +0000
+Message-ID: <348560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348559/commits/6305fa4849e5a2d9dbee71b46f7bb2253908ee75
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348560
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/scales/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Changelog: https://github.com/Checkmarx/kics/releases/tag/v2.1.3
 
-diff --git a/pkgs/development/python-modules/scales/default.nix b/pkgs/development/python-modules/scales/default.nix
-index c620c23119f1..e258bdf045f2 100644
---- a/pkgs/development/python-modules/scales/default.nix
-+++ b/pkgs/development/python-modules/scales/default.nix
-@@ -5,16 +5,17 @@
-   pytestCheckHook,
-   fetchpatch2,
-   six,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "scales";
-   version = "1.0.9";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "8b6930f7d4bf115192290b44c757af5e254e3fcfcb75ff9a51f5c96a404e2753";
-+    hash = "sha256-i2kw99S/EVGSKQtEx1evXiVOP8/Ldf+aUfXJakBOJ1M=";
-   };
- 
-   patches = [
-@@ -33,12 +34,16 @@ buildPythonPackage rec {
-     done;
-   '';
- 
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ six ];
-+
-   nativeCheckInputs = [ pytestCheckHook ];
--  propagatedBuildInputs = [ six ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Stats for Python processes";
-     homepage = "https://www.github.com/Cue/scales";
--    license = licenses.asl20;
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ pyrox0 ];
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348560
+base-commit: 9f6e7677b8fc2158edfe84c329b0d45a3092a7c7

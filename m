@@ -1,15 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: fix shell completion
-Date: Mon, 14 Oct 2024 07:58:00 +0000
-Message-ID: <344065.merged.1728892680@nixpkgs.nixlore.dev>
-In-Reply-To: <344065@nixpkgs.nixlore.dev>
-References: <344065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.render-markdown-nvim: remove unneeded nvim-treesitter dependency
+Date: Mon, 14 Oct 2024 12:30:32 +0000
+Message-ID: <344143.rc1799416316@nixpkgs.nixlore.dev>
+In-Reply-To: <344143.rc1772908462@nixpkgs.nixlore.dev>
+References: <344143@nixpkgs.nixlore.dev> <344143.rc1772908462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344065
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344143#discussion_r1799416316
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e187e0f18361e9c51a71abc391210ff3dc28801e.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1501,11 +1501,6 @@ in
+>      dependencies = with self; [ nvim-treesitter plenary-nvim ];
+>    };
+>  
+> -  render-markdown-nvim = super.render-markdown-nvim.overrideAttrs {
+> -    dependencies = with self; [ nvim-treesitter ];
+
+Oh, I didn't know.

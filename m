@@ -1,33 +1,20 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] gnome-weather: remove absolute path in desktop entry
+Subject: [PATCH 0/2] [Backport release-24.05] firefox: 131.0.2 -> 131.0.3
 Date: Mon, 14 Oct 2024 19:07:12 +0000
-Message-ID: <348601.patch.dc278337657d@nixpkgs.nixlore.dev>
-In-Reply-To: <348601@nixpkgs.nixlore.dev>
-References: <348601@nixpkgs.nixlore.dev>
+Message-ID: <348602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348601/commits/dc278337657dcdfdf632109b0769384109a7ec0e
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348602
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/gn/gnome-weather/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #348535.
 
-diff --git a/pkgs/by-name/gn/gnome-weather/package.nix b/pkgs/by-name/gn/gnome-weather/package.nix
-index 99a475963d3f..edbfa6503a97 100644
---- a/pkgs/by-name/gn/gnome-weather/package.nix
-+++ b/pkgs/by-name/gn/gnome-weather/package.nix
-@@ -55,8 +55,7 @@ stdenv.mkDerivation rec {
-     # entry point to the wrapped binary we get back to a wrapped
-     # binary.
-     substituteInPlace "data/org.gnome.Weather.service.in" \
--        --replace "Exec=@DATA_DIR@/@APP_ID@" \
--                  "Exec=$out/bin/gnome-weather"
-+        --replace-fail "Exec=@DATA_DIR@/@APP_ID@" "Exec=gnome-weather"
- 
-     chmod +x meson_post_install.py
-     patchShebangs meson_post_install.py
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348602
+base-commit: 9478a204bcc4024735d200f450ece8b6dddeb374

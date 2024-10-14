@@ -1,77 +1,85 @@
 From: "DCsunset" <DCsunset@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/murmur: support setting custom state directory
-Date: Mon, 14 Oct 2024 13:37:33 +0000
-Message-ID: <348534.patch.a5f7a2543bb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/murmur: support setting user and group for service
+Date: Mon, 14 Oct 2024 13:37:34 +0000
+Message-ID: <348534.patch.59b354da6476@nixpkgs.nixlore.dev>
 In-Reply-To: <348534@nixpkgs.nixlore.dev>
 References: <348534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348534/commits/a5f7a2543bb52e2a2875e0489867e059d6f70635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348534/commits/59b354da64763658cb717b6444db1a584293bdfd
 X-GitHub-Login: DCsunset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/murmur.nix | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ nixos/modules/services/networking/murmur.nix | 30 ++++++++++++++++----
+ 1 file changed, 24 insertions(+), 6 deletions(-)
 
 diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
-index 85676d29f2b1..f0277e9e9795 100644
+index f0277e9e9795..3d8a5ca96298 100644
 --- a/nixos/modules/services/networking/murmur.nix
 +++ b/nixos/modules/services/networking/murmur.nix
-@@ -6,7 +6,7 @@ let
-   cfg = config.services.murmur;
-   forking = cfg.logFile != null;
-   configFile = pkgs.writeText "murmurd.ini" ''
--    database=/var/lib/murmur/murmur.sqlite
-+    database=${cfg.stateDir}/murmur.sqlite
-     dbDriver=QSQLITE
- 
-     autobanAttempts=${toString cfg.autobanAttempts}
-@@ -69,6 +69,14 @@ in
+@@ -69,6 +69,24 @@ in
          '';
        };
  
-+      stateDir = mkOption {
-+        type = types.path;
-+        default = "/var/lib/murmur";
++      user = mkOption {
++        type = types.str;
++        default = "murmur";
 +        description = ''
-+          Directory to store data for the server.
++          The name of an existing user to use to run the service.
++          If not specified, the default user will be created.
 +        '';
 +      };
 +
-       autobanAttempts = mkOption {
-         type = types.int;
-         default = 10;
-@@ -257,7 +265,7 @@ in
-       environmentFile = mkOption {
-         type = types.nullOr types.path;
-         default = null;
--        example = "/var/lib/murmur/murmurd.env";
-+        example = literalExpression ''"''${config.services.murmur.stateDir}/murmurd.env"'';
-         description = ''
-           Environment file as defined in {manpage}`systemd.exec(5)`.
++      group = mkOption {
++        type = types.str;
++        default = "murmur";
++        description = ''
++          The name of an existing group to use to run the service.
++          If not specified, the default group will be created.
++        '';
++      };
++
+       stateDir = mkOption {
+         type = types.path;
+         default = "/var/lib/murmur";
+@@ -297,14 +315,14 @@ in
+   };
  
-@@ -291,7 +299,7 @@ in
    config = mkIf cfg.enable {
-     users.users.murmur = {
+-    users.users.murmur = {
++    users.users.murmur = mkIf (cfg.user == "murmur") {
        description     = "Murmur Service user";
--      home            = "/var/lib/murmur";
-+      home            = cfg.stateDir;
+       home            = cfg.stateDir;
        createHome      = true;
        uid             = config.ids.uids.murmur;
-       group           = "murmur";
-@@ -386,9 +394,9 @@ in
+-      group           = "murmur";
++      group           = cfg.group;
+     };
+-    users.groups.murmur = {
++    users.groups.murmur = mkIf (cfg.group == "murmur") {
+       gid             = config.ids.gids.murmur;
+     };
  
-         r ${config.environment.etc."os-release".source},
-         r ${config.environment.etc."lsb-release".source},
--        owner rwk /var/lib/murmur/murmur.sqlite,
--        owner rw /var/lib/murmur/murmur.sqlite-journal,
--        owner r /var/lib/murmur/,
-+        owner rwk ${cfg.stateDir}/murmur.sqlite,
-+        owner rw ${cfg.stateDir}/murmur.sqlite-journal,
-+        owner r ${cfg.stateDir}/,
-         r /run/murmur/murmurd.pid,
-         r /run/murmur/murmurd.ini,
-         r ${configFile},
+@@ -332,8 +350,8 @@ in
+         Restart = "always";
+         RuntimeDirectory = "murmur";
+         RuntimeDirectoryMode = "0700";
+-        User = "murmur";
+-        Group = "murmur";
++        User = cfg.user;
++        Group = cfg.group;
+ 
+         # service hardening
+         AmbientCapabilities = "CAP_NET_BIND_SERVICE";
+@@ -369,7 +387,7 @@ in
+           "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN"
+           "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+         <busconfig>
+-          <policy user="murmur">
++          <policy user="${cfg.user}">
+             <allow own="net.sourceforge.mumble.murmur"/>
+           </policy>
+ 

@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyproject-api: 1.7.1 -> 1.8.0
+Subject: Re: [PATCH 0/1] dsp: fix build with ffmpeg7
 Date: Mon, 14 Oct 2024 18:15:36 +0000
-Message-ID: <348581.r2367343920@nixpkgs.nixlore.dev>
-In-Reply-To: <348581@nixpkgs.nixlore.dev>
-References: <348581@nixpkgs.nixlore.dev>
+Message-ID: <348592.r2367343936@nixpkgs.nixlore.dev>
+In-Reply-To: <348592@nixpkgs.nixlore.dev>
+References: <348592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348581#pullrequestreview-2367343920
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348592#pullrequestreview-2367343936
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update is already in `staging`. Was done during the last Python mass update cycle.
+Approved.
+
+Thanks!
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

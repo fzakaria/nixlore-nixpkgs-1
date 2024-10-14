@@ -1,22 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: 8.0.3 -> 9.0.0
-Date: Mon, 14 Oct 2024 13:14:08 +0000
-Message-ID: <346873.rc1799491087@nixpkgs.nixlore.dev>
-In-Reply-To: <346873.rc1798556598@nixpkgs.nixlore.dev>
-References: <346873@nixpkgs.nixlore.dev> <346873.rc1798556598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edgedb: 5.3.0 -> 5.4.1
+Date: Mon, 14 Oct 2024 16:40:13 +0000
+Message-ID: <346876.c2411754871@nixpkgs.nixlore.dev>
+In-Reply-To: <346876@nixpkgs.nixlore.dev>
+References: <346876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346873#discussion_r1799491087
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346876#issuecomment-2411754871
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -42,6 +42,8 @@
->    Users can use it by `services.displayManager.ly.enable` and config it by
->    `services.displayManager.ly.settings` to generate `/etc/ly/config.ini`
->  
-> +- `forgejo` has been upgraded to version 9.0, see the [release notes](https://codeberg.org/forgejo/forgejo/milestone/7235).
-
-If a user has changed from the default LTS version, I personally consider that explicit opting in.
+Where is an allowance for the MIT license made for edgedb? Having trouble locating it and that makes me wonder if licensing has changed and MIT is no longer allowed.

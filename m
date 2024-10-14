@@ -1,15 +1,18 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinentry: remove qt5.mkDerivation usage
-Date: Mon, 14 Oct 2024 18:57:59 +0000
-Message-ID: <348468.merged.1728932279@nixpkgs.nixlore.dev>
-In-Reply-To: <348468@nixpkgs.nixlore.dev>
-References: <348468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.websockets: disable failing test
+Date: Mon, 14 Oct 2024 19:02:06 +0000
+Message-ID: <348544.c2412016685@nixpkgs.nixlore.dev>
+In-Reply-To: <348544@nixpkgs.nixlore.dev>
+References: <348544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348468
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348544#issuecomment-2412016685
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5d2c9c7d43b63562f62e5e90c8158dc4be8caa2.
+I've cherry-picked your commits into my odoo pr #346397
+and aiohttp test breakage fix as well.
+
+thanks for the quick fixes.

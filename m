@@ -1,47 +1,70 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nixos/network-interfaces-scripted:_fix_shellcheck_f?= =?utf-8?q?indings_with_enabl=E2=80=A6?=
-Date: Mon, 14 Oct 2024 16:17:13 +0000
-Message-ID: <348564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/network-interfaces-scripted: fix shellcheck findings with enableStrictShellChecks enabled
+Date: Mon, 14 Oct 2024 16:17:14 +0000
+Message-ID: <348564.patch.b6558eaba214@nixpkgs.nixlore.dev>
+In-Reply-To: <348564@nixpkgs.nixlore.dev>
+References: <348564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348564/commits/b6558eaba214bd7aa186605ffa005e531594f971
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…eStrictShellChecks enabled
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/tasks/network-interfaces-scripted.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348564
-base-commit: 9f6e7677b8fc2158edfe84c329b0d45a3092a7c7
+diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+index 83c0dc27885e..1b40d3d09c6f 100644
+--- a/nixos/modules/tasks/network-interfaces-scripted.nix
++++ b/nixos/modules/tasks/network-interfaces-scripted.nix
+@@ -192,7 +192,7 @@ let
+             script =
+               ''
+                 state="/run/nixos/network/addresses/${i.name}"
+-                mkdir -p $(dirname "$state")
++                mkdir -p "$(dirname "$state")"
+ 
+                 ip link set dev "${i.name}" up
+ 
+@@ -203,17 +203,17 @@ let
+                   ''
+                     echo "${cidr}" >> $state
+                     echo -n "adding address ${cidr}... "
+-                    if out=$(ip addr replace "${cidr}" dev "${i.name}" 2>&1); then
++                    if out="$(ip addr replace "${cidr}" dev "${i.name}" 2>&1)"; then
+                       echo "done"
+                     else
+-                      echo "'ip addr replace "${cidr}" dev "${i.name}"' failed: $out"
++                      echo "'ip addr replace ${cidr} dev ${i.name}' failed: $out"
+                       exit 1
+                     fi
+                   ''
+                 )}
+ 
+                 state="/run/nixos/network/routes/${i.name}"
+-                mkdir -p $(dirname "$state")
++                mkdir -p "$(dirname "$state")"
+ 
+                 ${flip concatMapStrings (i.ipv4.routes ++ i.ipv6.routes) (route:
+                   let
+@@ -237,7 +237,7 @@ let
+             preStop = ''
+               state="/run/nixos/network/routes/${i.name}"
+               if [ -e "$state" ]; then
+-                while read cidr; do
++                while read -r cidr; do
+                   echo -n "deleting route $cidr... "
+                   ip route del "$cidr" dev "${i.name}" >/dev/null 2>&1 && echo "done" || echo "failed"
+                 done < "$state"
+@@ -246,7 +246,7 @@ let
+ 
+               state="/run/nixos/network/addresses/${i.name}"
+               if [ -e "$state" ]; then
+-                while read cidr; do
++                while read -r cidr; do
+                   echo -n "deleting address $cidr... "
+                   ip addr del "$cidr" dev "${i.name}" >/dev/null 2>&1 && echo "done" || echo "failed"
+                 done < "$state"

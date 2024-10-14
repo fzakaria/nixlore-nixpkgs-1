@@ -1,30 +1,15 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngs: init at 0.2.16
-Date: Mon, 14 Oct 2024 10:56:47 +0000
-Message-ID: <345886.c2410859680@nixpkgs.nixlore.dev>
-In-Reply-To: <345886@nixpkgs.nixlore.dev>
-References: <345886@nixpkgs.nixlore.dev>
+Subject: Re: Update request: edgedb 5.3.0 -> 5.4.1
+Date: Mon, 14 Oct 2024 19:22:03 +0000
+Message-ID: <345808.closed.1728933723@nixpkgs.nixlore.dev>
+In-Reply-To: <345808@nixpkgs.nixlore.dev>
+References: <345808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345886#issuecomment-2410859680
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345808
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't seem to build properly, here's the relevant log:
-```
-build flags: -j12 SHELL=/nix/store/izpf49b74i15pcr9708s3xdwyqs4jxwl-bash-5.2p32/bin/bash
-[ 14%] Generating syntax.include
-[ 14%] Generating errno.include
-[ 21%] Generating pcre_constants.include
-[ 28%] Generating stdlib.ngs.h
-/nix/store/izpf49b74i15pcr9708s3xdwyqs4jxwl-bash-5.2p32/bin/bash: line 1: /build/source/build-scripts/make-errno-include.sh: cannot execute: required file not found
-make[2]: *** [CMakeFiles/ngs.dir/build.make:89: errno.include] Error 127
-make[2]: *** Deleting file 'errno.include'
-make[2]: *** Waiting for unfinished jobs....
-make[1]: *** [CMakeFiles/Makefile2:84: CMakeFiles/ngs.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-[ 28%] Built target man
-make: *** [Makefile:146: all] Error 2
-```
+Closed.

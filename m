@@ -1,19 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom: v12.2 -> v12.3
-Date: Mon, 14 Oct 2024 17:02:25 +0000
-Message-ID: <348561.r2367201780@nixpkgs.nixlore.dev>
-In-Reply-To: <348561@nixpkgs.nixlore.dev>
-References: <348561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llvmPackages_12: build from monorepo source
+Date: Mon, 14 Oct 2024 17:03:55 +0000
+Message-ID: <348568.c2411802203@nixpkgs.nixlore.dev>
+In-Reply-To: <348568@nixpkgs.nixlore.dev>
+References: <348568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348561#pullrequestreview-2367201780
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348568#issuecomment-2411802203
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on x86_64-linux, lgtm
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+I'm going to re-test everything, now that everything is rebased on staging, just to be sure.

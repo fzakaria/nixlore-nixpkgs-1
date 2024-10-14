@@ -1,42 +1,174 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/swapspace: init module
-Date: Mon, 14 Oct 2024 18:00:59 +0000
-Message-ID: <348588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/swapspace: init module
+Date: Mon, 14 Oct 2024 18:01:00 +0000
+Message-ID: <348588.patch.80ea320fe72b@nixpkgs.nixlore.dev>
+In-Reply-To: <348588@nixpkgs.nixlore.dev>
+References: <348588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348588/commits/80ea320fe72bd16d9add8a34a6b6aa3880bb9f58
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a swapspace nixos module.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @Luflosi
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+Co-authored-by: Luflosi <luflosi@luflosi.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/348588
-base-commit: 05e3b3d344c2bb880135da1b1c29be318af330be
+ .../manual/release-notes/rl-2411.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/system/swapspace.nix   | 120 ++++++++++++++++++
+ 3 files changed, 123 insertions(+)
+ create mode 100644 nixos/modules/services/system/swapspace.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 8123f2ca52e9..c85e239555d4 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -204,6 +204,8 @@
+ 
+ - [tiny-dfr](https://github.com/WhatAmISupposedToPutHere/tiny-dfr), a dynamic function row daemon for the Touch Bar found on some Apple laptops. Available as [hardware.apple.touchBar.enable](options.html#opt-hardware.apple.touchBar.enable).
+ 
++- [Swapspace](https://github.com/Tookmund/Swapspace), a dynamic swap space manager, turns your unused free space into swap automatically. Available as [services.swapspace](#opt-services.swapspace.enable).
++
+ ## Backward Incompatibilities {#sec-release-24.11-incompatibilities}
+ 
+ - The `sound` options have been removed or renamed, as they had a lot of unintended side effects. See [below](#sec-release-24.11-migration-sound) for details.
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index a014c93afede..8ac8ba6fef0d 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1357,6 +1357,7 @@
+   ./services/system/nscd.nix
+   ./services/system/saslauthd.nix
+   ./services/system/self-deploy.nix
++  ./services/system/swapspace.nix
+   ./services/system/systembus-notify.nix
+   ./services/system/systemd-lock-handler.nix
+   ./services/system/uptimed.nix
+diff --git a/nixos/modules/services/system/swapspace.nix b/nixos/modules/services/system/swapspace.nix
+new file mode 100644
+index 000000000000..9dfea492cd67
+--- /dev/null
++++ b/nixos/modules/services/system/swapspace.nix
+@@ -0,0 +1,120 @@
++{
++  config,
++  lib,
++  pkgs,
++  utils,
++  ...
++}:
++let
++  cfg = config.services.swapspace;
++  inherit (lib)
++    types
++    mkOption
++    mkPackageOption
++    mkEnableOption
++    ;
++  configFile = pkgs.writeText "swapspace.conf" (lib.generators.toKeyValue { } cfg.settings);
++in
++{
++  options.services.swapspace = {
++    enable = mkEnableOption "Swapspace, a dynamic swap space manager";
++    package = mkPackageOption pkgs "swapspace" { };
++    extraArgs = mkOption {
++      type = types.listOf types.str;
++      default = [ ];
++      example = [
++        "-P"
++        "-v"
++      ];
++      description = "Any extra arguments to pass to swapspace";
++    };
++    settings = mkOption {
++      type = types.submodule {
++        options = {
++          swappath = mkOption {
++            type = types.str;
++            default = "/var/lib/swapspace";
++            description = "Location where swapspace may create and delete swapfiles";
++          };
++          lower_freelimit = mkOption {
++            type = types.ints.between 0 99;
++            default = 20;
++            description = "Lower free-space threshold: if the percentage of free space drops below this number, additional swapspace is allocated";
++          };
++          upper_freelimit = mkOption {
++            type = types.ints.between 0 100;
++            default = 60;
++            description = "Upper free-space threshold: if the percentage of free space exceeds this number, swapspace will attempt to free up swapspace";
++          };
++          freetarget = mkOption {
++            type = types.ints.between 2 99;
++            default = 30;
++            description = ''
++              Percentage of free space swapspace should aim for when adding swapspace.
++              This should fall somewhere between lower_freelimit and upper_freelimit.
++            '';
++          };
++          min_swapsize = mkOption {
++            type = types.str;
++            default = "4m";
++            description = "Smallest allowed size for individual swapfiles";
++          };
++          max_swapsize = mkOption {
++            type = types.str;
++            default = "2t";
++            description = "Greatest allowed size for individual swapfiles";
++          };
++          cooldown = mkOption {
++            type = types.ints.unsigned;
++            default = 600;
++            description = ''
++              Duration (roughly in seconds) of the moratorium on swap allocation that is instated if disk space runs out, or the cooldown time after a new swapfile is successfully allocated before swapspace will consider deallocating swap space again.
++              The default cooldown period is about 10 minutes.
++            '';
++          };
++          buffer_elasticity = mkOption {
++            type = types.ints.between 0 100;
++            default = 30;
++            description = ''Percentage of buffer space considered to be "free"'';
++          };
++          cache_elasticity = mkOption {
++            type = types.ints.between 0 100;
++            default = 80;
++            description = ''Percentage of cache space considered to be "free"'';
++          };
++        };
++      };
++      default = { };
++      description = ''
++        Config file for swapspace.
++        See the options here: <https://github.com/Tookmund/Swapspace/blob/master/swapspace.conf>
++      '';
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++    systemd.packages = [ cfg.package ];
++    systemd.services.swapspace = {
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        ExecStart = [
++          ""
++          "${lib.getExe cfg.package} -c ${configFile} ${utils.escapeSystemdExecArgs cfg.extraArgs}"
++        ];
++      };
++    };
++    systemd.tmpfiles.settings.swapspace = {
++      ${cfg.settings.swappath}.d = {
++        mode = "0700";
++      };
++    };
++  };
++
++  meta = {
++    maintainers = with lib.maintainers; [
++      Luflosi
++      phanirithvij
++    ];
++  };
++}

@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] sway-assign-cgroups: 0.4.0 -> 0.4.1
-Date: Mon, 14 Oct 2024 14:00:47 +0000
-Message-ID: <348537.patch.5b22758e6122@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] debian-goodies: 0.88.1 -> 0.88.2
+Date: Mon, 14 Oct 2024 14:00:48 +0000
+Message-ID: <348537.patch.80ed967515f5@nixpkgs.nixlore.dev>
 In-Reply-To: <348537@nixpkgs.nixlore.dev>
 References: <348537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/5b22758e6122509bfea08d365d093a3743cf8ef3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/80ed967515f5192c4a4aa5d6a195207b43c2eccf
 X-GitHub-Login: yuanwang-wf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sw/sway-assign-cgroups/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/debian-goodies/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sw/sway-assign-cgroups/package.nix b/pkgs/by-name/sw/sway-assign-cgroups/package.nix
-index e92dc058eaef..5b879c783c87 100644
---- a/pkgs/by-name/sw/sway-assign-cgroups/package.nix
-+++ b/pkgs/by-name/sw/sway-assign-cgroups/package.nix
-@@ -5,12 +5,12 @@
+diff --git a/pkgs/applications/misc/debian-goodies/default.nix b/pkgs/applications/misc/debian-goodies/default.nix
+index 897881dec46c..6e0fc3a0fb4a 100644
+--- a/pkgs/applications/misc/debian-goodies/default.nix
++++ b/pkgs/applications/misc/debian-goodies/default.nix
+@@ -10,14 +10,14 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "sway-assign-cgroups";
--  version = "0.4.0";
-+  version = "0.4.1";
-   src = fetchFromGitHub {
-     owner = "alebastr";
-     repo = "sway-systemd";
--    rev = "v${version}";
--    hash = "sha256-wznYE1/lVJtvf5Nq96gbPYisxc2gWLahVydwcH1vwoQ=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-AJ87/sPy8IVJgb5YehfUfNTOFEDithLfiTxgZfZf238=";
+ stdenv.mkDerivation rec {
+   pname = "debian-goodies";
+-  version = "0.88.1";
++  version = "0.88.2";
+ 
+   src = fetchFromGitLab {
+     domain = "salsa.debian.org";
+     owner = "debian";
+     repo = "debian-goodies";
+     rev = "debian/${version}";
+-    sha256 = "sha256-g1xeWhCkC7HEHHOJpcZ6JFA9jmavJE0lUX1Cmp5A0QQ=";
++    sha256 = "sha256-KPPRxYmCEYwlUAR29tc8w4rerXpswO/rbpEjXPoDV4Q=";
    };
-   format = "other";
  
+   postPatch = ''

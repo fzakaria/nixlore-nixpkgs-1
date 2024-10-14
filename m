@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Python2 compatible version of chardet
-Date: Mon, 14 Oct 2024 13:35:16 +0000
-Message-ID: <348428.closed.1728912916@nixpkgs.nixlore.dev>
-In-Reply-To: <348428@nixpkgs.nixlore.dev>
-References: <348428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] junicode: 2.208 -> 2.209
+Date: Mon, 14 Oct 2024 13:36:20 +0000
+Message-ID: <348302.merged.1728912980@nixpkgs.nixlore.dev>
+In-Reply-To: <348302@nixpkgs.nixlore.dev>
+References: <348302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348428
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348302
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 6bd8f78df7123b2a43f86a6f1b29836545b50f5c.

@@ -1,122 +1,112 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/coturn: set up sandboxing
-Date: Mon, 14 Oct 2024 01:39:28 +0000
-Message-ID: <348396.patch.6d9089c67dec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/coturn: reindent, unclutter
+Date: Mon, 14 Oct 2024 01:39:29 +0000
+Message-ID: <348396.patch.72dd22a02df8@nixpkgs.nixlore.dev>
 In-Reply-To: <348396@nixpkgs.nixlore.dev>
 References: <348396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348396/commits/6d9089c67dec1c62750f21b8fb2862e0e601f189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348396/commits/72dd22a02df88371c04216781acff3d55d2c2c03
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Make the module slightly easier to browse.
 ---
- nixos/modules/services/networking/coturn.nix | 71 +++++++++++++++-----
- nixos/tests/coturn.nix                       |  2 +
- 2 files changed, 58 insertions(+), 15 deletions(-)
+ nixos/modules/services/networking/coturn.nix | 70 ++++++++++----------
+ 1 file changed, 35 insertions(+), 35 deletions(-)
 
 diff --git a/nixos/modules/services/networking/coturn.nix b/nixos/modules/services/networking/coturn.nix
-index 40c157d1006e..215d679c09dd 100644
+index 215d679c09dd..ab8806dc03a1 100644
 --- a/nixos/modules/services/networking/coturn.nix
 +++ b/nixos/modules/services/networking/coturn.nix
-@@ -1,4 +1,4 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, pkgs, utils, ... }:
- let
+@@ -3,39 +3,39 @@ let
    cfg = config.services.coturn;
    pidfile = "/run/turnserver/turnserver.pid";
-@@ -341,25 +341,66 @@ in {
-           '' }
-           chmod 640 ${runConfig}
-         '';
--        serviceConfig = {
-+        serviceConfig = rec {
-           Type = "simple";
--          ExecStart = "${pkgs.coturn}/bin/turnserver -c ${runConfig}";
--          RuntimeDirectory = "turnserver";
-+          ExecStart = utils.escapeSystemdExecArgs [
-+            (lib.getExe' pkgs.coturn "turnserver")
-+            "-c"
-+            runConfig
-+          ];
-           User = "turnserver";
-           Group = "turnserver";
--          AmbientCapabilities =
--            lib.mkIf (
--              cfg.listening-port < 1024 ||
--              cfg.alt-listening-port < 1024 ||
--              cfg.tls-listening-port < 1024 ||
--              cfg.alt-tls-listening-port < 1024 ||
--              cfg.min-port < 1024
--            ) "cap_net_bind_service";
-+          RuntimeDirectory = [
-+            "coturn"
-+            "turnserver"
-+          ];
-+          RuntimeDirectoryMode = "0700";
-           Restart = "on-abort";
-+
-+          # Hardening
-+          AmbientCapabilities = if
-+            cfg.listening-port < 1024 ||
-+            cfg.alt-listening-port < 1024 ||
-+            cfg.tls-listening-port < 1024 ||
-+            cfg.alt-tls-listening-port < 1024 ||
-+            cfg.min-port < 1024
-+            then [ "CAP_NET_BIND_SERVICE" ] else [ "" ];
-+          CapabilityBoundingSet = AmbientCapabilities;
-+          DevicePolicy = "closed";
-+          LockPersonality = true;
-+          MemoryDenyWriteExecute = true;
-+          NoNewPrivileges = true;
-+          PrivateDevices = true;
-+          PrivateTmp = true;
-+          PrivateUsers = true;
-+          ProcSubset = "pid";
-+          ProtectClock = true;
-+          ProtectControlGroups = true;
-+          ProtectHome = true;
-+          ProtectHostname = true;
-+          ProtectKernelLogs = true;
-+          ProtectKernelModules = true;
-+          ProtectKernelTunables = true;
-+          ProtectProc = "invisible";
-+          ProtectSystem = "strict";
-+          RemoveIPC = true;
-+          RestrictAddressFamilies = [
-+            "AF_INET"
-+            "AF_INET6"
-+          ] ++ lib.optionals (cfg.listening-ips == [ ]) [
-+            # only used for interface discovery when no listening ips are configured
-+            "AF_NETLINK"
-+          ];
-+          RestrictNamespaces = true;
-+          RestrictRealtime = true;
-+          RestrictSUIDSGID = true;
-+          SystemCallArchitectures = "native";
-+          SystemCallFilter = [
-+            "@system-service"
-+            "~@privileged @resources"
-+          ];
-+          UMask = "0077";
+   configFile = pkgs.writeText "turnserver.conf" ''
+-listening-port=${toString cfg.listening-port}
+-tls-listening-port=${toString cfg.tls-listening-port}
+-alt-listening-port=${toString cfg.alt-listening-port}
+-alt-tls-listening-port=${toString cfg.alt-tls-listening-port}
+-${lib.concatStringsSep "\n" (map (x: "listening-ip=${x}") cfg.listening-ips)}
+-${lib.concatStringsSep "\n" (map (x: "relay-ip=${x}") cfg.relay-ips)}
+-min-port=${toString cfg.min-port}
+-max-port=${toString cfg.max-port}
+-${lib.optionalString cfg.lt-cred-mech "lt-cred-mech"}
+-${lib.optionalString cfg.no-auth "no-auth"}
+-${lib.optionalString cfg.use-auth-secret "use-auth-secret"}
+-${lib.optionalString (cfg.static-auth-secret != null) ("static-auth-secret=${cfg.static-auth-secret}")}
+-${lib.optionalString (cfg.static-auth-secret-file != null) ("static-auth-secret=#static-auth-secret#")}
+-realm=${cfg.realm}
+-${lib.optionalString cfg.no-udp "no-udp"}
+-${lib.optionalString cfg.no-tcp "no-tcp"}
+-${lib.optionalString cfg.no-tls "no-tls"}
+-${lib.optionalString cfg.no-dtls "no-dtls"}
+-${lib.optionalString cfg.no-udp-relay "no-udp-relay"}
+-${lib.optionalString cfg.no-tcp-relay "no-tcp-relay"}
+-${lib.optionalString (cfg.cert != null) "cert=${cfg.cert}"}
+-${lib.optionalString (cfg.pkey != null) "pkey=${cfg.pkey}"}
+-${lib.optionalString (cfg.dh-file != null) ("dh-file=${cfg.dh-file}")}
+-no-stdout-log
+-syslog
+-pidfile=${pidfile}
+-${lib.optionalString cfg.secure-stun "secure-stun"}
+-${lib.optionalString cfg.no-cli "no-cli"}
+-cli-ip=${cfg.cli-ip}
+-cli-port=${toString cfg.cli-port}
+-${lib.optionalString (cfg.cli-password != null) ("cli-password=${cfg.cli-password}")}
+-${cfg.extraConfig}
+-'';
++    listening-port=${toString cfg.listening-port}
++    tls-listening-port=${toString cfg.tls-listening-port}
++    alt-listening-port=${toString cfg.alt-listening-port}
++    alt-tls-listening-port=${toString cfg.alt-tls-listening-port}
++    ${lib.concatStringsSep "\n" (map (x: "listening-ip=${x}") cfg.listening-ips)}
++    ${lib.concatStringsSep "\n" (map (x: "relay-ip=${x}") cfg.relay-ips)}
++    min-port=${toString cfg.min-port}
++    max-port=${toString cfg.max-port}
++    ${lib.optionalString cfg.lt-cred-mech "lt-cred-mech"}
++    ${lib.optionalString cfg.no-auth "no-auth"}
++    ${lib.optionalString cfg.use-auth-secret "use-auth-secret"}
++    ${lib.optionalString (cfg.static-auth-secret != null) "static-auth-secret=${cfg.static-auth-secret}"}
++    ${lib.optionalString (cfg.static-auth-secret-file != null) "static-auth-secret=#static-auth-secret#"}
++    realm=${cfg.realm}
++    ${lib.optionalString cfg.no-udp "no-udp"}
++    ${lib.optionalString cfg.no-tcp "no-tcp"}
++    ${lib.optionalString cfg.no-tls "no-tls"}
++    ${lib.optionalString cfg.no-dtls "no-dtls"}
++    ${lib.optionalString cfg.no-udp-relay "no-udp-relay"}
++    ${lib.optionalString cfg.no-tcp-relay "no-tcp-relay"}
++    ${lib.optionalString (cfg.cert != null) "cert=${cfg.cert}"}
++    ${lib.optionalString (cfg.pkey != null) "pkey=${cfg.pkey}"}
++    ${lib.optionalString (cfg.dh-file != null) "dh-file=${cfg.dh-file}"}
++    no-stdout-log
++    syslog
++    pidfile=${pidfile}
++    ${lib.optionalString cfg.secure-stun "secure-stun"}
++    ${lib.optionalString cfg.no-cli "no-cli"}
++    cli-ip=${cfg.cli-ip}
++    cli-port=${toString cfg.cli-port}
++    ${lib.optionalString (cfg.cli-password != null) "cli-password=${cfg.cli-password}"}
++    ${cfg.extraConfig}
++  '';
+ in {
+   options = {
+     services.coturn = {
+@@ -301,7 +301,7 @@ in {
+     };
+   };
+ 
+-  config = lib.mkIf cfg.enable (lib.mkMerge ([
++  config = lib.mkIf cfg.enable (lib.mkMerge [
+     { assertions = [
+       { assertion = cfg.static-auth-secret != null -> cfg.static-auth-secret-file == null ;
+         message = "static-auth-secret and static-auth-secret-file cannot be set at the same time";
+@@ -402,5 +402,5 @@ in {
+           UMask = "0077";
          };
        };
--    systemd.tmpfiles.rules = [
--      "d  /run/coturn 0700 turnserver turnserver - -"
--    ];
-   }]));
+-  }]));
++  }]);
  }
-diff --git a/nixos/tests/coturn.nix b/nixos/tests/coturn.nix
-index b44bf8d06e39..b3c96dba35f8 100644
---- a/nixos/tests/coturn.nix
-+++ b/nixos/tests/coturn.nix
-@@ -30,5 +30,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-           secretsfile.fail("${pkgs.coturn}/bin/turnutils_uclient -W some-very-secret-string 127.0.0.1 -DgX -e 127.0.0.1 -n 1 -c -y")
-           # allowed-peer-ip, should succeed:
-           secretsfile.succeed("${pkgs.coturn}/bin/turnutils_uclient -W some-very-secret-string 192.168.1.2 -DgX -e 192.168.1.2 -n 1 -c -y")
-+
-+      default.log(default.execute("systemd-analyze security coturn.service | grep -v '✓'")[1])
-     '';
- })

@@ -1,17 +1,15 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libusbp: 1.3.0 -> 1.3.1
-Date: Mon, 14 Oct 2024 07:01:30 +0000
-Message-ID: <348310.r2365534668@nixpkgs.nixlore.dev>
-In-Reply-To: <348310@nixpkgs.nixlore.dev>
-References: <348310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: fix race between namespace setup and resolvconf
+Date: Mon, 14 Oct 2024 07:02:01 +0000
+Message-ID: <348305.c2410201754@nixpkgs.nixlore.dev>
+In-Reply-To: <348305@nixpkgs.nixlore.dev>
+References: <348305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348310#pullrequestreview-2365534668
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348305#issuecomment-2410201754
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bzizou <bzizou@users.noreply.github.com>
+(Note: the race condition is still a thing, but it's not blocking the channel)

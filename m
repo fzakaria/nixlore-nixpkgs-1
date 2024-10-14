@@ -1,21 +1,17 @@
-From: "idlip" <idlip@users.noreply.github.com>
+From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Remove or Move mosquitto.md text file
-Date: Mon, 14 Oct 2024 06:21:02 +0000
-Message-ID: <348455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xh: 0.22.2 -> 0.23.0
+Date: Mon, 14 Oct 2024 06:21:30 +0000
+Message-ID: <348400.r2365445162@nixpkgs.nixlore.dev>
+In-Reply-To: <348400@nixpkgs.nixlore.dev>
+References: <348400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348455
-X-GitHub-Login: idlip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348400#pullrequestreview-2365445162
+X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure why is there markdown doc file with all nix files.
+Approved.
 
-Probably should be moved into doc or wiki?
-
-Edit: File path
-nixos/modules/services/networking/mosquitto.md [mosquitto.md](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/mosquitto.md)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/348455
+Reviewed-by: bhankas <bhankas@users.noreply.github.com>

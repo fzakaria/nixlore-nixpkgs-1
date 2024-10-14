@@ -1,25 +1,25 @@
-From: "hauskens" <hauskens@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seq-cli: init at 2024.3.922
-Date: Mon, 14 Oct 2024 18:41:36 +0000
-Message-ID: <348595.rc1799944105@nixpkgs.nixlore.dev>
-In-Reply-To: <348595.rc1799927650@nixpkgs.nixlore.dev>
-References: <348595@nixpkgs.nixlore.dev> <348595.rc1799927650@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_deno_1.46.3_=E2=86=92_2.0.0?=
+Date: Mon, 14 Oct 2024 18:46:33 +0000
+Message-ID: <348599.c2411993307@nixpkgs.nixlore.dev>
+In-Reply-To: <348599@nixpkgs.nixlore.dev>
+References: <348599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348595#discussion_r1799944105
-X-GitHub-Login: hauskens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348599#issuecomment-2411993307
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/seq-cli/package.nix b/pkgs/by-name/se/seq-cli/package.nix
-> @@ -0,0 +1,41 @@
-> +{
-> +  lib,
-> +  buildDotnetModule,
-> +  fetchFromGitHub,
-> +  dotnetCorePackages,
-> +  testers,
-> +  seq-cli,
+Hello. Deno 2 has been merged, it just hasn't reached unstable yet.
 
-Thanks for the input! I've applied them now as suggested
+#347484
+
+I dont plan on backporting 2 for a few reasons.
+
+1. Stable is always fairly behind on Deno so for latest I would advise pulling in deno from unstable.
+2. Deno 2 introduces breaking changes which is against our policy for backports (might also require a rust backport)
+3. 24.11 will be released in the near future
+
+Thanks :)

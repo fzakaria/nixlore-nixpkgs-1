@@ -1,15 +1,27 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "st3iny" <st3iny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/swraid: enable it by default
-Date: Mon, 14 Oct 2024 11:30:22 +0000
-Message-ID: <348134.c2410939924@nixpkgs.nixlore.dev>
-In-Reply-To: <348134@nixpkgs.nixlore.dev>
-References: <348134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud-notify_push: fix connecting to mysql via socket
+Date: Mon, 14 Oct 2024 11:30:47 +0000
+Message-ID: <348114.rc1799320139@nixpkgs.nixlore.dev>
+In-Reply-To: <348114.rc1799113853@nixpkgs.nixlore.dev>
+References: <348114@nixpkgs.nixlore.dev> <348114.rc1799113853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348134#issuecomment-2410939924
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348114#discussion_r1799320139
+X-GitHub-Login: st3iny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The swraid module was pretty broken last time I checked. It shipped with a bunch of systemd services that try to call things in /usr and /opt etc. Has this since been fixed?
+> diff --git a/nixos/modules/services/web-apps/nextcloud-notify_push.nix b/nixos/modules/services/web-apps/nextcloud-notify_push.nix
+> @@ -77,15 +77,22 @@ in
+> [...]
+> +        isMysql = dbType == "mysql";
+> +        isSocket = (isPostgresql && dbHostHasPrefix "/") || (isMysql && dbHostHasPrefix "localhost:/");
+>          dbHost = lib.optionalString (cfg.dbhost != null) (if
+>            isSocket then
+> -            if dbType == "postgresql" then "?host=${cfg.dbhost}" else
+> -            if dbType == "mysql" then "?socket=${cfg.dbhost}" else throw "unsupported dbtype"
+> +            if isPostgresql then "" else
+> +            if isMysql then "@localhost" else throw "unsupported dbtype"
+
+Done

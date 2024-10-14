@@ -1,31 +1,42 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] nixos/release-notes: add saunafs under "New modules" sections
-Date: Mon, 14 Oct 2024 14:00:08 +0000
-Message-ID: <348537.patch.24d4751e4e10@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] supergfxctl: 5.2.1 -> 5.2.4
+Date: Mon, 14 Oct 2024 14:00:09 +0000
+Message-ID: <348537.patch.fdb91f4ec085@nixpkgs.nixlore.dev>
 In-Reply-To: <348537@nixpkgs.nixlore.dev>
 References: <348537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/24d4751e4e10a53262d17f5b44138120078afc0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/fdb91f4ec0854ac16dcc03bf38b5c73824570be5
 X-GitHub-Login: yuanwang-wf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/system/supergfxctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index a31d9898d74d..f717ae879eef 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -175,6 +175,8 @@
+diff --git a/pkgs/applications/system/supergfxctl/default.nix b/pkgs/applications/system/supergfxctl/default.nix
+index 3fd0182e66a2..2318a4c96725 100644
+--- a/pkgs/applications/system/supergfxctl/default.nix
++++ b/pkgs/applications/system/supergfxctl/default.nix
+@@ -7,16 +7,16 @@
  
- - [Immich](https://github.com/immich-app/immich), a self-hosted photo and video backup solution. Available as [services.immich](#opt-services.immich.enable).
+ rustPlatform.buildRustPackage rec {
+   pname = "supergfxctl";
+-  version = "5.2.1";
++  version = "5.2.4";
  
-+- [saunafs](https://saunafs.com) Distributed POSIX file system. Available as [services.saunafs](options.html#opt-services.saunafs).
-+
- - [obs-studio](https://obsproject.com/), Free and open source software for video recording and live streaming. Available as [programs.obs-studio.enable](#opt-programs.obs-studio.enable).
+   src = fetchFromGitLab {
+     owner = "asus-linux";
+     repo = "supergfxctl";
+     rev = version;
+-    hash = "sha256-gjMLyT3pvQhmjz9SFbYlDAqg+tCX5ORkCkcnyBzO5ws=";
++    hash = "sha256-ie5JPHBvypUtPStwA/aO4GeQ/qbHTzUJF3T4QuW6JNc=";
+   };
  
- - [Veilid](https://veilid.com), a headless server that enables privacy-focused data sharing and messaging on a peer-to-peer network. Available as [services.veilid](#opt-services.veilid.enable).
+-  cargoHash = "sha256-ndugyiAYPDyue2Ajxx22BNvYc9iBTxZqP5OxaqmC7U0=";
++  cargoHash = "sha256-qZC4axeRnKgUNGDFzmdvN/mwkcqsh8KwLlM6oGT19e8=";
+ 
+   postPatch = ''
+     substituteInPlace data/supergfxd.service --replace /usr/bin/supergfxd $out/bin/supergfxd

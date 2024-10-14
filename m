@@ -1,47 +1,68 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "Patrick Chilton" <chpatrick@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anyk: add javafx to classpath
-Date: Mon, 14 Oct 2024 19:29:18 +0000
-Message-ID: <348605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anyk: use OpenJDK with JavaFX
+Date: Mon, 14 Oct 2024 19:29:19 +0000
+Message-ID: <348605.patch.d8039594c585@nixpkgs.nixlore.dev>
+In-Reply-To: <348605@nixpkgs.nixlore.dev>
+References: <348605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348605/commits/d8039594c5852606fddd11e47b62a3026d91177c
 X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Made ANYK use openjdk with JavaFX and webkit enabled to make authentication work.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/an/anyk/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348605
-base-commit: 6dcfaeb324822a6988afefb571a8318c7bbd935d
+diff --git a/pkgs/by-name/an/anyk/package.nix b/pkgs/by-name/an/anyk/package.nix
+index 4e9a92081d5d..d5a38a800304 100644
+--- a/pkgs/by-name/an/anyk/package.nix
++++ b/pkgs/by-name/an/anyk/package.nix
+@@ -3,6 +3,7 @@
+ , fetchurl
+ , fetchzip
+ , openjdk
++, openjfx
+ , writeScript
+ , runCommandLocal
+ , bash
+@@ -24,10 +25,16 @@ let
+     stripRoot = false;
+   };
+ 
+-  # ÁNYK uses some SOAP stuff that's not shipped with OpenJDK any more.
+-  # We don't really want to use openjdk8 because it's unusable on HiDPI
+-  # and people are more likely to have a modern OpenJDK installed.
++  # ÁNYK needs JavaFX for the Ügyfélkapu login webview.
++  jdkWithFX = openjdk.override {
++    enableJavaFX = true;
++    openjfx = openjfx.override { withWebKit = true; };
++  };
++
+   extraClasspath = [
++    # ÁNYK uses some SOAP stuff that's not shipped with OpenJDK any more.
++    # We don't really want to use openjdk8 because it's unusable on HiDPI
++    # and people are more likely to have a modern OpenJDK installed.
+     (fetchurl {
+       url = "mirror://maven/org/glassfish/metro/webservices-rt/2.4.10/webservices-rt-2.4.10.jar";
+       sha256 = "sha256-lHclIZn3HR2B2lMttmmQGIV67qJi5KhL5jT2WNUQpPI=";
+@@ -43,7 +50,7 @@ let
+       sha256 = "sha256-ueJLfdbgdJVWLqllMb4xMMltuk144d/Yitu96/QzKHE=";
+     })
+ 
+-    # Patch one of the classes so it works with the packages above by removing .internal. from the package names.
++    # Patch one of the ÁNYK classes so it works with the packages above by removing .internal. from the package names.
+     (runCommandLocal "anyk-patch" {} ''
+       mkdir $out
+       cd $out
+@@ -83,7 +90,7 @@ let
+       SCALING_PROP="-Dsun.java2d.uiScale=''${WINDOW_SCALING_FACTOR}"
+     fi
+     # ÁNYK crashes with NullPointerException with the GTK look and feel so use the cross-platform one.
+-    exec ${openjdk}/bin/java -Dswing.systemlaf=javax.swing.plaf.metal.MetalLookAndFeel $SCALING_PROP "$@"
++    exec ${jdkWithFX}/bin/java -Dswing.systemlaf=javax.swing.plaf.metal.MetalLookAndFeel $SCALING_PROP "$@"
+   '';
+ in stdenv.mkDerivation {
+   pname = "anyk";

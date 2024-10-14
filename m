@@ -1,47 +1,30 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "melvyn" <melvyn2@dnsense.pub>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sof-firmware: add new files from 2024.09
-Date: Mon, 14 Oct 2024 04:33:58 +0000
-Message-ID: <348430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sof-firmware: add new files from 2024.09
+Date: Mon, 14 Oct 2024 04:33:59 +0000
+Message-ID: <348430.patch.ab3c6af5902d@nixpkgs.nixlore.dev>
+In-Reply-To: <348430@nixpkgs.nixlore.dev>
+References: <348430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348430/commits/ab3c6af5902dd96dda939512629c78ddbc23acac
 X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `sof-ipc4-lib` folder which is needed for audio hardware on Lunar Lake processors was missing from the derivation's output. This PR copies it in like the other folders.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/firmware/sof-firmware/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348430
-base-commit: 383c4d132c704530af0daa2d57cc7ee670c898c6
+diff --git a/pkgs/os-specific/linux/firmware/sof-firmware/default.nix b/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
+index b1ad7ce0410c..35978f1b6692 100644
+--- a/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
++++ b/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
+@@ -22,6 +22,7 @@ stdenvNoCC.mkDerivation rec {
+     cp -av sof-ace-tplg $out/lib/firmware/intel/sof-ace-tplg
+     cp -av sof-ipc4 $out/lib/firmware/intel/sof-ipc4
+     cp -av sof-ipc4-tplg $out/lib/firmware/intel/sof-ipc4-tplg
++    cp -av sof-ipc4-lib $out/lib/firmware/intel/sof-ipc4-lib
+     runHook postInstall
+   '';
+ 

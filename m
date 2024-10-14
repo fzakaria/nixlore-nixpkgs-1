@@ -1,38 +1,57 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] google-chrome: add rpath for libGLESv2.so as well
-Date: Mon, 14 Oct 2024 18:06:14 +0000
-Message-ID: <348590.patch.a136b63ddf5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] chromium,chromedriver: 129.0.6668.70 -> 129.0.6668.89
+Date: Mon, 14 Oct 2024 18:06:15 +0000
+Message-ID: <348590.patch.bc5dc93f1cbe@nixpkgs.nixlore.dev>
 In-Reply-To: <348590@nixpkgs.nixlore.dev>
 References: <348590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348590/commits/a136b63ddf5ae6183cdc2f10a04a6847a32ec45d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348590/commits/bc5dc93f1cbeeb140691f1fe12139a91e4a4a2de
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed to make sure that ANGLE's libGLESv2.so can find libGL and libvulkan
-Like https://github.com/NixOS/nixpkgs/blob/27e30d177e57d912d614c88c622dcfdb2e6e6515/pkgs/development/tools/electron/binary/generic.nix#L136-L139
-and https://github.com/NixOS/nixpkgs/blob/27e30d177e57d912d614c88c622dcfdb2e6e6515/pkgs/applications/networking/browsers/chromium/common.nix#L562-564
+https://chromereleases.googleblog.com/2024/10/stable-channel-update-for-desktop.html
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
-(cherry picked from commit 2b58c0b4b29caabe57bc18670754a9ca8419ac1e)
+This update includes 4 security fixes.
+
+CVEs:
+CVE-2024-7025 CVE-2024-9369 CVE-2024-9370
+
+(cherry picked from commit 2d836948f67f376c82074fd381459f0762924a3e)
 ---
- pkgs/by-name/go/google-chrome/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../networking/browsers/chromium/upstream-info.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index b9c2c7fd377c..5db1a1009a84 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -252,6 +252,9 @@ let
-         --add-flags "--simulate-outdated-no-au='Tue, 31 Dec 2099 23:59:59 GMT'" \
-         --add-flags ${lib.escapeShellArg commandLineArgs}
- 
-+      # Make sure that libGL and libvulkan are found by ANGLE libGLESv2.so
-+      patchelf --set-rpath $rpath $out/share/google/$appname/lib*GL*
-+
-       for elf in $out/share/google/$appname/{chrome,chrome-sandbox,chrome_crashpad_handler}; do
-         patchelf --set-rpath $rpath $elf
-         patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $elf
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index f1c25264abca..0582866e48b1 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -1,11 +1,11 @@
+ {
+   stable = {
+     chromedriver = {
+-      hash_darwin = "sha256-m5kuSeaK4v8GtjlqJOP3isN/o+9uOxPuSEegi0nYaOM=";
++      hash_darwin = "sha256-cWY8P3D+PrIlbEdMYPp+4cFQZfOLbGeebC1Glg53Sx4=";
+       hash_darwin_aarch64 =
+-        "sha256-9WQH8Z7v3PtFKHA6bsrXgCJDWevh1YPjPyDp7M/xhlI=";
+-      hash_linux = "sha256-dp060EKhFI4aRTBGLB8PyqeOj25Ov5Bd29KyESUDcwQ=";
+-      version = "129.0.6668.70";
++        "sha256-Tu11SCTlB+8/ao0uS7AbknB5WuvN+cw/gHiyL6xKH1o=";
++      hash_linux = "sha256-Da+xaXNNP8eRccq87LBxMb+2oXJ4WRGLdWoCAhG2yAQ=";
++      version = "129.0.6668.89";
+     };
+     deps = {
+       gn = {
+@@ -15,8 +15,8 @@
+         version = "2024-08-19";
+       };
+     };
+-    hash = "sha256-L9h9jbwEMcUi/cu7FP2O/6wD0Br/3SzWCazu7m9ua+o=";
+-    version = "129.0.6668.70";
++    hash = "sha256-+n9LjRLFvVB/pYkSrRCxln/Xn2paFyoY+mJGD73NtII=";
++    version = "129.0.6668.89";
+   };
+   ungoogled-chromium = {
+     deps = {

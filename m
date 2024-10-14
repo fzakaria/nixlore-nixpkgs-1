@@ -1,19 +1,22 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: localsend: fails to launch
-Date: Mon, 14 Oct 2024 14:42:43 +0000
-Message-ID: <348345.c2411466977@nixpkgs.nixlore.dev>
-In-Reply-To: <348345@nixpkgs.nixlore.dev>
-References: <348345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heimdal: fix darwin build
+Date: Mon, 14 Oct 2024 14:43:41 +0000
+Message-ID: <348370.rc1799643593@nixpkgs.nixlore.dev>
+In-Reply-To: <348370.rc1799331687@nixpkgs.nixlore.dev>
+References: <348370@nixpkgs.nixlore.dev> <348370.rc1799331687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348345#issuecomment-2411466977
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348370#discussion_r1799643593
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be reproducible upstream if their Flatpak uses Flutter 3.24. We're using the prebuilt engine here so we don't have much control over it. I've looked over upstream's issue tracker and this has happened in the past before for them but there could be a potential issue which is the same as this one.
+> diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
+> @@ -23,6 +23,7 @@
+>  , CoreFoundation
+>  , Security
+>  , SystemConfiguration
+> +, libresolv
 
-> Localsend was updated to an unstable version last week.
-
-Flutter 3.24 is actually from the stable channel from Flutter.
+@SuperSandro2000 happy to oblige. Do you have a link to read up on the pkgs-by-name consideration? I am new to this, so I'd like to understand what it means so that I don't make a similar mistake in the future. Thanks.

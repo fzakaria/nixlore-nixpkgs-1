@@ -1,40 +1,42 @@
-From: "John Chadwick" <john@jchw.io>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] bear: fix build failure
-Date: Mon, 14 Oct 2024 14:00:14 +0000
-Message-ID: <348537.patch.cc40bc2b2eca@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] nushellPlugins.net: 1.7.0 -> 1.8.0
+Date: Mon, 14 Oct 2024 14:00:15 +0000
+Message-ID: <348537.patch.a0c60f16f2ab@nixpkgs.nixlore.dev>
 In-Reply-To: <348537@nixpkgs.nixlore.dev>
 References: <348537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/cc40bc2b2eca5dc436577cc9c4b1d6d325a84ce0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/a0c60f16f2abcef0e7978de3f512388cf06f0ef3
 X-GitHub-Login: yuanwang-wf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/bear/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/nushell/plugins/net.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/bear/default.nix b/pkgs/development/tools/build-managers/bear/default.nix
-index 7ad10220c053..489181187c4e 100644
---- a/pkgs/development/tools/build-managers/bear/default.nix
-+++ b/pkgs/development/tools/build-managers/bear/default.nix
-@@ -6,7 +6,7 @@
-   ninja,
-   pkg-config,
-   grpc,
--  protobuf,
-+  protobuf_25,
-   openssl,
-   nlohmann_json,
-   gtest,
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/shells/nushell/plugins/net.nix b/pkgs/shells/nushell/plugins/net.nix
+index 981f1d208e11..f0af1af66081 100644
+--- a/pkgs/shells/nushell/plugins/net.nix
++++ b/pkgs/shells/nushell/plugins/net.nix
+@@ -10,16 +10,16 @@
  
-   buildInputs = [
-     grpc
--    protobuf
-+    protobuf_25
-     openssl
-     nlohmann_json
-     gtest
+ rustPlatform.buildRustPackage rec {
+   pname = "nu-plugin-net";
+-  version = "1.7.0";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fennewald";
+     repo = "nu_plugin_net";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-GOF2CSlsjI8PAmIxj/+mR01X5XMviEM8gj7ZYTbeX7I=";
++    hash = "sha256-nKcB919M9FkDloulh9IusWYPhf8vlhUmKVs6Gd6w3Bw=";
+   };
+ 
+-  cargoHash = "sha256-2FjKGirjTb6ZjDmhK9ciQzVtWCF8CcYeA+YXcr1oMP4=";
++  cargoHash = "sha256-3FMalpgKYZ4xM2fHXTFOVu5I8yS06K1bDiKg4we7jF4=";
+ 
+   nativeBuildInputs = [ rustPlatform.bindgenHook ];
+ 

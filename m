@@ -1,56 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aquamarine: 0.4.1 -> 0.4.3
-Date: Mon, 14 Oct 2024 15:44:39 +0000
-Message-ID: <348436.c2411638091@nixpkgs.nixlore.dev>
-In-Reply-To: <348436@nixpkgs.nixlore.dev>
-References: <348436@nixpkgs.nixlore.dev>
+Subject: Re: localsend: fails to launch
+Date: Mon, 14 Oct 2024 15:44:46 +0000
+Message-ID: <348345.c2411638280@nixpkgs.nixlore.dev>
+In-Reply-To: <348345@nixpkgs.nixlore.dev>
+References: <348345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348436#issuecomment-2411638091
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348345#issuecomment-2411638280
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> If I launch with `GTK_DEBUG=interactive`, go into `MyApplication`, find the window object in properties, and then go into the properties and toggle `visible` to `true` then the window shows up.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 348436`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- hyprlandPlugins.hycov
-
-  :white_check_mark: 27 packages built:
-
-- aquamarine
-- aquamarine.dev
-- grimblast
-- hdrop
-- hyprland
-- hyprland.dev
-- hyprland.man
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hypr-dynamic-cursors
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprexpo
-- hyprlandPlugins.hyprfocus
-- hyprlandPlugins.hyprgrass
-- hyprlandPlugins.hyprscroller
-- hyprlandPlugins.hyprspace
-- hyprlandPlugins.hyprsplit
-- hyprlandPlugins.hyprtrails
-- hyprlandPlugins.hyprwinwrap
-- hyprshade
-- hyprshade.dist
-- hyprshot
-- nwg-panel
-- nwg-panel.dist
-- waybar
-- xdg-desktop-portal-hyprland
+Can confirm this solves the issue for me.

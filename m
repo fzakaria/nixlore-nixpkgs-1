@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minetest: add mainProgram and conditional test builds
-Date: Mon, 14 Oct 2024 08:32:39 +0000
-Message-ID: <347747.merged.1728894759@nixpkgs.nixlore.dev>
-In-Reply-To: <347747@nixpkgs.nixlore.dev>
-References: <347747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlab: 5.19.0 -> 5.20.0
+Date: Mon, 14 Oct 2024 09:01:52 +0000
+Message-ID: <347995.c2410513894@nixpkgs.nixlore.dev>
+In-Reply-To: <347995@nixpkgs.nixlore.dev>
+References: <347995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347747
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347995#issuecomment-2410513894
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f8accb76a52220547fe0fb0cae907db7c01b71f.
+Upstream issue fixed locally :) - tested on nix-community aarch64-linux. Should be good to go when CI is green.

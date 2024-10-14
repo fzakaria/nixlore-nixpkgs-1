@@ -1,88 +1,99 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python312Packages.deepdiff: modernize
-Date: Mon, 14 Oct 2024 16:41:03 +0000
-Message-ID: <348567.patch.987094ba31b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python312Packages.deepdiff: 7.0.1 -> 8.0.0
+Date: Mon, 14 Oct 2024 16:41:04 +0000
+Message-ID: <348567.patch.6b7321000298@nixpkgs.nixlore.dev>
 In-Reply-To: <348567@nixpkgs.nixlore.dev>
 References: <348567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348567/commits/987094ba31b14d3320cc1b195bb07081b70802be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348567/commits/6b732100029877351c9fd6f2a4664de3483f02ea
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/seperman/deepdiff/compare/refs/tags/7.0.1...8.0.0
+
+Changelog: https://github.com/seperman/deepdiff/releases/tag/8.0.0
 ---
- .../python-modules/deepdiff/default.nix       | 25 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 6 deletions(-)
+ .../python-modules/deepdiff/default.nix       | 26 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/python-modules/deepdiff/default.nix b/pkgs/development/python-modules/deepdiff/default.nix
-index 7788fb0ad6aa..1b806285a32f 100644
+index 1b806285a32f..ac3ec5983290 100644
 --- a/pkgs/development/python-modules/deepdiff/default.nix
 +++ b/pkgs/development/python-modules/deepdiff/default.nix
-@@ -2,10 +2,20 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pythonOlder,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
+@@ -9,7 +9,7 @@
+ 
+   # dependencies
    click,
-   ordered-set,
+-  ordered-set,
++  orderly-set,
    orjson,
-+
-+  # optional-dependencies
-   clevercsv,
-+
-+  # tests
-   jsonpickle,
-   numpy,
-   pytestCheckHook,
-@@ -13,13 +23,12 @@
+ 
+   # optional-dependencies
+@@ -23,11 +23,13 @@
    pyyaml,
    toml,
    tomli-w,
--  pythonOlder,
++  polars,
++  pandas,
  }:
  
  buildPythonPackage rec {
    pname = "deepdiff";
-   version = "7.0.1";
--  format = "setuptools";
-+  pyproject = true;
+-  version = "7.0.1";
++  version = "8.0.0";
+   pyproject = true;
  
    disabled = pythonOlder "3.7";
+@@ -36,23 +38,24 @@ buildPythonPackage rec {
+     owner = "seperman";
+     repo = "deepdiff";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-HqmAE5sLwyjyUahIUeRIJW0c5eliq/qEzE2FydHwc70=";
++    hash = "sha256-SnVsYQHTgy0sDKabImSXbSeKES2bBxjE6ZtVzrenm+A=";
+   };
  
-@@ -35,7 +44,11 @@ buildPythonPackage rec {
-       --replace '/tmp/' "$TMPDIR/"
-   '';
+-  postPatch = ''
+-    substituteInPlace tests/test_command.py \
+-      --replace '/tmp/' "$TMPDIR/"
+-  '';
+-
+   build-system = [
+     setuptools
+   ];
  
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
+   dependencies = [
      click
-     ordered-set
+-    ordered-set
++    orderly-set
      orjson
-@@ -66,13 +79,13 @@ buildPythonPackage rec {
+   ];
++  pythonRelaxDeps = [
++    # Upstream develops this package as well, and from some reason pins this
++    # dependency to a patch version below this one. No significant changes
++    # happend in that relase, so we shouldn't worry, especially if tests pass.
++    "orderly-set"
++  ];
+ 
+   optional-dependencies = {
+     cli = [
+@@ -69,12 +72,17 @@ buildPythonPackage rec {
+     pytestCheckHook
+     python-dateutil
+     tomli-w
++    polars
++    pandas
+   ] ++ optional-dependencies.cli;
+ 
+   disabledTests = [
+     # not compatible with pydantic 2.x
+     "test_pydantic1"
+     "test_pydantic2"
++    # Require pytest-benchmark
++    "test_cache_deeply_nested_a1"
++    "test_lfu"
+   ];
  
    pythonImportsCheck = [ "deepdiff" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Deep Difference and Search of any Python object/data";
-     mainProgram = "deep";
-     homepage = "https://github.com/seperman/deepdiff";
-     changelog = "https://github.com/seperman/deepdiff/releases/tag/${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-       mic92
-       doronbehar
-     ];

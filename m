@@ -1,17 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: 4.0.3 -> 4.1.0
-Date: Mon, 14 Oct 2024 23:30:00 +0000
-Message-ID: <348410.c2412517250@nixpkgs.nixlore.dev>
-In-Reply-To: <348410@nixpkgs.nixlore.dev>
-References: <348410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corsix-th: 0.67 -> 0.68
+Date: Mon, 14 Oct 2024 23:31:23 +0000
+Message-ID: <348435.r2367818915@nixpkgs.nixlore.dev>
+In-Reply-To: <348435@nixpkgs.nixlore.dev>
+References: <348435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348410#issuecomment-2412517250
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348435#pullrequestreview-2367818915
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could do a "touch py.typed" in the buildbot main module? 
+Approved.
 
-Do you want one in the worker as well?
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

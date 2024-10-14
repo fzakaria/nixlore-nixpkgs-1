@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: git-branchless
-Date: Fri, 11 Oct 2024 12:57:58 +0000
-Message-ID: <338971.c2407362235@nixpkgs.nixlore.dev>
-In-Reply-To: <338971@nixpkgs.nixlore.dev>
-References: <338971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-edit: init at 0-unstable-2024-09-01
+Date: Mon, 14 Oct 2024 08:51:25 +0000
+Message-ID: <338767.closed.1728895885@nixpkgs.nixlore.dev>
+In-Reply-To: <338767@nixpkgs.nixlore.dev>
+References: <338767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338971#issuecomment-2407362235
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338767
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-arxanas is preparing the release of 0.10.0: https://github.com/arxanas/git-branchless/pull/1418
+Closed without merging.

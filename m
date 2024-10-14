@@ -1,16 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oqs-provider: fix hash for retagged 0.7.0
-Date: Mon, 14 Oct 2024 08:11:18 +0000
-Message-ID: <348371.c2410384262@nixpkgs.nixlore.dev>
-In-Reply-To: <348371@nixpkgs.nixlore.dev>
-References: <348371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scarab: Apply scaling factor in Wayland
+Date: Mon, 14 Oct 2024 08:12:30 +0000
+Message-ID: <348427.c2410386943@nixpkgs.nixlore.dev>
+In-Reply-To: <348427@nixpkgs.nixlore.dev>
+References: <348427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348371#issuecomment-2410384262
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348427#issuecomment-2410386943
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Rixxc merge not permitted (#305350): 
-pr author is not in restricted authors list, in the list are: r-ryantm
+> Looks pretty good, I am curious though, since this is an avalonia issue, anyway we can apply this for all avalonia apps?
+
+Good question. I'm not at all familiar with Avalonia, and a quick search for it in nixpkgs didn't reveal anything obvious. @corngood any ideas?

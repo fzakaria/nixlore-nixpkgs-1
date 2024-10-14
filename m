@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.27.5 -> 1.27.6
-Date: Mon, 14 Oct 2024 12:37:50 +0000
-Message-ID: <348067.c2411117584@nixpkgs.nixlore.dev>
-In-Reply-To: <348067@nixpkgs.nixlore.dev>
-References: <348067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: disable CMAKE_COMPILE_WARNING_AS_ERROR
+Date: Mon, 14 Oct 2024 13:37:47 +0000
+Message-ID: <348088.r2366676229@nixpkgs.nixlore.dev>
+In-Reply-To: <348088@nixpkgs.nixlore.dev>
+References: <348088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348067#issuecomment-2411117584
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348088#pullrequestreview-2366676229
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #348525
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

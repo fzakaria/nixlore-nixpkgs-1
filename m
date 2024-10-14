@@ -1,17 +1,23 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corsix-th: 0.67 -> 0.68
-Date: Mon, 14 Oct 2024 23:31:23 +0000
-Message-ID: <348435.r2367818915@nixpkgs.nixlore.dev>
-In-Reply-To: <348435@nixpkgs.nixlore.dev>
-References: <348435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-branchstack: change buildInputs to propagatedBuildInputs
+Date: Mon, 14 Oct 2024 23:36:08 +0000
+Message-ID: <348381.rc1800233933@nixpkgs.nixlore.dev>
+In-Reply-To: <348381.rc1799517657@nixpkgs.nixlore.dev>
+References: <348381@nixpkgs.nixlore.dev> <348381.rc1799517657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348435#pullrequestreview-2367818915
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348381#discussion_r1800233933
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/version-management/git-branchstack/default.nix b/pkgs/applications/version-management/git-branchstack/default.nix
+> @@ -13,7 +13,7 @@ buildPythonApplication rec {
+>      hash = "sha256-gja93LOcVCQ6l+Cygvsm+3uomvxtvUl6t23GIb/tKyQ=";
+>    };
+>  
+> -  buildInputs = [
+> +  propagatedBuildInputs = [
 
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/348315

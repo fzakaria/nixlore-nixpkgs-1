@@ -1,13 +1,13 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] forgejo: 8.0.3 -> 9.0.0
-Date: Mon, 14 Oct 2024 12:03:06 +0000
-Message-ID: <346873.rc1799365076@nixpkgs.nixlore.dev>
+Date: Mon, 14 Oct 2024 13:04:53 +0000
+Message-ID: <346873.rc1799466593@nixpkgs.nixlore.dev>
 In-Reply-To: <346873.rc1798556598@nixpkgs.nixlore.dev>
 References: <346873@nixpkgs.nixlore.dev> <346873.rc1798556598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346873#discussion_r1799365076
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346873#discussion_r1799466593
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,5 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- `forgejo` has been upgraded to version 9.0, see the [release notes](https://codeberg.org/forgejo/forgejo/milestone/7235).
 
-This was discussed in https://github.com/NixOS/nixpkgs/pull/331187 but there are only ever two releases of forgejo.
+I mean if v10 releases, you probably don't want an upgrade without explicitly upgrading, while being on stable.
+So my thought was to have `forgejo_9`, remove that once it's EOL and introduce `forgejo_10` once it releases.

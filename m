@@ -1,40 +1,30 @@
-From: "Tomo" <tomodachi94@protonmail.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinentry: remove qt5.mkDerivation usage
-Date: Mon, 14 Oct 2024 07:22:25 +0000
-Message-ID: <348468.patch.b99dfb1cc792@nixpkgs.nixlore.dev>
-In-Reply-To: <348468@nixpkgs.nixlore.dev>
-References: <348468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Python2 compatible version of chardet
+Date: Mon, 14 Oct 2024 07:24:13 +0000
+Message-ID: <348428.r2365593926@nixpkgs.nixlore.dev>
+In-Reply-To: <348428@nixpkgs.nixlore.dev>
+References: <348428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348468/commits/b99dfb1cc792d1c7a4f1cefe2ff4a753ae3e2110
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348428#pullrequestreview-2365593926
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #180841
+Changes requested.
 
-wrapQtAppsHook appears to already
-have been added when building this for
- qt5, thanks to flavorInfo.
----
- pkgs/tools/security/pinentry/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+There should be an entry for this package in [`pkgs/top-level/python2-packages.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/python2-packages.nix). Otherwise it won’t be actually available in the `python2Packages` set.
 
-diff --git a/pkgs/tools/security/pinentry/default.nix b/pkgs/tools/security/pinentry/default.nix
-index faf96b7263b4..7392d39a52f1 100644
---- a/pkgs/tools/security/pinentry/default.nix
-+++ b/pkgs/tools/security/pinentry/default.nix
-@@ -62,11 +62,8 @@ let
-     let
-       enableFeaturePinentry =
-         f: lib.enableFeature (lib.elem f buildFlavors) ("pinentry-" + flavorInfo.${f}.flag);
--
--      pinentryMkDerivation =
--        if (lib.elem "qt5" buildFlavors) then libsForQt5.mkDerivation else stdenv.mkDerivation;
-     in
--    pinentryMkDerivation rec {
-+    stdenv.mkDerivation rec {
-       pname = "pinentry-${pinentryExtraPname}";
-       version = "1.3.1";
- 
+You can test that this package builds with:
+
+```shell
+NIXPKGS_ALLOW_INSECURE=1 nix-build -A python2Packages.chardet
+```
+
+The commit messages should follow [the conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions). That is, they should be:
+
+```
+maintainers: add efirestone
+python2Packages.chardet: init at 2.3.0
+```

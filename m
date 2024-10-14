@@ -1,27 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "km-clay" <km-clay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/swapspace: init module
-Date: Mon, 14 Oct 2024 23:03:41 +0000
-Message-ID: <348588.rc1800214097@nixpkgs.nixlore.dev>
-In-Reply-To: <348588.patch.80ea320fe72b@nixpkgs.nixlore.dev>
-References: <348588@nixpkgs.nixlore.dev> <348588.patch.80ea320fe72b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cy: init at 1.0.0
+Date: Mon, 14 Oct 2024 23:06:20 +0000
+Message-ID: <348639.closed.1728947180@nixpkgs.nixlore.dev>
+In-Reply-To: <348639@nixpkgs.nixlore.dev>
+References: <348639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348588#discussion_r1800214097
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348639
+X-GitHub-Login: km-clay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/swapspace.nix b/nixos/modules/services/system/swapspace.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +  inherit (lib)
-> +    types
-> +    mkOption
-> +    mkPackageOption
-> +    mkEnableOption
-> +    ;
-> +  configFile = pkgs.writeText "swapspace.conf" (
-> +    lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "${n}=${toString v}") cfg.settings)
-
-Is it possible to use `lib.generators.toKeyValue ` instead?
+Closed without merging.

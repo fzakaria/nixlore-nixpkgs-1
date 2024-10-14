@@ -1,16 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dhcpcd: fix race between namespace setup and resolvconf
-Date: Mon, 14 Oct 2024 06:39:08 +0000
-Message-ID: <348305.c2410165312@nixpkgs.nixlore.dev>
-In-Reply-To: <348305@nixpkgs.nixlore.dev>
-References: <348305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.meshtastic: 2.5.1 -> 2.5.2
+Date: Mon, 14 Oct 2024 06:39:10 +0000
+Message-ID: <348458.c2410165346@nixpkgs.nixlore.dev>
+In-Reply-To: <348458@nixpkgs.nixlore.dev>
+References: <348458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348305#issuecomment-2410165312
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348458#issuecomment-2410165346
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat: you can revert bad5251e874bec27438cb8a613ec87e845ed437e to quickly unblock the channel.
-This should be investigated, though.
+Result of `nixpkgs-review pr 348458` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.meshtastic
+- python311Packages.meshtastic.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist

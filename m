@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isocodes: 4.16.0 -> 4.17.0
-Date: Mon, 14 Oct 2024 10:12:02 +0000
-Message-ID: <342722.merged.1728900722@nixpkgs.nixlore.dev>
-In-Reply-To: <342722@nixpkgs.nixlore.dev>
-References: <342722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf_25: 25.4 -> 25.5
+Date: Mon, 14 Oct 2024 11:56:42 +0000
+Message-ID: <342890.r2366385859@nixpkgs.nixlore.dev>
+In-Reply-To: <342890@nixpkgs.nixlore.dev>
+References: <342890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342722
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342890#pullrequestreview-2366385859
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6437f58d405994cd9da4bd221924ff0f49535f6e.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

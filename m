@@ -1,17 +1,17 @@
 From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Permissions for instance-specific folders on AWS EC2 AMIs are incorrect
-Date: Mon, 14 Oct 2024 16:26:15 +0000
-Message-ID: <348565.c2411722359@nixpkgs.nixlore.dev>
+Date: Mon, 14 Oct 2024 16:26:53 +0000
+Message-ID: <348565.c2411724412@nixpkgs.nixlore.dev>
 In-Reply-To: <348565@nixpkgs.nixlore.dev>
 References: <348565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348565#issuecomment-2411722359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348565#issuecomment-2411724412
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately you're running into a bug we accidentally shipped. See more info here:
+I will upload a fixed version of the AMI as soon as the fix lands on unstable.
 
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/63?u=arianvp
+You can also download an older version of the AMI

@@ -1,19 +1,19 @@
-From: "georgyo" <georgyo@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: fix locale fallback on non-nixos systems
-Date: Mon, 14 Oct 2024 12:33:39 +0000
-Message-ID: <347965.c2411105391@nixpkgs.nixlore.dev>
-In-Reply-To: <347965@nixpkgs.nixlore.dev>
-References: <347965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtcreator: 14.0.1 -> 14.0.2
+Date: Mon, 14 Oct 2024 12:43:55 +0000
+Message-ID: <348036.c2411131521@nixpkgs.nixlore.dev>
+In-Reply-To: <348036@nixpkgs.nixlore.dev>
+References: <348036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347965#issuecomment-2411105391
-X-GitHub-Login: georgyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348036#issuecomment-2411131521
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The format of the locale archive changing is a legitimate concern, when those happen the _only_ solution is different environment variables, which is what Nixpkgs does. IE, it adds a new environment variable with higher precedents.
+Yep was my fault i quickly tested it with `nixGL qtcreator` and this seems to work 
 
-Even in those somewhat rare format changes, falling back to the system one on non-nixos systems is about the same as falling back to the one we bundle with glibc.
+and the things i use seem to work :tada: 
 
-For the glibc 2.27 format change, when glibc attempted to read the old format it would error silently and pretend it didn't find the file at all.
+![image](https://github.com/user-attachments/assets/931965bb-623d-444f-8b16-a14b70788930)

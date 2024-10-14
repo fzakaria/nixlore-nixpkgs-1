@@ -1,47 +1,38 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] justbuild: add tests.version test
-Date: Mon, 14 Oct 2024 13:59:58 +0000
-Message-ID: <348537.patch.d2c6af4723ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] justbuild: add update script
+Date: Mon, 14 Oct 2024 13:59:59 +0000
+Message-ID: <348537.patch.f63798517992@nixpkgs.nixlore.dev>
 In-Reply-To: <348537@nixpkgs.nixlore.dev>
 References: <348537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/d2c6af4723ff4d399c7c2fa99ed208ff95079fd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/f637985179927b159964510ddf3ddb833356f4be
 X-GitHub-Login: yuanwang-wf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ju/justbuild/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/ju/justbuild/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/ju/justbuild/package.nix b/pkgs/by-name/ju/justbuild/package.nix
-index 89dc1b6f2d50..d80cff4e7800 100644
+index d80cff4e7800..437d264560cc 100644
 --- a/pkgs/by-name/ju/justbuild/package.nix
 +++ b/pkgs/by-name/ju/justbuild/package.nix
-@@ -23,6 +23,9 @@
- 
+@@ -24,6 +24,7 @@
    curl,
    libarchive,
-+
-+  testers,
-+  justbuild,
+ 
++  nix-update-script,
+   testers,
+   justbuild,
  }:
- let
-   stdenv = gccStdenv;
-@@ -167,6 +170,14 @@ stdenv.mkDerivation rec {
-     runHook postInstall
+@@ -171,6 +172,7 @@ stdenv.mkDerivation rec {
    '';
  
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = justbuild;
-+      command = "just version";
-+      version = builtins.replaceStrings [ "." ] [ "," ] version;
-+    };
-+  };
-+
-   meta = {
-     broken = stdenv.hostPlatform.isDarwin;
-     description = "Generic build tool";
+   passthru = {
++    updateScript = nix-update-script { };
+     tests.version = testers.testVersion {
+       package = justbuild;
+       command = "just version";

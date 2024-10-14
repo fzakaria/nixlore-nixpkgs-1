@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pluginupdate.py: add support for adding/updating individual plugins
-Date: Sun, 13 Oct 2024 10:25:25 +0000
-Message-ID: <336137.c2408920068@nixpkgs.nixlore.dev>
-In-Reply-To: <336137@nixpkgs.nixlore.dev>
-References: <336137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] pixelflasher: init at 7.11.1.0
+Date: Mon, 14 Oct 2024 17:21:06 +0000
+Message-ID: <336191.c2411836304@nixpkgs.nixlore.dev>
+In-Reply-To: <336191@nixpkgs.nixlore.dev>
+References: <336191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336137#issuecomment-2408920068
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336191#issuecomment-2411836304
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 336191` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/new-rfc-draft-standardize-updater-scripts-successor-of-rfc-109/54290/1
+  1 package built:
+
+- pixelflasher

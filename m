@@ -1,35 +1,15 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] jbigkit: add Archlinux patch to fix heap overflow issue
-Date: Mon, 14 Oct 2024 18:06:06 +0000
-Message-ID: <348590.patch.f290b27df298@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_005/100]_[Backport_release-24.05]_jbigkit:_add_patch_to_?= =?utf-8?q?fix_security_issue_CVE=E2=80=A6?=
+Date: Mon, 14 Oct 2024 18:06:07 +0000
+Message-ID: <348590.patch.36ac3afdab67@nixpkgs.nixlore.dev>
 In-Reply-To: <348590@nixpkgs.nixlore.dev>
 References: <348590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348590/commits/f290b27df298947d8694e6161a79ae113df93bba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348590/commits/36ac3afdab6742dfbb315eefda11154743c4cc0f
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0115bf0f8090f1a9d09fe0faa239b580e49a00d9)
----
- pkgs/development/libraries/jbigkit/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/libraries/jbigkit/default.nix b/pkgs/development/libraries/jbigkit/default.nix
-index 9b4566b3b25d..a98db9f8b21e 100644
---- a/pkgs/development/libraries/jbigkit/default.nix
-+++ b/pkgs/development/libraries/jbigkit/default.nix
-@@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/main/0013-new-jbig.c-limit-s-maxmem-maximum-decoded-image-size.patch";
-       hash = "sha256-Yq5qCTF7KZTrm4oeWbpctb+QLt3shJUGEReZvd0ey9k=";
-     })
-+    # Archlinux patch: fix heap overflow
-+    (fetchpatch {
-+      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/main/0015-jbg_newlen-check-for-end-of-file-within-MARKER_NEWLE.patch";
-+      hash = "sha256-F3qA/btR9D9NfzrNY76X4Z6vG6NrisI36SjCDjS+F5s=";
-+    })
-   ];
- 
-   makeFlags = [
+[nixlore: commit 36ac3afdab6742dfbb315eefda11154743c4cc0f is a merge and has no patch of its own.]

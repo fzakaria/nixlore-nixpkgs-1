@@ -1,47 +1,47 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "Arseniy Zorin" <me@wrbbz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] telepresence2: 2.19.1 -> 2.20.1
-Date: Mon, 14 Oct 2024 12:44:39 +0000
-Message-ID: <348527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] telepresence2: 2.19.1 -> 2.20.1
+Date: Mon, 14 Oct 2024 12:44:40 +0000
+Message-ID: <348527.patch.3806b88822fd@nixpkgs.nixlore.dev>
+In-Reply-To: <348527@nixpkgs.nixlore.dev>
+References: <348527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348527/commits/3806b88822fd0550e82f7c9c0b839af4e561f95e
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/telepresenceio/telepresence/compare/v2.19.1...v2.20.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/telepresence2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348527
-base-commit: a5c84766614cf1cd101c6a928b7e95aa788f87fa
+diff --git a/pkgs/tools/networking/telepresence2/default.nix b/pkgs/tools/networking/telepresence2/default.nix
+index 47c9f6dc1bca..a9179fd4548f 100644
+--- a/pkgs/tools/networking/telepresence2/default.nix
++++ b/pkgs/tools/networking/telepresence2/default.nix
+@@ -27,13 +27,13 @@ let
+ in
+ buildGoModule rec {
+   pname = "telepresence2";
+-  version = "2.19.1";
++  version = "2.20.1";
+ 
+   src = fetchFromGitHub {
+     owner = "telepresenceio";
+     repo = "telepresence";
+     rev = "v${version}";
+-    hash = "sha256-gOoIvPvCc4wcTNhfsOGqYsvM2eibtDcvp986Dkx099A=";
++    hash = "sha256-ubMlCN7dGCKxBCFNzfnpaDzKCYUNwWwj/84gq/tbw9o=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -47,7 +47,7 @@ buildGoModule rec {
+     export CGO_ENABLED=0
+   '';
+ 
+-  vendorHash = "sha256-3FJ7doC+KIkSY3DZ7ObtlOtDZy0MsPp+Oh9zX1xmhKI=";
++  vendorHash = "sha256-pz0a0w4SBPJVLWlZi6tsWysiJmwSzroF61nsFxg3R4g=";
+ 
+   ldflags = [
+     "-s" "-w" "-X=github.com/telepresenceio/telepresence/v2/pkg/version.Version=${src.rev}"

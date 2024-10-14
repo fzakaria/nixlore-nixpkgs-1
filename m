@@ -1,17 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: add systemd units to the right location
-Date: Mon, 14 Oct 2024 01:03:45 +0000
-Message-ID: <348368.r2365104731@nixpkgs.nixlore.dev>
-In-Reply-To: <348368@nixpkgs.nixlore.dev>
-References: <348368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dnspy: init at 6.5.1
+Date: Mon, 14 Oct 2024 01:06:00 +0000
+Message-ID: <348390.rc1798651194@nixpkgs.nixlore.dev>
+In-Reply-To: <348390@nixpkgs.nixlore.dev>
+References: <348390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348368#pullrequestreview-2365104731
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390#discussion_r1798651194
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/dn/dnspy/deps.nix b/pkgs/by-name/dn/dnspy/deps.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  (fetchNuGet { pname = "Microsoft.VisualStudio.Language.Intellisense"; version = "15.5.27130"; hash = "sha256-B50voQegMnPUXV4MZKjsQ1svPo+uwYLugtD60qQnO00="; })
+> +  (fetchNuGet { pname = "Microsoft.VisualStudio.Text.Data"; version = "15.5.27130"; hash = "sha256-p19pt6/oiOVcQUJ2vd7uav+ef4E/2L3s/XURCQ6sPNg="; })
+> +  (fetchNuGet { pname = "Microsoft.VisualStudio.Text.Logic"; version = "15.5.27130"; hash = "sha256-O9KvdkpX1ikP5fZKfFGL+fcUFm1qPXv+ZtmmtwmDxaE="; })
+> +  (fetchNuGet { pname = "Microsoft.VisualStudio.Text.UI"; version = "15.5.27130"; hash = "sha256-RNcSVzMflgsTSHBO2qrtymQdsQJ9/1KQ+Ze+qIVXyio="; })
+> +  (fetchNuGet { pname = "Microsoft.VisualStudio.Text.UI.Wpf"; version = "15.5.27130"; hash = "sha256-WxeN3vcQu3mUiB/hTuB1Pm49bUx+FZQ3b4kGKfgdUQE="; })
+> +  (fetchNuGet { pname = "Microsoft.VisualStudio.Validation"; version = "17.8.8"; hash = "sha256-sB8GLRiJHX3Py7qeBUnUANiDWhyPtISon6HQs+8wKms="; })
+> +  (fetchNuGet { pname = "Microsoft.WindowsDesktop.App.Ref"; version = "8.0.8"; hash = "sha256-Gd3Y0mpvG9lADIr6o/E8Ab3Efml9RynKxVJCgBq+H9w="; })
+> +  (fetchNuGet { pname = "Microsoft.WindowsDesktop.App.Runtime.win-x64"; version = "8.0.8"; hash = "sha256-N78uhT3zWQIpl7TmVIuwhG7IIt0ti8+DUFGMxogOT7k="; })
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+@corngood This is an implicit SDK reference when you enable `UseWpf`/`UseWindowsForms`, and it's not covered by `targetPackages` currently

@@ -1,15 +1,17 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel: 7.22.0 -> 7.22.1
-Date: Mon, 14 Oct 2024 11:04:52 +0000
-Message-ID: <346895.merged.1728903892@nixpkgs.nixlore.dev>
-In-Reply-To: <346895@nixpkgs.nixlore.dev>
-References: <346895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 1.10.5 -> 1.10.7
+Date: Mon, 14 Oct 2024 11:06:05 +0000
+Message-ID: <346847.r2366257206@nixpkgs.nixlore.dev>
+In-Reply-To: <346847@nixpkgs.nixlore.dev>
+References: <346847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346847#pullrequestreview-2366257206
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51e874f7733a39c9b9022a76f9af92ef70a33187.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

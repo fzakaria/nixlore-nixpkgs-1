@@ -1,40 +1,66 @@
 From: "EwuUwe" <xaver.oswald@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnuradio3_8: fix qwt version
-Date: Mon, 14 Oct 2024 08:05:35 +0000
-Message-ID: <348477.patch.9ebaad89240b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnuradio3_8: fix swig version
+Date: Mon, 14 Oct 2024 08:05:36 +0000
+Message-ID: <348477.patch.26fe643ad8df@nixpkgs.nixlore.dev>
 In-Reply-To: <348477@nixpkgs.nixlore.dev>
 References: <348477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348477/commits/9ebaad89240b367ff202cfccec058d3a4b81ed46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348477/commits/26fe643ad8df666c848d58566fac5f6026d69d0d
 X-GitHub-Login: EwuUwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/gnuradio/3.8.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/radio/gnuradio/3.8.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/radio/gnuradio/3.8.nix b/pkgs/applications/radio/gnuradio/3.8.nix
-index b611ef66b825..eff84e655fdb 100644
+index eff84e655fdb..d18898190f9e 100644
 --- a/pkgs/applications/radio/gnuradio/3.8.nix
 +++ b/pkgs/applications/radio/gnuradio/3.8.nix
-@@ -159,7 +159,7 @@ let
-       cmakeEnableFlag = "GR_CHANNELS";
-     };
-     gr-qtgui = {
--      runtime = [ qt5.qtbase libsForQt5.qwt ];
-+      runtime = [ qt5.qtbase libsForQt5.qwt6_1 ];
-       pythonRuntime = [ python.pkgs.pyqt5 ];
-       cmakeEnableFlag = "GR_QTGUI";
-     };
-@@ -268,7 +268,7 @@ stdenv.mkDerivation (finalAttrs: (shared // {
-   } // lib.optionalAttrs (hasFeature "gr-uhd") {
-     inherit uhd;
-   } // lib.optionalAttrs (hasFeature "gr-qtgui") {
--    inherit (libsForQt5) qwt;
-+    inherit (libsForQt5) qwt6_1;
-   };
-   cmakeFlags = shared.cmakeFlags
-     # From some reason, if these are not set, libcodec2 and gsm are not
+@@ -34,6 +34,7 @@
+ , cairo
+ , qt5
+ , libsForQt5
++, pcre
+ # Features available to override, the list of them is in featuresInfo. They
+ # are all turned on by default.
+ , features ? {}
+@@ -44,6 +45,17 @@
+ }:
+ 
+ let
++  swig3 = ((swig.overrideAttrs (old: rec {
++  version = "3.0.12";
++  src = fetchFromGitHub {
++    owner = "swig";
++    repo = "swig";
++    rev = "rel-${version}";
++    sha256 = "1wyffskbkzj5zyhjnnpip80xzsjcr3p0q5486z3wdwabnysnhn8n";
++  };
++})).override
++  { pcre2 = pcre; });
++
+   sourceSha256 = "sha256-p4VFjTE0GXmdA7QGhWSUzO/WxJ+8Dq3JEnOABtQtJUU=";
+   featuresInfo = {
+     # Needed always
+@@ -83,7 +95,7 @@ let
+     python-support = {
+       pythonRuntime = [ python.pkgs.six ];
+       native = [
+-        swig
++        swig3
+         python
+       ];
+       cmakeEnableFlag = "PYTHON";
+@@ -98,7 +110,7 @@ let
+     gr-ctrlport = {
+       cmakeEnableFlag = "GR_CTRLPORT";
+       native = [
+-        swig
++        swig3
+       ];
+       runtime = [
+         thrift

@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libdeflate: 1.21 -> 1.22
-Date: Mon, 14 Oct 2024 10:38:07 +0000
-Message-ID: <346802.merged.1728902287@nixpkgs.nixlore.dev>
+Date: Mon, 14 Oct 2024 10:38:15 +0000
+Message-ID: <346802.c2410796438@nixpkgs.nixlore.dev>
 In-Reply-To: <346802@nixpkgs.nixlore.dev>
 References: <346802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346802#issuecomment-2410796438
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 95b8b61ef2978a2189575f3c4cc1e80fb17f2221.
+Actually, eval check isn't really relevant in this case.

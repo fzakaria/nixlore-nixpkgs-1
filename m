@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wxmaxima: 24.05.0 -> 24.08.0
-Date: Mon, 14 Oct 2024 14:01:30 +0000
-Message-ID: <348539.patch.31ca06ca583b@nixpkgs.nixlore.dev>
-In-Reply-To: <348539@nixpkgs.nixlore.dev>
-References: <348539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scarab: Apply scaling factor in Wayland
+Date: Mon, 14 Oct 2024 14:03:47 +0000
+Message-ID: <348427.c2411367620@nixpkgs.nixlore.dev>
+In-Reply-To: <348427@nixpkgs.nixlore.dev>
+References: <348427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348539/commits/31ca06ca583b19c7e84c322489fca7c53f98a89d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348427#issuecomment-2411367620
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/wxmaxima/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`pkgs/build-support/dotnet/fetch-nupkg/overrides.nix` has:
 
-diff --git a/pkgs/applications/science/math/wxmaxima/default.nix b/pkgs/applications/science/math/wxmaxima/default.nix
-index 2a6225eab765..d529b7e0ea3c 100644
---- a/pkgs/applications/science/math/wxmaxima/default.nix
-+++ b/pkgs/applications/science/math/wxmaxima/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs:{
-   pname = "wxmaxima";
--  version = "24.05.0";
-+  version = "24.08.0";
- 
-   src = fetchFromGitHub {
-     owner = "wxMaxima-developers";
-     repo = "wxmaxima";
-     rev = "Version-${finalAttrs.version}";
--    hash = "sha256-pl3sO28HANL9F41aaJznxUsH2Y7W/FO82Rik2/ik2Ag=";
-+    hash = "sha256-W9sZlCPi+pz37OQoICnRGQR2hoe/UciMN6NIzDgHNPQ=";
-   };
- 
-   buildInputs = [
+```
+  "Avalonia.X11" =
+    package:
+    package.overrideAttrs (
+      old:
+      lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) {
+        setupHook = writeText "setupHook.sh" ''
+          prependToVar dotnetRuntimeDeps \
+            "${lib.getLib libICE}" \
+            "${lib.getLib libSM}" \
+            "${lib.getLib libX11}"
+        '';
+      }
+    );
+```
+
+This is probably where you'd want to do it.  You probably couldn't use `dotnetRuntimeDeps`, but you might be able to use `makeWrapperArgs`.  I think something like `--run "source ""${./scaling-settings.bash}"` might allow you to modify the environment in the wrapper, but I haven't tried it.

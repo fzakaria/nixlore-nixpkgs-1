@@ -1,105 +1,76 @@
-From: "Robin Mattheussen" <me@romatthe.dev>
+From: "ocfox" <i@ocfox.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] exult: 1.8 -> 1.10.1
-Date: Mon, 14 Oct 2024 14:00:17 +0000
-Message-ID: <348537.patch.bae315790a56@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] yofi: fix build
+Date: Mon, 14 Oct 2024 14:00:18 +0000
+Message-ID: <348537.patch.7e6f475da90f@nixpkgs.nixlore.dev>
 In-Reply-To: <348537@nixpkgs.nixlore.dev>
 References: <348537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/bae315790a56584f108d6dad6f9e140d387528cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/7e6f475da90fa13ec93d28d3ed3572d981e46cfb
 X-GitHub-Login: yuanwang-wf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/exult/default.nix    | 24 +++++++++++++++++++-----
- pkgs/top-level/all-packages.nix |  4 +++-
- 2 files changed, 22 insertions(+), 6 deletions(-)
+ pkgs/by-name/yo/yofi/package.nix | 36 ++++++++++++++++++++++----------
+ 1 file changed, 25 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/games/exult/default.nix b/pkgs/games/exult/default.nix
-index ab09e4efed40..cc32d13617dc 100644
---- a/pkgs/games/exult/default.nix
-+++ b/pkgs/games/exult/default.nix
-@@ -3,6 +3,8 @@
- , fetchFromGitHub
- , SDL2
- , autoconf
-+, autoconf-archive
-+, autoreconfHook
- , automake
- , libogg
- , libtool
-@@ -10,21 +12,31 @@
- , pkg-config
- , zlib
- , enableTools ? false
-+# Darwin-specific
-+, AudioUnit
+diff --git a/pkgs/by-name/yo/yofi/package.nix b/pkgs/by-name/yo/yofi/package.nix
+index 5fa38d280aef..5494c8369d24 100644
+--- a/pkgs/by-name/yo/yofi/package.nix
++++ b/pkgs/by-name/yo/yofi/package.nix
+@@ -1,12 +1,14 @@
+-{ lib
+-, fetchFromGitHub
+-, rustPlatform
+-, autoPatchelfHook
+-, fontconfig
+-, libxkbcommon
+-, pkg-config
+-, libgcc
+-, wayland
++{
++  lib,
++  fetchFromGitHub,
++  fetchpatch,
++  rustPlatform,
++  autoPatchelfHook,
++  fontconfig,
++  libxkbcommon,
++  pkg-config,
++  libgcc,
++  wayland,
  }:
- 
- stdenv.mkDerivation rec {
-   pname = "exult";
--  version = "1.8";
-+  version = "1.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "exult";
-     repo = "exult";
-     rev = "v${version}";
--    hash = "sha256-Y7FpgiGuqR4ZG/PNSfLcNcRWeeC7GebUTighXsCfy+E=";
-+    hash = "sha256-NlvtYtmJNYhOC1BtIxIij3NEQHWAGOeD4XgRq7evjzE=";
+ rustPlatform.buildRustPackage rec {
+   pname = "yofi";
+@@ -19,7 +21,16 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-cepAZyA4RBgqeF20g6YOlZTM0aRqErw17yuQ3U24UEg=";
    };
  
-+  # We can't use just DESTDIR because with it we'll have /nix/store/...-exult-1.10.1/nix/store/...-exult-1.10.1/bin
-+  postPatch = ''
-+    substituteInPlace macosx/macosx.am \
-+      --replace-fail DESTDIR NIX_DESTDIR
-+  '';
+-  cargoHash = "sha256-iSy/y1iwhR8x3wDIfazMeROSrJ8uRyA10hoNo6y2OQc=";
++  cargoPatches = [
++    (fetchpatch {
++      name = "bump-time-1.80.0.patch";
++      url = "https://github.com/l4l/yofi/commit/438e180bf5132d29a6846e830d7227cb996ade3e.patch";
++      hash = "sha256-o/kwQRIG6MASGYnepb96pL1qfI+/CNTqc5maDPjSZXk=";
++    })
++  ];
++
++  cargoHash = "sha256-GA6rFet0GIYFR/8WsWteMDwVRz/KyyxlFQOz/lNX7Rk=";
 +
    nativeBuildInputs = [
-     autoconf
-+    autoconf-archive
-+    autoreconfHook
-     automake
-     libtool
+     autoPatchelfHook
      pkg-config
-@@ -35,12 +47,13 @@ stdenv.mkDerivation rec {
-     libogg
-     libvorbis
-     zlib
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    AudioUnit
+@@ -31,7 +42,10 @@ rustPlatform.buildRustPackage rec {
    ];
  
--  preConfigure = ''
--    ./autogen.sh
--  '';
-+  enableParallelBuilding = true;
+   appendRunpaths = [
+-    (lib.makeLibraryPath [ fontconfig wayland ])
++    (lib.makeLibraryPath [
++      fontconfig
++      wayland
++    ])
+   ];
  
-+  makeFlags = [ "NIX_DESTDIR=$(out)" ]; # see postPatch
-   configureFlags = lib.optional (!enableTools) "--disable-tools";
- 
-   meta = with lib; {
-@@ -58,5 +71,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://exult.info";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ azahi ];
-+    mainProgram = "exult";
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2a9e5eb64e4c..4f35c0caa0d3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34617,7 +34617,9 @@ with pkgs;
- 
-   extremetuxracer = callPackage ../games/extremetuxracer { };
- 
--  exult = callPackage ../games/exult { };
-+  exult = callPackage ../games/exult {
-+    inherit (darwin.apple_sdk.frameworks) AudioUnit;
-+  };
- 
-   fallout-ce = callPackage ../games/fallout-ce/fallout-ce.nix { };
-   fallout2-ce = callPackage ../games/fallout-ce/fallout2-ce.nix { };
+   checkFlags = [

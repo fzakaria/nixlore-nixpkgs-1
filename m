@@ -1,38 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] unrar-free: 0.3.0 -> 0.3.1
-Date: Mon, 14 Oct 2024 14:00:31 +0000
-Message-ID: <348537.patch.4498081a4abe@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] mkPythonPackage, mkPythonApplication: handle passthru with mkDerivation
+Date: Mon, 14 Oct 2024 14:00:32 +0000
+Message-ID: <348537.patch.6103276d3015@nixpkgs.nixlore.dev>
 In-Reply-To: <348537@nixpkgs.nixlore.dev>
 References: <348537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/4498081a4abee9cca3f2ac336f7a16e5e66ed248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/6103276d30158c23da8a824bab3ed1d386b2b21a
 X-GitHub-Login: yuanwang-wf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unrar-free/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python/mk-python-derivation.nix           | 35 +++++++++----------
+ 1 file changed, 16 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/un/unrar-free/package.nix b/pkgs/by-name/un/unrar-free/package.nix
-index 72ca626c8933..de058108efae 100644
---- a/pkgs/by-name/un/unrar-free/package.nix
-+++ b/pkgs/by-name/un/unrar-free/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index ab72fa35cda9..2337b2eaa7c7 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -215,23 +215,6 @@ let
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unrar-free";
--  version = "0.3.0";
-+  version = "0.3.1";
+   isSetuptoolsDependency = isSetuptoolsDependency' (attrs.pname or null);
  
-   src = fetchFromGitLab {
-     owner = "bgermann";
-     repo = "unrar-free";
-     rev = finalAttrs.version;
--    hash = "sha256-hVUEvlaVx2Ai1lYXU6hwiLToEMhCPWlSIh1WrbYKmco=";
-+    hash = "sha256-Dg+KGZcqbE1nBPaemZlWQPaUQQJmaSe0nyDQRXJzwuE=";
-   };
+-  passthru =
+-    attrs.passthru or { }
+-    // {
+-      updateScript = let
+-        filename = head (splitString ":" self.meta.position);
+-      in attrs.passthru.updateScript or [ update-python-libraries filename ];
+-    }
+-    // optionalAttrs (dependencies != []) {
+-      inherit dependencies;
+-    }
+-    // optionalAttrs (optional-dependencies != {}) {
+-      inherit optional-dependencies;
+-    }
+-    // optionalAttrs (build-system != []) {
+-      inherit build-system;
+-    };
+-
+   # Keep extra attributes from `attrs`, e.g., `patchPhase', etc.
+   self = toPythonModule (stdenv.mkDerivation ((cleanAttrs attrs) // {
  
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+@@ -324,7 +307,21 @@ let
+ 
+     outputs = outputs ++ optional withDistOutput "dist";
+ 
+-    inherit passthru;
++    passthru = attrs.passthru or { }
++    // {
++      updateScript = let
++        filename = head (splitString ":" self.meta.position);
++      in attrs.passthru.updateScript or [ update-python-libraries filename ];
++    }
++    // optionalAttrs (dependencies != []) {
++      inherit dependencies;
++    }
++    // optionalAttrs (optional-dependencies != {}) {
++      inherit optional-dependencies;
++    }
++    // optionalAttrs (build-system != []) {
++      inherit build-system;
++    };
+ 
+     meta = {
+       # default to python's platforms
+@@ -351,5 +348,5 @@ let
+ 
+ in extendDerivation
+   (disabled -> throw "${name} not supported for interpreter ${python.executable}")
+-  passthru
++  { }
+   self

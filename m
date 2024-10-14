@@ -1,52 +1,48 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.paramiko: update dependencies
-Date: Mon, 14 Oct 2024 02:35:31 +0000
-Message-ID: <348408.patch.b2942d44c0aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.paramiko: modernize
+Date: Mon, 14 Oct 2024 02:35:32 +0000
+Message-ID: <348408.patch.500428e61ce8@nixpkgs.nixlore.dev>
 In-Reply-To: <348408@nixpkgs.nixlore.dev>
 References: <348408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348408/commits/b2942d44c0aa63290d87c7db2e4b1bd3b3516f33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348408/commits/500428e61ce8999f4ca0c1f7c8b11d54fe17b54a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/paramiko/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/paramiko/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/paramiko/default.nix b/pkgs/development/python-modules/paramiko/default.nix
-index b72f2d9fa22c..6854ddf3931e 100644
+index 6854ddf3931e..44c91a91b79a 100644
 --- a/pkgs/development/python-modules/paramiko/default.nix
 +++ b/pkgs/development/python-modules/paramiko/default.nix
-@@ -13,7 +13,6 @@
+@@ -13,12 +13,13 @@
    pynacl,
    pytestCheckHook,
    pytest-relaxed,
--  six,
++  setuptools,
  }:
  
  buildPythonPackage rec {
-@@ -38,8 +37,7 @@ buildPythonPackage rec {
+   pname = "paramiko";
+   version = "3.5.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -34,6 +35,10 @@ buildPythonPackage rec {
+     })
+   ];
+ 
++  build-system = [
++    setuptools
++  ];
++
    dependencies = [
      bcrypt
      cryptography
--    pyasn1
--    six
-+    pynacl
-   ];
- 
-   optional-dependencies = {
-@@ -47,10 +45,7 @@ buildPythonPackage rec {
-       pyasn1
-       gssapi
-     ];
--    ed25519 = [
--      pynacl
--      bcrypt
--    ];
-+    ed25519 = [ ];
-     invoke = [ invoke ];
-   };
- 

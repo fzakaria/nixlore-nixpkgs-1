@@ -1,31 +1,207 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] xrootd: 5.6.6 -> 5.7.1
-Date: Mon, 14 Oct 2024 00:12:43 +0000
-Message-ID: <345954.rc1798635719@nixpkgs.nixlore.dev>
-In-Reply-To: <345954.patch.31f260e2b7b4@nixpkgs.nixlore.dev>
-References: <345954@nixpkgs.nixlore.dev> <345954.patch.31f260e2b7b4@nixpkgs.nixlore.dev>
+Date: Mon, 14 Oct 2024 00:35:51 +0000
+Message-ID: <345954.c2409492074@nixpkgs.nixlore.dev>
+In-Reply-To: <345954@nixpkgs.nixlore.dev>
+References: <345954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345954#discussion_r1798635719
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345954#issuecomment-2409492074
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xr/xrootd/package.nix b/pkgs/by-name/xr/xrootd/package.nix
-> @@ -0,0 +1,162 @@
-> [...]
-> +    (lib.cmakeFeature "XRootD_VERSION_STRING" finalAttrs.version)
-> +    (lib.cmakeBool "FORCE_ENABLED" true)
-> +    (lib.cmakeBool "ENABLE_DAVIX" true)
-> +    (lib.cmakeBool "ENABLE_FUSE" (!stdenv.hostPlatform.isDarwin)) # XRootD doesn't support MacFUSE
-> +    (lib.cmakeBool "ENABLE_MACAROONS" false)
-> +    (lib.cmakeBool "ENABLE_PYTHON" false) # built separately
-> +    (lib.cmakeBool "ENABLE_SCITOKENS" true)
-> +    (lib.cmakeBool "ENABLE_TESTS" finalAttrs.doCheck)
+## `nixpkgs-review` result
 
-```suggestion
-    (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/issues/272978
+Command: `nixpkgs-review pr 345954`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.gfal2-python
+- python312Packages.gfal2-python.dist
+- python312Packages.gfal2-util
+- python312Packages.gfal2-util.dist
+
+  :white_check_mark: 34 packages built:
+
+- gfal2
+- gfal2-util (python311Packages.gfal2-util)
+- gfal2-util.dist (python311Packages.gfal2-util.dist)
+- hepmc3
+- ns-3
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.fsspec-xrootd
+- python311Packages.fsspec-xrootd.dist
+- python311Packages.gfal2-python
+- python311Packages.gfal2-python.dist
+- python311Packages.hepmc3
+- python311Packages.snakemake-storage-plugin-xrootd
+- python311Packages.snakemake-storage-plugin-xrootd.dist
+- python311Packages.xrootd
+- python311Packages.xrootd.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.fsspec-xrootd
+- python312Packages.fsspec-xrootd.dist
+- python312Packages.hepmc3
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- python312Packages.xrootd
+- python312Packages.xrootd.dist
+- root
+- root.debug
+- xfitter
+- xrootd
+- xrootd.bin
+- xrootd.dev
+- xrootd.etc
+- xrootd.man
+- yoda-with-root
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- ns-3
+- python312Packages.gfal2-python
+- python312Packages.gfal2-python.dist
+- python312Packages.gfal2-util
+- python312Packages.gfal2-util.dist
+
+  :white_check_mark: 33 packages built:
+
+- gfal2
+- gfal2-util (python311Packages.gfal2-util)
+- gfal2-util.dist (python311Packages.gfal2-util.dist)
+- hepmc3
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.fsspec-xrootd
+- python311Packages.fsspec-xrootd.dist
+- python311Packages.gfal2-python
+- python311Packages.gfal2-python.dist
+- python311Packages.hepmc3
+- python311Packages.snakemake-storage-plugin-xrootd
+- python311Packages.snakemake-storage-plugin-xrootd.dist
+- python311Packages.xrootd
+- python311Packages.xrootd.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.fsspec-xrootd
+- python312Packages.fsspec-xrootd.dist
+- python312Packages.hepmc3
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- python312Packages.xrootd
+- python312Packages.xrootd.dist
+- root
+- root.debug
+- xfitter
+- xrootd
+- xrootd.bin
+- xrootd.dev
+- xrootd.etc
+- xrootd.man
+- yoda-with-root
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.gfal2-python
+- python312Packages.gfal2-python.dist
+- python312Packages.gfal2-util
+- python312Packages.gfal2-util.dist
+
+  :x: 4 packages failed to build:
+
+- python311Packages.snakemake-storage-plugin-xrootd
+- python311Packages.snakemake-storage-plugin-xrootd.dist
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+
+  :white_check_mark: 29 packages built:
+
+- gfal2
+- gfal2-util (python311Packages.gfal2-util)
+- gfal2-util.dist (python311Packages.gfal2-util.dist)
+- hepmc3
+- ns-3
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.fsspec-xrootd
+- python311Packages.fsspec-xrootd.dist
+- python311Packages.gfal2-python
+- python311Packages.gfal2-python.dist
+- python311Packages.hepmc3
+- python311Packages.xrootd
+- python311Packages.xrootd.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.fsspec-xrootd
+- python312Packages.fsspec-xrootd.dist
+- python312Packages.hepmc3
+- python312Packages.xrootd
+- python312Packages.xrootd.dist
+- root
+- xfitter
+- xrootd
+- xrootd.bin
+- xrootd.dev
+- xrootd.etc
+- xrootd.man
+- yoda-with-root
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 39 packages marked as broken and skipped:
+
+- gfal2
+- gfal2-util
+- gfal2-util.dist
+- hepmc3
+- ns-3
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.fsspec-xrootd
+- python311Packages.fsspec-xrootd.dist
+- python311Packages.gfal2-python
+- python311Packages.gfal2-python.dist
+- python311Packages.gfal2-util
+- python311Packages.gfal2-util.dist
+- python311Packages.hepmc3
+- python311Packages.snakemake-storage-plugin-xrootd
+- python311Packages.snakemake-storage-plugin-xrootd.dist
+- python311Packages.xrootd
+- python311Packages.xrootd.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.fsspec-xrootd
+- python312Packages.fsspec-xrootd.dist
+- python312Packages.gfal2-python
+- python312Packages.gfal2-python.dist
+- python312Packages.gfal2-util
+- python312Packages.gfal2-util.dist
+- python312Packages.hepmc3
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- python312Packages.xrootd
+- python312Packages.xrootd.dist
+- root
+- xfitter
+- xrootd
+- xrootd.bin
+- xrootd.dev
+- xrootd.etc
+- xrootd.man
+- yoda-with-root

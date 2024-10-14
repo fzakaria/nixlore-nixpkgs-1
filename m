@@ -1,85 +1,92 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/grub: add devicetree support
-Date: Mon, 14 Oct 2024 12:53:05 +0000
-Message-ID: <348528.patch.25ca54b043b7@nixpkgs.nixlore.dev>
-In-Reply-To: <348528@nixpkgs.nixlore.dev>
-References: <348528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] audiobookshelf: 2.14.0 -> 2.15.0
+Date: Mon, 14 Oct 2024 12:55:04 +0000
+Message-ID: <348529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348528/commits/25ca54b043b767806a3c40ade33c68f32fe73e75
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348529
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/system/boot/loader/grub/grub.nix  | 21 +++++++++++++++++++
- .../system/boot/loader/grub/install-grub.pl   |  2 ++
- 2 files changed, 23 insertions(+)
+## Description of changes
 
-diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-index 72e8e4c0d081..d9065468aaf6 100644
---- a/nixos/modules/system/boot/loader/grub/grub.nix
-+++ b/nixos/modules/system/boot/loader/grub/grub.nix
-@@ -694,6 +694,18 @@ in
-         '';
-       };
- 
-+      installDeviceTree = mkOption {
-+        default = with config.hardware.deviceTree; enable && name != null;
-+        type = types.bool;
-+        defaultText = ''with config.hardware.deviceTree; enable && name != null'';
-+        description = ''
-+          Symlink the devicetree blob specified by config.hardware.deviceTree.name to
-+          /nix/var/nix/profiles/system-{index}-link/fdtfile and instruct grub to pass this DTB to linux.
-+          Grub Will copy the real fdtfile (i.e. `readlink fdtfile`) to the ESP if boot.loader.grub.copyKernels
-+          is set to true.
-+        '';
-+      };
-+
-     };
- 
-   };
-@@ -723,6 +735,8 @@ in
-       system.systemBuilderArgs.configurationName = cfg.configurationName;
-       system.systemBuilderCommands = ''
-         echo -n "$configurationName" > $out/configuration-name
-+      '' + optionalString cfg.installDeviceTree ''
-+          ln -s "${config.hardware.deviceTree.package}/${config.hardware.deviceTree.name}" $out/fdtfile
-       '';
- 
-       system.build.installBootLoader =
-@@ -783,6 +797,13 @@ in
-           assertion = !(options.boot.loader.grub.version.isDefined && cfg.version == 1);
-           message = "Support for version 0.9x of GRUB was removed after being unsupported upstream for around a decade";
-         }
-+        {
-+          assertion =
-+            cfg.installDeviceTree
-+            -> config.hardware.deviceTree.enable
-+            -> config.hardware.deviceTree.name != null;
-+          message = "Cannot install devicetree without 'config.hardware.deviceTree.enable' enabled and 'config.hardware.deviceTree.name' set";
-+        }
-       ] ++ flip concatMap cfg.mirroredBoots (args: [
-         {
-           assertion = args.devices != [ ];
-diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-index 12a3bcded24c..13c8e0149882 100644
---- a/nixos/modules/system/boot/loader/grub/install-grub.pl
-+++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
-@@ -467,6 +467,7 @@ sub addEntry {
- 
-     my $kernel = copyToKernelsDir(Cwd::abs_path("$path/kernel"));
-     my $initrd = copyToKernelsDir(Cwd::abs_path("$path/initrd"));
-+    my $fdtfile = -e "$path/fdtfile" ? copyToKernelsDir(Cwd::abs_path("$path/fdtfile")) : undef;
- 
-     # Include second initrd with secrets
-     if (-e -x "$path/append-initrd-secrets") {
-@@ -518,6 +519,7 @@ sub addEntry {
-     }
-     $conf .= "  $extraPerEntryConfig\n" if $extraPerEntryConfig;
-     $conf .= "  multiboot $xen $xenParams\n" if $xen;
-+    $conf .= "  devicetree $fdtfile\n" if $fdtfile;
-     $conf .= "  " . ($xen ? "module" : "linux") . " $kernel $kernelParams\n";
-     $conf .= "  " . ($xen ? "module" : "initrd") . " $initrd\n";
-     $conf .= "}\n\n";
+enable nusqlite3 extension
+
+https://github.com/advplyr/audiobookshelf/releases/tag/v2.15.0
+https://github.com/advplyr/audiobookshelf/compare/refs/tags/v2.14.0...refs/tags/v2.15.0
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- audiobookshelf
+- nunicode
+- nunicode.sqlite
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- audiobookshelf
+- nunicode
+- nunicode.sqlite
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nunicode
+- nunicode.sqlite
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nunicode
+- nunicode.sqlite
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348529
+base-commit: a5c84766614cf1cd101c6a928b7e95aa788f87fa

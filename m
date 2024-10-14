@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] gamepad-tool: remove absolute icon path
-Date: Mon, 14 Oct 2024 19:07:20 +0000
-Message-ID: <348601.patch.824cbe992255@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] tilix: remove absolute path in desktop entry
+Date: Mon, 14 Oct 2024 19:07:21 +0000
+Message-ID: <348601.patch.fb74ff8dd0d9@nixpkgs.nixlore.dev>
 In-Reply-To: <348601@nixpkgs.nixlore.dev>
 References: <348601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348601/commits/824cbe992255b202ac4d2005a0d4b739e14a7973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348601/commits/fb74ff8dd0d91eeb7e9c9251e03812a25ec5aeb9
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/ga/gamepad-tool/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ti/tilix/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/by-name/ga/gamepad-tool/package.nix b/pkgs/by-name/ga/gamepad-tool/package.nix
-index f31c4ca927ad..3ca6cabddf62 100644
---- a/pkgs/by-name/ga/gamepad-tool/package.nix
-+++ b/pkgs/by-name/ga/gamepad-tool/package.nix
-@@ -31,7 +31,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     cp -r usr/share/icons $out/share/icons
-     substitute usr/share/applications/gamepad-tool-debian.desktop \
-       $out/share/applications/gamepad-tool.desktop \
--      --replace "/usr/share/icons/hicolor/256x256/apps/gamepad-tool.png" "$out/share/icons/hicolor/256x256/apps/gamepad-tool.png"
-+      --replace-fail "/usr/share/icons/hicolor/256x256/apps/gamepad-tool.png" "gamepad-tool"
-     runHook postInstall
+diff --git a/pkgs/by-name/ti/tilix/package.nix b/pkgs/by-name/ti/tilix/package.nix
+index 4394a2a52f58..07344d23d87a 100644
+--- a/pkgs/by-name/ti/tilix/package.nix
++++ b/pkgs/by-name/ti/tilix/package.nix
+@@ -61,11 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
+     patchShebangs meson_post_install.py
    '';
  
+-  preFixup = ''
+-    substituteInPlace $out/share/applications/com.gexperts.Tilix.desktop \
+-      --replace "Exec=tilix" "Exec=$out/bin/tilix"
+-  '';
+-
+   passthru.tests.test = nixosTests.terminal-emulators.tilix;
+ 
+   meta = with lib; {

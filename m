@@ -1,34 +1,34 @@
-From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] deterministic-host-uname: fix use in nativeBuildInputs
+Subject: [PATCH 2/2] linux_xanmod_latest: 6.11.2 -> 6.11.3
 Date: Mon, 14 Oct 2024 18:07:41 +0000
-Message-ID: <348590.patch.97ec8de36794@nixpkgs.nixlore.dev>
-In-Reply-To: <348590@nixpkgs.nixlore.dev>
-References: <348590@nixpkgs.nixlore.dev>
+Message-ID: <348591.patch.892979209d2f@nixpkgs.nixlore.dev>
+In-Reply-To: <348591@nixpkgs.nixlore.dev>
+References: <348591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348590/commits/97ec8de367940a95b6958343a51a584b6d344c4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348591/commits/892979209d2f05e2a7fa5e0a2fe6b97785b18961
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7124b06aeaa2a4aab5be6a4dfce08493cc0b88d4)
+(cherry picked from commit bd50ef4c5a982aeb09dfb102fbf817e8fccbee0c)
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5a3f2ad88ef6..f7ac866ce006 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3653,7 +3653,9 @@ with pkgs;
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 5312bd569f05..be7f46b37731 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -12,8 +12,8 @@ let
+   };
  
-   deterministic-uname = callPackage ../build-support/deterministic-uname { };
- 
--  deterministic-host-uname = deterministic-uname.override { forPlatform = stdenv.hostPlatform; };
-+  deterministic-host-uname = deterministic-uname.override {
-+    forPlatform = stdenv.targetPlatform; # offset by 1 so it works in nativeBuildInputs
-+  };
- 
-   dfmt = callPackage ../tools/text/dfmt { };
+   mainVariant = {
+-    version = "6.11.2";
+-    hash = "sha256-4BXPZs8lp/O/JGWFIO/J1HyOjByaqWQ9O6/jx76TIDs=";
++    version = "6.11.3";
++    hash = "sha256-Pb/7XToBFZstI1DFgWg4a2HiRuSzA9rEsMBLb6fRvYc=";
+     variant = "main";
+   };
  

@@ -1,19 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: localsend: fails to launch
-Date: Mon, 14 Oct 2024 17:25:12 +0000
-Message-ID: <348345.c2411843529@nixpkgs.nixlore.dev>
-In-Reply-To: <348345@nixpkgs.nixlore.dev>
-References: <348345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Python2 compatible version of chardet
+Date: Mon, 14 Oct 2024 17:27:02 +0000
+Message-ID: <348428.c2411846844@nixpkgs.nixlore.dev>
+In-Reply-To: <348428@nixpkgs.nixlore.dev>
+References: <348428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348345#issuecomment-2411843529
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348428#issuecomment-2411846844
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 谢谢你! Thank you!
+The time for introducing new packages based on python 2 has passed. Feel free to keep the package in your own repository.
 
-どういたしまして！You're welcome.
-
-I've opened #348579 to fix this since I was able to find a moment to open a PR.
+The project URL fails TLS setup for me.

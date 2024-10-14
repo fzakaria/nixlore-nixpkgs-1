@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fabric: fix build, add pynacl to inputs
-Date: Mon, 14 Oct 2024 16:49:43 +0000
-Message-ID: <348552.closed.1728924583@nixpkgs.nixlore.dev>
-In-Reply-To: <348552@nixpkgs.nixlore.dev>
-References: <348552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/coturn: set up sandboxing
+Date: Mon, 14 Oct 2024 16:49:49 +0000
+Message-ID: <348396.rc1799823771@nixpkgs.nixlore.dev>
+In-Reply-To: <348396.rc1799737995@nixpkgs.nixlore.dev>
+References: <348396@nixpkgs.nixlore.dev> <348396.rc1799737995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348552
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348396#discussion_r1799823771
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/networking/coturn.nix b/nixos/modules/services/networking/coturn.nix
+> @@ -341,25 +341,66 @@ in {
+> [...]
+> +          RestrictNamespaces = true;
+> +          RestrictRealtime = true;
+> +          RestrictSUIDSGID = true;
+> +          SystemCallArchitectures = "native";
+> +          SystemCallFilter = [
+> +            "@system-service"
+> +            "~@privileged"
+> +            "setgroups"
+
+Very cool, thank you. Applied

@@ -1,27 +1,23 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "corbinwunderlich" <corbinwunderlich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/niri: init module
-Date: Sun, 13 Oct 2024 23:37:45 +0000
-Message-ID: <348193.rc1798624000@nixpkgs.nixlore.dev>
-In-Reply-To: <348193.rc1798445720@nixpkgs.nixlore.dev>
-References: <348193@nixpkgs.nixlore.dev> <348193.rc1798445720@nixpkgs.nixlore.dev>
+Subject: Re: libdrm: xf86drm.h refers to the wrong drm.h
+Date: Mon, 14 Oct 2024 01:18:21 +0000
+Message-ID: <348171.c2409584594@nixpkgs.nixlore.dev>
+In-Reply-To: <348171@nixpkgs.nixlore.dev>
+References: <348171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348193#discussion_r1798624000
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348171#issuecomment-2409584594
+X-GitHub-Login: corbinwunderlich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/niri.nix b/nixos/modules/programs/wayland/niri.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +          };
-> +        };
-> +
-> +        xdg.portal = {
-> +          enable = lib.mkDefault true;
-> +
-> +          configPackages = [ cfg.package ];
-> +          extraPortals = [ cfg.portalPackage ];
+I patched it myself, but the linker does not recognize my override. I will post the code here if anyone wishes to apply it, but my pr won't get approved (or rather won't get looked at) because I have never had a PR looked at and therefore cannot request review.
+```nix
+postInstall = ''
+  sed -i -e 's|<drm.h>|<libdrm/drm.h>|' $dev/include/xf86drm.h
+'';
+```
+There might be more instances of wrong drm paths, I am not familiar enough with the library.
 
-I've kept the option but left a note about the GNOME portal being required for screencast support
+@primeos

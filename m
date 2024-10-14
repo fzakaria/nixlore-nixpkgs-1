@@ -1,19 +1,19 @@
-From: "fliiiix" <fliiiix@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: 14.0.1 -> 14.0.2
-Date: Mon, 14 Oct 2024 12:43:55 +0000
-Message-ID: <348036.c2411131521@nixpkgs.nixlore.dev>
-In-Reply-To: <348036@nixpkgs.nixlore.dev>
-References: <348036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atticd: init module
+Date: Mon, 14 Oct 2024 13:21:17 +0000
+Message-ID: <347749.r2366635290@nixpkgs.nixlore.dev>
+In-Reply-To: <347749@nixpkgs.nixlore.dev>
+References: <347749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348036#issuecomment-2411131521
-X-GitHub-Login: fliiiix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347749#pullrequestreview-2366635290
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep was my fault i quickly tested it with `nixGL qtcreator` and this seems to work 
+Approved.
 
-and the things i use seem to work :tada: 
+LGTM, will replicate these changes in the Attic version as well :+1:
 
-![image](https://github.com/user-attachments/assets/931965bb-623d-444f-8b16-a14b70788930)
+Reviewed-by: zhaofengli <zhaofengli@users.noreply.github.com>

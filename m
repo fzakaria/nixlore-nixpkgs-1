@@ -1,24 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thundertheidiot" <thundertheidiot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ena: 2.12.3->2.13.0
-Date: Mon, 14 Oct 2024 16:24:11 +0000
-Message-ID: <348471.rc1799792602@nixpkgs.nixlore.dev>
-In-Reply-To: <348471.patch.d566d7927c08@nixpkgs.nixlore.dev>
-References: <348471@nixpkgs.nixlore.dev> <348471.patch.d566d7927c08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix fetchFromSavannah
+Date: Mon, 14 Oct 2024 16:24:22 +0000
+Message-ID: <348328.c2411718756@nixpkgs.nixlore.dev>
+In-Reply-To: <348328@nixpkgs.nixlore.dev>
+References: <348328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348471#discussion_r1799792602
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348328#issuecomment-2411718756
+X-GitHub-Login: thundertheidiot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
-> @@ -23,11 +23,6 @@ stdenv.mkDerivation rec {
->  
->    env.KERNEL_BUILD_DIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
->  
-> -  patches = [
-> -    # https://github.com/amzn/amzn-drivers/issues/313
-> -    ./0001-workaround-patch-for-kernel-6.10.patch
+Turns out I am an idiot, the problem is that specific fetching of gnulib in the grub source.
 
-Please also remove the patch file.
+Fetching grub like this
+`nix-build --expr 'let pkgs = import <nixpkgs> {}; in pkgs.fetchFromSavannah { repo = "grub"; rev = "grub-2.12"; hash = "sha256-lathsBb2f7urh8R86ihpTdwo3h1hAHnRiHd5gCLVpBc="; }'`
+or with the commit hash
+`nix-build --expr 'let pkgs = import <nixpkgs> {}; in pkgs.fetchFromSavannah { repo = "grub"; rev = "03e6ea18f6f834f177cad017279bedbb0a3de594"; hash = "sha256-lathsBb2f7urh8R86ihpTdwo3h1hAHnRiHd5gCLVpBc="; }'`
+works just fine.
+
+The specific fetching of gnulib fails, this is an issue with the grub derivation. Apologies for the useless PR, ping and waste of time, I just blindly trusted the suggestion to fix fetchFromSavannah on the grub issue, which I shouldn't have done.

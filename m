@@ -1,15 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] oink: 1.3.0 -> 1.3.1
-Date: Mon, 14 Oct 2024 19:34:53 +0000
-Message-ID: <348349.merged.1728934493@nixpkgs.nixlore.dev>
-In-Reply-To: <348349@nixpkgs.nixlore.dev>
-References: <348349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hdf4: modernize, fix cross
+Date: Mon, 14 Oct 2024 19:34:54 +0000
+Message-ID: <348334.rc1799988157@nixpkgs.nixlore.dev>
+In-Reply-To: <348334.patch.c446f2bc4d6f@nixpkgs.nixlore.dev>
+References: <348334@nixpkgs.nixlore.dev> <348334.patch.c446f2bc4d6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348349
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348334#discussion_r1799988157
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 1988382e227d37d69335477cdf4e250e99f6e6d0.
+> diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
+> @@ -1,99 +1,114 @@
+> [...]
+> -    "-DBUILD_SHARED_LIBS=ON"
+> -    "-DHDF4_BUILD_TOOLS=ON"
+> -    "-DHDF4_BUILD_UTILS=ON"
+> -    "-DHDF4_BUILD_WITH_INSTALL_NAME=OFF"
+> -    "-DHDF4_ENABLE_JPEG_LIB_SUPPORT=ON"
+> -    "-DHDF4_ENABLE_NETCDF=${if netcdfSupport then "ON" else "OFF"}"
+> -    "-DHDF4_ENABLE_Z_LIB_SUPPORT=ON"
+> -    "-DJPEG_DIR=${libjpeg}"
+
+It turns out `JPEG_DIR` no longer does anything, so I removed it. Maybe the library detection got better.

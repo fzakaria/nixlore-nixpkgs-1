@@ -1,92 +1,46 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "efirestone" <efirestone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] scarab: Apply scaling factor in Wayland
-Date: Mon, 14 Oct 2024 04:24:50 +0000
-Message-ID: <348427.patch.59ed3fa2c48d@nixpkgs.nixlore.dev>
-In-Reply-To: <348427@nixpkgs.nixlore.dev>
-References: <348427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add Python2 compatible version of chardet
+Date: Mon, 14 Oct 2024 04:27:37 +0000
+Message-ID: <348428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348427/commits/59ed3fa2c48d57365e2b6af6f748d63efa574214
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348428
+X-GitHub-Login: efirestone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sets `AVALONIA_GLOBAL_SCALE_FACTOR` to the GNOME desktop scaling factor
-based on
-<https://github.com/AvaloniaUI/Avalonia/issues/9390#issuecomment-2382126451>,
-falling back to the X FreeType DPI setting if the former is not
-available.
+Version 2.3.0 of the chardet Python module was the last one that was compatible with Python 2.X (specifically 2.6+). This adds a package for that version within python2-modules.
+## Things done
 
-Does not include `gsettings` and `xrdb` in build inputs, since these
-should be available on the relevant platforms.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Bash does not support decimal/floating point arithmetic, so this *does*
-include `bc` in the runtime dependencies.
 ---
- pkgs/tools/games/scarab/default.nix           |  7 ++++++
- pkgs/tools/games/scarab/scaling-settings.bash | 24 +++++++++++++++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/tools/games/scarab/scaling-settings.bash
 
-diff --git a/pkgs/tools/games/scarab/default.nix b/pkgs/tools/games/scarab/default.nix
-index 26de0b1f9a29..844d38ed0063 100644
---- a/pkgs/tools/games/scarab/default.nix
-+++ b/pkgs/tools/games/scarab/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  bc,
-   buildDotnetModule,
-   fetchFromGitHub,
-   copyDesktopItems,
-@@ -29,6 +30,10 @@ buildDotnetModule rec {
-       -n nuget.org --configfile NuGet.Config
-   '';
- 
-+  runtimeDeps = [
-+    bc
-+  ];
-+
-   nativeBuildInputs = [
-     copyDesktopItems
-     icoutils
-@@ -45,6 +50,8 @@ buildDotnetModule rec {
-       size=''${sizes[$i]}x''${sizes[$i]}
-       install -D omegamaggotprime_''$((i+1))_''${size}x32.png $out/share/icons/hicolor/$size/apps/scarab.png
-     done
-+
-+    wrapProgram "$out/bin/Scarab" --run '. ${./scaling-settings.bash}'
-   '';
- 
-   desktopItems = [
-diff --git a/pkgs/tools/games/scarab/scaling-settings.bash b/pkgs/tools/games/scarab/scaling-settings.bash
-new file mode 100644
-index 000000000000..f4bfdfd6389f
---- /dev/null
-+++ b/pkgs/tools/games/scarab/scaling-settings.bash
-@@ -0,0 +1,24 @@
-+# Keep existing value if it is already non-empty
-+if [[ -z "${AVALONIA_GLOBAL_SCALE_FACTOR-}" ]] && command -v gsettings >/dev/null; then
-+    echo 'Attempting to get GNOME desktop interface scaling factor' >&2
-+    AVALONIA_GLOBAL_SCALE_FACTOR="$(gsettings get org.gnome.desktop.interface scaling-factor)"
-+    AVALONIA_GLOBAL_SCALE_FACTOR="${AVALONIA_GLOBAL_SCALE_FACTOR##* }"
-+fi
-+
-+if [[ "${AVALONIA_GLOBAL_SCALE_FACTOR-}" == "0" ]]; then
-+    echo 'Unset invalid scaling value' >&2
-+    unset AVALONIA_GLOBAL_SCALE_FACTOR
-+fi
-+
-+if [[ -z "${AVALONIA_GLOBAL_SCALE_FACTOR-}" ]] && command -v xrdb >/dev/null; then
-+    echo 'Attempting to get scaling factor from X FreeType DPI setting' >&2
-+    dpi="$(xrdb -get Xft.dpi)"
-+    if [[ -n "${dpi}" ]]; then
-+        AVALONIA_GLOBAL_SCALE_FACTOR=$(echo "scale=2; ${dpi}/96" | bc)
-+    fi
-+fi
-+
-+if [[ -n "${AVALONIA_GLOBAL_SCALE_FACTOR-}" ]]; then
-+    echo "Applying scale factor: ${AVALONIA_GLOBAL_SCALE_FACTOR}" >&2
-+    export AVALONIA_GLOBAL_SCALE_FACTOR
-+fi
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348428
+base-commit: 7e823e977e894a8a6d56eb4630478f11c1d0f34b

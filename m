@@ -1,20 +1,23 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conduwuit: init at 0.4.6
-Date: Sun, 13 Oct 2024 14:17:35 +0000
-Message-ID: <339260.c2408997770@nixpkgs.nixlore.dev>
-In-Reply-To: <339260@nixpkgs.nixlore.dev>
-References: <339260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: add --no-ssh-tty flag
+Date: Mon, 14 Oct 2024 19:20:21 +0000
+Message-ID: <339388.r2367438411@nixpkgs.nixlore.dev>
+In-Reply-To: <339388@nixpkgs.nixlore.dev>
+References: <339388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339260#issuecomment-2408997770
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339388#pullrequestreview-2367438411
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Personally I would love to see us having our own module so we can detach further from Conduit. I only mention using Conduit's module in the docs because no one's made our own dedicated module. I would be more than eager to remove usage of the Conduit module from the docs if we have our own module.
-> > Hope that clarifies my stance on a conduwuit module.
-> 
-> I see, thanks for chiming in! I'll look into it when I return home again next week, if no one else did until then.
+Approved.
 
-Any updates? :3
+This looks pretty good to me, but the name literally looks like sh*tty, so either we decide to keep the easter egg or maybe rename to `--ssh-no-tty`. Your call :D
+
+- [x] docs
+- [ ] tests
+  - nixos-rebuild tests are rather slow and heavy, so may not be worth testing a simple flag
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>

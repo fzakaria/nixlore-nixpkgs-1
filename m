@@ -1,15 +1,30 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniaudicle: 1.5.2.0 -> 1.5.3.0
-Date: Mon, 14 Oct 2024 06:30:13 +0000
-Message-ID: <348257.merged.1728887413@nixpkgs.nixlore.dev>
-In-Reply-To: <348257@nixpkgs.nixlore.dev>
-References: <348257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaffshiv: init at 0-unstable-2024-08-30
+Date: Mon, 14 Oct 2024 07:28:39 +0000
+Message-ID: <348180.rc1798893733@nixpkgs.nixlore.dev>
+In-Reply-To: <348180.patch.548654ce32ba@nixpkgs.nixlore.dev>
+References: <348180@nixpkgs.nixlore.dev> <348180.patch.548654ce32ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348257
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348180#discussion_r1798893733
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0932441e91d13ea710cc60439fb006828d40350d.
+> diff --git a/pkgs/by-name/ya/yaffshiv/package.nix b/pkgs/by-name/ya/yaffshiv/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  buildInputs = [ python3 ];
+> +
+> +  installPhase = ''
+> +    install -D -m755 src/yaffshiv $out/bin/yaffshiv
+> +  '';
+> +
+> +  meta = {
+> +    description = "A simple YAFFS file system parser and extractor";
+
+```suggestion
+    description = "Simple YAFFS file system parser and extractor";
+```
+nits

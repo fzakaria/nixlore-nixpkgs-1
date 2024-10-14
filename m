@@ -1,49 +1,100 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hatch: 1.12.0 -> 1.13.0
-Date: Mon, 14 Oct 2024 06:42:54 +0000
-Message-ID: <348461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hatch: 1.12.0 -> 1.13.0
+Date: Mon, 14 Oct 2024 06:42:55 +0000
+Message-ID: <348461.patch.ec935787a1de@nixpkgs.nixlore.dev>
+In-Reply-To: <348461@nixpkgs.nixlore.dev>
+References: <348461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348461/commits/ec935787a1dee137a4ae003f16ed8e98ecd45e39
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/pypa/hatch/compare/refs/tags/hatch-v1.12.0...hatch-v1.13.0
 
 Changelog: https://github.com/pypa/hatch/blob/hatch-v1.13.0/docs/history/hatch.md
-
-cc @onny
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ha/hatch/package.nix | 27 ++++++++++++++++-----------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348461
-base-commit: 0932441e91d13ea710cc60439fb006828d40350d
+diff --git a/pkgs/by-name/ha/hatch/package.nix b/pkgs/by-name/ha/hatch/package.nix
+index ef827725267e..b4e5b6c42c5b 100644
+--- a/pkgs/by-name/ha/hatch/package.nix
++++ b/pkgs/by-name/ha/hatch/package.nix
+@@ -1,27 +1,26 @@
+ {
+   lib,
++  stdenv,
+   python3Packages,
+   fetchFromGitHub,
+   replaceVars,
+   git,
+   cargo,
+-  stdenv,
++  versionCheckHook,
+   darwin,
+   nix-update-script,
+-  testers,
+-  hatch,
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "hatch";
+-  version = "1.12.0";
++  version = "1.13.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = "hatch";
+     rev = "refs/tags/hatch-v${version}";
+-    hash = "sha256-HW2vDVsFrdFRRaPNuGDg9DZpJd8OuYDIqA3KQRa3m9o=";
++    hash = "sha256-jD8mr0PXlGK9YkBPZhNTimuxmq6dJG7cfQP/UEmHTZY=";
+   };
+ 
+   patches = [ (replaceVars ./paths.patch { uv = lib.getExe python3Packages.uv; }) ];
+@@ -61,11 +60,16 @@ python3Packages.buildPythonApplication rec {
+       pytest-xdist
+       setuptools
+     ]
+-    ++ [ cargo ]
++    ++ [
++      cargo
++      versionCheckHook
++    ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       darwin.ps
+     ];
+ 
++  versionCheckProgramArg = [ "--version" ];
++
+   preCheck = ''
+     export HOME=$(mktemp -d);
+   '';
+@@ -101,9 +105,6 @@ python3Packages.buildPythonApplication rec {
+       "test_new_selected_python"
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      # https://github.com/NixOS/nixpkgs/issues/209358
+-      "test_scripts_no_environment"
+-
+       # This test assumes it is running on macOS with a system shell on the PATH.
+       # It is not possible to run it in a nix build using a /nix/store shell.
+       # See https://github.com/pypa/hatch/pull/709 for the relevant code.
+@@ -126,8 +127,12 @@ python3Packages.buildPythonApplication rec {
+   ];
+ 
+   passthru = {
+-    tests.version = testers.testVersion { package = hatch; };
+-    updateScript = nix-update-script { };
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "hatch-v([0-9.]+)"
++      ];
++    };
+   };
+ 
+   meta = {

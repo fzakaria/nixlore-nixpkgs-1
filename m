@@ -1,12 +1,12 @@
 From: "Tomo" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] qdirstat: use stdenv.mkDerivation
-Date: Mon, 14 Oct 2024 17:14:15 +0000
-Message-ID: <348577.patch.7c69261980bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] kgeotag: use stdenv.mkDerivation
+Date: Mon, 14 Oct 2024 17:14:16 +0000
+Message-ID: <348577.patch.1513db9ef98b@nixpkgs.nixlore.dev>
 In-Reply-To: <348577@nixpkgs.nixlore.dev>
 References: <348577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348577/commits/7c69261980bd5589ad1e50a610bfbdd950a03058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348577/commits/1513db9ef98b2b3cb3fbf9daf66691747809dab2
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Part of #180841
 ---
- pkgs/by-name/qd/qdirstat/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/kg/kgeotag/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/qd/qdirstat/package.nix b/pkgs/by-name/qd/qdirstat/package.nix
-index e933cafc2e80..04e6ae824f22 100644
---- a/pkgs/by-name/qd/qdirstat/package.nix
-+++ b/pkgs/by-name/qd/qdirstat/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  stdenv,
-   libsForQt5,
-   coreutils,
-   xdg-utils,
-@@ -9,7 +10,7 @@
-   perlPackages,
- }:
+diff --git a/pkgs/by-name/kg/kgeotag/package.nix b/pkgs/by-name/kg/kgeotag/package.nix
+index c894c991187a..0bae59719e7f 100644
+--- a/pkgs/by-name/kg/kgeotag/package.nix
++++ b/pkgs/by-name/kg/kgeotag/package.nix
+@@ -1,6 +1,6 @@
+-{ cmake, extra-cmake-modules, fetchFromGitLab, lib, libsForQt5 }:
++{ stdenv, cmake, extra-cmake-modules, fetchFromGitLab, lib, libsForQt5 }:
  
 -libsForQt5.mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "qdirstat";
-   version = "1.9";
+   pname = "kgeotag";
+   version = "1.5.0";
  
-@@ -20,7 +21,12 @@ libsForQt5.mkDerivation rec {
-     hash = "sha256-pwdmltHDNwUMx1FNOoiXl5Pna0zlKqahmicBCN6UVSU=";
+@@ -12,7 +12,7 @@ libsForQt5.mkDerivation rec {
+     hash = "sha256-G9SyGvoSOL6nsWnMuSIUSFHFUwZUzExBJBkKN46o8GI=";
    };
  
--  nativeBuildInputs = [ makeWrapper ] ++ (with libsForQt5; [ qmake ]);
-+  nativeBuildInputs =
-+    [ makeWrapper ]
-+    ++ (with libsForQt5; [
-+      qmake
-+      wrapQtAppsHook
-+    ]);
+-  nativeBuildInputs = [ cmake extra-cmake-modules ];
++  nativeBuildInputs = [ cmake extra-cmake-modules libsForQt5.wrapQtAppsHook ];
  
-   buildInputs = [ perlPackages.perl ];
+   buildInputs = [ libsForQt5.libkexiv2 libsForQt5.marble ];
  

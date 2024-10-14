@@ -1,17 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_13: build from filtered monorepoSrc
-Date: Mon, 14 Oct 2024 04:51:58 +0000
-Message-ID: <347887.r2365292083@nixpkgs.nixlore.dev>
-In-Reply-To: <347887@nixpkgs.nixlore.dev>
-References: <347887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 17.2.8 -> 17.2.9
+Date: Mon, 14 Oct 2024 06:01:25 +0000
+Message-ID: <347674.c2410047906@nixpkgs.nixlore.dev>
+In-Reply-To: <347674@nixpkgs.nixlore.dev>
+References: <347674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347887#pullrequestreview-2365292083
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347674#issuecomment-2410047906
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Pretty sure the passthru.test that shows as failed in ofborg is also the `nixosTests.gitlab` that shows as succeeded. :)

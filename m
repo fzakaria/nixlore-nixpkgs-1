@@ -1,17 +1,36 @@
-From: "hauskens" <hauskens@users.noreply.github.com>
+From: "JonasFranke" <JonasFranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seq-cli: init at 2024.3.922
-Date: Mon, 14 Oct 2024 18:50:12 +0000
-Message-ID: <348595.rc1799952356@nixpkgs.nixlore.dev>
-In-Reply-To: <348595.rc1799927182@nixpkgs.nixlore.dev>
-References: <348595@nixpkgs.nixlore.dev> <348595.rc1799927182@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_bun_1.1.8_=E2=86=92_1.1.33?=
+Date: Mon, 14 Oct 2024 18:52:19 +0000
+Message-ID: <348600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348595#discussion_r1799952356
-X-GitHub-Login: hauskens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348600
+X-GitHub-Login: JonasFranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/seq-cli/deps.nix b/pkgs/by-name/se/seq-cli/deps.nix
+- Package name: bun
+- Latest released version: 1.1.33
 
-I was not aware of that, however now that i ran `nix-build -A seq-cli.fetch-deps && ./result pkgs/by-name/se/seq-cli/deps.nix` the build seems to complain about formatting. Is there anything i can do about that failing check?
+- Current version on the unstable channel: 1.1.29
+- Current version on the stable/release channel: 1.1.8
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@DAlperin
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/348600

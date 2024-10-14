@@ -1,39 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "efirestone" <efirestone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/coturn: set up sandboxing
-Date: Mon, 14 Oct 2024 17:01:46 +0000
-Message-ID: <348396.rc1799838050@nixpkgs.nixlore.dev>
-In-Reply-To: <348396.rc1799754397@nixpkgs.nixlore.dev>
-References: <348396@nixpkgs.nixlore.dev> <348396.rc1799754397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Python2 compatible version of chardet
+Date: Mon, 14 Oct 2024 17:04:51 +0000
+Message-ID: <348428.c2411804184@nixpkgs.nixlore.dev>
+In-Reply-To: <348428@nixpkgs.nixlore.dev>
+References: <348428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348396#discussion_r1799838050
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348428#issuecomment-2411804184
+X-GitHub-Login: efirestone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/coturn.nix b/nixos/modules/services/networking/coturn.nix
-> @@ -341,25 +341,66 @@ in {
-> [...]
-> +            "AF_NETLINK"
-> +            "AF_UNSPEC"
-> +          ];
-> +          RestrictNamespaces = true;
-> +          RestrictRealtime = true;
-> +          RestrictSUIDSGID = true;
-> +          SystemCallArchitectures = "native";
-> +          SystemCallFilter = [
+> There should be an entry for this package in [`pkgs/top-level/python2-packages.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/python2-packages.nix). Otherwise it won’t be actually available in the `python2Packages` set.
+> 
+> You can test that this package builds with:
+> 
+> ```shell
+> NIXPKGS_ALLOW_INSECURE=1 nix-build -A python2Packages.chardet
+> ```
+> 
+> The commit messages should follow [the conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions). That is, they should be:
+> 
+> ```
+> maintainers: add efirestone
+> python2Packages.chardet: init at 2.3.0
+> ```
 
-And indeed I could still remove `@resources`, sneaky bugger.
-
-```
-default:   NAME                                                        DESCRIPTION                                                                    EXPOSURE
-✗ RootDirectory=/RootImage=                                   Service runs within the host's root directory                                       0.1
-✗ RestrictAddressFamilies=~AF_NETLINK                         Service may allocate netlink sockets                                                0.1
-✗ RestrictAddressFamilies=~AF_(INET|INET6)                    Service may allocate Internet sockets                                               0.3
-✗ PrivateNetwork=                                             Service has access to the host's network                                            0.5
-✗ DeviceAllow=                                                Service has a device ACL with some special devices: char-rtc:r                      0.1
-✗ IPAddressDeny=                                              Service does not define an IP address allow list                                    0.2
-
-→ Overall exposure level for coturn.service: 1.1 OK :-)
-```
+Thank you for all of these comments! I've updated the commits. I left a more thorough commit message for the chardet commit, but did make the summary line match your suggestion and the conventions. I believe this is in line with what CONTRIBUTING.md recommends, but let me know if not.

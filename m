@@ -1,17 +1,20 @@
-From: "Ben9986" <Ben9986@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: localsend: fails to launch
-Date: Mon, 14 Oct 2024 12:35:10 +0000
-Message-ID: <348345.c2411111355@nixpkgs.nixlore.dev>
-In-Reply-To: <348345@nixpkgs.nixlore.dev>
-References: <348345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] gallery-dl: 1.27.5 -> 1.27.6
+Date: Mon, 14 Oct 2024 12:37:49 +0000
+Message-ID: <348525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348345#issuecomment-2411111355
-X-GitHub-Login: Ben9986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348525
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Your system built on 20240928 is an outdated version. After the removal of Flutter 3.13, Localsend was updated to an unstable version last week.
+Bot-based backport to `release-24.05`, triggered by a label in #348067.
 
-yeh sorry ignore me. I could have sworn I updated my flake yesterday. Apparently not.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348525
+base-commit: c0b1da36f7c34a7146501f684e9ebdf15d2bebf8

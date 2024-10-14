@@ -1,27 +1,22 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/coturn: set up sandboxing
-Date: Mon, 14 Oct 2024 15:42:52 +0000
-Message-ID: <348396.rc1799740991@nixpkgs.nixlore.dev>
-In-Reply-To: <348396.patch.72dd22a02df8@nixpkgs.nixlore.dev>
-References: <348396@nixpkgs.nixlore.dev> <348396.patch.72dd22a02df8@nixpkgs.nixlore.dev>
+Subject: Re: localsend: fails to launch
+Date: Mon, 14 Oct 2024 15:43:43 +0000
+Message-ID: <348345.c2411636211@nixpkgs.nixlore.dev>
+In-Reply-To: <348345@nixpkgs.nixlore.dev>
+References: <348345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348396#discussion_r1799740991
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348345#issuecomment-2411636211
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/coturn.nix b/nixos/modules/services/networking/coturn.nix
-> @@ -341,25 +341,66 @@ in {
-> [...]
-> +          ProtectKernelTunables = true;
-> +          ProtectProc = "invisible";
-> +          ProtectSystem = "strict";
-> +          RemoveIPC = true;
-> +          RestrictAddressFamilies = [
-> +            "AF_INET"
-> +            "AF_INET6"
-> +            "AF_NETLINK"
+Good to hear, I believe this issue was found because recent Flutter versions are having changes to the view stuff to handle multiview applications. Likely was using `gtk_widget_show` on the window in the past inside the view class. The Linux Flutter application template does use `gtk_widget_show` around where the window or view is grabbed so as long as applications don't change that part, it should be fine.
 
-coturn only needs netlink to do interface discovery (using `getifaddrs(3)`, see https://github.com/bminor/glibc/blob/0c1d2c277a59f08fd3232b33d18644ea890190ea/sysdeps/unix/sysv/linux/ifaddrs.c#L318). Maybe instead of allowing this address family unconditionally, it could be guarded by an option.
+I don't have time to make a PR until later today but if someone wishes to, I can at least review it before I have time to make one. Fun fact, a change I removed for Yubioauth Flutter can be dropped in:
+
+```
+substituteInPlace linux/my_application.cc \
+      --replace-fail "gtk_widget_realize(GTK_WIDGET(window));" "gtk_widget_show(GTK_WIDGET(window));"
+```

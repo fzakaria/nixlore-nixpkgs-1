@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.{gemini-server,language-gemini}: Unmark broken
-Date: Mon, 14 Oct 2024 07:53:16 +0000
-Message-ID: <347264.merged.1728892396@nixpkgs.nixlore.dev>
-In-Reply-To: <347264@nixpkgs.nixlore.dev>
-References: <347264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] vivaldi: 6.9.3447.48 -> 6.9.3447.51
+Date: Mon, 14 Oct 2024 08:28:48 +0000
+Message-ID: <347410.merged.1728894528@nixpkgs.nixlore.dev>
+In-Reply-To: <347410@nixpkgs.nixlore.dev>
+References: <347410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347264
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347410
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as be9931955d0287c7100076d2781c13c000597406.
+Merged into release-24.05 as 42053b41d464c8e54cd826e925d68e422c7e9a54.

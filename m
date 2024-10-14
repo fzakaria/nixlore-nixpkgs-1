@@ -1,57 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicale: 3.2.3 -> 3.3.0
-Date: Mon, 14 Oct 2024 00:58:54 +0000
-Message-ID: <348392.patch.f9065496f37d@nixpkgs.nixlore.dev>
-In-Reply-To: <348392@nixpkgs.nixlore.dev>
-References: <348392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: add systemd units to the right location
+Date: Mon, 14 Oct 2024 01:03:45 +0000
+Message-ID: <348368.r2365104731@nixpkgs.nixlore.dev>
+In-Reply-To: <348368@nixpkgs.nixlore.dev>
+References: <348368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348392/commits/f9065496f37d53b27b7b96d51e645174a4c70029
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348368#pullrequestreview-2365104731
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Kozea/Radicale/compare/refs/tags/v3.2.3...v3.3.0
+Approved.
 
-Changelog: https://github.com/Kozea/Radicale/blob/refs/tags/v3.3.0/CHANGELOG.md
----
- pkgs/by-name/ra/radicale/package.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/ra/radicale/package.nix b/pkgs/by-name/ra/radicale/package.nix
-index 1946ffab2fac..9cdcd7ab4104 100644
---- a/pkgs/by-name/ra/radicale/package.nix
-+++ b/pkgs/by-name/ra/radicale/package.nix
-@@ -6,20 +6,16 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "radicale";
--  version = "3.2.3";
-+  version = "3.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Kozea";
-     repo = "Radicale";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-1IlnXVetQQuKBt6+QVKNeMM6qBQAiUhqc+4x3xOnSdE=";
-+    hash = "sha256-S9/bPgItbr6rRr4WX+hmyU1RvKn5gz9FdZjYlr0hnd0=";
-   };
- 
--  postPatch = ''
--    sed -i '/addopts/d' setup.cfg
--  '';
--
-   build-system = with python3.pkgs; [
-     setuptools
-   ];
-@@ -36,7 +32,7 @@ python3.pkgs.buildPythonApplication rec {
-   __darwinAllowLocalNetworking = true;
- 
-   nativeCheckInputs = with python3.pkgs; [
--    pytest7CheckHook
-+    pytestCheckHook
-     waitress
-   ];
- 
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotemplate: 3.9.1 -> 3.9.2
-Date: Mon, 14 Oct 2024 17:16:00 +0000
-Message-ID: <347915.merged.1728926160@nixpkgs.nixlore.dev>
-In-Reply-To: <347915@nixpkgs.nixlore.dev>
-References: <347915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xp-pen-artist-pro-14-gen-2-driver: init at 4.0.4-240815
+Date: Mon, 14 Oct 2024 17:46:28 +0000
+Message-ID: <347984.c2411882915@nixpkgs.nixlore.dev>
+In-Reply-To: <347984@nixpkgs.nixlore.dev>
+References: <347984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347915
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347984#issuecomment-2411882915
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a79f50e346b5fbd17121ddd102e4e24ebb5b04f2.
+I just found out about https://github.com/NixOS/nixpkgs/pull/285660 which packages the v3 driver with a NixOS module, solving the issues I planned to fix (only running under root, no desktop file). Adding a v4 driver to that PR would be the best IMO, this PR can be closed then.

@@ -1,49 +1,41 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] dhcpcd: fix race between namespace setup and resolvconf
-Date: Mon, 14 Oct 2024 15:00:16 +0000
-Message-ID: <348548.patch.d69e02e2f298@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] OWNERS: Make arianvp owner of Amazon-related things
+Date: Mon, 14 Oct 2024 15:00:17 +0000
+Message-ID: <348548.patch.862da9d1b017@nixpkgs.nixlore.dev>
 In-Reply-To: <348548@nixpkgs.nixlore.dev>
 References: <348548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348548/commits/d69e02e2f29811289c6523871967837219ae3fe8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348548/commits/862da9d1b01782e3af801239b753f1887d106c99
 X-GitHub-Login: tikisri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd requires paths in `ReadWritePaths=` to exist before setting up
-the service sandbox, so dhcpcd should be ordered after resolvconf.
-Making resolvconf a oneshot service ensure `After=resolvconf.service`
-works correctly.
 ---
- nixos/modules/config/resolvconf.nix          | 1 +
- nixos/modules/services/networking/dhcpcd.nix | 3 ++-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ ci/OWNERS | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/nixos/modules/config/resolvconf.nix b/nixos/modules/config/resolvconf.nix
-index 6ffcbcabe519..0d56ccf85d4c 100644
---- a/nixos/modules/config/resolvconf.nix
-+++ b/nixos/modules/config/resolvconf.nix
-@@ -145,6 +145,7 @@ in
-         wants = [ "network-pre.target" ];
-         wantedBy = [ "multi-user.target" ];
-         restartTriggers = [ config.environment.etc."resolvconf.conf".source ];
-+        serviceConfig.Type = "oneshot";
-         serviceConfig.RemainAfterExit = true;
+diff --git a/ci/OWNERS b/ci/OWNERS
+index 2ad493fbc279..8decab10834d 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -128,6 +128,18 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
+ /nixos/modules/installer/cd-dvd/                @ElvishJerricco
+ /nixos/modules/installer/sd-card/
  
-         script = ''
-diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index a3bb591f535b..afc977583594 100644
---- a/nixos/modules/services/networking/dhcpcd.nix
-+++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -210,7 +210,8 @@ in
-       { description = "DHCP Client";
- 
-         wantedBy = [ "multi-user.target" ] ++ lib.optional (!hasDefaultGatewaySet) "network-online.target";
--        wants = [ "network.target" ];
-+        wants = [ "network.target"  "resolvconf.service" ];
-+        after = [ "resolvconf.service" ];
-         before = [ "network-online.target" ];
- 
-         restartTriggers = [ cfg.runHook ];
++# Amazon
++/nixos/modules/virtualisation/amazon-init.nix     @arianvp
++/nixos/modules/virtualisation/ec2-data.nix        @arianvp
++/nixos/modules/virtualisation/amazon-options.nix  @arianvp
++/nixos/modules/virtualisation/amazon-image.nix    @arianvp
++/nixos/maintainers/scripts/ec2/                   @arianvp
++/nixos/modules/services/misc/amazon-ssm-agent.nix @arianvp
++/nixos/tests/amazon-ssm-agent.nix                 @arianvp
++/nixos/modules/system/boot/grow-partition.nix     @arianvp
++
++
++
+ # Updaters
+ ## update.nix
+ /maintainers/scripts/update.nix   @jtojnar

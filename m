@@ -1,21 +1,15 @@
-From: "DinnerBug" <DinnerBug@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spyder python3.11.9 can't find spyder_kernels module
-Date: Mon, 14 Oct 2024 12:38:46 +0000
-Message-ID: <334077.c2411119802@nixpkgs.nixlore.dev>
-In-Reply-To: <334077@nixpkgs.nixlore.dev>
-References: <334077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.scales: run tests using pytestCheckHook
+Date: Mon, 14 Oct 2024 17:03:53 +0000
+Message-ID: <334466.c2411802166@nixpkgs.nixlore.dev>
+In-Reply-To: <334466@nixpkgs.nixlore.dev>
+References: <334466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334077#issuecomment-2411119802
-X-GitHub-Login: DinnerBug
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334466#issuecomment-2411802166
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think I just learned how to install python package correctly in system-wide.
-> 
-> ```
-> (pkgs.python3.withPackages (python-pkgs: [python-pkgs.spyder]))
-> ```
-
-This worked for me, thanks a lot :)
+I've made #348559 which incorporates the changes from this PR as well as a few extra changes that were noted above.

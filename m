@@ -1,36 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python313: 3.13.0rc2 -> 3.13.0rc3
-Date: Mon, 14 Oct 2024 18:06:08 +0000
-Message-ID: <348590.patch.a7fe2c46d9c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] logiops: 0.3.3 -> 0.3.4
+Date: Mon, 14 Oct 2024 18:06:09 +0000
+Message-ID: <348590.patch.b8142b62eda2@nixpkgs.nixlore.dev>
 In-Reply-To: <348590@nixpkgs.nixlore.dev>
 References: <348590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348590/commits/a7fe2c46d9c4d744cc6f729cad820817090cfa27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348590/commits/b8142b62eda24c39a3eb31841d3da278d6ae2531
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/3.13/whatsnew/changelog.html#python-3-13-0rc3
-(cherry picked from commit 62939616bcc4da119f15eed184b124a9383fcf56)
+(cherry picked from commit 8b882f55a07b928c6ef237c8b174d8fef753148e)
 ---
- pkgs/development/interpreters/python/default.nix | 4 ++--
+ pkgs/by-name/lo/logiops/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 25814f3da3f7..d6b5ac464772 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -93,9 +93,9 @@ in {
-       major = "3";
-       minor = "13";
-       patch = "0";
--      suffix = "rc2";
-+      suffix = "rc3";
-     };
--    hash = "sha256-1g6LfBDeT3HS3/r3x76O+lTcHlMv6THbuE5fYlcJ4jc=";
-+    hash = "sha256-yLx5AYWvHLd7dcAcvBqmQt/c+Xo3DS0QCQvHuqcNpX4=";
-     inherit (darwin) configd;
-     inherit passthruFun;
-   };
+diff --git a/pkgs/by-name/lo/logiops/package.nix b/pkgs/by-name/lo/logiops/package.nix
+index fea73c79268b..cdd75e4963f3 100644
+--- a/pkgs/by-name/lo/logiops/package.nix
++++ b/pkgs/by-name/lo/logiops/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (oldAttrs: {
+   pname = "logiops";
+-  version = "0.3.3";
++  version = "0.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "PixlOne";
+     repo = "logiops";
+     rev = "v${oldAttrs.version}";
+-    sha256 = "sha256-9nFTud5szQN8jpG0e/Bkp+I9ELldfo66SdfVCUTuekg=";
++    sha256 = "sha256-IL7jQA3lGhxVLYCFRgeXdadaBlQr+Op9cedHBlLUCWY=";
+     # In v0.3.0, the `ipcgull` submodule was added as a dependency
+     # https://github.com/PixlOne/logiops/releases/tag/v0.3.0
+     fetchSubmodules = true;

@@ -1,17 +1,15 @@
-From: "wohanley" <wohanley@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goimapnotify: 2.3.15 -> 2.4
-Date: Mon, 14 Oct 2024 17:20:32 +0000
-Message-ID: <348500.r2367232683@nixpkgs.nixlore.dev>
-In-Reply-To: <348500@nixpkgs.nixlore.dev>
-References: <348500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] audiobookshelf: 2.14.0 -> 2.15.0
+Date: Mon, 14 Oct 2024 17:24:09 +0000
+Message-ID: <348529.merged.1728926649@nixpkgs.nixlore.dev>
+In-Reply-To: <348529@nixpkgs.nixlore.dev>
+References: <348529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348500#pullrequestreview-2367232683
-X-GitHub-Login: wohanley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348529
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wohanley <wohanley@users.noreply.github.com>
+Merged into master as 03071e099e28763ce02c39feb7e9aa9e46927355.

@@ -1,101 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] todoman: modernize
-Date: Mon, 14 Oct 2024 13:59:42 +0000
-Message-ID: <348537.patch.ccf534f22197@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python312Packages.icalevents: fix compatibility with icalendar v6
+Date: Mon, 14 Oct 2024 13:59:43 +0000
+Message-ID: <348537.patch.a5e6db878ca8@nixpkgs.nixlore.dev>
 In-Reply-To: <348537@nixpkgs.nixlore.dev>
 References: <348537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/ccf534f22197d482c11bf162c2f5d7aeb6ea07e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348537/commits/a5e6db878ca8a1fa50b6b6744fab405a75064744
 X-GitHub-Login: yuanwang-wf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/todoman/default.nix | 38 ++++++++++----------
- 1 file changed, 20 insertions(+), 18 deletions(-)
+ pkgs/development/python-modules/icalevents/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/office/todoman/default.nix b/pkgs/applications/office/todoman/default.nix
-index f5f18b7b66b0..75adb0425cc9 100644
---- a/pkgs/applications/office/todoman/default.nix
-+++ b/pkgs/applications/office/todoman/default.nix
-@@ -1,30 +1,32 @@
--{ lib
--, fetchFromGitHub
--, glibcLocales
--, installShellFiles
--, jq
--, python3
-+{
-+  fetchFromGitHub,
-+  installShellFiles,
-+  jq,
-+  lib,
-+  python3,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "todoman";
-   version = "4.4.0";
--  format = "pyproject";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pimutils";
--    repo = pname;
-+    repo = "todoman";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-5tQaNT6QVN9mxa9t6OvMux4ZGy4flUqszTAwet2QL0w=";
+diff --git a/pkgs/development/python-modules/icalevents/default.nix b/pkgs/development/python-modules/icalevents/default.nix
+index 8c0839590676..b5303060948c 100644
+--- a/pkgs/development/python-modules/icalevents/default.nix
++++ b/pkgs/development/python-modules/icalevents/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch2,
+   pythonOlder,
+   pytestCheckHook,
+   poetry-core,
+@@ -25,6 +26,14 @@ buildPythonPackage rec {
+     hash = "sha256-Bp+Wz88q65Gem8LyRz0A4xE5hIgOD+iZ7E1UlnfFiD4=";
    };
  
-   nativeBuildInputs = [
-     installShellFiles
--  ] ++ (with python3.pkgs; [
++  patches = [
++    (fetchpatch2 {
++      name = "icalendar-v6-compat.patch";
++      url = "https://github.com/jazzband/icalevents/commit/fa925430bd63e46b0941b84a1ae2c9a063f2f720.patch";
++      hash = "sha256-MeRC3iJ5raKvl9udzv/44Vs34LxSzq1S6VVKAVFSpiY=";
++    })
 +  ];
 +
-+  build-system = with python3.pkgs; [
-     setuptools-scm
--  ]);
-+  ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3.pkgs; [
-     atomicwrites
-     click
-     click-log
-@@ -40,17 +42,12 @@ python3.pkgs.buildPythonApplication rec {
+   build-system = [
+     poetry-core
    ];
- 
-   nativeCheckInputs = with python3.pkgs; [
--    flake8
--    flake8-import-order
-     freezegun
-     hypothesis
-     pytestCheckHook
--    glibcLocales
-     pytest-cov-stub
-   ];
- 
--  LC_ALL = "en_US.UTF-8";
--
-   postInstall = ''
-     installShellCompletion --bash contrib/completion/bash/_todo
-     substituteInPlace contrib/completion/zsh/_todo --replace "jq " "${lib.getExe jq} "
-@@ -88,9 +85,14 @@ python3.pkgs.buildPythonApplication rec {
-       now.
-       Unsupported fields may not be shown but are never deleted or altered.
-     '';
--    changelog = "https://todoman.readthedocs.io/en/stable/changelog.html#v${builtins.replaceStrings ["."] ["-"] version}";
-+    changelog = "https://todoman.readthedocs.io/en/stable/changelog.html#v${
-+      builtins.replaceStrings [ "." ] [ "-" ] version
-+    }";
-     license = lib.licenses.isc;
--    maintainers = with lib.maintainers; [ leenaars antonmosich ];
-+    maintainers = with lib.maintainers; [
-+      leenaars
-+      antonmosich
-+    ];
-     mainProgram = "todo";
-   };
- }

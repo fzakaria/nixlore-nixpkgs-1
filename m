@@ -1,15 +1,27 @@
 From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] couchbase-shell: init at 1.0.0
-Date: Mon, 14 Oct 2024 14:33:20 +0000
-Message-ID: <347727.r2366651780@nixpkgs.nixlore.dev>
-In-Reply-To: <347727@nixpkgs.nixlore.dev>
-References: <347727@nixpkgs.nixlore.dev>
+Date: Mon, 14 Oct 2024 14:35:06 +0000
+Message-ID: <347727.rc1799630109@nixpkgs.nixlore.dev>
+In-Reply-To: <347727.rc1798259962@nixpkgs.nixlore.dev>
+References: <347727@nixpkgs.nixlore.dev> <347727.rc1798259962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347727#pullrequestreview-2366651780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347727#discussion_r1799630109
 X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -16487,6 +16487,13 @@
+> [...]
+>      name = "Peter Simons";
+>    };
+> +  petrkozorezov = {
+> +    email = "petr.kozorezov@gmail.com";
+> +    github = "petrkozorezov";
+> +    githubId = 645017;
+> +    name = "Petr Kozorezov";
+> +    keys = [ { fingerprint = "7F1A 353D 3D6D 9CEF 63A9  B5C6 699F 32D5 9999 7C90"; } ];
+
+Works fine now, thanks.

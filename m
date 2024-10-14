@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrct2: 0.4.14 -> 0.4.15
-Date: Mon, 14 Oct 2024 13:37:42 +0000
-Message-ID: <347800.merged.1728913062@nixpkgs.nixlore.dev>
-In-Reply-To: <347800@nixpkgs.nixlore.dev>
-References: <347800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbeans: 22 -> 23
+Date: Mon, 14 Oct 2024 14:28:58 +0000
+Message-ID: <347614.c2411432395@nixpkgs.nixlore.dev>
+In-Reply-To: <347614@nixpkgs.nixlore.dev>
+References: <347614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347800
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347614#issuecomment-2411432395
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68802454b9b1f4b0ddfe5af7c7b5f9a243a84bb7.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2035

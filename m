@@ -1,17 +1,54 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ec2: shellcheck fixes
-Date: Mon, 14 Oct 2024 10:24:18 +0000
-Message-ID: <340489.c2410732588@nixpkgs.nixlore.dev>
-In-Reply-To: <340489@nixpkgs.nixlore.dev>
-References: <340489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadps4: init at 0.3.0-unstable-2024-10-13
+Date: Mon, 14 Oct 2024 18:33:30 +0000
+Message-ID: <340215.rc1799936290@nixpkgs.nixlore.dev>
+In-Reply-To: <340215.patch.7a30e57ad207@nixpkgs.nixlore.dev>
+References: <340215@nixpkgs.nixlore.dev> <340215.patch.7a30e57ad207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340489#issuecomment-2410732588
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340215#discussion_r1799936290
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
+> @@ -0,0 +1,140 @@
+> [...]
+> +    tagFormat = "v.*";
+> +    tagPrefix = "v.";
+> +  };
+> +
+> +  meta = {
+> +    description = "Early in development PS4 emulator";
+> +    homepage = "https://github.com/shadps4-emu/shadPS4";
+> +    license = lib.licenses.gpl2Only;
 
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/63
+Source seems to have thorough (although not perfectly consistent) license annotations, so:
+
+```
+↪ grep -ri 'SPDX-License-Identifier' | cut -d':' -f2- | sort | uniq
+SPDX-License-Identifier = "BSD-3-Clause"
+// SPDX-License-Identifier: BSD-3-Clause AND GPL-2.0-or-later
+SPDX-License-Identifier = "BSL-1.0"
+// SPDX-License-Identifier: CC0-1.0
+SPDX-License-Identifier = "CC0-1.0"
+             SPDX-License-Identifier: GPL-2.0-or-later -->
+         SPDX-License-Identifier: GPL-2.0-or-later -->
+     SPDX-License-Identifier: GPL-2.0-or-later -->
+# SPDX-License-Identifier: GPL-2.0-or-later
+//  SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: GPL-2.0-or-later
+SPDX-License-Identifier = "GPL-2.0-or-later"
+SPDX-License-Identifier: GPL-2.0-or-later
+//  SPDX-License-Identifier: MIT
+SPDX-License-Identifier = "MIT"
+SPDX-License-Identifier = "OFL-1.1"
+```
+
+All `GPL-2.0` occurrences are also `-or-later`, so `gpl2Plus` is *more* correct I think.
+
+```suggestion
+    license = lib.licenses.gpl2Plus;
+```

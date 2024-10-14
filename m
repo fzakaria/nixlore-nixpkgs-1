@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc-browser: 1.61.2-54148 -> 1.63.1-54714
-Date: Mon, 14 Oct 2024 17:08:11 +0000
-Message-ID: <348240.c2411809988@nixpkgs.nixlore.dev>
-In-Reply-To: <348240@nixpkgs.nixlore.dev>
-References: <348240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdxgen: 10.9.6 -> 10.10.4
+Date: Mon, 14 Oct 2024 17:09:05 +0000
+Message-ID: <348169.merged.1728925745@nixpkgs.nixlore.dev>
+In-Reply-To: <348169@nixpkgs.nixlore.dev>
+References: <348169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348240#issuecomment-2411809988
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348169
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #348573
+Merged into master as 1e22df34ce5ebd5b24968da88f07f92d0c87ac38.

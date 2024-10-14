@@ -1,15 +1,15 @@
-From: "mattchrist" <mattchrist@users.noreply.github.com>
+From: "ribru17" <ribru17@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FreshRSS module hard dependent on Nginx
-Date: Mon, 14 Oct 2024 12:51:58 +0000
-Message-ID: <346219.c2411149371@nixpkgs.nixlore.dev>
-In-Reply-To: <346219@nixpkgs.nixlore.dev>
-References: <346219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-sitter: 0.23.0 -> 0.24.3
+Date: Mon, 14 Oct 2024 13:23:55 +0000
+Message-ID: <346198.c2411265946@nixpkgs.nixlore.dev>
+In-Reply-To: <346198@nixpkgs.nixlore.dev>
+References: <346198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346219#issuecomment-2411149371
-X-GitHub-Login: mattchrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346198#issuecomment-2411265946
+X-GitHub-Login: ribru17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jacekpoz Which HTTP server other than nginx are you wanting to use to host FreshRSS?
+According to github search? This checks the default branch only; unless I am very mistaken I don't think staging has these changes. Not when I checked out staging locally (and my rebase tip was more recent than this branch's). Otherwise no diff would even be shown in github on my pr

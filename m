@@ -1,26 +1,17 @@
 From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glamoroustoolkit: 1.1.2 -> 1.1.4
-Date: Mon, 14 Oct 2024 03:20:23 +0000
-Message-ID: <348089.c2409867692@nixpkgs.nixlore.dev>
+Date: Mon, 14 Oct 2024 03:22:32 +0000
+Message-ID: <348089.r2365234836@nixpkgs.nixlore.dev>
 In-Reply-To: <348089@nixpkgs.nixlore.dev>
 References: <348089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348089#issuecomment-2409867692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348089#pullrequestreview-2365234836
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 348089`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- glamoroustoolkit
+Reviewed-by: qbit <qbit@users.noreply.github.com>

@@ -1,30 +1,19 @@
-From: "Balssh" <Balssh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.blink-cmp: init at 0.3.1
-Date: Mon, 14 Oct 2024 21:15:10 +0000
-Message-ID: <348105.c2412355993@nixpkgs.nixlore.dev>
-In-Reply-To: <348105@nixpkgs.nixlore.dev>
-References: <348105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] dotnet: october 2024 releases
+Date: Mon, 14 Oct 2024 21:35:20 +0000
+Message-ID: <348077.rc1800157278@nixpkgs.nixlore.dev>
+In-Reply-To: <348077.patch.e81b7d4f57ea@nixpkgs.nixlore.dev>
+References: <348077@nixpkgs.nixlore.dev> <348077.patch.e81b7d4f57ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348105#issuecomment-2412355993
-X-GitHub-Login: Balssh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348077#discussion_r1800157278
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @gepbird I updated slightly my PR. I cannot use cargoHash as in your suggested example because this plugin requires some git dependencies.
-Anyhow, now when I run `nix-build -A vimPlugins.blink-cmp` I get this error and I'm a bit stuck with it:
-```nix
-while evaluating attribute 'postInstall' of derivation 'vimplugin-blink-cmp-2024-10-11'
+> diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
+> @@ -24,15 +25,16 @@ async def check_subprocess(*args, **kwargs):
+>      Emulate check argument of subprocess.run function.
 
- at /home/balssh/Projects/nixpkgs/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix:28:16:
-
-   27|         __structuredAttrs = true;
-   28|         inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-     |                ^
-   29|
-
-error: attribute 'name' missing
-```
-
-Couldn't find some proper examples/documentation on this. Thanks for any advices!
+There are still the comment and function name missing when compared to https://github.com/NixOS/nixpkgs/pull/194908/files#r990783424

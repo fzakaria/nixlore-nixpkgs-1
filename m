@@ -1,47 +1,88 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kics: 2.1.2 -> 2.1.3
-Date: Mon, 14 Oct 2024 16:05:48 +0000
-Message-ID: <348560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kics: 2.1.2 -> 2.1.3
+Date: Mon, 14 Oct 2024 16:05:49 +0000
+Message-ID: <348560.patch.909d333851f8@nixpkgs.nixlore.dev>
+In-Reply-To: <348560@nixpkgs.nixlore.dev>
+References: <348560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348560/commits/909d333851f83f8feceafc434e9bee4451e44f36
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Checkmarx/kics/releases/tag/v2.1.3
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/kics/default.nix | 35 ++++++++++++++++++-------------
+ 1 file changed, 20 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348560
-base-commit: 9f6e7677b8fc2158edfe84c329b0d45a3092a7c7
+diff --git a/pkgs/tools/admin/kics/default.nix b/pkgs/tools/admin/kics/default.nix
+index 205e439c2271..fcf25f542eb0 100644
+--- a/pkgs/tools/admin/kics/default.nix
++++ b/pkgs/tools/admin/kics/default.nix
+@@ -1,22 +1,23 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, testers
+-, kics
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  kics,
++  testers,
+ }:
+ 
+ buildGoModule rec {
+   pname = "kics";
+-  version = "2.1.2";
++  version = "2.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Checkmarx";
+     repo = "kics";
+-    rev = "v${version}";
+-    hash = "sha256-UTDqsTW/niTvSTYInM5UD9f7RU3f5R4etuLvoTmNn/M=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-/trhDDY2jyN0o92fjy/ScEbYpcuBPPIaHx+wNW3cWA0=";
+   };
+ 
+-  vendorHash = "sha256-nUNpiXta+Om0Lmd9z0uaCctv2uBrPDsZ1fhHcd8sSWs=";
++  vendorHash = "sha256-coX8BenRrGijErDNheD9+vZLOKzMXkcwhIa3BuxrOCM=";
+ 
+   subPackages = [ "cmd/console" ];
+ 
+@@ -25,9 +26,10 @@ buildGoModule rec {
+   '';
+ 
+   ldflags = [
+-    "-s" "-w"
+-    "-X github.com/Checkmarx/kics/v2/internal/constants.SCMCommit=${version}"
+-    "-X github.com/Checkmarx/kics/v2/internal/constants.Version=${version}"
++    "-s"
++    "-w"
++    "-X=github.com/Checkmarx/kics/v2/internal/constants.SCMCommit=${version}"
++    "-X=github.com/Checkmarx/kics/v2/internal/constants.Version=${version}"
+   ];
+ 
+   passthru.tests.version = testers.testVersion {
+@@ -36,11 +38,14 @@ buildGoModule rec {
+   };
+ 
+   meta = with lib; {
+-    description = ''
+-      Find security vulnerabilities, compliance issues, and infrastructure misconfigurations early in the development
+-      cycle of your infrastructure-as-code with KICS by Checkmarx.
++    description = "Tool to check for vulnerabilities and other issues";
++    longDescription = ''
++      Find security vulnerabilities, compliance issues, and
++      infrastructure misconfigurations early in the development
++      cycle of your infrastructure-as-code.
+     '';
+     homepage = "https://github.com/Checkmarx/kics";
++    changelog = "https://github.com/Checkmarx/kics/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ patryk4815 ];
+     mainProgram = "kics";

@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud-notify_push: fix connecting to mysql via socket
-Date: Mon, 14 Oct 2024 09:52:26 +0000
-Message-ID: <348114.rc1799107733@nixpkgs.nixlore.dev>
+Date: Mon, 14 Oct 2024 09:56:52 +0000
+Message-ID: <348114.rc1799113853@nixpkgs.nixlore.dev>
 In-Reply-To: <348114.patch.b9ca8498aa35@nixpkgs.nixlore.dev>
 References: <348114@nixpkgs.nixlore.dev> <348114.patch.b9ca8498aa35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348114#discussion_r1799107733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348114#discussion_r1799113853
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +            if isPostgresql then "" else
 > +            if isMysql then "@localhost" else throw "unsupported dbtype"
 
-We don't really want to throw inside the module system as that will not show all errors/warnings but that was already here before and we would need to refactor the database configuration a lot to bring that up to the right level. 😅
+```suggestion
+            lib.optionalString isMysql "@localhost"
+```
+we already throw in line 92, so we can condense this here a bit.

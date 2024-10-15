@@ -1,13 +1,13 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] dnspy: init at 6.5.1
-Date: Tue, 15 Oct 2024 00:17:49 +0000
-Message-ID: <348390.rc1800259802@nixpkgs.nixlore.dev>
+Date: Tue, 15 Oct 2024 00:18:50 +0000
+Message-ID: <348390.rc1800260205@nixpkgs.nixlore.dev>
 In-Reply-To: <348390.rc1798653232@nixpkgs.nixlore.dev>
 References: <348390@nixpkgs.nixlore.dev> <348390.rc1798653232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390#discussion_r1800259802
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390#discussion_r1800260205
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  (fetchNuGet { pname = "Microsoft.NETCore.App.Host.win-x64"; version = "8.0.8"; hash = "sha256-pkfKvNeb779TUp9jp19peJjCXK3NGpexaFjWwc3dSBo="; })
 > +  (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.win-x64"; version = "8.0.8"; hash = "sha256-C0zUiMMAQ9nd1n7PDVoBhCShHzdGI67YFySTpeFH8uE="; })
 
-> That feels incorrect though, unless deps.nix had a way to make some dependencies only downloaded on specific rids.
+> I was thinking you could have the 'unwrapped' derivation have both platforms in meta.platforms
 
-That's the way it works for all packages right now.  The deps.nix always contains the dependencies for all supported platforms.  You're right that it would be better to track where packages are actually used, and that's something I'd like us to do eventually (similar to how `targetPackages` was recently added to the sdks). 
-
-> So we should pick one and remove the other?
-
-I'm not sure there's a better option than what's in this PR.  I'm playing around with rearranging this so that is cross compiles `unwrapped` instead of just using the cross sdk, but I think it's going to require more build-support fixes.
+I've looked into doing this briefly and looks like `buildDotnetModule` will need a lot more changes for proper cross compilation

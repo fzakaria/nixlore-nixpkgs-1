@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyload-ng: drop js2py due to CVE-2024-28397
-Date: Tue, 15 Oct 2024 23:12:20 +0000
-Message-ID: <348917.c2415322994@nixpkgs.nixlore.dev>
-In-Reply-To: <348917@nixpkgs.nixlore.dev>
-References: <348917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qcad: 3.30.1.3 -> 3.31.1.2
+Date: Tue, 15 Oct 2024 23:12:41 +0000
+Message-ID: <348782.merged.1729033961@nixpkgs.nixlore.dev>
+In-Reply-To: <348782@nixpkgs.nixlore.dev>
+References: <348782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348917#issuecomment-2415322994
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348782
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs `nixfmt` and `broken = pythonOlder "3.12";` and could perhaps use a backport to 24.05 (though that will break the package in the default package set there). Alternatively, we should probably just upgrade `js2py`to a non‐vulnerable version instead.
+Merged into master as 19b11bedc88e8356ab3fcfbb0e5c425747d1829f.

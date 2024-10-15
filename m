@@ -1,19 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xmlto: use docbook-xml-ns package XSD files (offline mode)
-Date: Thu, 03 Oct 2024 06:50:03 +0000
-Message-ID: <301631.c2390652497@nixpkgs.nixlore.dev>
-In-Reply-To: <301631@nixpkgs.nixlore.dev>
-References: <301631@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] Renaming "nix" to "nix language" when it refers to the language
+Date: Tue, 15 Oct 2024 01:13:53 +0000
+Message-ID: <301574.c2412621887@nixpkgs.nixlore.dev>
+In-Reply-To: <301574@nixpkgs.nixlore.dev>
+References: <301574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301631#issuecomment-2390652497
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301574#issuecomment-2412621887
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in https://github.com/NixOS/nixpkgs/commit/6d24a9cf8384b08625e721c5a288b15a09abf7c8.
+I crafted a GitHub search query that theoretically matches everything this PR looks for:
 
-I believe we previously relied on `findXMLCatalogs` setup hook so the file would not be downloaded but it required adding `docbook-xsl-nons` to every consumer of `xmlto`, which is probably pointless if every use of `xmlto` requires it as the name would suggest.
+https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+%2F%5CbNix%5Cb%2F+path%3A*.md+NOT+%2F%60.*nix.*%60%2F+NOT+%2FNix+%28language%7Cderivation%7Cexpression%7Cpackage%7Cstore%29%2F+NOT+%22Nix+store%22+NOT+%22%2Fnix%2Fstore%22+NOT+%22%60%60%60nix%22&type=code
 
-In other toolchains where DocBook is only one of many supported formats and not always used, having it looked up through XML catalog at runtime might be desirable to avoid the hefty 22 MiB build time closure increase in cases that do not need `docbook-xsl-nons`.
+GitHub Search doesn't have facilities for excluding based on multilines, so there are some false positives.

@@ -1,25 +1,80 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "ReLoneR1" <ReLoneR1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-rebuild: Support `system.nix` by default
-Date: Tue, 15 Oct 2024 00:07:58 +0000
-Message-ID: <333788.c2412560651@nixpkgs.nixlore.dev>
-In-Reply-To: <333788@nixpkgs.nixlore.dev>
-References: <333788@nixpkgs.nixlore.dev>
+Subject: Re: lutris: mouse capture issue in World of Warcraft
+Date: Tue, 15 Oct 2024 00:54:33 +0000
+Message-ID: <333806.c2412604341@nixpkgs.nixlore.dev>
+In-Reply-To: <333806@nixpkgs.nixlore.dev>
+References: <333806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333788#issuecomment-2412560651
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333806#issuecomment-2412604341
+X-GitHub-Login: ReLoneR1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @infinisil I have force-updated the branch on my fork that I linked before. [permalink](https://github.com/amozeo/nixpkgs/tree/ec906113ced73d2368edeb3e96b8fd58cdd89225), [latest](https://github.com/amozeo/nixpkgs/tree/pkgs/nixos-rebuild/test-configuration-detection), [permalink diff](https://github.com/nixos/nixpkgs/compare/master...ec906113ced73d2368edeb3e96b8fd58cdd89225), [latest diff](https://github.com/infinisil/nixpkgs/compare/nixos-rebuild-improvements...amozeo:nixpkgs:pkgs/nixos-rebuild/test-configuration-detection). I want to make sure before I do something. Are you sure that I should make 4 separate pull requests for each feature that this batch of commits brings? These pull requests would be named:
-> 
->     * nixos-{rebuild, install}: Support `system.nix` by default and improve configuration detection
-> 
->     * lib/version-info-fixup: create
-> 
->     * nixos-generate-config: Introduce templates
-> 
->     * nixos-rebuild: Add test for configuration detection
+I never saw this behavior, but battle.net install script from lutris fails at the very beginning of the installation
 
-Doesn't hurt to open the PR right now as all of them together, and then you can split them later if required.
+here is a an output:
+```
+Executing cd /home/reloner/.cache/winetricks/corefonts
+Downloading https://github.com/pushcx/corefonts/raw/master/arial32.exe to /home/reloner/.cache/winetricks/corefonts
+/home/reloner/.local/share/lutris/runtime/winetricks/winetricks: string 1239:  9151 Segmentation fault      (memory image flushed to disk) ${torify} wget "$@"
+Executing cd /home/reloner/.cache/winetricks/corefonts
+Downloading https://web.archive.org/web/2000/https://github.com/pushcx/corefonts/raw/master/arial32.exe to /home/reloner/.cache/winetricks/corefonts
+/home/reloner/.local/share/lutris/runtime/winetricks/winetricks: string 1239:  9203 Segmentation fault      (memory image flushed to disk) ${torify} wget "$@"
+------------------------------------------------------
+warning: Downloading https://web.archive.org/web/2000/https://github.com/pushcx/corefonts/raw/master/arial32.exe failed
+------------------------------------------------------
+Monitored process exited.
+Initial process has exited (return code: 256)
+All processes have quit
+Exit with return code 256
+```
+```
+Traceback (most recent call last):
+  File "/nix/store/jdhpw2wshsck6v5bjqvd1vc0i247v68p-lutris-unwrapped-0.5.17/lib/python3.12/site-packages/lutris/exception_backstops.py", line 108, in error_wrapper
+    return handler(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/jdhpw2wshsck6v5bjqvd1vc0i247v68p-lutris-unwrapped-0.5.17/lib/python3.12/site-packages/lutris/installer/commands.py", line 446, in _monitor_task
+    raise ScriptingError(_("Command exited with code %s") % command.return_code)
+lutris.installer.errors.ScriptingError: Command exited with code 256
+```
+
+The way i installed lutris is:
+
+flake.nix
+```
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-24.05";
+    lutrisfix.url = "github:Steinhagen/nixpkgs/lutris-fix-libjanson";
+  };
+
+  outputs = { self, nixpkgs, lutrisfix }: 
+    let
+      system = "x86_64-linux";
+      pkgs-lutrisfix = import lutrisfix { inherit system; config.allowUnfree = true; };
+    in {
+      nixosConfigurations = {
+        nixos = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [
+            ./configuration.nix
+          ];
+          specialArgs = { inherit pkgs-lutrisfix; };
+        };
+      };
+    };
+```
+
+configuration.nix
+```
+{ config, pkgs, pkgs-lutrisfix, ... }:
+
+{
+  environment.systemPackages = (with pkgs; [
+    #some 24.05 packages
+  ])
+  ++
+  (with pkgs-lutrisfix; [
+    lutris
+  ]);

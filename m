@@ -1,30 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencomposite: use vendored OpenXR
-Date: Tue, 15 Oct 2024 20:42:32 +0000
-Message-ID: <348878.c2415035762@nixpkgs.nixlore.dev>
-In-Reply-To: <348878@nixpkgs.nixlore.dev>
-References: <348878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msedgedriver: init at 130.0.2849.1
+Date: Tue, 15 Oct 2024 20:43:31 +0000
+Message-ID: <348821.c2415041391@nixpkgs.nixlore.dev>
+In-Reply-To: <348821@nixpkgs.nixlore.dev>
+References: <348821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348878#issuecomment-2415035762
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348821#issuecomment-2415041391
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Also don't advertise your PR there while it hasn't been reviewed, use https://discourse.nixos.org/t/prs-ready-for-review next time.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 348878`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- opencomposite
-
-  :white_check_mark: 1 package built:
-
-- envision
+yeah sorry i read it afterwards and deleted it, but then saw that the deletion didn't actually delete the message but rather removed the text

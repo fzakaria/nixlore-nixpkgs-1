@@ -1,133 +1,40 @@
-From: "lukts30" <llukas21307@gmail.com>
+From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] styluslabs-write: init at 2024-10-12
-Date: Tue, 15 Oct 2024 09:46:48 +0000
-Message-ID: <348746.patch.597b168dd1d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] erofs-utils: 1.8.1 -> 1.8.2
+Date: Tue, 15 Oct 2024 09:46:49 +0000
+Message-ID: <348746.patch.23195b5b7e0e@nixpkgs.nixlore.dev>
 In-Reply-To: <348746@nixpkgs.nixlore.dev>
 References: <348746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746/commits/597b168dd1d90bba64815e9f8adf040fbeb8996a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746/commits/23195b5b7e0e28f5c6c1fb795995aedc190d5953
 X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/styluslabs-write/package.nix | 108 +++++++++++++++++++
- 1 file changed, 108 insertions(+)
- create mode 100644 pkgs/by-name/st/styluslabs-write/package.nix
+ pkgs/tools/filesystems/erofs-utils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/styluslabs-write/package.nix b/pkgs/by-name/st/styluslabs-write/package.nix
-new file mode 100644
-index 000000000000..6efc8c246513
---- /dev/null
-+++ b/pkgs/by-name/st/styluslabs-write/package.nix
-@@ -0,0 +1,108 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  stdenv,
-+  pkg-config,
-+  SDL2,
-+  xorg,
-+  libGL,
-+  roboto,
-+  imagemagick,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "styluslabs-write";
-+  version = "2024-10-12";
-+
-+  src = fetchFromGitHub {
-+    owner = "styluslabs";
-+    repo = "Write";
-+    rev = "b13572e2dd6a87af35cd3edde92c9144a6dd8a2b";
-+    hash = "sha256-cL6jU54LTkYu0mLNOgSDgChkDdg7eQaM00hTMas6cTg=";
-+    fetchSubmodules = true;
-+    leaveDotGit = true;
-+    # Delete .git folder for better reproducibility
-+    # TODO: fix GITCOUNT is always 1 but is not used in Linux Build anyway
-+    postFetch = ''
-+      cd $out
-+      git rev-parse --short HEAD > $out/GITREV
-+      git rev-list --count HEAD > $out/GITCOUNT
-+      rm -rf $out/.git
-+    '';
-+  };
-+
-+  hardeningDisable = [ "format" ];
-+  makeFlags = [
-+    "DEBUG=0"
-+    "USE_SYSTEM_SDL=1"
-+  ];
-+  preBuild = ''
-+    makeFlagsArray+=(
-+      "GITREV=$(cat ./GITREV)"
-+      "GITCOUNT=$(cat ./GITCOUNT)"
-+    )
-+    pushd syncscribble
-+  '';
-+
-+  postBuild = ''
-+    popd
-+  '';
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    imagemagick # magick
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    SDL2
-+    xorg.libX11
-+    xorg.libXi
-+    xorg.libXcursor
-+    libGL
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/{bin,opt}
-+    install -m555 -D syncscribble/Release/Write $out/opt/
-+    install -m444 -D scribbleres/Intro.svg $out/opt/
-+    install -m444 -D scribbleres/fonts/DroidSansFallback.ttf $out/opt/
-+    ln -s ${roboto}/share/fonts/truetype/Roboto-Regular.ttf $out/opt/Roboto-Regular.ttf
-+
-+    ln -s ../opt/Write $out/bin/Write
-+
-+    for i in 16 24 48 64 96 128 256 512; do
-+      mkdir -p $out/share/icons/hicolor/''${i}x''${i}/apps
-+      magick scribbleres/write_512.png -resize ''${i}x''${i} $out/share/icons/hicolor/''${i}x''${i}/apps/${finalAttrs.pname}.png
-+    done
-+
-+    install -Dm444 scribbleres/linux/Write.desktop -t $out/share/applications
-+    substituteInPlace $out/share/applications/Write.desktop \
-+        --replace-fail 'Exec=/opt/Write/Write' 'Exec=Write' \
-+        --replace-fail 'Icon=Write144x144' 'Icon=${finalAttrs.pname}'
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  meta = {
-+    homepage = "https://styluslabs.com/";
-+    description = "Cross-platform (Windows, Mac, Linux, iOS, Android) application for handwritten notes";
-+    license = with lib.licenses; [
-+      # miniz, pugixml, stb, ugui, ulib, usvg
-+      mit
-+      # nanovgXC
-+      zlib
-+      # styluslabs-write itself
-+      agpl3Only
-+    ];
-+    maintainers = with lib.maintainers; [
-+      lukts30
-+      atemu
-+    ];
-+    platforms = with lib.platforms; linux ++ darwin ++ windows;
-+    broken = !stdenv.isLinux;
-+    mainProgram = "Write";
-+  };
-+})
+diff --git a/pkgs/tools/filesystems/erofs-utils/default.nix b/pkgs/tools/filesystems/erofs-utils/default.nix
+index 93e6fd18f984..5f9b89291f83 100644
+--- a/pkgs/tools/filesystems/erofs-utils/default.nix
++++ b/pkgs/tools/filesystems/erofs-utils/default.nix
+@@ -17,7 +17,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "erofs-utils";
+-  version = "1.8.1";
++  version = "1.8.2";
+   outputs = [
+     "out"
+     "man"
+@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/snapshot/erofs-utils-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-Xb97SS92gkYrl6dxIdQ8p2Cc2Q5l+MlpMa78ggpvDaM=";
++    hash = "sha256-ZLb/fomfYkgCg87mN4fzfw+cS+emvHoj1zSqqHOmz/Q=";
+   };
+ 
+   nativeBuildInputs = [

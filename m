@@ -1,15 +1,15 @@
-From: "mrgiles" <mrgiles@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k8sgpt: 0.3.30 -> 0.3.41; move to by-name
-Date: Tue, 15 Oct 2024 07:40:07 +0000
-Message-ID: <348479.c2413125852@nixpkgs.nixlore.dev>
-In-Reply-To: <348479@nixpkgs.nixlore.dev>
-References: <348479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu-user: fix build under musl
+Date: Tue, 15 Oct 2024 07:41:09 +0000
+Message-ID: <348532.merged.1728978069@nixpkgs.nixlore.dev>
+In-Reply-To: <348532@nixpkgs.nixlore.dev>
+References: <348532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348479#issuecomment-2413125852
-X-GitHub-Login: mrgiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348532
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also tried removing the `CGO_ENABLED = 0;` line to see if it made any difference but I've got the same result.
+Merged into master as 940d545355d5e79859502334f2fe269c3996046b.

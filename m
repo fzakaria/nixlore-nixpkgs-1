@@ -1,125 +1,47 @@
-From: "muradbu" <muradbu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kanidm client doesn't create home directories when `home_prefix` is set
-Date: Tue, 15 Oct 2024 15:06:00 +0000
-Message-ID: <348806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aqbanking: 6.5.4 -> 6.5.12beta; gwenhywfar: 5.10.1 -> 5.11.2beta
+Date: Tue, 15 Oct 2024 15:07:34 +0000
+Message-ID: <348807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348806
-X-GitHub-Login: muradbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348807
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When `home_prefix` is set to anything other than `/home/`, user's home dirs don't get created. This causes users created with Kanidm to chdir to `/` when they login via ssh.
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install Kanidm server on another machine
-2. Install Kanidm UNIX client and set `home_prefix` to any other location than `/home/`
-```nix
-{
-  services.kanidm = {
-    enablePam = true;
-    clientSettings = {
-      uri = "https://idm.example.com";
-    };
-    unixSettings = {
-      default_shell = "${pkgs.bashInteractive}/bin/bash";
-      home_alias = "name";
-      home_attr = "uuid";
-      home_prefix = "/mnt/disk1/"; # this points to an xfs formatted partition on another block device mounted on /mnt/disk1
-      pam_allowed_login_groups = [ "pamgroup" ];
-    };
-  };
+Updating aqbanking and gwenhywfar to the recent version. They are marked as beta, but they solve TAN issues with two banks for me.
 
-  security.wrappers.kanidm_ssh_authorizedkeys = {
-    owner = "root";
-    group = "root";
-    source = "${pkgs.kanidm}/bin/kanidm_ssh_authorizedkeys";
-  };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  services.openssh = {
-    enable = true;
-    authorizedKeysCommand = "/run/wrappers/bin/kanidm_ssh_authorizedkeys %u";
-    authorizedKeysCommandUser = "nobody";
-    settings = {
-      GSSAPIAuthentication = false;
-      KerberosAuthentication = false;
-      PasswordAuthentication = false;
-      PermitEmptyPasswords = false;
-      PermitRootLogin = "no";
-      PubkeyAuthentication = true;
-      UsePAM = true;
-      X11Forwarding = false;
-    };
-  };
-}
-```
-3. Create a POSIX user, group and add a ssh key
-```console
-kanidm login -D idm_admin
-kanidm person create <name> <display name>
-kanidm person posix set <name>
-kanidm person ssh add-publickey <name> "mykey" "<PUBKEY>"
-kanidm group create pamgroup
-kanidm group posix set pamgroup
-kanidm group add-member pamgroup <name>
-```
-4. Try to ssh `ssh <name>@idm.example.com` and observe the message
-
-### Expected behavior
-When `home_prefix` is set to anything other than `/home/` kanidm-unixd-tasks should create the user's home dir in the location specified in `home_prefix`. Additionally when `home_mount_prefix = "<path>"` is set it should create a symlink which points to `home_prefix`.
-
-### Screenshots
-![CleanShot 2024-10-15 at 16 37 56@2x](https://github.com/user-attachments/assets/ed815450-6802-4d88-b2ff-d238dbde0559)
-![CleanShot 2024-10-15 at 16 46 29@2x](https://github.com/user-attachments/assets/daafd623-f709-43dc-aea1-cd53777b47f5)
-
-### Additional context
-When `home_prefix` is unset it defaults to creating home dirs in `/home` which works just fine.
-
-I've also reproduced the issue with a minimal config in a freshly installed arm64 NixOS VM with 2 virtual disks attached where one is ext4 and another xfs.
-
-I've opened an issue in upstream: https://github.com/kanidm/kanidm/issues/3105
-
-Kanidm logs after ssh login:
-```console
-$ sudo journalctl -xeu kanidm-unixd
-Oct 15 16:58:11 nixos kanidm_unixd[9460]: 00000000-0000-0000-0000-000000000000 INFO     ｉ [info]: Server started ...
-Oct 15 16:58:21 nixos kanidm_unixd[9460]: 00000000-0000-0000-0000-000000000000 INFO     ｉ [info]: User has not specified a shell, using default
-Oct 15 16:58:21 nixos kanidm_unixd[9460]: 00000000-0000-0000-0000-000000000000 ERROR    🚨 [error]: Error -> Some(Ok(Error("Os { code: 2, kind: NotFound, message: \"No such file or directory\" }")))
-Oct 15 16:58:21 nixos kanidm_unixd[9460]: 00000000-0000-0000-0000-000000000000 ERROR    🚨 [error]: Task client error occurred; error = Custom { kind: Other, error: "oh no!" }
-Oct 15 16:58:21 nixos kanidm_unixd[9460]: 00000000-0000-0000-0000-000000000000 ERROR    🚨 [error]: Error -> Some(Ok(Error("Os { code: 2, kind: NotFound, message: \"No such file or directory\" }")))
-Oct 15 16:58:21 nixos kanidm_unixd[9460]: 00000000-0000-0000-0000-000000000000 ERROR    🚨 [error]: Task client error occurred; error = Custom { kind: Other, error: "oh no!" }
-
-$ sudo journalctl -xeu kanidm-unixd-tasks
-Oct 15 17:00:17 nixos kanidm_unixd_tasks[9605]: 00000000-0000-0000-0000-000000000000 INFO     ｉ [info]: Server started ...
-Oct 15 17:00:17 nixos kanidm_unixd_tasks[9605]: 00000000-0000-0000-0000-000000000000 INFO     ｉ [info]: Attempting to connect to kanidm_unixd ...
-Oct 15 17:00:17 nixos kanidm_unixd_tasks[9605]: 00000000-0000-0000-0000-000000000000 INFO     ｉ [info]: Found kanidm_unixd, waiting for tasks ...
-Oct 15 17:00:24 nixos kanidm_unixd_tasks[9605]: 00000000-0000-0000-0000-000000000000 ERROR    🚨 [error]: Error -> None
-Oct 15 17:00:24 nixos kanidm_unixd_tasks[9605]: 00000000-0000-0000-0000-000000000000 INFO     ｉ [info]: Attempting to connect to kanidm_unixd ...
-Oct 15 17:00:24 nixos kanidm_unixd_tasks[9605]: 00000000-0000-0000-0000-000000000000 INFO     ｉ [info]: Found kanidm_unixd, waiting for tasks ...
-```
-### Notify maintainers
-@erictapen @Flakebi @adamcstephens
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.48, NixOS, 24.05 (Uakari), 24.05.4469.6e99f2a27d60`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/348806
+GitHub: https://github.com/NixOS/nixpkgs/pull/348807
+base-commit: 02e5f3cda511d5096a1d0334396591660efb2361

@@ -1,60 +1,79 @@
-From: "hellodword" <46193371+hellodword@users.noreply.github.com>
+From: "vendion" <vendion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/sing-box: test iproute2_table_index and iproute2_rule_index
-Date: Tue, 15 Oct 2024 12:59:41 +0000
-Message-ID: <348787.patch.a476fdb2466e@nixpkgs.nixlore.dev>
-In-Reply-To: <348787@nixpkgs.nixlore.dev>
-References: <348787@nixpkgs.nixlore.dev>
+Subject: Present tool fails immediately upon launching.
+Date: Tue, 15 Oct 2024 13:10:34 +0000
+Message-ID: <348788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348787/commits/a476fdb2466ea5ba1135588244286201fa5e3119
-X-GitHub-Login: hellodword
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348788
+X-GitHub-Login: vendion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/sing-box.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+### Describe the bug
+After installing `present` it crashes immediately with the following stacktrace upon launching.
+```
+/nix/store/nqgh04fmz613xg5is60ivrlrxkhabq57-python3.12-present-0.6.0/lib/python3.12/site-packages/present/markdown.py:75: UserWarning: (Slide 1) BlankLine is not supported
+  warnings.warn(f"(Slide {sliden + 1}) {element_name} is not supported")
+Traceback (most recent call last):
+  File "/nix/store/nqgh04fmz613xg5is60ivrlrxkhabq57-python3.12-present-0.6.0/bin/.present-wrapped", line 9, in <module>
+    sys.exit(cli())
+             ^^^^^
+  File "/nix/store/6iw1m117dyw6dhdga3iddyy0bxw5j9bm-python3.12-click-8.1.7/lib/python3.12/site-packages/click/core.py", line 1157, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/6iw1m117dyw6dhdga3iddyy0bxw5j9bm-python3.12-click-8.1.7/lib/python3.12/site-packages/click/core.py", line 1078, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/nix/store/6iw1m117dyw6dhdga3iddyy0bxw5j9bm-python3.12-click-8.1.7/lib/python3.12/site-packages/click/core.py", line 1434, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/6iw1m117dyw6dhdga3iddyy0bxw5j9bm-python3.12-click-8.1.7/lib/python3.12/site-packages/click/core.py", line 783, in invoke
+    return __callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/nqgh04fmz613xg5is60ivrlrxkhabq57-python3.12-present-0.6.0/lib/python3.12/site-packages/present/cli.py", line 18, in cli
+    show.play()
+  File "/nix/store/nqgh04fmz613xg5is60ivrlrxkhabq57-python3.12-present-0.6.0/lib/python3.12/site-packages/present/slideshow.py", line 146, in play
+    Slide(self, self.get_effects(slide), slide.fg_color, slide.bg_color)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/nqgh04fmz613xg5is60ivrlrxkhabq57-python3.12-present-0.6.0/lib/python3.12/site-packages/present/slideshow.py", line 124, in get_effects
+    effects.extend(_base(self.screen, e, row, fg_color, bg_color))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/nqgh04fmz613xg5is60ivrlrxkhabq57-python3.12-present-0.6.0/lib/python3.12/site-packages/present/effects.py", line 125, in _base
+    if element.type == "heading" and element.obj["level"] == 3:
+                                     ~~~~~~~~~~~^^^^^^^^^
+KeyError: 'level'
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `presnet`
+2. Grab the [sample slides from the project's github](https://raw.githubusercontent.com/vinayak-mehta/present/refs/heads/master/examples/sample.md)
+3. Try to run the sample slide deck
 
-diff --git a/nixos/tests/sing-box.nix b/nixos/tests/sing-box.nix
-index 4a56d12f5289..a8a287586af2 100644
---- a/nixos/tests/sing-box.nix
-+++ b/nixos/tests/sing-box.nix
-@@ -49,6 +49,8 @@ import ./make-test-python.nix (
-         "fd00::1/126"
-       ];
-       auto_route = true;
-+      iproute2_table_index = 2024;
-+      iproute2_rule_index = 9001;
-       route_address = [
-         "${hosts."${target_host}"}/32"
-       ];
-@@ -515,9 +517,14 @@ import ./make-test-python.nix (
- 
-       with subtest("tun"):
-         tun.wait_for_unit("sing-box.service")
--        tun.wait_for_unit("sys-devices-virtual-net-tun0.device")
--        tun.wait_until_succeeds("ip route get ${hosts."${target_host}"} | grep 'dev tun0'")
--        tun.succeed("ip addr show tun0")
-+        tun.wait_for_unit("sys-devices-virtual-net-${tunInbound.interface_name}.device")
-+        tun.wait_until_succeeds("ip route get ${hosts."${target_host}"} | grep 'dev ${tunInbound.interface_name}'")
-+        tun.succeed("ip addr show ${tunInbound.interface_name}")
-+        tun.succeed("ip route show table ${toString tunInbound.iproute2_table_index} | grep ${tunInbound.interface_name}")
-+        assert (
-+          tun.succeed("ip rule list table ${toString tunInbound.iproute2_table_index} | sort | head -1 | awk -F: '{print $1}' | tr -d '\n'")
-+          == "${toString tunInbound.iproute2_rule_index}"
-+        )
-         test_curl(tun)
- 
-       with subtest("wireguard"):
-@@ -532,8 +539,8 @@ import ./make-test-python.nix (
- 
-       with subtest("fakeip"):
-         fakeip.wait_for_unit("sing-box.service")
--        fakeip.wait_for_unit("sys-devices-virtual-net-tun0.device")
--        fakeip.wait_until_succeeds("ip route get ${hosts."${target_host}"} | grep 'dev tun0'")
-+        fakeip.wait_for_unit("sys-devices-virtual-net-${tunInbound.interface_name}.device")
-+        fakeip.wait_until_succeeds("ip route get ${hosts."${target_host}"} | grep 'dev ${tunInbound.interface_name}'")
-         fakeip.succeed("dig +short A ${target_host} @${target_host} | grep '^198.18.'")
-     '';
- 
+### Expected behavior
+The slide deck to be usable.
+
+### Notify maintainers
+
+@legendofmiracles
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+✗ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.2-xanmod1, NixOS, 24.11 (Vicuna), 24.11.20241009.5633bcf`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - nixpkgs: `/nix/store/60sn02zhawl3kwn0r515zff3h6hg6ydz-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/348788

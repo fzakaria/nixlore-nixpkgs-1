@@ -1,19 +1,15 @@
-From: "mattchrist" <mattchrist@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/freshrss: fix phpfpm.pool
-Date: Mon, 14 Oct 2024 21:28:37 +0000
-Message-ID: <347324.r2367685293@nixpkgs.nixlore.dev>
-In-Reply-To: <347324@nixpkgs.nixlore.dev>
-References: <347324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Revert "rust: use lld on pkgsStatic aarch64"
+Date: Tue, 15 Oct 2024 06:22:47 +0000
+Message-ID: <347228.c2412995431@nixpkgs.nixlore.dev>
+In-Reply-To: <347228@nixpkgs.nixlore.dev>
+References: <347228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347324#pullrequestreview-2367685293
-X-GitHub-Login: mattchrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347228#issuecomment-2412995431
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me. Thanks for updating the deprecated options in the setup script!
-
-Reviewed-by: mattchrist <mattchrist@users.noreply.github.com>
+Alyssa, I believe you were unhappy with the mess on the rust build environment setup. Do you want to give this a look?

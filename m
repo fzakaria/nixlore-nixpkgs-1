@@ -1,67 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "blakesmith" <blakesmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.open-clip-torch: 2.26.1 -> 2.27.0
-Date: Tue, 15 Oct 2024 22:23:23 +0000
-Message-ID: <348896.c2415273625@nixpkgs.nixlore.dev>
-In-Reply-To: <348896@nixpkgs.nixlore.dev>
-References: <348896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gotosocial: 0.16.0 -> 0.17.0
+Date: Tue, 15 Oct 2024 22:26:30 +0000
+Message-ID: <348762.c2415277081@nixpkgs.nixlore.dev>
+In-Reply-To: <348762@nixpkgs.nixlore.dev>
+References: <348762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348896#issuecomment-2415273625
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348762#issuecomment-2415277081
+X-GitHub-Login: blakesmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 348896`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python311Packages.open-clip-torch
-- python311Packages.open-clip-torch.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- rclip
-- rclip.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python311Packages.open-clip-torch
-- python311Packages.open-clip-torch.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- rclip
-- rclip.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- python311Packages.open-clip-torch
-- python311Packages.open-clip-torch.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- rclip
-- rclip.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python311Packages.open-clip-torch
-- python311Packages.open-clip-torch.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- rclip
-- rclip.dist
+@jugendhacker My only hesitation with closing #348416 is that upstream gotosocial is still built explicitly with golang 1.22 here: https://github.com/superseriousbusiness/gotosocial/blob/main/go.mod#L3. I'm not sure what the NixOS policy / stance is on whether we should try to match upstream project versions, or accept minor potential incompatibilities with whatever is latest in nixpkgs. Thoughts?

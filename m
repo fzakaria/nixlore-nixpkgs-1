@@ -1,15 +1,25 @@
-From: "theoparis" <theoparis@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buck2: crashes on aarch64 with a 16k page size
-Date: Tue, 15 Oct 2024 07:06:35 +0000
-Message-ID: <348698.c2413065520@nixpkgs.nixlore.dev>
-In-Reply-To: <348698@nixpkgs.nixlore.dev>
-References: <348698@nixpkgs.nixlore.dev>
+Subject: Re: sioyek fails to launch
+Date: Tue, 15 Oct 2024 07:08:01 +0000
+Message-ID: <348694.c2413067829@nixpkgs.nixlore.dev>
+In-Reply-To: <348694@nixpkgs.nixlore.dev>
+References: <348694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348698#issuecomment-2413065520
-X-GitHub-Login: theoparis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348694#issuecomment-2413067829
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There also seems to be a environment variable called `JEMALLOC_SYS_WITH_LG_PAGE` which can be set to 16 🤔  Maybe buck2 can be rebuilt with this set.
+Possibly related to https://github.com/NixOS/nixpkgs/pull/283813#issuecomment-2039042378. Does the following overlay fix the issue?
+
+```nix
+final: prev:
+
+{
+  sioyek = prev.sioyek.overrideAttrs (previousAttrs: {
+    buildInputs = previousAttrs.buildInputs ++ [ final.qt6.wayland ];
+  });
+}
+```

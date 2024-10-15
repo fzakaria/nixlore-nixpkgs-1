@@ -1,42 +1,104 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "nyadiia" <nyadiia@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] mullvad-browser: 13.5.3 -> 13.5.6
-Date: Tue, 15 Oct 2024 07:19:11 +0000
-Message-ID: <348710.patch.17ee0f7496fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] azuki: init at 0-unstable-2021-07-02
+Date: Tue, 15 Oct 2024 07:19:12 +0000
+Message-ID: <348710.patch.204798c0592a@nixpkgs.nixlore.dev>
 In-Reply-To: <348710@nixpkgs.nixlore.dev>
 References: <348710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348710/commits/17ee0f7496fad6bff9396557c73bef477535271b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348710/commits/204798c0592af2fbc76908438197935a6ab4fea4
 X-GitHub-Login: goffrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mullvad/mullvad-browser/releases/tag/13.5.6
-(cherry picked from commit 5dd77ba5847744e1b13181cc5b1aa8cb8a214530)
+(cherry picked from commit 4e59adccb6953213dce083ef0ed74aa5118d7943)
 ---
- pkgs/by-name/mu/mullvad-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/az/azuki/package.nix | 78 +++++++++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 pkgs/by-name/az/azuki/package.nix
 
-diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
-index 42cb084e0588..068144f5bda8 100644
---- a/pkgs/by-name/mu/mullvad-browser/package.nix
-+++ b/pkgs/by-name/mu/mullvad-browser/package.nix
-@@ -90,7 +90,7 @@ let
-       ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
- 
--  version = "13.5.3";
-+  version = "13.5.6";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -102,7 +102,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-rJKOkVfWs5q3eF+ffeBLIQaAMtoR7KzoNQlv64iNWJ8=";
-+      hash = "sha256-AayGWFfsdAK9Ku4J4nDolJxnQn0HhGeZeEf//9OspWA=";
-     };
-   };
- 
+diff --git a/pkgs/by-name/az/azuki/package.nix b/pkgs/by-name/az/azuki/package.nix
+new file mode 100644
+index 000000000000..8ab216a750e3
+--- /dev/null
++++ b/pkgs/by-name/az/azuki/package.nix
+@@ -0,0 +1,78 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchzip,
++}:
++
++let
++  fonts = [
++    {
++      name = "azuki";
++      downloadVersion = "121";
++      hash = "sha256-AMpEJDD8lN0qWJ5C0y4V+/2JE/pKQrUHGfKHcnV+dhA=";
++    }
++    {
++      name = "azuki-b";
++      downloadVersion = "B120";
++      hash = "sha256-GoXnDX9H6D1X0QEgrD2jmQp7ek081PpO+xR3OdIY8Ck=";
++    }
++    {
++      name = "azuki-l";
++      downloadVersion = "L120";
++      hash = "sha256-rvWvSuvLnK3m2+iyKPQyIB1UGjg8dAW5oygjsLCQZ48=";
++    }
++    {
++      name = "azuki-lb";
++      downloadVersion = "LB100";
++      hash = "sha256-zpGomVshCe2W2Z2C5UGtVrJ2k7F//MftndSHPHmG290=";
++    }
++    {
++      name = "azuki-lp";
++      downloadVersion = "LP100";
++      hash = "sha256-Q/ND3dv8q7WTQx4oYVY5pTiGl4Ht89oA+tuCyfPOLUk=";
++    }
++    {
++      name = "azuki-p";
++      downloadVersion = "P100";
++      hash = "sha256-s4uodxyXP5R7jwkzjmg6qJZCllJ/MtgkkVOeELI8hLI=";
++    }
++  ];
++
++in
++stdenvNoCC.mkDerivation {
++  pname = "azuki";
++  version = "0-unstable-2021-07-02";
++
++  sourceRoot = "azuki";
++
++  srcs = map (
++    {
++      name,
++      downloadVersion,
++      hash,
++    }:
++    fetchzip {
++      url = "https://azukifont.com/font/azukifont${downloadVersion}.zip";
++      stripRoot = false;
++      inherit name hash;
++    }
++  ) fonts;
++
++  installPhase = ''
++    runHook preInstall
++
++    for font in $srcs; do
++      install -Dm644 $font/azukifont*/*.ttf -t $out/share/fonts/truetype
++    done
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "http://azukifont.com/font/azuki.html";
++    description = "Azuki Font";
++    license = lib.licenses.unfree;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ nyadiia ];
++  };
++}

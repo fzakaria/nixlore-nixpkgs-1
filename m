@@ -1,47 +1,84 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svix-server: 1.30.0 -> 1.38.0
-Date: Tue, 15 Oct 2024 16:33:42 +0000
-Message-ID: <348824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svix-server: 1.30.0 -> 1.38.0
+Date: Tue, 15 Oct 2024 16:33:43 +0000
+Message-ID: <348824.patch.5e98b259ca44@nixpkgs.nixlore.dev>
+In-Reply-To: <348824@nixpkgs.nixlore.dev>
+References: <348824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348824/commits/5e98b259ca44be14710a8a7301b497bfe485b818
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/svix/svix-webhooks/releases/tag/v1.38.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sv/svix-server/Cargo.lock  | 20 +++++++++++++++++++-
+ pkgs/by-name/sv/svix-server/package.nix |  4 ++--
+ 2 files changed, 21 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348824
-base-commit: 1815d5a7a7af07f3921162fd2f03e1ae74171a35
+diff --git a/pkgs/by-name/sv/svix-server/Cargo.lock b/pkgs/by-name/sv/svix-server/Cargo.lock
+index 4363c3ef350f..02b7c8802205 100644
+--- a/pkgs/by-name/sv/svix-server/Cargo.lock
++++ b/pkgs/by-name/sv/svix-server/Cargo.lock
+@@ -2100,6 +2100,23 @@ dependencies = [
+  "tower-layer",
+ ]
+ 
++[[package]]
++name = "hyper-proxy"
++version = "0.9.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ca815a891b24fdfb243fa3239c86154392b0953ee584aa1a2a1f66d20cbe75cc"
++dependencies = [
++ "bytes",
++ "futures",
++ "headers",
++ "http 0.2.12",
++ "hyper 0.14.28",
++ "openssl",
++ "tokio",
++ "tokio-openssl",
++ "tower-service",
++]
++
+ [[package]]
+ name = "hyper-rustls"
+ version = "0.24.2"
+@@ -4830,7 +4847,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "svix-server"
+-version = "1.30.0"
++version = "1.38.0"
+ dependencies = [
+  "aide",
+  "anyhow",
+@@ -4857,6 +4874,7 @@ dependencies = [
+  "http 0.2.12",
+  "hyper 0.14.28",
+  "hyper-openssl",
++ "hyper-proxy",
+  "hyper-socks2",
+  "indexmap 1.9.3",
+  "ipnet",
+diff --git a/pkgs/by-name/sv/svix-server/package.nix b/pkgs/by-name/sv/svix-server/package.nix
+index 655214744904..6b9dfe2f1315 100644
+--- a/pkgs/by-name/sv/svix-server/package.nix
++++ b/pkgs/by-name/sv/svix-server/package.nix
+@@ -3,13 +3,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "svix-server";
+-  version = "1.30.0";
++  version = "1.38.0";
+ 
+   src = fetchFromGitHub {
+     owner = "svix";
+     repo = "svix-webhooks";
+     rev = "v${version}";
+-    hash = "sha256-W5oLN0rMG2c8h05sIEOf4h95SQrFrs/7vLpsHH91sIA=";
++    hash = "sha256-gi6Jm0tf1lP10UYpouCleN32K71upYOudxjOoRgsGLg=";
+   };
+ 
+   sourceRoot = "${src.name}/server";

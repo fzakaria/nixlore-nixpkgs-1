@@ -1,17 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mattermost: 9.5.10 -> 9.5.11 [move to by-name]
-Date: Tue, 15 Oct 2024 07:23:28 +0000
-Message-ID: <348709.c2413094614@nixpkgs.nixlore.dev>
-In-Reply-To: <348709@nixpkgs.nixlore.dev>
-References: <348709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] localsend: remove absolute path in desktop entry
+Date: Tue, 15 Oct 2024 07:23:44 +0000
+Message-ID: <348584.r2368393623@nixpkgs.nixlore.dev>
+In-Reply-To: <348584@nixpkgs.nixlore.dev>
+References: <348584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348709#issuecomment-2413094614
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348584#pullrequestreview-2368393623
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies for the repetitive reviews, @LeSuisse :-)
+Approved.
 
-There was an ESR that the robot had not caught yet, so moved to by-name to streamline this process.
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

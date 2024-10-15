@@ -1,15 +1,15 @@
 From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Remove unnecessary loop in stc-ng
-Date: Tue, 15 Oct 2024 03:29:22 +0000
-Message-ID: <348668.c2412820117@nixpkgs.nixlore.dev>
+Date: Tue, 15 Oct 2024 03:29:29 +0000
+Message-ID: <348668.c2412820235@nixpkgs.nixlore.dev>
 In-Reply-To: <348668@nixpkgs.nixlore.dev>
 References: <348668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348668#issuecomment-2412820117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348668#issuecomment-2412820235
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test switchTestNg
+@ofborg test switchTest

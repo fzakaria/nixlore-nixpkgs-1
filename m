@@ -1,29 +1,43 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llm-ollama: init at 0.8.1
-Date: Tue, 15 Oct 2024 11:24:52 +0000
-Message-ID: <344746.rc1800982640@nixpkgs.nixlore.dev>
-In-Reply-To: <344746.patch.a739cd98f964@nixpkgs.nixlore.dev>
-References: <344746@nixpkgs.nixlore.dev> <344746.patch.a739cd98f964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiocache: 0.12.2 -> 0.12.3
+Date: Tue, 15 Oct 2024 13:21:08 +0000
+Message-ID: <344605.c2413901883@nixpkgs.nixlore.dev>
+In-Reply-To: <344605@nixpkgs.nixlore.dev>
+References: <344605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344746#discussion_r1800982640
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344605#issuecomment-2413901883
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llm-ollama/package.nix b/pkgs/by-name/ll/llm-ollama/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  pythonImportCheck = [
-> +    "llm_ollama"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "LLM plugin providing access to Ollama models using HTTP API";
-> +    homepage = "https://github.com/taketwo/llm-ollama";
-> +    changelog = "https://github.com/taketwo/llm-ollama/releases/tag/${version}";
-
-```suggestion
-    changelog = "https://github.com/taketwo/llm-ollama/releases/tag/${src.rev}";
+```
+error: builder for '/nix/store/s7yi0csjra2yx6r3i7s5syh3b60k7904-python3.12-aiocache-0.12.3.drv' failed with exit code 1;
+last 25 log lines:
+>             res = await cache.get(Keys.KEY)
+>             assert res is None
+>
+>             async with RedLock(cache, Keys.KEY, lease=5):
+>                 res = await cache.get(Keys.KEY)
+>                 if res is not None:
+>                     return
+>                 await asyncio.sleep(0.1)
+>                 await cache.set(Keys.KEY, "value")
+>
+>         await asyncio.gather(dummy(), dummy(), dummy(), dummy())
+>         assert cache._add.call_count == 4
+>         assert cache.get.call_count == 8
+> >       assert cache.set.call_count == 1, cache.set.call_args_list
+> E       AssertionError: [call(<Keys.KEY: 'key'>, 'value'),
+> E          call(<Keys.KEY: 'key'>, 'value'),
+> E          call(<Keys.KEY: 'key'>, 'value')]
+> E       assert 3 == 1
+> E        +  where 3 = <function set at 0x7ffff51dc860>.call_count
+> E        +    where <function set at 0x7ffff51dc860> = RedisCache (127.0.0.1:6379).set
+>
+> tests/acceptance/test_lock.py:74: AssertionError
+> =========================== short test summary info ============================
+> FAILED tests/acceptance/test_lock.py::TestRedLock::test_locking_dogpile[redis_cache] - AssertionError: [call(<Keys.KEY: 'key'>, 'value'),
+> ============ 1 failed, 802 passed, 1 deselected in 61.01s (0:01:01) ============
 ```

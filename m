@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-initrd: add missing kmod-blacklist src
-Date: Tue, 15 Oct 2024 18:30:10 +0000
-Message-ID: <348505.c2414730212@nixpkgs.nixlore.dev>
-In-Reply-To: <348505@nixpkgs.nixlore.dev>
-References: <348505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.paramiko: update dependencies
+Date: Tue, 15 Oct 2024 19:19:55 +0000
+Message-ID: <348408.c2414824669@nixpkgs.nixlore.dev>
+In-Reply-To: <348408@nixpkgs.nixlore.dev>
+References: <348408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348505#issuecomment-2414730212
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348408#issuecomment-2414824669
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoa. I wonder how that happened. We should probably take this opportunity to review that perl oneliner. I have no idea what good it's doing, and it appears to be an unexplained relic from 10 years ago 0aa2c1dc46779a3df6c4e02d3fae39b0de297be8
+Looks like this issue has made it to nixos-unstable: https://hydra.nixos.org/build/274787269 https://hydra.nixos.org/build/274837261

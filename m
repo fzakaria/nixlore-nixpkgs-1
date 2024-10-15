@@ -1,19 +1,17 @@
-From: "blakesmith" <blakesmith@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotosocial: 0.16.0 -> 0.17.0
-Date: Tue, 15 Oct 2024 18:26:28 +0000
-Message-ID: <348762.r2370233878@nixpkgs.nixlore.dev>
-In-Reply-To: <348762@nixpkgs.nixlore.dev>
-References: <348762@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.pyqt6 (calibre dependency)
+Date: Tue, 15 Oct 2024 18:27:14 +0000
+Message-ID: <348845.c2414724553@nixpkgs.nixlore.dev>
+In-Reply-To: <348845@nixpkgs.nixlore.dev>
+References: <348845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348762#pullrequestreview-2370233878
-X-GitHub-Login: blakesmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348845#issuecomment-2414724553
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks!
-
-Reviewed-by: blakesmith <blakesmith@users.noreply.github.com>
+https://discourse.nixos.org/t/build-failure-python312packages-pyqt6-calibre-dependency/54405/1

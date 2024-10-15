@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gokrazy: unstable-2023-08-12 -> 0-unstable-2024-09-27
-Date: Tue, 15 Oct 2024 14:02:08 +0000
-Message-ID: <348729.merged.1729000928@nixpkgs.nixlore.dev>
-In-Reply-To: <348729@nixpkgs.nixlore.dev>
-References: <348729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: symlink derper to the out/bin path
+Date: Tue, 15 Oct 2024 14:18:04 +0000
+Message-ID: <348749.c2414056477@nixpkgs.nixlore.dev>
+In-Reply-To: <348749@nixpkgs.nixlore.dev>
+References: <348749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348729
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348749#issuecomment-2414056477
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19284e4f795d2add82a743e5b50df8cfd1558ad5.
+The idea was that derper does not get installed all the time because you only need it in specific scenarios. If we want to install it all the time, we might as well drop the complexity by the extra output.

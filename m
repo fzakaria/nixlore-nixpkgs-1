@@ -1,12 +1,12 @@
 From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/49] sshd: Disallow creating special files using mknod(2)
-Date: Tue, 15 Oct 2024 06:52:48 +0000
-Message-ID: <348701.patch.80cfae41c926@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/49] sshd: Disallow making socket broadcasts, and listening to multicasts
+Date: Tue, 15 Oct 2024 06:52:49 +0000
+Message-ID: <348701.patch.529cb83f3891@nixpkgs.nixlore.dev>
 In-Reply-To: <348701@nixpkgs.nixlore.dev>
 References: <348701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348701/commits/80cfae41c92663df30291e66ef1ec0d37155473e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348701/commits/529cb83f38910016e772b368f8b00e473b7bce02
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,14 +20,14 @@ See `man 7 capabilities` for details.
  1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index 53011fc00b08..dc2cac04f2c1 100644
+index dc2cac04f2c1..88ee6e7fba7a 100644
 --- a/nixos/modules/services/networking/ssh/sshd.nix
 +++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -872,6 +872,7 @@ in
-                 "~CAP_LINUX_IMMUTABLE"
+@@ -873,6 +873,7 @@ in
                  "~CAP_MAC_ADMIN"
                  "~CAP_MAC_OVERRIDE"
-+                "~CAP_MKNOD"
+                 "~CAP_MKNOD"
++                "~CAP_NET_BROADCAST"
                  "~CAP_SETFCAP"
                ];
                ExecStart =

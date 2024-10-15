@@ -1,12 +1,12 @@
 From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/49] sshd: Lock down the personality(2) system call
-Date: Tue, 15 Oct 2024 06:53:06 +0000
-Message-ID: <348701.patch.81a81e69c1e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/49] sshd: Disallow netlink kernel user interface device socket address family
+Date: Tue, 15 Oct 2024 06:53:07 +0000
+Message-ID: <348701.patch.820a05d1111c@nixpkgs.nixlore.dev>
 In-Reply-To: <348701@nixpkgs.nixlore.dev>
 References: <348701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348701/commits/81a81e69c1e27e3b564dd33cc8de05d800e650dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348701/commits/820a05d1111cf2cd064c893971c41268269b3a52
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 As recommended by `systemd-analyze security sshd`.
 
-See `man 5 systemd.exec` for details.
+See `man 5 systemd.exec` and `man 2 socket` for details.
 ---
- nixos/modules/services/networking/ssh/sshd.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/services/networking/ssh/sshd.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index f2687588add0..7d5121efa1b8 100644
+index 7d5121efa1b8..83689f46d403 100644
 --- a/nixos/modules/services/networking/ssh/sshd.nix
 +++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -899,6 +899,7 @@ in
-                 # don't detach into a daemon process
+@@ -900,6 +900,9 @@ in
                  + "-f /etc/ssh/sshd_config";
                KillMode = "process";
-+              LockPersonality = true;
+               LockPersonality = true;
++              RestrictAddressFamilies = [
++                "~AF_NETLINK"
++              ];
                RestrictNamespaces = [
                  "~cgroup"
                  "~ipc"

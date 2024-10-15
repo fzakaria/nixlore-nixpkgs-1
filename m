@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlcmd: 1.8.0 -> 1.8.1
-Date: Tue, 15 Oct 2024 20:55:46 +0000
-Message-ID: <348885.patch.39f9024ef7f9@nixpkgs.nixlore.dev>
-In-Reply-To: <348885@nixpkgs.nixlore.dev>
-References: <348885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msedgedriver: init at 130.0.2849.1
+Date: Tue, 15 Oct 2024 20:56:41 +0000
+Message-ID: <348821.c2415119139@nixpkgs.nixlore.dev>
+In-Reply-To: <348821@nixpkgs.nixlore.dev>
+References: <348821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348885/commits/39f9024ef7f9939546abcd4eddcfb83177c76c77
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348821#issuecomment-2415119139
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/sqlcmd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > this exists in multiple channels and for multiple platforms but I need help / some guidance as to how to start the others
+> 
+> To make it work on different architectures, you can use something similar to how it is done with other binary packages like [dbeaver-bin](https://github.com/nixos/nixpkgs/blob/master/pkgs/by-name/db/dbeaver-bin/package.nix#L22-L42).
+> 
+> I'm not sure what's the best way for channels in `by-name`, a possibility is including a `channel` parameter in the input set (where `lib`, `stdenvNoCC`... live) and making `callPackage`s for each channel in `top-level/all-packages.nix`:
+> 
+> ```nix
+>   msedge = callPackage ../by-name/ms/msedge/package.nix { channel = "stable"; };
+>   msedge-beta = callPackage ../by-name/ms/msedge/package.nix { channel = "beta"; };
+> ```
+> 
+> I'll check if this is accepted for `by-name` later.
 
-diff --git a/pkgs/development/tools/database/sqlcmd/default.nix b/pkgs/development/tools/database/sqlcmd/default.nix
-index 15c0542de096..20e7cd0a1587 100644
---- a/pkgs/development/tools/database/sqlcmd/default.nix
-+++ b/pkgs/development/tools/database/sqlcmd/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "sqlcmd";
--  version = "1.8.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     repo = "go-sqlcmd";
-     owner = "microsoft";
-     rev = "v${version}";
--    sha256 = "sha256-QW8cDGXaj/10Y9UsU3WLalnFkf1+2ZBrFpf0Y5eTPUQ=";
-+    sha256 = "sha256-XV6sPlTBBUMFzWVaLbbtbb/FLYlOkp8htBnVZdaVLQs=";
-   };
- 
--  vendorHash = "sha256-DgIn01nUIX1+JigC1Jr5ZqG3tAYiOPUm6md/TdcD2U4=";
-+  vendorHash = "sha256-gc/pOFtQMCLjHbW9z8r08Q+1QnOe5WllSuhIeiz9Huo=";
-   proxyVendor = true;
- 
-   ldflags = [ "-s" "-w" "-X main.version=${version}" ];
+This is what i tried and it kept being annoyed at me for trying to call it without a specified argument or something
+
+For now this is not important (at least for me) but I would like to improve it later on, maybe move it into `pkgs/development/tools/selenium/msedgedriver`

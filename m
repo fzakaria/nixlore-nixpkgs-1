@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu-user: fix build under musl
-Date: Tue, 15 Oct 2024 00:55:20 +0000
-Message-ID: <348532.c2412604887@nixpkgs.nixlore.dev>
-In-Reply-To: <348532@nixpkgs.nixlore.dev>
-References: <348532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gapless: 3.8.1 -> 4.0
+Date: Tue, 15 Oct 2024 01:02:09 +0000
+Message-ID: <348494.r2367914204@nixpkgs.nixlore.dev>
+In-Reply-To: <348494@nixpkgs.nixlore.dev>
+References: <348494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348532#issuecomment-2412604887
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348494#pullrequestreview-2367914204
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg build qemu_xen
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

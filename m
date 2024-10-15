@@ -1,36 +1,39 @@
 From: "vinylen" <vinylen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] terraform-providers.turbot: 1.11.1 -> 1.11.2
-Date: Tue, 15 Oct 2024 09:46:18 +0000
-Message-ID: <348746.patch.f86c9ef549f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] terraform-providers.vcd: 3.13.0 -> 3.14.0
+Date: Tue, 15 Oct 2024 09:46:19 +0000
+Message-ID: <348746.patch.8c53ee7a54fa@nixpkgs.nixlore.dev>
 In-Reply-To: <348746@nixpkgs.nixlore.dev>
 References: <348746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746/commits/f86c9ef549f5833b0742dec6e37b184ebd9783b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746/commits/8c53ee7a54fa4e7e498aee504c5e8cdbd3c00ff3
 X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 32c8db6760f3..a80ef2204b86 100644
+index a80ef2204b86..1586308cf112 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1292,11 +1292,11 @@
-     "vendorHash": "sha256-UuLHaOEG6jmOAgfdNOtLyUimlAr3g6K8n3Ehu64sKqk="
+@@ -1328,13 +1328,13 @@
+     "vendorHash": "sha256-z9qg6NVKYIU2OQTW8g72t6B69aTL/BeLCUFeoII75cE="
    },
-   "turbot": {
--    "hash": "sha256-lVKJKMCAm8paXxfPo6YvJBnHdmV4iwaTYmwdN31s/e4=",
-+    "hash": "sha256-UUiTJ7x3EX/l0hSoYQexjeU+z8U+p2yT8MNNRfQnUyA=",
-     "homepage": "https://registry.terraform.io/providers/turbot/turbot",
-     "owner": "turbot",
-     "repo": "terraform-provider-turbot",
--    "rev": "v1.11.1",
-+    "rev": "v1.11.2",
+   "vcd": {
+-    "hash": "sha256-4+7CblKeop9Uwpl7XxjmR33XE/mcmZfOuFJrJuqzZmw=",
++    "hash": "sha256-lWpJb2Dsx2wljQEignrbudFP/K2X8IfkY0IHLnO/Gtw=",
+     "homepage": "https://registry.terraform.io/providers/vmware/vcd",
+     "owner": "vmware",
+     "repo": "terraform-provider-vcd",
+-    "rev": "v3.13.0",
++    "rev": "v3.14.0",
      "spdx": "MPL-2.0",
-     "vendorHash": null
+-    "vendorHash": "sha256-GKI3eXgXA92URJiwafcVchBcW7JQQ7hM14ThA6B6wKg="
++    "vendorHash": "sha256-xR0PkeeUjt49KlB7+zIJ2ELcTNS46pQnBrr76X5KneY="
    },
+   "venafi": {
+     "hash": "sha256-0ea6ael4NQDHFOrXsMKE/KRRpARKjrxPBFykB8Bk1JA=",

@@ -1,49 +1,48 @@
-From: "errnoh" <errnoh@users.noreply.github.com>
+From: "Erno Hopearuoho" <erno.hopearuoho@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] present: fix crash caused by dependency
-Date: Tue, 15 Oct 2024 17:16:17 +0000
-Message-ID: <348837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] present: fix crash caused by dependency fixes #348788
+Date: Tue, 15 Oct 2024 17:16:18 +0000
+Message-ID: <348837.patch.55cabd03a04f@nixpkgs.nixlore.dev>
+In-Reply-To: <348837@nixpkgs.nixlore.dev>
+References: <348837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348837/commits/55cabd03a04ffca1f07edc66d0154f1439687e30
 X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #348788
-
-The issue is tracked on https://github.com/vinayak-mehta/present/issues/120, based on that conversation the problem is caused by `mistune` dependency 3.x. This change changes `present` to use latest 2.x version instead.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/present/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348837
-base-commit: 008eaa4d564a819d557d26a97a8cfd1d54cc86ce
+diff --git a/pkgs/misc/present/default.nix b/pkgs/misc/present/default.nix
+index 77ca05b0faae..aa586aded146 100644
+--- a/pkgs/misc/present/default.nix
++++ b/pkgs/misc/present/default.nix
+@@ -1,5 +1,16 @@
+ { lib, python3Packages, fetchPypi }:
+ 
++let
++    # https://github.com/NixOS/nixpkgs/issues/348788
++    mistune_2 = python3Packages.mistune.overridePythonAttrs(oldAttrs: rec {
++      version = "2.0.5";
++      src =  fetchPypi {
++        inherit (oldAttrs) pname;
++        inherit version;
++        hash = "sha256-AkYRPLJJLbh1xr5Wl0p8iTMzvybNkokchfYxUc7gnTQ=";
++      };
++    });
++in
+ python3Packages.buildPythonPackage rec {
+   pname = "present";
+   version = "0.6.0";
+@@ -14,7 +25,7 @@ python3Packages.buildPythonPackage rec {
+     pyyaml
+     pyfiglet
+     asciimatics
+-    mistune
++    mistune_2
+   ];
+ 
+   pythonImportsCheck = [ "present" ];

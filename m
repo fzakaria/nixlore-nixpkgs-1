@@ -1,15 +1,35 @@
-From: "goffrie" <goffrie@users.noreply.github.com>
+From: "Marin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_047/100]_[Backport_release-24.05]_skypeforlinux:_8.129.0?= =?utf-8?q?.201_->_8.129.0.202_(#=E2=80=A6?=
-Date: Tue, 15 Oct 2024 07:19:20 +0000
-Message-ID: <348710.patch.28f549976be3@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] tailscaled: after NetworkManager-wait-online
+Date: Tue, 15 Oct 2024 07:19:21 +0000
+Message-ID: <348710.patch.ffc03d2b46ac@nixpkgs.nixlore.dev>
 In-Reply-To: <348710@nixpkgs.nixlore.dev>
 References: <348710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348710/commits/28f549976be349687f43da951d301b7f8051fe94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348710/commits/ffc03d2b46ac97cab228765920b3d13798a21f6e
 X-GitHub-Login: goffrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 28f549976be349687f43da951d301b7f8051fe94 is a merge and has no patch of its own.]
+The wait will only be enabled on machines with NetworkManager enabled.
+
+Closes #180175
+
+(cherry picked from commit 0d822ccdbc1042e2983221138e5b4291bf80d062)
+---
+ nixos/modules/services/networking/tailscale.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index a690dc610e82..1b017dc30a2a 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -88,6 +88,7 @@ in {
+     environment.systemPackages = [ cfg.package ]; # for the CLI
+     systemd.packages = [ cfg.package ];
+     systemd.services.tailscaled = {
++      after = lib.mkIf (config.networking.networkmanager.enable) [ "NetworkManager-wait-online.service" ];
+       wantedBy = [ "multi-user.target" ];
+       path = [
+         pkgs.procps     # for collecting running services (opt-in feature)

@@ -1,39 +1,31 @@
-From: "TrudeEH" <TrudeEH@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam crashes at start
-Date: Tue, 15 Oct 2024 18:27:05 +0000
-Message-ID: <345706.c2414724227@nixpkgs.nixlore.dev>
-In-Reply-To: <345706@nixpkgs.nixlore.dev>
-References: <345706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hnterm: init at 0.4
+Date: Tue, 15 Oct 2024 20:49:15 +0000
+Message-ID: <345976.c2415075266@nixpkgs.nixlore.dev>
+In-Reply-To: <345976@nixpkgs.nixlore.dev>
+References: <345976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345706#issuecomment-2414724227
-X-GitHub-Login: TrudeEH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345976#issuecomment-2415075266
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Steam also crashes for me...
-
+Build is failing in x86_64-linux
 ```
-steamwebhelper.sh[829938]: Starting steamwebhelper under bootstrap sniper steam runtime via /home/trude/.local/share/Steam/ubuntu12_64/steam-runtime-sniper.sh
-src/vgui2/src/surface_linux.cpp (1954) : glXChooseVisual failed
-src/vgui2/src/surface_linux.cpp (1954) : glXChooseVisual failed
-src/vgui2/src/surface_linux.cpp (1954) : Fatal assert; application exiting
-src/vgui2/src/surface_linux.cpp (1954) : Fatal assert; application exiting
-10/15 19:23:12 Init: Installing breakpad exception handler for appid(steam)/version(1726604483)/tid(829842)
-steamwebhelper.sh[829938]: CEF sandbox already disabled
-steamwebhelper.sh[829938]: Starting steamwebhelper with Sniper steam runtime at /home/trude/.local/share/Steam/ubuntu12_64/steam-runtime-sniper/_v2-entry-point
-assert_20241015192312_8.dmp[829989]: Uploading dump (out-of-process)
-/tmp/dumps/assert_20241015192312_8.dmp
+❯ nix build github:Br1ght0ne/nixpkgs/hnterm-0.4#hnterm
+error: builder for '/nix/store/gwgwqngad07pfpkq5xfsyshap0pxgz4p-hnterm-0.4.drv' failed with exit code 2;
+       last 10 log lines:
+       > /build/source/src/impl-ncurses.cpp:194:21: warning: comparison of integer expressions of different signedness: 'int' and 'std::array<Data, 5>::size_type' {aka 'long unsigned int'} [-Wsign-compare]
+       >   194 |             if (idx == g_fetchData.size()) break;
+       >       |                 ~~~~^~~~~~~~~~~~~~~~~~~~~
+       > /build/source/src/impl-ncurses.cpp:196:17: warning: comparison of integer expressions of different signedness: 'int' and 'std::array<Data, 5>::size_type' {aka 'long unsigned int'} [-Wsign-compare]
+       >   196 |         if (idx == g_fetchData.size()) break;
+       >       |             ~~~~^~~~~~~~~~~~~~~~~~~~~
+       > make[2]: *** [src/CMakeFiles/hnterm.dir/build.make:90: src/CMakeFiles/hnterm.dir/hn-state.cpp.o] Error 1
+       > make[2]: *** Waiting for unfinished jobs....
+       > make[1]: *** [CMakeFiles/Makefile2:247: src/CMakeFiles/hnterm.dir/all] Error 2
+       > make: *** [Makefile:136: all] Error 2
+       For full logs, run 'nix log /nix/store/gwgwqngad07pfpkq5xfsyshap0pxgz4p-hnterm-0.4.drv'.
 ```
-
-And, `nix-shell -p nix-info --run "nix-info -m"`:
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.54, NixOS, 24.11 (Vicuna), 24.11.20241009.5633bcf`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/nix/store/60sn02zhawl3kwn0r515zff3h6hg6ydz-source`
- ```

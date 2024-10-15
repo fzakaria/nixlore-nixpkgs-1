@@ -1,65 +1,63 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] fceux: fix missing dependencies
-Date: Tue, 15 Oct 2024 01:16:29 +0000
-Message-ID: <348653.patch.d9de98d7e9fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] fceux: select Qt version
+Date: Tue, 15 Oct 2024 01:16:30 +0000
+Message-ID: <348653.patch.1f2b8bb21f1d@nixpkgs.nixlore.dev>
 In-Reply-To: <348653@nixpkgs.nixlore.dev>
 References: <348653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348653/commits/d9de98d7e9fd8e189c67cfea415ecdde32fb7322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348653/commits/1f2b8bb21f1daf0b85abe894da1ca864dd4046b3
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-strictDeps to the rescue!
 ---
- pkgs/by-name/fc/fceux/package.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ pkgs/by-name/fc/fceux/package.nix | 13 ++++++++++++-
+ pkgs/top-level/all-packages.nix   |  3 +++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/fc/fceux/package.nix b/pkgs/by-name/fc/fceux/package.nix
-index 1897e9380497..b4263fb52f26 100644
+index b4263fb52f26..8fd0b924edf0 100644
 --- a/pkgs/by-name/fc/fceux/package.nix
 +++ b/pkgs/by-name/fc/fceux/package.nix
-@@ -3,7 +3,11 @@
-   SDL2,
-   cmake,
-   fetchFromGitHub,
--  lua,
-+  ffmpeg,
-+  libX11,
-+  libXdmcp,
-+  libxcb,
-+  lua5_1,
+@@ -11,13 +11,24 @@
    minizip,
    pkg-config,
    qt5,
-@@ -12,7 +16,7 @@
++  qt6,
+   stdenv,
+   x264,
++  # Configurable options
++  ___qtVersion ? "5",
  }:
  
  let
--  inherit (qt5) wrapQtAppsHook;
-+  inherit (qt5) qttools wrapQtAppsHook;
+-  inherit (qt5) qttools wrapQtAppsHook;
++  qtVersionDictionary = {
++    "5" = qt5;
++    "6" = qt6;
++  };
++  inherit (qtVersionDictionary.${___qtVersion}) qttools wrapQtAppsHook;
  in
++assert lib.elem ___qtVersion [
++  "5"
++  "6"
++];
  stdenv.mkDerivation (finalAttrs: {
    pname = "fceux";
-@@ -33,11 +37,18 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "2.6.6-unstable-2024-01-19";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 431fe28fece4..04ee9515a0a0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2519,6 +2519,9 @@ with pkgs;
+     inherit (darwin.apple_sdk_11_0.frameworks) AudioUnit Carbon Cocoa;
+   };
  
-   buildInputs = [
-     SDL2
--    lua
-+    ffmpeg
-+    libX11
-+    libXdmcp
-+    libxcb
-+    lua5_1
-     minizip
-+    qttools
-     x264
-   ];
- 
-+  strictDeps = true;
++  fceux-qt5 = fceux.override { ___qtVersion = "5"; };
++  fceux-qt6 = fceux.override { ___qtVersion = "6"; };
 +
-   meta = {
-     homepage = "http://www.fceux.com/";
-     description = "Nintendo Entertainment System (NES) Emulator";
+   firebird-emu = libsForQt5.callPackage ../applications/emulators/firebird-emu { };
+ 
+   flycast = callPackage ../applications/emulators/flycast { };

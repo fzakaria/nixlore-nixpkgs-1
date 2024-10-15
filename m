@@ -1,15 +1,17 @@
-From: "goffrie" <goffrie@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] [24.05] zoneminder: 1.36.33 -> 1.36.34 (#345053)
-Date: Tue, 15 Oct 2024 07:20:13 +0000
-Message-ID: <348710.patch.43aa0741864d@nixpkgs.nixlore.dev>
-In-Reply-To: <348710@nixpkgs.nixlore.dev>
-References: <348710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mattermost: 9.5.10 -> 9.5.11 [move to by-name]
+Date: Tue, 15 Oct 2024 07:23:28 +0000
+Message-ID: <348709.c2413094614@nixpkgs.nixlore.dev>
+In-Reply-To: <348709@nixpkgs.nixlore.dev>
+References: <348709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348710/commits/43aa0741864d25c970441c63d1899a612adee0e2
-X-GitHub-Login: goffrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348709#issuecomment-2413094614
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 43aa0741864d25c970441c63d1899a612adee0e2 is a merge and has no patch of its own.]
+Apologies for the repetitive reviews, @LeSuisse :-)
+
+There was an ESR that the robot had not caught yet, so moved to by-name to streamline this process.

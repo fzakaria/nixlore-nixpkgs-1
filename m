@@ -1,24 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msedgedriver: init at 130.0.2849.1
-Date: Tue, 15 Oct 2024 20:55:09 +0000
-Message-ID: <348821.c2415110984@nixpkgs.nixlore.dev>
-In-Reply-To: <348821@nixpkgs.nixlore.dev>
-References: <348821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] element-desktop: 1.11.79 -> 1.11.81
+Date: Tue, 15 Oct 2024 20:55:28 +0000
+Message-ID: <348838.r2370655678@nixpkgs.nixlore.dev>
+In-Reply-To: <348838@nixpkgs.nixlore.dev>
+References: <348838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348821#issuecomment-2415110984
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348838#pullrequestreview-2370655678
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this exists in multiple channels and for multiple platforms but I need help / some guidance as to how to start the others
+Approved.
 
-To make it work on different architectures, you can use something similar to how it is done with other binary packages like [dbeaver-bin](https://github.com/nixos/nixpkgs/blob/master/pkgs/by-name/db/dbeaver-bin/package.nix#L22-L42).
-
-I'm not sure what's the best way for channels in `by-name`, a possibility is including a `channel` parameter in the input set (where `lib`, `stdenvNoCC`... live) and making `callPackage`s for each channel in `top-level/all-packages.nix`:
-```nix
-  msedgedriver = callPackage ../by-name/ms/msedgedriver/package.nix { channel = "stable"; };
-  msedgedriver-beta = callPackage ../by-name/ms/msedgedriver/package.nix { channel = "beta"; };
-```
-I'll check if this is accepted for `by-name` later.
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

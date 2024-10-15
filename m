@@ -1,27 +1,54 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cliphist: 0.5.0 -> 0.6.1
-Date: Tue, 15 Oct 2024 23:16:53 +0000
-Message-ID: <348887.rc1802118770@nixpkgs.nixlore.dev>
-In-Reply-To: <348887.rc1802106950@nixpkgs.nixlore.dev>
-References: <348887@nixpkgs.nixlore.dev> <348887.rc1802106950@nixpkgs.nixlore.dev>
+Subject: Build failure: libsForQt5.k3b
+Date: Tue, 15 Oct 2024 23:17:48 +0000
+Message-ID: <348919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348887#discussion_r1802118770
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348919
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cliphist/package.nix b/pkgs/by-name/cl/cliphist/package.nix
-> @@ -2,25 +2,30 @@
-> [...]
-> +  version = "0.6.0";
->  
->    src = fetchFromGitHub {
->      owner = "sentriz";
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "sha256-U78G7X9x3GQg3qcBINni8jWa0wSXQu+TjYChuRPPcLE=";
-> +    sha256 = "sha256-AWLcHUwFphfUt6gCal+/OqfRmXs7I1m2Xcshe7kPFxQ=";
+### Steps To Reproduce
 
-Sorry I missed that. I'll update when I get home.
+Steps to reproduce the behavior:
+1. build *k3b*
+
+### Build log
+
+```
+https://gist.github.com/Noodlez1232/77db0d247e6b5221168c700578e16c25
+```
+
+### Additional context
+
+This is in the FFmpeg wrapper
+
+### Notify maintainers
+
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.52-rt43, NixOS, 24.11 (Vicuna), 24.11.20241009.5633bcf`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/store/60sn02zhawl3kwn0r515zff3h6hg6ydz-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/348919

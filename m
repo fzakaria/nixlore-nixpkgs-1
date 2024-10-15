@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amd-blis: 4.2 -> 5.0
-Date: Tue, 15 Oct 2024 22:07:13 +0000
-Message-ID: <348057.merged.1729030033@nixpkgs.nixlore.dev>
-In-Reply-To: <348057@nixpkgs.nixlore.dev>
-References: <348057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iggy-cli: init at 0.8.0
+Date: Tue, 15 Oct 2024 23:13:01 +0000
+Message-ID: <348168.c2415323630@nixpkgs.nixlore.dev>
+In-Reply-To: <348168@nixpkgs.nixlore.dev>
+References: <348168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348057
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348168#issuecomment-2415323630
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a957a602759debf387f20ab9171eb4631725ad6b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4684

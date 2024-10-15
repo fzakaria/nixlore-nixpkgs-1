@@ -1,42 +1,32 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "Geoffry Song" <goffrie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] tailscale: 1.74.0 -> 1.74.1
+Subject: [PATCH 1/1] dropbox: add libGL to the FHS environment
 Date: Tue, 15 Oct 2024 07:19:43 +0000
-Message-ID: <348710.patch.cb2976aba6c4@nixpkgs.nixlore.dev>
-In-Reply-To: <348710@nixpkgs.nixlore.dev>
-References: <348710@nixpkgs.nixlore.dev>
+Message-ID: <348711.patch.74cf736a463e@nixpkgs.nixlore.dev>
+In-Reply-To: <348711@nixpkgs.nixlore.dev>
+References: <348711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348710/commits/cb2976aba6c483241c4a7a37acf303dbd84b0fb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348711/commits/74cf736a463e529c59f1f913c639ab20c95e68c5
 X-GitHub-Login: goffrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://tailscale.com/changelog#2024-09-18
-(cherry picked from commit d74bb82cca02f9af3c70b7ac34f35df1b9d784ca)
+dropbox v209 has stopped shipping libGL.so, which causes a crash on startup if it's missing and $DISPLAY is set.
 ---
- pkgs/servers/tailscale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/dropbox/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 1932235cc1ea..63195df7d2e8 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -14,7 +14,7 @@
- }:
+diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
+index fd48bc86a9b8..c0e9cc5a3240 100644
+--- a/pkgs/applications/networking/dropbox/default.nix
++++ b/pkgs/applications/networking/dropbox/default.nix
+@@ -39,7 +39,7 @@ buildFHSEnv {
  
- let
--  version = "1.74.0";
-+  version = "1.74.1";
- in
- buildGoModule {
-   pname = "tailscale";
-@@ -24,7 +24,7 @@ buildGoModule {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    hash = "sha256-KTg1rxyCgvZAwkGxhFXLff5UggKlqa6VLMItK81JV2k=";
-+    hash = "sha256-672FtDKgz7Nmoufoe4Xg/b8sA8EuKH8X+3n9PAKYjFk=";
-   };
- 
-   patches = [
+   targetPkgs = pkgs: with pkgs; with xorg; [
+     libICE libSM libX11 libXcomposite libXdamage libXext libXfixes libXrender
+-    libXxf86vm libxcb xkeyboardconfig
++    libXxf86vm libGL libxcb xkeyboardconfig
+     curl dbus firefox-bin fontconfig freetype gcc glib gnutar libxml2 libxslt
+     procps zlib mesa libxshmfence libpthreadstubs libappindicator
+   ];

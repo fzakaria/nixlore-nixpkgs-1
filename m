@@ -1,46 +1,67 @@
-From: "lukash" <lukash@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clangd wrapper script breaks clangd for ARM by adding unwanted x86_64 include paths
-Date: Tue, 15 Oct 2024 22:22:12 +0000
-Message-ID: <348791.c2415272349@nixpkgs.nixlore.dev>
-In-Reply-To: <348791@nixpkgs.nixlore.dev>
-References: <348791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.open-clip-torch: 2.26.1 -> 2.27.0
+Date: Tue, 15 Oct 2024 22:23:23 +0000
+Message-ID: <348896.c2415273625@nixpkgs.nixlore.dev>
+In-Reply-To: <348896@nixpkgs.nixlore.dev>
+References: <348896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348791#issuecomment-2415272349
-X-GitHub-Login: lukash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348896#issuecomment-2415273625
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out the clangd wrapper script:
-```
-$ cat /nix/store/0vwmhvjdkli5jz8aygdb6psn9nar660h-clang-tools-18.1.8/bin/clangd
-#!/nix/store/1xhds5s320nfp2022yjah1h7dpv8qqns-bash-5.2p32/bin/sh
+## `nixpkgs-review` result
 
-buildcpath() {
-  local path after
-  while (( $# )); do
-    case $1 in
-        -isystem)
-            shift
-            path=$path${path:+':'}$1
-            ;;
-        -idirafter)
-            shift
-            after=$after${after:+':'}$1
-            ;;
-    esac
-    shift
-  done
-  echo $path${after:+':'}$after
-}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-export CPATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
-                                               $(</nix/store/qg9s4a1473skkrsrh1nykfvxm6w5p23d-clang-wrapper-18.1.8/nix-support/libc-cflags)):/nix/store/qg9s4a1473skkrsrh1nykfvxm6w5p23d-clang-wrapper-18.1.8/resource-root/include
-export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}${CPLUS_INCLUDE_PATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
-                                                                                      $(</nix/store/qg9s4a1473skkrsrh1nykfvxm6w5p23d-clang-wrapper-18.1.8/nix-support/libcxx-cxxflags) \
-                                                                                      $(</nix/store/qg9s4a1473skkrsrh1nykfvxm6w5p23d-clang-wrapper-18.1.8/nix-support/libc-cflags)):/nix/store/qg9s4a1473skkrsrh1nykfvxm6w5p23d-clang-wrapper-18.1.8/resource-root/include
+Command: `nixpkgs-review pr 348896`
 
-exec -a "$0" /nix/store/maa8li4ybxv6hb2k23n4akqdk609fh1r-clang-18.1.8/bin/$(basename $0) "$@"
-```
-Adds include paths to `clangd` via environmental variables (`CPATH` and `CPLUS_INCLUDE_PATH`). These include paths are unwanted for ARM compilation and break `clangd`, with wrong include paths the language server doesn't work properly.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- rclip
+- rclip.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- rclip
+- rclip.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- rclip
+- rclip.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- rclip
+- rclip.dist

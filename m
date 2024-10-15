@@ -1,28 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnsdiag: init at 2.5.0
-Date: Tue, 15 Oct 2024 11:48:26 +0000
-Message-ID: <348593.rc1801014897@nixpkgs.nixlore.dev>
-In-Reply-To: <348593.patch.ff5ebf9e583d@nixpkgs.nixlore.dev>
-References: <348593@nixpkgs.nixlore.dev> <348593.patch.ff5ebf9e583d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] snakemake: 8.20.1 -> 8.23.0
+Date: Tue, 15 Oct 2024 11:54:10 +0000
+Message-ID: <348616.rc1801022367@nixpkgs.nixlore.dev>
+In-Reply-To: <348616.rc1800763171@nixpkgs.nixlore.dev>
+References: <348616@nixpkgs.nixlore.dev> <348616.rc1800763171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348593#discussion_r1801014897
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348616#discussion_r1801022367
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cymruwhois/default.nix b/pkgs/development/python-modules/cymruwhois/default.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/by-name/sn/snakemake/package.nix b/pkgs/by-name/sn/snakemake/package.nix
+> @@ -1,18 +1,21 @@
 > [...]
-> +    repo = "python-cymruwhois";
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-d9m668JYI9mxUycoVWyaDCR7SOca+ebymZxWtgSPWNU=";
-> +  };
+>  
+>  python3.pkgs.buildPythonApplication rec {
+>    pname = "snakemake";
+> -  version = "8.20.1";
+> -  format = "setuptools";
+> +  version = "8.23.0";
 > +
-> +  build-system = [ setuptools ];
-> +
-> +  dependencies = [ pymemcache ];
+> +  pyproject = true;
 
-`pymemcache` seems `optional-dependencies`.
-https://github.com/JustinAzoff/python-cymruwhois/blob/bece36ef8994d42b9ea1bc867f56de6a68a822a4/setup.py#L37-L41
+Done

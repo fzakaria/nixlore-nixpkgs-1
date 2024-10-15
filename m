@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubelogin: install shell completions
-Date: Tue, 15 Oct 2024 05:04:05 +0000
-Message-ID: <346587.c2412906240@nixpkgs.nixlore.dev>
-In-Reply-To: <346587@nixpkgs.nixlore.dev>
-References: <346587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscaled: Add option to disable Taildrop
+Date: Tue, 15 Oct 2024 08:46:37 +0000
+Message-ID: <346957.c2413269929@nixpkgs.nixlore.dev>
+In-Reply-To: <346957@nixpkgs.nixlore.dev>
+References: <346957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346587#issuecomment-2412906240
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346957#issuecomment-2413269929
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4678
+CC @mfrw @martinbaillie as the maintainers of the module.

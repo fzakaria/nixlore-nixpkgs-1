@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] dotnet: october 2024 releases
-Date: Tue, 15 Oct 2024 05:40:11 +0000
-Message-ID: <348077.rc1800486816@nixpkgs.nixlore.dev>
-In-Reply-To: <348077.rc1800157278@nixpkgs.nixlore.dev>
-References: <348077@nixpkgs.nixlore.dev> <348077.rc1800157278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-10-12
+Date: Tue, 15 Oct 2024 06:00:07 +0000
+Message-ID: <348150.c2412962937@nixpkgs.nixlore.dev>
+In-Reply-To: <348150@nixpkgs.nixlore.dev>
+References: <348150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348077#discussion_r1800486816
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348150#issuecomment-2412962937
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
-> @@ -24,15 +25,16 @@ async def check_subprocess(*args, **kwargs):
->      Emulate check argument of subprocess.run function.
+Mh, yeah idk as it was changing the overall override logic of Linux kernels with variants and might break user configs. That is the conflict causing pr https://github.com/NixOS/nixpkgs/pull/330834
 
-Sorry, I should have been clearer. I was not looking for them to be identical, just so that the review comments from the other PR are addressed. Cherry-picking works for me, though.
+What I am wondering, why do other kernel bumps not having problems here (or don't I see that? 😄 ) or aren't they backporting?

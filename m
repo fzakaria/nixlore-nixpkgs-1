@@ -1,48 +1,85 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepin.dde-device-formatter: clear up dtk qpa
-Date: Tue, 15 Oct 2024 11:35:26 +0000
-Message-ID: <348767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepin.dde-device-formatter: clear up dtk qpa
+Date: Tue, 15 Oct 2024 11:35:27 +0000
+Message-ID: <348767.patch.3a109c3ad3c3@nixpkgs.nixlore.dev>
+In-Reply-To: <348767@nixpkgs.nixlore.dev>
+References: <348767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348767/commits/3a109c3ad3c3e37289f201117cf6efea9ef92187
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. qt5integration don't need to be placed before qtsvg in QT_PLUGIN_PATH now
-2. deepin uses both qt6 and qt5, a small step to make deepin no longer based on libsForQt5.newScope
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/dde-device-formatter/default.nix    | 34 ++++++++-----------
+ 1 file changed, 15 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348767
-base-commit: e273688024588b785258dde795c63cb5b2ef2cc8
+diff --git a/pkgs/desktops/deepin/tools/dde-device-formatter/default.nix b/pkgs/desktops/deepin/tools/dde-device-formatter/default.nix
+index 08093b0befd7..2b13bd66ab0c 100644
+--- a/pkgs/desktops/deepin/tools/dde-device-formatter/default.nix
++++ b/pkgs/desktops/deepin/tools/dde-device-formatter/default.nix
+@@ -2,16 +2,13 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  dtkwidget,
+-  deepin-gettext-tools,
+-  qt5integration,
+-  qmake,
+-  qtbase,
+-  qttools,
+-  qtx11extras,
+   pkg-config,
+-  wrapQtAppsHook,
++  deepin-gettext-tools,
++  libsForQt5,
++  dtkwidget,
+   udisks2-qt5,
++  qt5platform-plugins,
++  qt5integration,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -34,30 +31,29 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [
+-    qmake
+-    qttools
++    libsForQt5.qmake
++    libsForQt5.qttools
++    libsForQt5.wrapQtAppsHook
+     pkg-config
+-    wrapQtAppsHook
+     deepin-gettext-tools
+   ];
+ 
+   buildInputs = [
+     dtkwidget
+     udisks2-qt5
+-    qtx11extras
++    qt5platform-plugins
++    qt5integration
++    libsForQt5.qtx11extras
+   ];
+ 
+   cmakeFlags = [ "-DVERSION=${version}" ];
+ 
+-  # qt5integration must be placed before qtsvg in QT_PLUGIN_PATH
+-  qtWrapperArgs = [ "--prefix QT_PLUGIN_PATH : ${qt5integration}/${qtbase.qtPluginPrefix}" ];
+-
+-  meta = with lib; {
++  meta = {
+     description = "Simple graphical interface for creating file system in a block device";
+     mainProgram = "dde-device-formatter";
+     homepage = "https://github.com/linuxdeepin/dde-device-formatter";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    maintainers = teams.deepin.members;
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = lib.teams.deepin.members;
+   };
+ }

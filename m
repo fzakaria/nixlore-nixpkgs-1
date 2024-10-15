@@ -1,15 +1,17 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] code-oss: init at 1.89.1
-Date: Thu, 10 Oct 2024 14:24:43 +0000
-Message-ID: <318673.closed.1728570283@nixpkgs.nixlore.dev>
-In-Reply-To: <318673@nixpkgs.nixlore.dev>
-References: <318673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/changedetection-io: fix creation of data dir
+Date: Tue, 15 Oct 2024 14:31:41 +0000
+Message-ID: <318666.c2414103187@nixpkgs.nixlore.dev>
+In-Reply-To: <318666@nixpkgs.nixlore.dev>
+References: <318666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318673
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318666#issuecomment-2414103187
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4681

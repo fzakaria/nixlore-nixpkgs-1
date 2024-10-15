@@ -1,48 +1,43 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3{11,12}Packages.nose2pytest: disable tests
-Date: Tue, 15 Oct 2024 06:50:30 +0000
-Message-ID: <348699.patch.364ddc4e940b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3{11,12}Packages.pytest_7: drop nose dependency
+Date: Tue, 15 Oct 2024 06:50:31 +0000
+Message-ID: <348699.patch.09075ef4be8d@nixpkgs.nixlore.dev>
 In-Reply-To: <348699@nixpkgs.nixlore.dev>
 References: <348699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348699/commits/364ddc4e940b38652ba3a3b0d579dae1e513cd71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348699/commits/09075ef4be8dcf5db5767abc62fe7c83cfb31d5e
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This was only used for testing pytest itself in
+`passthru.tests.pytest`. The tests weren’t passing before this,
+so I can’t verify if they still pass after, but looking over the
+source tree it would just be a matter of disabling a file at most if
+this breaks them further.
 ---
- .../python-modules/nose2pytest/default.nix           | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/pytest/7.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nose2pytest/default.nix b/pkgs/development/python-modules/nose2pytest/default.nix
-index b7a765f696f3..72f554e8a501 100644
---- a/pkgs/development/python-modules/nose2pytest/default.nix
-+++ b/pkgs/development/python-modules/nose2pytest/default.nix
-@@ -6,8 +6,6 @@
-   setuptools,
-   fissix,
-   pytest,
--  pytestCheckHook,
+diff --git a/pkgs/development/python-modules/pytest/7.nix b/pkgs/development/python-modules/pytest/7.nix
+index ce4430219dcc..3abbffcf3d9d 100644
+--- a/pkgs/development/python-modules/pytest/7.nix
++++ b/pkgs/development/python-modules/pytest/7.nix
+@@ -22,7 +22,6 @@
+   argcomplete,
+   hypothesis,
+   mock,
 -  nose,
- }:
- 
- let
-@@ -43,14 +41,8 @@ buildPythonPackage {
-     pytest
-   ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--    nose
--  ];
--
--  preCheck = ''
--    export HOME=$(mktemp -d)
--  '';
-+  # Tests depend on nose!
-+  doCheck = false;
- 
-   pythonImportsCheck = [ "nose2pytest.assert_tools" ];
- 
+   pygments,
+   requests,
+   xmlschema,
+@@ -66,7 +65,6 @@ let
+         attrs
+         hypothesis
+         mock
+-        nose
+         pygments
+         requests
+         setuptools

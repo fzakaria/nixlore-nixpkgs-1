@@ -1,51 +1,133 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "Niko Cantero" <97130632+nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] adw-gtk3: 5.3 -> 5.5; adw-gtk3: formatting
-Date: Tue, 15 Oct 2024 18:24:10 +0000
-Message-ID: <348849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] adw-gtk3: migrate to by-name
+Date: Tue, 15 Oct 2024 18:24:11 +0000
+Message-ID: <348849.patch.6c23a1bf43ff@nixpkgs.nixlore.dev>
+In-Reply-To: <348849@nixpkgs.nixlore.dev>
+References: <348849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348849/commits/6c23a1bf43ff6609d6918505b89ce097a396f764
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Bump adw-gtk3
-Format adw-gtk3
-Remove `rec` usage and replaced it with `finalAttrs`
-Removed `with lib;` usage in meta
-
-The reason this is targeting staging is that it relies on #333911 for the new GTK version.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ad/adw-gtk3/package.nix  | 43 +++++++++++++++++++++++++++
+ pkgs/data/themes/adw-gtk3/default.nix | 43 ---------------------------
+ pkgs/top-level/all-packages.nix       |  2 --
+ 3 files changed, 43 insertions(+), 45 deletions(-)
+ create mode 100644 pkgs/by-name/ad/adw-gtk3/package.nix
+ delete mode 100644 pkgs/data/themes/adw-gtk3/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348849
-base-commit: e2daa3d1b04d5e932a11a28ccac49dfb24292c02
+diff --git a/pkgs/by-name/ad/adw-gtk3/package.nix b/pkgs/by-name/ad/adw-gtk3/package.nix
+new file mode 100644
+index 000000000000..fd73f1cf4d4d
+--- /dev/null
++++ b/pkgs/by-name/ad/adw-gtk3/package.nix
+@@ -0,0 +1,43 @@
++{ stdenvNoCC
++, lib
++, fetchFromGitHub
++, nix-update-script
++, meson
++, ninja
++, sassc
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "adw-gtk3";
++  version = "5.3";
++
++  src = fetchFromGitHub {
++    owner = "lassekongo83";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-DpJLX9PJX1Q8dDOx7YOXQzgNECsKp5uGiCVTX6iSlbI=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    sassc
++  ];
++
++  postPatch = ''
++    chmod +x gtk/src/adw-gtk3-dark/gtk-3.0/install-dark-theme.sh
++    patchShebangs gtk/src/adw-gtk3-dark/gtk-3.0/install-dark-theme.sh
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = with lib; {
++    description = "Theme from libadwaita ported to GTK-3";
++    homepage = "https://github.com/lassekongo83/adw-gtk3";
++    license = licenses.lgpl21Only;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ ciferkey ];
++  };
++}
+diff --git a/pkgs/data/themes/adw-gtk3/default.nix b/pkgs/data/themes/adw-gtk3/default.nix
+deleted file mode 100644
+index fd73f1cf4d4d..000000000000
+--- a/pkgs/data/themes/adw-gtk3/default.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{ stdenvNoCC
+-, lib
+-, fetchFromGitHub
+-, nix-update-script
+-, meson
+-, ninja
+-, sassc
+-}:
+-
+-stdenvNoCC.mkDerivation rec {
+-  pname = "adw-gtk3";
+-  version = "5.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "lassekongo83";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-DpJLX9PJX1Q8dDOx7YOXQzgNECsKp5uGiCVTX6iSlbI=";
+-  };
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    sassc
+-  ];
+-
+-  postPatch = ''
+-    chmod +x gtk/src/adw-gtk3-dark/gtk-3.0/install-dark-theme.sh
+-    patchShebangs gtk/src/adw-gtk3-dark/gtk-3.0/install-dark-theme.sh
+-  '';
+-
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = with lib; {
+-    description = "Theme from libadwaita ported to GTK-3";
+-    homepage = "https://github.com/lassekongo83/adw-gtk3";
+-    license = licenses.lgpl21Only;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ ciferkey ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 26dc87ee2d9d..ef6660e4eacc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26751,8 +26751,6 @@ with pkgs;
+     useQt6 = true;
+   };
+ 
+-  adw-gtk3 = callPackage ../data/themes/adw-gtk3 { };
+-
+   agave = callPackage ../data/fonts/agave { };
+ 
+   aileron = callPackage ../data/fonts/aileron { };

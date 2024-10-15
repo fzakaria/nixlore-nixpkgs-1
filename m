@@ -1,35 +1,27 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.opentelemetry-proto: fix `protobuf` version
-Date: Tue, 15 Oct 2024 09:09:53 +0000
-Message-ID: <348738.patch.cd72fbd09acc@nixpkgs.nixlore.dev>
-In-Reply-To: <348738@nixpkgs.nixlore.dev>
-References: <348738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] snakemake: 8.20.1 -> 8.23.0
+Date: Tue, 15 Oct 2024 09:12:12 +0000
+Message-ID: <348616.rc1800762757@nixpkgs.nixlore.dev>
+In-Reply-To: <348616.patch.a019ba32e53c@nixpkgs.nixlore.dev>
+References: <348616@nixpkgs.nixlore.dev> <348616.patch.a019ba32e53c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348738/commits/cd72fbd09acc30c6f543c9065fdc375a4c159f65
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348616#discussion_r1800762757
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It requires protobuf <5.0 and >=3.19, therefore setting
-the `protobuf` dependency to `protobuf4`.
----
- pkgs/top-level/python-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/sn/snakemake/package.nix b/pkgs/by-name/sn/snakemake/package.nix
+> @@ -80,38 +87,53 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> -    "test_storage"
+> -    "test_default_storage"
+> -    "test_output_file_cache_storage"
+> -    # requires peppy and eido
+> -    "test_pep"
+> -    "test_modules_peppy"
+> -    # requires perl
+> -    "test_shadow"
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 59acc25ce694..b4c5e9de6b91 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9427,7 +9427,9 @@ self: super: with self; {
- 
-   opentelemetry-propagator-aws-xray = callPackage ../development/python-modules/opentelemetry-propagator-aws-xray { };
- 
--  opentelemetry-proto = callPackage ../development/python-modules/opentelemetry-proto { };
-+  opentelemetry-proto = callPackage ../development/python-modules/opentelemetry-proto {
-+    protobuf = protobuf4;
-+  };
- 
-   opentelemetry-semantic-conventions = callPackage ../development/python-modules/opentelemetry-semantic-conventions { };
- 
+could you preserve these two comments?

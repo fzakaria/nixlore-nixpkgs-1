@@ -1,45 +1,45 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] floorp: 11.18.1 -> 11.19.0
-Date: Tue, 15 Oct 2024 07:20:09 +0000
-Message-ID: <348710.patch.0024a0fb00f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] libgsf: 1.14.52 -> 1.14.53
+Date: Tue, 15 Oct 2024 07:20:10 +0000
+Message-ID: <348710.patch.d75eef6890dc@nixpkgs.nixlore.dev>
 In-Reply-To: <348710@nixpkgs.nixlore.dev>
 References: <348710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348710/commits/0024a0fb00f6e6ede31d80d701b5fa54b64f784f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348710/commits/d75eef6890dc07d7d63470c3041a7b67c2dac50c
 X-GitHub-Login: goffrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://blog.ablaze.one/4541/2024-09-21/
-Git changelog: Floorp-Projects/Floorp@v11.18.1...v11.19.0
+Fixes CVE-2024-42415.
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
-(manually cherry picked from commit 94b5ecfb9502a5290583f86fe9ce04df5ba800ae)
+Changes:
+https://gitlab.gnome.org/GNOME/libgsf/-/compare/LIBGSF_1_14_52...LIBGSF_1_14_53?from_project_id=1545&straight=false
+(cherry picked from commit d9c6ee2f171a8ee6664d08c129182728f327c676)
 ---
- pkgs/applications/networking/browsers/floorp/default.nix | 4 ++--
+ pkgs/development/libraries/libgsf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
-index dcb53249ed4d..20bc461ec262 100644
---- a/pkgs/applications/networking/browsers/floorp/default.nix
-+++ b/pkgs/applications/networking/browsers/floorp/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/libraries/libgsf/default.nix b/pkgs/development/libraries/libgsf/default.nix
+index bd3ece423599..1f93139eb02d 100644
+--- a/pkgs/development/libraries/libgsf/default.nix
++++ b/pkgs/development/libraries/libgsf/default.nix
+@@ -19,7 +19,7 @@
  
- ((buildMozillaMach rec {
-   pname = "floorp";
--  packageVersion = "11.18.1";
-+  packageVersion = "11.19.0";
-   applicationName = "Floorp";
-   binaryName = "floorp";
-   branding = "browser/branding/official";
-@@ -24,7 +24,7 @@
-     repo = "Floorp";
-     fetchSubmodules = true;
-     rev = "v${packageVersion}";
--    hash = "sha256-w7b3s8/ekDzGbjbdqK/9W9S5e79fbE9ftJkSsz2sQtA=";
-+    hash = "sha256-Sk7oMegNr01tLC1BXpUuImg03C6lEEhaVTSjISV9xAE=";
+ stdenv.mkDerivation rec {
+   pname = "libgsf";
+-  version = "1.14.52";
++  version = "1.14.53";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+     owner = "GNOME";
+     repo = "libgsf";
+     rev = "LIBGSF_${lib.replaceStrings ["."] ["_"] version}";
+-    hash = "sha256-uSi2/pZiST07YutU8SHNoY2LifEQhohQeyaH9spyG2s=";
++    hash = "sha256-vC/6QEoV6FvFxQ0YlMkBbTmAtqbkvgZf+9BU8epi8yo=";
    };
  
-   extraConfigureFlags = [
+   postPatch = ''

@@ -1,49 +1,134 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alist: init at 3.38.0
-Date: Tue, 15 Oct 2024 07:45:23 +0000
-Message-ID: <348717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alist: init at 3.38.0
+Date: Tue, 15 Oct 2024 07:45:24 +0000
+Message-ID: <348717.patch.8a103a32b455@nixpkgs.nixlore.dev>
+In-Reply-To: <348717@nixpkgs.nixlore.dev>
+References: <348717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348717/commits/8a103a32b4553a03f413c69df25897d0d6c94cd1
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/alist-org/alist/releases/tag/v3.38.0
-
-should be merged before #309156
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: jian-lin <me@linj.tech>
 ---
+ pkgs/by-name/al/alist/package.nix | 108 ++++++++++++++++++++++++++++++
+ 1 file changed, 108 insertions(+)
+ create mode 100644 pkgs/by-name/al/alist/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348717
-base-commit: e92d5eb3085079eb92d8a2c6981205827512b497
+diff --git a/pkgs/by-name/al/alist/package.nix b/pkgs/by-name/al/alist/package.nix
+new file mode 100644
+index 000000000000..c9bbb2768ff4
+--- /dev/null
++++ b/pkgs/by-name/al/alist/package.nix
+@@ -0,0 +1,108 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  fetchurl,
++  fuse,
++  stdenv,
++  installShellFiles,
++  versionCheckHook,
++}:
++buildGoModule rec {
++  pname = "alist";
++  version = "3.38.0";
++
++  src = fetchFromGitHub {
++    owner = "AlistGo";
++    repo = "alist";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-HF5T/TZXiyT186qZyzz+m0K9ajF1wk8YAZljcq5ccWM=";
++    # populate values that require us to use git. By doing this in postFetch we
++    # can delete .git afterwards and maintain better reproducibility of the src.
++    leaveDotGit = true;
++    postFetch = ''
++      cd "$out"
++      git rev-parse HEAD > $out/COMMIT
++      # '0000-00-00T00:00:00Z'
++      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
++      find "$out" -name .git -print0 | xargs -0 rm -rf
++    '';
++  };
++  web = fetchurl {
++    url = "https://github.com/AlistGo/alist-web/releases/download/${version}/dist.tar.gz";
++    hash = "sha256-jHbWhjvHfgtdocuuELbOwrMzL8tOQfBVdH9MxasEwGo=";
++  };
++
++  vendorHash = "sha256-qSbvb2/y5rdS/OCutNEcRDUQBCAgNudux8XDnY9TRSo=";
++
++  buildInputs = [ fuse ];
++
++  tags = [ "jsoniter" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X \"github.com/alist-org/alist/v3/internal/conf.GitAuthor=Xhofe <i@nn.ci>\""
++    "-X github.com/alist-org/alist/v3/internal/conf.Version=${version}"
++    "-X github.com/alist-org/alist/v3/internal/conf.WebVersion=${version}"
++  ];
++
++  preConfigure = ''
++    # use matched web files
++    rm -rf public/dist
++    tar -xzf ${web}
++    mv -f dist public
++  '';
++
++  preBuild = ''
++    ldflags+=" -X \"github.com/alist-org/alist/v3/internal/conf.GoVersion=$(go version | sed 's/go version //')\""
++    ldflags+=" -X \"github.com/alist-org/alist/v3/internal/conf.BuiltAt=$(cat SOURCE_DATE_EPOCH)\""
++    ldflags+=" -X github.com/alist-org/alist/v3/internal/conf.GitCommit=$(cat COMMIT)"
++  '';
++
++  checkFlags =
++    let
++      # Skip tests that require network access
++      skippedTests = [
++        "TestHTTPAll"
++        "TestWebsocketAll"
++        "TestWebsocketCaller"
++      ];
++    in
++    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd alist \
++      --bash <($out/bin/alist completion bash) \
++      --fish <($out/bin/alist completion fish) \
++      --zsh <($out/bin/alist completion zsh)
++  '';
++
++  doInstallCheck = true;
++
++  versionCheckProgramArg = "version";
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  meta = {
++    description = "File list/WebDAV program that supports multiple storages";
++    homepage = "https://github.com/alist-org/alist";
++    changelog = "https://github.com/alist-org/alist/releases/tag/v${version}";
++    license = with lib.licenses; [
++      agpl3Only
++      # alist-web
++      mit
++    ];
++    maintainers = with lib.maintainers; [ moraxyc ];
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++      # alist-web
++      binaryBytecode
++    ];
++    mainProgram = "alist";
++  };
++}

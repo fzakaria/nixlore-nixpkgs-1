@@ -1,15 +1,23 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coqPackages.json: 0.1.3 -> 0.2.0
-Date: Tue, 15 Oct 2024 05:24:28 +0000
-Message-ID: <348516.c2412925933@nixpkgs.nixlore.dev>
-In-Reply-To: <348516@nixpkgs.nixlore.dev>
-References: <348516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: fix libjansson and cursor issues
+Date: Tue, 15 Oct 2024 05:30:38 +0000
+Message-ID: <348533.r2368208727@nixpkgs.nixlore.dev>
+In-Reply-To: <348533@nixpkgs.nixlore.dev>
+References: <348533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348516#issuecomment-2412925933
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348533#pullrequestreview-2368208727
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl CI green, both here and on the toolbox: https://github.com/coq-community/coq-nix-toolbox/pull/272
+Approved.
+
+I can't verify this but this sounds sensible and diff LGTM.
+
+@Madouura do you still maintain this package? I haven't seen you in a while.
+
+If they haven't replied in a few days please ping me again.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

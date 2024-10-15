@@ -1,97 +1,42 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] amd-libflame: apply nixfmt
-Date: Tue, 15 Oct 2024 09:46:32 +0000
-Message-ID: <348746.patch.e18bc0152314@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] eask-cli: 0.10.0 -> 0.10.1
+Date: Tue, 15 Oct 2024 09:46:33 +0000
+Message-ID: <348746.patch.ba5af7c8326d@nixpkgs.nixlore.dev>
 In-Reply-To: <348746@nixpkgs.nixlore.dev>
 References: <348746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746/commits/e18bc015231421dcd3428e4ccd1059e561a83abe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746/commits/ba5af7c8326de24da8843e88c98382fcc83ae1ab
 X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/amd-libflame/default.nix     | 61 +++++++++++--------
- 1 file changed, 36 insertions(+), 25 deletions(-)
+ pkgs/by-name/ea/eask-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/amd-libflame/default.nix b/pkgs/development/libraries/science/math/amd-libflame/default.nix
-index 2a49dbe7c429..6022742e05fc 100644
---- a/pkgs/development/libraries/science/math/amd-libflame/default.nix
-+++ b/pkgs/development/libraries/science/math/amd-libflame/default.nix
-@@ -1,15 +1,16 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, cmake
--, gfortran
--, python3
--, amd-blis
--, aocl-utils
--
--, withOpenMP ? true
--, blas64 ? false
--, withAMDOpt ? true
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  gfortran,
-+  python3,
-+  amd-blis,
-+  aocl-utils,
-+
-+  withOpenMP ? true,
-+  blas64 ? false,
-+  withAMDOpt ? true,
- }:
+diff --git a/pkgs/by-name/ea/eask-cli/package.nix b/pkgs/by-name/ea/eask-cli/package.nix
+index 745830c0d5a9..d6f2567c007f 100644
+--- a/pkgs/by-name/ea/eask-cli/package.nix
++++ b/pkgs/by-name/ea/eask-cli/package.nix
+@@ -6,16 +6,16 @@
  
- stdenv.mkDerivation rec {
-@@ -30,22 +31,32 @@ stdenv.mkDerivation rec {
-     substituteInPlace CMakeLists.txt --replace '-mtune=native' ""
-   '';
+ buildNpmPackage rec {
+   pname = "eask-cli";
+-  version = "0.10.0";
++  version = "0.10.1";
  
--  passthru = { inherit blas64; };
-+  passthru = {
-+    inherit blas64;
-+  };
+   src = fetchFromGitHub {
+     owner = "emacs-eask";
+     repo = "cli";
+     rev = version;
+-    hash = "sha256-bTig1g9G/2NYlvlo6TBMIQjmCqaC8AOwvTiPDbLv//Q=";
++    hash = "sha256-FgmeAsqbnlw7yOMslAJnZWuG3nDDjcXlS2pI3X9x1PA=";
+   };
  
--  nativeBuildInputs = [ cmake gfortran python3 ];
-+  nativeBuildInputs = [
-+    cmake
-+    gfortran
-+    python3
-+  ];
+-  npmDepsHash = "sha256-JEk+dbLndXn8Bfz9HZWzY9Blk2ZyEf5AH6M4+X1uwaM=";
++  npmDepsHash = "sha256-IgL58W4j3xbtVpGz316DpnYPyZD5dmDvg7Z1Irr3jig=";
  
--  buildInputs = [ amd-blis aocl-utils ];
-+  buildInputs = [
-+    amd-blis
-+    aocl-utils
-+  ];
+   dontBuild = true;
  
--  cmakeFlags = [
--    "-DLIBAOCLUTILS_LIBRARY_PATH=${lib.getLib aocl-utils}/lib/libaoclutils${stdenv.hostPlatform.extensions.sharedLibrary}"
--    "-DLIBAOCLUTILS_INCLUDE_PATH=${lib.getDev aocl-utils}/include"
--    "-DENABLE_BUILTIN_LAPACK2FLAME=ON"
--    "-DENABLE_CBLAS_INTERFACES=ON"
--    "-DENABLE_EXT_LAPACK_INTERFACE=ON"
--  ]
--  ++ lib.optional (!withOpenMP) "-DENABLE_MULTITHREADING=OFF"
--  ++ lib.optional blas64 "-DENABLE_ILP64=ON"
--  ++ lib.optional withAMDOpt "-DENABLE_AMD_OPT=ON";
-+  cmakeFlags =
-+    [
-+      "-DLIBAOCLUTILS_LIBRARY_PATH=${lib.getLib aocl-utils}/lib/libaoclutils${stdenv.hostPlatform.extensions.sharedLibrary}"
-+      "-DLIBAOCLUTILS_INCLUDE_PATH=${lib.getDev aocl-utils}/include"
-+      "-DENABLE_BUILTIN_LAPACK2FLAME=ON"
-+      "-DENABLE_CBLAS_INTERFACES=ON"
-+      "-DENABLE_EXT_LAPACK_INTERFACE=ON"
-+    ]
-+    ++ lib.optional (!withOpenMP) "-DENABLE_MULTITHREADING=OFF"
-+    ++ lib.optional blas64 "-DENABLE_ILP64=ON"
-+    ++ lib.optional withAMDOpt "-DENABLE_AMD_OPT=ON";
- 
-   postInstall = ''
-     ln -s $out/lib/libflame.so $out/lib/liblapack.so.3

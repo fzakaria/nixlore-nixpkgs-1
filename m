@@ -1,24 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nicolas-guichard" <nicolas-guichard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.findimports: 2.5.0 -> 2.5.1
-Date: Tue, 15 Oct 2024 19:39:28 +0000
-Message-ID: <348865.c2414858446@nixpkgs.nixlore.dev>
-In-Reply-To: <348865@nixpkgs.nixlore.dev>
-References: <348865@nixpkgs.nixlore.dev>
+Subject: Re: `'targetPlatforms' missing` when `nixos-rebuild` with `nixpkgs` >= `nixos-unstable` in flake
+Date: Tue, 15 Oct 2024 19:40:35 +0000
+Message-ID: <348832.c2414860244@nixpkgs.nixlore.dev>
+In-Reply-To: <348832@nixpkgs.nixlore.dev>
+References: <348832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348865#issuecomment-2414858446
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348832#issuecomment-2414860244
+X-GitHub-Login: nicolas-guichard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 348865` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I'm also hitting this, using fenix with:
+```
+pkgs = nixpkgs.legacyPackages.${system}.extend fenix.overlays.default;
 
-  6 packages built:
+rustToolchain = pkgs.fenix.combine (with pkgs.fenix; [
+  stable.toolchain
+  targets.wasm32-unknown-unknown.stable.rust-std
+]);
 
-- circup
-- circup.dist
-- python311Packages.findimports
-- python311Packages.findimports.dist
-- python312Packages.findimports
-- python312Packages.findimports.dist
+buildRustPackage =
+  (pkgs.makeRustPlatform {
+    cargo = rustToolchain;
+    rustc = rustToolchain;
+  })
+  .buildRustPackage;
+```
+
+This broke as of https://github.com/NixOS/nixpkgs/commit/0852f8eb8481cfa310a131017a0e73f2333c8bba.

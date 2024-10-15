@@ -1,31 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiocache: 0.12.2 -> 0.12.3
-Date: Tue, 15 Oct 2024 19:38:52 +0000
-Message-ID: <344605.c2414857514@nixpkgs.nixlore.dev>
-In-Reply-To: <344605@nixpkgs.nixlore.dev>
-References: <344605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING: add section on getting your PR merged
+Date: Tue, 15 Oct 2024 19:42:38 +0000
+Message-ID: <345033.r2370402832@nixpkgs.nixlore.dev>
+In-Reply-To: <345033@nixpkgs.nixlore.dev>
+References: <345033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344605#issuecomment-2414857514
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345033#pullrequestreview-2370402832
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like that some tests are performance- or timing dependent. I can make another test fails locally.
+Approved.
 
-```bash
-[...]
-collected 804 items / 1 deselected / 803 selected                              
+This looks like a great resource to me. Very detailed instructions and explanations :D
 
-tests/acceptance/test_base.py .......................................... [  5%]
-................................................                         [ 11%]
-tests/acceptance/test_decorators.py .................................... [ 15%]
-.........                                                                [ 16%]
-tests/acceptance/test_factory.py .......                                 [ 17%]
-tests/acceptance/test_lock.py .......................................... [ 22%]
-......F......                                                            [ 24%]
-tests/acceptance/test_plugins.py .............                           [ 26%]
-```
-
-All tests are passing on Hydra.
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

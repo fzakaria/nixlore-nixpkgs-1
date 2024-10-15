@@ -1,27 +1,29 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpt4all: 3.3.0 -> 3.4.2
-Date: Tue, 15 Oct 2024 20:09:24 +0000
-Message-ID: <346185.c2414910348@nixpkgs.nixlore.dev>
-In-Reply-To: <346185@nixpkgs.nixlore.dev>
-References: <346185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [Backport release-24.05] percona: update packages, init 8.4
+Date: Tue, 15 Oct 2024 20:20:26 +0000
+Message-ID: <346437.rc1801861343@nixpkgs.nixlore.dev>
+In-Reply-To: <346437.rc1799541083@nixpkgs.nixlore.dev>
+References: <346437@nixpkgs.nixlore.dev> <346437.rc1799541083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346185#issuecomment-2414910348
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346437#discussion_r1801861343
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build currently broken due to qt6 changes. I believe it's caused by: #347268
+> diff --git a/pkgs/servers/sql/percona-server/8_0.nix b/pkgs/servers/sql/percona-server/8_0.nix
+> @@ -14,8 +49,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    cmake
+> +    pkg-config
+> +    makeWrapper
+> +    # required for scripts/CMakeLists.txt
+> +    coreutils
+> +    gnugrep
+> +    procps
+> +  ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ rpcsvc-proto ];
 
-```sh
-/build/source/gpt4all-chat/src/server.cpp:460:20: error: no member named 'listen' in 'QHttpServer'
-  460 |     if (!m_server->listen(QHostAddress::LocalHost, MySettings::globalInstance()->networkPort())) {
-      |          ~~~~~~~~~~^
-/build/source/gpt4all-chat/src/server.cpp:603:15: error: no member named 'afterRequest' in 'QHttpServer'
-  603 |     m_server->afterRequest([] (QHttpServerResponse &&resp) {
-      |     ~~~~~~~~~~^
-/build/source/gpt4all-chat/src/server.cpp:604:14: error: no member named 'addHeader' in 'QHttpServerResponse'
-  604 |         resp.addHeader("Access-Control-Allow-Origin", "*");
-      |         ~~~~ ^
-```
+That's fine, my backport is not holding what it claims to be by mixing in additional changes.
+
+I probably should've avoided the nixfmt, it does not pair too well with other unbackported commits and some further treewide changes. But I am confident that this time I caught them all.

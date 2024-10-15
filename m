@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaru-theme: 24.04.3 -> 24.10.4
-Date: Tue, 15 Oct 2024 05:51:19 +0000
-Message-ID: <348692.patch.8aab227a0f76@nixpkgs.nixlore.dev>
-In-Reply-To: <348692@nixpkgs.nixlore.dev>
-References: <348692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-10-12
+Date: Tue, 15 Oct 2024 05:56:56 +0000
+Message-ID: <348591.c2412959409@nixpkgs.nixlore.dev>
+In-Reply-To: <348591@nixpkgs.nixlore.dev>
+References: <348591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348692/commits/8aab227a0f76a38abe0e1f08dd23c5273f107867
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348591#issuecomment-2412959409
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yaru-theme/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'm not sure if non-committers are able to do this but if you go into a check there's a button to re-run the checks which I've just clicked.
+> 
+> This has nothing to do with the other PR, it's just GH actions being GH actions.
 
-diff --git a/pkgs/by-name/ya/yaru-theme/package.nix b/pkgs/by-name/ya/yaru-theme/package.nix
-index d4b074cf3301..9a059aa9dcc1 100644
---- a/pkgs/by-name/ya/yaru-theme/package.nix
-+++ b/pkgs/by-name/ya/yaru-theme/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yaru";
--  version = "24.04.3";
-+  version = "24.10.4";
- 
-   src = fetchFromGitHub {
-     owner = "ubuntu";
-     repo = "yaru";
-     rev = version;
--    hash = "sha256-Z0qW3hW5Sije5Hn6OB9f5M6xnmMmRnP76p0kjiQZznw=";
-+    hash = "sha256-ioBni/prc2HzrXd6zBgZQQsfQDWxlfWOphtY0o/8uM0=";
-   };
- 
-   nativeBuildInputs = [ meson sassc pkg-config glib ninja python3 ];
+No, that button was not available for me (just the crate badge thing). I thought maybe there is a bot command or so that could re-trigger :) thx for help&merge

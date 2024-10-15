@@ -1,17 +1,15 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alvr: build from source
-Date: Mon, 14 Oct 2024 12:25:27 +0000
-Message-ID: <308097.c2411084515@nixpkgs.nixlore.dev>
+Date: Tue, 15 Oct 2024 00:42:20 +0000
+Message-ID: <308097.c2412595104@nixpkgs.nixlore.dev>
 In-Reply-To: <308097@nixpkgs.nixlore.dev>
 References: <308097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2411084515
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2412595104
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, we’ve mentioned that hardware encoding is broken on NVidia and that we couldn’t figure a fix out. You can use software encoding instead.
-
-It works fine for me, tho I do have an overpowered cpu, maybe try increasing the encoding threads count if it’s too slow for you.
+like ive pointed out in my comments earlier, the alvr appimage works with hardware encoding and i provided a package example for it, im not too familiar with working out dependencies and the like but i think it would be worth someone looking through it and comparing it to the from source to find out what we are missing.

@@ -1,15 +1,21 @@
-From: "workflow" <workflow@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] AMD GPUs and NixOS - 'Cannot find target for triple amdgcn-- Unable to find target for this triple (no targets are registered)'.
-Date: Tue, 15 Oct 2024 21:25:17 +0000
-Message-ID: <343806.c2415195481@nixpkgs.nixlore.dev>
-In-Reply-To: <343806@nixpkgs.nixlore.dev>
-References: <343806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] podman-desktop: 0.12.0 -> 1.13.2
+Date: Tue, 15 Oct 2024 23:41:33 +0000
+Message-ID: <343648.c2415349399@nixpkgs.nixlore.dev>
+In-Reply-To: <343648@nixpkgs.nixlore.dev>
+References: <343648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343806#issuecomment-2415195481
-X-GitHub-Login: workflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343648#issuecomment-2415349399
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same for `unstable.brave` to make it searchable, syncing the mesa versions worked!
+It's currently failing locally with
+
+```
+cp: cannot stat '/nix/store/8kfqm2hacl3s6zydjayw3lhk6p9gcx7v-electron-unwrapped-32.1.2/libexec/electron/Electron.app': No such file or directory
+```
+
+ I will need to attend to this, though I still don't understand why DNS fails in ofborg. When I have a linux fix, we'll see if ofborg is any happier then.

@@ -1,12 +1,12 @@
 From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/49] sshd: Disallow setting system clock
-Date: Tue, 15 Oct 2024 06:53:02 +0000
-Message-ID: <348701.patch.65620bfb1af3@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/49] sshd: Disallow vhangup(2) and various privileged ioctl(2) operations on VTs
+Date: Tue, 15 Oct 2024 06:53:03 +0000
+Message-ID: <348701.patch.9d3de018ebf3@nixpkgs.nixlore.dev>
 In-Reply-To: <348701@nixpkgs.nixlore.dev>
 References: <348701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348701/commits/65620bfb1af376afdf8bd80339a9f2dd8aea42a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348701/commits/9d3de018ebf3d84ca7dc58d908e68d17d6c6e52e
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,14 +20,14 @@ See `man 7 capabilities` for details.
  1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index 05527e0c669a..a513d6faca60 100644
+index a513d6faca60..cc67a150eed6 100644
 --- a/nixos/modules/services/networking/ssh/sshd.nix
 +++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -887,6 +887,7 @@ in
-                 "~CAP_SYS_PTRACE"
+@@ -888,6 +888,7 @@ in
                  "~CAP_SYS_RAWIO"
                  "~CAP_SYS_RESOURCE"
-+                "~CAP_SYS_TIME"
+                 "~CAP_SYS_TIME"
++                "~CAP_SYS_TTY_CONFIG"
                ];
                ExecStart =
                  (lib.optionalString cfg.startWhenNeeded "-")

@@ -1,44 +1,44 @@
-From: "Tomodachi94" <tomodachi94@protonmail.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] doc/hooks/desktop-file-utils: document hook
-Date: Tue, 15 Oct 2024 07:19:47 +0000
-Message-ID: <348710.patch.e82dc77a6a3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] unison-ucm: 0.5.26 -> 0.5.27
+Date: Tue, 15 Oct 2024 07:19:48 +0000
+Message-ID: <348710.patch.f6d4ec34d80b@nixpkgs.nixlore.dev>
 In-Reply-To: <348710@nixpkgs.nixlore.dev>
 References: <348710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348710/commits/e82dc77a6a3d4605226d0119c197430f489b64ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348710/commits/f6d4ec34d80b4067cee6046ebdf70e193a351714
 X-GitHub-Login: goffrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9baf2743ad56503631b11d0a1e4adfae4f44a159)
+(cherry picked from commit f5f81deeaf85a626e4265793a96b9440a9bcf846)
 ---
- doc/hooks/desktop-file-utils.section.md | 5 +++++
- doc/hooks/index.md                      | 1 +
- 2 files changed, 6 insertions(+)
- create mode 100644 doc/hooks/desktop-file-utils.section.md
+ pkgs/development/compilers/unison/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/doc/hooks/desktop-file-utils.section.md b/doc/hooks/desktop-file-utils.section.md
-new file mode 100644
-index 000000000000..41cc3cad0d0c
---- /dev/null
-+++ b/doc/hooks/desktop-file-utils.section.md
-@@ -0,0 +1,5 @@
-+# desktop-file-utils {#desktop-file-utils}
-+
-+This setup hook removes the MIME cache (located at `$out/share/applications/mimeinfo.cache`) in the `preFixupPhase`.
-+
-+This hook is necessary because `mimeinfo.cache` can be created when a package uses `desktop-file-utils`, resulting in collisions if multiple packages are installed that contain this file (as in [#48295](https://github.com/NixOS/nixpkgs/issues/48295)).
-diff --git a/doc/hooks/index.md b/doc/hooks/index.md
-index 1534ef85ccb9..bf9965bd681f 100644
---- a/doc/hooks/index.md
-+++ b/doc/hooks/index.md
-@@ -11,6 +11,7 @@ autopatchelf.section.md
- bmake.section.md
- breakpoint.section.md
- cmake.section.md
-+desktop-file-utils.section.md
- gdk-pixbuf.section.md
- ghc.section.md
- gnome.section.md
+diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+index 2dd2b7a15897..d3370a6a1890 100644
+--- a/pkgs/development/compilers/unison/default.nix
++++ b/pkgs/development/compilers/unison/default.nix
+@@ -13,17 +13,17 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unison-code-manager";
+-  version = "0.5.26";
++  version = "0.5.27";
+ 
+   src = if stdenv.isDarwin then
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-macos.tar.gz";
+-      hash = "sha256-RF2Q5sCxT9F3IGM/8UP6bEe9sOjtpMVYHREuAPOzh8g=";
++      hash = "sha256-bmEmox+CfkGZP9GCfwDyspTult0WV+6jfQzehT33p8U=";
+     }
+   else
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-linux.tar.gz";
+-      hash = "sha256-t0rc1f4PfjHRu/tzoW8sJ/6R0KBbYQPiWHqsIaqc+SY=";
++      hash = "sha256-js7MgzJQShy6z1QNsIRwjtZfrNOGwUA001SWlKWgMoA=";
+     };
+ 
+   # The tarball is just the prebuilt binary, in the archive root.

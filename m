@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lug-helper: 2.18 -> 3.0.1
-Date: Tue, 15 Oct 2024 15:12:38 +0000
-Message-ID: <348191.c2414235802@nixpkgs.nixlore.dev>
-In-Reply-To: <348191@nixpkgs.nixlore.dev>
-References: <348191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayland-protocols: 1.37 -> 1.38
+Date: Tue, 15 Oct 2024 16:09:49 +0000
+Message-ID: <348117.c2414445994@nixpkgs.nixlore.dev>
+In-Reply-To: <348117@nixpkgs.nixlore.dev>
+References: <348117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348191#issuecomment-2414235802
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348117#issuecomment-2414445994
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4682
+I don't have the capacity for a refactor right now, but I'm going to merge this anyway, because I don't want it to miss the cycle.

@@ -1,17 +1,91 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaPackages.lz-n: 2.8.0 -> 2.8.1
-Date: Tue, 15 Oct 2024 15:10:25 +0000
-Message-ID: <348801.r2369696277@nixpkgs.nixlore.dev>
+Date: Tue, 15 Oct 2024 15:11:19 +0000
+Message-ID: <348801.c2414228428@nixpkgs.nixlore.dev>
 In-Reply-To: <348801@nixpkgs.nixlore.dev>
 References: <348801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348801#pullrequestreview-2369696277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348801#issuecomment-2414228428
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 348801`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- lua51Packages.lz-n
+- lua51Packages.lzn-auto-require
+- lua52Packages.lz-n
+- lua52Packages.lzn-auto-require
+- lua53Packages.lz-n
+- lua53Packages.lzn-auto-require
+- lua54Packages.lz-n
+- lua54Packages.lzn-auto-require
+- luajitPackages.lz-n
+- luajitPackages.lzn-auto-require
+- vimPlugins.lz-n
+- vimPlugins.lzn-auto-require
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- lua51Packages.lz-n
+- lua51Packages.lzn-auto-require
+- lua52Packages.lz-n
+- lua52Packages.lzn-auto-require
+- lua53Packages.lz-n
+- lua53Packages.lzn-auto-require
+- lua54Packages.lz-n
+- lua54Packages.lzn-auto-require
+- luajitPackages.lz-n
+- luajitPackages.lzn-auto-require
+- vimPlugins.lz-n
+- vimPlugins.lzn-auto-require
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- lua51Packages.lz-n
+- lua51Packages.lzn-auto-require
+- lua52Packages.lz-n
+- lua52Packages.lzn-auto-require
+- lua53Packages.lz-n
+- lua53Packages.lzn-auto-require
+- lua54Packages.lz-n
+- lua54Packages.lzn-auto-require
+- luajitPackages.lz-n
+- luajitPackages.lzn-auto-require
+- vimPlugins.lz-n
+- vimPlugins.lzn-auto-require
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- lua51Packages.lz-n
+- lua51Packages.lzn-auto-require
+- lua52Packages.lz-n
+- lua52Packages.lzn-auto-require
+- lua53Packages.lz-n
+- lua53Packages.lzn-auto-require
+- lua54Packages.lz-n
+- lua54Packages.lzn-auto-require
+- luajitPackages.lz-n
+- luajitPackages.lzn-auto-require
+- vimPlugins.lz-n
+- vimPlugins.lzn-auto-require

@@ -1,163 +1,111 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Tomo" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python312Packages.onnx: 1.16.2 -> 1.17.0
-Date: Tue, 15 Oct 2024 09:47:00 +0000
-Message-ID: <348746.patch.95f4575b6e4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] {nodePackages,vimPlugins}.coc-python: drop
+Date: Tue, 15 Oct 2024 09:47:01 +0000
+Message-ID: <348746.patch.af48c376b22f@nixpkgs.nixlore.dev>
 In-Reply-To: <348746@nixpkgs.nixlore.dev>
 References: <348746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746/commits/95f4575b6e4bfa4dceb30e1d8188f1ec6c68c535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746/commits/af48c376b22fe80a2796a41a62a7c994fb9cae9a
 X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/onnx/onnx/compare/refs/tags/v1.16.2...v1.17.0
+See notice in the README:
+https://github.com/neoclide/coc-python
 
-Changelog: https://github.com/onnx/onnx/releases/tag/v1.17.0
+> WARNING: it's recommended to use coc-pyright if
+> you're using python3 or use coc-jedi if you're using jedi,
+> the code of coc-python is too hard to maintain!
+
+If that isn't convincing, the repo was archived on 2020-12-24.
+
+Part of #229475
 ---
- .../python-modules/onnx/default.nix           | 69 +++++++------------
- pkgs/top-level/python-packages.nix            |  4 +-
- 2 files changed, 26 insertions(+), 47 deletions(-)
+ .../manual/release-notes/rl-2411.section.md    |  3 +++
+ .../editors/vim/plugins/overrides.nix          |  1 -
+ pkgs/development/node-packages/aliases.nix     |  1 +
+ .../node-packages/node-packages.json           |  1 -
+ .../node-packages/node-packages.nix            | 18 ------------------
+ 5 files changed, 4 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
-index f4d91fe0ce62..ce9d31be5aa0 100644
---- a/pkgs/development/python-modules/onnx/default.nix
-+++ b/pkgs/development/python-modules/onnx/default.nix
-@@ -1,24 +1,30 @@
- {
-   lib,
--  stdenv,
-   buildPythonPackage,
--  cmake,
-   fetchFromGitHub,
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 0d1d4059fa88..3815475f9f70 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -336,6 +336,9 @@
+    Most prominently access to the webinterface and API are now protected by authentication. Retrieve the auto-created
+    admin account from the `frigate.service` journal after upgrading.
+ 
++- `nodePackages.coc-python` was dropped, as [its upstream is unmaintained](https://github.com/neoclide/coc-python). The associated `vimPlugins.coc-python` was also dropped.
++  The upstream project recommends using `coc-pyright` or `coc-jedi` as replacements.
 +
-+  # build-system
-+  cmake,
-+  pybind11,
-+  setuptools,
-+
-+  # nativeBuildInputs
-+  protobuf-core,
-+
-+  # buildInputs
-+  abseil-cpp,
-+  protobuf,
-   gtest,
--  nbval,
-+
-+  # dependencies
-   numpy,
-+
-+  google-re2,
-+  nbval,
-   parameterized,
--  protobuf_21,
--  pybind11,
-+  pillow,
-   pytestCheckHook,
--  pythonOlder,
-   tabulate,
--  typing-extensions,
--  abseil-cpp,
--  google-re2,
--  pillow,
--  protobuf,
--  setuptools,
- }:
- 
- let
-@@ -29,8 +35,6 @@ buildPythonPackage rec {
-   version = "1.17.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "onnx";
-     repo = "onnx";
-@@ -45,12 +49,11 @@ buildPythonPackage rec {
-   ];
- 
-   nativeBuildInputs = [
--    protobuf_21 # for protoc
-+    protobuf-core # `protoc` required
-   ];
- 
-   buildInputs = [
-     abseil-cpp
--    protobuf_21
-     gtestStatic
-     pybind11
-   ];
-@@ -58,7 +61,6 @@ buildPythonPackage rec {
-   dependencies = [
-     protobuf
-     numpy
--    typing-extensions
-   ];
- 
-   nativeCheckInputs = [
-@@ -109,31 +111,6 @@ buildPythonPackage rec {
-     "examples"
-   ];
- 
--  disabledTests =
--    [
--      # attempts to fetch data from web
--      "test_bvlc_alexnet_cpu"
--      "test_densenet121_cpu"
--      "test_inception_v1_cpu"
--      "test_inception_v2_cpu"
--      "test_resnet50_cpu"
--      "test_shufflenet_cpu"
--      "test_squeezenet_cpu"
--      "test_vgg19_cpu"
--      "test_zfnet512_cpu"
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isAarch64 [
--      # AssertionError: Output 0 of test 0 in folder
--      "test__pytorch_converted_Conv2d_depthwise_padded"
--      "test__pytorch_converted_Conv2d_dilated"
--      "test_dft"
--      "test_dft_axis"
--      # AssertionError: Mismatch in test 'test_Conv2d_depthwise_padded'
--      "test_xor_bcast4v4d"
--      # AssertionError: assert 1 == 0
--      "test_ops_tested"
--    ];
--
-   __darwinAllowLocalNetworking = true;
- 
-   postCheck = ''
-@@ -143,11 +120,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "onnx" ];
- 
--  meta = with lib; {
--    changelog = "https://github.com/onnx/onnx/releases/tag/${lib.removePrefix "refs/tags/" src.rev}";
-+  meta = {
-     description = "Open Neural Network Exchange";
-     homepage = "https://onnx.ai";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ acairncross ];
-+    changelog = "https://github.com/onnx/onnx/releases/tag/${lib.removePrefix "refs/tags/" src.rev}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ acairncross ];
+ - `services.forgejo.mailerPasswordFile` has been deprecated by the drop-in replacement `services.forgejo.secrets.mailer.PASSWD`,
+   which is part of the new free-form `services.forgejo.secrets` option.
+   `services.forgejo.secrets` is a small wrapper over systemd's `LoadCredential=`. It has the same structure (sections/keys) as
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 1d5a0e7cd365..c4ed286b997a 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -2729,7 +2729,6 @@ in
+       "coc-metals"
+       "coc-pairs"
+       "coc-prettier"
+-      "coc-python"
+       "coc-r-lsp"
+       "coc-rls"
+       "coc-rust-analyzer"
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+index b81b0d60678a..4e315d23ef5b 100644
+--- a/pkgs/development/node-packages/aliases.nix
++++ b/pkgs/development/node-packages/aliases.nix
+@@ -74,6 +74,7 @@ mapAliases {
+   inherit (pkgs) coc-diagnostic; # added 2024-06-29
+   coc-imselect = throw "coc-imselect was removed because it was broken"; # added 2023-08-21
+   inherit (pkgs) coc-pyright; # added 2024-07-14
++  coc-python = throw "coc-python was removed because it was abandoned upstream on 2020-12-24. Upstream now recommends using coc-pyright or coc-jedi instead."; # added 2024-10-15
+   coinmon = throw "coinmon was removed since it was abandoned upstream"; # added 2024-03-19
+   coffee-script = pkgs.coffeescript; # added 2023-08-18
+   inherit (pkgs) concurrently; # added 2024-08-05
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+index ba88f38d9fcf..9c50df42a0d2 100644
+--- a/pkgs/development/node-packages/node-packages.json
++++ b/pkgs/development/node-packages/node-packages.json
+@@ -47,7 +47,6 @@
+ , "coc-metals"
+ , "coc-pairs"
+ , "coc-prettier"
+-, "coc-python"
+ , "coc-r-lsp"
+ , "coc-rls"
+ , "coc-rust-analyzer"
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index 5183a1811ca7..ef6e6f2e90e9 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -61238,24 +61238,6 @@ in
+     bypassCache = true;
+     reconstructLock = true;
    };
- }
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1df20a0804e3..ce87fefb406b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9282,7 +9282,9 @@ self: super: with self; {
- 
-   onlykey-solo-python = callPackage ../development/python-modules/onlykey-solo-python { };
- 
--  onnx = callPackage ../development/python-modules/onnx { };
-+  onnx = callPackage ../development/python-modules/onnx {
-+    protobuf-core = pkgs.protobuf;
-+  };
- 
-   onnxconverter-common = callPackage ../development/python-modules/onnxconverter-common {
-     inherit (pkgs) protobuf;
+-  coc-python = nodeEnv.buildNodePackage {
+-    name = "coc-python";
+-    packageName = "coc-python";
+-    version = "1.2.13";
+-    src = fetchurl {
+-      url = "https://registry.npmjs.org/coc-python/-/coc-python-1.2.13.tgz";
+-      sha512 = "thsXkbwwJMpiGa/1GiPvFnbWtC5K8QcZvcUtoc4lU8Hf38LbywK5qRp6M7tOAabJOq5dYcIYYbPZWzGwhoZEiw==";
+-    };
+-    buildInputs = globalBuildInputs;
+-    meta = {
+-      description = "Python extension for coc.nvim, forked from vscode-python.";
+-      homepage = "https://github.com/neoclide/coc-python#readme";
+-      license = "MIT";
+-    };
+-    production = true;
+-    bypassCache = true;
+-    reconstructLock = true;
+-  };
+   coc-r-lsp = nodeEnv.buildNodePackage {
+     name = "coc-r-lsp";
+     packageName = "coc-r-lsp";

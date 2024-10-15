@@ -1,21 +1,55 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] podman-desktop: 0.12.0 -> 1.13.2
-Date: Tue, 15 Oct 2024 23:41:33 +0000
-Message-ID: <343648.c2415349399@nixpkgs.nixlore.dev>
-In-Reply-To: <343648@nixpkgs.nixlore.dev>
-References: <343648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emscripten: 3.1.64 -> 3.1.73
+Date: Tue, 15 Oct 2024 23:53:41 +0000
+Message-ID: <343743.c2415359873@nixpkgs.nixlore.dev>
+In-Reply-To: <343743@nixpkgs.nixlore.dev>
+References: <343743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343648#issuecomment-2415349399
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343743#issuecomment-2415359873
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's currently failing locally with
+Ooh actually I ran it again and no problems this time. Seems to have been a one-off thing.
 
-```
-cp: cannot stat '/nix/store/8kfqm2hacl3s6zydjayw3lhk6p9gcx7v-electron-unwrapped-32.1.2/libexec/electron/Electron.app': No such file or directory
-```
+## `nixpkgs-review` result
 
- I will need to attend to this, though I still don't understand why DNS fails in ofborg. When I have a linux fix, we'll see if ofborg is any happier then.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 343743`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- faust2alqt
+- faust2alsa
+- faust2jack
+- faust2jaqt
+- faust2sc
+
+  :white_check_mark: 20 packages built:
+
+- binaryen
+- emscripten
+- faust (faust2)
+- faust2csound
+- faust2firefox
+- faust2jackrust
+- faust2ladspa
+- faust2lv2
+- pagefind
+- python311Packages.rerun-sdk
+- python311Packages.rerun-sdk.dist
+- pyt
+- python312Packages.rerun-sdk.dist
+- rerun
+- teleport (teleport_16)
+- teleport.client (teleport_16.client)
+- teleport_15
+- teleport_15.client
+- tinygo
+- vlang

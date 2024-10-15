@@ -1,15 +1,17 @@
-From: "teknolog1k" <teknolog1k@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.remote-sshfs-nvim: init at 2024-08-29
-Date: Tue, 15 Oct 2024 18:01:28 +0000
-Message-ID: <348018.c2414675351@nixpkgs.nixlore.dev>
-In-Reply-To: <348018@nixpkgs.nixlore.dev>
-References: <348018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zapret: init
+Date: Tue, 15 Oct 2024 18:07:32 +0000
+Message-ID: <347805.r2370196402@nixpkgs.nixlore.dev>
+In-Reply-To: <347805@nixpkgs.nixlore.dev>
+References: <347805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348018#issuecomment-2414675351
-X-GitHub-Login: teknolog1k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347805#pullrequestreview-2370196402
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran the update script, but now it says that there are merge conflicts with the PR. Did I do something wrong?
+Approved.
+
+Reviewed-by: kanashimia <kanashimia@users.noreply.github.com>

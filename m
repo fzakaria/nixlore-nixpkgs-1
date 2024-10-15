@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/networking: test nameservers via DHCP
-Date: Tue, 15 Oct 2024 13:44:48 +0000
-Message-ID: <348747.merged.1728999888@nixpkgs.nixlore.dev>
-In-Reply-To: <348747@nixpkgs.nixlore.dev>
-References: <348747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] setconf: migrate to by-name
+Date: Tue, 15 Oct 2024 13:51:04 +0000
+Message-ID: <348648.r2369424809@nixpkgs.nixlore.dev>
+In-Reply-To: <348648@nixpkgs.nixlore.dev>
+References: <348648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348747
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348648#pullrequestreview-2369424809
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1063a12f6075c141fbbfbc64ac5df586c592a685.
+Approved.
+
+not merging because I am tempted to squash all but unsure if that's what you want ;)
+
+Reviewed-by: teto <teto@users.noreply.github.com>

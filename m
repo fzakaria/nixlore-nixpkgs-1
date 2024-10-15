@@ -1,312 +1,67 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fwupd: format
-Date: Tue, 15 Oct 2024 12:18:17 +0000
-Message-ID: <348780.patch.025a3648172f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fwupd: 1.9.25 -> 1.9.26
+Date: Tue, 15 Oct 2024 12:18:18 +0000
+Message-ID: <348780.patch.7f628d93dbdc@nixpkgs.nixlore.dev>
 In-Reply-To: <348780@nixpkgs.nixlore.dev>
 References: <348780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348780/commits/025a3648172f6a774f9795185a4f0e53040b19dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348780/commits/7f628d93dbdcb91b89f78d35ce0fc0593d0c3e3a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/fwupd/fwupd/compare/1.9.25...1.9.26
+
+Changelog: https://github.com/fwupd/fwupd/releases/tag/1.9.26
 ---
- pkgs/by-name/fw/fwupd/package.nix | 251 ++++++++++++++++--------------
- 1 file changed, 134 insertions(+), 117 deletions(-)
+ pkgs/by-name/fw/fwupd/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/fw/fwupd/package.nix b/pkgs/by-name/fw/fwupd/package.nix
-index 523253607e85..78f66d1ec540 100644
+index 78f66d1ec540..5494883d7770 100644
 --- a/pkgs/by-name/fw/fwupd/package.nix
 +++ b/pkgs/by-name/fw/fwupd/package.nix
-@@ -1,65 +1,68 @@
- # Updating? Keep $out/etc synchronized with passthru keys
+@@ -50,6 +50,7 @@
+   libmbim,
+   libcbor,
+   xz,
++  versionCheckHook,
+   nix-update-script,
+   enableFlashrom ? false,
+   enablePassim ? false,
+@@ -123,7 +124,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fwupd";
+-  version = "1.9.25";
++  version = "1.9.26";
  
--{ stdenv
--, lib
--, fetchFromGitHub
--, gi-docgen
--, pkg-config
--, gobject-introspection
--, gettext
--, libgudev
--, libdrm
--, polkit
--, libxmlb
--, gusb
--, sqlite
--, libarchive
--, libredirect
--, curl
--, libjcat
--, elfutils
--, valgrind
--, meson
--, libuuid
--, ninja
--, gnutls
--, protobufc
--, python3
--, wrapGAppsNoGuiHook
--, ensureNewerSourcesForZipFilesHook
--, json-glib
--, bash-completion
--, shared-mime-info
--, umockdev
--, vala
--, makeFontsConf
--, freefont_ttf
--, pango
--, tpm2-tss
--, bubblewrap
--, efibootmgr
--, flashrom
--, tpm2-tools
--, fwupd-efi
--, nixosTests
--, runCommand
--, unstableGitUpdater
--, modemmanager
--, libqmi
--, libmbim
--, libcbor
--, xz
--, nix-update-script
--, enableFlashrom ? false
--, enablePassim ? false
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  gi-docgen,
-+  pkg-config,
-+  gobject-introspection,
-+  gettext,
-+  libgudev,
-+  libdrm,
-+  polkit,
-+  libxmlb,
-+  gusb,
-+  sqlite,
-+  libarchive,
-+  libredirect,
-+  curl,
-+  libjcat,
-+  elfutils,
-+  valgrind,
-+  meson,
-+  libuuid,
-+  ninja,
-+  gnutls,
-+  protobufc,
-+  python3,
-+  wrapGAppsNoGuiHook,
-+  ensureNewerSourcesForZipFilesHook,
-+  json-glib,
-+  bash-completion,
-+  shared-mime-info,
-+  umockdev,
-+  vala,
-+  makeFontsConf,
-+  freefont_ttf,
-+  pango,
-+  tpm2-tss,
-+  bubblewrap,
-+  efibootmgr,
-+  flashrom,
-+  tpm2-tools,
-+  fwupd-efi,
-+  nixosTests,
-+  runCommand,
-+  unstableGitUpdater,
-+  modemmanager,
-+  libqmi,
-+  libmbim,
-+  libcbor,
-+  xz,
-+  nix-update-script,
-+  enableFlashrom ? false,
-+  enablePassim ? false,
- }:
- 
- let
--  python = python3.withPackages (p: with p; [
--    jinja2
--    pygobject3
--    setuptools
--  ]);
-+  python = python3.withPackages (
-+    p: with p; [
-+      jinja2
-+      pygobject3
-+      setuptools
-+    ]
-+  );
- 
-   isx86 = stdenv.hostPlatform.isx86;
- 
-@@ -78,11 +81,9 @@ let
-   haveFlashrom = isx86 && enableFlashrom;
- 
-   runPythonCommand =
--    name:
--    buildCommandPython:
-+    name: buildCommandPython:
- 
--    runCommand
--      name
-+    runCommand name
-       {
-         nativeBuildInputs = [ python3 ];
-         inherit buildCommandPython;
-@@ -108,7 +109,8 @@ let
-         };
-       };
-     in
--    src // {
-+    src
-+    // {
-       meta = src.meta // {
-         # For update script
-         position =
-@@ -126,7 +128,14 @@ stdenv.mkDerivation (finalAttrs: {
    # libfwupd goes to lib
    # daemon, plug-ins and libfwupdplugin go to out
-   # CLI programs go to out
--  outputs = [ "out" "lib" "dev" "devdoc" "man" "installedTests" ];
-+  outputs = [
-+    "out"
-+    "lib"
-+    "dev"
-+    "devdoc"
-+    "man"
-+    "installedTests"
-+  ];
- 
+@@ -140,8 +141,8 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "fwupd";
-@@ -173,61 +182,69 @@ stdenv.mkDerivation (finalAttrs: {
-     vala
-   ];
+     repo = "fwupd";
+-    rev = finalAttrs.version;
+-    hash = "sha256-Yfj2Usto4BSnnBSvffdF02UeK4Ys8ZKzEsxrd2/XZe8=";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-OjVmJ86gqjKRubkhFjSK9mP5VR1XrMlpG7YEbzzHYAI=";
+   };
  
--  buildInputs = [
--    polkit
--    libxmlb
--    gusb
--    sqlite
--    libarchive
--    libdrm
--    curl
--    elfutils
--    libgudev
--    libjcat
--    libuuid
--    json-glib
--    umockdev
--    bash-completion
--    pango
--    tpm2-tss
--    fwupd-efi
--    protobufc
--    modemmanager
--    libmbim
--    libcbor
--    libqmi
--    xz # for liblzma
--  ] ++ lib.optionals haveFlashrom [
--    flashrom
--  ];
-+  buildInputs =
-+    [
-+      polkit
-+      libxmlb
-+      gusb
-+      sqlite
-+      libarchive
-+      libdrm
-+      curl
-+      elfutils
-+      libgudev
-+      libjcat
-+      libuuid
-+      json-glib
-+      umockdev
-+      bash-completion
-+      pango
-+      tpm2-tss
-+      fwupd-efi
-+      protobufc
-+      modemmanager
-+      libmbim
-+      libcbor
-+      libqmi
-+      xz # for liblzma
-+    ]
-+    ++ lib.optionals haveFlashrom [
-+      flashrom
-+    ];
+   patches = [
+@@ -342,6 +343,13 @@ stdenv.mkDerivation (finalAttrs: {
  
--  mesonFlags = [
--    "-Ddocs=enabled"
--    # We are building the official releases.
--    "-Dsupported_build=enabled"
--    "-Dlaunchd=disabled"
--    "-Dudevdir=lib/udev"
--    "-Dsystemd_root_prefix=${placeholder "out"}"
--    "-Dinstalled_test_prefix=${placeholder "installedTests"}"
--    "--localstatedir=/var"
--    "--sysconfdir=/etc"
--    "-Dsysconfdir_install=${placeholder "out"}/etc"
--    "-Defi_os_dir=nixos"
--    "-Dplugin_modem_manager=enabled"
--    "-Dvendor_metadata=true"
--    # We do not want to place the daemon into lib (cyclic reference)
--    "--libexecdir=${placeholder "out"}/libexec"
--  ] ++ lib.optionals (!enablePassim) [
--    "-Dpassim=disabled"
--  ] ++ lib.optionals (!haveDell) [
--    "-Dplugin_synaptics_mst=disabled"
--  ] ++ lib.optionals (!haveRedfish) [
--    "-Dplugin_redfish=disabled"
--  ] ++ lib.optionals (!haveFlashrom) [
--    "-Dplugin_flashrom=disabled"
--  ] ++ lib.optionals (!haveMSR) [
--    "-Dplugin_msr=disabled"
--  ];
-+  mesonFlags =
-+    [
-+      "-Ddocs=enabled"
-+      # We are building the official releases.
-+      "-Dsupported_build=enabled"
-+      "-Dlaunchd=disabled"
-+      "-Dudevdir=lib/udev"
-+      "-Dsystemd_root_prefix=${placeholder "out"}"
-+      "-Dinstalled_test_prefix=${placeholder "installedTests"}"
-+      "--localstatedir=/var"
-+      "--sysconfdir=/etc"
-+      "-Dsysconfdir_install=${placeholder "out"}/etc"
-+      "-Defi_os_dir=nixos"
-+      "-Dplugin_modem_manager=enabled"
-+      "-Dvendor_metadata=true"
-+      # We do not want to place the daemon into lib (cyclic reference)
-+      "--libexecdir=${placeholder "out"}/libexec"
-+    ]
-+    ++ lib.optionals (!enablePassim) [
-+      "-Dpassim=disabled"
-+    ]
-+    ++ lib.optionals (!haveDell) [
-+      "-Dplugin_synaptics_mst=disabled"
-+    ]
-+    ++ lib.optionals (!haveRedfish) [
-+      "-Dplugin_redfish=disabled"
-+    ]
-+    ++ lib.optionals (!haveFlashrom) [
-+      "-Dplugin_flashrom=disabled"
-+    ]
-+    ++ lib.optionals (!haveMSR) [
-+      "-Dplugin_msr=disabled"
-+    ];
+   separateDebugInfo = true;
  
-   # TODO: wrapGAppsHook3 wraps efi capsule even though it is not ELF
-   dontWrapGApps = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgram = "${placeholder "out"}/bin/fwupdtool";
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
++
+   passthru = {
+     updateScript = nix-update-script { };
+     filesInstalledToEtc = [

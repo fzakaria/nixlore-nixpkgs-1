@@ -1,15 +1,15 @@
 From: "goffrie" <goffrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] [24.05] Kernel updates for 2024-10-04 (#346481)
-Date: Tue, 15 Oct 2024 07:19:05 +0000
-Message-ID: <348710.patch.6e6b3dd395c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] [Backport release-24.05] wavebox: 10.128.7-2 -> 10.129.27-2 (#345738)
+Date: Tue, 15 Oct 2024 07:19:06 +0000
+Message-ID: <348710.patch.02e7a1369e60@nixpkgs.nixlore.dev>
 In-Reply-To: <348710@nixpkgs.nixlore.dev>
 References: <348710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348710/commits/6e6b3dd395c3b1eb9be9f2d096383a8d05add030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348710/commits/02e7a1369e6075db459788162cc388a43ebcda14
 X-GitHub-Login: goffrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6e6b3dd395c3b1eb9be9f2d096383a8d05add030 is a merge and has no patch of its own.]
+[nixlore: commit 02e7a1369e6075db459788162cc388a43ebcda14 is a merge and has no patch of its own.]

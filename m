@@ -1,47 +1,80 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "Philipp Middendorf" <philipp.middendorf@desy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crystfel: 0.11.0 -> 0.11.1
-Date: Tue, 15 Oct 2024 11:11:43 +0000
-Message-ID: <348763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crystfel: 0.11.0 -> 0.11.1
+Date: Tue, 15 Oct 2024 11:11:44 +0000
+Message-ID: <348763.patch.1747c62f4b3d@nixpkgs.nixlore.dev>
+In-Reply-To: <348763@nixpkgs.nixlore.dev>
+References: <348763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348763/commits/1747c62f4b3d164e8c2915a803ae39a91aea453f
 X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This is a regular update, making two of the patches unnecessary.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/physics/crystfel/default.nix      |  7 ++---
+ .../physics/crystfel/gui-path-issue.patch     | 27 -------------------
+ 2 files changed, 2 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/applications/science/physics/crystfel/gui-path-issue.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348763
-base-commit: 53ff033d1ee7008376cb4dd80eff9d592246987b
+diff --git a/pkgs/applications/science/physics/crystfel/default.nix b/pkgs/applications/science/physics/crystfel/default.nix
+index b6f8a0d6f13c..a8f2b65b669f 100644
+--- a/pkgs/applications/science/physics/crystfel/default.nix
++++ b/pkgs/applications/science/physics/crystfel/default.nix
+@@ -187,10 +187,10 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "crystfel";
+-  version = "0.11.0";
++  version = "0.11.1";
+   src = fetchurl {
+     url = "https://www.desy.de/~twhite/crystfel/crystfel-${version}.tar.gz";
+-    sha256 = "sha256-ogNHWYfbxRmB5TdK8K0JpcCnYOOyXapQGSPh8mfp+Tc=";
++    sha256 = "sha256-vZuN9dYnowySC/OX0EZB0mbhoBOyRiOWfX9d6sl1lKQ=";
+   };
+   nativeBuildInputs = [ meson pkg-config ninja flex bison doxygen opencl-headers makeWrapper ]
+     ++ lib.optionals withGui [ wrapGAppsHook3 ];
+@@ -220,9 +220,6 @@ stdenv.mkDerivation rec {
+     # on darwin at least, we need to link to a separate argp library;
+     # this patch adds a test for this and the necessary linker options
+     ./link-to-argp-standalone-if-needed.patch
+-    # hotfix for an issue that occurs (at least) on NixOS:
+-    # if the temporary path is too long, we get a segfault
+-    ./gui-path-issue.patch
+   ];
+ 
+   # CrystFEL calls mosflm by searching PATH for it. We could've create a wrapper script that sets the PATH, but
+diff --git a/pkgs/applications/science/physics/crystfel/gui-path-issue.patch b/pkgs/applications/science/physics/crystfel/gui-path-issue.patch
+deleted file mode 100644
+index 28cd0280e8f6..000000000000
+--- a/pkgs/applications/science/physics/crystfel/gui-path-issue.patch
++++ /dev/null
+@@ -1,27 +0,0 @@
+-diff --git a/src/gui_index.c b/src/gui_index.c
+-index 2cc8e8db..13be77d5 100644
+---- a/src/gui_index.c
+-+++ b/src/gui_index.c
+-@@ -540,6 +540,7 @@ static void delete_gui_tempdir(char *tmpdir)
+- {
+- 	char *path;
+- 	int i;
+-+	size_t pathlen;
+- 
+- 	/* List of files which it's safe to delete */
+- 	char *files[] = {"gmon.out", "mosflm.lp", "SUMMARY", "XDS.INP",
+-@@ -552,11 +553,12 @@ static void delete_gui_tempdir(char *tmpdir)
+- 
+- 	if ( tmpdir == NULL ) return;
+- 
+--	path = calloc(strlen(tmpdir)+64, 1);
+-+	pathlen = strlen(tmpdir)+64;
+-+	path = calloc(pathlen, 1);
+- 	if ( path == NULL ) return;
+- 
+- 	for ( i=0; i<n_files; i++ ) {
+--		snprintf(path, 127, "%s/%s", tmpdir, files[i]);
+-+		snprintf(path, pathlen, "%s/%s", tmpdir, files[i]);
+- 		unlink(path);
+- 	}
+- 

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "voronind-com" <voronind-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight-qt: 6.0.1 -> 6.1.0
-Date: Tue, 15 Oct 2024 13:58:40 +0000
-Message-ID: <343717.c2414001702@nixpkgs.nixlore.dev>
-In-Reply-To: <343717@nixpkgs.nixlore.dev>
-References: <343717@nixpkgs.nixlore.dev>
+Subject: Re: should `system.autoUpgrade` still exist?
+Date: Tue, 15 Oct 2024 15:12:48 +0000
+Message-ID: <343996.c2414236298@nixpkgs.nixlore.dev>
+In-Reply-To: <343996@nixpkgs.nixlore.dev>
+References: <343996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343717#issuecomment-2414001702
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343996#issuecomment-2414236298
+X-GitHub-Login: voronind-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4680
+You can autoUpgrade without updating the lock file. This way you only pull your own configuration changes.

@@ -1,38 +1,35 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray-domain-list-community: 20240920063125 -> 20241013063848
-Date: Tue, 15 Oct 2024 22:54:56 +0000
-Message-ID: <348912.patch.06c59d979a59@nixpkgs.nixlore.dev>
-In-Reply-To: <348912@nixpkgs.nixlore.dev>
-References: <348912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cliphist: 0.5.0 -> 0.6.1
+Date: Tue, 15 Oct 2024 22:57:22 +0000
+Message-ID: <348887.rc1802106950@nixpkgs.nixlore.dev>
+In-Reply-To: <348887.patch.49473d408363@nixpkgs.nixlore.dev>
+References: <348887@nixpkgs.nixlore.dev> <348887.patch.49473d408363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348912/commits/06c59d979a59aa035aba3ba47bd5e73472ef6c17
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348887#discussion_r1802106950
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/v2fly/domain-list-community/compare/20240920063125...20241013063848
----
- pkgs/data/misc/v2ray-domain-list-community/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/cl/cliphist/package.nix b/pkgs/by-name/cl/cliphist/package.nix
+> @@ -2,25 +2,30 @@
+> [...]
+> +  version = "0.6.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "sentriz";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-U78G7X9x3GQg3qcBINni8jWa0wSXQu+TjYChuRPPcLE=";
+> +    sha256 = "sha256-AWLcHUwFphfUt6gCal+/OqfRmXs7I1m2Xcshe7kPFxQ=";
 
-diff --git a/pkgs/data/misc/v2ray-domain-list-community/default.nix b/pkgs/data/misc/v2ray-domain-list-community/default.nix
-index 8170852020e2..c579941e4247 100644
---- a/pkgs/data/misc/v2ray-domain-list-community/default.nix
-+++ b/pkgs/data/misc/v2ray-domain-list-community/default.nix
-@@ -3,12 +3,12 @@
- let
-   generator = pkgsBuildBuild.buildGoModule rec {
-     pname = "v2ray-domain-list-community";
--    version = "20240920063125";
-+    version = "20241013063848";
-     src = fetchFromGitHub {
-       owner = "v2fly";
-       repo = "domain-list-community";
-       rev = version;
--      hash = "sha256-NNBC7Pd8mxPuC2LVmedZLtvsnw2LfbD+VEPwtTU5DQE=";
-+      hash = "sha256-YFsz+fT2LPU4TakQ2V1PtETmnXI5r3qAaERAqM9mX5g=";
-     };
-     vendorHash = "sha256-NLh14rXRci4hgDkBJVJDIDvobndB7KYRKAX7UjyqSsg=";
-     meta = with lib; {
+Since you are adding an updateScript (and moving to by-name), I think some changes can also be applied to the derivation itself for the sake of following best practices.
+
+```suggestion
+    repo = "cliphist";
+    rev = "refs/tags/v${version}";
+    hash = "sha256-AWLcHUwFphfUt6gCal+/OqfRmXs7I1m2Xcshe7kPFxQ=";
+```
+
+Edit: formatting.

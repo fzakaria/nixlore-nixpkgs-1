@@ -1,40 +1,91 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python312Packages.cvelib: 1.5.0 -> 1.6.0
-Date: Tue, 15 Oct 2024 09:46:42 +0000
-Message-ID: <348746.patch.e5d9d10425d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python312Packages.onnx: clean up dependencies
+Date: Tue, 15 Oct 2024 09:46:43 +0000
+Message-ID: <348746.patch.cb29ffec43ca@nixpkgs.nixlore.dev>
 In-Reply-To: <348746@nixpkgs.nixlore.dev>
 References: <348746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746/commits/e5d9d10425d6c006a1de7174e670f1344d043f53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746/commits/cb29ffec43cafef74f1129056bce5e6955adc497
 X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cvelib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/onnx/default.nix           | 24 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cvelib/default.nix b/pkgs/development/python-modules/cvelib/default.nix
-index 121a9d166c9c..b55279325b17 100644
---- a/pkgs/development/python-modules/cvelib/default.nix
-+++ b/pkgs/development/python-modules/cvelib/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
+index f8bdd75368a1..a79342af3428 100644
+--- a/pkgs/development/python-modules/onnx/default.nix
++++ b/pkgs/development/python-modules/onnx/default.nix
+@@ -18,6 +18,7 @@
+   google-re2,
+   pillow,
+   protobuf,
++  setuptools,
+ }:
  
+ let
+@@ -26,45 +27,52 @@ in
  buildPythonPackage rec {
-   pname = "cvelib";
--  version = "1.5.0";
-+  version = "1.6.0";
-   pyproject = true;
+   pname = "onnx";
+   version = "1.16.2";
+-  format = "setuptools";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "RedHatProductSecurity";
-     repo = "cvelib";
-     rev = "refs/tags/${version}";
--    hash = "sha256-me61A1SyktPTd9u0t51kF4237/t9wiHqz+IVoyojMXY=";
-+    hash = "sha256-yDsnw7jw1NDs3dy5RUY4a+dWZzORyFG9kpR4WaJNbEE=";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
++    owner = "onnx";
++    repo = "onnx";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-JmxnsHRrzj2QzPz3Yndw0MmgZJ8MDYxHjuQ7PQkQsDg=";
    };
  
+   build-system = [
+     cmake
+-    pybind11
++    protobuf
++    setuptools
++  ];
++
++  nativeBuildInputs = [
++    protobuf_21 # for protoc
+   ];
+ 
+   buildInputs = [
+     abseil-cpp
+-    protobuf
+-    google-re2
++    protobuf_21
+     gtestStatic
+-    pillow
++    pybind11
+   ];
+ 
+   dependencies = [
+-    protobuf_21
+     protobuf
+     numpy
+     typing-extensions
+   ];
+ 
+   nativeCheckInputs = [
++    google-re2
+     nbval
+     parameterized
++    pillow
+     pytestCheckHook
+     tabulate
+   ];
+ 
    postPatch = ''
++    rm -r third_party
++
+     chmod +x tools/protoc-gen-mypy.sh.in
+     patchShebangs tools/protoc-gen-mypy.sh.in
+ 

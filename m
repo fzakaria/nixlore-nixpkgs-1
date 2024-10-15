@@ -1,34 +1,38 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.pyre-extensions: fixup src download
-Date: Tue, 15 Oct 2024 16:47:30 +0000
-Message-ID: <348827.patch.c0d7ff1edc97@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] chibi: fix darwin
+Date: Tue, 15 Oct 2024 16:47:31 +0000
+Message-ID: <348827.patch.6f5203d50c6d@nixpkgs.nixlore.dev>
 In-Reply-To: <348827@nixpkgs.nixlore.dev>
 References: <348827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348827/commits/c0d7ff1edc9736f13f36553ad30c61d2fb183343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348827/commits/6f5203d50c6de3e58e2ebdca88b59fceda2e9b4a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/276236752/nixlog/11/tail
-No idea what's going on here.  One-time typo upstream?
+add libutil as required by link step
 ---
- pkgs/development/python-modules/pyre-extensions/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/chibi/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyre-extensions/default.nix b/pkgs/development/python-modules/pyre-extensions/default.nix
-index 7fc78ac307be..aa5f70da4a91 100644
---- a/pkgs/development/python-modules/pyre-extensions/default.nix
-+++ b/pkgs/development/python-modules/pyre-extensions/default.nix
-@@ -18,7 +18,8 @@ buildPythonPackage {
-   disabled = pythonOlder "3.7";
+diff --git a/pkgs/development/interpreters/chibi/default.nix b/pkgs/development/interpreters/chibi/default.nix
+index 9cdd21a6b955..09ffa3ca2128 100644
+--- a/pkgs/development/interpreters/chibi/default.nix
++++ b/pkgs/development/interpreters/chibi/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, makeWrapper }:
++{ lib, stdenv, fetchFromGitHub, makeWrapper, darwin }:
  
-   src = fetchPypi {
--    inherit pname version;
-+    inherit version;
-+    pname = "pyre_extensions";  # changed pname on 0.0.31?
-     hash = "sha256-lFgG3TMCeFbPbkHJxK2s/6srVpk/h2L/TqeCb5XbBIE=";
-   };
+ stdenv.mkDerivation rec {
+   version = "0.11";
+@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
  
+   nativeBuildInputs = [ makeWrapper ];
+ 
++  buildInputs = lib.optional stdenv.hostPlatform.isDarwin darwin.libutil;
++
+   installPhase = ''
+     make install PREFIX="$out"
+   '';

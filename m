@@ -1,76 +1,51 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.qcodes: 0.48.0 -> 0.49.0
-Date: Tue, 15 Oct 2024 13:16:10 +0000
-Message-ID: <348789.patch.eee9e1f686b2@nixpkgs.nixlore.dev>
-In-Reply-To: <348789@nixpkgs.nixlore.dev>
-References: <348789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bintools-wrapper: ensure Swift auto-linked libraries can be found
+Date: Tue, 15 Oct 2024 13:19:31 +0000
+Message-ID: <348790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348789/commits/eee9e1f686b21e6c053b94bc8c0bab53e3826cd4
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348790
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoft/Qcodes/compare/refs/tags/v0.48.0...v0.49.0
+While the Swift wrapper should take care of this, not everything that links these libraries goes through the wrapper.
 
-Changelog: https://github.com/QCoDeS/Qcodes/releases/tag/v0.49.0
+Other instances of the issue affecting https://github.com/NixOS/nixpkgs/pull/346968 have been found. Instead of patching over each one, just include the Swift auto-link libraries in bintools-wrapper.
+
+I’m building .NET now to test, but it’s going to take a while. I’m opening this now in case it needs to be merged for the next staging-next cycle.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/qcodes/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qcodes/default.nix b/pkgs/development/python-modules/qcodes/default.nix
-index e10eb77d2816..01ae8380228c 100644
---- a/pkgs/development/python-modules/qcodes/default.nix
-+++ b/pkgs/development/python-modules/qcodes/default.nix
-@@ -6,7 +6,6 @@
-   # build-system
-   setuptools,
-   versioningit,
--  wheel,
- 
-   # dependencies
-   broadbean,
-@@ -45,8 +44,6 @@
-   sphinx,
-   sphinx-issues,
-   towncrier,
--  opencensus,
--  opencensus-ext-azure,
- 
-   # checks
-   deepdiff,
-@@ -62,20 +59,19 @@
- 
- buildPythonPackage rec {
-   pname = "qcodes";
--  version = "0.48.0";
-+  version = "0.49.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "Qcodes";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Q1WyuK1mCbs75kGY1Aaw7S5EfFRjwqzZnhNyeSx7qc8=";
-+    hash = "sha256-AlrQH0yKbEz+ICdvWWjMD7LQvWl36cFWlp+fegAmtL8=";
-   };
- 
-   build-system = [
-     setuptools
-     versioningit
--    wheel
-   ];
- 
-   dependencies = [
-@@ -125,10 +121,6 @@ buildPythonPackage rec {
-     loop = [
-       # qcodes-loop
-     ];
--    opencensus = [
--      opencensus
--      opencensus-ext-azure
--    ];
-     refactor = [
-       libcst
-     ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348790
+base-commit: 0774659611b68c4c3f692fd4e675795c4c7ed872

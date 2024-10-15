@@ -1,12 +1,12 @@
 From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/49] sshd: Disallow various process nice value manipulations
-Date: Tue, 15 Oct 2024 06:52:57 +0000
-Message-ID: <348701.patch.33d67f65d51b@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/49] sshd: Disallow using acct(2)
+Date: Tue, 15 Oct 2024 06:52:58 +0000
+Message-ID: <348701.patch.f21ae0c96295@nixpkgs.nixlore.dev>
 In-Reply-To: <348701@nixpkgs.nixlore.dev>
 References: <348701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348701/commits/33d67f65d51b2bb8ecd1c5223be6262746b93ba6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348701/commits/f21ae0c96295882f74c78ef191fca1cb2ed646d2
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,14 +20,14 @@ See `man 7 capabilities` for details.
  1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index 7d3a23c1eae9..1e4745790a80 100644
+index 1e4745790a80..3e90c8431941 100644
 --- a/nixos/modules/services/networking/ssh/sshd.nix
 +++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -882,6 +882,7 @@ in
-                 "~CAP_SYS_ADMIN"
+@@ -883,6 +883,7 @@ in
                  "~CAP_SYS_BOOT"
                  "~CAP_SYS_MODULE"
-+                "~CAP_SYS_NICE"
+                 "~CAP_SYS_NICE"
++                "~CAP_SYS_PACCT"
                ];
                ExecStart =
                  (lib.optionalString cfg.startWhenNeeded "-")

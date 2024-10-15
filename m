@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qcad: 3.30.1.3 -> 3.31.1.2
-Date: Tue, 15 Oct 2024 12:35:25 +0000
-Message-ID: <348782.patch.506a4499d0c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qcad: use stdenv.mkDerivation
+Date: Tue, 15 Oct 2024 12:35:26 +0000
+Message-ID: <348782.patch.2dbd40a19a9e@nixpkgs.nixlore.dev>
 In-Reply-To: <348782@nixpkgs.nixlore.dev>
 References: <348782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348782/commits/506a4499d0c756036a92a73789dafe2136c9d4f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348782/commits/2dbd40a19a9ec828792a7bdb49ab324296c6c089
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Part of #180841
 ---
- pkgs/applications/misc/qcad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/qcad/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/qcad/default.nix b/pkgs/applications/misc/qcad/default.nix
-index 6bffbda0a01b..a2b2dd027750 100644
+index a2b2dd027750..f942607525fd 100644
 --- a/pkgs/applications/misc/qcad/default.nix
 +++ b/pkgs/applications/misc/qcad/default.nix
-@@ -18,14 +18,14 @@
+@@ -1,6 +1,5 @@
+ { lib
+ , stdenv
+-, mkDerivation
+ , fetchFromGitHub
+ , installShellFiles
+ , pkg-config
+@@ -14,9 +13,10 @@
+ , qtsvg
+ , qtxmlpatterns
+ , qtmacextras
++, wrapQtAppsHook
+ }:
  
- mkDerivation rec {
+-mkDerivation rec {
++stdenv.mkDerivation rec {
    pname = "qcad";
--  version = "3.30.1.3";
-+  version = "3.31.1.2";
+   version = "3.31.1.2";
  
-   src = fetchFromGitHub {
-     name = "qcad-${version}-src";
-     owner = "qcad";
-     repo = "qcad";
-     rev = "v${version}";
--    hash = "sha256-bGSXFX1LuNZzs981t0GZxnMPzyJ+bddB4m/wkLMsfg0=";
-+    hash = "sha256-lTe/XCW/qUARfIpcps1RMjubLiIR7cvYMZ0XgebaDrk=";
-   };
+@@ -47,6 +47,7 @@ mkDerivation rec {
+     pkg-config
+     qmake
+     qttools
++    wrapQtAppsHook
+   ];
  
-   patches = [
+   buildInputs = [

@@ -1,83 +1,19 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-cursors: 0.3.1 -> 0.4.0
-Date: Tue, 15 Oct 2024 05:04:25 +0000
-Message-ID: <348675.c2412906550@nixpkgs.nixlore.dev>
-In-Reply-To: <348675@nixpkgs.nixlore.dev>
-References: <348675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-10-12
+Date: Tue, 15 Oct 2024 05:04:45 +0000
+Message-ID: <348591.r2368179017@nixpkgs.nixlore.dev>
+In-Reply-To: <348591@nixpkgs.nixlore.dev>
+References: <348591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348675#issuecomment-2412906550
-X-GitHub-Login: dixslyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348591#pullrequestreview-2368179017
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 348675` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  65 packages built:
+CI is only red because GH is having a moment.
 
-- catppuccin-cursors
-- catppuccin-cursors.frappeBlue
-- catppuccin-cursors.frappeDark
-- catppuccin-cursors.frappeFlamingo
-- catppuccin-cursors.frappeGreen
-- catppuccin-cursors.frappeLavender
-- catppuccin-cursors.frappeLight
-- catppuccin-cursors.frappeMaroon
-- catppuccin-cursors.frappeMauve
-- catppuccin-cursors.frappePeach
-- catppuccin-cursors.frappePink
-- catppuccin-cursors.frappeRed
-- catppuccin-cursors.frappeRosewater
-- catppuccin-cursors.frappeSapphire
-- catppuccin-cursors.frappeSky
-- catppuccin-cursors.frappeTeal
-- catppuccin-cursors.frappeYellow
-- catppuccin-cursors.latteBlue
-- catppuccin-cursors.latteDark
-- catppuccin-cursors.latteFlamingo
-- catppuccin-cursors.latteGreen
-- catppuccin-cursors.latteLavender
-- catppuccin-cursors.latteLight
-- catppuccin-cursors.latteMaroon
-- catppuccin-cursors.latteMauve
-- catppuccin-cursors.lattePeach
-- catppuccin-cursors.lattePink
-- catppuccin-cursors.latteRed
-- catppuccin-cursors.latteRosewater
-- catppuccin-cursors.latteSapphire
-- catppuccin-cursors.latteSky
-- catppuccin-cursors.latteTeal
-- catppuccin-cursors.latteYellow
-- catppuccin-cursors.macchiatoBlue
-- catppuccin-cursors.macchiatoDark
-- catppuccin-cursors.macchiatoFlamingo
-- catppuccin-cursors.macchiatoGreen
-- catppuccin-cursors.macchiatoLavender
-- catppuccin-cursors.macchiatoLight
-- catppuccin-cursors.macchiatoMaroon
-- catppuccin-cursors.macchiatoMauve
-- catppuccin-cursors.macchiatoPeach
-- catppuccin-cursors.macchiatoPink
-- catppuccin-cursors.macchiatoRed
-- catppuccin-cursors.macchiatoRosewater
-- catppuccin-cursors.macchiatoSapphire
-- catppuccin-cursors.macchiatoSky
-- catppuccin-cursors.macchiatoTeal
-- catppuccin-cursors.macchiatoYellow
-- catppuccin-cursors.mochaBlue
-- catppuccin-cursors.mochaDark
-- catppuccin-cursors.mochaFlamingo
-- catppuccin-cursors.mochaGreen
-- catppuccin-cursors.mochaLavender
-- catppuccin-cursors.mochaLight
-- catppuccin-cursors.mochaMaroon
-- catppuccin-cursors.mochaMauve
-- catppuccin-cursors.mochaPeach
-- catppuccin-cursors.mochaPink
-- catppuccin-cursors.mochaRed
-- catppuccin-cursors.mochaRosewater
-- catppuccin-cursors.mochaSapphire
-- catppuccin-cursors.mochaSky
-- catppuccin-cursors.mochaTeal
-- catppuccin-cursors.mochaYellow
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

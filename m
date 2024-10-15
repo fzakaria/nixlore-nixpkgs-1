@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.extract-msg: 0.50.1 -> 0.51.1
-Date: Tue, 15 Oct 2024 09:01:17 +0000
-Message-ID: <348205.c2413304778@nixpkgs.nixlore.dev>
-In-Reply-To: <348205@nixpkgs.nixlore.dev>
-References: <348205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spacy: use cython 0.29.37 to fix compile error
+Date: Tue, 15 Oct 2024 11:15:59 +0000
+Message-ID: <348147.r2369005546@nixpkgs.nixlore.dev>
+In-Reply-To: <348147@nixpkgs.nixlore.dev>
+References: <348147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348205#issuecomment-2413304778
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348147#pullrequestreview-2369005546
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`open-webui` fails because of `opentelemetry-proto` failure.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

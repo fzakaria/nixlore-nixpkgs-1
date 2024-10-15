@@ -1,56 +1,51 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] snapshot: 47.0.1 -> 47.1
-Date: Tue, 15 Oct 2024 20:23:25 +0000
-Message-ID: <348874.patch.19494ecf13d9@nixpkgs.nixlore.dev>
-In-Reply-To: <348874@nixpkgs.nixlore.dev>
-References: <348874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zulu23: nixfmt
+Date: Tue, 15 Oct 2024 20:24:41 +0000
+Message-ID: <348875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348874/commits/19494ecf13d9eba93a7fb8b860bb6a8a4c8e6365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348875
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/snapshot/-/compare/47.0.1...47.1
----
- pkgs/applications/graphics/snapshot/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+Targetting: https://github.com/NixOS/nixpkgs/pull/348827
 
-diff --git a/pkgs/applications/graphics/snapshot/default.nix b/pkgs/applications/graphics/snapshot/default.nix
-index 2466dce24c42..fcf98fe93a3f 100644
---- a/pkgs/applications/graphics/snapshot/default.nix
-+++ b/pkgs/applications/graphics/snapshot/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchurl
--, fetchpatch
- , glycin-loaders
- , cargo
- , desktop-file-utils
-@@ -24,22 +23,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "snapshot";
--  version = "47.0.1";
-+  version = "47.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/snapshot/${lib.versions.major finalAttrs.version}/snapshot-${finalAttrs.version}.tar.xz";
--    hash = "sha256-YqfxDJAhui5J5+aOfrie9UDAnyx933fCBeVCydro/7E=";
-+    hash = "sha256-5LFiZ5ryTH6W7m4itH1f8NqW4KD2FtE66xIHxgn4lIM=";
-   };
- 
-   patches = [
-     # Fix paths in glycin library
-     glycin-loaders.passthru.glycinPathsPatch
--
--    # Fixes crash on start with "property 'client-name' of type 'GstV4l2Src' not found"
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/snapshot/-/commit/2cf4643b0abc1a238f8f38c3eb8250a347ccb10d.patch";
--      hash = "sha256-qZXDTVYXjstgQwuBAXVmInFhGwC0mOt+u+5XG5LKqGM=";
--    })
-   ];
- 
-   nativeBuildInputs = [
+zulu23 is introduced in that PR and nixfmt complains about formatting
+
+- https://github.com/NixOS/nixpkgs/actions/runs/11350614651/job/31569395909
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348875
+base-commit: e2daa3d1b04d5e932a11a28ccac49dfb24292c02

@@ -1,66 +1,48 @@
-From: "KSJ2000" <katsho123@outlook.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lzfse: modernize derivation
-Date: Tue, 15 Oct 2024 11:26:45 +0000
-Message-ID: <348766.patch.6540042e2767@nixpkgs.nixlore.dev>
-In-Reply-To: <348766@nixpkgs.nixlore.dev>
-References: <348766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deepin.dde-device-formatter: clear up dtk qpa
+Date: Tue, 15 Oct 2024 11:35:26 +0000
+Message-ID: <348767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348766/commits/6540042e2767330be35a276315079618cce520e8
-X-GitHub-Login: KSJ2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348767
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lz/lzfse/package.nix | 23 ++++++++++++++---------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+1. qt5integration don't need to be placed before qtsvg in QT_PLUGIN_PATH now
+2. deepin uses both qt6 and qt5, a small step to make deepin no longer based on libsForQt5.newScope
 
-diff --git a/pkgs/by-name/lz/lzfse/package.nix b/pkgs/by-name/lz/lzfse/package.nix
-index dd2144a16849..ce89b500accd 100644
---- a/pkgs/by-name/lz/lzfse/package.nix
-+++ b/pkgs/by-name/lz/lzfse/package.nix
-@@ -1,19 +1,24 @@
--{ lib, stdenv, fetchFromGitHub, cmake }:
-+{
-+  cmake,
-+  fetchFromGitHub,
-+  lib,
-+  stdenv,
-+}:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "lzfse";
-   version = "1.0";
- 
-   src = fetchFromGitHub {
-     owner = "lzfse";
-     repo = "lzfse";
--    rev = "lzfse-${version}";
--    sha256 = "1mfh6y6vpvxsdwmqmfbkqkwvxc0pz2dqqc72c6fk9sbsrxxaghd5";
-+    rev = "lzfse-${finalAttrs.version}";
-+    hash = "sha256-pcGnes966TSdYeIwjJv4F7C++cRzuYorb7rvu4030NU=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/lzfse/lzfse";
-     description = "Reference C implementation of the LZFSE compressor";
-     longDescription = ''
-@@ -21,9 +26,9 @@ stdenv.mkDerivation rec {
-       LZFSE is a Lempel-Ziv style data compression algorithm using Finite State Entropy coding.
-       It targets similar compression rates at higher compression and decompression speed compared to deflate using zlib.
-     '';
--    platforms = platforms.unix;
--    license = licenses.bsd3;
--    maintainers = [ ];
-+    platforms = lib.platforms.unix;
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ KSJ2000 ];
-     mainProgram = "lzfse";
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348767
+base-commit: e273688024588b785258dde795c63cb5b2ef2cc8

@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] di: 4.53 -> 4.54
-Date: Tue, 15 Oct 2024 20:32:09 +0000
-Message-ID: <348879.patch.f9f39143aa43@nixpkgs.nixlore.dev>
-In-Reply-To: <348879@nixpkgs.nixlore.dev>
-References: <348879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msedgedriver: init at 130.0.2849.1
+Date: Tue, 15 Oct 2024 20:32:25 +0000
+Message-ID: <348821.r2370472412@nixpkgs.nixlore.dev>
+In-Reply-To: <348821@nixpkgs.nixlore.dev>
+References: <348821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348879/commits/f9f39143aa43e10fd33c2bdb6c370f32e645219d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348821#pullrequestreview-2370472412
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/di/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/tools/system/di/default.nix b/pkgs/tools/system/di/default.nix
-index aecfcdbaef1e..2aa69399b575 100644
---- a/pkgs/tools/system/di/default.nix
-+++ b/pkgs/tools/system/di/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "di";
--  version = "4.53";
-+  version = "4.54";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/diskinfo-di/${pname}-${version}.tar.gz";
--    sha256 = "sha256-AN1b78EdrI1lposkj9NBWKLmqFDC5OKrd1lMeaoB6D4=";
-+    sha256 = "sha256-9QD8H+J1hnOOEtdz2rya8Qj+RpDWu8giCpw8P3dPh0g=";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+Thanks for your contribution!
+
+Since evaluation fails due to your maintainer init commit only being in your other PR, please mark it as a draft to avoid accidental merges (it has happened before). You can either wait for that to get merged or include the same commit in this PR too.
+
+Please fix the PR title and commit message, it should be `msedgedriver: init at 129.0.2792.91`.
+
+Also don't advertise your PR there while it hasn't been reviewed, use https://discourse.nixos.org/t/prs-ready-for-review next time.

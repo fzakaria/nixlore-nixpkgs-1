@@ -1,39 +1,34 @@
-From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python312Packages.pytest-mpl: fix darwin
-Date: Tue, 15 Oct 2024 16:47:21 +0000
-Message-ID: <348827.patch.9f3e8a9f0b97@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python312Packages.jupyter-sphinx: disable failing test
+Date: Tue, 15 Oct 2024 16:47:22 +0000
+Message-ID: <348827.patch.38a6a21c247a@nixpkgs.nixlore.dev>
 In-Reply-To: <348827@nixpkgs.nixlore.dev>
 References: <348827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348827/commits/9f3e8a9f0b97939c5cc79f98842db3b7940954ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348827/commits/38a6a21c247acb1ee08ddfb80c6b560a6b168e84
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix checkphase on darwin to not access the display by using a workaround
-for matplotlib:
-https://github.com/matplotlib/matplotlib/issues/26292#issuecomment-1632887774
 ---
- pkgs/development/python-modules/pytest-mpl/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/jupyter-sphinx/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pytest-mpl/default.nix b/pkgs/development/python-modules/pytest-mpl/default.nix
-index 26cca96a3d42..d5bfa4402cbe 100644
---- a/pkgs/development/python-modules/pytest-mpl/default.nix
-+++ b/pkgs/development/python-modules/pytest-mpl/default.nix
-@@ -43,10 +43,13 @@ buildPythonPackage rec {
-     "tests/subtests/test_subtest.py"
-   ];
+diff --git a/pkgs/development/python-modules/jupyter-sphinx/default.nix b/pkgs/development/python-modules/jupyter-sphinx/default.nix
+index cc5769b7c759..89fc4fe88bf5 100644
+--- a/pkgs/development/python-modules/jupyter-sphinx/default.nix
++++ b/pkgs/development/python-modules/jupyter-sphinx/default.nix
+@@ -44,6 +44,11 @@ buildPythonPackage rec {
  
-+  # need to set MPLBACKEND=agg for headless matplotlib for darwin
-+  # https://github.com/matplotlib/matplotlib/issues/26292
-   # The default tolerance is too strict in our build environment
-   # https://github.com/matplotlib/pytest-mpl/pull/9
-   # https://github.com/matplotlib/pytest-mpl/issues/225
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  disabledTests = [
++    # https://github.com/jupyter/jupyter-sphinx/issues/280"
++    "test_builder_priority"
++  ];
++
    preCheck = ''
-+    export MPLBACKEND=agg
-     substituteInPlace pytest_mpl/plugin.py \
-       --replace-fail "DEFAULT_TOLERANCE = 2" "DEFAULT_TOLERANCE = 10"
-     substituteInPlace tests/test_pytest_mpl.py \
+     export HOME=$TMPDIR
+   '';

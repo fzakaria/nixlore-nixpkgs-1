@@ -1,21 +1,26 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] vmware-workstation: 17.5.2 -> 17.6.1
-Date: Tue, 15 Oct 2024 08:18:53 +0000
-Message-ID: <343028.c2413205988@nixpkgs.nixlore.dev>
+Date: Tue, 15 Oct 2024 16:18:22 +0000
+Message-ID: <343028.c2414466126@nixpkgs.nixlore.dev>
 In-Reply-To: <343028@nixpkgs.nixlore.dev>
 References: <343028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343028#issuecomment-2413205988
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343028#issuecomment-2414466126
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [17.6.1](https://docs.vmware.com/en/VMware-Workstation-Pro/17.6.1/rn/vmware-workstation-1761-pro-release-notes/index.html) has been released a few days ago, so might aswell update to it directly. There's a host-modules fork here [mkubecek/vmware-host-modules#288](https://github.com/mkubecek/vmware-host-modules/pull/288), and I can confirm it works (on 6.11 kernel).
+>  Does the download work for you?
 
-Will do.
+It does, yes.
 
-> @vifino Do the preinstalled guest tools isos work for you? For me vmware says it can't find them (testing with windows11-x64): ![image](https://private-user-images.githubusercontent.com/35262707/376080737-ec6f0b8a-e0e3-4948-aa19-9226843ee620.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Mjg5ODA1MTcsIm5iZiI6MTcyODk4MDIxNywicGF0aCI6Ii8zNTI2MjcwNy8zNzYwODA3MzctZWM2ZjBiOGEtZTBlMy00OTQ4LWFhMTktOTIyNjg0M2VlNjIwLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDEwMTUlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQxMDE1VDA4MTY1N1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTZmMGE5ZTM1MzQ4YzAzNThlYzE0YmZkNTQzOGRlM2Q5OTBjOTk1YmRiZDU1YzNhNTZkZmFkZWY5YjlhZmZiOWQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.ovUYZDZry3LyV20b3fl3fBX6MwtTzfRZ-YP1LyzphbI) If vmware can auto download them anyway, maybe we should just drop the `enableGuestTools` option to reduce complexity?
 
-No, the tools ISOs haven't worked for me ever. Does the download work for you? I haven't tested it yet.
+On the topic of removing broken things, what about `enableInstaller`? It doesn't even build today, needs quite a lot of code and even the original PR (#169966) mentioned[^1] that it's useless in NixOS (and I don't see how it would work outside NixOS, because the installer would have to write into nix store anyway?)
+
+`enableMacOSGuests` seems to build successfully at least, but something to note is that if we updated the `com.vmware.fusion.zip.tar` to `13.6.1`, it would no longer have the darwin guest tool isos. VMWare docs say[^2] that Workstation now downloads the needed guest tools from https://packages-prod.broadcom.com/tools/frozen/, and darwin isos are there so I think we can assume it's fine to remove the darwin iso code from here aswell?
+
+[^1]: > `vmware-workstation` package includes `enableInstaller` option to output `vmware-installer` binary and databases which won't work anyway due to non-FHS of NixOS
+[^2]: https://docs.vmware.com/en/VMware-Tools/12.5.0/com.vmware.vsphere.vmwaretools.doc/GUID-D8892B15-73A5-4FCE-AB7D-56C2C90BD951.html
+	![image](https://github.com/user-attachments/assets/7293e56d-f326-4c3c-842b-8ee4e63cf70d)

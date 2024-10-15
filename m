@@ -1,129 +1,56 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] lcevcdec: init at 3.2.1
-Date: Tue, 15 Oct 2024 14:20:49 +0000
-Message-ID: <348798.patch.cb2ef37af34b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] ffmpeg: add vvenc option
+Date: Tue, 15 Oct 2024 14:20:50 +0000
+Message-ID: <348798.patch.46c012331f62@nixpkgs.nixlore.dev>
 In-Reply-To: <348798@nixpkgs.nixlore.dev>
 References: <348798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348798/commits/cb2ef37af34beee3624db963653a8a36e1170006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348798/commits/46c012331f624423e3ac968c252eb54ce4558b67
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lc/lcevcdec/package.nix | 104 +++++++++++++++++++++++++++
- 1 file changed, 104 insertions(+)
- create mode 100644 pkgs/by-name/lc/lcevcdec/package.nix
+ pkgs/development/libraries/ffmpeg/generic.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/lc/lcevcdec/package.nix b/pkgs/by-name/lc/lcevcdec/package.nix
-new file mode 100644
-index 000000000000..20526efebc91
---- /dev/null
-+++ b/pkgs/by-name/lc/lcevcdec/package.nix
-@@ -0,0 +1,104 @@
-+{
-+  cmake,
-+  copyPkgconfigItems,
-+  fetchFromGitHub,
-+  fmt,
-+  git,
-+  gitUpdater,
-+  gtest,
-+  lib,
-+  makePkgconfigItem,
-+  pkg-config,
-+  python3,
-+  range-v3,
-+  rapidjson,
-+  stdenv,
-+  testers,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lcevcdec";
-+  version = "3.2.1";
-+
-+  outputs = [
-+    "out"
-+    "lib"
-+    "dev"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "v-novaltd";
-+    repo = "LCEVCdec";
-+    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-Nf0YntB1A3AH0MTXlfUHhxYbzZqeB0EH9Fe9Xrqdsts=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace cmake/tools/version_files.py \
-+      --replace-fail "args.git_version" '"${finalAttrs.version}"' \
-+      --replace-fail "args.git_hash" '"${finalAttrs.src.rev}"' \
-+      --replace-fail "args.git_date" '"1970-01-01"'
-+  '';
-+
-+  env = {
-+    includedir = "${placeholder "dev"}/include";
-+    libdir = "${placeholder "out"}/lib";
-+  };
-+
-+  pkgconfigItems = [
-+    (makePkgconfigItem rec {
-+      name = "lcevc_dec";
-+      inherit (finalAttrs) version;
-+      libs = [
-+        "-L${variables.libdir}"
-+        "-llcevc_dec_api"
-+      ];
-+      libsPrivate = [
-+        "-lpthread"
-+        "-llcevc_dec_core"
-+      ];
-+      cflags = [
-+        "-I${variables.includedir}"
-+      ];
-+      variables = {
-+        prefix = "@dev@";
-+        includedir = "@includedir@";
-+        libdir = "@libdir@";
-+      };
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    python3
-+    git
-+    pkg-config
-+    copyPkgconfigItems
-+  ];
-+
-+  buildInputs = [
-+    rapidjson
-+    fmt
-+    range-v3
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "VN_SDK_FFMPEG_LIBS_PACKAGE" "")
-+    (lib.cmakeBool "VN_SDK_UNIT_TESTS" false)
-+    (lib.cmakeBool "VN_SDK_SAMPLE_SOURCE" false)
-+  ];
-+
-+  passthru = {
-+    updateScript = gitUpdater { };
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  };
-+
-+  meta = {
-+    homepage = "https://github.com/v-novaltd/LCEVCdec";
-+    description = "MPEG-5 LCEVC Decoder";
-+    license = lib.licenses.bsd3Clear;
-+    pkgConfigModules = [ "lcevc_dec" ];
-+    maintainers = with lib.maintainers; [ jopejoe1 ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index e6863e849324..b336948d6fe3 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -127,6 +127,7 @@
+ , withVpl ? false # Hardware acceleration via intel libvpl
+ , withVpx ? withHeadlessDeps && stdenv.buildPlatform == stdenv.hostPlatform # VP8 & VP9 de/encoding
+ , withVulkan ? withSmallDeps && !stdenv.hostPlatform.isDarwin
++, withVvenc ? withFullDeps && lib.versionAtLeast version "7.1" # H.266/VVC encoding
+ , withWebp ? withHeadlessDeps # WebP encoder
+ , withX264 ? withHeadlessDeps && withGPL # H.264/AVC encoder
+ , withX265 ? withHeadlessDeps && withGPL # H.265/HEVC encoder
+@@ -315,6 +316,7 @@
+ , vo-amrwbenc
+ , vulkan-headers
+ , vulkan-loader
++, vvenc
+ , x264
+ , x265
+ , xavs
+@@ -665,6 +667,9 @@ stdenv.mkDerivation (finalAttrs: {
+     (enableFeature withVorbis "libvorbis")
+     (enableFeature withVpx "libvpx")
+     (enableFeature withVulkan "vulkan")
++  ] ++ optionals (versionAtLeast version "7.1")  [
++    (enableFeature withVvenc "libvvenc")
++  ] ++ [
+     (enableFeature withWebp "libwebp")
+     (enableFeature withX264 "libx264")
+     (enableFeature withX265 "libx265")
+@@ -808,6 +813,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals withVpl [ libvpl ]
+   ++ optionals withVpx [ libvpx ]
+   ++ optionals withVulkan [ vulkan-headers vulkan-loader ]
++  ++ optionals withVvenc [ vvenc ]
+   ++ optionals withWebp [ libwebp ]
+   ++ optionals withX264 [ x264 ]
+   ++ optionals withX265 [ x265 ]

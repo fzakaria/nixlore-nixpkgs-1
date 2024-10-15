@@ -1,15 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: run0 doesn't set envvars from PAM (like doas)
-Date: Tue, 15 Oct 2024 18:22:06 +0000
-Message-ID: <347697.c2414715483@nixpkgs.nixlore.dev>
-In-Reply-To: <347697@nixpkgs.nixlore.dev>
-References: <347697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/gerrit: Drop dead hook to LFS plugin
+Date: Tue, 15 Oct 2024 18:57:17 +0000
+Message-ID: <347660.rc1801765127@nixpkgs.nixlore.dev>
+In-Reply-To: <347660.rc1800538653@nixpkgs.nixlore.dev>
+References: <347660@nixpkgs.nixlore.dev> <347660.rc1800538653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347697#issuecomment-2414715483
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347660#discussion_r1801765127
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not clear to me from that systemd issue thread what NixOS specifically is doing wrong here. Can anyone explain?
+> diff --git a/nixos/tests/gerrit.nix b/nixos/tests/gerrit.nix
+> @@ -25,11 +19,9 @@ in {
+> [...]
+>            jvmHeapLimit = "1g";
+>  
+> -          plugins = [ lfs ];
+>            builtinPlugins = [ "hooks" "webhooks" ];
+>            settings = {
+>              gerrit.canonicalWebUrl = "http://server";
+> -            lfs.plugin = "lfs";
+>              plugins.allowRemoteAdmin = true;
+
+Done

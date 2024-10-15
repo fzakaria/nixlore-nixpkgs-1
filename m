@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "rexxDigital" <rexxDigital@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] signal-desktop 7.27.0 -> 7.28.0, signal-desktop-beta: 7.25.0-beta.2 -> 7.29.0-beta.1
-Date: Tue, 15 Oct 2024 08:25:50 +0000
-Message-ID: <348731.merged.1728980750@nixpkgs.nixlore.dev>
-In-Reply-To: <348731@nixpkgs.nixlore.dev>
-References: <348731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reactphysics3d: 0.10.1 -> 0.10.2
+Date: Tue, 15 Oct 2024 08:34:36 +0000
+Message-ID: <348720.r2368561515@nixpkgs.nixlore.dev>
+In-Reply-To: <348720@nixpkgs.nixlore.dev>
+References: <348720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348731
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348720#pullrequestreview-2368561515
+X-GitHub-Login: rexxDigital
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as dea2c6565d78ec2c49055e34150f9488a9370b6d.
+Approved.
+
+Reviewed-by: rexxDigital <rexxDigital@users.noreply.github.com>

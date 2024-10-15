@@ -1,45 +1,52 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] fceux: 2.6.6-unstable-2024-01-19 -> 2.6.6-unstable-2024-06-09
-Date: Tue, 15 Oct 2024 01:16:25 +0000
-Message-ID: <348653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] fceux: use standard callPackage
+Date: Tue, 15 Oct 2024 01:16:26 +0000
+Message-ID: <348653.patch.88ae9f3ab2e5@nixpkgs.nixlore.dev>
+In-Reply-To: <348653@nixpkgs.nixlore.dev>
+References: <348653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348653/commits/88ae9f3ab2e574fce290282d02c3b48cb1bb1222
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/emulators/fceux/default.nix | 5 ++++-
+ pkgs/top-level/all-packages.nix               | 2 +-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348653
-base-commit: 9b9c7537e0c8b6e3dbf8ea4c4b52a43a40bc5687
+diff --git a/pkgs/applications/emulators/fceux/default.nix b/pkgs/applications/emulators/fceux/default.nix
+index c5b3188b3ca4..10ed884b79a6 100644
+--- a/pkgs/applications/emulators/fceux/default.nix
++++ b/pkgs/applications/emulators/fceux/default.nix
+@@ -5,11 +5,14 @@
+ , lua
+ , minizip
+ , pkg-config
++, qt5
+ , stdenv
+-, wrapQtAppsHook
+ , x264
+ }:
+ 
++let
++  inherit (qt5) wrapQtAppsHook;
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fceux";
+   version = "2.6.6-unstable-2024-01-19";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d325c2dfeadb..a27557fd9b12 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2519,7 +2519,7 @@ with pkgs;
+     inherit (darwin.apple_sdk_11_0.frameworks) AudioUnit Carbon Cocoa;
+   };
+ 
+-  fceux = libsForQt5.callPackage ../applications/emulators/fceux { };
++  fceux = callPackage ../applications/emulators/fceux { };
+ 
+   firebird-emu = libsForQt5.callPackage ../applications/emulators/firebird-emu { };
+ 

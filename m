@@ -1,78 +1,47 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pillow: 10.4.0 -> 11.0.0
-Date: Tue, 15 Oct 2024 16:21:56 +0000
-Message-ID: <348823.patch.6791d9000cd0@nixpkgs.nixlore.dev>
-In-Reply-To: <348823@nixpkgs.nixlore.dev>
-References: <348823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svix-server: 1.30.0 -> 1.38.0
+Date: Tue, 15 Oct 2024 16:33:42 +0000
+Message-ID: <348824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348823/commits/6791d9000cd02c966f538c618b1ac0b48445e6b6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348824
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-pillow/Pillow/compare/10.4.0...11.0.0
+https://github.com/svix/svix-webhooks/releases/tag/v1.38.0
 
-Changelog: https://github.com/python-pillow/Pillow/releases/tag/11.0.0
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/pillow/default.nix | 14 ++++++--------
- pkgs/development/python-modules/pillow/generic.nix |  2 +-
- 2 files changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index b5257f5101d2..24914c85de42 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -35,15 +35,13 @@
- import ./generic.nix (
-   rec {
-     pname = "pillow";
--    version = "10.4.0";
--    format = "pyproject";
--
--    disabled = pythonOlder "3.8";
-+    version = "11.0.0";
-+    pyproject = true;
- 
-     src = fetchPypi {
-       pname = "pillow";
-       inherit version;
--      hash = "sha256-Fmwc1NJDCbMNYfefSpEUt7IxPXRQkSJ3hV/139fNSgY=";
-+      hash = "sha256-crrLrySsAD/qm/+YN9Hu22CIdY1B4QDBVSkwFR9ndzk=";
-     };
- 
-     passthru.tests = {
-@@ -57,7 +55,7 @@ import ./generic.nix (
-         ;
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "https://python-pillow.org/";
-       description = "Friendly PIL fork (Python Imaging Library)";
-       longDescription = ''
-@@ -66,8 +64,8 @@ import ./generic.nix (
-         supports many file formats, and provides powerful image
-         processing and graphics capabilities.
-       '';
--      license = licenses.hpnd;
--      maintainers = with maintainers; [ prikhi ];
-+      license = lib.licenses.hpnd;
-+      maintainers = with lib.maintainers; [ prikhi ];
-     };
-   }
-   // args
-diff --git a/pkgs/development/python-modules/pillow/generic.nix b/pkgs/development/python-modules/pillow/generic.nix
-index 1ecaea6b205d..d91ef4ec92f4 100644
---- a/pkgs/development/python-modules/pillow/generic.nix
-+++ b/pkgs/development/python-modules/pillow/generic.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   inherit
-     pname
-     version
--    format
-+    pyproject
-     src
-     meta
-     passthru
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348824
+base-commit: 1815d5a7a7af07f3921162fd2f03e1ae74171a35

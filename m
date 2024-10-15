@@ -1,134 +1,47 @@
-From: "vssukharev" <vssukharev@users.noreply.github.com>
+From: "kaleocheng" <kaleocheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: mypaint
-Date: Tue, 15 Oct 2024 10:12:51 +0000
-Message-ID: <348748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: symlink derper to the out/bin path
+Date: Tue, 15 Oct 2024 10:19:51 +0000
+Message-ID: <348749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348748
-X-GitHub-Login: vssukharev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348749
+X-GitHub-Login: kaleocheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+add symlink for bin/derper  @SuperSandro2000
 
-Steps to reproduce the behavior:
-1. nix-shell -p mypaint
+## Things done
 
-### Build log
-```
-/nix/store/l7idy2qiiv0v0b6khfjvz3l5k6mnm47l-python3.12-setuptools-72.1.0/lib/python3.12/site-packages/setuptools/dist.py:447: SetuptoolsDeprecationWarning: Invalid dash-separated options
-!!
-
-        ********************************************************************************
-        Usage of dash-separated 'install-scripts' will not be supported in future
-        versions. Please use the underscore name 'install_scripts' instead.
-
-        This deprecation is overdue, please update your project and remove deprecated
-        calls to avoid build errors in the future.
-
-        See https://setuptools.pypa.io/en/latest/userguide/declarative_config.html for details.
-        ********************************************************************************
-
-!!
-  opt = self.warn_dash_deprecation(opt, section)
-/nix/store/l7idy2qiiv0v0b6khfjvz3l5k6mnm47l-python3.12-setuptools-72.1.0/lib/python3.12/site-packages/setuptools/dist.py:447: SetuptoolsDeprecationWarning: Invalid dash-separated options
-!!
-
-        ********************************************************************************
-        Usage of dash-separated 'install-platlib' will not be supported in future
-        versions. Please use the underscore name 'install_platlib' instead.
-
-        This deprecation is overdue, please update your project and remove deprecated
-        calls to avoid build errors in the future.
-
-        See https://setuptools.pypa.io/en/latest/userguide/declarative_config.html for details.
-        ********************************************************************************
-
-!!
-  opt = self.warn_dash_deprecation(opt, section)
-/nix/store/l7idy2qiiv0v0b6khfjvz3l5k6mnm47l-python3.12-setuptools-72.1.0/lib/python3.12/site-packages/setuptools/dist.py:447: SetuptoolsDeprecationWarning: Invalid dash-separated options
-!!
-
-        ********************************************************************************
-        Usage of dash-separated 'install-purelib' will not be supported in future
-        versions. Please use the underscore name 'install_purelib' instead.
-
-        This deprecation is overdue, please update your project and remove deprecated
-        calls to avoid build errors in the future.
-
-        See https://setuptools.pypa.io/en/latest/userguide/declarative_config.html for details.
-        ********************************************************************************
-
-!!
-  opt = self.warn_dash_deprecation(opt, section)
-/nix/store/l7idy2qiiv0v0b6khfjvz3l5k6mnm47l-python3.12-setuptools-72.1.0/lib/python3.12/site-packages/setuptools/dist.py:447: SetuptoolsDeprecationWarning: Invalid dash-separated options
-!!
-
-        ********************************************************************************
-        Usage of dash-separated 'install-data' will not be supported in future
-        versions. Please use the underscore name 'install_data' instead.
-
-        This deprecation is overdue, please update your project and remove deprecated
-        calls to avoid build errors in the future.
-
-        See https://setuptools.pypa.io/en/latest/userguide/declarative_config.html for details.
-        ********************************************************************************
-
-!!
-  opt = self.warn_dash_deprecation(opt, section)
-/nix/store/l7idy2qiiv0v0b6khfjvz3l5k6mnm47l-python3.12-setuptools-72.1.0/lib/python3.12/site-packages/setuptools/dist.py:447: SetuptoolsDeprecationWarning: Invalid dash-separated options
-!!
-
-        ********************************************************************************
-        Usage of dash-separated 'install-headers' will not be supported in future
-        versions. Please use the underscore name 'install_headers' instead.
-
-        This deprecation is overdue, please update your project and remove deprecated
-        calls to avoid build errors in the future.
-
-        See https://setuptools.pypa.io/en/latest/userguide/declarative_config.html for details.
-        ********************************************************************************
-
-!!
-  opt = self.warn_dash_deprecation(opt, section)
-/nix/store/l7idy2qiiv0v0b6khfjvz3l5k6mnm47l-python3.12-setuptools-72.1.0/lib/python3.12/site-packages/setuptools/_distutils/dist.py:268: UserWarning: Unknown distribution option: 'test_suite'
-  warnings.warn(msg)
-usage: setup.py [global_opts] cmd1 [cmd1_opts] [cmd2 [cmd2_opts] ...]
-   or: setup.py --help [cmd1 cmd2 ...]
-   or: setup.py --help-commands
-   or: setup.py cmd --help
-
-error: invalid command 'test'
-error: builder for '/nix/store/md2kqfn0s0wk5fprnvg5b7dqixf800bc-mypaint-2.0.1.drv' failed with exit code 1;
-       last 10 log lines:
-       > !!
-       >   opt = self.warn_dash_deprecation(opt, section)
-       > /nix/store/l7idy2qiiv0v0b6khfjvz3l5k6mnm47l-python3.12-setuptools-72.1.0/lib/python3.12/site-packages/setuptools/_distutils/dist.py:268: UserWarning: Unknown distribution option: 'test_suite'
-       >   warnings.warn(msg)
-       > usage: setup.py [global_opts] cmd1 [cmd1_opts] [cmd2 [cmd2_opts] ...]
-       >    or: setup.py --help [cmd1 cmd2 ...]
-       >    or: setup.py --help-commands
-       >    or: setup.py cmd --help
-       >
-       > error: invalid command 'test'
-```
-### Additional context
-
-### Notify maintainers
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.0, NixOS, 24.11 (Vicuna), 24.11.20240921.9357f4f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.7`
- - channels(root): `"nixos, nixos-stable-24.05"`
- - nixpkgs: `/nix/store/y6205wq8hxvpqvl8l9d1n9xah01kg0lq-source`
-```
----
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/348748
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348749
+base-commit: dd34eb55bef12e02ba3eac902de1d9f0c22c08aa

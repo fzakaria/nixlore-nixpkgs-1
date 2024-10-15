@@ -1,27 +1,71 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/swapspace: init module
-Date: Tue, 15 Oct 2024 05:31:34 +0000
-Message-ID: <348588.rc1800480300@nixpkgs.nixlore.dev>
-In-Reply-To: <348588.rc1800386454@nixpkgs.nixlore.dev>
-References: <348588@nixpkgs.nixlore.dev> <348588.rc1800386454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zine: fix build with rust 1.80+
+Date: Tue, 15 Oct 2024 05:32:31 +0000
+Message-ID: <348690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348588#discussion_r1800480300
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348690
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/swapspace.nix b/nixos/modules/services/system/swapspace.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +      wantedBy = [ "multi-user.target" ];
-> +      documentation = [ "man:swapspace(8)" ];
-> +      description = "Swapspace, a dynamic swap space manager";
-> +      serviceConfig = {
-> +        ExecStart = "${lib.getExe cfg.package} -c ${configFile}";
-> +        StateDirectory = lib.mkIf (cfg.settings.swappath == "/var/lib/swapspace") "swapspace";
-> +        StateDirectoryMode = "0700";
-> +        WorkingDirectory = cfg.settings.swappath;
+- add patch to Cargo.lock after running "cargo update time", updates `time` crate to `0.3.36` fixing build error on rust 1.80+
 
-removed
+---
+
+Fixes build of `zine` (fails since `2024-08-14`):
+https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.zine.x86_64-linux
+https://hydra.nixos.org/build/274833406
+Log:
+```text
+   Compiling time v0.3.22
+error[E0282]: type annotations needed for `Box<_>`
+  --> /build/zine-0.16.0-vendor.tar.gz/time/src/format_description/parse/mod.rs:83:9
+   |
+83 |     let items = format_items
+   |         ^^^^^
+...
+86 |     Ok(items.into())
+   |              ---- type must be known at this point
+   |
+   = note: this is an inference error on crate `time` caused by an API change in Rust 1.80.0; update `time` to version `>=0.3.35` by calling `cargo update`
+```
+Tracking rust 1.80 issue:
+https://github.com/NixOS/nixpkgs/issues/332957
+
+(no upstream PR as they do not commit `Cargo.lock` to repo, it is only present on crates.io and there have not been any updates since July 2023)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348690
+base-commit: 59b63e5e98384bcdd9e4065a11cd75a129adfcec

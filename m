@@ -1,17 +1,15 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Rudimentary support of VPP
-Date: Fri, 11 Oct 2024 10:23:58 +0000
-Message-ID: <290529.c2407108767@nixpkgs.nixlore.dev>
-In-Reply-To: <290529@nixpkgs.nixlore.dev>
-References: <290529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bavarder: init at 1.0.0-unstable-2024-03-23
+Date: Tue, 15 Oct 2024 19:44:12 +0000
+Message-ID: <290501.c2414866065@nixpkgs.nixlore.dev>
+In-Reply-To: <290501@nixpkgs.nixlore.dev>
+References: <290501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290529#issuecomment-2407108767
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290501#issuecomment-2414866065
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if PR mentions send notifications, so in case anyone's subscribed to this but didn't get one, feel free to check out my PRs. A review or sharing any thoughts would be much appreciated.
-
-#346281 #347797
+upstream seems dead and we now have [alpaca](https://github.com/Jeffser/Alpaca) instead

@@ -1,30 +1,47 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] azpainter: 3.0.8 -> 3.0.9a
-Date: Tue, 15 Oct 2024 14:23:06 +0000
-Message-ID: <348744.r2369533702@nixpkgs.nixlore.dev>
-In-Reply-To: <348744@nixpkgs.nixlore.dev>
-References: <348744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nufmt: modernize; add update script; unstable-2023-09-25 -> 0-unstable-2024-10-15
+Date: Tue, 15 Oct 2024 14:42:46 +0000
+Message-ID: <348627.c2414134159@nixpkgs.nixlore.dev>
+In-Reply-To: <348627@nixpkgs.nixlore.dev>
+References: <348627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348744#pullrequestreview-2369533702
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348627#issuecomment-2414134159
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 348744`
+Command: `nixpkgs-review pr 348627`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nufmt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nufmt
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- azpainter
+- nufmt
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- nufmt

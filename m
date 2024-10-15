@@ -1,15 +1,15 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: prisma-engines
-Date: Tue, 15 Oct 2024 09:58:46 +0000
-Message-ID: <348732.c2413442213@nixpkgs.nixlore.dev>
-In-Reply-To: <348732@nixpkgs.nixlore.dev>
-References: <348732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-terminal-exec: 0.10.1 -> 0.11.1
+Date: Tue, 15 Oct 2024 10:05:06 +0000
+Message-ID: <348688.c2413457372@nixpkgs.nixlore.dev>
+In-Reply-To: <348688@nixpkgs.nixlore.dev>
+References: <348688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348732#issuecomment-2413442213
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348688#issuecomment-2413457372
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll take a look today, thanks! I'm going to be updating it to a new version anyway.
+I am waiting on https://codeberg.org/mkhl/xdg-terminal-exec/issues/2, so I can update both xdg-terminal-exec implementations packaged in nixpkgs and the module at the same time.

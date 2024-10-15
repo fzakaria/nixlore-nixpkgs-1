@@ -1,39 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python312Packages.jaraco-functools: disable failing test on darwin
-Date: Tue, 15 Oct 2024 16:47:24 +0000
-Message-ID: <348827.patch.1e77fc3e8a31@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python312Packages.proxy-py: fix tests on darwin
+Date: Tue, 15 Oct 2024 16:47:25 +0000
+Message-ID: <348827.patch.b940eaf120ec@nixpkgs.nixlore.dev>
 In-Reply-To: <348827@nixpkgs.nixlore.dev>
 References: <348827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348827/commits/1e77fc3e8a318d50f70985066389a705652a2cb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348827/commits/b940eaf120ecf037d8c436c7366f13dc4b384af8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jaraco-functools/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/proxy-py/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/jaraco-functools/default.nix b/pkgs/development/python-modules/jaraco-functools/default.nix
-index 9f63221575dd..bbc107fdda4f 100644
---- a/pkgs/development/python-modules/jaraco-functools/default.nix
-+++ b/pkgs/development/python-modules/jaraco-functools/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchPypi,
-   jaraco-classes,
-@@ -35,6 +36,9 @@ buildPythonPackage rec {
-     pytestCheckHook
+diff --git a/pkgs/development/python-modules/proxy-py/default.nix b/pkgs/development/python-modules/proxy-py/default.nix
+index 7b7bc1c8d538..df174a125588 100644
+--- a/pkgs/development/python-modules/proxy-py/default.nix
++++ b/pkgs/development/python-modules/proxy-py/default.nix
+@@ -62,6 +62,8 @@ buildPythonPackage rec {
+     requests
    ];
  
-+  # test is flaky on darwin
-+  disabledTests = if stdenv.isDarwin then [ "test_function_throttled" ] else null;
++  __darwinAllowLocalNetworking = true;
 +
-   pythonNamespaces = [ "jaraco" ];
- 
-   pythonImportsCheck = [ "jaraco.functools" ];
+   preCheck = ''
+     export HOME=$(mktemp -d);
+   '';

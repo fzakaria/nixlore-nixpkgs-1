@@ -1,45 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "goffrie" <goffrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] libgsf: 1.14.52 -> 1.14.53
-Date: Tue, 15 Oct 2024 07:20:10 +0000
-Message-ID: <348710.patch.d75eef6890dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] [Backport release-24.05] libgsf: 1.14.52 -> 1.14.53 (#347193)
+Date: Tue, 15 Oct 2024 07:20:11 +0000
+Message-ID: <348710.patch.b5c4e15e539e@nixpkgs.nixlore.dev>
 In-Reply-To: <348710@nixpkgs.nixlore.dev>
 References: <348710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348710/commits/d75eef6890dc07d7d63470c3041a7b67c2dac50c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348710/commits/b5c4e15e539e18249d50a41ef14c97f4047bfcb7
 X-GitHub-Login: goffrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-42415.
-
-Changes:
-https://gitlab.gnome.org/GNOME/libgsf/-/compare/LIBGSF_1_14_52...LIBGSF_1_14_53?from_project_id=1545&straight=false
-(cherry picked from commit d9c6ee2f171a8ee6664d08c129182728f327c676)
----
- pkgs/development/libraries/libgsf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libgsf/default.nix b/pkgs/development/libraries/libgsf/default.nix
-index bd3ece423599..1f93139eb02d 100644
---- a/pkgs/development/libraries/libgsf/default.nix
-+++ b/pkgs/development/libraries/libgsf/default.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libgsf";
--  version = "1.14.52";
-+  version = "1.14.53";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = "libgsf";
-     rev = "LIBGSF_${lib.replaceStrings ["."] ["_"] version}";
--    hash = "sha256-uSi2/pZiST07YutU8SHNoY2LifEQhohQeyaH9spyG2s=";
-+    hash = "sha256-vC/6QEoV6FvFxQ0YlMkBbTmAtqbkvgZf+9BU8epi8yo=";
-   };
- 
-   postPatch = ''
+[nixlore: commit b5c4e15e539e18249d50a41ef14c97f4047bfcb7 is a merge and has no patch of its own.]

@@ -1,17 +1,24 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pebble: 2.4.0 -> 2.6.0
-Date: Thu, 10 Oct 2024 03:53:36 +0000
-Message-ID: <331721.c2403886674@nixpkgs.nixlore.dev>
-In-Reply-To: <331721@nixpkgs.nixlore.dev>
-References: <331721@nixpkgs.nixlore.dev>
+Subject: Re: systemd's udevadm fails in extra-utils
+Date: Tue, 15 Oct 2024 02:36:16 +0000
+Message-ID: <331907.c2412690141@nixpkgs.nixlore.dev>
+In-Reply-To: <331907@nixpkgs.nixlore.dev>
+References: <331907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331721#issuecomment-2403886674
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331907#issuecomment-2412690141
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the error looks like a compiler one anyway so checking it builds SGTM :)
-
-Thanks for this.
+Testing with this overlay if it fixes the issue:
+```nix
+systemd.override {
+  stdenv = stdenv.override {
+    cc = stdenv.cc.override {
+      inherit (gnuStdenv.cc) bintools;
+    };
+  };
+}
+```

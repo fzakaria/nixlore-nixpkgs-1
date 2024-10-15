@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dmenu: fix build on `staging-next`
-Date: Tue, 15 Oct 2024 20:54:44 +0000
-Message-ID: <348884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dmenu: fix build on `staging-next`
+Date: Tue, 15 Oct 2024 20:54:45 +0000
+Message-ID: <348884.patch.3c083ef2ee3c@nixpkgs.nixlore.dev>
+In-Reply-To: <348884@nixpkgs.nixlore.dev>
+References: <348884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348884/commits/3c083ef2ee3ceb78bb38daebb17d87419710a365
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,37 +27,46 @@ Without the change `dmenu` fails to build on `staging-next` as:
     dmenu> make: *** [Makefile:12: dmenu.o] Error 1
 
 The change uses `pkg-config` to discover library dependencies and lib paths.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/dmenu/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348884
-base-commit: e2daa3d1b04d5e932a11a28ccac49dfb24292c02
+diff --git a/pkgs/applications/misc/dmenu/default.nix b/pkgs/applications/misc/dmenu/default.nix
+index 089a421ccc15..75ae73179cf3 100644
+--- a/pkgs/applications/misc/dmenu/default.nix
++++ b/pkgs/applications/misc/dmenu/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, libX11, libXinerama, libXft, zlib, writeText
++{ lib, stdenv, fetchurl, fontconfig, libX11, libXinerama, libXft, pkg-config, zlib, writeText
+ , conf ? null, patches ? null
+   # update script dependencies
+ , gitUpdater }:
+@@ -12,7 +12,8 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-Go9T5v0tdJg57IcMXiez4U2lw+6sv8uUXRWeHVQzeV8=";
+   };
+ 
+-  buildInputs = [ libX11 libXinerama zlib libXft ];
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ fontconfig libX11 libXinerama zlib libXft ];
+ 
+   inherit patches;
+ 
+@@ -28,11 +29,15 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   preConfigure = ''
+-    sed -i "s@PREFIX = /usr/local@PREFIX = $out@g" config.mk
++    makeFlagsArray+=(
++      PREFIX="$out"
++      CC="$CC"
++      # default config.mk hardcodes dependent libraries and include paths
++      INCS="`$PKG_CONFIG --cflags fontconfig x11 xft xinerama`"
++      LIBS="`$PKG_CONFIG --libs   fontconfig x11 xft xinerama`"
++    )
+   '';
+ 
+-  makeFlags = [ "CC:=$(CC)" ];
+-
+   passthru.updateScript = gitUpdater { url = "git://git.suckless.org/dmenu"; };
+ 
+   meta = with lib; {

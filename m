@@ -1,8 +1,8 @@
 From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] (deprecated) stardrop: init at 1.2.1
-Date: Tue, 15 Oct 2024 22:12:12 +0000
-Message-ID: <338661.closed.1729030332@nixpkgs.nixlore.dev>
+Date: Tue, 15 Oct 2024 22:12:46 +0000
+Message-ID: <338661.reopened.1729030366@nixpkgs.nixlore.dev>
 In-Reply-To: <338661@nixpkgs.nixlore.dev>
 References: <338661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

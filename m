@@ -1,15 +1,17 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msedgedriver: init at 130.0.2849.1
-Date: Tue, 15 Oct 2024 16:15:44 +0000
-Message-ID: <348821.c2414459073@nixpkgs.nixlore.dev>
-In-Reply-To: <348821@nixpkgs.nixlore.dev>
-References: <348821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: 5.026 -> 5.028
+Date: Tue, 15 Oct 2024 16:16:28 +0000
+Message-ID: <348799.r2369921475@nixpkgs.nixlore.dev>
+In-Reply-To: <348799@nixpkgs.nixlore.dev>
+References: <348799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348821#issuecomment-2414459073
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348799#pullrequestreview-2369921475
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-would close #192050
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

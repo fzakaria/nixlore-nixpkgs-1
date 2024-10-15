@@ -1,42 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-backend-git: 0.1.6 -> 0.1.7
-Date: Tue, 15 Oct 2024 16:04:47 +0000
-Message-ID: <348817.patch.f8ec7ec05ded@nixpkgs.nixlore.dev>
-In-Reply-To: <348817@nixpkgs.nixlore.dev>
-References: <348817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.mdformat: 0.7.17 -> 0.7.18
+Date: Tue, 15 Oct 2024 16:08:38 +0000
+Message-ID: <348809.c2414443539@nixpkgs.nixlore.dev>
+In-Reply-To: <348809@nixpkgs.nixlore.dev>
+References: <348809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348817/commits/f8ec7ec05dede76769b93b3a60d72c344cb9ca19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348809#issuecomment-2414443539
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-backend-git/default.nix    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 348809` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-backend-git/default.nix b/pkgs/applications/networking/cluster/terraform-backend-git/default.nix
-index a78b339c087a..54bbb1b13b1e 100644
---- a/pkgs/applications/networking/cluster/terraform-backend-git/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-backend-git/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "terraform-backend-git";
--  version = "0.1.6";
-+  version = "0.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "plumber-cd";
-     repo = "terraform-backend-git";
-     rev = "v${version}";
--    hash = "sha256-ZbQfL7uKCFD98HcoeqscZaIsWFvWH0Ytzlqr6fMmXUs=";
-+    hash = "sha256-mLgUA7f4enlVuQx4VM3QbNuaAq7FgDaRyiG0sbT31ng=";
-   };
- 
--  vendorHash = "sha256-Y/4UgG/2Vp+gxBnGrNpAgRNfPZWJXhVo8TVa/VfOYt0=";
-+  vendorHash = "sha256-vFx59dIdniLRP0xHcD3c22GidZOPdGZvmvg/BvxFBGI=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+  55 packages built:
+
+- mdformat
+- nbqa
+- nbqa.dist
+- python311Packages.mdformat
+- python311Packages.mdformat-admon
+- python311Packages.mdformat-admon.dist
+- python311Packages.mdformat-beautysh
+- python311Packages.mdformat-beautysh.dist
+- python311Packages.mdformat-footnote
+- python311Packages.mdformat-footnote.dist
+- python311Packages.mdformat-frontmatter
+- python311Packages.mdformat-frontmatter.dist
+- python311Packages.mdformat-gfm
+- python311Packages.mdformat-gfm-alerts
+- python311Packages.mdformat-gfm-alerts.dist
+- python311Packages.mdformat-gfm.dist
+- python311Packages.mdformat-mkdocs
+- python311Packages.mdformat-mkdocs.dist
+- python311Packages.mdformat-nix-alejandra
+- python311Packages.mdformat-nix-alejandra.dist
+- python311Packages.mdformat-simple-breaks
+- python311Packages.mdformat-simple-breaks.dist
+- python311Packages.mdformat-tables
+- python311Packages.mdformat-tables.dist
+- python311Packages.mdformat-toc
+- python311Packages.mdformat-toc.dist
+- python311Packages.mdformat.dist
+- python311Packages.mypy-boto3-builder
+- python311Packages.mypy-boto3-builder.dist
+- python312Packages.mdformat
+- python312Packages.mdformat-admon
+- python312Packages.mdformat-admon.dist
+- python312Packages.mdformat-beautysh
+- python312Packages.mdformat-beautysh.dist
+- python312Packages.mdformat-footnote
+- python312Packages.mdformat-footnote.dist
+- python312Packages.mdformat-frontmatter
+- python312Packages.mdformat-frontmatter.dist
+- python312Packages.mdformat-gfm
+- python312Packages.mdformat-gfm-alerts
+- python312Packages.mdformat-gfm-alerts.dist
+- python312Packages.mdformat-gfm.dist
+- python312Packages.mdformat-mkdocs
+- python312Packages.mdformat-mkdocs.dist
+- python312Packages.mdformat-nix-alejandra
+- python312Packages.mdformat-nix-alejandra.dist
+- python312Packages.mdformat-simple-breaks
+- python312Packages.mdformat-simple-breaks.dist
+- python312Packages.mdformat-tables
+- python312Packages.mdformat-tables.dist
+- python312Packages.mdformat-toc
+- python312Packages.mdformat-toc.dist
+- python312Packages.mdformat.dist
+- python312Packages.mypy-boto3-builder
+- python312Packages.mypy-boto3-builder.dist

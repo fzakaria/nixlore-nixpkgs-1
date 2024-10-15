@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irods: 4.3.1 -> 4.3.3
-Date: Tue, 15 Oct 2024 07:38:17 +0000
-Message-ID: <348576.rc1800617685@nixpkgs.nixlore.dev>
-In-Reply-To: <348576.rc1800528471@nixpkgs.nixlore.dev>
-References: <348576@nixpkgs.nixlore.dev> <348576.rc1800528471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3{11,12}Packages.nose: drop
+Date: Tue, 15 Oct 2024 07:40:26 +0000
+Message-ID: <348699.c2413126485@nixpkgs.nixlore.dev>
+In-Reply-To: <348699@nixpkgs.nixlore.dev>
+References: <348699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348576#discussion_r1800617685
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348699#issuecomment-2413126485
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/irods/default.nix b/pkgs/tools/filesystems/irods/default.nix
-> @@ -1,89 +1,172 @@
-> [...]
-> +        "-DCMAKE_INSTALL_PREFIX=${stdenv.out}"
-> +        "-DIRODS_DIR=${irods}/lib/irods/cmake"
-> +        "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath,${irods}/lib"
-> +        "-DCMAKE_MODULE_LINKER_FLAGS=-Wl,-rpath,${irods}/lib"
-> +        "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-rpath,${irods}/lib"
-> +      ];
-> +
-> +      meta = common.meta // {
-
-Fair enough!
+Ah, phew, it’s not quite my fault: the file changed since I started that branch locally and “removed” the nose parameter from that location by moving it further down the file, and the accursed three‐way merge decided that we had made the same change and that therefore it was fine to drop mine. https://github.com/NixOS/nixpkgs/pull/348716 fixes it.

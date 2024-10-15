@@ -1,26 +1,18 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "minhtrancccp" <minhtrancccp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpwgraph: 0.7.5 -> 0.7.8
-Date: Tue, 15 Oct 2024 19:11:17 +0000
-Message-ID: <348859.c2414808865@nixpkgs.nixlore.dev>
-In-Reply-To: <348859@nixpkgs.nixlore.dev>
-References: <348859@nixpkgs.nixlore.dev>
+Subject: Re: `'targetPlatforms' missing` when `nixos-rebuild` with `nixpkgs` >= `nixos-unstable` in flake
+Date: Tue, 15 Oct 2024 19:12:28 +0000
+Message-ID: <348832.c2414810938@nixpkgs.nixlore.dev>
+In-Reply-To: <348832@nixpkgs.nixlore.dev>
+References: <348832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348859#issuecomment-2414808865
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348832#issuecomment-2414810938
+X-GitHub-Login: minhtrancccp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Does that mean you're using the cosmic overlay, which uses some non-Nixpkgs rustc?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 348859`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qpwgraph
+that suggestion helps in my case, as now i can rebuild by disabling this overlay:
+https://github.com/oppiliappan/statix/blob/d324490e45bcda1b664f28b6f88da8580deda76b/flake.nix#L39

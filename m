@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lz-n: 2.8.0 -> 2.8.1
-Date: Tue, 15 Oct 2024 16:15:15 +0000
-Message-ID: <348801.merged.1729008915@nixpkgs.nixlore.dev>
-In-Reply-To: <348801@nixpkgs.nixlore.dev>
-References: <348801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msedgedriver: init at 130.0.2849.1
+Date: Tue, 15 Oct 2024 16:15:44 +0000
+Message-ID: <348821.c2414459073@nixpkgs.nixlore.dev>
+In-Reply-To: <348821@nixpkgs.nixlore.dev>
+References: <348821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348801
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348821#issuecomment-2414459073
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d705079248a3b9cb21bc27f34099a70d0088fa4.
+would close #192050

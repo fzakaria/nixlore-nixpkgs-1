@@ -1,12 +1,12 @@
 From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/49] sshd: Disallow using acct(2)
-Date: Tue, 15 Oct 2024 06:52:58 +0000
-Message-ID: <348701.patch.f21ae0c96295@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/49] sshd: Disallow tracing arbitrary processes using ptrace(2) and more
+Date: Tue, 15 Oct 2024 06:52:59 +0000
+Message-ID: <348701.patch.687dfb723fd7@nixpkgs.nixlore.dev>
 In-Reply-To: <348701@nixpkgs.nixlore.dev>
 References: <348701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348701/commits/f21ae0c96295882f74c78ef191fca1cb2ed646d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348701/commits/687dfb723fd7cd43f5945a4bd24b72e2c03e613e
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,14 +20,14 @@ See `man 7 capabilities` for details.
  1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index 1e4745790a80..3e90c8431941 100644
+index 3e90c8431941..314127c926b5 100644
 --- a/nixos/modules/services/networking/ssh/sshd.nix
 +++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -883,6 +883,7 @@ in
-                 "~CAP_SYS_BOOT"
+@@ -884,6 +884,7 @@ in
                  "~CAP_SYS_MODULE"
                  "~CAP_SYS_NICE"
-+                "~CAP_SYS_PACCT"
+                 "~CAP_SYS_PACCT"
++                "~CAP_SYS_PTRACE"
                ];
                ExecStart =
                  (lib.optionalString cfg.startWhenNeeded "-")

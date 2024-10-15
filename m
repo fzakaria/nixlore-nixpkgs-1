@@ -1,40 +1,44 @@
-From: "aleksana" <me@aleksana.moe>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] gnome-graphs: 1.8.1 -> 1.8.2
-Date: Tue, 15 Oct 2024 09:46:36 +0000
-Message-ID: <348746.patch.34505e7c101a@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] cliphist: 0.5.0 -> 0.6.0
+Date: Tue, 15 Oct 2024 09:46:37 +0000
+Message-ID: <348746.patch.e47efb2009c8@nixpkgs.nixlore.dev>
 In-Reply-To: <348746@nixpkgs.nixlore.dev>
 References: <348746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746/commits/34505e7c101aa504944389b95a3a92620a5f4795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746/commits/e47efb2009c8aae360c9f1387398f36d01941f96
 X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gn/gnome-graphs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/wayland/cliphist/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-graphs/package.nix b/pkgs/by-name/gn/gnome-graphs/package.nix
-index 46f9de8f34ca..3a635d515d79 100644
---- a/pkgs/by-name/gn/gnome-graphs/package.nix
-+++ b/pkgs/by-name/gn/gnome-graphs/package.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/tools/wayland/cliphist/default.nix b/pkgs/tools/wayland/cliphist/default.nix
+index 0cbb856162b2..343444d79ffe 100644
+--- a/pkgs/tools/wayland/cliphist/default.nix
++++ b/pkgs/tools/wayland/cliphist/default.nix
+@@ -6,16 +6,16 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "gnome-graphs";
--  version = "1.8.1";
-+  version = "1.8.2";
-   pyproject = false;
+ buildGoModule rec {
+   pname = "cliphist";
+-  version = "0.5.0";
++  version = "0.6.0";
  
-   src = fetchFromGitLab {
-@@ -25,7 +25,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "World";
-     repo = "Graphs";
-     rev = "v${version}";
--    hash = "sha256-ae6lyyr3vvENyn1kKc8Va4I++7B0rdURwjEpA9klLGg=";
-+    hash = "sha256-juKo4pFAjowGaykHkByfA9kEJ68z1ttGhA0OsfHt/XM=";
+   src = fetchFromGitHub {
+     owner = "sentriz";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-U78G7X9x3GQg3qcBINni8jWa0wSXQu+TjYChuRPPcLE=";
++    repo = "cliphist";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-AWLcHUwFphfUt6gCal+/OqfRmXs7I1m2Xcshe7kPFxQ=";
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-O4jOFWygmFxm8ydOq1xtB1DESyWpFGXeSp8a6tT+too=";
++  vendorHash = "sha256-gG8v3JFncadfCEUa7iR6Sw8nifFNTciDaeBszOlGntU=";
+ 
+   postInstall = ''
+     cp ${src}/contrib/* $out/bin/

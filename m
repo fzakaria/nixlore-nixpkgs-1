@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: 1.11.79 -> 1.11.81
-Date: Tue, 15 Oct 2024 17:19:36 +0000
-Message-ID: <348779.c2414592020@nixpkgs.nixlore.dev>
-In-Reply-To: <348779@nixpkgs.nixlore.dev>
-References: <348779@nixpkgs.nixlore.dev>
+Subject: Re: Present tool fails immediately upon launching.
+Date: Tue, 15 Oct 2024 17:21:07 +0000
+Message-ID: <348788.c2414594766@nixpkgs.nixlore.dev>
+In-Reply-To: <348788@nixpkgs.nixlore.dev>
+References: <348788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348779#issuecomment-2414592020
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348788#issuecomment-2414594766
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #348838
+@vendion I added PR for the fix (https://github.com/NixOS/nixpkgs/pull/348837), feel free to check it out and confirm that it fixes the issue.

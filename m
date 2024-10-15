@@ -1,18 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.remote-sshfs-nvim: init at 2024-08-29
-Date: Tue, 15 Oct 2024 18:09:25 +0000
-Message-ID: <348018.c2414690818@nixpkgs.nixlore.dev>
-In-Reply-To: <348018@nixpkgs.nixlore.dev>
-References: <348018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.10.9-zen1 -> 6.11.2-zen1; linuxKernel.kernels.linux_lqx: 6.10.9-lqx1 -> 6.11.2-lqx1
+Date: Tue, 15 Oct 2024 18:14:30 +0000
+Message-ID: <347734.c2414700593@nixpkgs.nixlore.dev>
+In-Reply-To: <347734@nixpkgs.nixlore.dev>
+References: <347734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348018#issuecomment-2414690818
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347734#issuecomment-2414700593
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I ran the update script, but now it says that there are merge conflicts with the PR. Did I do something wrong?
-
-@Rose-David The update script also commits the changed files by default (use the `-n` flag to disable this in the future).
-Please delete those generated commits, to delete the last 2 commits you can run `git reset HEAD~2`. Then only commit the `remote-sshfs-nvim` addition in `generated.nix`. After that you need to force push.
+FYI: As the zen kernel should also struggle on auto backporting due to https://github.com/NixOS/nixpkgs/commit/988bf19f2cae199f133475a403ab8b909bbae3d0 you might want to do a similar backport to what was done here for xanmod https://github.com/NixOS/nixpkgs/pull/348702

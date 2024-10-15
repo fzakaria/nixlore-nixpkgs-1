@@ -1,19 +1,17 @@
-From: "martinbaillie" <martinbaillie@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscaled: Add option to disable Taildrop
-Date: Tue, 15 Oct 2024 09:18:08 +0000
-Message-ID: <346957.r2368684585@nixpkgs.nixlore.dev>
-In-Reply-To: <346957@nixpkgs.nixlore.dev>
-References: <346957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networkd: support systemd-creds in WireGuard
+Date: Tue, 15 Oct 2024 18:17:41 +0000
+Message-ID: <346964.r2370216890@nixpkgs.nixlore.dev>
+In-Reply-To: <346964@nixpkgs.nixlore.dev>
+References: <346964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346957#pullrequestreview-2368684585
-X-GitHub-Login: martinbaillie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346964#pullrequestreview-2370216890
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Lgtm
-
-Reviewed-by: martinbaillie <martinbaillie@users.noreply.github.com>
+Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>

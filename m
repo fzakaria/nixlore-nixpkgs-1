@@ -1,15 +1,21 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "ShadowApex" <ShadowApex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nsis: 3.06.1 -> 3.10
-Date: Fri, 11 Oct 2024 20:10:07 +0000
-Message-ID: <292161.c2408059902@nixpkgs.nixlore.dev>
-In-Reply-To: <292161@nixpkgs.nixlore.dev>
-References: <292161@nixpkgs.nixlore.dev>
+Subject: Re: Package request: OpenGamepadUI
+Date: Tue, 15 Oct 2024 16:36:27 +0000
+Message-ID: <292079.c2414503074@nixpkgs.nixlore.dev>
+In-Reply-To: <292079@nixpkgs.nixlore.dev>
+References: <292079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292161#issuecomment-2408059902
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292079#issuecomment-2414503074
+X-GitHub-Login: ShadowApex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@idleberg can you resubmit the PR so the sha256 isn't mismatched ?
+I have created a pull request to include InputPlumber here:
+https://github.com/NixOS/nixpkgs/pull/344346
+
+A :+1: reaction will give the request more visibility.
+
+I also have created a derivation and NixOS module for OpenGamepadUI here that I plan on creating a separate PR for in the near future:
+https://gitlab.com/shadowapex/nix-channel/-/blob/main/pkgs/by-name/op/opengamepadui/package.nix?ref_type=heads

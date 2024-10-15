@@ -1,47 +1,48 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] mpv: remove `screenSaverSupport` flag
-Date: Tue, 15 Oct 2024 16:47:00 +0000
-Message-ID: <348827.patch.01f798521fc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] mpv: remove `xineramaSupport` flag
+Date: Tue, 15 Oct 2024 16:47:01 +0000
+Message-ID: <348827.patch.fefef477f99b@nixpkgs.nixlore.dev>
 In-Reply-To: <348827@nixpkgs.nixlore.dev>
 References: <348827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348827/commits/01f798521fc194723343a6b1dce7251f1d86d537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348827/commits/fefef477f99b8203b2b6b78404cd619ddf5b9dd5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required as part of X11 support since the Meson transition.
+Removed upstream:
+<https://github.com/mpv-player/mpv/commit/200992f90c49fdc2d5605cf79ffaa5247fd62e3e>.
 ---
- pkgs/applications/video/mpv/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/applications/video/mpv/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index aec2083f09e3..7f12e9516846 100644
+index 7f12e9516846..dfe27d34276d 100644
 --- a/pkgs/applications/video/mpv/default.nix
 +++ b/pkgs/applications/video/mpv/default.nix
-@@ -82,7 +82,6 @@
-   pipewireSupport ? stdenv.hostPlatform.isLinux,
-   pulseSupport ? config.pulseaudio or stdenv.hostPlatform.isLinux,
-   rubberbandSupport ? true,
--  screenSaverSupport ? true,
-   sdl2Support ? !stdenv.hostPlatform.isDarwin,
-   sixelSupport ? false,
-   vaapiSupport ? x11Support || waylandSupport,
-@@ -199,7 +198,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ lib.optionals pipewireSupport [ pipewire ]
-     ++ lib.optionals pulseSupport [ libpulseaudio ]
-     ++ lib.optionals rubberbandSupport [ rubberband ]
--    ++ lib.optionals screenSaverSupport [ libXScrnSaver ]
-     ++ lib.optionals sdl2Support [ SDL2 ]
-     ++ lib.optionals sixelSupport [ libsixel ]
-     ++ lib.optionals vaapiSupport [ libva ]
-@@ -223,6 +221,7 @@ stdenv.mkDerivation (finalAttrs: {
-       libXxf86vm
-       libXrandr
+@@ -18,7 +18,6 @@
+   libX11,
+   libXScrnSaver,
+   libXext,
+-  libXinerama,
+   libXpresent,
+   libXrandr,
+   libXv,
+@@ -90,7 +89,6 @@
+   vulkanSupport ? true,
+   waylandSupport ? stdenv.hostPlatform.isLinux,
+   x11Support ? stdenv.hostPlatform.isLinux,
+-  xineramaSupport ? stdenv.hostPlatform.isLinux,
+   xvSupport ? stdenv.hostPlatform.isLinux,
+   zimgSupport ? true,
+ }:
+@@ -223,7 +221,6 @@ stdenv.mkDerivation (finalAttrs: {
        libXpresent
-+      libXScrnSaver
+       libXScrnSaver
      ]
-     ++ lib.optionals xineramaSupport [ libXinerama ]
+-    ++ lib.optionals xineramaSupport [ libXinerama ]
      ++ lib.optionals xvSupport [ libXv ]
+     ++ lib.optionals zimgSupport [ zimg ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [ nv-codec-headers-11 ];

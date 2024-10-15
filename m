@@ -1,58 +1,38 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.open-clip-torch: 2.26.1 -> 2.27.0
-Date: Tue, 15 Oct 2024 21:55:45 +0000
-Message-ID: <348896.patch.05d8994d75f1@nixpkgs.nixlore.dev>
-In-Reply-To: <348896@nixpkgs.nixlore.dev>
-References: <348896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: Fix broken `-I` option
+Date: Tue, 15 Oct 2024 22:00:15 +0000
+Message-ID: <348886.c2415243894@nixpkgs.nixlore.dev>
+In-Reply-To: <348886@nixpkgs.nixlore.dev>
+References: <348886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348896/commits/05d8994d75f134bf66ad7fe94a2e9a8b35c16b20
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348886#issuecomment-2415243894
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mlfoundations/open_clip/compare/refs/tags/v2.26.1...v2.27.0
+@andersk I think all that needs to be different here is moving `-I` back to where it was before, where it's only added to `extraBuildFlags` and not `copyFlags`. I also think this is a bug in the `nix-copy-closure` man page, which says that it supports `-I` when it clearly doesn't, but of course I don't think we're going to address that in this PR.
 
-Changelog: https://github.com/mlfoundations/open_clip/releases/tag/v2.27.0
----
- pkgs/development/python-modules/open-clip-torch/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+```diff
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index d2ce500752..13bf60dfb1 100755
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -102,11 +102,11 @@
+       --use-substitutes|--substitute-on-destination|-s)
+         copyFlags+=("-s")
+         ;;
+-      --builders)
++      -I|--builders)
+         j="$1"; shift 1
+         extraBuildFlags+=("$i" "$j")
+         ;;
+-      -I|--max-jobs|-j|--cores|--log-format)
++      --max-jobs|-j|--cores|--log-format)
+         j="$1"; shift 1
+         extraBuildFlags+=("$i" "$j")
+         copyFlags+=("$i" "$j")
+```
 
-diff --git a/pkgs/development/python-modules/open-clip-torch/default.nix b/pkgs/development/python-modules/open-clip-torch/default.nix
-index a315c3d0d070..2dbd6db3e0b6 100644
---- a/pkgs/development/python-modules/open-clip-torch/default.nix
-+++ b/pkgs/development/python-modules/open-clip-torch/default.nix
-@@ -11,6 +11,7 @@
-   huggingface-hub,
-   protobuf,
-   regex,
-+  safetensors,
-   sentencepiece,
-   timm,
-   torch,
-@@ -28,14 +29,14 @@
- }:
- buildPythonPackage rec {
-   pname = "open-clip-torch";
--  version = "2.26.1";
-+  version = "2.27.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mlfoundations";
-     repo = "open_clip";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XjPOsGet8VNzwEwzz14f1nF3XOgpkb4OERIc6VrDDZ8=";
-+    hash = "sha256-1LdxgRl72fDYdM9tZKMnHTvAY5QsWYiQSDWEGrngaOo=";
-   };
- 
-   build-system = [ pdm-backend ];
-@@ -45,6 +46,7 @@ buildPythonPackage rec {
-     huggingface-hub
-     protobuf
-     regex
-+    safetensors
-     sentencepiece
-     timm
-     torch
+If this suggestion doesn't work for you then I'll merge this as is, but I'd like to make that little change if you don't mind.

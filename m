@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clap: 1.2.1 -> 1.2.2
-Date: Tue, 15 Oct 2024 04:20:38 +0000
-Message-ID: <348672.patch.004893d86742@nixpkgs.nixlore.dev>
-In-Reply-To: <348672@nixpkgs.nixlore.dev>
-References: <348672@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsLLVM.gettext
+Date: Tue, 15 Oct 2024 04:23:45 +0000
+Message-ID: <348658.c2412867058@nixpkgs.nixlore.dev>
+In-Reply-To: <348658@nixpkgs.nixlore.dev>
+References: <348658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348672/commits/004893d86742115a7c17783b0ab3d1423869a193
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348658#issuecomment-2412867058
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/clap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://bugs.gentoo.org/938934 2024
 
-diff --git a/pkgs/development/libraries/clap/default.nix b/pkgs/development/libraries/clap/default.nix
-index 1fc6d5a2d420..7bd9dca846f1 100644
---- a/pkgs/development/libraries/clap/default.nix
-+++ b/pkgs/development/libraries/clap/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clap";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "free-audio";
-     repo = "clap";
-     rev = finalAttrs.version;
--    hash = "sha256-3VDl6hMSRFrMtYeiUMoZhJf0wkMxVs9ZELKJqLGYJ+g=";
-+    hash = "sha256-W3cvAtBrd+zyGj7xNSuFFChUUVjRadH6aCv5Zcvq/qs=";
-   };
- 
-   postPatch = ''
+Search `"redeclaration of 'getcwd' must have the 'overloadable' attribute"` on google
+
+https://github.com/navit-gps/navit/issues/1043
+
+https://github.com/EdgeApp/android-ndk-linux/blob/def2e160ed1275be593e31afc6432c671752869c/sysroot/usr/include/sys/cdefs.h#L314

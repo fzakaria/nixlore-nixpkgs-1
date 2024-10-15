@@ -1,39 +1,36 @@
 From: "vinylen" <vinylen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] terraform-providers.scaleway: 2.44.0 -> 2.46.0
-Date: Tue, 15 Oct 2024 09:46:05 +0000
-Message-ID: <348746.patch.b81ec82d6fbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] terraform-providers.selectel: 5.3.0 -> 5.4.0
+Date: Tue, 15 Oct 2024 09:46:06 +0000
+Message-ID: <348746.patch.174300cb02cd@nixpkgs.nixlore.dev>
 In-Reply-To: <348746@nixpkgs.nixlore.dev>
 References: <348746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746/commits/b81ec82d6fbd9ae33cc4f79d9ebe85075468ecd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746/commits/174300cb02cdb7d572fe148e42079fc3a428714e
 X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 3a8bb39a029a..ef588053d277 100644
+index ef588053d277..f4cff496b182 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1066,13 +1066,13 @@
+@@ -1084,11 +1084,11 @@
      "vendorHash": null
    },
-   "scaleway": {
--    "hash": "sha256-h30SfKtx2l9zp9ZGy1KRoQRmb83B4e48R/URJ2I2J+U=",
-+    "hash": "sha256-Tv71Cdypc8AWE9ZcDL6H7rCertobLhlFD4QNNHQFSG4=",
-     "homepage": "https://registry.terraform.io/providers/scaleway/scaleway",
-     "owner": "scaleway",
-     "repo": "terraform-provider-scaleway",
--    "rev": "v2.44.0",
-+    "rev": "v2.46.0",
+   "selectel": {
+-    "hash": "sha256-cLN0wNT8Yn+uiaGZFzdDg1ZN4pzm5VHriMgRGZv3ZpU=",
++    "hash": "sha256-EclmqCRBpgYZ5TXJFJtoOuuzuWRcgcla+LRy0qbCG9M=",
+     "homepage": "https://registry.terraform.io/providers/selectel/selectel",
+     "owner": "selectel",
+     "repo": "terraform-provider-selectel",
+-    "rev": "v5.3.0",
++    "rev": "v5.4.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-crp1XJRsWBEhRFC1CzLTgBTrTLaM2Y39Mwx+l1mg0Ks="
-+    "vendorHash": "sha256-prgVm9z7PbJt2Aw2OY76ikbkK4sTyqb8Xmz2aRhhVQg="
+     "vendorHash": "sha256-MP44e56j7rLyT4+TbFDfDb5GNc/LzZNLplm1/qqeGiw="
    },
-   "secret": {
-     "hash": "sha256-MmAnA/4SAPqLY/gYcJSTnEttQTsDd2kEdkQjQj6Bb+A=",

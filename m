@@ -1,16 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.impatience: 0.5.1 -> 0.5.2
-Date: Tue, 15 Oct 2024 04:22:03 +0000
-Message-ID: <348360.c2412865740@nixpkgs.nixlore.dev>
-In-Reply-To: <348360@nixpkgs.nixlore.dev>
-References: <348360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultwarden: 1.32.1 -> 1.32.2
+Date: Tue, 15 Oct 2024 04:22:18 +0000
+Message-ID: <348531.r2368130607@nixpkgs.nixlore.dev>
+In-Reply-To: <348531@nixpkgs.nixlore.dev>
+References: <348531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348360#issuecomment-2412865740
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348531#pullrequestreview-2368130607
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timbertson merge not permitted (#305350): 
-pkgs/desktops/gnome/extensions/impatience/default.nix is not in pkgs/by-name/
+Approved.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>

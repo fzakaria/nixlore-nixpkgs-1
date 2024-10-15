@@ -1,17 +1,15 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prometheus-restic-exporter: add option to specify repository as a file
-Date: Tue, 15 Oct 2024 14:41:11 +0000
-Message-ID: <344983.r2369593776@nixpkgs.nixlore.dev>
-In-Reply-To: <344983@nixpkgs.nixlore.dev>
-References: <344983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llm-ollama: init at 0.8.1
+Date: Tue, 15 Oct 2024 16:45:47 +0000
+Message-ID: <344746.c2414521599@nixpkgs.nixlore.dev>
+In-Reply-To: <344746@nixpkgs.nixlore.dev>
+References: <344746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344983#pullrequestreview-2369593776
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344746#issuecomment-2414521599
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MinerSebas <MinerSebas@users.noreply.github.com>
+Thank you for the review @AndersonTorres, I've resolved all comments and force pushed

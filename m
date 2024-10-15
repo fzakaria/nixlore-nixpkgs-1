@@ -1,21 +1,24 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "mrgiles" <mrgiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lenovo-legion: 0.0.12 -> 0.0.18 with patches in master
-Date: Tue, 15 Oct 2024 07:08:30 +0000
-Message-ID: <348417.c2413068633@nixpkgs.nixlore.dev>
-In-Reply-To: <348417@nixpkgs.nixlore.dev>
-References: <348417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k8sgpt: 0.3.30 -> 0.3.41; move to by-name
+Date: Tue, 15 Oct 2024 07:30:17 +0000
+Message-ID: <348479.c2413107442@nixpkgs.nixlore.dev>
+In-Reply-To: <348479@nixpkgs.nixlore.dev>
+References: <348479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348417#issuecomment-2413068633
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348479#issuecomment-2413107442
+X-GitHub-Login: mrgiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > If you think it's a flakyness bug I could run it again.
-> 
-> Build log shows the error is in python-pyqt6, not lenovo-legion. Maybe we should wait several hours or days for fixing on python-pyqt6 in current master, or we may run build test against current nixos-unstable?
+Thanks for checking @kranurag7. 
 
-Seems like pyqt6 is incompatible with qt 6.8 which is in master. Either we push for upstream to move to pyside or we wait for pyqt6 to release a compatible version, it looks like it's closed source so not easily fixed from our side.
+I tried with `CGO_ENABLED = 1`. 
+The build failed very early on. It didn't even start the `Running Phase:...` portion, so no logs.
 
-I made a PR upgrading pyqt to 6.7.1 which is the latest but it's still broken: https://github.com/NixOS/nixpkgs/pull/348697
+```
+Applying `nixpkgs` diff...
+error: patch failed: pkgs/applications/networking/cluster/k8sgpt/default.nix:13
+error: pkgs/applications/networking/cluster/k8sgpt/default.nix: patch does not apply
+```

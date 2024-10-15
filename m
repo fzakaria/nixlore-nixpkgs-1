@@ -1,30 +1,43 @@
-From: "Emily" <vcs@emily.moe>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_034/100]_mpv:_don=E2=80=99t_override_Lua_with_Lua?=
-Date: Tue, 15 Oct 2024 16:46:29 +0000
-Message-ID: <348827.patch.40a1f6de8c7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] haskell.compiler.ghc98: 9.8.3 -> 9.8.2
+Date: Tue, 15 Oct 2024 16:46:30 +0000
+Message-ID: <348827.patch.cb703b406f7b@nixpkgs.nixlore.dev>
 In-Reply-To: <348827@nixpkgs.nixlore.dev>
 References: <348827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348827/commits/40a1f6de8c7c9f6f15c8e0c4a4f01d088dbe50c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348827/commits/cb703b406f7bb2d773438f05f2d802ee66caba7d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+HLS can't be built yet with 9.8.3, so it doesn't make sense to make it a
+default yet. Unfortunately we are still missing a ghc-lib-parser release
+that works with ghc 9.8.3.
 ---
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/top-level/haskell-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2c3bc98f968f..40ee0d60265f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31183,7 +31183,6 @@ with pkgs;
- 
-   mpv-unwrapped = darwin.apple_sdk_11_0.callPackage ../applications/video/mpv {
-     stdenv = if stdenv.hostPlatform.isDarwin then swiftPackages.stdenv else stdenv;
--    inherit lua;
-   };
- 
-   # Wrap avoiding rebuild
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 865547e00228..b3f6a71d3315 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -400,7 +400,7 @@ in {
+       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
+       llvmPackages = pkgs.llvmPackages_15;
+     };
+-    ghc98 = compiler.ghc983;
++    ghc98 = compiler.ghc982; # HLS doesn't work yet with 9.8.3
+     ghc9101 = callPackage ../development/compilers/ghc/9.10.1.nix {
+       bootPkgs =
+         # For GHC 9.6 no armv7l bindists are available.
+@@ -594,7 +594,7 @@ in {
+       ghc = bh.compiler.ghc983;
+       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.8.x.nix { };
+     };
+-    ghc98 = packages.ghc983;
++    ghc98 = packages.ghc982; # HLS doesn't work yet with 9.8.3
+     ghc9101 = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghc9101;
+       ghc = bh.compiler.ghc9101;

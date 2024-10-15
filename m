@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "IGJoshua" <IGJoshua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: init at 1.300049.1
-Date: Tue, 15 Oct 2024 00:38:09 +0000
-Message-ID: <337212.c2412591798@nixpkgs.nixlore.dev>
-In-Reply-To: <337212@nixpkgs.nixlore.dev>
-References: <337212@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Dungeondraft
+Date: Tue, 15 Oct 2024 01:15:43 +0000
+Message-ID: <337290.c2412623646@nixpkgs.nixlore.dev>
+In-Reply-To: <337290@nixpkgs.nixlore.dev>
+References: <337290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#issuecomment-2412591798
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337290#issuecomment-2412623646
+X-GitHub-Login: IGJoshua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4676
+Updated #253034 to the latest version of dungeondraft. Appears to be working for me so far. The PR only supports Linux for now though, as that's the only machine I have access to.

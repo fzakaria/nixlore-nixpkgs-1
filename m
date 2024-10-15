@@ -1,27 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postgresql: set up sandboxing
-Date: Mon, 14 Oct 2024 22:47:44 +0000
-Message-ID: <344925.rc1800205066@nixpkgs.nixlore.dev>
-In-Reply-To: <344925.rc1781714424@nixpkgs.nixlore.dev>
-References: <344925@nixpkgs.nixlore.dev> <344925.rc1781714424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llm-ollama: init at 0.8.1
+Date: Tue, 15 Oct 2024 11:23:41 +0000
+Message-ID: <344746.rc1800981211@nixpkgs.nixlore.dev>
+In-Reply-To: <344746.patch.a739cd98f964@nixpkgs.nixlore.dev>
+References: <344746@nixpkgs.nixlore.dev> <344746.patch.a739cd98f964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#discussion_r1800205066
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344746#discussion_r1800981211
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -622,7 +622,46 @@ in
+> diff --git a/pkgs/by-name/ll/llm-ollama/package.nix b/pkgs/by-name/ll/llm-ollama/package.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +            DevicePolicy = "closed";
-> +            PrivateTmp = true;
-> +            ProtectHome = true;
-> +            ProtectSystem = "strict";
-> +            MemoryDenyWriteExecute = true;
-> +            NoNewPrivileges = true;
-> +            LockPersonality = true;
-> +            PrivateDevices = true;
+> +    "test_registered_models_when_ollama_is_down"
+> +  ];
+> +
+> +  pythonImportCheck = [
+> +    "llm_ollama"
+> +  ];
+> +
+> +  meta = with lib; {
 
-Then package it up if you want it and we can look into testing it.
+```suggestion
+  meta = {
+```

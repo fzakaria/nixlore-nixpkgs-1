@@ -1,28 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sense-energy: 0.12.4 -> 0.13.2
-Date: Tue, 15 Oct 2024 21:35:09 +0000
-Message-ID: <348745.rc1802046144@nixpkgs.nixlore.dev>
-In-Reply-To: <348745.patch.0fd65983d901@nixpkgs.nixlore.dev>
-References: <348745@nixpkgs.nixlore.dev> <348745.patch.0fd65983d901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] snakemake: 8.20.1 -> 8.23.0
+Date: Tue, 15 Oct 2024 21:42:57 +0000
+Message-ID: <348616.rc1802052717@nixpkgs.nixlore.dev>
+In-Reply-To: <348616.rc1801714662@nixpkgs.nixlore.dev>
+References: <348616@nixpkgs.nixlore.dev> <348616.rc1801714662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348745#discussion_r1802046144
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348616#discussion_r1802052717
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sense-energy/default.nix b/pkgs/development/python-modules/sense-energy/default.nix
-> @@ -16,7 +16,7 @@
+> diff --git a/pkgs/by-name/sn/snakemake/package.nix b/pkgs/by-name/sn/snakemake/package.nix
+> @@ -23,8 +27,11 @@ python3.pkgs.buildPythonApplication rec {
+>        --replace-fail '"unit_tests/templates"' '"'"$PWD"'/snakemake/unit_tests/templates"'
+>    '';
 >  
->  buildPythonPackage rec {
->    pname = "sense-energy";
-> -  version = "0.12.4";
-> +  version = "0.13.2";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.7";
+> -  propagatedBuildInputs = with python3.pkgs; [
+> +  build-system = [];
 
-```suggestion
-  disabled = pythonOlder "3.9";
-```
+I added `setuptools`.
+As `snakemake` will always use the `nixpkgs` "default" python version (i.e. 3.12 currently), I don't think that we need to handle the `< python 3.11` use case.

@@ -1,34 +1,51 @@
-From: "Yaya" <github@uwu.is>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.snipe-it: fix test
-Date: Tue, 15 Oct 2024 07:12:20 +0000
-Message-ID: <348708.patch.7cc5975c446e@nixpkgs.nixlore.dev>
-In-Reply-To: <348708@nixpkgs.nixlore.dev>
-References: <348708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mattermost: 9.5.10 -> 9.5.11 [move to by-name]
+Date: Tue, 15 Oct 2024 07:16:44 +0000
+Message-ID: <348709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348708/commits/7cc5975c446e8c4c2e79718a4047f1ee8aa462a9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348709
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 209b7f634b4acef930ac39acc146dc0c4c4b04f3)
----
- nixos/tests/web-apps/snipe-it.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Once more, into the breach.
 
-diff --git a/nixos/tests/web-apps/snipe-it.nix b/nixos/tests/web-apps/snipe-it.nix
-index 123d7742056b..b04bd516831c 100644
---- a/nixos/tests/web-apps/snipe-it.nix
-+++ b/nixos/tests/web-apps/snipe-it.nix
-@@ -65,7 +65,9 @@ in {
-     with subtest("Circumvent the pre-flight setup by just writing some settings into the database ourself"):
-         snipeit.succeed(
-             """
--            mysql -D ${nodes.snipeit.services.snipe-it.database.name} -e "INSERT INTO settings (id, user_id, site_name) VALUES ('1', '1', '${siteName}');"
-+            mysql -D ${nodes.snipeit.services.snipe-it.database.name} -e "
-+            INSERT INTO settings (id, site_name, login_remote_user_custom_logout_url, login_remote_user_header_name)
-+            VALUES ('1', '${siteName}', 'https://whatever.invalid', 'whatever');"
-             """
-         )
- 
+Update to the next ESR (that r-ryantm didn't get yet) and relocate to by-name.
+
+`nix-build -A nixosTests.mattermost` succeeds.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348709
+base-commit: 6e918e75e8bed152f24787aaad718649dc1963fe

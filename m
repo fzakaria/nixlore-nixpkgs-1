@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asymptote: 2.90 -> 2.92
-Date: Tue, 15 Oct 2024 07:35:25 +0000
-Message-ID: <348715.patch.cb76eb37554a@nixpkgs.nixlore.dev>
-In-Reply-To: <348715@nixpkgs.nixlore.dev>
-References: <348715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irods: 4.3.1 -> 4.3.3
+Date: Tue, 15 Oct 2024 07:35:53 +0000
+Message-ID: <348576.rc1800614605@nixpkgs.nixlore.dev>
+In-Reply-To: <348576.rc1800528471@nixpkgs.nixlore.dev>
+References: <348576@nixpkgs.nixlore.dev> <348576.rc1800528471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348715/commits/cb76eb37554a42a8f4b01aa36763eeafc9669ad6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348576#discussion_r1800614605
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/asymptote/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/filesystems/irods/default.nix b/pkgs/tools/filesystems/irods/default.nix
+> @@ -1,89 +1,172 @@
+> [...]
+> +        "-DCMAKE_INSTALL_PREFIX=${stdenv.out}"
+> +        "-DIRODS_DIR=${irods}/lib/irods/cmake"
+> +        "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath,${irods}/lib"
+> +        "-DCMAKE_MODULE_LINKER_FLAGS=-Wl,-rpath,${irods}/lib"
+> +        "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-rpath,${irods}/lib"
+> +      ];
+> +
+> +      meta = common.meta // {
 
-diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
-index ba0dd70254b3..d2fb26e3e336 100644
---- a/pkgs/tools/graphics/asymptote/default.nix
-+++ b/pkgs/tools/graphics/asymptote/default.nix
-@@ -10,14 +10,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "2.90";
-+  version = "2.92";
-   pname = "asymptote";
- 
-   outputs = [ "out" "man" "info" "doc" "tex" ];
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/asymptote/${finalAttrs.version}/asymptote-${finalAttrs.version}.src.tgz";
--    hash = "sha256-jGlW+4CL9EqPJJcpW0+muumMQYkrQPPuj8dYqSRwc0A=";
-+    hash = "sha256-nZtcb6fg+848HlT+sl4tUdKMT+d5jyTHbNyugpGo6mY=";
-   };
- 
-   # override with TeX Live containers to avoid building sty, docs from source
+Well, actually, there's no mainProgram as `irods-icommands` is a set of command line tools: "ils, iput, iget, ..."
+But for the `irods` package why not as it contains the server part (but not yet configured as a service)

@@ -1,25 +1,20 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sioyek fails to launch
-Date: Tue, 15 Oct 2024 07:08:01 +0000
-Message-ID: <348694.c2413067829@nixpkgs.nixlore.dev>
-In-Reply-To: <348694@nixpkgs.nixlore.dev>
-References: <348694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] snipe-it: 7.0.12 -> 7.0.13
+Date: Tue, 15 Oct 2024 07:12:18 +0000
+Message-ID: <348708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348694#issuecomment-2413067829
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348708
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly related to https://github.com/NixOS/nixpkgs/pull/283813#issuecomment-2039042378. Does the following overlay fix the issue?
+Bot-based backport to `release-24.05`, triggered by a label in #347933.
 
-```nix
-final: prev:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-{
-  sioyek = prev.sioyek.overrideAttrs (previousAttrs: {
-    buildInputs = previousAttrs.buildInputs ++ [ final.qt6.wayland ];
-  });
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348708
+base-commit: db9c3349b1175843a3e7e8a81f9078a3efa0683e

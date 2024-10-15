@@ -1,15 +1,29 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [24.05] linuxKernel.kernels.linux_zen: 6.10.1-zen1 -> 6.10.9-zen1; linuxKernel.kernels.linux_lqx: 6.9.11-lqx1 -> 6.10.9-lqx1
-Date: Tue, 15 Oct 2024 16:33:06 +0000
-Message-ID: <341397.closed.1729009986@nixpkgs.nixlore.dev>
-In-Reply-To: <341397@nixpkgs.nixlore.dev>
-References: <341397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild.sh: pass flags to nix-copy-closure whenever possible
+Date: Tue, 15 Oct 2024 21:01:19 +0000
+Message-ID: <341402.rc1802004469@nixpkgs.nixlore.dev>
+In-Reply-To: <341402.patch.617a1a6e5778@nixpkgs.nixlore.dev>
+References: <341402@nixpkgs.nixlore.dev> <341402.patch.617a1a6e5778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341397
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341402#discussion_r1802004469
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -102,21 +102,32 @@ while [ "$#" -gt 0 ]; do
+> [...]
+>          ;;
+> -      -I|--max-jobs|-j|--cores|--builders|--log-format)
+> +      --builders)
+>          j="$1"; shift 1
+>          extraBuildFlags+=("$i" "$j")
+>          ;;
+> -      --accept-flake-config|-j*|--quiet|--print-build-logs|-L|--no-build-output|-Q| --show-trace|--keep-going|-k|--keep-failed|-K|--fallback|--refresh|--repair|--impure|--offline|--no-net)
+> +      --I|--max-jobs|-j|--cores|--log-format)
+
+You broke `-I` by changing it to `--I`.
+
+- #348886

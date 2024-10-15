@@ -1,23 +1,28 @@
-From: "husjon" <husjon@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyqt6: 6.7.0.dev2404081550 -> 6.8.0.dev2410061818
-Date: Tue, 15 Oct 2024 21:16:17 +0000
-Message-ID: <348697.c2415183106@nixpkgs.nixlore.dev>
-In-Reply-To: <348697@nixpkgs.nixlore.dev>
-References: <348697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sense-energy: 0.12.4 -> 0.13.2
+Date: Tue, 15 Oct 2024 21:35:09 +0000
+Message-ID: <348745.rc1802046144@nixpkgs.nixlore.dev>
+In-Reply-To: <348745.patch.0fd65983d901@nixpkgs.nixlore.dev>
+References: <348745@nixpkgs.nixlore.dev> <348745.patch.0fd65983d901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348697#issuecomment-2415183106
-X-GitHub-Login: husjon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348745#discussion_r1802046144
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yuannan in my case it was because of calibre, see https://github.com/NixOS/nixpkgs/issues/348845
+> diff --git a/pkgs/development/python-modules/sense-energy/default.nix b/pkgs/development/python-modules/sense-energy/default.nix
+> @@ -16,7 +16,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "sense-energy";
+> -  version = "0.12.4";
+> +  version = "0.13.2";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.7";
 
-After failure, you'll see the dependency chain, e.g.:
-```
-For full logs, run 'nix log /nix/store/0nhmnczybdkh8xbhrdkr8nfrhbm15yvr-python3.12-pyqt6-6.7.0.dev2404081550.drv'.
-error: 1 dependencies of derivation '/nix/store/nrrm15pwmrh6x70i8vidix949d07awfn-calibre-7.16.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/bq8djgk38vyl8p2p1cw26daqbn2x9rmn-user-environment.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/gkjz0sr2cixiad2mnp9ml2jzkc1gyl1i-etc.drv' failed to build
+```suggestion
+  disabled = pythonOlder "3.9";
 ```

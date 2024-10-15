@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qcad: 3.30.1.3 -> 3.31.1.2
-Date: Tue, 15 Oct 2024 23:12:41 +0000
-Message-ID: <348782.merged.1729033961@nixpkgs.nixlore.dev>
-In-Reply-To: <348782@nixpkgs.nixlore.dev>
-References: <348782@nixpkgs.nixlore.dev>
+Subject: Re: Heroic Games Launcher desktop icon blurry
+Date: Tue, 15 Oct 2024 23:15:02 +0000
+Message-ID: <348764.c2415325506@nixpkgs.nixlore.dev>
+In-Reply-To: <348764@nixpkgs.nixlore.dev>
+References: <348764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348782
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348764#issuecomment-2415325506
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19b11bedc88e8356ab3fcfbb0e5c425747d1829f.
+Can you check if the PR fixes your problem? I haven't got the change to test it myself.

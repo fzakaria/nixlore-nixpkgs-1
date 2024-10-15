@@ -1,50 +1,17 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "zyhe16" <zyhe16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/resilio: add package option
-Date: Tue, 15 Oct 2024 18:39:13 +0000
-Message-ID: <348854.patch.6429b7b3228a@nixpkgs.nixlore.dev>
-In-Reply-To: <348854@nixpkgs.nixlore.dev>
-References: <348854@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cliphist
+Date: Tue, 15 Oct 2024 18:39:19 +0000
+Message-ID: <348819.c2414745908@nixpkgs.nixlore.dev>
+In-Reply-To: <348819@nixpkgs.nixlore.dev>
+References: <348819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348854/commits/6429b7b3228a9e593649679cb7073e8b74f48baa
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348819#issuecomment-2414745908
+X-GitHub-Login: zyhe16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f0ad87bdd7adeccb8a73ebfb310d5a566ef07a8c)
----
- nixos/modules/services/networking/resilio.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I believe this is an issue with upstream sentriz/cliphist#117 (can repro on Arch via podman). This can be fixed by bumping to a newer commit on master.
 
-diff --git a/nixos/modules/services/networking/resilio.nix b/nixos/modules/services/networking/resilio.nix
-index 395796d39db8..9b200c38a8c2 100644
---- a/nixos/modules/services/networking/resilio.nix
-+++ b/nixos/modules/services/networking/resilio.nix
-@@ -5,8 +5,6 @@ with lib;
- let
-   cfg = config.services.resilio;
- 
--  resilioSync = pkgs.resilio-sync;
--
-   sharedFoldersRecord = map (entry: {
-     dir = entry.directory;
- 
-@@ -83,6 +81,8 @@ in
-         '';
-       };
- 
-+      package = mkPackageOption pkgs "resilio-sync" { };
-+
-       deviceName = mkOption {
-         type = types.str;
-         example = "Voltron";
-@@ -285,7 +285,7 @@ in
-         RuntimeDirectory = "rslsync";
-         ExecStartPre = "${createConfig}/bin/create-resilio-config";
-         ExecStart = ''
--          ${resilioSync}/bin/rslsync --nodaemon --config ${runConfigPath}
-+          ${lib.getExe cfg.package} --nodaemon --config ${runConfigPath}
-         '';
-       };
-     };
+Yes that's what I was thinking after checking the nix log as well because it doesn't seem to be an issue caused by NixOS directly.

@@ -1,40 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i2p: 2.6.1 -> 2.7.0
-Date: Tue, 15 Oct 2024 23:31:46 +0000
-Message-ID: <348921.patch.41e2795fc758@nixpkgs.nixlore.dev>
-In-Reply-To: <348921@nixpkgs.nixlore.dev>
-References: <348921@nixpkgs.nixlore.dev>
+Subject: Build failure: teleport
+Date: Tue, 15 Oct 2024 23:32:39 +0000
+Message-ID: <348922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348921/commits/41e2795fc758fdae1c8c4f0b122dc623cc9973cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348922
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/i2/i2p/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/i2/i2p/package.nix b/pkgs/by-name/i2/i2p/package.nix
-index a4f9c53daf02..d8b2e8ca7207 100644
---- a/pkgs/by-name/i2/i2p/package.nix
-+++ b/pkgs/by-name/i2/i2p/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "i2p";
--  version = "2.6.1";
-+  version = "2.7.0";
- 
-   src = fetchzip {
-     urls = [
-@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "https://files.i2p-projekt.de/"
-       "https://download.i2p2.no/releases/"
-     ]);
--    hash = "sha256-ntjTXdpgcTReEVxzDEoq9r3NAqS7q4m+rlJXp7is1k0=";
-+    hash = "sha256-gw1i6jrmTfz9CZlCjtOUdH5R4vD57ysDeQxyyWifieg=";
-   };
- 
-   strictDeps = true;
+Steps to reproduce the behavior:
+1. build `teleport_14`, `teleport_15`, or `teleport` = `teleport_16`
+
+### Build log
+
+```
+link: github.com/segmentio/parquet-go/hashprobe/aeshash: invalid reference to runtime.aeskeysched
+```
+
+https://hydra.nixos.org/build/274252696
+https://hydra.nixos.org/build/274252825
+https://hydra.nixos.org/build/274709033
+
+### Additional context
+
+- #342429
+- parquet-go/parquet-go#142
+- gravitational/teleport#45473
+
+### Notify maintainers
+
+@arianvp @justinas  @sigma @tomberek @freezeboy @techknowlogick
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.56, NixOS, 24.11 (Vicuna), 24.11.git.42a12a0551a5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/348922

@@ -1,38 +1,163 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] prometheus-knot-exporter: 3.4.0 -> 3.4.1
-Date: Tue, 15 Oct 2024 09:46:59 +0000
-Message-ID: <348746.patch.cfffc628da70@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python312Packages.onnx: 1.16.2 -> 1.17.0
+Date: Tue, 15 Oct 2024 09:47:00 +0000
+Message-ID: <348746.patch.95f4575b6e4b@nixpkgs.nixlore.dev>
 In-Reply-To: <348746@nixpkgs.nixlore.dev>
 References: <348746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746/commits/cfffc628da70e6927b6f2494fa8fc608039ff365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746/commits/95f4575b6e4bfa4dceb30e1d8188f1ec6c68c535
 X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/knot-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/onnx/onnx/compare/refs/tags/v1.16.2...v1.17.0
 
-diff --git a/pkgs/servers/monitoring/prometheus/knot-exporter.nix b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-index 7b8003554438..802db52a3129 100644
---- a/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-@@ -6,13 +6,13 @@
+Changelog: https://github.com/onnx/onnx/releases/tag/v1.17.0
+---
+ .../python-modules/onnx/default.nix           | 69 +++++++------------
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 2 files changed, 26 insertions(+), 47 deletions(-)
+
+diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
+index f4d91fe0ce62..ce9d31be5aa0 100644
+--- a/pkgs/development/python-modules/onnx/default.nix
++++ b/pkgs/development/python-modules/onnx/default.nix
+@@ -1,24 +1,30 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+-  cmake,
+   fetchFromGitHub,
++
++  # build-system
++  cmake,
++  pybind11,
++  setuptools,
++
++  # nativeBuildInputs
++  protobuf-core,
++
++  # buildInputs
++  abseil-cpp,
++  protobuf,
+   gtest,
+-  nbval,
++
++  # dependencies
+   numpy,
++
++  google-re2,
++  nbval,
+   parameterized,
+-  protobuf_21,
+-  pybind11,
++  pillow,
+   pytestCheckHook,
+-  pythonOlder,
+   tabulate,
+-  typing-extensions,
+-  abseil-cpp,
+-  google-re2,
+-  pillow,
+-  protobuf,
+-  setuptools,
+ }:
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "knot-exporter";
--  version = "3.4.0";
-+  version = "3.4.1";
+ let
+@@ -29,8 +35,6 @@ buildPythonPackage rec {
+   version = "1.17.0";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "knot_exporter";
-     inherit version;
--    hash = "sha256-YOVLHAJXIgje8Ek7iKGxq4l4PAcWgWnNllRxEJpUcU0=";
-+    hash = "sha256-CkuOO6pOl3/8rLKb5P5a09oNv8rvmy/mURv0b3FRNGA=";
-   };
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "onnx";
+     repo = "onnx";
+@@ -45,12 +49,11 @@ buildPythonPackage rec {
+   ];
  
    nativeBuildInputs = [
+-    protobuf_21 # for protoc
++    protobuf-core # `protoc` required
+   ];
+ 
+   buildInputs = [
+     abseil-cpp
+-    protobuf_21
+     gtestStatic
+     pybind11
+   ];
+@@ -58,7 +61,6 @@ buildPythonPackage rec {
+   dependencies = [
+     protobuf
+     numpy
+-    typing-extensions
+   ];
+ 
+   nativeCheckInputs = [
+@@ -109,31 +111,6 @@ buildPythonPackage rec {
+     "examples"
+   ];
+ 
+-  disabledTests =
+-    [
+-      # attempts to fetch data from web
+-      "test_bvlc_alexnet_cpu"
+-      "test_densenet121_cpu"
+-      "test_inception_v1_cpu"
+-      "test_inception_v2_cpu"
+-      "test_resnet50_cpu"
+-      "test_shufflenet_cpu"
+-      "test_squeezenet_cpu"
+-      "test_vgg19_cpu"
+-      "test_zfnet512_cpu"
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isAarch64 [
+-      # AssertionError: Output 0 of test 0 in folder
+-      "test__pytorch_converted_Conv2d_depthwise_padded"
+-      "test__pytorch_converted_Conv2d_dilated"
+-      "test_dft"
+-      "test_dft_axis"
+-      # AssertionError: Mismatch in test 'test_Conv2d_depthwise_padded'
+-      "test_xor_bcast4v4d"
+-      # AssertionError: assert 1 == 0
+-      "test_ops_tested"
+-    ];
+-
+   __darwinAllowLocalNetworking = true;
+ 
+   postCheck = ''
+@@ -143,11 +120,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "onnx" ];
+ 
+-  meta = with lib; {
+-    changelog = "https://github.com/onnx/onnx/releases/tag/${lib.removePrefix "refs/tags/" src.rev}";
++  meta = {
+     description = "Open Neural Network Exchange";
+     homepage = "https://onnx.ai";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ acairncross ];
++    changelog = "https://github.com/onnx/onnx/releases/tag/${lib.removePrefix "refs/tags/" src.rev}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ acairncross ];
+   };
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1df20a0804e3..ce87fefb406b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9282,7 +9282,9 @@ self: super: with self; {
+ 
+   onlykey-solo-python = callPackage ../development/python-modules/onlykey-solo-python { };
+ 
+-  onnx = callPackage ../development/python-modules/onnx { };
++  onnx = callPackage ../development/python-modules/onnx {
++    protobuf-core = pkgs.protobuf;
++  };
+ 
+   onnxconverter-common = callPackage ../development/python-modules/onnxconverter-common {
+     inherit (pkgs) protobuf;

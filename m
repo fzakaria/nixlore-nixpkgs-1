@@ -1,47 +1,25 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nufmt: modernize; add update script; unstable-2023-09-25 -> 0-unstable-2024-10-15
-Date: Tue, 15 Oct 2024 14:42:46 +0000
-Message-ID: <348627.c2414134159@nixpkgs.nixlore.dev>
-In-Reply-To: <348627@nixpkgs.nixlore.dev>
-References: <348627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alglib: 4.02.0 -> 4.03.0
+Date: Tue, 15 Oct 2024 14:49:32 +0000
+Message-ID: <348723.c2414152386@nixpkgs.nixlore.dev>
+In-Reply-To: <348723@nixpkgs.nixlore.dev>
+References: <348723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348627#issuecomment-2414134159
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348723#issuecomment-2414152386
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+There is already another PR open that has this in it, this can be closed.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 348627`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nufmt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nufmt
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- nufmt
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- nufmt
+On October 15, 2024 1:59:46 AM PDT, "ofborg[bot]" ***@***.***> wrote:
+>@ofborg[bot] requested your review on: NixOS/nixpkgs#348723 alglib: 4.02.0 -&gt; 4.03.0.
+>
+>-- 
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/348723#event-14653603270
+>You are receiving this because your review was requested.
+>
+>Message ID: ***@***.***>

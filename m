@@ -1,17 +1,98 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.ragg: 1.3.2 -> 1.3.3 (fixes build)
-Date: Tue, 15 Oct 2024 20:47:27 +0000
-Message-ID: <348853.r2370610581@nixpkgs.nixlore.dev>
-In-Reply-To: <348853@nixpkgs.nixlore.dev>
-References: <348853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onnx: fix build failure
+Date: Tue, 15 Oct 2024 20:49:06 +0000
+Message-ID: <348873.c2415074056@nixpkgs.nixlore.dev>
+In-Reply-To: <348873@nixpkgs.nixlore.dev>
+References: <348873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348853#pullrequestreview-2370610581
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348873#issuecomment-2415074056
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Please correct the package name in the commit message to `rPackages.ragg`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 348873`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+- rocmPackages.migraphx
+- rocmPackages.mivisionx
+- rocmPackages.mivisionx-cpu
+- rocmPackages.mivisionx-hip
+- rocmPackages_5.mivisionx
+- rocmPackages_5.mivisionx-cpu
+- rocmPackages_5.mivisionx-hip
+- rocmPackages_5.mivisionx-opencl
+
+  :x: 1 package failed to build:
+
+- rocmPackages_5.migraphx
+
+  :white_check_mark: 56 packages built:
+
+- deface
+- deface.dist
+- easyocr (python312Packages.easyocr)
+- easyocr.dist (python312Packages.easyocr.dist)
+- exo
+- exo.dist
+- immich-machine-learning
+- immich-machine-learning.dist
+- python311Packages.easyocr
+- python311Packages.easyocr.dist
+- python311Packages.fastembed
+- python311Packages.fastembed.dist
+- python311Packages.ffcv
+- python311Packages.ffcv.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.onnx
+- python311Packages.onnx.dist
+- python311Packages.onnxconverter-common
+- python311Packages.onnxconverter-common.dist
+- python311Packages.onnxmltools
+- python311Packages.onnxmltools.dist
+- python311Packages.onnxruntime-tools
+- python311Packages.onnxruntime-tools.dist
+- python311Packages.pytorch-pfn-extras
+- python311Packages.pytorch-pfn-extras.dist
+- python311Packages.skl2onnx
+- python311Packages.skl2onnx.dist
+- python311Packages.sparsezoo
+- python311Packages.sparsezoo.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.onnx
+- python312Packages.onnx.dist
+- python312Packages.onnxconverter-common
+- python312Packages.onnxconverter-common.dist
+- python312Packages.onnxmltools
+- python312Packages.onnxmltools.dist
+- python312Packages.onnxruntime-tools
+- python312Packages.onnxruntime-tools.dist
+- python312Packages.pytorch-pfn-extras
+- python312Packages.pytorch-pfn-extras.dist
+- python312Packages.skl2onnx
+- python312Packages.skl2onnx.dist
+- python312Packages.sparsezoo
+- python312Packages.sparsezoo.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist

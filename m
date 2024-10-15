@@ -1,34 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python312Packages.jupyter-sphinx: disable failing test
-Date: Tue, 15 Oct 2024 16:47:22 +0000
-Message-ID: <348827.patch.38a6a21c247a@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python312Packages.cypari2: drop obsolete patch
+Date: Tue, 15 Oct 2024 16:47:23 +0000
+Message-ID: <348827.patch.b45fd290ad8e@nixpkgs.nixlore.dev>
 In-Reply-To: <348827@nixpkgs.nixlore.dev>
 References: <348827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348827/commits/38a6a21c247acb1ee08ddfb80c6b560a6b168e84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348827/commits/b45fd290ad8ee871b6b1db7ad6b5fc8c38f6eb2d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jupyter-sphinx/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/cypari2/default.nix | 11 -----------
+ 1 file changed, 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-sphinx/default.nix b/pkgs/development/python-modules/jupyter-sphinx/default.nix
-index cc5769b7c759..89fc4fe88bf5 100644
---- a/pkgs/development/python-modules/jupyter-sphinx/default.nix
-+++ b/pkgs/development/python-modules/jupyter-sphinx/default.nix
-@@ -44,6 +44,11 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/cypari2/default.nix b/pkgs/development/python-modules/cypari2/default.nix
+index 0495c7aa7a6b..384d8d07c278 100644
+--- a/pkgs/development/python-modules/cypari2/default.nix
++++ b/pkgs/development/python-modules/cypari2/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   python,
+-  fetchpatch,
+   fetchPypi,
+   pari,
+   gmp,
+@@ -24,16 +23,6 @@ buildPythonPackage rec {
+     hash = "sha256-gXYGv2YbcdM+HQEkIZB6T4+wndgbfT464Xmzl4Agu/E=";
+   };
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  disabledTests = [
-+    # https://github.com/jupyter/jupyter-sphinx/issues/280"
-+    "test_builder_priority"
-+  ];
-+
-   preCheck = ''
-     export HOME=$TMPDIR
-   '';
+-  patches = [
+-    # patch to avoid some segfaults in sage's totallyreal.pyx test.
+-    # (https://trac.sagemath.org/ticket/27267).
+-    (fetchpatch {
+-      name = "use-trashcan-for-gen.patch";
+-      url = "https://raw.githubusercontent.com/sagemath/sage/b6ea17ef8e4d652de0a85047bac8d41e90b25555/build/pkgs/cypari/patches/trashcan.patch";
+-      hash = "sha256-w4kktWb9/aR9z4CjrUvAMOxEwRN2WkubaKzQttN8rU8=";
+-    })
+-  ];
+-
+   preBuild = ''
+     # generate cythonized extensions (auto_paridecl.pxd is crucial)
+     ${python.pythonOnBuildForHost.interpreter} setup.py build_ext --inplace

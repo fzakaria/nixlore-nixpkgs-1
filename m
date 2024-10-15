@@ -1,17 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scion: 0.11.0 -> 0.12.0
-Date: Tue, 15 Oct 2024 17:51:31 +0000
-Message-ID: <348572.r2370160665@nixpkgs.nixlore.dev>
-In-Reply-To: <348572@nixpkgs.nixlore.dev>
-References: <348572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.opentelemetry-proto: fix `protobuf` version
+Date: Tue, 15 Oct 2024 18:01:10 +0000
+Message-ID: <348738.c2414674786@nixpkgs.nixlore.dev>
+In-Reply-To: <348738@nixpkgs.nixlore.dev>
+References: <348738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348572#pullrequestreview-2370160665
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348738#issuecomment-2414674786
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This should not be merged until @sarcasticadmin and I fix the VM Tests and NixOS Modules to support SCION dispatcherless configuration.
+Sorry, no.

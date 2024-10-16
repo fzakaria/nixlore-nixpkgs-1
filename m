@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: run0 doesn't set envvars from PAM (like doas)
-Date: Wed, 16 Oct 2024 11:55:58 +0000
-Message-ID: <347697.c2416600586@nixpkgs.nixlore.dev>
-In-Reply-To: <347697@nixpkgs.nixlore.dev>
-References: <347697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] level-zero: 1.17.45 -> 1.18.3
+Date: Wed, 16 Oct 2024 11:59:39 +0000
+Message-ID: <347767.r2372220876@nixpkgs.nixlore.dev>
+In-Reply-To: <347767@nixpkgs.nixlore.dev>
+References: <347767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347697#issuecomment-2416600586
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347767#pullrequestreview-2372220876
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure it matters, but at least `LOCALE_ARCHIVE_2_27` is not set in there (`LOCALE_ARCHIVE` seems to be though).
+Approved.
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>

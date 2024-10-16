@@ -1,19 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stylelint-lsp: fix script launch issue on macOS
-Date: Wed, 16 Oct 2024 21:26:51 +0000
-Message-ID: <349120.r2373717391@nixpkgs.nixlore.dev>
-In-Reply-To: <349120@nixpkgs.nixlore.dev>
-References: <349120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {nodePackages,vimPlugins}.coc-metals: drop
+Date: Wed, 16 Oct 2024 21:30:07 +0000
+Message-ID: <349105.c2418000501@nixpkgs.nixlore.dev>
+In-Reply-To: <349105@nixpkgs.nixlore.dev>
+References: <349105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349120#pullrequestreview-2373717391
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349105#issuecomment-2418000501
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Oops, definitely not. I'll fix it.

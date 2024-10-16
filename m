@@ -1,12 +1,12 @@
 From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.triton-bin: 2.1.0 -> 3.1.0
-Date: Wed, 16 Oct 2024 23:39:02 +0000
-Message-ID: <329674.rc1803913127@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2024 23:54:35 +0000
+Message-ID: <329674.rc1803924698@nixpkgs.nixlore.dev>
 In-Reply-To: <329674.rc1803908295@nixpkgs.nixlore.dev>
 References: <329674@nixpkgs.nixlore.dev> <329674.rc1803908295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329674#discussion_r1803913127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329674#discussion_r1803924698
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      name = "triton-3.0.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl ";
 > +      url = "https://files.pythonhosted.org/packages/15/67/84e5a4b7b45bdeb11da26a67dfa2b988c512abbcbcad8cbc30aa579051b2/triton-3.0.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl";
 
-nvm, I just checked, they added the new version now too. I'll edit my commit.
+I'm done with the changes, gonna commit tomorrow.

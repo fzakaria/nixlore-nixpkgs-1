@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/75] terraform-providers.azuread: 2.53.1 -> 3.0.2
-Date: Wed, 16 Oct 2024 04:53:04 +0000
-Message-ID: <348958.patch.5767012f4a8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/75] terraform-providers.bigip: 1.22.3 -> 1.22.4
+Date: Wed, 16 Oct 2024 04:53:05 +0000
+Message-ID: <348958.patch.c71048e9eb9b@nixpkgs.nixlore.dev>
 In-Reply-To: <348958@nixpkgs.nixlore.dev>
 References: <348958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348958/commits/5767012f4a8cfcbbe532df7c2fa77dc838fd2ed5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348958/commits/c71048e9eb9b573ce13a292f3e7bfa7b18179f69
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 361259f73e11..d63bd27c3990 100644
+index d63bd27c3990..86b9fd3c9645 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -126,11 +126,11 @@
-     "vendorHash": "sha256-9DWxMDsyWl/bczvbPOmdRTwjIYAKTuNXyBzrCHExNUA="
+@@ -162,11 +162,11 @@
+     "vendorHash": null
    },
-   "azuread": {
--    "hash": "sha256-UOaEfmhGPrqQBkodNYybYb5rnB3X8wpXKHlpKqZnnXU=",
-+    "hash": "sha256-m4ZzZFlcMBAfGN7tHjeYACMwxaG6rpUO4MPVMqjD7Hk=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/azuread",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-azuread",
--    "rev": "v2.53.1",
-+    "rev": "v3.0.2",
+   "bigip": {
+-    "hash": "sha256-jCQgjxGBSy2d9DIJeshLVdj6N/SXWEPcd5EpJ5GAXe4=",
++    "hash": "sha256-ny/FjAStb4qUzVeAkkqgKDb5lzmR6e0J1RaG6CWBrYg=",
+     "homepage": "https://registry.terraform.io/providers/F5Networks/bigip",
+     "owner": "F5Networks",
+     "repo": "terraform-provider-bigip",
+-    "rev": "v1.22.3",
++    "rev": "v1.22.4",
      "spdx": "MPL-2.0",
      "vendorHash": null
    },

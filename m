@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/75] terraform-providers.aviatrix: 3.1.5 -> 3.2.0
-Date: Wed, 16 Oct 2024 04:53:03 +0000
-Message-ID: <348958.patch.ca16f7d8aef2@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/75] terraform-providers.azuread: 2.53.1 -> 3.0.2
+Date: Wed, 16 Oct 2024 04:53:04 +0000
+Message-ID: <348958.patch.5767012f4a8c@nixpkgs.nixlore.dev>
 In-Reply-To: <348958@nixpkgs.nixlore.dev>
 References: <348958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348958/commits/ca16f7d8aef236e20f22cc0a7f99449c8f1b4ab0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348958/commits/5767012f4a8cfcbbe532df7c2fa77dc838fd2ed5
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 1d1a05d9bf6f..361259f73e11 100644
+index 361259f73e11..d63bd27c3990 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -108,11 +108,11 @@
-     "vendorHash": "sha256-Sq304WOdKx4J1sD1+YA7uDi+uQtUiXa+BISs/j87dWw="
+@@ -126,11 +126,11 @@
+     "vendorHash": "sha256-9DWxMDsyWl/bczvbPOmdRTwjIYAKTuNXyBzrCHExNUA="
    },
-   "aviatrix": {
--    "hash": "sha256-erBjyDX6xG8lpqcPq8iqgsanJKLuSgmiW/9PC8Xbyag=",
-+    "hash": "sha256-zp04r3ySIp7z5Rxx+9ADAoca0Cf5YFX8oWqLSAMkNgI=",
-     "homepage": "https://registry.terraform.io/providers/AviatrixSystems/aviatrix",
-     "owner": "AviatrixSystems",
-     "repo": "terraform-provider-aviatrix",
--    "rev": "v3.1.5",
-+    "rev": "v3.2.0",
+   "azuread": {
+-    "hash": "sha256-UOaEfmhGPrqQBkodNYybYb5rnB3X8wpXKHlpKqZnnXU=",
++    "hash": "sha256-m4ZzZFlcMBAfGN7tHjeYACMwxaG6rpUO4MPVMqjD7Hk=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/azuread",
+     "owner": "hashicorp",
+     "repo": "terraform-provider-azuread",
+-    "rev": "v2.53.1",
++    "rev": "v3.0.2",
      "spdx": "MPL-2.0",
      "vendorHash": null
    },

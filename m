@@ -1,17 +1,15 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emscripten: 3.1.64 -> 3.1.73
-Date: Tue, 15 Oct 2024 23:53:46 +0000
-Message-ID: <343743.r2370879514@nixpkgs.nixlore.dev>
-In-Reply-To: <343743@nixpkgs.nixlore.dev>
-References: <343743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump peter-evans/create-pull-request from 7.0.3 to 7.0.5
+Date: Wed, 16 Oct 2024 07:21:45 +0000
+Message-ID: <343943.c2415935893@nixpkgs.nixlore.dev>
+In-Reply-To: <343943@nixpkgs.nixlore.dev>
+References: <343943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343743#pullrequestreview-2370879514
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343943#issuecomment-2415935893
+X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: uncenter <uncenter@users.noreply.github.com>
+Looks like peter-evans/create-pull-request is no longer a dependency, so this is no longer needed.

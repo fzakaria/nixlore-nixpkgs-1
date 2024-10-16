@@ -1,15 +1,17 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump peter-evans/create-pull-request from 7.0.3 to 7.0.5
-Date: Wed, 16 Oct 2024 07:21:47 +0000
-Message-ID: <343943.closed.1729063307@nixpkgs.nixlore.dev>
-In-Reply-To: <343943@nixpkgs.nixlore.dev>
-References: <343943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-graphs: 1.8.1 -> 1.8.2
+Date: Wed, 16 Oct 2024 09:18:27 +0000
+Message-ID: <343712.r2371775232@nixpkgs.nixlore.dev>
+In-Reply-To: <343712@nixpkgs.nixlore.dev>
+References: <343712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343943
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343712#pullrequestreview-2371775232
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

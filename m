@@ -1,12 +1,12 @@
 From: "growler" <growler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] terraform-providers.doppler: 1.10.0 -> 1.11.0
-Date: Wed, 16 Oct 2024 06:23:38 +0000
-Message-ID: <348969.patch.db4566bff233@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] terraform-providers.exoscale: 0.59.2 -> 0.61.0
+Date: Wed, 16 Oct 2024 06:23:39 +0000
+Message-ID: <348969.patch.9b16553d447f@nixpkgs.nixlore.dev>
 In-Reply-To: <348969@nixpkgs.nixlore.dev>
 References: <348969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348969/commits/db4566bff2339685cf165feba61912165bdc027a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348969/commits/9b16553d447f602d6cb0cf66a87883ef9681ccb8
 X-GitHub-Login: growler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 3f52e2722391..2e98965c97a2 100644
+index 2e98965c97a2..c9504c0d91f7 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -381,11 +381,11 @@
-     "vendorHash": "sha256-XxltOTtCgmJ9wZX8Yw39HkwVVZb58kZjAH7jfKPhjKM="
+@@ -408,11 +408,11 @@
+     "vendorHash": "sha256-5M/ceHvcwAlIhjpYO1JTQVUmuBLa9pT5opwiC/tp6+8="
    },
-   "doppler": {
--    "hash": "sha256-yHWOMDhsqF+DXIKREyx8FftItZiWlWFoRhpub752UtU=",
-+    "hash": "sha256-bi2vpG2+iYYQcS6sqram2Pdulk4cHiQNCoT4Q1Z8pJM=",
-     "homepage": "https://registry.terraform.io/providers/DopplerHQ/doppler",
-     "owner": "DopplerHQ",
-     "repo": "terraform-provider-doppler",
--    "rev": "v1.10.0",
-+    "rev": "v1.11.0",
-     "spdx": "Apache-2.0",
-     "vendorHash": "sha256-UvpSfCelEsV9gjRWHxdYvVe3HAnYWWY5KYLVYiqc/So="
+   "exoscale": {
+-    "hash": "sha256-i7Lp3NhaxVR317vHfdE/2aXAxmKk7u7kETM7JTJr5BI=",
++    "hash": "sha256-fS7ZK+d7paUoaPuxXh6N6Sw38dzlxOAVCHgsHUL2Gz8=",
+     "homepage": "https://registry.terraform.io/providers/exoscale/exoscale",
+     "owner": "exoscale",
+     "repo": "terraform-provider-exoscale",
+-    "rev": "v0.59.2",
++    "rev": "v0.61.0",
+     "spdx": "MPL-2.0",
+     "vendorHash": null
    },

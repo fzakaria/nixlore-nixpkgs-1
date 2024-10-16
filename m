@@ -1,26 +1,29 @@
 From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] desed: 1.2.1 -> 1.2.2
-Date: Wed, 16 Oct 2024 19:00:01 +0000
-Message-ID: <348746.c2417683681@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2024 19:03:47 +0000
+Message-ID: <348746.rc1803652315@nixpkgs.nixlore.dev>
 In-Reply-To: <348746@nixpkgs.nixlore.dev>
 References: <348746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746#issuecomment-2417683681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746#discussion_r1803652315
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/de/desed/package.nix b/pkgs/by-name/de/desed/package.nix
+> @@ -3,22 +3,21 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "SoptikHa2";
+>      repo = "desed";
+> -    rev = "master";
+> -    hash = "sha256-iCpEfefXXognk4YI1LLb3mwgaqMw4m3haq/gdS1JbQU=";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-k844tZgZmT1Sx2GNf8nb8HBnMzS59GS+MgU37KoKQaU=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 348746`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- desed
+```suggestion
+    hash = "sha256-aKkOs8IhnHjoJkXq9ryGn9fN0AmZyVTHbD/Vano+Erw=";
+```

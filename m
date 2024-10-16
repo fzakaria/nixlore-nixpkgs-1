@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/75] terraform-providers.gitlab: 17.3.1 -> 17.4.0
-Date: Wed, 16 Oct 2024 04:53:20 +0000
-Message-ID: <348958.patch.df5b4c1ea7fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/75] terraform-providers.fortios: 1.20.0 -> 1.21.0
+Date: Wed, 16 Oct 2024 04:53:21 +0000
+Message-ID: <348958.patch.b72f155e2ba6@nixpkgs.nixlore.dev>
 In-Reply-To: <348958@nixpkgs.nixlore.dev>
 References: <348958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348958/commits/df5b4c1ea7fc5e5adcbedbb094fcf4c8ff1deaf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348958/commits/b72f155e2ba664b5ca4f6edb13c309aa93d26d53
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index aa31361d6f07..60ca863fadc7 100644
+index 60ca863fadc7..9cddc8ea54e0 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -471,13 +471,13 @@
-     "vendorHash": null
+@@ -444,13 +444,13 @@
+     "vendorHash": "sha256-ZbU2z7qUHPR7vDSflesSjgK7x3LYXVe/gnVsy19q6Bs="
    },
-   "gitlab": {
--    "hash": "sha256-F+ps7hpRm6+DHJwVOMe2qwVvKSL2o1JUl0Blgd8qFsA=",
-+    "hash": "sha256-fzt7yPU9gaI0V08KNzyLZjZEARkDgk9ID3nNJWU5tJ4=",
-     "homepage": "https://registry.terraform.io/providers/gitlabhq/gitlab",
-     "owner": "gitlabhq",
-     "repo": "terraform-provider-gitlab",
--    "rev": "v17.3.1",
-+    "rev": "v17.4.0",
+   "fortios": {
+-    "hash": "sha256-/4+FpytrKGDpl6ZZoZ6BpsiiqlxTcxRs+Ag4wVJ9NLw=",
++    "hash": "sha256-hfL1os1jCEIcpeGiqftASRN1RV2sKDhxyBVWkY3KOHA=",
+     "homepage": "https://registry.terraform.io/providers/fortinetdev/fortios",
+     "owner": "fortinetdev",
+     "repo": "terraform-provider-fortios",
+-    "rev": "1.20.0",
++    "rev": "1.21.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-vIGqb5+e9vZkJFsH7f1UU13V80XtQVcsQ1hYu5laV70="
-+    "vendorHash": "sha256-lwqlWLk0sOtfsh3wf6zjCBH4mIj5ZVIU8D7rae3mNhA="
+-    "vendorHash": "sha256-eFPOY0oGjTw9JIHNJks5Dgv2vJyS/eaEi+bPQkdBFlc="
++    "vendorHash": "sha256-Tgjrt90MSsHjX5UrgXLDTTxSos8OljLX+UgforwXIh0="
    },
-   "google": {
-     "hash": "sha256-RIBSJc5wmBXvd+NWaz3oCOClAOqXEOpSXIR8+wYKfk0=",
+   "gandi": {
+     "hash": "sha256-fsCtmwyxkXfOtiZG27VEb010jglK35yr4EynnUWlFog=",

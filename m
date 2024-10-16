@@ -1,29 +1,24 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] termineter: init at 1.0.6
-Date: Wed, 16 Oct 2024 01:04:59 +0000
-Message-ID: <348550.rc1802188493@nixpkgs.nixlore.dev>
-In-Reply-To: <348550.patch.dd59dfe8dc69@nixpkgs.nixlore.dev>
-References: <348550@nixpkgs.nixlore.dev> <348550.patch.dd59dfe8dc69@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox: 131.0.2 -> 131.0.3
+Date: Wed, 16 Oct 2024 01:30:23 +0000
+Message-ID: <348535.c2415543750@nixpkgs.nixlore.dev>
+In-Reply-To: <348535@nixpkgs.nixlore.dev>
+References: <348535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348550#discussion_r1802188493
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348535#issuecomment-2415543750
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crcelk/default.nix b/pkgs/development/python-modules/crcelk/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  pythonImportsCheck = [ "crcelk" ];
-> +
-> +  meta = {
-> +    description = "A pure Python implementation of the CRC algorithm";
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-```suggestion
-    description = "Pure Python implementation of the CRC algorithm";
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-348535-to-release-24.05 origin/release-24.05
+cd .worktree/backport-348535-to-release-24.05
+git switch --create backport-348535-to-release-24.05
+git cherry-pick -x 068040bfa1e3f50841df30037a34a6adb9ed9d60 82f08f303aa4aca50388484ff593a3dfeb06a487
 ```

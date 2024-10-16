@@ -1,15 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cvelib: 1.5.0 -> 1.6.0
-Date: Wed, 16 Oct 2024 09:51:01 +0000
-Message-ID: <348882.merged.1729072261@nixpkgs.nixlore.dev>
-In-Reply-To: <348882@nixpkgs.nixlore.dev>
-References: <348882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic: fix icon sizes
+Date: Wed, 16 Oct 2024 09:51:59 +0000
+Message-ID: <348918.rc1802770561@nixpkgs.nixlore.dev>
+In-Reply-To: <348918.rc1802766676@nixpkgs.nixlore.dev>
+References: <348918@nixpkgs.nixlore.dev> <348918.rc1802766676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348882
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348918#discussion_r1802770561
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ffb8f5dceba1af673c2cbb108623a63a0b59e54.
+> diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
+> @@ -88,9 +90,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      mkdir -p $dir
+> +      rsvg-convert \
+> +        --keep-aspect-ratio \
+> +        --width $size \
+> +        --height $size \
+> +        --output $dir/com.heroicgameslauncher.hgl.png \
+> +        $out/share/icons/hicolor/scalable/apps/com.heroicgameslauncher.hgl.svg
+> +    done
+
+Even better.  Let's just not install the PNG, and only install the SVG.

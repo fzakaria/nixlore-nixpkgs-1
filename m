@@ -1,27 +1,26 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-vpn-local-agent: init at 0-unstable-2024-10-10
-Date: Wed, 16 Oct 2024 15:09:51 +0000
-Message-ID: <349048.rc1803311104@nixpkgs.nixlore.dev>
-In-Reply-To: <349048.rc1803307756@nixpkgs.nixlore.dev>
-References: <349048@nixpkgs.nixlore.dev> <349048.rc1803307756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] koboldcpp: drop unused args, refactor darwin sdks
+Date: Wed, 16 Oct 2024 15:10:27 +0000
+Message-ID: <349052.c2417121312@nixpkgs.nixlore.dev>
+In-Reply-To: <349052@nixpkgs.nixlore.dev>
+References: <349052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349048#discussion_r1803311104
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349052#issuecomment-2417121312
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proton-vpn-local-agent/package.nix b/pkgs/by-name/pr/proton-vpn-local-agent/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  };
-> +
-> +  sourceRoot = "${src.name}/python-proton-vpn-local-agent";
-> +
-> +  installPhase = ''
-> +    # manually install the python binding
-> +    mkdir -p $out/${python3.sitePackages}/proton/vpn/
-> +    cp ./target/x86_64-unknown-linux-gnu/release/libpython_proton_vpn_local_agent.so $out/${python3.sitePackages}/proton/vpn/local_agent.so
+## `nixpkgs-review` result
 
-`${stdenv.hostPlatform.rust.cargoShortTarget}`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349052 --extra-nixpkgs-config '{ allowAliases = false; allowBroken = false; allowUnfree = true; checkMeta = true; cudaSupport = true; cudaCapabilities = [ "7.5" ]; }'`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp

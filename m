@@ -1,43 +1,20 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gh: 2.58.0 -> 2.59.0
-Date: Wed, 16 Oct 2024 15:05:48 +0000
-Message-ID: <349060.patch.8b77143ca167@nixpkgs.nixlore.dev>
-In-Reply-To: <349060@nixpkgs.nixlore.dev>
-References: <349060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.05] google-chrome: fix URL encoding for version filter, add `shellcheck`, 129.0.6668.{100,101} -> 130.0.6723.{58,59}
+Date: Wed, 16 Oct 2024 15:15:46 +0000
+Message-ID: <349061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349060/commits/8b77143ca167ce8f3d5bebeb757ec376457c3ea0
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349061
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gh/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #349037.
 
-diff --git a/pkgs/applications/version-management/gh/default.nix b/pkgs/applications/version-management/gh/default.nix
-index 59e2b3604dfa..746c8d40a393 100644
---- a/pkgs/applications/version-management/gh/default.nix
-+++ b/pkgs/applications/version-management/gh/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "gh";
--  version = "2.58.0";
-+  version = "2.59.0";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
--    rev = "v${version}";
--    hash = "sha256-KHJKE550XlGdB++jq/1kHP4o1QISbPtbt4GU9uIP3RE=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-QOc99KmcGk9b9uy1/y1FSe0zYE1q0g06k7niqtsMDmY=";
-   };
- 
--  vendorHash = "sha256-6T9LQNzGpADLwI0pFvjBe5rqbXOEDZmjYCy4RhNqcFI=";
-+  vendorHash = "sha256-Mje0IbvRj6pmOe8s8PX87ntPE+ZZeciLyOP6fmv7PmI=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349061
+base-commit: e001b2334526f3aaf32b4a264f6bf274b3859135

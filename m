@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "TheSast" <TheSast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: How to remove base packages?
-Date: Sun, 17 Apr 2022 12:26:21 +0000
-Message-ID: <349852.c2424185441@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2024 12:12:04 +0000
+Message-ID: <349852.c2424185443@nixpkgs.nixlore.dev>
 In-Reply-To: <349852@nixpkgs.nixlore.dev>
 References: <349852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349852#issuecomment-2424185441
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349852#issuecomment-2424185443
+X-GitHub-Login: TheSast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nix/blob/master/.github/STALE-BOT.md)
+I am also interested in instructions on how to remove these packages, although, I think that right now `vi` and `wget` are already not among them anymore.

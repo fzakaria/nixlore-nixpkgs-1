@@ -1,39 +1,36 @@
 From: "growler" <growler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] terraform-providers.tls: 4.0.5 -> 4.0.6
-Date: Wed, 16 Oct 2024 06:24:27 +0000
-Message-ID: <348969.patch.6a4881983056@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] terraform-providers.turbot: 1.11.1 -> 1.11.2
+Date: Wed, 16 Oct 2024 06:24:28 +0000
+Message-ID: <348969.patch.6d3d4f90d6ee@nixpkgs.nixlore.dev>
 In-Reply-To: <348969@nixpkgs.nixlore.dev>
 References: <348969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348969/commits/6a48819830569a62d1296e61573251d69f808763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348969/commits/6d3d4f90d6ee06b3c387e516daa9658f892b2019
 X-GitHub-Login: growler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 36305e3a0f52..32c8db6760f3 100644
+index 32c8db6760f3..a80ef2204b86 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1273,13 +1273,13 @@
-     "vendorHash": "sha256-XvvAOSdPbeUT7njmNQfbG9hcfUMy1jAeIzi3ifjQqm8="
+@@ -1292,11 +1292,11 @@
+     "vendorHash": "sha256-UuLHaOEG6jmOAgfdNOtLyUimlAr3g6K8n3Ehu64sKqk="
    },
-   "tls": {
--    "hash": "sha256-2K18jY2+oPvelMtZ2o4WJcAPhc93nCvJdHq+VNfmWZI=",
-+    "hash": "sha256-MK75g9gbi+f994hKHBAQRXrPG+hbZqnlyrK8WROiG5Y=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/tls",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-tls",
--    "rev": "v4.0.5",
-+    "rev": "v4.0.6",
+   "turbot": {
+-    "hash": "sha256-lVKJKMCAm8paXxfPo6YvJBnHdmV4iwaTYmwdN31s/e4=",
++    "hash": "sha256-UUiTJ7x3EX/l0hSoYQexjeU+z8U+p2yT8MNNRfQnUyA=",
+     "homepage": "https://registry.terraform.io/providers/turbot/turbot",
+     "owner": "turbot",
+     "repo": "terraform-provider-turbot",
+-    "rev": "v1.11.1",
++    "rev": "v1.11.2",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-6uzqx9Tz9JcHYHhG/tWYJaUP8yWe533gB0h1+YF+tgQ="
-+    "vendorHash": "sha256-qsbB7Scw9W4our6B+9NzsK4hrbWP34na7/eNLC99yKc="
+     "vendorHash": null
    },
-   "triton": {
-     "deleteVendor": true,

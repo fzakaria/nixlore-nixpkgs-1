@@ -1,35 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kpcli: KDBX 4 support
-Date: Wed, 16 Oct 2024 10:27:16 +0000
-Message-ID: <348984.c2416396302@nixpkgs.nixlore.dev>
-In-Reply-To: <348984@nixpkgs.nixlore.dev>
-References: <348984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-firmware: fix riscv64-linux build
+Date: Wed, 16 Oct 2024 10:28:07 +0000
+Message-ID: <348889.r2371975538@nixpkgs.nixlore.dev>
+In-Reply-To: <348889@nixpkgs.nixlore.dev>
+References: <348889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348984#issuecomment-2416396302
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348889#pullrequestreview-2371975538
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 348984`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- kpcli
-- perl538Packages.FileKDBX
-- perl538Packages.FileKDBX.devdoc
-- perl538Packages.IteratorSimple
-- perl538Packages.IteratorSimple.devdoc
-- perl540Packages.FileKDBX
-- perl540Packages.FileKDBX.devdoc
-- perl540Packages.IteratorSimple
-- perl540Packages.IteratorSimple.devdoc
-- z88dk
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

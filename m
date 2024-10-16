@@ -1,17 +1,15 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xh: 0.22.2 -> 0.23.0
-Date: Wed, 16 Oct 2024 00:09:27 +0000
-Message-ID: <348400.r2370890754@nixpkgs.nixlore.dev>
-In-Reply-To: <348400@nixpkgs.nixlore.dev>
-References: <348400@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: steam(?)
+Date: Wed, 16 Oct 2024 00:24:52 +0000
+Message-ID: <348369.c2415389033@nixpkgs.nixlore.dev>
+In-Reply-To: <348369@nixpkgs.nixlore.dev>
+References: <348369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348400#pullrequestreview-2370890754
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348369#issuecomment-2415389033
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: uncenter <uncenter@users.noreply.github.com>
+This seems to be caused by having `protontricks` in `programs.steam.extraPackages` but `programs.steam.protontricks.enable` works fine. If that's expected then close this

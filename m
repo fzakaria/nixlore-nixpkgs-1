@@ -1,15 +1,22 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `'targetPlatforms' missing` when `nixos-rebuild` with `nixpkgs` >= `nixos-unstable` in flake
-Date: Wed, 16 Oct 2024 13:57:52 +0000
-Message-ID: <348832.c2416929578@nixpkgs.nixlore.dev>
-In-Reply-To: <348832@nixpkgs.nixlore.dev>
-References: <348832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitleaks: 8.20.1 -> 8.21.0
+Date: Wed, 16 Oct 2024 14:02:38 +0000
+Message-ID: <348923.rc1803175876@nixpkgs.nixlore.dev>
+In-Reply-To: <348923.patch.96e708de7f9e@nixpkgs.nixlore.dev>
+References: <348923@nixpkgs.nixlore.dev> <348923.patch.96e708de7f9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348832#issuecomment-2416929578
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348923#discussion_r1803175876
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah COSMIC uses rustc from rust-overlay while the rustc in NixOS stable is still too old. I'll take a look at what can fix that downstream
+> diff --git a/pkgs/tools/security/gitleaks/default.nix b/pkgs/tools/security/gitleaks/default.nix
+> @@ -44,6 +45,8 @@ buildGoModule rec {
+>      command = "${pname} version";
+>    };
+>  
+> +  passthru.updateScript = nix-update-script { };
+
+Bot and `nix-update` worked fine in the past. Does adding `nix-update-script` solve an issue or is it just for convenience?

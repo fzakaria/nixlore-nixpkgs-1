@@ -1,47 +1,62 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stac-validator: init at 3.4.0
-Date: Wed, 16 Oct 2024 21:09:23 +0000
-Message-ID: <349140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stac-validator: init at 3.4.0
+Date: Wed, 16 Oct 2024 21:09:24 +0000
+Message-ID: <349140.patch.dd98f9d88f83@nixpkgs.nixlore.dev>
+In-Reply-To: <349140@nixpkgs.nixlore.dev>
+References: <349140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349140/commits/dd98f9d88f83f4d049db95e295150f8eb72a9599
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Validator for the SpatioTemporal Asset Catalog (STAC) specification.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Ivan Mincik <ivan.mincik@gmail.com>
 ---
+ pkgs/by-name/st/stac-validator/package.nix | 36 ++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/st/stac-validator/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349140
-base-commit: 594ac9011f5cb109dd09a254ec299f40d75f638c
+diff --git a/pkgs/by-name/st/stac-validator/package.nix b/pkgs/by-name/st/stac-validator/package.nix
+new file mode 100644
+index 000000000000..5cba3cb49d0c
+--- /dev/null
++++ b/pkgs/by-name/st/stac-validator/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
++}:
++
++python3Packages.buildPythonPackage rec {
++  pname = "stac-validator";
++  version = "3.4.0";
++  pyproject = true;
++  disabled = python3Packages.pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "stac-utils";
++    repo = "stac-validator";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-e3v8WvVbZcxN91w+YNUmSILZ1nZ9Vy1UbEpCQkTMQpQ=";
++  };
++
++  build-system = [ python3Packages.setuptools ];
++
++  dependencies = with python3Packages; [
++    click
++    jsonschema
++    requests
++  ];
++
++  pythonImportsCheck = [ "stac_validator" ];
++
++  meta = {
++    description = "Validator for the SpatioTemporal Asset Catalog (STAC) specification";
++    homepage = "https://github.com/stac-utils/stac-validator";
++    license = lib.licenses.asl20;
++    maintainers = lib.teams.geospatial.members;
++  };
++}

@@ -1,58 +1,54 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.kdl-vim: init at 2023-02-20
-Date: Wed, 16 Oct 2024 13:14:24 +0000
-Message-ID: <349031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.kdl-vim: init at 2023-02-20
+Date: Wed, 16 Oct 2024 13:14:25 +0000
+Message-ID: <349031.patch.83e0aed01ebe@nixpkgs.nixlore.dev>
+In-Reply-To: <349031@nixpkgs.nixlore.dev>
+References: <349031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349031/commits/83e0aed01ebe77a0dc88c3d920e51ae139631199
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-Syntax highlighting for KDL. I want this to edit zellij config.
-
-## Note
-
-From https://github.com/NixOS/nixpkgs/blob/b48adff7284b30a4d63bcbf0534c7eddcc0c60b7/doc/languages-frameworks/vim.section.md, I tried to create this PR with following steps
-
-1. `nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater add "imsnif/kdl.vim"'`
-2. `nix-shell -p vimPluginsUpdater --run vim-plugins-updater` and `nix-shell -p vimPluginsUpdater --run vim-plugins-updater update`
-
-However, step 1 only updates `vim-plugin-names`, and step 2 updates all packages. Also, I cannot find a function that partially updates. Therefore, I picked the code from step 2 and squashed it into one commit.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349031
-base-commit: e2e4131e983980c4b5d715e681b4b900c72f783d
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 01c5e79950e4..0a8832181f39 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -5462,6 +5462,18 @@ final: prev:
+     meta.homepage = "https://github.com/rebelot/kanagawa.nvim/";
+   };
+ 
++  kdl-vim = buildVimPlugin {
++    pname = "kdl.vim";
++    version = "2023-02-20";
++    src = fetchFromGitHub {
++      owner = "imsnif";
++      repo = "kdl.vim";
++      rev = "b84d7d3a15d8d30da016cf9e98e2cfbe35cddee5";
++      sha256 = "0kh0wgwpjbp2iaznk2s8xy0l2l26zvlb9s3adwxapb13a4mwma11";
++    };
++    meta.homepage = "https://github.com/imsnif/kdl.vim/";
++  };
++
+   keymap-layer-nvim = buildVimPlugin {
+     pname = "keymap-layer.nvim";
+     version = "2022-07-16";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index c4d547e962e4..b47b88ee76d2 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -457,6 +457,7 @@ https://github.com/Myzel394/jsonfly.nvim/,HEAD,
+ https://github.com/JuliaEditorSupport/julia-vim/,,
+ https://github.com/GCBallesteros/jupytext.nvim/,HEAD,
+ https://github.com/rebelot/kanagawa.nvim/,,
++https://github.com/imsnif/kdl.vim/,HEAD,
+ https://github.com/anuvyklack/keymap-layer.nvim/,HEAD,
+ https://github.com/kmonad/kmonad-vim/,,
+ https://github.com/frabjous/knap/,HEAD,

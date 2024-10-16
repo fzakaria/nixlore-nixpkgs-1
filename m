@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/75] terraform-providers.talos: 0.5.0 -> 0.6.0
-Date: Wed, 16 Oct 2024 04:53:59 +0000
-Message-ID: <348958.patch.54c687cd7e85@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/75] terraform-providers.tfe: 0.58.1 -> 0.59.0
+Date: Wed, 16 Oct 2024 04:54:00 +0000
+Message-ID: <348958.patch.213a5ed409fe@nixpkgs.nixlore.dev>
 In-Reply-To: <348958@nixpkgs.nixlore.dev>
 References: <348958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348958/commits/54c687cd7e85283ec95b477628ca7c871ec53db0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348958/commits/213a5ed409fe8016cb4947b4615b1b957552d18d
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index d618720d98dd..5b91341b1113 100644
+index 5b91341b1113..d4bdf12b5008 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1219,13 +1219,13 @@
-     "vendorHash": "sha256-Q/fFd3ahIY1L2s8vE8KY/DtahS948qnoaFLQBQfyNH4="
+@@ -1246,13 +1246,13 @@
+     "vendorHash": null
    },
-   "talos": {
--    "hash": "sha256-HsblGVHCrOdNDGfNGyGjZxC1LmzZHxjOzknYmY2/BU0=",
-+    "hash": "sha256-bOwvTIXYQwsyKPx6aMY+VzyVuCQimPK8UrPkeWpU48c=",
-     "homepage": "https://registry.terraform.io/providers/siderolabs/talos",
-     "owner": "siderolabs",
-     "repo": "terraform-provider-talos",
--    "rev": "v0.5.0",
-+    "rev": "v0.6.0",
+   "tfe": {
+-    "hash": "sha256-lXwdNtdbCwiotVCGBIiAPHUjNdj+srpBaW30GUWW0ao=",
++    "hash": "sha256-v5DHEp/O0y4TrOpqOfkBtv4IWTvXV2WPypsRUj3XgOw=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/tfe",
+     "owner": "hashicorp",
+     "repo": "terraform-provider-tfe",
+-    "rev": "v0.58.1",
++    "rev": "v0.59.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-939lQsdp0Ixj9FU7IqxbOAM93GwL+X6gC3kY5/0x+AE="
-+    "vendorHash": "sha256-tb9raTGqEuvqfMO/5s4Oc7x/EAk4qBWWDiOgRMB3uAU="
+-    "vendorHash": "sha256-eeVkzZ+ATTyZCEq4loEbIb0XO/Ir1jejUaWi4Jd6nMo="
++    "vendorHash": "sha256-LgTSyu1TzGT+SV2y9Xoqxv2F828nSTIJp03yMV9OkjM="
    },
-   "temporalcloud": {
-     "hash": "sha256-UaWz9VKyzYtEjOC0hbRrGSB0yP7H7AFP3uKnXcvASwQ=",
+   "thunder": {
+     "hash": "sha256-2i1DSOSt/vbFs0QCPogEBvADhLJFKbrQzwZ20ChCQMk=",

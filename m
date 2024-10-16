@@ -1,15 +1,22 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrc-get: 1.8.1 -> 1.8.2
-Date: Wed, 16 Oct 2024 08:29:59 +0000
-Message-ID: <348957.merged.1729067399@nixpkgs.nixlore.dev>
-In-Reply-To: <348957@nixpkgs.nixlore.dev>
-References: <348957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.gcovr: 7.2 -> 8.2
+Date: Wed, 16 Oct 2024 08:30:11 +0000
+Message-ID: <348947.c2416089940@nixpkgs.nixlore.dev>
+In-Reply-To: <348947@nixpkgs.nixlore.dev>
+References: <348947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348957
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348947#issuecomment-2416089940
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82eb8a8f8d6c353aa414e14f3f78b3df09755ae8.
+Result of `nixpkgs-review pr 348947` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- gcovr (python312Packages.gcovr)
+- gcovr.dist (python312Packages.gcovr.dist)
+- python311Packages.gcovr
+- python311Packages.gcovr.dist

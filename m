@@ -1,26 +1,59 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] immich: 1.117.0 -> 1.118.1
-Date: Wed, 16 Oct 2024 12:08:41 +0000
-Message-ID: <348890.rc1802978946@nixpkgs.nixlore.dev>
-In-Reply-To: <348890.rc1802407141@nixpkgs.nixlore.dev>
-References: <348890@nixpkgs.nixlore.dev> <348890.rc1802407141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jupyter-collaboration: 2.1.2 -> 2.1.3
+Date: Wed, 16 Oct 2024 12:09:51 +0000
+Message-ID: <349010.c2416637073@nixpkgs.nixlore.dev>
+In-Reply-To: <349010@nixpkgs.nixlore.dev>
+References: <349010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348890#discussion_r1802978946
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349010#issuecomment-2416637073
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-> @@ -91,7 +91,7 @@ in
->      };
->      port = mkOption {
->        type = types.port;
-> -      default = 3001;
+## `nixpkgs-review` result
 
-> > Should this be behind a stateVersion flag?
-> 
-> I thought about that but I don't think it's necessary since the module hasn't made it to a stable NixOS version yet.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-People are still using the unstable branch though. In the end the port number doesn't really matter.
+Command: `nixpkgs-review pr 349010`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist

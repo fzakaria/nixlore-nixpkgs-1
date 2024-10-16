@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/75] terraform-providers.selectel: 5.3.0 -> 5.4.0
-Date: Wed, 16 Oct 2024 04:53:52 +0000
-Message-ID: <348958.patch.81b790cdb51d@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/75] terraform-providers.spacelift: 1.15.0 -> 1.16.1
+Date: Wed, 16 Oct 2024 04:53:53 +0000
+Message-ID: <348958.patch.8dd677e35028@nixpkgs.nixlore.dev>
 In-Reply-To: <348958@nixpkgs.nixlore.dev>
 References: <348958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348958/commits/81b790cdb51d56871ede23a6a353c32c7755af0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348958/commits/8dd677e350288cae65543fadd5fac3de4a17ed03
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index ef588053d277..f4cff496b182 100644
+index f4cff496b182..f683cfbc05c3 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1084,11 +1084,11 @@
-     "vendorHash": null
+@@ -1156,11 +1156,11 @@
+     "vendorHash": "sha256-YFV+qXD78eajSeagJPgPu+qIktx1Vh/ZT0fUPOBuZyo="
    },
-   "selectel": {
--    "hash": "sha256-cLN0wNT8Yn+uiaGZFzdDg1ZN4pzm5VHriMgRGZv3ZpU=",
-+    "hash": "sha256-EclmqCRBpgYZ5TXJFJtoOuuzuWRcgcla+LRy0qbCG9M=",
-     "homepage": "https://registry.terraform.io/providers/selectel/selectel",
-     "owner": "selectel",
-     "repo": "terraform-provider-selectel",
--    "rev": "v5.3.0",
-+    "rev": "v5.4.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-MP44e56j7rLyT4+TbFDfDb5GNc/LzZNLplm1/qqeGiw="
+   "spacelift": {
+-    "hash": "sha256-kEfZ1ErNMdUGw1eRiX4SphreCCGMQj1Wj0DLFikTfxI=",
++    "hash": "sha256-HJ+QlbmMvn45l9KjmVzoK/jETIosOSlcLtw4B1kdEIo=",
+     "homepage": "https://registry.terraform.io/providers/spacelift-io/spacelift",
+     "owner": "spacelift-io",
+     "repo": "terraform-provider-spacelift",
+-    "rev": "v1.15.0",
++    "rev": "v1.16.1",
+     "spdx": "MIT",
+     "vendorHash": "sha256-m/J390su2nUpYMXrrYcOfKSjZb5Y23+g24rroLRss4U="
    },

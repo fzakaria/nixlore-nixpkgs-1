@@ -1,39 +1,21 @@
-From: "Ryan Yin" <xiaoyin_c@qq.com>
+From: "KSJ2000" <KSJ2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiled: add qtwayland to buildInputs
-Date: Wed, 16 Oct 2024 14:27:47 +0000
-Message-ID: <349051.patch.b3e1ae7a5b90@nixpkgs.nixlore.dev>
-In-Reply-To: <349051@nixpkgs.nixlore.dev>
-References: <349051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uefi-firmware-parser: init at 1.12
+Date: Wed, 16 Oct 2024 14:28:12 +0000
+Message-ID: <349032.c2417009850@nixpkgs.nixlore.dev>
+In-Reply-To: <349032@nixpkgs.nixlore.dev>
+References: <349032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349051/commits/b3e1ae7a5b90fea1773657faf673a67020d076d8
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349032#issuecomment-2417009850
+X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/tiled/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
-index a93a25b886d6..afa42fc767ac 100644
---- a/pkgs/applications/editors/tiled/default.nix
-+++ b/pkgs/applications/editors/tiled/default.nix
-@@ -8,6 +8,7 @@
- , qtbase
- , qtdeclarative
- , qttools
-+, qtwayland
- , qtsvg
- , zlib
- , zstd
-@@ -15,7 +16,7 @@
- }:
- 
- let
--  qtEnv = env "tiled-qt-env" [ qtbase qtdeclarative qtsvg qttools ];
-+  qtEnv = env "tiled-qt-env" [ qtbase qtdeclarative qtsvg qttools qtwayland ];
- in
- 
- stdenv.mkDerivation rec {
+I don't understand.
+This package is in 24.05 from https://github.com/NixOS/nixpkgs/pull/62100, but then it was removed from unstable with the following message in pkgs/top-level/aliases.nix:
+```
+uefi-firmware-parser = throw "The uefi-firmware-parser package was dropped since it was unmaintained."; # Added 2024-06-21
+```
+which makes it to fail the nixpkgs-vet, for the unmaintained reason which is not correct:
+https://github.com/theopolis/uefi-firmware-parser/commits/master/

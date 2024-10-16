@@ -1,113 +1,47 @@
-From: "Konrad Malik" <konrad.malik@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mise: 2024.9.0 -> 2024.10.8
-Date: Wed, 16 Oct 2024 21:03:28 +0000
-Message-ID: <349136.patch.5332c996ac45@nixpkgs.nixlore.dev>
-In-Reply-To: <349136@nixpkgs.nixlore.dev>
-References: <349136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.visualjj.visualjj: init at 0.11.8
+Date: Wed, 16 Oct 2024 21:04:21 +0000
+Message-ID: <349137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349136/commits/5332c996ac4538b1c22935629a5641ff9b1cade7
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349137
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mise/package.nix | 44 +++++++++++++++-----------------
- 1 file changed, 21 insertions(+), 23 deletions(-)
+Fix : https://github.com/NixOS/nixpkgs/issues/345246
 
-diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
-index 6964083e631c..8adb9516b089 100644
---- a/pkgs/by-name/mi/mise/package.nix
-+++ b/pkgs/by-name/mi/mise/package.nix
-@@ -7,9 +7,10 @@
-   stdenv,
-   coreutils,
-   bash,
-+  direnv,
-+  git,
-   pkg-config,
-   openssl,
--  direnv,
-   Security,
-   SystemConfiguration,
-   usage,
-@@ -19,22 +20,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mise";
--  version = "2024.9.0";
-+  version = "2024.10.8";
- 
-   src = fetchFromGitHub {
-     owner = "jdx";
-     repo = "mise";
-     rev = "v${version}";
--    hash = "sha256-q515JEpws1UnZm1b8zgGxPvudH846XV+Ct4qKN2mNMQ=";
--
--    # registry is not needed for compilation nor for tests.
--    # contains files with the same name but different case, which cause problems with hash on darwin
--    postFetch = ''
--      rm -rf $out/registry
--    '';
-+    hash = "sha256-58y7jx7gmWlccezZXP5hSzrvnq8hlZ1QakF+FMgbwcc=";
-   };
- 
--  cargoHash = "sha256-jGqaGbue+AEK0YjhHMlm84XBgA20p8Um03TjctjXVz0=";
-+  cargoHash = "sha256-m2Eiqyh/rGgwRgRArs3fPWoqzi1EidZd5i66yi4SuFo=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -52,27 +47,30 @@ rustPlatform.buildRustPackage rec {
-       ./test/data/plugins/**/bin/* \
-       ./src/fake_asdf.rs \
-       ./src/cli/generate/git_pre_commit.rs \
--      ./src/cli/generate/snapshots/*.snap \
--      ./src/cli/reshim.rs \
--      ./test/cwd/.mise/tasks/filetask
-+      ./src/cli/generate/snapshots/*.snap
- 
-     substituteInPlace ./src/test.rs \
--      --replace-fail '/usr/bin/env bash' '${bash}/bin/bash'
-+      --replace-fail '/usr/bin/env bash' '${lib.getExe bash}' \
-+      --replace-fail '"git"' '"${lib.getExe git}"'
-+
-+    substituteInPlace ./src/git.rs \
-+      --replace-fail '"git"' '"${lib.getExe git}"'
- 
-     substituteInPlace ./src/env_diff.rs \
--      --replace-fail '"bash"' '"${bash}/bin/bash"'
-+      --replace-fail '"bash"' '"${lib.getExe bash}"'
- 
-     substituteInPlace ./src/cli/direnv/exec.rs \
--      --replace-fail '"env"' '"${coreutils}/bin/env"' \
--      --replace-fail 'cmd!("direnv"' 'cmd!("${direnv}/bin/direnv"'
-+      --replace-fail '"env"' '"${lib.getExe' coreutils "env"}"' \
-+      --replace-fail 'cmd!("direnv"' 'cmd!("${lib.getExe direnv}"'
-   '';
- 
-   checkFlags = [
--    # Requires .git directory to be present
--    "--skip=cli::plugins::ls::tests::test_plugin_list_urls"
--    "--skip=cli::generate::git_pre_commit::tests::test_git_pre_commit"
--    "--skip=cli::generate::github_action::tests::test_github_action"
-+    # last_modified will always be different in nix
-+    "--skip=tera::tests::test_last_modified"
-+    # requires https://github.com/rbenv/ruby-build
-+    "--skip=plugins::core::ruby::tests::test_list_versions_matching"
-   ];
-+
-   cargoTestFlags = [ "--all-features" ];
-   # some tests access the same folders, don't test in parallel to avoid race conditions
-   dontUseCargoParallelTests = true;
-@@ -81,8 +79,8 @@ rustPlatform.buildRustPackage rec {
-     installManPage ./man/man1/mise.1
- 
-     substituteInPlace ./completions/{mise.bash,mise.fish,_mise}  \
--      --replace-fail '-v usage' '-v ${usage}/bin/usage' \
--      --replace-fail 'usage complete-word' '${usage}/bin/usage complete-word'
-+      --replace-fail '-v usage' '-v ${lib.getExe usage}' \
-+      --replace-fail 'usage complete-word' '${lib.getExe usage} complete-word'
- 
-     installShellCompletion \
-       --bash ./completions/mise.bash \
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349137
+base-commit: 0d4067f5068d65513908f3fc8c88cef2942c8d0a

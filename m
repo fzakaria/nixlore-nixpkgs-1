@@ -1,15 +1,19 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/userborn: fix username typo
-Date: Wed, 16 Oct 2024 15:00:39 +0000
-Message-ID: <346773.merged.1729090839@nixpkgs.nixlore.dev>
-In-Reply-To: <346773@nixpkgs.nixlore.dev>
-References: <346773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coroot: init at 1.5.8
+Date: Wed, 16 Oct 2024 15:18:55 +0000
+Message-ID: <346844.c2417145196@nixpkgs.nixlore.dev>
+In-Reply-To: <346844@nixpkgs.nixlore.dev>
+References: <346844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346773
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346844#issuecomment-2417145196
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e81710fa8b7469a4c6fbef712b52c04273173116.
+Result of `nixpkgs-review pr 346844` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- coroot

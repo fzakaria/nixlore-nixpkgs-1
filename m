@@ -1,36 +1,39 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/75] terraform-providers.github: 6.2.3 -> 6.3.1
-Date: Wed, 16 Oct 2024 04:53:19 +0000
-Message-ID: <348958.patch.e191ff8e08a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/75] terraform-providers.gitlab: 17.3.1 -> 17.4.0
+Date: Wed, 16 Oct 2024 04:53:20 +0000
+Message-ID: <348958.patch.df5b4c1ea7fc@nixpkgs.nixlore.dev>
 In-Reply-To: <348958@nixpkgs.nixlore.dev>
 References: <348958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348958/commits/e191ff8e08a1e571e913b1c71dd2b8bc6a560da3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348958/commits/df5b4c1ea7fc5e5adcbedbb094fcf4c8ff1deaf0
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 3e560dde9cf4..aa31361d6f07 100644
+index aa31361d6f07..60ca863fadc7 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -462,11 +462,11 @@
-     "vendorHash": "sha256-EiTWJ4bw8IwsRTD9Lt28Up2DXH0oVneO2IaO8VqWtkw="
-   },
-   "github": {
--    "hash": "sha256-8TP3iw/NeVjq49HhurCULXbAOvP2ye6mZsVe62FxSAE=",
-+    "hash": "sha256-XnCoXKKAk1RvQiZ7IWxIOalSS5EC/l7jJYf7RVpAT6s=",
-     "homepage": "https://registry.terraform.io/providers/integrations/github",
-     "owner": "integrations",
-     "repo": "terraform-provider-github",
--    "rev": "v6.2.3",
-+    "rev": "v6.3.1",
-     "spdx": "MIT",
+@@ -471,13 +471,13 @@
      "vendorHash": null
    },
+   "gitlab": {
+-    "hash": "sha256-F+ps7hpRm6+DHJwVOMe2qwVvKSL2o1JUl0Blgd8qFsA=",
++    "hash": "sha256-fzt7yPU9gaI0V08KNzyLZjZEARkDgk9ID3nNJWU5tJ4=",
+     "homepage": "https://registry.terraform.io/providers/gitlabhq/gitlab",
+     "owner": "gitlabhq",
+     "repo": "terraform-provider-gitlab",
+-    "rev": "v17.3.1",
++    "rev": "v17.4.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-vIGqb5+e9vZkJFsH7f1UU13V80XtQVcsQ1hYu5laV70="
++    "vendorHash": "sha256-lwqlWLk0sOtfsh3wf6zjCBH4mIj5ZVIU8D7rae3mNhA="
+   },
+   "google": {
+     "hash": "sha256-RIBSJc5wmBXvd+NWaz3oCOClAOqXEOpSXIR8+wYKfk0=",

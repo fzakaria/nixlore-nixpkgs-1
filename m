@@ -1,19 +1,24 @@
-From: "frlan" <frlan@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homebank: 5.8.3 -> 5.8.5
-Date: Wed, 16 Oct 2024 13:34:03 +0000
-Message-ID: <348620.r2372491899@nixpkgs.nixlore.dev>
-In-Reply-To: <348620@nixpkgs.nixlore.dev>
-References: <348620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyqt6: 6.7.0.dev2404081550 -> 6.8.0.dev2410061818
+Date: Wed, 16 Oct 2024 14:39:59 +0000
+Message-ID: <348697.rc1803252141@nixpkgs.nixlore.dev>
+In-Reply-To: <348697.rc1802110027@nixpkgs.nixlore.dev>
+References: <348697@nixpkgs.nixlore.dev> <348697.rc1802110027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348620#pullrequestreview-2372491899
-X-GitHub-Login: frlan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348697#discussion_r1803252141
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
+> @@ -55,8 +54,10 @@ buildPythonPackage rec {
+>      verbose = true
+>      EOF
+>  
+> +    # pythonRelaxDeps doesn't work and the wanted versions are not released AFAIK
+>      substituteInPlace pyproject.toml \
+> -      --replace-fail 'version = "${version}"' 'version = "${lib.versions.pad 3 version}"'
 
-build on Debian testing and macOS 14.x
-
-Reviewed-by: frlan <frlan@users.noreply.github.com>
+I added it back and now it seems to work, it was likely me making some mistake before. I pushed the commit with it re-added.

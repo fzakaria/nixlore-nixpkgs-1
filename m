@@ -1,68 +1,47 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pnpm: 9.12.1 -> 9.12.2
-Date: Wed, 16 Oct 2024 19:40:37 +0000
-Message-ID: <349093.c2417783235@nixpkgs.nixlore.dev>
-In-Reply-To: <349093@nixpkgs.nixlore.dev>
-References: <349093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdePackages: Plasma 6.2.1 -> 6.2.1.1
+Date: Wed, 16 Oct 2024 19:45:13 +0000
+Message-ID: <349121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349093#issuecomment-2417783235
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349121
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most packages fail with ` ERR_PNPM_NO_OFFLINE_TARBALL  A package is missing from the store but cannot download it in offline mode. The missing package may be downloaded from https://registry.npmjs.org/xxx/-/xxx.tgz.`
-I'll investigate this on the weekend when I'll have time.
+Hot fixes, come get your piping hot fixes
 
-Result of `nixpkgs-review pr 349093` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Things done
 
-  42 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- astro-language-server
-- authelia
-- autoprefixer
-- cdxgen
-- clash-verge-rev
-- en-croissant
-- follow
-- gitbutler
-- goofcord
-- heroic
-- heroic-unwrapped
-- homebox
-- legcord
-- lemmy-ui
-- metacubexd
-- misskey
-- n8n
-- overlayed
-- pgrok
-- pgrok.server
-- postcss-cli
-- renovate
-- rsshub
-- siyuan
-- sketchybar-app-font
-- stylelint-lsp
-- surrealist
-- syncyomi
-- taler-challenger
-- taler-merchant
-- taler-sync
-- taler-wallet-core
-- teleport (teleport_16)
-- teleport.client (teleport_16.client)
-- vencord
-- vencord-web-extension
-- vesktop
-- vikunja
-- webcord-vencord
-- wrangler
-- youtube-music
-- zenn-cli
+---
 
-  2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- pnpm
-- pot
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349121
+base-commit: 6528bde96ae9f9a4e2d18ba5f8056a7499211446

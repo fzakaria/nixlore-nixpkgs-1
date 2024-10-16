@@ -1,36 +1,37 @@
-From: "volfyd" <volfyd@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BUG: Ananicy does not work anymore on nixos-unstable
-Date: Tue, 15 Oct 2024 21:53:20 +0000
-Message-ID: <331320.c2415231972@nixpkgs.nixlore.dev>
-In-Reply-To: <331320@nixpkgs.nixlore.dev>
-References: <331320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keyviz: init at 2.0.0a2
+Date: Wed, 16 Oct 2024 08:13:37 +0000
+Message-ID: <331290.c2416051996@nixpkgs.nixlore.dev>
+In-Reply-To: <331290@nixpkgs.nixlore.dev>
+References: <331290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331320#issuecomment-2415231972
-X-GitHub-Login: volfyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331290#issuecomment-2416051996
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(My observations are for nixos-24.05. I have not tried other versions).
-
-The service for ananicy-cpp does not detect that the system has cgroupsv2 (even though it does). In order to determine if cgroups2 is active, ananicy-cpp reads /etc/mtab. This file is a symbolic link to /proc/mounts.
-
-From the perspective of my terminal shell, /proc/mounts is a symbolic link to /proc/self/mounts.
-
-From the perspective of the ananicy-cpp systemd service, /proc/mounts does not exist (but /proc/self/mounts does). When ananicy-cpp tries to open /etc/mtab, it fails. Thus it concludes, incorrectly, that cgroupv2 options will not work.
-
-I was able to get ananicy-cpp to work this way:
-
+The package does not build for me:
 ```
-    services.ananicy = {
-      enable = true;
-      package = pkgs.ananicy-cpp.overrideAttrs (_: _: {
-        postPatch = ''
-          substituteInPlace src/platform/linux/cgroups.cpp \
-            --replace-fail "/etc/mtab" "/proc/self/mounts"
-        '';
-      });
+[        ] [+1354 ms] /nix/store/v1c3lns0bway88x1ysngcafdhzjl086z-pub-win32-5.4.0/lib/src/guid.dart:32:9: Error: Type 'UnmodifiableUint8ListView' not found.
+[        ] [   +1 ms]   final UnmodifiableUint8ListView bytes;
+[        ] [        ]         ^^^^^^^^^^^^^^^^^^^^^^^^^
+[        ] [+1606 ms] /nix/store/7ycxxa3birprz2vgslsbwwqy6k5bvlvc-flutter-sdk-flutter/lib/src/material/color_scheme.dart:1915:39: Error: Method not found: 'SchemeRainbow'.
+[        ] [        ]       DynamicSchemeVariant.rainbow => SchemeRainbow(sourceColorHct: sourceColor, isDark: isDark, contrastLevel: contrastLevel),
+[        ] [        ]                                       ^^^^^^^^^^^^^
+[        ] [        ] /nix/store/7ycxxa3birprz2vgslsbwwqy6k5bvlvc-flutter-sdk-flutter/lib/src/material/color_scheme.dart:1916:42: Error: Method not found: 'SchemeFruitSalad'.
+[        ] [        ]       DynamicSchemeVariant.fruitSalad => SchemeFruitSalad(sourceColorHct: sourceColor, isDark: isDark, contrastLevel: contrastLevel),
+[        ] [        ]                                          ^^^^^^^^^^^^^^^^
+[        ] [+2596 ms] /nix/store/v1c3lns0bway88x1ysngcafdhzjl086z-pub-win32-5.4.0/lib/src/guid.dart:32:9: Error: 'UnmodifiableUint8ListView' isn't a type.
+[        ] [        ]   final UnmodifiableUint8ListView bytes;
+[        ] [        ]         ^^^^^^^^^^^^^^^^^^^^^^^^^
+[        ] [        ] /nix/store/v1c3lns0bway88x1ysngcafdhzjl086z-pub-win32-5.4.0/lib/src/guid.dart:52:17: Error: Method not found: 'UnmodifiableUint8ListView'.
+[        ] [        ]     return Guid(UnmodifiableUint8ListView(guid));
+[        ] [        ]                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+[        ] [        ] /nix/store/v1c3lns0bway88x1ysngcafdhzjl086z-pub-win32-5.4.0/lib/src/guid.dart:56:31: Error: Method not found: 'UnmodifiableUint8ListView'.
+[        ] [        ]   factory Guid.zero() => Guid(UnmodifiableUint8ListView(Uint8List(16)));
+[        ] [        ]                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+[        ] [        ] /nix/store/v1c3lns0bway88x1ysngcafdhzjl086z-pub-win32-5.4.0/lib/src/guid.dart:100:17: Error: Method not found: 'UnmodifiableUint8ListView'.
+[        ] [        ]     return Guid(UnmodifiableUint8ListView(Uint8List.fromList(guidAsBytes)));
 ```
-
-I don't know if this is just something that is happening on my NixOS-24.05 config, or if it is something that happens to everyone. I don't know what controls whether /proc/mounts appears. I tried turing off  various "Protect" systemd options to see if that changed the behavior, but I was not able to find an option that caused the file to appear.

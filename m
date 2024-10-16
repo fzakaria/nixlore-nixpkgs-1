@@ -1,27 +1,19 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-vpn-local-agent: init at 0-unstable-2024-10-10
-Date: Wed, 16 Oct 2024 18:48:47 +0000
-Message-ID: <349048.rc1803632302@nixpkgs.nixlore.dev>
-In-Reply-To: <349048.rc1803621011@nixpkgs.nixlore.dev>
-References: <349048@nixpkgs.nixlore.dev> <349048.rc1803621011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] python3Packages.python-dbusmock: fix for musl; 0.32.1 -> 0.32.2
+Date: Wed, 16 Oct 2024 18:51:16 +0000
+Message-ID: <348852.r2373399712@nixpkgs.nixlore.dev>
+In-Reply-To: <348852@nixpkgs.nixlore.dev>
+References: <348852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349048#discussion_r1803632302
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348852#pullrequestreview-2373399712
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proton-vpn-local-agent/package.nix b/pkgs/by-name/pr/proton-vpn-local-agent/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  fetchFromGitHub,
-> +  rustPlatform,
-> +  python3,
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "proton-vpn-local-agent";
-> +  version = "unstable-20241010";
+Approved.
 
-Done.
+Thank you, @alyssais. CI passes and both patches look good to me.
+
+Reviewed-by: callahad <callahad@users.noreply.github.com>

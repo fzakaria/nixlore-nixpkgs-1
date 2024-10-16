@@ -1,27 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcegit: init at 2025.1
-Date: Mon, 14 Oct 2024 12:37:46 +0000
-Message-ID: <303865.rc1799427255@nixpkgs.nixlore.dev>
-In-Reply-To: <303865.rc1799270984@nixpkgs.nixlore.dev>
-References: <303865@nixpkgs.nixlore.dev> <303865.rc1799270984@nixpkgs.nixlore.dev>
+Subject: Re: gcc-arm-embedded-13: Python in gdb is broken, `import subprocess` fails
+Date: Wed, 16 Oct 2024 05:28:46 +0000
+Message-ID: <303651.c2415765375@nixpkgs.nixlore.dev>
+In-Reply-To: <303651@nixpkgs.nixlore.dev>
+References: <303651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303865#discussion_r1799427255
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303651#issuecomment-2415765375
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sourcegit/package.nix b/pkgs/by-name/so/sourcegit/package.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +      terminal = false;
-> +      comment = meta.description;
-> +    })
-> +  ];
-> +
-> +  preInstall = ''
-> +    makeWrapperArgs+=(
-> +      --suffix PATH : ${binPath}
+A comment on another issue (https://github.com/NixOS/nixpkgs/issues/299754#issuecomment-2025419464) suggests this workaround:
 
-Also, what's your opinion about this being suffix vs prefix?
+> As a workaround, you can use `pkgsCross.arm-embedded.buildPackages.gdb` instead of `gcc-arm-embedded`

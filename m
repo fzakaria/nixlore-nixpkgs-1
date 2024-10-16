@@ -1,30 +1,26 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lenovo-legion: 0.0.12 -> 0.0.18 with patches in master
-Date: Tue, 15 Oct 2024 22:17:13 +0000
-Message-ID: <348417.rc1802078457@nixpkgs.nixlore.dev>
-In-Reply-To: <348417.patch.8de11d32de14@nixpkgs.nixlore.dev>
-References: <348417@nixpkgs.nixlore.dev> <348417.patch.8de11d32de14@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xh: 0.22.2 -> 0.23.0
+Date: Wed, 16 Oct 2024 00:09:22 +0000
+Message-ID: <348400.c2415373967@nixpkgs.nixlore.dev>
+In-Reply-To: <348400@nixpkgs.nixlore.dev>
+References: <348400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348417#discussion_r1802078457
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348400#issuecomment-2415373967
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3804,6 +3804,13 @@
->      githubId = 98980;
->      name = "Chmouel Boudjnah";
->    };
-> +  chn = {
+## `nixpkgs-review` result
 
-Update to the `maintainer-list` does not follow the [commit convention](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions):
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> When adding yourself as maintainer in the same pull request, make a separate commit with the message maintainers: add <handle>. Add the commit before those making changes to the package or module. See [Nixpkgs Maintainers](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) for details.
+Command: `nixpkgs-review pr 348400`
 
-While you're at it, you can also make separate commits for formatting and adding maintainers to the package as you should:
+---
+### `aarch64-darwin`
 
-> Create a commit for each logical unit.
+  :white_check_mark: 1 package built:
 
-Which makes things clearer.
+- xh

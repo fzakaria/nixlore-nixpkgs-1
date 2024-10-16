@@ -1,47 +1,156 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.kserve: 0.13.1 -> 0.14.0
-Date: Wed, 16 Oct 2024 12:19:20 +0000
-Message-ID: <349015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.kserve: 0.13.1 -> 0.14.0
+Date: Wed, 16 Oct 2024 12:19:21 +0000
+Message-ID: <349015.patch.18b46978eb30@nixpkgs.nixlore.dev>
+In-Reply-To: <349015@nixpkgs.nixlore.dev>
+References: <349015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349015/commits/18b46978eb3054a9393ea9bfa701999c36ac8cdb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/kserve/kserve/compare/refs/tags/v0.13.1...v0.14.0
 
 Changelog: https://github.com/kserve/kserve/releases/tag/v0.14.0
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/kserve/default.nix         | 46 +++++++++----------
+ 1 file changed, 22 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349015
-base-commit: 66a52d212ed8790db788d0c47c9d77f8143d55ed
+diff --git a/pkgs/development/python-modules/kserve/default.nix b/pkgs/development/python-modules/kserve/default.nix
+index f11863d01409..c0f878a78ed4 100644
+--- a/pkgs/development/python-modules/kserve/default.nix
++++ b/pkgs/development/python-modules/kserve/default.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchFromGitHub,
+ 
+   # build-system
+@@ -9,35 +8,38 @@
+   poetry-core,
+ 
+   # dependencies
+-  async-timeout,
+-  asgi-logger,
+   cloudevents,
+   fastapi,
+   grpcio,
+   httpx,
+-  azure-identity,
+   kubernetes,
+   numpy,
+   orjson,
+   pandas,
+-  prometheus-client,
+-  protobuf,
+-  requests,
+-  psutil,
++  uvicorn,
++
++  # optional-dependencies
++  azure-identity,
+   azure-storage-blob,
+   azure-storage-file-share,
+   boto3,
+   google-cloud-storage,
++  huggingface-hub,
++  asgi-logger,
++  ray,
++
++  prometheus-client,
++  protobuf,
++  requests,
++  psutil,
+   pydantic,
+   python-dateutil,
+   pyyaml,
+-  ray,
+   six,
+   tabulate,
+   timing-asgi,
+-  uvicorn,
+ 
+-  # checks
++  # tests
+   avro,
+   grpcio-testing,
+   pytest-asyncio,
+@@ -47,16 +49,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "kserve";
+-  version = "0.13.1";
++  version = "0.14.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "kserve";
+     repo = "kserve";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-wGS001PK+k21oCOaQCiAtytTDjfe0aiTVJ9spyOucYA=";
++    hash = "sha256-N/IgiTiyBNw7WQWxcUJlXU+Q9o3UUaduD9ZBKwu0uRE=";
+   };
+ 
+   sourceRoot = "${src.name}/python/kserve";
+@@ -66,7 +66,6 @@ buildPythonPackage rec {
+     "httpx"
+     "prometheus-client"
+     "protobuf"
+-    "ray"
+     "uvicorn"
+     "psutil"
+   ];
+@@ -77,7 +76,6 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
+-    async-timeout
+     cloudevents
+     fastapi
+     grpcio
+@@ -92,12 +90,11 @@ buildPythonPackage rec {
+     pydantic
+     python-dateutil
+     pyyaml
+-    ray
+     six
+     tabulate
+     timing-asgi
+     uvicorn
+-  ] ++ ray.optional-dependencies.serve-deps;
++  ];
+ 
+   optional-dependencies = {
+     storage = [
+@@ -105,6 +102,7 @@ buildPythonPackage rec {
+       azure-storage-blob
+       azure-storage-file-share
+       boto3
++      huggingface-hub
+       google-cloud-storage
+       requests
+     ];
+@@ -129,11 +127,11 @@ buildPythonPackage rec {
+ 
+   disabledTests = [
+     # Require network access
+-    "test_health_handler"
+-    "test_infer"
+-    "test_infer_v2"
+-    # Assertion error due to HTTP response code
+-    "test_unload"
++    "test_infer_graph_endpoint"
++    "test_infer_path_based_routing"
++
++    # Tries to access `/tmp` (hardcoded)
++    "test_local_path_with_out_dir_exist"
+   ];
+ 
+   meta = {

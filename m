@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.androguard: clean up dependencies; modernize
-Date: Wed, 16 Oct 2024 16:42:23 +0000
-Message-ID: <348932.c2417371939@nixpkgs.nixlore.dev>
-In-Reply-To: <348932@nixpkgs.nixlore.dev>
-References: <348932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sing-box: 1.9.7 -> 1.10.0
+Date: Wed, 16 Oct 2024 16:43:09 +0000
+Message-ID: <348787.r2373097809@nixpkgs.nixlore.dev>
+In-Reply-To: <348787@nixpkgs.nixlore.dev>
+References: <348787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348932#issuecomment-2417371939
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348787#pullrequestreview-2373097809
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmmm, diffoscope buit for me 🤔 not sure why it failed for you, do you have a build log @NickCao ?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

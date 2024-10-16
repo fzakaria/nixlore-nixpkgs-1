@@ -1,49 +1,77 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/docker: keep live-restore disabled by default
-Date: Wed, 16 Oct 2024 08:53:57 +0000
-Message-ID: <348983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/docker: move live-restore option into daemon.settings
+Date: Wed, 16 Oct 2024 08:53:58 +0000
+Message-ID: <348983.patch.5900b644bb5e@nixpkgs.nixlore.dev>
+In-Reply-To: <348983@nixpkgs.nixlore.dev>
+References: <348983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348983/commits/5900b644bb5ed65d162e76a8d084e60197453275
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://docs.docker.com/engine/daemon/live-restore/
-See https://discourse.nixos.org/t/docker-hanging-on-reboot/18270/5
-Closes https://github.com/NixOS/nixpkgs/issues/182916
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ nixos/modules/virtualisation/docker.nix | 26 +++++++++++++------------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348983
-base-commit: 82eb8a8f8d6c353aa414e14f3f78b3df09755ae8
+diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+index 4f38bc0b94d6..ed228f76988d 100644
+--- a/nixos/modules/virtualisation/docker.nix
++++ b/nixos/modules/virtualisation/docker.nix
+@@ -52,7 +52,19 @@ in
+ 
+     daemon.settings =
+       mkOption {
+-        type = settingsFormat.type;
++        type = types.submodule {
++          freeformType = settingsFormat.type;
++          options = {
++            live-restore = mkOption {
++              type = types.bool;
++              default = true;
++              description = ''
++                Allow dockerd to be restarted without affecting running container.
++                This option is incompatible with docker swarm.
++              '';
++            };
++          };
++        };
+         default = { };
+         example = {
+           ipv6 = true;
+@@ -75,16 +87,6 @@ in
+         '';
+       };
+ 
+-    liveRestore =
+-      mkOption {
+-        type = types.bool;
+-        default = true;
+-        description = ''
+-            Allow dockerd to be restarted without affecting running container.
+-            This option is incompatible with docker swarm.
+-          '';
+-      };
+-
+     storageDriver =
+       mkOption {
+         type = types.nullOr (types.enum ["aufs" "btrfs" "devicemapper" "overlay" "overlay2" "zfs"]);
+@@ -253,7 +255,6 @@ in
+         hosts = [ "fd://" ];
+         log-driver = mkDefault cfg.logDriver;
+         storage-driver = mkIf (cfg.storageDriver != null) (mkDefault cfg.storageDriver);
+-        live-restore = mkDefault cfg.liveRestore;
+         runtimes = mkIf cfg.enableNvidia {
+           nvidia = {
+             # Use the legacy nvidia-container-runtime wrapper to allow
+@@ -269,6 +270,7 @@ in
+ 
+   imports = [
+     (mkRemovedOptionModule ["virtualisation" "docker" "socketActivation"] "This option was removed and socket activation is now always active")
++    (mkAliasOptionModule ["virtualisation" "docker" "liveRestore"] ["virtualisation" "docker" "daemon" "settings" "live-restore"])
+   ];
+ 
+ }

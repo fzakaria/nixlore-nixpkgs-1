@@ -1,44 +1,42 @@
 From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] perlPackages.FileKDBX: init at 0.906
-Date: Wed, 16 Oct 2024 08:57:08 +0000
-Message-ID: <348984.patch.87ef82b02a4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kpcli: KDBX 4 support
+Date: Wed, 16 Oct 2024 08:57:09 +0000
+Message-ID: <348984.patch.550a5ab669fc@nixpkgs.nixlore.dev>
 In-Reply-To: <348984@nixpkgs.nixlore.dev>
 References: <348984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348984/commits/87ef82b02a4dc4ee434c1ceb262a279bb13efdd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348984/commits/550a5ab669fcaa7419ad38ebbe3df6fd8a700e30
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/tools/security/kpcli/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b55caff10fd3..78175b359655 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -9938,6 +9938,21 @@ with self; {
-     };
+diff --git a/pkgs/tools/security/kpcli/default.nix b/pkgs/tools/security/kpcli/default.nix
+index 6f8b166d4444..dff2a8d8c7c8 100644
+--- a/pkgs/tools/security/kpcli/default.nix
++++ b/pkgs/tools/security/kpcli/default.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/kpcli/${pname}-${version}.pl";
+-    sha256 = "sha256-hvyCC8eUXNm1d1g+/kEnVllRJokChgJWzuoQB5Xd8j8=";
++    hash = "sha256-hvyCC8eUXNm1d1g+/kEnVllRJokChgJWzuoQB5Xd8j8=";
    };
  
-+  FileKDBX = buildPerlPackage {
-+    pname = "File-KDBX";
-+    version = "0.906";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/C/CC/CCM/File-KDBX-0.906.tar.gz";
-+      hash = "sha256-tHt/kzOrtJHqrsY0WhTn+TlW0UOUTBS4Fkp/0bIkvW8=";
-+    };
-+    propagatedBuildInputs = [ CryptArgon2 CryptX DevelGlobalDestruction FileKeePass IteratorSimple RefUtil XMLLibXML boolean namespaceclean ];
-+    buildInputs = [ ScopeGuard TestDeep TestFatal TestWarnings ];
-+    meta = {
-+      description = "Interface to KeePass V3 and V4 database files";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   FileKeePass = buildPerlPackage {
-     pname = "File-KeePass";
-     version = "2.03";
+   nativeBuildInputs = [ makeWrapper ];
+@@ -21,7 +21,9 @@ stdenv.mkDerivation rec {
+ 
+     makeWrapper $out/share/kpcli.pl $out/bin/kpcli --set PERL5LIB \
+       "${with perlPackages; makePerlPath ([
+-         CaptureTiny Clipboard Clone CryptRijndael SortNaturally TermReadKey TermShellUI FileKeePass TermReadLineGnu XMLParser
++         BHooksEndOfScope CaptureTiny Clipboard Clone CryptRijndael CryptX DevelGlobalDestruction ModuleImplementation
++         ModuleRuntime SortNaturally SubExporterProgressive TermReadKey TermShellUI TryTiny FileKDBX FileKeePass
++         PackageStash RefUtil TermReadLineGnu XMLParser boolean namespaceclean
+       ] ++ lib.optional stdenv.hostPlatform.isDarwin MacPasteboard)}"
+   '';
+ 

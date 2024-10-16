@@ -1,30 +1,35 @@
 From: "SomeoneSerge" <else@someonex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rustPlatform.maturinBuildHook: do not reset existing buildPhase
-Date: Wed, 16 Oct 2024 15:31:32 +0000
-Message-ID: <349068.patch.c50c9dc8c968@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rustPlatform.cargoBuildHook: set default cargoBuildType
+Date: Wed, 16 Oct 2024 15:31:33 +0000
+Message-ID: <349068.patch.3c2607a1b841@nixpkgs.nixlore.dev>
 In-Reply-To: <349068@nixpkgs.nixlore.dev>
 References: <349068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349068/commits/c50c9dc8c968d89d29aafc203671c9cc03d7fe8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349068/commits/3c2607a1b84156da6e2ec5db771fa7941af00da2
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is important when reusing cargoBuildHook outside buildRustPackage
+(e.g. in buildPythonPackage)
 ---
- pkgs/build-support/rust/hooks/maturin-build-hook.sh | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/build-support/rust/hooks/cargo-build-hook.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/rust/hooks/maturin-build-hook.sh b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-index 2eab2124e70b..f423d7fd2f33 100644
---- a/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-+++ b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-@@ -37,4 +37,6 @@ maturinBuildHook() {
-     echo "Finished maturinBuildHook"
- }
+diff --git a/pkgs/build-support/rust/hooks/cargo-build-hook.sh b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
+index 749ebed8b01b..fe9e70972d2d 100644
+--- a/pkgs/build-support/rust/hooks/cargo-build-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
+@@ -23,8 +23,8 @@ cargoBuildHook() {
+         "--offline"
+     )
  
--buildPhase=maturinBuildHook
-+if [ -z "${dontMaturinBuild-}" ] && [ -z "${buildPhase-}" ]; then
-+    buildPhase=maturinBuildHook
-+fi
+-    if [ "${cargoBuildType}" != "debug" ]; then
+-        flagsArray+=("--profile" "${cargoBuildType}")
++    if [ "${cargoBuildType:-release}" != "debug" ]; then
++        flagsArray+=("--profile" "${cargoBuildType:-release}")
+     fi
+ 
+     if [ -n "${cargoBuildNoDefaultFeatures-}" ]; then

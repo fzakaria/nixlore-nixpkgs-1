@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/75] terraform-providers: update 2024-10-16
-Date: Wed, 16 Oct 2024 07:20:57 +0000
-Message-ID: <348958.merged.1729063257@nixpkgs.nixlore.dev>
-In-Reply-To: <348958@nixpkgs.nixlore.dev>
-References: <348958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] audacity: move to by-name, format and refactor
+Date: Wed, 16 Oct 2024 07:24:33 +0000
+Message-ID: <348861.merged.1729063473@nixpkgs.nixlore.dev>
+In-Reply-To: <348861@nixpkgs.nixlore.dev>
+References: <348861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348958
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348861
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f30a04667246ba84b5e4335a5a38fe52bd175635.
+Merged into master as ea2a73f1ad152d81ab345cc4a9f62a616dbd94a1.

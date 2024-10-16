@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.25.0 -> 11.26.0
-Date: Wed, 16 Oct 2024 13:16:49 +0000
-Message-ID: <349024.c2416814688@nixpkgs.nixlore.dev>
-In-Reply-To: <349024@nixpkgs.nixlore.dev>
-References: <349024@nixpkgs.nixlore.dev>
+Subject: Re: Kanidm client doesn't create home directories when `home_prefix` is set
+Date: Wed, 16 Oct 2024 13:18:28 +0000
+Message-ID: <348806.c2416818962@nixpkgs.nixlore.dev>
+In-Reply-To: <348806@nixpkgs.nixlore.dev>
+References: <348806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349024#issuecomment-2416814688
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348806#issuecomment-2416818962
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 349024`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cnspec
+I don't use unixd so won't be much help here. I'd be happy to review any potential fixes though.

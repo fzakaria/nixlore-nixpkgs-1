@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.findimports: 2.5.0 -> 2.5.1
-Date: Wed, 16 Oct 2024 23:15:36 +0000
-Message-ID: <348865.merged.1729120536@nixpkgs.nixlore.dev>
-In-Reply-To: <348865@nixpkgs.nixlore.dev>
-References: <348865@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: amdvlk
+Date: Wed, 16 Oct 2024 23:44:22 +0000
+Message-ID: <348903.c2418149271@nixpkgs.nixlore.dev>
+In-Reply-To: <348903@nixpkgs.nixlore.dev>
+References: <348903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348865
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348903#issuecomment-2418149271
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3227c53caca057d81a35b3bda6b935c84b9717d.
+see also: https://github.com/NixOS/nixpkgs/pull/344568#issuecomment-2409029219

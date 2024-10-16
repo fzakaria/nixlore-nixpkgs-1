@@ -1,27 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] komac: format, refactor and add version check hook
-Date: Wed, 16 Oct 2024 01:34:49 +0000
-Message-ID: <348876.rc1802213341@nixpkgs.nixlore.dev>
-In-Reply-To: <348876.patch.d1893e8cde1c@nixpkgs.nixlore.dev>
-References: <348876@nixpkgs.nixlore.dev> <348876.patch.d1893e8cde1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.open-clip-torch: 2.26.1 -> 2.27.0
+Date: Wed, 16 Oct 2024 01:39:18 +0000
+Message-ID: <348896.r2371003311@nixpkgs.nixlore.dev>
+In-Reply-To: <348896@nixpkgs.nixlore.dev>
+References: <348896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348876#discussion_r1802213341
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348896#pullrequestreview-2371003311
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/komac/package.nix b/pkgs/by-name/ko/komac/package.nix
-> @@ -29,34 +32,47 @@ rustPlatform.buildRustPackage {
-> [...]
-> +      package = komac;
-> +      command = "komac --version";
-> +    };
-> +
-> +    updateScript = nix-update-script { };
->    };
->  
-> -  meta = with lib; {
+Approved.
 
-👍
+Reviewed-by: iynaix <iynaix@users.noreply.github.com>

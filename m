@@ -1,15 +1,17 @@
-From: "fndov" <fndov@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixedit: init at 1.0.0
-Date: Wed, 16 Oct 2024 19:37:14 +0000
-Message-ID: <348231.c2417777344@nixpkgs.nixlore.dev>
-In-Reply-To: <348231@nixpkgs.nixlore.dev>
-References: <348231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.30.0 -> 0.30.2
+Date: Wed, 16 Oct 2024 19:42:55 +0000
+Message-ID: <348133.r2373503886@nixpkgs.nixlore.dev>
+In-Reply-To: <348133@nixpkgs.nixlore.dev>
+References: <348133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348231#issuecomment-2417777344
-X-GitHub-Login: fndov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348133#pullrequestreview-2373503886
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/349119 @drupol
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

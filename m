@@ -1,24 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edl: mark as unfree
-Date: Wed, 16 Oct 2024 00:24:02 +0000
-Message-ID: <348934.c2415388158@nixpkgs.nixlore.dev>
-In-Reply-To: <348934@nixpkgs.nixlore.dev>
-References: <348934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darling: fix build with ffmpeg_7
+Date: Wed, 16 Oct 2024 00:24:53 +0000
+Message-ID: <348926.r2370901743@nixpkgs.nixlore.dev>
+In-Reply-To: <348926@nixpkgs.nixlore.dev>
+References: <348926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348934#issuecomment-2415388158
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348926#pullrequestreview-2370901743
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-348934-to-release-24.05 origin/release-24.05
-cd .worktree/backport-348934-to-release-24.05
-git switch --create backport-348934-to-release-24.05
-git cherry-pick -x 978f4e458ff492d035bab86a0bee5501bc1c8ac3
-```
+Thanks! Feel free to ping me for any future FFmpeg 7 fixes.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 348926`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- darling
+- darling.sdk
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

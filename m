@@ -1,26 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "timstott" <timstott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [Backport release-24.05] warp-terminal: 0.2024.07.16.08.02.stable_03 -> 0.2024.10.08.08.02.stable_02
-Date: Wed, 16 Oct 2024 15:25:22 +0000
-Message-ID: <349022.c2417167462@nixpkgs.nixlore.dev>
-In-Reply-To: <349022@nixpkgs.nixlore.dev>
-References: <349022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lokalise2-cli: 3.0.1 -> 3.0.2
+Date: Wed, 16 Oct 2024 15:25:59 +0000
+Message-ID: <348880.r2372863547@nixpkgs.nixlore.dev>
+In-Reply-To: <348880@nixpkgs.nixlore.dev>
+References: <348880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349022#issuecomment-2417167462
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348880#pullrequestreview-2372863547
+X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 349022`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- warp-terminal
+Reviewed-by: timstott <timstott@users.noreply.github.com>

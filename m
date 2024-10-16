@@ -1,17 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "stottm" <stottm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cyipopt: init at 1.5.0
-Date: Wed, 16 Oct 2024 15:42:34 +0000
-Message-ID: <349036.c2417217090@nixpkgs.nixlore.dev>
-In-Reply-To: <349036@nixpkgs.nixlore.dev>
-References: <349036@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cliphist
+Date: Wed, 16 Oct 2024 15:42:49 +0000
+Message-ID: <348819.c2417217646@nixpkgs.nixlore.dev>
+In-Reply-To: <348819@nixpkgs.nixlore.dev>
+References: <348819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349036#issuecomment-2417217090
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348819#issuecomment-2417217646
+X-GitHub-Login: stottm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review, @natsukium. I fixed both points, and correctly get :
-
-`python3.12-cyipopt> ================== 30 passed, 63 skipped, 1 warning in 0.42s ===================`
+Well now that is a nifty web app!  Thanks for pointing it out.

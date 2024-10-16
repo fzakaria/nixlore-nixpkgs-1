@@ -1,34 +1,27 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.dbt-common: relax protobuf
-Date: Wed, 16 Oct 2024 22:49:21 +0000
-Message-ID: <349155.patch.dd9cebba8151@nixpkgs.nixlore.dev>
-In-Reply-To: <349155@nixpkgs.nixlore.dev>
-References: <349155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-unwrapped, cinny-desktop: 4.2.1 -> 4.2.2
+Date: Wed, 16 Oct 2024 22:50:48 +0000
+Message-ID: <349108.c2418099705@nixpkgs.nixlore.dev>
+In-Reply-To: <349108@nixpkgs.nixlore.dev>
+References: <349108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349155/commits/dd9cebba8151d983b2638fde8f65f17eb9c110be
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349108#issuecomment-2418099705
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dbt-common/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/dbt-common/default.nix b/pkgs/development/python-modules/dbt-common/default.nix
-index 0bb43248db08..b97f071343e3 100644
---- a/pkgs/development/python-modules/dbt-common/default.nix
-+++ b/pkgs/development/python-modules/dbt-common/default.nix
-@@ -36,7 +36,10 @@ buildPythonPackage rec {
- 
-   build-system = [ hatchling ];
- 
--  pythonRelaxDeps = [ "agate" ];
-+  pythonRelaxDeps = [
-+    "protobuf"
-+    "agate"
-+  ];
- 
-   dependencies = [
-     agate
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349108 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cinny (cinny-unwrapped)
+- cinny-desktop

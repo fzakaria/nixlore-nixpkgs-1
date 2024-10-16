@@ -1,17 +1,19 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: import missing googleapis-common-protos dep
-Date: Wed, 16 Oct 2024 17:41:54 +0000
-Message-ID: <342865.c2417494880@nixpkgs.nixlore.dev>
-In-Reply-To: <342865@nixpkgs.nixlore.dev>
-References: <342865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osquery: 5.12.2 -> 5.13.1
+Date: Wed, 16 Oct 2024 18:05:57 +0000
+Message-ID: <342807.c2417546043@nixpkgs.nixlore.dev>
+In-Reply-To: <342807@nixpkgs.nixlore.dev>
+References: <342807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342865#issuecomment-2417494880
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342807#issuecomment-2417546043
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol I just reported it upstream and created a PR for it https://github.com/open-webui/open-webui/pull/6235
+Result of `nixpkgs-review pr 342807` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(pending your approval) This PR can be merged before the upstream one.
+  1 package built:
+
+- osquery

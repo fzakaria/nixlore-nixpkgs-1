@@ -1,17 +1,17 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cliphist: 0.5.0 -> 0.6.1
-Date: Wed, 16 Oct 2024 09:16:44 +0000
-Message-ID: <348887.c2416211884@nixpkgs.nixlore.dev>
-In-Reply-To: <348887@nixpkgs.nixlore.dev>
-References: <348887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic: fix icon sizes
+Date: Wed, 16 Oct 2024 09:17:28 +0000
+Message-ID: <348918.r2371772616@nixpkgs.nixlore.dev>
+In-Reply-To: <348918@nixpkgs.nixlore.dev>
+References: <348918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348887#issuecomment-2416211884
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348918#pullrequestreview-2371772616
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@khaneliman could you update the PR title?
+Approved.
 
-I'd ask you to drop the 0.6.0 commit as well but it sounds like redundant extra work, so lets not
+Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>

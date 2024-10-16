@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xtrans: backport `xorg.libXfont` build fix
-Date: Wed, 16 Oct 2024 19:05:08 +0000
-Message-ID: <348994.merged.1729105508@nixpkgs.nixlore.dev>
-In-Reply-To: <348994@nixpkgs.nixlore.dev>
-References: <348994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] koboldcpp: drop unused args, refactor darwin sdks
+Date: Wed, 16 Oct 2024 19:10:45 +0000
+Message-ID: <349052.c2417726710@nixpkgs.nixlore.dev>
+In-Reply-To: <349052@nixpkgs.nixlore.dev>
+References: <349052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348994
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349052#issuecomment-2417726710
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 0c82d4dcfc4188cc11ebf29f342ff7b64b63a77b.
+FWIW the pattern is different and simpler now in `staging-next` after https://github.com/NixOS/nixpkgs/pull/346043. (Though this form will still work for compatibility.)
+
+Edit: Actually, it will need fixing, because you’re depending on the filesystem contents of the framework derivations which is no longer supported. (Probably just dropping those lines will work, though.)

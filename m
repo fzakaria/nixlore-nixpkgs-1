@@ -1,71 +1,27 @@
-From: "Arthur Gautier" <arthur.gautier@arista.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] culvert: init at 0.4.0.unstable-2024-10-16
-Date: Wed, 16 Oct 2024 22:04:14 +0000
-Message-ID: <349150.patch.926fb0339279@nixpkgs.nixlore.dev>
-In-Reply-To: <349150@nixpkgs.nixlore.dev>
-References: <349150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dashy-ui: init at 3.1.1-unstable-2024-07-14
+Date: Wed, 16 Oct 2024 22:05:11 +0000
+Message-ID: <349149.rc1803850656@nixpkgs.nixlore.dev>
+In-Reply-To: <349149.patch.60bc80aa5cd7@nixpkgs.nixlore.dev>
+References: <349149@nixpkgs.nixlore.dev> <349149.patch.60bc80aa5cd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349150/commits/926fb03392796effcf68010f70a5a7af2e4c12dc
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349149#discussion_r1803850656
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/culvert/package.nix | 46 +++++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/cu/culvert/package.nix
+> diff --git a/pkgs/by-name/da/dashy-ui/package.nix b/pkgs/by-name/da/dashy-ui/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  fetchYarnDeps,
+> +  yarnConfigHook,
+> +  yarnBuildHook,
+> +  nodejs,
+> +  yq-go,
+> +  settings ? { },
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
 
-diff --git a/pkgs/by-name/cu/culvert/package.nix b/pkgs/by-name/cu/culvert/package.nix
-new file mode 100644
-index 000000000000..a2c69e5df2c5
---- /dev/null
-+++ b/pkgs/by-name/cu/culvert/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  dtc,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "culvert";
-+  version = "0.4.0.unstable-2024-10-17";
-+
-+  src = fetchFromGitHub {
-+    owner = "amboar";
-+    repo = "culvert";
-+    rev = "770a6ed4badec1c6e3079cd9b354d0996d55b326";
-+    hash = "sha256-Lj72uYItTxTVYcSEbr/XezeyFvrcqqMTu74tOE+DwJE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    dtc # The dtc binary to compile device trees
-+  ];
-+
-+  buildInputs = [
-+    dtc # provides libfdt
-+  ];
-+
-+  mesonFlags = [
-+    "-Db_lto=false"
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/amboar/culvert";
-+    description = "A Test and Debug Tool for BMC AHB Interfaces ";
-+    mainProgram = "culvert";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.baloo ];
-+    platforms = platforms.linux;
-+  };
-+}
+I named the package `dashy-ui` rather than `dashy`, similar to `netbird-ui`. I chose `-ui` because it's not exactly the same as `dashy` as it's used in docker; this is a static web app rather than a full node server/package/etc.

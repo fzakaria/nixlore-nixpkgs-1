@@ -1,71 +1,53 @@
-From: "Steven Kou" <skykinetic@stevenkou.xyz>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] uhd: 4.6.0.0 -> 4.7.0.0
-Date: Wed, 16 Oct 2024 16:16:46 +0000
-Message-ID: <349079.patch.1af589bc4415@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] gnuradio3_8: fix build by using qwt6_1
+Date: Wed, 16 Oct 2024 16:16:47 +0000
+Message-ID: <349079.patch.47625767fe38@nixpkgs.nixlore.dev>
 In-Reply-To: <349079@nixpkgs.nixlore.dev>
 References: <349079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349079/commits/1af589bc4415972ef9d4cdec0f60dd5a7081e590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349079/commits/47625767fe3830b78a72f1cdef846f992c8c1344
 X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/uhd/default.nix          |  4 ++--
- .../radio/uhd/no-adapter-tests.patch             | 16 ++++++++--------
- 2 files changed, 10 insertions(+), 10 deletions(-)
+ pkgs/applications/radio/gnuradio/3.8.nix | 4 ++--
+ pkgs/top-level/gnuradio-packages.nix     | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/radio/uhd/default.nix b/pkgs/applications/radio/uhd/default.nix
-index ce668c45300f..22e734e0dac8 100644
---- a/pkgs/applications/radio/uhd/default.nix
-+++ b/pkgs/applications/radio/uhd/default.nix
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-   #
-   #     nix-shell maintainers/scripts/update.nix --argstr package uhd --argstr commit true
-   #
--  version = "4.6.0.0";
-+  version = "4.7.0.0";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-     rev = "v${finalAttrs.version}";
-     # The updateScript relies on the `src` using `hash`, and not `sha256. To
-     # update the correct hash for the `src` vs the `uhdImagesSrc`
--    hash = "sha256-9ZGt0ZrGbprCmpAuOue6pg2gliu4MvlRFHGxyMJeKAc=";
-+    hash = "sha256-TX1iLs941z8sZY0yQEXuy9jGgsn6HU4uqIdxJmNNahU=";
+diff --git a/pkgs/applications/radio/gnuradio/3.8.nix b/pkgs/applications/radio/gnuradio/3.8.nix
+index b611ef66b825..7054207bcf2a 100644
+--- a/pkgs/applications/radio/gnuradio/3.8.nix
++++ b/pkgs/applications/radio/gnuradio/3.8.nix
+@@ -159,7 +159,7 @@ let
+       cmakeEnableFlag = "GR_CHANNELS";
+     };
+     gr-qtgui = {
+-      runtime = [ qt5.qtbase libsForQt5.qwt ];
++      runtime = [ qt5.qtbase libsForQt5.qwt6_1 ];
+       pythonRuntime = [ python.pkgs.pyqt5 ];
+       cmakeEnableFlag = "GR_QTGUI";
+     };
+@@ -268,7 +268,7 @@ stdenv.mkDerivation (finalAttrs: (shared // {
+   } // lib.optionalAttrs (hasFeature "gr-uhd") {
+     inherit uhd;
+   } // lib.optionalAttrs (hasFeature "gr-qtgui") {
+-    inherit (libsForQt5) qwt;
++    qwt = libsForQt5.qwt6_1;
    };
-   # Firmware images are downloaded (pre-built) from the respective release on Github
-   uhdImagesSrc = fetchurl {
-diff --git a/pkgs/applications/radio/uhd/no-adapter-tests.patch b/pkgs/applications/radio/uhd/no-adapter-tests.patch
-index 38865f418101..af426dcc4d57 100644
---- a/pkgs/applications/radio/uhd/no-adapter-tests.patch
-+++ b/pkgs/applications/radio/uhd/no-adapter-tests.patch
-@@ -1,17 +1,17 @@
- diff --git i/host/tests/CMakeLists.txt w/host/tests/CMakeLists.txt
--index f40c252ad..b8a07d341 100644
----- i/host/tests/CMakeLists.txt
--+++ w/host/tests/CMakeLists.txt
--@@ -453,12 +453,6 @@ UHD_ADD_NONAPI_TEST(
-+index bac599811..267f8e602 100644
-+--- a/host/tests/CMakeLists.txt
-++++ b/host/tests/CMakeLists.txt
-+@@ -517,12 +517,6 @@ UHD_ADD_NONAPI_TEST(
-      ${UHD_SOURCE_DIR}/lib/utils/compat_check.cpp
-  )
-- 
-+
- -UHD_ADD_NONAPI_TEST(
- -    TARGET "xport_adapter_ctrl_test.cpp"
- -    EXTRA_SOURCES
- -    ${UHD_SOURCE_DIR}/lib/usrp/cores/xport_adapter_ctrl.cpp
- -)
- -
-- ########################################################################
-- # demo of a loadable module
-- ########################################################################
-+ UHD_ADD_NONAPI_TEST(
-+     TARGET "custom_reg_test.cpp"
-+     EXTRA_SOURCES
+   cmakeFlags = shared.cmakeFlags
+     # From some reason, if these are not set, libcodec2 and gsm are not
+diff --git a/pkgs/top-level/gnuradio-packages.nix b/pkgs/top-level/gnuradio-packages.nix
+index 5adac2cf98e6..e8aec4de1c63 100644
+--- a/pkgs/top-level/gnuradio-packages.nix
++++ b/pkgs/top-level/gnuradio-packages.nix
+@@ -21,6 +21,7 @@ let
+       volk
+       logLib
+       python
++      qwt
+     ;
+     inherit mkDerivationWith mkDerivation;
+     inherit gnuradio;

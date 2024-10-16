@@ -1,36 +1,39 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/75] terraform-providers.rancher2: 5.0.0 -> 5.1.0
-Date: Wed, 16 Oct 2024 04:53:50 +0000
-Message-ID: <348958.patch.c6ec0c605ac7@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/75] terraform-providers.scaleway: 2.44.0 -> 2.46.0
+Date: Wed, 16 Oct 2024 04:53:51 +0000
+Message-ID: <348958.patch.bd78fc497c56@nixpkgs.nixlore.dev>
 In-Reply-To: <348958@nixpkgs.nixlore.dev>
 References: <348958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348958/commits/c6ec0c605ac7bfb52a4400c483290dd15c895576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348958/commits/bd78fc497c56fd0842332328ce4a9b38b9b9ac5d
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index b41cb4174541..3a8bb39a029a 100644
+index 3a8bb39a029a..ef588053d277 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1030,11 +1030,11 @@
-     "vendorHash": "sha256-j+3qtGlueKZgf0LuNps4Wc9G3EmpSgl8ZNSLqslyizI="
+@@ -1066,13 +1066,13 @@
+     "vendorHash": null
    },
-   "rancher2": {
--    "hash": "sha256-n4sEIew7C7tG19paaJjgtCwGt5KhUyoR/OGoLu4Kal8=",
-+    "hash": "sha256-DOyjd46EEc68u7ltp/TOgmr03ipHqy+o2T2n3dbIxYs=",
-     "homepage": "https://registry.terraform.io/providers/rancher/rancher2",
-     "owner": "rancher",
-     "repo": "terraform-provider-rancher2",
--    "rev": "v5.0.0",
-+    "rev": "v5.1.0",
+   "scaleway": {
+-    "hash": "sha256-h30SfKtx2l9zp9ZGy1KRoQRmb83B4e48R/URJ2I2J+U=",
++    "hash": "sha256-Tv71Cdypc8AWE9ZcDL6H7rCertobLhlFD4QNNHQFSG4=",
+     "homepage": "https://registry.terraform.io/providers/scaleway/scaleway",
+     "owner": "scaleway",
+     "repo": "terraform-provider-scaleway",
+-    "rev": "v2.44.0",
++    "rev": "v2.46.0",
      "spdx": "MPL-2.0",
-     "vendorHash": "sha256-uIyLOqabx8wQurxcG70LHm+jBga+bCNyf5XxGrt5OKA="
+-    "vendorHash": "sha256-crp1XJRsWBEhRFC1CzLTgBTrTLaM2Y39Mwx+l1mg0Ks="
++    "vendorHash": "sha256-prgVm9z7PbJt2Aw2OY76ikbkK4sTyqb8Xmz2aRhhVQg="
    },
+   "secret": {
+     "hash": "sha256-MmAnA/4SAPqLY/gYcJSTnEttQTsDd2kEdkQjQj6Bb+A=",

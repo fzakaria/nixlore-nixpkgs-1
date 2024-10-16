@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kpcli: KDBX 4 support
-Date: Wed, 16 Oct 2024 10:04:15 +0000
-Message-ID: <348984.c2416333488@nixpkgs.nixlore.dev>
-In-Reply-To: <348984@nixpkgs.nixlore.dev>
-References: <348984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.onnx: clean up dependencies
+Date: Wed, 16 Oct 2024 10:07:25 +0000
+Message-ID: <348902.merged.1729073245@nixpkgs.nixlore.dev>
+In-Reply-To: <348902@nixpkgs.nixlore.dev>
+References: <348902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348984#issuecomment-2416333488
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348902
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, pending eval
+Merged into master as d0864b0cf7df796aace596126c76b1ef4cffee51.

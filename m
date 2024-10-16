@@ -1,27 +1,15 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroic: fix icon sizes
-Date: Wed, 16 Oct 2024 09:13:47 +0000
-Message-ID: <348918.rc1802696200@nixpkgs.nixlore.dev>
-In-Reply-To: <348918.rc1802334850@nixpkgs.nixlore.dev>
-References: <348918@nixpkgs.nixlore.dev> <348918.rc1802334850@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cliphist
+Date: Wed, 16 Oct 2024 09:15:29 +0000
+Message-ID: <348982.c2416208704@nixpkgs.nixlore.dev>
+In-Reply-To: <348982@nixpkgs.nixlore.dev>
+References: <348982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348918#discussion_r1802696200
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348982#issuecomment-2416208704
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
-> @@ -88,9 +90,19 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->        --replace-fail "Exec=heroic-run" "Exec=heroic"
-> -    mkdir -p "$out/share/applications" "$out/share/icons/hicolor/512x512/apps"
-> +    mkdir -p "$out/share/applications" "$out/share/icons/hicolor/scalable/apps"
->      ln -s "$out/share/heroic/flatpak/com.heroicgameslauncher.hgl.desktop" "$out/share/applications"
-> -    ln -s "$out/share/heroic/flatpak/com.heroicgameslauncher.hgl.png" "$out/share/icons/hicolor/512x512/apps"
-> +    install -Dm644 $out/share/heroic/src/frontend/assets/heroic-icon.svg $out/share/icons/hicolor/scalable/apps/com.heroicgameslauncher.hgl.svg
-> +    for size in 16 22 32 48 64 128 256 512; do
-> +      dir=$out/share/icons/hicolor/"$size"x"$size"/apps
-
-I pushed the modifications. Thanks for the suggestion!
+Duplicate of https://github.com/NixOS/nixpkgs/issues/348819

@@ -1,49 +1,71 @@
-From: "kouyk" <kouyk@users.noreply.github.com>
+From: "Steven Kou" <skykinetic@stevenkou.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] uhd: 4.6.0.0 -> 4.7.0.0
-Date: Wed, 16 Oct 2024 16:16:45 +0000
-Message-ID: <349079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] uhd: 4.6.0.0 -> 4.7.0.0
+Date: Wed, 16 Oct 2024 16:16:46 +0000
+Message-ID: <349079.patch.1af589bc4415@nixpkgs.nixlore.dev>
+In-Reply-To: <349079@nixpkgs.nixlore.dev>
+References: <349079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349079/commits/1af589bc4415972ef9d4cdec0f60dd5a7081e590
 X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/EttusResearch/uhd/releases/tag/v4.7.0.0
-
-There are additional tests included by upstream in this release, causing the patch file to no longer be valid. I have fixed that together in this update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/radio/uhd/default.nix          |  4 ++--
+ .../radio/uhd/no-adapter-tests.patch             | 16 ++++++++--------
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349079
-base-commit: fe7f792235007a563b6b5a8cca273907431157d6
+diff --git a/pkgs/applications/radio/uhd/default.nix b/pkgs/applications/radio/uhd/default.nix
+index ce668c45300f..22e734e0dac8 100644
+--- a/pkgs/applications/radio/uhd/default.nix
++++ b/pkgs/applications/radio/uhd/default.nix
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+   #
+   #     nix-shell maintainers/scripts/update.nix --argstr package uhd --argstr commit true
+   #
+-  version = "4.6.0.0";
++  version = "4.7.0.0";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+     rev = "v${finalAttrs.version}";
+     # The updateScript relies on the `src` using `hash`, and not `sha256. To
+     # update the correct hash for the `src` vs the `uhdImagesSrc`
+-    hash = "sha256-9ZGt0ZrGbprCmpAuOue6pg2gliu4MvlRFHGxyMJeKAc=";
++    hash = "sha256-TX1iLs941z8sZY0yQEXuy9jGgsn6HU4uqIdxJmNNahU=";
+   };
+   # Firmware images are downloaded (pre-built) from the respective release on Github
+   uhdImagesSrc = fetchurl {
+diff --git a/pkgs/applications/radio/uhd/no-adapter-tests.patch b/pkgs/applications/radio/uhd/no-adapter-tests.patch
+index 38865f418101..af426dcc4d57 100644
+--- a/pkgs/applications/radio/uhd/no-adapter-tests.patch
++++ b/pkgs/applications/radio/uhd/no-adapter-tests.patch
+@@ -1,17 +1,17 @@
+ diff --git i/host/tests/CMakeLists.txt w/host/tests/CMakeLists.txt
+-index f40c252ad..b8a07d341 100644
+---- i/host/tests/CMakeLists.txt
+-+++ w/host/tests/CMakeLists.txt
+-@@ -453,12 +453,6 @@ UHD_ADD_NONAPI_TEST(
++index bac599811..267f8e602 100644
++--- a/host/tests/CMakeLists.txt
+++++ b/host/tests/CMakeLists.txt
++@@ -517,12 +517,6 @@ UHD_ADD_NONAPI_TEST(
+      ${UHD_SOURCE_DIR}/lib/utils/compat_check.cpp
+  )
+- 
++
+ -UHD_ADD_NONAPI_TEST(
+ -    TARGET "xport_adapter_ctrl_test.cpp"
+ -    EXTRA_SOURCES
+ -    ${UHD_SOURCE_DIR}/lib/usrp/cores/xport_adapter_ctrl.cpp
+ -)
+ -
+- ########################################################################
+- # demo of a loadable module
+- ########################################################################
++ UHD_ADD_NONAPI_TEST(
++     TARGET "custom_reg_test.cpp"
++     EXTRA_SOURCES

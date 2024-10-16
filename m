@@ -1,33 +1,49 @@
-From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Juicefs
-Date: Wed, 16 Oct 2024 17:36:14 +0000
-Message-ID: <349073.c2417484304@nixpkgs.nixlore.dev>
-In-Reply-To: <349073@nixpkgs.nixlore.dev>
-References: <349073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.116.0 -> 1.117.0
+Date: Wed, 16 Oct 2024 17:41:42 +0000
+Message-ID: <349099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349073#issuecomment-2417484304
-X-GitHub-Login: ProjectInitiative
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349099
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additional info from the build failure:
-```bash
-error: builder for '/nix/store/ank9cmcmfv3mv9v6mfyi859gqfjdw45y-juicefs-1.2.1.drv' failed with exit code 1;
-       last 10 log lines:
-       > unpacking source archive /nix/store/gjzdg4gp5abv1azzj3j95n8dnv9ganby-source
-       > source root is source
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > Running phase: buildPhase
-       > Building subPackage .
-       > # github.com/grafana/pyroscope-go/godeltaprof/internal/pprof
-       > vendor/github.com/grafana/pyroscope-go/godeltaprof/internal/pprof/delta_mutex.go:30:20: undefined: runtime_cyclesPerSecond
-       > vendor/github.com/grafana/pyroscope-go/godeltaprof/internal/pprof/proto.go:320:8: undefined: runtime_expandFinalInlineFrame
-       For full logs, run 'nix log /nix/store/ank9cmcmfv3mv9v6mfyi859gqfjdw45y-juicefs-1.2.1.drv'.
-error (ignored): error: cannot unlink '/tmp/nix-build-packer-1.11.2.drv-1/build/go-cache': Directory not empty
-error: 1 dependencies of derivation '/nix/store/sgfb9vl4bc1mn1k2dnvfp94hby9wmnlv-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/rb2j6gvbsv0f3yq708bazd1dra109vzi-nixos-system-nixos-24.11.20241014.a3c0b3b.drv' failed to build
-```
+Diff: https://github.com/element-hq/synapse/compare/v1.116.0...v1.117.0
+
+Changelog: https://github.com/element-hq/synapse/releases/tag/v1.117.0
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349099
+base-commit: 967335c0e29949666875a93eefe0253a74ad5d52

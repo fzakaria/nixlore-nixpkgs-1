@@ -1,18 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "sjaeckel" <sjaeckel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute: set color default to dark background
-Date: Wed, 16 Oct 2024 09:44:57 +0000
-Message-ID: <348776.c2416285251@nixpkgs.nixlore.dev>
-In-Reply-To: <348776@nixpkgs.nixlore.dev>
-References: <348776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libtomcrypt: improve packaging
+Date: Wed, 16 Oct 2024 09:47:10 +0000
+Message-ID: <348905.rc1802763066@nixpkgs.nixlore.dev>
+In-Reply-To: <348905.patch.1a7c58831c3f@nixpkgs.nixlore.dev>
+References: <348905@nixpkgs.nixlore.dev> <348905.patch.1a7c58831c3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348776#issuecomment-2416285251
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348905#discussion_r1802763066
+X-GitHub-Login: sjaeckel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no highlighting by default, and the terminal displayed the information correctly. Right now on a black background the navy blue color is almost invisible.
-This patch changes color from navy blue to blue, and it is clearly visible in the terminal.
+> diff --git a/pkgs/development/libraries/libtomcrypt/default.nix b/pkgs/development/libraries/libtomcrypt/default.nix
+> @@ -21,20 +21,29 @@ stdenv.mkDerivation rec {
+> [...]
+> +      CFLAGS="$CONFIG_CFLAGS" \
+>        EXTRALIBS=\"-ltommath\" \
+>        INSTALL_GROUP=$(id -g) \
+>        INSTALL_USER=$(id -u))
+>    '';
+>  
+> +  preFixup = ''
+> +    sed -i "/^Cflags:/s|\$| $CONFIG_CFLAGS|" $out/lib/pkgconfig/libtomcrypt.pc
 
-https://github.com/iproute2/iproute2/blob/6887a0656dad7bb826deea6242f4d7462ee96014/configure#L490
+In the original version this is `Cflags: -I${includedir} @MPI_PROVIDERS_CFLAGS@`, but you maybe don't need the `-I${includedir}`!?

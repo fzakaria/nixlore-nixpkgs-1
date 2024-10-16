@@ -1,15 +1,16 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ruby0b" <ruby0b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.mdformat: 0.7.17 -> 0.7.18
-Date: Wed, 16 Oct 2024 01:10:43 +0000
-Message-ID: <348809.merged.1729041043@nixpkgs.nixlore.dev>
-In-Reply-To: <348809@nixpkgs.nixlore.dev>
-References: <348809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyload-ng: drop js2py due to CVE-2024-28397
+Date: Wed, 16 Oct 2024 01:11:08 +0000
+Message-ID: <348917.c2415482948@nixpkgs.nixlore.dev>
+In-Reply-To: <348917@nixpkgs.nixlore.dev>
+References: <348917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348809
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348917#issuecomment-2415482948
+X-GitHub-Login: ruby0b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89463c2a4dd7fdaca69e541c2439ac823bf7ec8d.
+Yeah I guess just patching js2py makes more sense, apparently this is all you need: https://github.com/Marven11/CVE-2024-28397-js2py-Sandbox-Escape/blob/main/patch.txt
+Kinda unfortunate that js2py is basically abandonware...

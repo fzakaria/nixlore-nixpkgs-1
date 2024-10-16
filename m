@@ -1,163 +1,47 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.onnx: 1.16.2 -> 1.17.0
-Date: Wed, 16 Oct 2024 09:06:21 +0000
-Message-ID: <348985.patch.fe93fd338a21@nixpkgs.nixlore.dev>
-In-Reply-To: <348985@nixpkgs.nixlore.dev>
-References: <348985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erofs-utils: 1.8.1 -> 1.8.2
+Date: Wed, 16 Oct 2024 09:11:26 +0000
+Message-ID: <348986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348985/commits/fe93fd338a218923ae681e7c516c587e5a6cbe36
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348986
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/onnx/onnx/compare/refs/tags/v1.16.2...v1.17.0
+Changelog: https://github.com/erofs/erofs-utils/blob/dev/ChangeLog
 
-Changelog: https://github.com/onnx/onnx/releases/tag/v1.17.0
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/onnx/default.nix           | 69 +++++++------------
- pkgs/top-level/python-packages.nix            |  4 +-
- 2 files changed, 26 insertions(+), 47 deletions(-)
 
-diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
-index f4d91fe0ce62..ce9d31be5aa0 100644
---- a/pkgs/development/python-modules/onnx/default.nix
-+++ b/pkgs/development/python-modules/onnx/default.nix
-@@ -1,24 +1,30 @@
- {
-   lib,
--  stdenv,
-   buildPythonPackage,
--  cmake,
-   fetchFromGitHub,
-+
-+  # build-system
-+  cmake,
-+  pybind11,
-+  setuptools,
-+
-+  # nativeBuildInputs
-+  protobuf-core,
-+
-+  # buildInputs
-+  abseil-cpp,
-+  protobuf,
-   gtest,
--  nbval,
-+
-+  # dependencies
-   numpy,
-+
-+  google-re2,
-+  nbval,
-   parameterized,
--  protobuf_21,
--  pybind11,
-+  pillow,
-   pytestCheckHook,
--  pythonOlder,
-   tabulate,
--  typing-extensions,
--  abseil-cpp,
--  google-re2,
--  pillow,
--  protobuf,
--  setuptools,
- }:
- 
- let
-@@ -29,8 +35,6 @@ buildPythonPackage rec {
-   version = "1.17.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "onnx";
-     repo = "onnx";
-@@ -45,12 +49,11 @@ buildPythonPackage rec {
-   ];
- 
-   nativeBuildInputs = [
--    protobuf_21 # for protoc
-+    protobuf-core # `protoc` required
-   ];
- 
-   buildInputs = [
-     abseil-cpp
--    protobuf_21
-     gtestStatic
-     pybind11
-   ];
-@@ -58,7 +61,6 @@ buildPythonPackage rec {
-   dependencies = [
-     protobuf
-     numpy
--    typing-extensions
-   ];
- 
-   nativeCheckInputs = [
-@@ -109,31 +111,6 @@ buildPythonPackage rec {
-     "examples"
-   ];
- 
--  disabledTests =
--    [
--      # attempts to fetch data from web
--      "test_bvlc_alexnet_cpu"
--      "test_densenet121_cpu"
--      "test_inception_v1_cpu"
--      "test_inception_v2_cpu"
--      "test_resnet50_cpu"
--      "test_shufflenet_cpu"
--      "test_squeezenet_cpu"
--      "test_vgg19_cpu"
--      "test_zfnet512_cpu"
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isAarch64 [
--      # AssertionError: Output 0 of test 0 in folder
--      "test__pytorch_converted_Conv2d_depthwise_padded"
--      "test__pytorch_converted_Conv2d_dilated"
--      "test_dft"
--      "test_dft_axis"
--      # AssertionError: Mismatch in test 'test_Conv2d_depthwise_padded'
--      "test_xor_bcast4v4d"
--      # AssertionError: assert 1 == 0
--      "test_ops_tested"
--    ];
--
-   __darwinAllowLocalNetworking = true;
- 
-   postCheck = ''
-@@ -143,11 +120,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "onnx" ];
- 
--  meta = with lib; {
--    changelog = "https://github.com/onnx/onnx/releases/tag/${lib.removePrefix "refs/tags/" src.rev}";
-+  meta = {
-     description = "Open Neural Network Exchange";
-     homepage = "https://onnx.ai";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ acairncross ];
-+    changelog = "https://github.com/onnx/onnx/releases/tag/${lib.removePrefix "refs/tags/" src.rev}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ acairncross ];
-   };
- }
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1df20a0804e3..ce87fefb406b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9282,7 +9282,9 @@ self: super: with self; {
- 
-   onlykey-solo-python = callPackage ../development/python-modules/onlykey-solo-python { };
- 
--  onnx = callPackage ../development/python-modules/onnx { };
-+  onnx = callPackage ../development/python-modules/onnx {
-+    protobuf-core = pkgs.protobuf;
-+  };
- 
-   onnxconverter-common = callPackage ../development/python-modules/onnxconverter-common {
-     inherit (pkgs) protobuf;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/348986
+base-commit: 82eb8a8f8d6c353aa414e14f3f78b3df09755ae8

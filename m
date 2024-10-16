@@ -1,17 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "frlan" <frlan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] emacs: elisp packages update
-Date: Wed, 16 Oct 2024 12:50:20 +0000
-Message-ID: <348670.r2372371582@nixpkgs.nixlore.dev>
-In-Reply-To: <348670@nixpkgs.nixlore.dev>
-References: <348670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebank: 5.8.3 -> 5.8.5
+Date: Wed, 16 Oct 2024 13:34:03 +0000
+Message-ID: <348620.r2372491899@nixpkgs.nixlore.dev>
+In-Reply-To: <348620@nixpkgs.nixlore.dev>
+References: <348620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348670#pullrequestreview-2372371582
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348620#pullrequestreview-2372491899
+X-GitHub-Login: frlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+build on Debian testing and macOS 14.x
+
+Reviewed-by: frlan <frlan@users.noreply.github.com>

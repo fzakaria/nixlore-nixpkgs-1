@@ -1,15 +1,15 @@
-From: "solna86" <solna86@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mozart 2 tk integration seems broken
-Date: Wed, 16 Oct 2024 04:24:25 +0000
-Message-ID: <348641.closed.1729052665@nixpkgs.nixlore.dev>
-In-Reply-To: <348641@nixpkgs.nixlore.dev>
-References: <348641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/languages-frameworks/gnome: update Qt package example
+Date: Wed, 16 Oct 2024 04:39:59 +0000
+Message-ID: <348646.c2415716829@nixpkgs.nixlore.dev>
+In-Reply-To: <348646@nixpkgs.nixlore.dev>
+References: <348646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348641
-X-GitHub-Login: solna86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348646#issuecomment-2415716829
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Part of https://github.com/NixOS/nixpkgs/issues/253291 perhaps

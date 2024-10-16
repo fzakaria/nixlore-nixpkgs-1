@@ -1,58 +1,47 @@
-From: "Shaw Vrana" <shaw@vranix.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-policy-agent: 0.66.0 -> 0.69.0
-Date: Wed, 16 Oct 2024 18:55:02 +0000
-Message-ID: <349111.patch.7f9b9e5eddc0@nixpkgs.nixlore.dev>
-In-Reply-To: <349111@nixpkgs.nixlore.dev>
-References: <349111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.XSParseKeyword: 0.44 -> 0.46
+Date: Wed, 16 Oct 2024 19:03:47 +0000
+Message-ID: <349112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349111/commits/7f9b9e5eddc018e565ae510c6f8dea9dc556484b
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349112
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-resolves #349077
----
- .../tools/open-policy-agent/default.nix            | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+- https://metacpan.org/release/PEVANS/XS-Parse-Keyword-0.46/source/Changes#L3-16
 
-diff --git a/pkgs/development/tools/open-policy-agent/default.nix b/pkgs/development/tools/open-policy-agent/default.nix
-index 4b11dd7576dd..e7e53652fe29 100644
---- a/pkgs/development/tools/open-policy-agent/default.nix
-+++ b/pkgs/development/tools/open-policy-agent/default.nix
-@@ -2,7 +2,6 @@
- , stdenv
- , buildGoModule
- , fetchFromGitHub
--, fetchpatch
- , installShellFiles
- 
- , enableWasmEval ? false
-@@ -12,24 +11,15 @@ assert enableWasmEval && stdenv.hostPlatform.isDarwin -> builtins.throw "buildin
- 
- buildGoModule rec {
-   pname = "open-policy-agent";
--  version = "0.66.0";
-+  version = "0.69.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "opa";
-     rev = "v${version}";
--    hash = "sha256-fx7k6KvL0uy2NXLDLpCnN1ux9MGEO1CbX6TdLweVzag=";
-+    hash = "sha256-AEh6HBDLQYptBw68SQurPuWADxL5x5OirtJGQ+UKXdU=";
-   };
- 
--  patches = [
--    # fix tests in 1.22.5
--    # https://github.com/open-policy-agent/opa/pull/6845
--    (fetchpatch {
--      url = "https://github.com/open-policy-agent/opa/commit/956358516c23b1f33f6667961e20aca65b91355b.patch";
--      hash = "sha256-1nfMwJwbYfdLg9j4ppP1IWdDeFq6vhXcDKr6uprP53U=";
--    })
--  ];
--
-   vendorHash = null;
- 
-   nativeBuildInputs = [ installShellFiles ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349112
+base-commit: afa10e04615ffa944ea9b303f79bda5579fdb4d1

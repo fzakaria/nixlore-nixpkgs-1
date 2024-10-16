@@ -1,40 +1,32 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maven: 3.9.8 -> 3.9.9
-Date: Wed, 16 Oct 2024 06:34:15 +0000
-Message-ID: <348864.c2415848888@nixpkgs.nixlore.dev>
-In-Reply-To: <348864@nixpkgs.nixlore.dev>
-References: <348864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic: fix icon sizes
+Date: Wed, 16 Oct 2024 06:45:07 +0000
+Message-ID: <348918.rc1802456256@nixpkgs.nixlore.dev>
+In-Reply-To: <348918.rc1802334850@nixpkgs.nixlore.dev>
+References: <348918@nixpkgs.nixlore.dev> <348918.rc1802334850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348864#issuecomment-2415848888
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348918#discussion_r1802456256
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 348864` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 1 package failed to build:
-> 
->     * microsoft-identity-broker
+> diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
+> @@ -88,9 +90,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>        --replace-fail "Exec=heroic-run" "Exec=heroic"
+> -    mkdir -p "$out/share/applications" "$out/share/icons/hicolor/512x512/apps"
+> +    mkdir -p "$out/share/applications" "$out/share/icons/hicolor/scalable/apps"
+>      ln -s "$out/share/heroic/flatpak/com.heroicgameslauncher.hgl.desktop" "$out/share/applications"
+> -    ln -s "$out/share/heroic/flatpak/com.heroicgameslauncher.hgl.png" "$out/share/icons/hicolor/512x512/apps"
+> +    install -Dm644 $out/share/heroic/src/frontend/assets/heroic-icon.svg $out/share/icons/hicolor/scalable/apps/com.heroicgameslauncher.hgl.svg
+> +    for size in 16 22 32 48 64 128 256 512; do
+> +      dir=$out/share/icons/hicolor/"$size"x"$size"/apps
 
-It's a hash mismatch of a .deb file which also happen on the base branch:
+This won't work:
 
-```
-$ NIXPKGS_ALLOW_UNFREE=1 nix-build -A microsoft-identity-broker
-these 2 derivations will be built:
-  /nix/store/wz10p968qgwnax383ahyalsb7iwqmi0q-microsoft-identity-broker_2.0.1_amd64.deb.drv
-  /nix/store/adyap53k7xm8l266sfrvnd57yf95yjf5-microsoft-identity-broker-2.0.1.drv
-this path will be fetched (0.24 MiB download, 0.27 MiB unpacked):
-  /nix/store/sxlv9s1q909h9fskwbi8rrld2zf6r7g5-jnr-posix-3.1.18
-copying path '/nix/store/sxlv9s1q909h9fskwbi8rrld2zf6r7g5-jnr-posix-3.1.18' from 'https://cache.nixos.org'...
-building '/nix/store/wz10p968qgwnax383ahyalsb7iwqmi0q-microsoft-identity-broker_2.0.1_amd64.deb.drv'...
-
-trying https://packages.microsoft.com/ubuntu/22.04/prod/pool/main/m/microsoft-identity-broker/microsoft-identity-broker_2.0.1_amd64.deb
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 80.4M  100 80.4M    0     0  43.0M      0  0:00:01  0:00:01 --:--:-- 43.0M
-error: hash mismatch in fixed-output derivation '/nix/store/wz10p968qgwnax383ahyalsb7iwqmi0q-microsoft-identity-broker_2.0.1_amd64.deb.drv':
-         specified: sha256-O9zbImSWMrRsaOozj5PsCRvQ3UsaJzLfoTohmLZvLkM=
-            got:    sha256-I4Q6ucT6ps8/QGiQTNbMXcKxq6UMcuwJ0Prcqvov56M=
-error: 1 dependencies of derivation '/nix/store/adyap53k7xm8l266sfrvnd57yf95yjf5-microsoft-identity-broker-2.0.1.drv' failed to build
-```
+       error: undefined variable 'size'
+       at /nix/store/i0a3v81pvvmm63sg0rv5an3w53yhz9is-source/pkgs/games/heroic/default.nix:97:39:
+           96|     for size in 16 22 32 48 64 128 256 512; do
+           97|       dir="$out/share/icons/hicolor/${size}x${size}/apps"

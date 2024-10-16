@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadps4: init at 0.3.0-unstable-2024-10-13
-Date: Mon, 14 Oct 2024 21:53:02 +0000
-Message-ID: <340215.merged.1728942782@nixpkgs.nixlore.dev>
-In-Reply-To: <340215@nixpkgs.nixlore.dev>
-References: <340215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acme: add TLS ALPN challenge
+Date: Wed, 16 Oct 2024 12:18:50 +0000
+Message-ID: <340136.c2416665468@nixpkgs.nixlore.dev>
+In-Reply-To: <340136@nixpkgs.nixlore.dev>
+References: <340136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340215
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340136#issuecomment-2416665468
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c62505847d88f16df11eff3c81bf9a453a4979e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nginx-acme-what-am-i-missing/31636/18

@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam (and friends): migrate to by-name, small cleanups all over
-Date: Wed, 16 Oct 2024 20:54:49 +0000
-Message-ID: <349109.merged.1729112089@nixpkgs.nixlore.dev>
-In-Reply-To: <349109@nixpkgs.nixlore.dev>
-References: <349109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 0.66.0 -> 0.69.0
+Date: Wed, 16 Oct 2024 20:57:14 +0000
+Message-ID: <349111.c2417949402@nixpkgs.nixlore.dev>
+In-Reply-To: <349111@nixpkgs.nixlore.dev>
+References: <349111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349109
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349111#issuecomment-2417949402
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb72b22c6bcddac1862ceb005f03373d31f47865.
+Result of `nixpkgs-review pr 349111` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- matrix-authentication-service
+- open-policy-agent

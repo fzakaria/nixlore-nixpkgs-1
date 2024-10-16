@@ -1,23 +1,102 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.aiostreammagic: 2.5.0 -> 2.6.0
-Date: Wed, 16 Oct 2024 08:00:03 +0000
-Message-ID: <348974.c2416012765@nixpkgs.nixlore.dev>
-In-Reply-To: <348974@nixpkgs.nixlore.dev>
-References: <348974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.onnx: clean up dependencies
+Date: Wed, 16 Oct 2024 08:03:12 +0000
+Message-ID: <348902.c2416025347@nixpkgs.nixlore.dev>
+In-Reply-To: <348902@nixpkgs.nixlore.dev>
+References: <348902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348974#issuecomment-2416012765
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348902#issuecomment-2416025347
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 348974` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## `nixpkgs-review` result
 
-  5 packages built:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- home-assistant-component-tests.cambridge_audio
-- python311Packages.aiostreammagic
-- python311Packages.aiostreammagic.dist
-- python312Packages.aiostreammagic
-- python312Packages.aiostreammagic.dist
+Command: `nixpkgs-review pr 348902`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 14 packages marked as broken and skipped:
+
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+- rocmPackages.migraphx
+- rocmPackages.mivisionx
+- rocmPackages.mivisionx-cpu
+- rocmPackages.mivisionx-hip
+- rocmPackages_5.mivisionx
+- rocmPackages_5.mivisionx-cpu
+- rocmPackages_5.mivisionx-hip
+- rocmPackages_5.mivisionx-opencl
+- rocmPackages_6.migraphx
+- rocmPackages_6.mivisionx
+- rocmPackages_6.mivisionx-cpu
+- rocmPackages_6.mivisionx-hip
+
+  :x: 1 package failed to build:
+
+- rocmPackages_5.migraphx
+
+  :white_check_mark: 56 packages built:
+
+- deface
+- deface.dist
+- easyocr (python312Packages.easyocr)
+- easyocr.dist (python312Packages.easyocr.dist)
+- exo
+- exo.dist
+- immich-machine-learning
+- immich-machine-learning.dist
+- python311Packages.easyocr
+- python311Packages.easyocr.dist
+- python311Packages.fastembed
+- python311Packages.fastembed.dist
+- python311Packages.ffcv
+- python311Packages.ffcv.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.onnx
+- python311Packages.onnx.dist
+- python311Packages.onnxconverter-common
+- python311Packages.onnxconverter-common.dist
+- python311Packages.onnxmltools
+- python311Packages.onnxmltools.dist
+- python311Packages.onnxruntime-tools
+- python311Packages.onnxruntime-tools.dist
+- python311Packages.pytorch-pfn-extras
+- python311Packages.pytorch-pfn-extras.dist
+- python311Packages.skl2onnx
+- python311Packages.skl2onnx.dist
+- python311Packages.sparsezoo
+- python311Packages.sparsezoo.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.onnx
+- python312Packages.onnx.dist
+- python312Packages.onnxconverter-common
+- python312Packages.onnxconverter-common.dist
+- python312Packages.onnxmltools
+- python312Packages.onnxmltools.dist
+- python312Packages.onnxruntime-tools
+- python312Packages.onnxruntime-tools.dist
+- python312Packages.pytorch-pfn-extras
+- python312Packages.pytorch-pfn-extras.dist
+- python312Packages.skl2onnx
+- python312Packages.skl2onnx.dist
+- python312Packages.sparsezoo
+- python312Packages.sparsezoo.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist

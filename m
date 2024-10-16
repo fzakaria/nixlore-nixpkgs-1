@@ -1,19 +1,26 @@
-From: "hehongbo" <hehongbo@users.noreply.github.com>
+From: "kmf" <kmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prisma,prisma-engines: 5.18.0 -> 5.21.0
-Date: Wed, 16 Oct 2024 04:00:06 +0000
-Message-ID: <348844.r2371134591@nixpkgs.nixlore.dev>
-In-Reply-To: <348844@nixpkgs.nixlore.dev>
-References: <348844@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_ActivityWatch_0.12.2_=E2=86=92_0.13.2?=
+Date: Wed, 16 Oct 2024 04:01:33 +0000
+Message-ID: <348950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348844#pullrequestreview-2371134591
-X-GitHub-Login: hehongbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348950
+X-GitHub-Login: kmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: ActivityWatch
+- Latest released version: 0.13.2
 
-It works and solves #348732 as well. Thanks!
+- Current version on the unstable channel: 0.12.2
+- Current version on the stable/release channel: 0.12.2
 
-Reviewed-by: hehongbo <hehongbo@users.noreply.github.com>
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+There is a Pull request for **0.13.1** https://github.com/NixOS/nixpkgs/pull/319121 by @huantianad
+
+**No maintainers**
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/348950

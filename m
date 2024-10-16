@@ -1,15 +1,17 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrc-get: 1.8.1 -> 1.8.2
-Date: Wed, 16 Oct 2024 04:55:20 +0000
-Message-ID: <348957.c2415730145@nixpkgs.nixlore.dev>
-In-Reply-To: <348957@nixpkgs.nixlore.dev>
-References: <348957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic: fix icon sizes
+Date: Wed, 16 Oct 2024 05:01:42 +0000
+Message-ID: <348918.r2371169195@nixpkgs.nixlore.dev>
+In-Reply-To: <348918@nixpkgs.nixlore.dev>
+References: <348918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348957#issuecomment-2415730145
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348918#pullrequestreview-2371169195
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, manually it is...
+Changes requested.
+
+Thanks for doing this!  There's just some quoting that I'd like changed, and then I'm happy to merge this.

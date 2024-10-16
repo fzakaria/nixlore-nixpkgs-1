@@ -1,53 +1,15 @@
-From: "vinylen" <vinylen@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3.11-tempest-40.0.0
-Date: Wed, 16 Oct 2024 07:04:12 +0000
-Message-ID: <348971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/75] terraform-providers: update 2024-10-16
+Date: Wed, 16 Oct 2024 07:20:57 +0000
+Message-ID: <348958.merged.1729063257@nixpkgs.nixlore.dev>
+In-Reply-To: <348958@nixpkgs.nixlore.dev>
+References: <348958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348971
-X-GitHub-Login: vinylen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348958
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. build openstackclient-full on the unstable channel
-I have this set in my home-manager config to install openstackclient-full from the unstable overlay.
-
-### Build log
-
-https://gist.github.com/vinylen/96c6ee63f31181b6424f5a47dc33639b
-
-### Additional context
-
-Please let me know if i can assist with anything.
-
-### Notify maintainers
-
-@SuperSandro2000 @anthonyroussel @vinetos
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.3, NixOS, 24.05 (Uakari), 24.05.20241014.c0b1da3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - nixpkgs: `/nix/store/wdk3xa0vwx7swjdl1samf1bccvyyzfc1-source`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/348971
+Merged into master as f30a04667246ba84b5e4335a5a38fe52bd175635.

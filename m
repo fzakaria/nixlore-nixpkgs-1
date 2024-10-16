@@ -1,15 +1,24 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: edl: package includes proprietary vendor binaries, yet is not marked unfree
-Date: Wed, 16 Oct 2024 00:23:38 +0000
-Message-ID: <348931.c2415387805@nixpkgs.nixlore.dev>
-In-Reply-To: <348931@nixpkgs.nixlore.dev>
-References: <348931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edl: mark as unfree
+Date: Wed, 16 Oct 2024 00:24:02 +0000
+Message-ID: <348934.c2415388158@nixpkgs.nixlore.dev>
+In-Reply-To: <348934@nixpkgs.nixlore.dev>
+References: <348934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348931#issuecomment-2415387805
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348934#issuecomment-2415388158
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the package was also [unilaterally relicensed to GPL](https://github.com/bkerler/edl/commit/b227c4c17e34470818fd36c9a2cef65bd5395773), yikes.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-348934-to-release-24.05 origin/release-24.05
+cd .worktree/backport-348934-to-release-24.05
+git switch --create backport-348934-to-release-24.05
+git cherry-pick -x 978f4e458ff492d035bab86a0bee5501bc1c8ac3
+```

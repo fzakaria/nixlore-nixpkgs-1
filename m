@@ -1,17 +1,26 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prisma,prisma-engines: 5.18.0 -> 5.21.0
-Date: Wed, 16 Oct 2024 17:46:43 +0000
-Message-ID: <348844.c2417504839@nixpkgs.nixlore.dev>
-In-Reply-To: <348844@nixpkgs.nixlore.dev>
-References: <348844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] immich: 1.117.0 -> 1.118.1
+Date: Wed, 16 Oct 2024 17:48:47 +0000
+Message-ID: <348890.c2417509182@nixpkgs.nixlore.dev>
+In-Reply-To: <348890@nixpkgs.nixlore.dev>
+References: <348890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348844#issuecomment-2417504839
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348890#issuecomment-2417509182
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, pointing an older version of the CLI to the newer engines won't change the version of the CLI.
+Result of `nixpkgs-review pr 348890` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If you `nix-build -A prisma && ./result/bin/prisma version`, you'll see 5.21.0 as expected. If your `prisma` is installed with npm, you need to update it that way as well.
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  4 packages built:
+
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist

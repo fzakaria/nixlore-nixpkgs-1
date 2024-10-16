@@ -1,10 +1,12 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-output-monitor: 2.1.3 -> 2.1.4
-Date: Wed, 16 Oct 2024 23:25:35 +0000
-Message-ID: <349160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-output-monitor: 2.1.3 -> 2.1.4
+Date: Wed, 16 Oct 2024 23:25:36 +0000
+Message-ID: <349160.patch.56d03d86ed5f@nixpkgs.nixlore.dev>
+In-Reply-To: <349160@nixpkgs.nixlore.dev>
+References: <349160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349160/commits/56d03d86ed5f60465b721cfdadf9dfdde660416d
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,37 +17,48 @@ Changelog:
 * bash: Add shell completion for `nom` command (thanks to @tomberek and @pdietl).
 * zsh: Add shell completion for `nom` and `nom-shell` command (additionally to the existing completion for `nom-build`).
 * Fix typo in README (thanks to @techie2000)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/nix/nix-output-monitor/default.nix           | 2 +-
+ pkgs/tools/nix/nix-output-monitor/generated-package.nix | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349160
-base-commit: ef820f8f9cf80f6013dda1b84041929eb73c3ce4
+diff --git a/pkgs/tools/nix/nix-output-monitor/default.nix b/pkgs/tools/nix/nix-output-monitor/default.nix
+index 2eb15ebcfb7a..69c92320d7d0 100644
+--- a/pkgs/tools/nix/nix-output-monitor/default.nix
++++ b/pkgs/tools/nix/nix-output-monitor/default.nix
+@@ -18,7 +18,7 @@
+       ln -s nom "$out/bin/nom-build"
+       ln -s nom "$out/bin/nom-shell"
+       chmod a+x $out/bin/nom-build
+-      installShellCompletion --zsh --name _nom-build completions/completion.zsh
++      installShellCompletion completions/*
+     '';
+   };
+   raw-pkg = haskellPackages.callPackage ./generated-package.nix {};
+diff --git a/pkgs/tools/nix/nix-output-monitor/generated-package.nix b/pkgs/tools/nix/nix-output-monitor/generated-package.nix
+index 4e76a5194107..d278604484a5 100644
+--- a/pkgs/tools/nix/nix-output-monitor/generated-package.nix
++++ b/pkgs/tools/nix/nix-output-monitor/generated-package.nix
+@@ -9,10 +9,10 @@
+ }:
+ mkDerivation {
+   pname = "nix-output-monitor";
+-  version = "2.1.3";
++  version = "2.1.4";
+   src = fetchzip {
+-    url = "https://code.maralorn.de/maralorn/nix-output-monitor/archive/v2.1.3.tar.gz";
+-    sha256 = "1xm40pp9lqj2hlwk3ds9zyjd4yqsis2a2ac5kn19z60glxvaijvx";
++    url = "https://code.maralorn.de/maralorn/nix-output-monitor/archive/v2.1.4.tar.gz";
++    sha256 = "0ghpbq6a1cmh0xy42ipg8l1qi4pjdjn0df5am26587w396r81n5r";
+   };
+   isLibrary = true;
+   isExecutable = true;
+@@ -36,7 +36,7 @@ mkDerivation {
+     strict strict-types terminal-size text time transformers
+     typed-process word8
+   ];
+-  homepage = "https://github.com/maralorn/nix-output-monitor";
++  homepage = "https://code.maralorn.de/maralorn/nix-output-monitor";
+   description = "Processes output of Nix commands to show helpful and pretty information";
+   license = lib.licenses.agpl3Plus;
+   mainProgram = "nom";

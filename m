@@ -1,17 +1,19 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.triton*: 2.1.0 -> 3.0.0
-Date: Tue, 15 Oct 2024 19:43:34 +0000
-Message-ID: <328247.c2414865045@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2024 00:24:11 +0000
+Message-ID: <328247.c2415388314@nixpkgs.nixlore.dev>
 In-Reply-To: <328247@nixpkgs.nixlore.dev>
 References: <328247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247#issuecomment-2414865045
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247#issuecomment-2415388314
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @DerDennisOP my pure (ccache-less) rebuild is almost done, now running the pytest suite; do you have any pending changes or should we rebase and force-push?
+I rebased on master locally but I still can't reproduce the x86_64 failure that Gaetan and Ofborg are seeing 🙃 
 
-no changes, rebase and force-push pls
+---
+
+@DerDennisOP so I guess let's append on top of 2aa951f from this point on

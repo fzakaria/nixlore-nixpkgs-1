@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epshome: 2024.9.2 -> 2024.10.0
-Date: Wed, 16 Oct 2024 18:29:28 +0000
-Message-ID: <349039.c2417602749@nixpkgs.nixlore.dev>
-In-Reply-To: <349039@nixpkgs.nixlore.dev>
-References: <349039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gale: init at 0.8.11
+Date: Wed, 16 Oct 2024 18:31:10 +0000
+Message-ID: <348901.c2417607232@nixpkgs.nixlore.dev>
+In-Reply-To: <348901@nixpkgs.nixlore.dev>
+References: <348901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349039#issuecomment-2417602749
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348901#issuecomment-2417607232
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 349039`
+Command: `nixpkgs-review pr 348901`
 
 ---
-### `x86_64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- esphome
-- esphome.dist
+- gale

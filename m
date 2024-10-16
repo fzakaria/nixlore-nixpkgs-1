@@ -1,24 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: 131.0.2 -> 131.0.3
-Date: Wed, 16 Oct 2024 01:30:23 +0000
-Message-ID: <348535.c2415543750@nixpkgs.nixlore.dev>
-In-Reply-To: <348535@nixpkgs.nixlore.dev>
-References: <348535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/murmur: support setting custom stateDir, user and group
+Date: Wed, 16 Oct 2024 02:02:47 +0000
+Message-ID: <348534.rc1802229494@nixpkgs.nixlore.dev>
+In-Reply-To: <348534.patch.59b354da6476@nixpkgs.nixlore.dev>
+References: <348534@nixpkgs.nixlore.dev> <348534.patch.59b354da6476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348535#issuecomment-2415543750
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348534#discussion_r1802229494
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
+> @@ -343,6 +351,7 @@ in
+>          ProtectKernelModules = true;
+>          ProtectKernelTunables = true;
+>          ProtectSystem = "full";
+> +        ReadWritePaths = [ cfg.stateDir ];
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-348535-to-release-24.05 origin/release-24.05
-cd .worktree/backport-348535-to-release-24.05
-git switch --create backport-348535-to-release-24.05
-git cherry-pick -x 068040bfa1e3f50841df30037a34a6adb9ed9d60 82f08f303aa4aca50388484ff593a3dfeb06a487
-```
+This won't have any effect at the moment, and also goes beyond what the patch says. Please remove.

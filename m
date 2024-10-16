@@ -1,15 +1,15 @@
-From: "Luk45135" <Luk45135@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopeed: init at 1.6.0
-Date: Wed, 16 Oct 2024 21:49:58 +0000
-Message-ID: <346664.c2418027612@nixpkgs.nixlore.dev>
-In-Reply-To: <346664@nixpkgs.nixlore.dev>
-References: <346664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 8.0.3 -> 9.0.0
+Date: Wed, 16 Oct 2024 23:11:55 +0000
+Message-ID: <346873.c2418120759@nixpkgs.nixlore.dev>
+In-Reply-To: <346873@nixpkgs.nixlore.dev>
+References: <346873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346664#issuecomment-2418027612
-X-GitHub-Login: Luk45135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346873#issuecomment-2418120759
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be merged? maybe after updating to 1.6.1
+This needs to be moved to the release version so we can get it in. There is no overlap of support with v8.

@@ -1,15 +1,15 @@
-From: "peterldowns" <peterldowns@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-search-cli: unstable-2023-09-12 -> v0.2.0+commit.7d6b4c5
-Date: Wed, 16 Oct 2024 01:17:31 +0000
-Message-ID: <347778.c2415504292@nixpkgs.nixlore.dev>
-In-Reply-To: <347778@nixpkgs.nixlore.dev>
-References: <347778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] legcord: init at 1.0.1, armcord: remove, add throw with migration details
+Date: Wed, 16 Oct 2024 02:10:12 +0000
+Message-ID: <347988.c2415581104@nixpkgs.nixlore.dev>
+In-Reply-To: <347988@nixpkgs.nixlore.dev>
+References: <347988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347778#issuecomment-2415504292
-X-GitHub-Login: peterldowns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347988#issuecomment-2415581104
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should add, thank you for making nix-search available for non-flakes users, and thanks for taking the time to review. I just don't have the wherewithal to get deeper into the Nix world — feels like pulling teeth every time I try. I sincerely appreciate your work and the work of all the other maintainers, being able to `nix profile install nixpkgs#whatever` is fantastic.
+@emilazy Apologies for the direct ping, could you take a second look and let me know if we need any more changes? Just want to close the loop on the armcord/legcord thing.

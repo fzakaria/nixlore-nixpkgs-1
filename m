@@ -1,12 +1,12 @@
 From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] pythonPackages.grpcio-healthz-checking: disable auto update by nixpkgs-update
-Date: Wed, 16 Oct 2024 14:25:08 +0000
-Message-ID: <349050.patch.4dc4df62cc6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] pythonPackages.grpcio-reflection: disable auto update by nixpkgs-update
+Date: Wed, 16 Oct 2024 14:25:09 +0000
+Message-ID: <349050.patch.fbdd33747bb2@nixpkgs.nixlore.dev>
 In-Reply-To: <349050@nixpkgs.nixlore.dev>
 References: <349050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349050/commits/4dc4df62cc6f09595c5e4eadf8a79975dc6b7888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349050/commits/fbdd33747bb2c8da3cc22959b73affe27d0bc9a1
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,14 @@ Content-Transfer-Encoding: 8bit
 This package should always be updated together with the grpc package to
 ensure compatibility.
 ---
- .../python-modules/grpcio-health-checking/default.nix          | 3 +++
+ pkgs/development/python-modules/grpcio-reflection/default.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/grpcio-health-checking/default.nix b/pkgs/development/python-modules/grpcio-health-checking/default.nix
-index e7b6f49f158b..c96b71d3f5fc 100644
---- a/pkgs/development/python-modules/grpcio-health-checking/default.nix
-+++ b/pkgs/development/python-modules/grpcio-health-checking/default.nix
-@@ -6,6 +6,9 @@
+diff --git a/pkgs/development/python-modules/grpcio-reflection/default.nix b/pkgs/development/python-modules/grpcio-reflection/default.nix
+index 35fb1faaeaef..c37492ccf476 100644
+--- a/pkgs/development/python-modules/grpcio-reflection/default.nix
++++ b/pkgs/development/python-modules/grpcio-reflection/default.nix
+@@ -7,6 +7,9 @@
    protobuf,
  }:
  
@@ -30,5 +30,5 @@ index e7b6f49f158b..c96b71d3f5fc 100644
 +# related python grpc packages.
 +# nixpkgs-update: no auto update
  buildPythonPackage rec {
-   pname = "grpcio-health-checking";
+   pname = "grpcio-reflection";
    version = "1.66.2";

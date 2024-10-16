@@ -1,15 +1,17 @@
-From: "LovingMelody" <LovingMelody@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Re-add linux-wallpaperengine
-Date: Tue, 15 Oct 2024 23:54:36 +0000
-Message-ID: <348135.c2415360655@nixpkgs.nixlore.dev>
-In-Reply-To: <348135@nixpkgs.nixlore.dev>
-References: <348135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] @rescript/language-server: init at 1.58.0
+Date: Wed, 16 Oct 2024 00:04:01 +0000
+Message-ID: <348121.c2415368780@nixpkgs.nixlore.dev>
+In-Reply-To: <348121@nixpkgs.nixlore.dev>
+References: <348121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348135#issuecomment-2415360655
-X-GitHub-Login: LovingMelody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348121#issuecomment-2415368780
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looked like they were struggling to get the package to even build based on its original commit history after the CEF dependency was added. Likely what lead to it being removed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4685

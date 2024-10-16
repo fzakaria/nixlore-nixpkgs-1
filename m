@@ -1,17 +1,15 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "stottm" <stottm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lokalise2-cli: 3.0.1 -> 3.0.2
-Date: Wed, 16 Oct 2024 15:25:59 +0000
-Message-ID: <348880.r2372863547@nixpkgs.nixlore.dev>
-In-Reply-To: <348880@nixpkgs.nixlore.dev>
-References: <348880@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cliphist
+Date: Wed, 16 Oct 2024 15:27:24 +0000
+Message-ID: <348819.c2417172861@nixpkgs.nixlore.dev>
+In-Reply-To: <348819@nixpkgs.nixlore.dev>
+References: <348819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348880#pullrequestreview-2372863547
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348819#issuecomment-2417172861
+X-GitHub-Login: stottm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: timstott <timstott@users.noreply.github.com>
+Newbie question:  How long does it take for a merged fix such as this to reach nixpkgs unstable?

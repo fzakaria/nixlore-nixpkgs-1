@@ -1,17 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.1.29 -> 1.1.30
-Date: Wed, 16 Oct 2024 08:25:33 +0000
-Message-ID: <348638.r2371602520@nixpkgs.nixlore.dev>
-In-Reply-To: <348638@nixpkgs.nixlore.dev>
-References: <348638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alist: init at 3.38.0
+Date: Wed, 16 Oct 2024 08:27:15 +0000
+Message-ID: <348717.r2371510937@nixpkgs.nixlore.dev>
+In-Reply-To: <348717@nixpkgs.nixlore.dev>
+References: <348717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348638#pullrequestreview-2371602520
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348717#pullrequestreview-2371510937
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+This expression can build a working binary.  Generally, it looks good to me.
+
+I left some suggestions below.  They are not blockers except those about `sourceProvenance` and `license`.

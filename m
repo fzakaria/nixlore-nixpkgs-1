@@ -1,19 +1,15 @@
-From: "HannesGitH" <HannesGitH@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acme: add TLS ALPN challenge
-Date: Wed, 16 Oct 2024 13:39:13 +0000
-Message-ID: <340136.r2372507429@nixpkgs.nixlore.dev>
-In-Reply-To: <340136@nixpkgs.nixlore.dev>
-References: <340136@nixpkgs.nixlore.dev>
+Subject: Re: gotenberg doesn't utilize extraArgs
+Date: Wed, 16 Oct 2024 20:07:42 +0000
+Message-ID: <340447.c2417845091@nixpkgs.nixlore.dev>
+In-Reply-To: <340447@nixpkgs.nixlore.dev>
+References: <340447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340136#pullrequestreview-2372507429
-X-GitHub-Login: HannesGitH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340447#issuecomment-2417845091
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: HannesGitH <HannesGitH@users.noreply.github.com>
+My apologies for not catching this before sending the PR, I'm making a PR with multiple cleanups and changes, and this'll be implemented in that PR.

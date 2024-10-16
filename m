@@ -1,39 +1,36 @@
 From: "growler" <growler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] terraform-providers.artifactory: 11.9.1 -> 12.2.0
-Date: Wed, 16 Oct 2024 06:23:23 +0000
-Message-ID: <348969.patch.5099c7b2124c@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] terraform-providers.alicloud: 1.230.0 -> 1.231.0
+Date: Wed, 16 Oct 2024 06:23:24 +0000
+Message-ID: <348969.patch.2a2bcc053d78@nixpkgs.nixlore.dev>
 In-Reply-To: <348969@nixpkgs.nixlore.dev>
 References: <348969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348969/commits/5099c7b2124cf710a2f03ee3f28c6734625eb5a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348969/commits/2a2bcc053d782daf6010080a9e4e86ac92aeaa5d
 X-GitHub-Login: growler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 0909aad40c56..e64b93ee4a70 100644
+index e64b93ee4a70..209ffd1be4a5 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -81,13 +81,13 @@
-     "vendorHash": "sha256-yyTU+D4zMDcJPZ9j7a2ZuPjGBCHvED5R0rvevCEaoAI="
+@@ -45,11 +45,11 @@
+     "vendorHash": "sha256-qLJnhwMz9Lz47Iih7tvFORng8j3IKjBkksLeK9o6TQE="
    },
-   "artifactory": {
--    "hash": "sha256-m6eRhNPxMa08OYYkFDt+Ew2iCkJdI/5aQth9qiE0v4o=",
-+    "hash": "sha256-6VwEQ6fGZ1V5AkI5FvQwuFipjREduVkZePGwQqpyxig=",
-     "homepage": "https://registry.terraform.io/providers/jfrog/artifactory",
-     "owner": "jfrog",
-     "repo": "terraform-provider-artifactory",
--    "rev": "v11.9.1",
-+    "rev": "v12.2.0",
-     "spdx": "Apache-2.0",
--    "vendorHash": "sha256-+3EemRl+rKoCg2HpHvjMPvN6ajrDOnO5C98NVGkYdo4="
-+    "vendorHash": "sha256-HAZZ/P7zDbHs/xkIY69QbbcxwgPHEZOqeKCX8jIZTQE="
+   "alicloud": {
+-    "hash": "sha256-lVQAkdwrnZrSZlBqNj2BBpQwzI0d5c+NGaKJxVpgQPg=",
++    "hash": "sha256-WgED3azjwBZhArLoPxgSPeK+Eatsx45x+x3Hc6jeVbQ=",
+     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
+     "owner": "aliyun",
+     "repo": "terraform-provider-alicloud",
+-    "rev": "v1.230.0",
++    "rev": "v1.231.0",
+     "spdx": "MPL-2.0",
+     "vendorHash": null
    },
-   "auth0": {
-     "hash": "sha256-Yltf+s1gEgP/dbX8EuK45VPBAEzelP+CAcllUaqvnAQ=",

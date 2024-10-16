@@ -1,17 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING: add section on getting your PR merged
-Date: Wed, 16 Oct 2024 17:41:14 +0000
-Message-ID: <345033.r2373230565@nixpkgs.nixlore.dev>
-In-Reply-To: <345033@nixpkgs.nixlore.dev>
-References: <345033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-search-cli: 0-unstable-2023-09-12 -> 0.2-unstable-2024-09-24
+Date: Wed, 16 Oct 2024 19:10:54 +0000
+Message-ID: <344603.reopened.1729105854@nixpkgs.nixlore.dev>
+In-Reply-To: <344603@nixpkgs.nixlore.dev>
+References: <344603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345033#pullrequestreview-2373230565
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344603
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Reopened.

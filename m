@@ -1,15 +1,26 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] pixelflasher: init at 7.11.1.0
-Date: Wed, 16 Oct 2024 07:29:51 +0000
-Message-ID: <336191.r2371336356@nixpkgs.nixlore.dev>
-In-Reply-To: <336191@nixpkgs.nixlore.dev>
-References: <336191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pluginupdate.py: add support for adding/updating individual plugins
+Date: Wed, 16 Oct 2024 12:53:15 +0000
+Message-ID: <336137.rc1803049170@nixpkgs.nixlore.dev>
+In-Reply-To: <336137.patch.ecee72e2475c@nixpkgs.nixlore.dev>
+References: <336137@nixpkgs.nixlore.dev> <336137.patch.ecee72e2475c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336191#pullrequestreview-2371336356
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336137#discussion_r1803049170
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now it seems to work fine, I can't test actual flashing but it starts up and recognizes my pixel correctly.
+> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+> @@ -251,10 +251,15 @@ nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater --github-token=mytoken
+>  Alternatively, set the number of processes to a lower count to avoid rate-limiting.
+>  
+>  ```sh
+> -
+>  nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater --proc 1'
+>  ```
+>  
+> +If you want to update only certain plugins, you can specify them after the `update` command. Note that you must use the same plugin names as the `pkgs/applications/editors/vim/plugins/vim-plugin-names` file.
+
+we can remove this since single plugin update will be in a separate PR ?

@@ -1,33 +1,22 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] execline-man-pages: 2.9.6.0.1 -> 2.9.6.1.1
-Date: Wed, 16 Oct 2024 06:00:27 +0000
-Message-ID: <348966.patch.062bd17d7132@nixpkgs.nixlore.dev>
-In-Reply-To: <348966@nixpkgs.nixlore.dev>
-References: <348966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] immich: 1.117.0 -> 1.118.1
+Date: Wed, 16 Oct 2024 06:00:28 +0000
+Message-ID: <348890.rc1802407141@nixpkgs.nixlore.dev>
+In-Reply-To: <348890.patch.e3152f80bf67@nixpkgs.nixlore.dev>
+References: <348890@nixpkgs.nixlore.dev> <348890.patch.e3152f80bf67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348966/commits/062bd17d71320463b3986b5de2dc3b9b33417e86
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348890#discussion_r1802407141
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/skaware-packages/execline/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+> @@ -91,7 +91,7 @@ in
+>      };
+>      port = mkOption {
+>        type = types.port;
+> -      default = 3001;
 
-diff --git a/pkgs/development/skaware-packages/execline/default.nix b/pkgs/development/skaware-packages/execline/default.nix
-index a99f1f589264..eb552cd23957 100644
---- a/pkgs/development/skaware-packages/execline/default.nix
-+++ b/pkgs/development/skaware-packages/execline/default.nix
-@@ -16,8 +16,8 @@ in skawarePackages.buildPackage {
-   # ${version}.3 and so on are created.
-   manpages = skawarePackages.buildManPages {
-     pname = "execline-man-pages";
--    version = "2.9.6.0.1";
--    sha256 = "sha256-0lyX3rIUZ2JqWioRSm22uDS+q9ONkwIZxfR5E2pSDC4=";
-+    version = "2.9.6.1.1";
-+    sha256 = "sha256-bj+74zTkGKLdLEb1k4iHfNI1lAuxLBASc5++m17Y0O8=";
-     description = "Port of the documentation for the execline suite to mdoc";
-     maintainers = [ lib.maintainers.sternenseemann ];
-   };
+why change the default port? Seems it could complicate peoples configs if they never set the port option. I would prefer if this option was kept at the current value.

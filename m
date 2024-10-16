@@ -1,45 +1,70 @@
-From: "KSJ2000" <KSJ2000@users.noreply.github.com>
+From: "KSJ2000" <katsho123@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubi_reader: 0.8.5 -> 0.8.9
-Date: Wed, 16 Oct 2024 12:54:35 +0000
-Message-ID: <349029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubi_reader: 0.8.5 -> 0.8.9
+Date: Wed, 16 Oct 2024 12:54:36 +0000
+Message-ID: <349029.patch.590c14557021@nixpkgs.nixlore.dev>
+In-Reply-To: <349029@nixpkgs.nixlore.dev>
+References: <349029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349029/commits/590c1455702111c31eea19df3f5e7900df47102e
 X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ub/ubi_reader/package.nix | 33 ++++++++++++++------------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349029
-base-commit: 787264df644cc07c545b1683639ef030cbff4ef4
+diff --git a/pkgs/by-name/ub/ubi_reader/package.nix b/pkgs/by-name/ub/ubi_reader/package.nix
+index 0d2e059b78f0..20c3782e9062 100644
+--- a/pkgs/by-name/ub/ubi_reader/package.nix
++++ b/pkgs/by-name/ub/ubi_reader/package.nix
+@@ -1,29 +1,32 @@
+-{ lib
+-, python3
+-, fetchFromGitHub
++{
++  fetchFromGitHub,
++  lib,
++  python3,
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "ubi_reader";
+-  version = "0.8.5";
+-  format = "setuptools";
++  version = "0.8.9";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+-    owner = "jrspruitt";
+-    repo = pname;
+-    rev = "v${version}-master";
+-    hash = "sha256-tjQs1F9kcFrC9FDkfdnax0C8O8Bg7blkpL7GU56eeWU=";
++    owner = "onekey-sec";
++    repo = "ubi_reader";
++    rev = "v${version}";
++    hash = "sha256-04HwzkonPzzWfX8VE//fMoVv5ggAS+61zx2W8VEUIy4=";
+   };
+ 
+-  propagatedBuildInputs = with python3.pkgs; [ python-lzo ];
++  build-system = [ python3.pkgs.poetry-core ];
++
++  dependencies = [ python3.pkgs.lzallright ];
+ 
+   # There are no tests in the source
+   doCheck = false;
+ 
+-  meta = with lib; {
+-    description = "Collection of Python scripts for reading information about and extracting data from UBI and UBIFS images";
+-    homepage = "https://github.com/jrspruitt/ubi_reader";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ vlaci ];
++  meta = {
++    description = "Python scripts capable of extracting and analyzing the contents of UBI and UBIFS images";
++    homepage = "https://github.com/onekey-sec/ubi_reader";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ vlaci ];
+   };
+ }

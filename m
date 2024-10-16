@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.shiv: 1.0.6 -> 1.0.7
-Date: Wed, 16 Oct 2024 16:51:54 +0000
-Message-ID: <349087.patch.22123f526225@nixpkgs.nixlore.dev>
-In-Reply-To: <349087@nixpkgs.nixlore.dev>
-References: <349087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] python3Packages.bcc: init at 0.31.0
+Date: Wed, 16 Oct 2024 16:52:27 +0000
+Message-ID: <349088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349087/commits/22123f526225a6355ed0bb8c7feb19d8a92682ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349088
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/shiv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #339505.
 
-diff --git a/pkgs/development/python-modules/shiv/default.nix b/pkgs/development/python-modules/shiv/default.nix
-index 804c33c3e744..346874edfa0c 100644
---- a/pkgs/development/python-modules/shiv/default.nix
-+++ b/pkgs/development/python-modules/shiv/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "shiv";
--  version = "1.0.6";
-+  version = "1.0.7";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-4iJ2gTWXe+vftcDRp9/qKVV8VmtY0wDVuMJTXvIj13Y=";
-+    hash = "sha256-lHdX/iY4OuntoMV288uiRN+jcV7S9Jk1RLdYJF9xqxU=";
-   };
- 
-   propagatedBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349088
+base-commit: 9ec6dccbbbddeafed132178de2760d71174bb197

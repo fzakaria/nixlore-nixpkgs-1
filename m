@@ -1,31 +1,27 @@
-From: "sjaeckel" <sjaeckel@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libtomcrypt: improve packaging
-Date: Wed, 16 Oct 2024 09:47:54 +0000
-Message-ID: <348905.rc1802764167@nixpkgs.nixlore.dev>
-In-Reply-To: <348905.patch.1a7c58831c3f@nixpkgs.nixlore.dev>
-References: <348905@nixpkgs.nixlore.dev> <348905.patch.1a7c58831c3f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic: fix icon sizes
+Date: Wed, 16 Oct 2024 09:49:32 +0000
+Message-ID: <348918.rc1802766676@nixpkgs.nixlore.dev>
+In-Reply-To: <348918.patch.b321d3d5843a@nixpkgs.nixlore.dev>
+References: <348918@nixpkgs.nixlore.dev> <348918.patch.b321d3d5843a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348905#discussion_r1802764167
-X-GitHub-Login: sjaeckel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348918#discussion_r1802766676
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libtomcrypt/default.nix b/pkgs/development/libraries/libtomcrypt/default.nix
-> @@ -21,20 +21,29 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
+> @@ -88,9 +90,19 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +
-> +  outputs = [ "out" "dev" ];
->  
->    postPatch = ''
->      substituteInPlace makefile.shared --replace "LIBTOOL:=glibtool" "LIBTOOL:=libtool"
->    '';
->  
-> +  env.CONFIG_CFLAGS = "-DUSE_LTM -DLTM_DESC -DLTC_PTHREAD";
+> +      mkdir -p $dir
+> +      rsvg-convert \
+> +        --keep-aspect-ratio \
+> +        --width $size \
+> +        --height $size \
+> +        --output $dir/com.heroicgameslauncher.hgl.png \
+> +        $out/share/icons/hicolor/scalable/apps/com.heroicgameslauncher.hgl.svg
+> +    done
 
-`USE_LTM` is not really required in the pkg-config file, since it's an internal option of the ltc tests.
-
-That's a good example of what @levitte meant in https://github.com/libtom/libtomcrypt/issues/671#issuecomment-2410596838
-
-`USE_LTM` is a _build CFLAG_, whereas `LTM_DESC` and `LTC_PTHREAD` are _user CFLAGs_
+I don't think this is needed if we already included the svg. SVG as desktop icon is part of the freedesktop specification, and can satisfy every display size.

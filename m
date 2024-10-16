@@ -1,22 +1,30 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/murmur: support setting custom stateDir, user and group
-Date: Wed, 16 Oct 2024 01:04:26 +0000
-Message-ID: <348534.r2370950103@nixpkgs.nixlore.dev>
-In-Reply-To: <348534@nixpkgs.nixlore.dev>
-References: <348534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] termineter: init at 1.0.6
+Date: Wed, 16 Oct 2024 01:04:49 +0000
+Message-ID: <348550.rc1802188287@nixpkgs.nixlore.dev>
+In-Reply-To: <348550.patch.dd59dfe8dc69@nixpkgs.nixlore.dev>
+References: <348550@nixpkgs.nixlore.dev> <348550.patch.dd59dfe8dc69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348534#pullrequestreview-2370950103
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348550#discussion_r1802188287
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/crcelk/default.nix b/pkgs/development/python-modules/crcelk/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-eJt0qcG0ejTQJyjOSi6Au2jH801KOMnk7f6cLbd7ADw=";
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  pythonImportsCheck = [ "crcelk" ];
+> +
 
+```suggestion
+  # no tests
+  doCheck = false;
 ```
-<policy user="murmur">
-            <allow own="net.sourceforge.mumble.murmur"/>
-</policy>
-```
-Policy user needs to be changed as well.

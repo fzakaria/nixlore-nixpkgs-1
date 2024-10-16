@@ -1,45 +1,67 @@
-From: "KSJ2000" <KSJ2000@users.noreply.github.com>
+From: "KSJ2000" <katsho123@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vmlinux-to-elf: init at 0-unstable-2024-07-20
-Date: Wed, 16 Oct 2024 14:43:25 +0000
-Message-ID: <349055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vmlinux-to-elf: init at 0-unstable-2024-07-20
+Date: Wed, 16 Oct 2024 14:43:26 +0000
+Message-ID: <349055.patch.c66ce71793c2@nixpkgs.nixlore.dev>
+In-Reply-To: <349055@nixpkgs.nixlore.dev>
+References: <349055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349055/commits/c66ce71793c2578a8d3b95e5c42d001d54439c93
 X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vm/vmlinux-to-elf/package.nix | 42 ++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/vm/vmlinux-to-elf/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349055
-base-commit: b52d3fca59685549f5c5f36680c407dcb1baeaec
+diff --git a/pkgs/by-name/vm/vmlinux-to-elf/package.nix b/pkgs/by-name/vm/vmlinux-to-elf/package.nix
+new file mode 100644
+index 000000000000..07db92995917
+--- /dev/null
++++ b/pkgs/by-name/vm/vmlinux-to-elf/package.nix
+@@ -0,0 +1,42 @@
++{
++  fetchFromGitHub,
++  lib,
++  python3,
++  unstableGitUpdater,
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "vmlinux-to-elf";
++  version = "0-unstable-2024-07-20";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "marin-m";
++    repo = "vmlinux-to-elf";
++    rev = "da14e789596d493f305688e221e9e34ebf63cbb8";
++    hash = "sha256-GVoUIeJeLWCEFzrwiLX2h627ygQ7lX1qMp3hHT5O8O0=";
++  };
++
++  build-system = [
++    python3.pkgs.setuptools
++    python3.pkgs.wheel
++  ];
++
++  dependencies = [
++    python3.pkgs.lz4
++    python3.pkgs.python-lzo
++    python3.pkgs.zstandard
++  ];
++
++  pythonImportsCheck = [ "vmlinux_to_elf" ];
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Tool to recover a fully analyzable .ELF from a raw kernel, through extracting the kernel symbol table";
++    homepage = "https://github.com/marin-m/vmlinux-to-elf";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ KSJ2000 ];
++    mainProgram = "vmlinux-to-elf";
++  };
++}

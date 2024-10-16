@@ -1,17 +1,17 @@
-From: "vale981" <vale981@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roswell: 23.10.14.114 -> 24.10.115
-Date: Wed, 16 Oct 2024 16:07:34 +0000
-Message-ID: <349025.c2417279962@nixpkgs.nixlore.dev>
-In-Reply-To: <349025@nixpkgs.nixlore.dev>
-References: <349025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pydeconz: 117 -> 118
+Date: Wed, 16 Oct 2024 16:07:48 +0000
+Message-ID: <348913.r2372992726@nixpkgs.nixlore.dev>
+In-Reply-To: <348913@nixpkgs.nixlore.dev>
+References: <348913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349025#issuecomment-2417279962
-X-GitHub-Login: vale981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348913#pullrequestreview-2372992726
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-haha i see :)
+Approved.
 
-looks good to me!
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

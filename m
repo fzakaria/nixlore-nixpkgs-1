@@ -1,15 +1,19 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ravedude: ensure avrdude is in the PATH
-Date: Tue, 15 Oct 2024 09:54:28 +0000
-Message-ID: <270209.c2413431088@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2024 19:08:08 +0000
+Message-ID: <270209.r2373438973@nixpkgs.nixlore.dev>
 In-Reply-To: <270209@nixpkgs.nixlore.dev>
 References: <270209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270209#issuecomment-2413431088
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270209#pullrequestreview-2373438973
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still valid.
+Approved.
+
+LGTM, tested in NixOS and can confirm that `ravedude` was trying to find a non-existing `avrdude`. With this patch it works.
+
+Reviewed-by: Erethon <Erethon@users.noreply.github.com>

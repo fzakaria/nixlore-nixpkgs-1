@@ -1,59 +1,39 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "growler" <growler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] nixos/tests/gerrit: Drop dead hook to LFS plugin
-Date: Wed, 16 Oct 2024 06:23:20 +0000
-Message-ID: <348969.patch.5253fc005dc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] terraform-providers.aiven: 4.24.0 -> 4.27.0
+Date: Wed, 16 Oct 2024 06:23:21 +0000
+Message-ID: <348969.patch.1ee13284bb4f@nixpkgs.nixlore.dev>
 In-Reply-To: <348969@nixpkgs.nixlore.dev>
 References: <348969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348969/commits/5253fc005dc9953a62b9d706b95b36b571077815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348969/commits/1ee13284bb4f98bce13b6a9292e7b75cf64c031f
 X-GitHub-Login: growler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The URL scheme for downloading plugins has changed a long time ago and
-the used URL is dead. Gerrit only throws an error since it can't load
-the plugin but it continues to boot. However, instead of maintaining
-URLs to 3rdparty plugins, which end up dead anyway, just drop it. The
-test should cover Gerrit and not 3rd party plugins.
-
-Also, while on it, drop the setting `plugins.allowRemoteAdmin = true`
-since it's not needed.
-
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- nixos/tests/gerrit.nix | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/gerrit.nix b/nixos/tests/gerrit.nix
-index 8ae9e89cf6b0..4630f9412948 100644
---- a/nixos/tests/gerrit.nix
-+++ b/nixos/tests/gerrit.nix
-@@ -1,12 +1,6 @@
- import ./make-test-python.nix ({ pkgs, ... }:
- 
--let
--  lfs = pkgs.fetchurl {
--    url = "https://gerrit-ci.gerritforge.com/job/plugin-lfs-bazel-master/90/artifact/bazel-bin/plugins/lfs/lfs.jar";
--    sha256 = "023b0kd8djm3cn1lf1xl67yv3j12yl8bxccn42lkfmwxjwjfqw6h";
--  };
--
--in {
-+{
-   name = "gerrit";
- 
-   meta = with pkgs.lib.maintainers; {
-@@ -25,12 +19,9 @@ in {
-           listenAddress = "[::]:80";
-           jvmHeapLimit = "1g";
- 
--          plugins = [ lfs ];
-           builtinPlugins = [ "hooks" "webhooks" ];
-           settings = {
-             gerrit.canonicalWebUrl = "http://server";
--            lfs.plugin = "lfs";
--            plugins.allowRemoteAdmin = true;
-             sshd.listenAddress = "[::]:2222";
-             sshd.advertisedAddress = "[::]:2222";
-           };
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 801d71935ced..dbbbb0c0cbe9 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -27,13 +27,13 @@
+     "vendorHash": "sha256-jK7JuARpoxq7hvq5+vTtUwcYot0YqlOZdtDwq4IqKvk="
+   },
+   "aiven": {
+-    "hash": "sha256-cNcF8pyqRR1YEc2RuKhOtcpFDkdFU8OFCYHRhefdHHk=",
++    "hash": "sha256-J/ZdlrYRo7Npr9zYZxvs0LWwqZN/r+IcgfOGMYaIqo4=",
+     "homepage": "https://registry.terraform.io/providers/aiven/aiven",
+     "owner": "aiven",
+     "repo": "terraform-provider-aiven",
+-    "rev": "v4.24.0",
++    "rev": "v4.27.0",
+     "spdx": "MIT",
+-    "vendorHash": "sha256-ENH/TfC/Yv+jjn4giiThfj9SatFxkfwR/Xj3W+FT/Lg="
++    "vendorHash": "sha256-vlL4RLe89MZ3z5xyC3r3kI4RqWXwbqWNQZlOxxpsGZo="
+   },
+   "akamai": {
+     "hash": "sha256-d4unurf1WYmVx5z698kAeqKslkVH+tM8G4hrCofDtUs=",

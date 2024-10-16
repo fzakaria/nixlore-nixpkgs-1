@@ -1,15 +1,18 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.12Packages.paramiko
-Date: Wed, 16 Oct 2024 09:44:05 +0000
-Message-ID: <348995.c2416283295@nixpkgs.nixlore.dev>
-In-Reply-To: <348995@nixpkgs.nixlore.dev>
-References: <348995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute: set color default to dark background
+Date: Wed, 16 Oct 2024 09:44:57 +0000
+Message-ID: <348776.c2416285251@nixpkgs.nixlore.dev>
+In-Reply-To: <348776@nixpkgs.nixlore.dev>
+References: <348776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348995#issuecomment-2416283295
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348776#issuecomment-2416285251
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by https://github.com/NixOS/nixpkgs/pull/345326, which is currently in staging-next
+There is no highlighting by default, and the terminal displayed the information correctly. Right now on a black background the navy blue color is almost invisible.
+This patch changes color from navy blue to blue, and it is clearly visible in the terminal.
+
+https://github.com/iproute2/iproute2/blob/6887a0656dad7bb826deea6242f4d7462ee96014/configure#L490

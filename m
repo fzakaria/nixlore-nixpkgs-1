@@ -1,24 +1,31 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "sjaeckel" <sjaeckel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wootility: 4.6.21 -> 4.7.2
-Date: Wed, 16 Oct 2024 09:47:51 +0000
-Message-ID: <348989.c2416292498@nixpkgs.nixlore.dev>
-In-Reply-To: <348989@nixpkgs.nixlore.dev>
-References: <348989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libtomcrypt: improve packaging
+Date: Wed, 16 Oct 2024 09:47:54 +0000
+Message-ID: <348905.rc1802764167@nixpkgs.nixlore.dev>
+In-Reply-To: <348905.patch.1a7c58831c3f@nixpkgs.nixlore.dev>
+References: <348905@nixpkgs.nixlore.dev> <348905.patch.1a7c58831c3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348989#issuecomment-2416292498
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348905#discussion_r1802764167
+X-GitHub-Login: sjaeckel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wtf. what is upstream doing.
- [changelog](https://wooting.io/wootility/changelogs) say that 4.6.21 is latest, and 4.7.1 is *beta*.
+> diff --git a/pkgs/development/libraries/libtomcrypt/default.nix b/pkgs/development/libraries/libtomcrypt/default.nix
+> @@ -21,20 +21,29 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +  outputs = [ "out" "dev" ];
+>  
+>    postPatch = ''
+>      substituteInPlace makefile.shared --replace "LIBTOOL:=glibtool" "LIBTOOL:=libtool"
+>    '';
+>  
+> +  env.CONFIG_CFLAGS = "-DUSE_LTM -DLTM_DESC -DLTC_PTHREAD";
 
-but [the download link](https://api.wooting.io/public/wootility/download?os=linux&branch=lekker) redirects to an AppImage of 4.7.2
+`USE_LTM` is not really required in the pkg-config file, since it's an internal option of the ltc tests.
 
-AUR already updated to that new version, which is why update scripts triggered in nixpkgs (repology now says 4.7.2 is latest) but uhh... maybe we should wait until changelogs come out?
+That's a good example of what @levitte meant in https://github.com/libtom/libtomcrypt/issues/671#issuecomment-2410596838
 
-the update isn't nonsense, but it feels sus. the vibes are bad. so maybe don't merge yet.
-
-I also haven't tested this yet, so I cannot currently verify if the resulting package is actually functional (but there's no reason why it would be broken)
+`USE_LTM` is a _build CFLAG_, whereas `LTM_DESC` and `LTC_PTHREAD` are _user CFLAGs_

@@ -1,19 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] stylelint-lsp: fix script launch issue on macOS
-Date: Wed, 16 Oct 2024 12:57:57 +0000
-Message-ID: <348969.r2372392624@nixpkgs.nixlore.dev>
-In-Reply-To: <348969@nixpkgs.nixlore.dev>
-References: <348969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: don't include /var
+Date: Wed, 16 Oct 2024 13:04:18 +0000
+Message-ID: <348973.c2416784906@nixpkgs.nixlore.dev>
+In-Reply-To: <348973@nixpkgs.nixlore.dev>
+References: <348973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348969#pullrequestreview-2372392624
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348973#issuecomment-2416784906
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for your first contribution!
-
-You're right, there are unnecessary spaces and newlines in the bootstrap script.
+Do you have examples? Does this makes sense for them to have in any way?

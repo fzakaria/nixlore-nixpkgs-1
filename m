@@ -1,15 +1,15 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.triton*: 3.0.0 -> 3.1.0
-Date: Wed, 16 Oct 2024 23:22:43 +0000
-Message-ID: <349159.c2418130058@nixpkgs.nixlore.dev>
-In-Reply-To: <349159@nixpkgs.nixlore.dev>
-References: <349159@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: telegram-desktop on darwin
+Date: Wed, 16 Oct 2024 23:23:47 +0000
+Message-ID: <349148.c2418130982@nixpkgs.nixlore.dev>
+In-Reply-To: <349148@nixpkgs.nixlore.dev>
+References: <349148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349159#issuecomment-2418130058
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349148#issuecomment-2418130982
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm
+btw this was caught in CI when a git master was pulled for telegram: https://github.com/NixOS/nixpkgs/runs/31453122203

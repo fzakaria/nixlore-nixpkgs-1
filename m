@@ -1,15 +1,20 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: fix resource cleanup of vlan/qmp objects
-Date: Wed, 16 Oct 2024 20:01:36 +0000
-Message-ID: <349085.merged.1729108896@nixpkgs.nixlore.dev>
-In-Reply-To: <349085@nixpkgs.nixlore.dev>
-References: <349085@nixpkgs.nixlore.dev>
+Subject: Re: gotenberg fails because LibreOffice tries to write temp file to /
+Date: Wed, 16 Oct 2024 20:04:45 +0000
+Message-ID: <349123.c2417839147@nixpkgs.nixlore.dev>
+In-Reply-To: <349123@nixpkgs.nixlore.dev>
+References: <349123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349085
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349123#issuecomment-2417839147
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aca9bcdd6898cbff3ebbdc87e44b6959ec2712e7.
+I suspect that `mkstemp` ist given a relative path, which creates temp file in the current working directory, which in our systemd unit is `/`:
+
+```
+# ls -l /proc/$(pidof gotenberg)/cwd
+lrwxrwxrwx 1 gotenberg gotenberg 0 Oct 16 20:03 /proc/3474684/cwd -> /
+```

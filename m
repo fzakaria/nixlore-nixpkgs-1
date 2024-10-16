@@ -1,29 +1,60 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] .git-blame-ignore-revs: nlohmann-json global name migration
-Date: Wed, 16 Oct 2024 19:45:55 +0000
-Message-ID: <349122.patch.b4cea930700c@nixpkgs.nixlore.dev>
-In-Reply-To: <349122@nixpkgs.nixlore.dev>
-References: <349122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] uhd: 4.6.0.0 -> 4.7.0.0
+Date: Wed, 16 Oct 2024 19:46:09 +0000
+Message-ID: <349079.c2417797024@nixpkgs.nixlore.dev>
+In-Reply-To: <349079@nixpkgs.nixlore.dev>
+References: <349079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349122/commits/b4cea930700ce5a9d5feb9be16c53a605bd09b7d
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349079#issuecomment-2417797024
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .git-blame-ignore-revs | 3 +++
- 1 file changed, 3 insertions(+)
+Result of `nixpkgs-review pr 349079` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
-index 4714b843f203..466bd6c72165 100644
---- a/.git-blame-ignore-revs
-+++ b/.git-blame-ignore-revs
-@@ -189,3 +189,6 @@ ce21e97a1f20dee15da85c084f9d1148d84f853b
- 
- # percona: apply nixfmt
- 8d14fa2886fec877690c6d28cfcdba4503dbbcea
-+
-+# nlohmann-json: global name migration
-+766678a86bb2a4924449253d8adbf6442b42e969
+  18 packages failed to build:
+
+- abracadabra
+- gnss-sdr
+- gnuradio
+- gnuradio3_8
+- gnuradio3_8Packages.ais
+- gnuradio3_8Packages.grnet
+- gnuradio3_8Packages.limesdr
+- gnuradio3_8Packages.osmosdr
+- gnuradio3_8Packages.osmosdr.dev
+- gnuradio3_8Packages.rds
+- gnuradioMinimal
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- gqrx
+- gqrx-gr-audio
+- gqrx-portaudio
+- python312Packages.soapysdr-with-plugins
+- qradiolink
+
+  21 packages built:
+
+- cubicsdr
+- dump1090
+- gnuradio3_8Minimal
+- inspectrum
+- openwebrx
+- openwebrx.dist
+- pothos
+- python311Packages.soapysdr-with-plugins
+- rtl_433
+- sdrangel
+- sdrpp
+- sigdigger
+- soapysdr-with-plugins
+- soapyuhd
+- srsran
+- suscan
+- uhd
+- uhd.dev
+- uhdMinimal
+- uhdMinimal.dev
+- welle-io

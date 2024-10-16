@@ -1,21 +1,21 @@
-From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lenovo-legion: 0.0.12 -> 0.0.18 with patches in master
-Date: Wed, 16 Oct 2024 07:09:03 +0000
-Message-ID: <348417.c2415913907@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2024 07:52:23 +0000
+Message-ID: <348417.c2415996119@nixpkgs.nixlore.dev>
 In-Reply-To: <348417@nixpkgs.nixlore.dev>
 References: <348417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348417#issuecomment-2415913907
-X-GitHub-Login: Rexcrazy804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348417#issuecomment-2415996119
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure what is the best course of action here, this PR is likely fine but we're broken by a dependency that is broken on master.
+> from the upstream tags page, it seems like the switch from pyqt5 to pyqt6 happened at 0.0.16. Perhaps for the time being we could bump it form 0.0.12 to 0.0.15? [Assuming pyqt5 isn't broken].
 
-![image](https://github.com/user-attachments/assets/4e4ec5ba-b474-421a-8d35-cc088b12df85)
+I think it's just they forgot to remove `pyqt5` from the list of dependencies. The actual codebase switch to `pyqt6` happened much earlier in  https://github.com/johnfanv2/LenovoLegionLinux/commit/f5cf184d5faf80a26bb9d430df0d1a2cf2563c10
 
-from the upstream tags page, it seems like the switch from pyqt5 to pyqt6 happened at 0.0.16. Perhaps for the time being we could bump it form 0.0.12 to 0.0.15? [Assuming pyqt5 isn't broken]. 
+Rebasing this PR and the [pyqt 6.8 update PR](https://github.com/NixOS/nixpkgs/pull/348697) on top of master, I could successfully build `lenovo-legion`, so it seems to me that we just need to wait until that's merged.
 
-Actually now that I think about it, from that specific [commit](https://github.com/johnfanv2/LenovoLegionLinux/commit/ce76e3b6f04fabc670da69ca2ca618769b55de8f) it looks like changing from pyqt5 to pyqt6 didn't involve any changes to the code base. So I suppose we could try building 0.0.18 with pyqt5 instead?
+Also, we should probably switch to building this using `qt6` and remove the dependency on `qt5` and `pyqt5`.

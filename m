@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CalfMoon" <CalfMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dbt-semantic-interfaces: 0.6.2 -> 0.7.4
-Date: Wed, 16 Oct 2024 05:11:00 +0000
-Message-ID: <348961.patch.a444ff29796c@nixpkgs.nixlore.dev>
-In-Reply-To: <348961@nixpkgs.nixlore.dev>
-References: <348961@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_calcure_3.0.2_=E2=86=92_3.1?=
+Date: Wed, 16 Oct 2024 05:19:02 +0000
+Message-ID: <348962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348961/commits/a444ff29796c5ff9bcfaa6d473ca347bf6342989
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348962
+X-GitHub-Login: CalfMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dbt-semantic-interfaces/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: calcure
+- Latest released version: 3.1
 
-diff --git a/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix b/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
-index 9eb306074a57..94d21ce3ecef 100644
---- a/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
-+++ b/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "dbt-semantic-interfaces";
--  version = "0.6.2";
-+  version = "0.7.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "dbt-labs";
-     repo = "dbt-semantic-interfaces";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-V6yMT9Fkug+T3smBEu0Szg5GPMRxEOZc4gtJybWXbrs=";
-+    hash = "sha256-LHcNitkrDQNz2971iMn13eELUyuJbjUK/u+u83JRIBk=";
-   };
- 
-   pythonRelaxDeps = [ "importlib-metadata" ];
+- Current version on the unstable channel: 3.0.2
+- Current version on the stable/release channel: 3.0.1
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@dit7ya
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/348962

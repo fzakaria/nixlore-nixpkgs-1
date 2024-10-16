@@ -1,15 +1,18 @@
 From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/stdenv/cross-compilation: Add 'Using `-static` outside a `isStatic` platform'
-Date: Wed, 16 Oct 2024 21:52:38 +0000
-Message-ID: <344985.c2418031217@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2024 22:06:45 +0000
+Message-ID: <344985.c2418051120@nixpkgs.nixlore.dev>
 In-Reply-To: <344985@nixpkgs.nixlore.dev>
 References: <344985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344985#issuecomment-2418031217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344985#issuecomment-2418051120
 X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't the "right" solution to use an `isStatic` platform? I'm not against including these instructions (for those "im in a wierd situation please just tell me how to do the thing" situations) but they should start out with "you should probably be using an isStatic platform"
+> Inspired by someone wanting to build a `riscv-busybox-initramfs` and just
+> adding `pkgsCross.riscv32.stdenv.cc` to `nativeBuildInputs`
+
+What is `riscv-busybox-initramfs`? Could you make a repro for this? (even though it isn't really a bug)

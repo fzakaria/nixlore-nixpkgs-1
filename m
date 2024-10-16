@@ -1,50 +1,48 @@
-From: "voronind-com" <voronind-com@users.noreply.github.com>
+From: "Dmitry Voronin" <hi@voronind.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/zapret: improvements
-Date: Wed, 16 Oct 2024 01:26:41 +0000
-Message-ID: <348941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] WIP: nixos/zapret: better http processing?
+Date: Wed, 16 Oct 2024 01:26:42 +0000
+Message-ID: <348941.patch.5a6a132bf892@nixpkgs.nixlore.dev>
+In-Reply-To: <348941@nixpkgs.nixlore.dev>
+References: <348941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348941/commits/5a6a132bf892b4de7d7dcccd215ed50e445bf82f
 X-GitHub-Login: voronind-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Improving NixOS Zapret module.
-
-Now that https://github.com/NixOS/nixpkgs/pull/347805 got merged, which contained basic implementation, it's time to discuss possible QoL and functionality improvements. I'll draw some ideas bellow, yet I'm open to suggestions.
-
-Again, those are just ideas to discuss. Or just leave the module as is to keep it simple?
-
-## Better http processing.
-
-Current implementation bypasses DPI that only tracks first packet within keep-alive session. It is fast, as it only requires processing of a single packet. But there are scenarios when DPI tracks all the packets. This needs a different approach of processing every packet. Should be slower in theory, tho I haven't tested it yet.
-
-Straightforward solution is just to create an option for that. But I'm unsure as that'd either be dull "enable this if http doesn't work" or a description that is a bit too technical for the end user.
-
-## UDP support.
-
-Discord was blocked in Russia recently and it uses UDP for RTC. Zapret (nfqws) supports UDP even tho configuration is much more complicated. Only issue with that now is the fact that Discord works fine for me. Which means that I need to do a field operation of testing on a public WiFi or someone else testing that for me. I prepared a draft of possible configuration. I am also not aware of any other blocked services that use UDP.
-
-## ~~Pre-configured targets.~~
-
-Not a great idea. Not universal and requires too much maintenance. Result doesn't worth the effort.
-
-This is purely QoL, but it might be nice to have options for specific services, like Youtube, which could be enabled like that:
-```nix
-services.zapret = {
-  enable = true;
-  target = {
-    youtube.enable = true;
-    discord.enable = true;
-  };
-};
-```
-It really should be called `whitelist.<target>` but I take the shame for missing that opportunity. Still it'd work as a whitelist by adding known domains to the `whitelist` - this does not include setting up `params` option (but might require enabling not yet available `udpSupport` option, which would likely append stuff to `params`). This solves the problem of finding all required domains for the service, i.e. Youtube requires 4 domains that are listed in `whitelist` example. But it introduces the problem of maintaining such lists.
-The only issue I see is that it might not be universal for everyone, but still should cover most cases.
-
-An alternative would be creating a Wiki page.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/348941
-base-commit: 31eda4cd8e712caa8c0e0c49491f874288ce0af5
+ nixos/modules/services/networking/zapret.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/networking/zapret.nix b/nixos/modules/services/networking/zapret.nix
+index 53309b046931..6c39069956d1 100644
+--- a/nixos/modules/services/networking/zapret.nix
++++ b/nixos/modules/services/networking/zapret.nix
+@@ -14,8 +14,6 @@ let
+   blacklist =
+     lib.optionalString (cfg.blacklist != null)
+       "--hostlist-exclude ${pkgs.writeText "zapret-blacklist" (lib.concatStringsSep "\n" cfg.blacklist)}";
+-
+-  ports = if cfg.httpSupport then "80,443" else "443";
+ in
+ {
+   options.services.zapret = {
+@@ -145,9 +143,13 @@ in
+ 
+       # Route system traffic via service for specified ports.
+       (lib.mkIf cfg.configureFirewall {
+-        networking.firewall.extraCommands = ''
+-          iptables -t mangle -I POSTROUTING -p tcp -m multiport --dports ${ports} -m connbytes --connbytes-dir=original --connbytes-mode=packets --connbytes 1:6 -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${toString cfg.qnum} --queue-bypass
+-        '';
++        networking.firewall.extraCommands =
++          ''
++            iptables -t mangle -I POSTROUTING -p tcp -m multiport --dports 443 -m connbytes --connbytes-dir=original --connbytes-mode=packets --connbytes 1:6 -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${toString cfg.qnum} --queue-bypass
++          ''
++          + lib.optionalString (cfg.httpSupport) ''
++            iptables -t mangle -I POSTROUTING -p tcp --dport 80 -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${toString cfg.qnum} --queue-bypass
++          '';
+       })
+     ]
+   );

@@ -1,24 +1,27 @@
 From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.pyqt6: 6.7.0.dev2404081550 -> 6.8.0.dev2410061818
-Date: Wed, 16 Oct 2024 14:39:59 +0000
-Message-ID: <348697.rc1803252141@nixpkgs.nixlore.dev>
-In-Reply-To: <348697.rc1802110027@nixpkgs.nixlore.dev>
-References: <348697@nixpkgs.nixlore.dev> <348697.rc1802110027@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2024 14:42:41 +0000
+Message-ID: <348697.rc1803256802@nixpkgs.nixlore.dev>
+In-Reply-To: <348697.rc1802109503@nixpkgs.nixlore.dev>
+References: <348697@nixpkgs.nixlore.dev> <348697.rc1802109503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348697#discussion_r1803252141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348697#discussion_r1803256802
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
-> @@ -55,8 +54,10 @@ buildPythonPackage rec {
->      verbose = true
->      EOF
+> @@ -25,17 +26,15 @@
+> [...]
+>    pname = "pyqt6";
+> -  version = "6.7.0.dev2404081550";
+> +  version = "6.8.0.dev2410141303";
+>    format = "pyproject";
 >  
-> +    # pythonRelaxDeps doesn't work and the wanted versions are not released AFAIK
->      substituteInPlace pyproject.toml \
-> -      --replace-fail 'version = "${version}"' 'version = "${lib.versions.pad 3 version}"'
+>    disabled = pythonOlder "3.6";
+>  
+> +  # This is dangerous, how can we get web archive to archive the URL?
 
-I added it back and now it seems to work, it was likely me making some mistake before. I pushed the commit with it re-added.
+I assume this is a blocker for us since we can't trust this version to stay up. Do we have any other workarounds to un-break master?

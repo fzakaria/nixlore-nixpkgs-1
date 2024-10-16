@@ -1,83 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.httpserver: refactor
-Date: Wed, 16 Oct 2024 15:39:31 +0000
-Message-ID: <349070.patch.334e22c2d753@nixpkgs.nixlore.dev>
-In-Reply-To: <349070@nixpkgs.nixlore.dev>
-References: <349070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nomad-pack: 0.1.2 -> 0.2.0
+Date: Wed, 16 Oct 2024 15:43:12 +0000
+Message-ID: <349071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349070/commits/334e22c2d753553bd0b171aa4683a6a1a12fac76
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349071
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- enable tests
-- add pythonImportsCheck
----
- .../python-modules/httpserver/default.nix     | 37 ++++++++++++++-----
- 1 file changed, 28 insertions(+), 9 deletions(-)
+https://github.com/hashicorp/nomad-pack/compare/v0.1.2...v0.2.0
 
-diff --git a/pkgs/development/python-modules/httpserver/default.nix b/pkgs/development/python-modules/httpserver/default.nix
-index 9b65a6341ced..222933a85dd6 100644
---- a/pkgs/development/python-modules/httpserver/default.nix
-+++ b/pkgs/development/python-modules/httpserver/default.nix
-@@ -1,30 +1,49 @@
- {
-   lib,
--  fetchPypi,
-   buildPythonPackage,
-   docopt,
-+  fetchPypi,
-+  freezegun,
-+  pytestCheckHook,
-+  pythonOlder,
-+  selenium,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "httpserver";
-   version = "1.1.0";
--  format = "setuptools";
--
--  buildInputs = [ docopt ];
-+  pyproject = true;
- 
--  # Tests pull in lots of other dependencies to emulate different web
--  # drivers.
--  doCheck = false;
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1q62g324dvb0hqdwwrnj41sqr4d3ly78v9nc26rz1whj4pwdmhsv";
-+    hash = "sha256-W8Pa+CUS8vCzEcymjY6no5GMdSDSZs4bhmDtRsR4wuA=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ docopt ];
-+
-+  nativeCheckInputs = [
-+    freezegun
-+    selenium
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "httpserver" ];
-+
-+  disabledTestPaths = [
-+    # Tests want driver for Firefox
-+    "tests/test_selenium.py"
-+  ];
-+
-   meta = {
-     description = "Asyncio implementation of an HTTP server";
--    mainProgram = "httpserver";
-     homepage = "https://github.com/thomwiggers/httpserver";
-     license = with lib.licenses; [ bsd3 ];
-+    maintainers = [ ];
-+    mainProgram = "httpserver";
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349071
+base-commit: 579f51227235dc4fc9c7b65a13cf392a75cb227c

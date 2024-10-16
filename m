@@ -1,27 +1,22 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [Backport release-24.05] discord: format, update discord-canary and discord-ptb, refactor meta
-Date: Wed, 16 Oct 2024 13:06:41 +0000
-Message-ID: <348303.c2416790475@nixpkgs.nixlore.dev>
-In-Reply-To: <348303@nixpkgs.nixlore.dev>
-References: <348303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lenovo-legion: 0.0.12 -> 0.0.18 with patches in master
+Date: Wed, 16 Oct 2024 13:55:34 +0000
+Message-ID: <348417.rc1803162853@nixpkgs.nixlore.dev>
+In-Reply-To: <348417.rc1802078457@nixpkgs.nixlore.dev>
+References: <348417@nixpkgs.nixlore.dev> <348417.rc1802078457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348303#issuecomment-2416790475
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348417#discussion_r1803162853
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3804,6 +3804,13 @@
+>      githubId = 98980;
+>      name = "Chmouel Boudjnah";
+>    };
+> +  chn = {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 348303`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- discord-canary
-- discord-ptb
+Thank you for pointing out this. I will correct it tomorrow.

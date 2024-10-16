@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envision: Fix WMR build
-Date: Wed, 16 Oct 2024 18:53:55 +0000
-Message-ID: <346572.c2417672887@nixpkgs.nixlore.dev>
-In-Reply-To: <346572@nixpkgs.nixlore.dev>
-References: <346572@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_python312Packages.more-itertools:_10.3.0_?= =?utf-8?q?=E2=86=92_10.5.0?=
+Date: Wed, 16 Oct 2024 19:43:42 +0000
+Message-ID: <346723.c2417788891@nixpkgs.nixlore.dev>
+In-Reply-To: <346723@nixpkgs.nixlore.dev>
+References: <346723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346572#issuecomment-2417672887
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346723#issuecomment-2417788891
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2044
+@sikmir No need to close the PR, you can follow the instructions posted above :)

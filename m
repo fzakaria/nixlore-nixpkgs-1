@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/swraid: enable it by default
-Date: Wed, 16 Oct 2024 07:15:32 +0000
-Message-ID: <348134.closed.1729062932@nixpkgs.nixlore.dev>
-In-Reply-To: <348134@nixpkgs.nixlore.dev>
-References: <348134@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Re-add linux-wallpaperengine
+Date: Wed, 16 Oct 2024 07:37:30 +0000
+Message-ID: <348135.c2415965888@nixpkgs.nixlore.dev>
+In-Reply-To: <348135@nixpkgs.nixlore.dev>
+References: <348135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348134
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348135#issuecomment-2415965888
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Pretty surprising the entire derivation was removed rather than marked insecure..
+
+The rationale was that the vulnerabilities were pretty bad, and that the entire point of the program was to run user-generated content; and that said content had plenty of surface area to try to exploit those vulnerabilities. It was a "you really shouldn't use this under any circumstances"-type deal. Hence why it was removed.

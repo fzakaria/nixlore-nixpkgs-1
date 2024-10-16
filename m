@@ -1,27 +1,24 @@
-From: "sjaeckel" <sjaeckel@users.noreply.github.com>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libtomcrypt: improve packaging
-Date: Wed, 16 Oct 2024 09:47:10 +0000
-Message-ID: <348905.rc1802763066@nixpkgs.nixlore.dev>
-In-Reply-To: <348905.patch.1a7c58831c3f@nixpkgs.nixlore.dev>
-References: <348905@nixpkgs.nixlore.dev> <348905.patch.1a7c58831c3f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wootility: 4.6.21 -> 4.7.2
+Date: Wed, 16 Oct 2024 09:47:51 +0000
+Message-ID: <348989.c2416292498@nixpkgs.nixlore.dev>
+In-Reply-To: <348989@nixpkgs.nixlore.dev>
+References: <348989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348905#discussion_r1802763066
-X-GitHub-Login: sjaeckel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348989#issuecomment-2416292498
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libtomcrypt/default.nix b/pkgs/development/libraries/libtomcrypt/default.nix
-> @@ -21,20 +21,29 @@ stdenv.mkDerivation rec {
-> [...]
-> +      CFLAGS="$CONFIG_CFLAGS" \
->        EXTRALIBS=\"-ltommath\" \
->        INSTALL_GROUP=$(id -g) \
->        INSTALL_USER=$(id -u))
->    '';
->  
-> +  preFixup = ''
-> +    sed -i "/^Cflags:/s|\$| $CONFIG_CFLAGS|" $out/lib/pkgconfig/libtomcrypt.pc
+wtf. what is upstream doing.
+ [changelog](https://wooting.io/wootility/changelogs) say that 4.6.21 is latest, and 4.7.1 is *beta*.
 
-In the original version this is `Cflags: -I${includedir} @MPI_PROVIDERS_CFLAGS@`, but you maybe don't need the `-I${includedir}`!?
+but [the download link](https://api.wooting.io/public/wootility/download?os=linux&branch=lekker) redirects to an AppImage of 4.7.2
+
+AUR already updated to that new version, which is why update scripts triggered in nixpkgs (repology now says 4.7.2 is latest) but uhh... maybe we should wait until changelogs come out?
+
+the update isn't nonsense, but it feels sus. the vibes are bad. so maybe don't merge yet.
+
+I also haven't tested this yet, so I cannot currently verify if the resulting package is actually functional (but there's no reason why it would be broken)

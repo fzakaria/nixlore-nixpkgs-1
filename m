@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSEnv: don't include /var
-Date: Wed, 16 Oct 2024 13:04:18 +0000
-Message-ID: <348973.c2416784906@nixpkgs.nixlore.dev>
-In-Reply-To: <348973@nixpkgs.nixlore.dev>
-References: <348973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitmux: fix build
+Date: Wed, 16 Oct 2024 13:04:45 +0000
+Message-ID: <348998.r2372410459@nixpkgs.nixlore.dev>
+In-Reply-To: <348998@nixpkgs.nixlore.dev>
+References: <348998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348973#issuecomment-2416784906
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348998#pullrequestreview-2372410459
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have examples? Does this makes sense for them to have in any way?
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

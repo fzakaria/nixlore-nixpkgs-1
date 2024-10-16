@@ -1,50 +1,94 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "leonm1" <leonm1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3.pkgs.home-assistant-chip-*: build from source
-Date: Wed, 16 Oct 2024 18:32:56 +0000
-Message-ID: <348149.rc1803612954@nixpkgs.nixlore.dev>
-In-Reply-To: <348149.rc1802130242@nixpkgs.nixlore.dev>
-References: <348149@nixpkgs.nixlore.dev> <348149.rc1802130242@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2024 19:05:50 +0000
+Message-ID: <348149.rc1803654645@nixpkgs.nixlore.dev>
+In-Reply-To: <348149.rc1802220863@nixpkgs.nixlore.dev>
+References: <348149@nixpkgs.nixlore.dev> <348149.rc1802220863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348149#discussion_r1803612954
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348149#discussion_r1803654645
+X-GitHub-Login: leonm1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/za/zap-chip/package.nix b/pkgs/by-name/za/zap-chip/package.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix b/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
+> @@ -0,0 +1,305 @@
 > [...]
-> +  };
+> +  yapf,
+> +  zap-chip,
+> +}:
 > +
-> +  npmDepsHash = "sha256-ZFksGwKlXkz6XTs2QdalGB0hR16HfB69XQOFWI9X/KY=";
-> +
-> +  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-> +  env.CYPRESS_INSTALL_BINARY = "0";
-> +
-> +  patches = [
+> +stdenv.mkDerivation rec {
+> +  pname = "home-assistant-chip-wheels";
+> +  version = "2024.9.0";
+> +  src = fetchFromGitHub {
 
-unfortunately this does not work.
-- contrary to what the documentation suggests, the scripts are still run, their exit code it just ignored
+It looks like we can get this down to ~487MB:
+
 ```
-zap-chip> 🚀 Executing: npx tsc --build ./tsconfig.json
-zap-chip> 🚀 Executing: npx copyfiles ./src-electron/**/*.sql ./src-electron/icons/* ./dist/
-zap-chip> ⇝ npm error code ENOTCACHED
-zap-chip> ⇝ npm error request to https://registry.npmjs.org/copyfiles failed: cache mode is 'only-if-cached' but no cached response is available.
-zap-chip> ⇝ npm error Log files were not written due to an error writing to the directory: /nix/store/p7mkbjasx7cxrdxw9bl32p5fzxizdw6g-zap-chip-2024.09.27-npm-deps/_logs
-zap-chip> npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal
-zap-chip> 👎 Program npx exited with error code: 1
-zap-chip> 1
+du --apparent-size --human-readable /nix/store/x51kgcdzr8wgkcbk9hqymlmq5vm5km9g-source/ | tail -2
+486M    /nix/store/x51kgcdzr8wgkcbk9hqymlmq5vm5km9g-source/connectedhomeip
+487M    /nix/store/x51kgcdzr8wgkcbk9hqymlmq5vm5km9g-source/
 ```
-- and then the copied files are really missing at runtime:
+
+The following patch will only check out needed submodules and copy everything in a shallow manner:
+
 ```
-N /nix/store/y1g0f5z8h0b98wgxa9ayjdlvf25sycx9-zap-chip-2024.09.27/bin/zap   
-{"level":50,"time":"2024-10-16T18:29:50.791Z","pid":22934,"hostname":"uqbar","name":"zap","msg":"Could not retrieve version from .version.json"}
-🔧 Using state directory: /home/symphorien/.zap
-Error: ENOENT: no such file or directory, open '/nix/store/y1g0f5z8h0b98wgxa9ayjdlvf25sycx9-zap-chip-2024.09.27/lib/node_modules/zap/dist/src-electron/db/zap-schema.sql'
-    at open (node:internal/fs/promises:639:25)
-    at Object.readFile (node:internal/fs/promises:1242:14)
-    at loadSchema (/nix/store/y1g0f5z8h0b98wgxa9ayjdlvf25sycx9-zap-chip-2024.09.27/lib/node_modules/zap/dist/src-electron/db/db-api.js:522:29)
-    at startNormal (/nix/store/y1g0f5z8h0b98wgxa9ayjdlvf25sycx9-zap-chip-2024.09.27/lib/node_modules/zap/dist/src-electron/main-process/startup.js:55:14)
-    at Object.startUpMainInstance (/nix/store/y1g0f5z8h0b98wgxa9ayjdlvf25sycx9-zap-chip-2024.09.27/lib/node_modules/zap/dist/src-electron/main-process/startup.js:779:20)
+diff --git a/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix b/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
+index 5ca168c56de5..df6eec748c02 100644
+--- a/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
++++ b/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
+@@ -11,6 +11,7 @@
+   cryptography,
+   diskcache,
+   fetchFromGitHub,
++  git,
+   glib,
+   gn1924,
+   googleapis-common-protos,
+@@ -72,27 +73,25 @@ stdenv.mkDerivation rec {
+     owner = "home-assistant-libs";
+     repo = "chip-wheels";
+     rev = version;
+-    fetchSubmodules = true;
+-    name = "home-assistant-chip-wheels-${version}.tar.gz";
+-    hash = "sha256-iAren1/qEPymsUH2hQ8ZITfkCYwZlravU9BLK90PTpU=";
+-
++    fetchSubmodules = false;
++    leaveDotGit = true;
++    hash = "sha256-T0G6mxb/5wFOxPLL92Ay34oP+9Xvk9w0YV9VSzWJuzw=";
+     postFetch = ''
+-      # remove large folders which are unneeded by the python bindings
+-      rm -r $out/connectedhomeip/third_party/openthread/ot*
+-      rm -r $out/connectedhomeip/third_party/ti_simplelink_sdk/repo_cc*
+-      rm -r $out/connectedhomeip/third_party/silabs/gecko_sdk
++      export PATH="${python3}/bin:${git}/bin:$PATH"
+ 
+-      # compress to not exceed the 2GB output limit
+-      # try to make a deterministic tarball
+-      tar -I 'gzip -n' \
+-      --sort=name \
+-      --mtime=1970-01-01 \
+-      --owner=0 --group=0 \
+-      --numeric-owner --mode=go=rX,u+rw,a-s \
+-      --transform='s@^@source/@S' \
+-      -cf temp  -C "$out" .
+-      rm -r "$out"
+-      mv temp "$out"
++      cd $out
++      # Download connectedhomeip.
++      git fetch
++      git reset --hard HEAD
++      git submodule update --init --depth 1 connectedhomeip
++
++      # Initialize only necessary submodules.
++      cd connectedhomeip
++      python3 scripts/checkout_submodules.py --platform linux --shallow
++
++      # Keep the output deterministic.
++      cd $out
++      rm -rf .git/
+     '';
+   };
 ```

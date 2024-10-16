@@ -1,49 +1,91 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kpcli: KDBX 4 support
-Date: Wed, 16 Oct 2024 08:57:06 +0000
-Message-ID: <348984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] perlPackages.IteratorSimple: init at 0.07
+Date: Wed, 16 Oct 2024 08:57:07 +0000
+Message-ID: <348984.patch.f7e019e0aefb@nixpkgs.nixlore.dev>
+In-Reply-To: <348984@nixpkgs.nixlore.dev>
+References: <348984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348984/commits/f7e019e0aefb08a1e135cf2d28a99a5f8b6f343f
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #330177
-
-cc @Schweber
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/z88dk/default.nix | 21 ++++----------------
+ pkgs/top-level/perl-packages.nix             | 13 ++++++++++++
+ 2 files changed, 17 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/348984
-base-commit: 51031f223c0f05491ae3e24d771ebc76821b6ae1
+diff --git a/pkgs/development/compilers/z88dk/default.nix b/pkgs/development/compilers/z88dk/default.nix
+index ea5582375abd..c2b36703d51d 100644
+--- a/pkgs/development/compilers/z88dk/default.nix
++++ b/pkgs/development/compilers/z88dk/default.nix
+@@ -30,19 +30,6 @@ let
+     };
+   };
+ 
+-  IteratorSimple = perlPackages.buildPerlPackage {
+-    pname = "Iterator-Simple";
+-    version = "0.07";
+-    src = fetchurl {
+-      url = "mirror://cpan/authors/id/M/MI/MICHAEL/Iterator-Simple-0.07.tar.gz";
+-      hash = "sha256-y1dNBju0gcj7nLV4GkZFiWqg4e5xW6lHz3ZvH/Tp60Q=";
+-    };
+-    meta = {
+-      description = "Simple iterator and utilities";
+-      license = with lib.licenses; [ artistic1 gpl2Only ];
+-    };
+-  };
+-
+   IteratorSimpleLookahead = perlPackages.buildPerlPackage {
+     pname = "Iterator-Simple-Lookahead";
+     version = "0.09";
+@@ -50,9 +37,9 @@ let
+       url = "mirror://cpan/authors/id/P/PS/PSCUST/Iterator-Simple-Lookahead-0.09.tar.gz";
+       hash = "sha256-FmPE1xdU8LAXS21+H4DJaQ87qDi4Q4UkLawsUAqseZw=";
+     };
+-    propagatedBuildInputs = [ IteratorSimple ] ++ (with perlPackages; [
+-      ClassAccessor
+-    ]);
++    propagatedBuildInputs = with perlPackages; [
++      ClassAccessor IteratorSimple
++    ];
+     meta = {
+       description = "Simple iterator with lookahead and unget";
+       license = with lib.licenses; [ artistic1 gpl2Only ];
+@@ -67,9 +54,9 @@ let
+       hash = "sha256-pVTpIqGxZpBxZlAbXuGDapuOxsp3uM/AM5dKUxlej1M=";
+     };
+     propagatedBuildInputs = [
+-        IteratorSimple
+         IteratorSimpleLookahead
+       ] ++ (with perlPackages; [
++        IteratorSimple
+         TextTemplate
+         DataDump
+         FileSlurp
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 0d703f43124e..b55caff10fd3 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -13317,6 +13317,19 @@ with self; {
+     };
+   };
+ 
++  IteratorSimple = buildPerlPackage {
++    pname = "Iterator-Simple";
++    version = "0.07";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/M/MI/MICHAEL/Iterator-Simple-0.07.tar.gz";
++      hash = "sha256-y1dNBju0gcj7nLV4GkZFiWqg4e5xW6lHz3ZvH/Tp60Q=";
++    };
++    meta = {
++      description = "Simple iterator and utilities";
++      license = with lib.licenses; [ artistic1 gpl2Only ];
++    };
++  };
++
+   IPCSignal = buildPerlPackage {
+     pname = "IPC-Signal";
+     version = "1.00";

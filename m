@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git-branchless: 0.9.0 -> 0.10.0 & fix build
-Date: Wed, 16 Oct 2024 02:56:21 +0000
-Message-ID: <342278.c2415621202@nixpkgs.nixlore.dev>
-In-Reply-To: <342278@nixpkgs.nixlore.dev>
-References: <342278@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant secretsFile changes wrt special characters
+Date: Wed, 16 Oct 2024 18:33:46 +0000
+Message-ID: <342140.c2417611657@nixpkgs.nixlore.dev>
+In-Reply-To: <342140@nixpkgs.nixlore.dev>
+References: <342140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342278#issuecomment-2415621202
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342140#issuecomment-2417611657
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2040
+i can't find anything on how wpa_supplicant's external secrets work. i got PSKs working but not having the password for a WPA-EAP network be an external secret. when i put in the password directly into the config file in double quotes it works but when i reference it as an external secret (quoted or not in secretsFile) it doesn't work

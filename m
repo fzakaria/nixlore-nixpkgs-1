@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librespot: 0.4.2 -> 0.5.0
-Date: Wed, 16 Oct 2024 01:32:38 +0000
-Message-ID: <348942.patch.8dbc7a26966b@nixpkgs.nixlore.dev>
-In-Reply-To: <348942@nixpkgs.nixlore.dev>
-References: <348942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] komac: format, refactor and add version check hook
+Date: Wed, 16 Oct 2024 01:34:34 +0000
+Message-ID: <348876.rc1802213176@nixpkgs.nixlore.dev>
+In-Reply-To: <348876.patch.d1893e8cde1c@nixpkgs.nixlore.dev>
+References: <348876@nixpkgs.nixlore.dev> <348876.patch.d1893e8cde1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348942/commits/8dbc7a26966bc93bf8ed5c41317e57ba046453e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348876#discussion_r1802213176
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/librespot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ko/komac/package.nix b/pkgs/by-name/ko/komac/package.nix
+> @@ -29,34 +32,47 @@ rustPlatform.buildRustPackage {
+> [...]
+> +    tests.version = testers.testVersion {
+> +      inherit version;
+> +
+> +      package = komac;
+> +      command = "komac --version";
+> +    };
+> +
+> +    updateScript = nix-update-script { };
 
-diff --git a/pkgs/applications/audio/librespot/default.nix b/pkgs/applications/audio/librespot/default.nix
-index c6c274f60da1..660762b58d13 100644
---- a/pkgs/applications/audio/librespot/default.nix
-+++ b/pkgs/applications/audio/librespot/default.nix
-@@ -17,16 +17,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "librespot";
--  version = "0.4.2";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "librespot-org";
-     repo = "librespot";
-     rev = "v${version}";
--    sha256 = "sha256-DtF6asSlLdC2m/0JTBo4YUx9HgsojpfiqVdqaIwniKA=";
-+    sha256 = "sha256-/YMICsrUMYqiL5jMlb5BbZPlHfL9btbWiv/Kt2xhRW4=";
-   };
- 
--  cargoHash = "sha256-tbDlWP0sUIa0W9HhdYNOvo9cGeqFemclhA7quh7f/Rw=";
-+  cargoHash = "sha256-UOvGvseWaEqqjuvTewDfkBeR730cKMQCq55weYmu15Y=";
- 
-   nativeBuildInputs = [ pkg-config makeWrapper ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     rustPlatform.bindgenHook
+We got a updating PR as https://github.com/NixOS/nixpkgs/pull/338627.
+
+Why do we need to add this line?

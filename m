@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tijso" <tijso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] python3Packages.python-dbusmock: fix for musl; 0.32.1 -> 0.32.2
-Date: Wed, 16 Oct 2024 18:53:29 +0000
-Message-ID: <348852.merged.1729104809@nixpkgs.nixlore.dev>
-In-Reply-To: <348852@nixpkgs.nixlore.dev>
-References: <348852@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: amdvlk
+Date: Wed, 16 Oct 2024 19:01:12 +0000
+Message-ID: <348903.c2417685688@nixpkgs.nixlore.dev>
+In-Reply-To: <348903@nixpkgs.nixlore.dev>
+References: <348903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348852
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348903#issuecomment-2417685688
+X-GitHub-Login: tijso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 4093d02df183fde970b05cbe259dfc9ec7c46a25.
+Same issue for me just started after updating. Any fix or workaround or just a waiting game?

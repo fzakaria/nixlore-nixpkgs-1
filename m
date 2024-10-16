@@ -1,27 +1,18 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] komac: format, refactor and add version check hook
-Date: Wed, 16 Oct 2024 02:33:27 +0000
-Message-ID: <348876.rc1802249315@nixpkgs.nixlore.dev>
-In-Reply-To: <348876.rc1802224804@nixpkgs.nixlore.dev>
-References: <348876@nixpkgs.nixlore.dev> <348876.rc1802224804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport: Downgrade Go to 1.22 until upstream supports 1.23
+Date: Wed, 16 Oct 2024 02:34:30 +0000
+Message-ID: <348925.c2415602286@nixpkgs.nixlore.dev>
+In-Reply-To: <348925@nixpkgs.nixlore.dev>
+References: <348925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348876#discussion_r1802249315
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348925#issuecomment-2415602286
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/komac/package.nix b/pkgs/by-name/ko/komac/package.nix
-> @@ -29,34 +32,47 @@ rustPlatform.buildRustPackage {
-> [...]
->      OPENSSL_NO_VENDOR = true;
->      YRX_REGENERATE_MODULES_RS = "no";
->      ZSTD_SYS_USE_PKG_CONFIG = true;
->    };
->  
-> -  passthru.tests.version = testers.testVersion {
-> -    inherit version;
-> +  doInstallCheck = true;
+~~I also prefer it to be in the package itself, as with pkgs/by-name, it will likely be in the package.nix more often than all-packages.nix. However, this doesn't apply to this specific package, as I'm not sure pkgs/by-name has a pattern for a package with multiple diff versions yet.~~
 
-I didn't know that, thank you for adding! 🙏
+~~That said, I'm not especially attached to that and am happy with whatever the consensus is.~~
+Edit: Please see below comments.

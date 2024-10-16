@@ -1,95 +1,464 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] .github/workflows: remove update-terraform-providers
-Date: Wed, 16 Oct 2024 06:24:35 +0000
-Message-ID: <348969.patch.065e37733a78@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] audacity: move to by-name
+Date: Wed, 16 Oct 2024 06:24:36 +0000
+Message-ID: <348969.patch.b6861feec367@nixpkgs.nixlore.dev>
 In-Reply-To: <348969@nixpkgs.nixlore.dev>
 References: <348969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348969/commits/065e37733a78d8bd257d3f505f2613b679249790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348969/commits/b6861feec36781a6dd3448a67e32e4ba4b4ee1fa
 X-GitHub-Login: growler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-semi-broken, will try using r-ryantm bot for updates instead
 ---
- .../workflows/update-terraform-providers.yml  | 69 -------------------
- 1 file changed, 69 deletions(-)
- delete mode 100644 .github/workflows/update-terraform-providers.yml
+ pkgs/applications/audio/audacity/default.nix | 208 -------------------
+ pkgs/by-name/au/audacity/package.nix         | 207 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |   4 -
+ 3 files changed, 207 insertions(+), 212 deletions(-)
+ delete mode 100644 pkgs/applications/audio/audacity/default.nix
+ create mode 100644 pkgs/by-name/au/audacity/package.nix
 
-diff --git a/.github/workflows/update-terraform-providers.yml b/.github/workflows/update-terraform-providers.yml
+diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
 deleted file mode 100644
-index e6393f3f477b..000000000000
---- a/.github/workflows/update-terraform-providers.yml
+index 0099e03f1bed..000000000000
+--- a/pkgs/applications/audio/audacity/default.nix
 +++ /dev/null
-@@ -1,69 +0,0 @@
--name: "Update terraform-providers"
+@@ -1,208 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub
+-, cmake
+-, makeWrapper
+-, wrapGAppsHook3
+-, pkg-config
+-, python3
+-, gettext
+-, file
+-, libvorbis
+-, libmad
+-, libjack2
+-, lv2
+-, lilv
+-, mpg123
+-, opusfile
+-, rapidjson
+-, serd
+-, sord
+-, sqlite
+-, sratom
+-, suil
+-, libsndfile
+-, soxr
+-, flac
+-, lame
+-, twolame
+-, expat
+-, libid3tag
+-, libopus
+-, libuuid
+-, ffmpeg
+-, soundtouch
+-, pcre
+-, portaudio # given up fighting their portaudio.patch?
+-, portmidi
+-, linuxHeaders
+-, alsa-lib
+-, at-spi2-core
+-, dbus
+-, libepoxy
+-, libXdmcp
+-, libXtst
+-, libpthreadstubs
+-, libsbsms_2_3_0
+-, libselinux
+-, libsepol
+-, libxkbcommon
+-, util-linux
+-, wavpack
+-, wxGTK32
+-, gtk3
+-, libpng
+-, libjpeg
+-, AppKit
+-, CoreAudioKit
+-}:
 -
--on:
--  #schedule:
--  #  - cron: "0 3 * * *"
--  workflow_dispatch:
+-# TODO
+-# 1. detach sbsms
 -
--permissions:
--  contents: read
+-stdenv.mkDerivation rec {
+-  pname = "audacity";
+-  version = "3.6.4";
 -
--jobs:
--  tf-providers:
--    permissions:
--      contents: write # for peter-evans/create-pull-request to create branch
--      pull-requests: write # for peter-evans/create-pull-request to create a PR
--    if: github.repository_owner == 'NixOS' && github.ref == 'refs/heads/master' # ensure workflow_dispatch only runs on master
--    runs-on: ubuntu-latest
--    steps:
--      - uses: actions/checkout@eef61447b9ff4aafe5dcd4e0bbf5d482be7e7871 # v4.2.1
--      - uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
--        with:
--          nix_path: nixpkgs=channel:nixpkgs-unstable
--      - name: setup
--        id: setup
--        run: |
--          echo "title=terraform-providers: update $(date -u +"%Y-%m-%d")" >> $GITHUB_OUTPUT
--      - name: update terraform-providers
--        env:
--          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
--        run: |
--          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
--          git config user.name "github-actions[bot]"
--          echo | nix-shell \
--            maintainers/scripts/update.nix \
--            --argstr commit true \
--            --argstr keep-going true \
--            --argstr max-workers 2 \
--            --argstr path terraform-providers
--      - name: get failed updates
--        run: |
--          echo 'FAILED<<EOF' >> $GITHUB_ENV
--          git ls-files --others >> $GITHUB_ENV
--          echo 'EOF' >> $GITHUB_ENV
--      # cleanup logs of failed updates so they aren't included in the PR
--      - name: clean repo
--        run: |
--          git clean -f
--      - name: create PR
--        uses: peter-evans/create-pull-request@6cd32fd93684475c31847837f87bb135d40a2b79 # v7.0.3
--        with:
--          body: |
--            Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
+-  src = fetchFromGitHub {
+-    owner = "audacity";
+-    repo = "audacity";
+-    rev = "Audacity-${version}";
+-    hash = "sha256-72k79UFxhk8JUCnMzbU9lZ0Ua3Ui41EkhPGSnGkf9mE=";
+-  };
 -
--            https://github.com/NixOS/nixpkgs/actions/runs/${{ github.run_id }}
+-  postPatch = ''
+-    mkdir src/private
+-    substituteInPlace scripts/build/macOS/fix_bundle.py \
+-      --replace "path.startswith('/usr/lib/')" "path.startswith('${builtins.storeDir}')"
+-  '' + lib.optionalString stdenv.hostPlatform.isLinux ''
+-    substituteInPlace libraries/lib-files/FileNames.cpp \
+-      --replace /usr/include/linux/magic.h ${linuxHeaders}/include/linux/magic.h
+-  '' + lib.optionalString (stdenv.hostPlatform.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "11.0") ''
+-    sed -z -i "s/NSAppearanceName.*systemAppearance//" src/AudacityApp.mm
+-  '';
 -
--            These providers failed to update:
--            ```
--            ${{ env.FAILED }}
--            ```
+-  nativeBuildInputs = [
+-    cmake
+-    gettext
+-    pkg-config
+-    python3
+-    makeWrapper
+-    wrapGAppsHook3
+-  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    linuxHeaders
+-  ];
 -
--            Check that all providers build with:
--            ```
--            @ofborg build opentofu.full
--            ```
--            If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
--          branch: terraform-providers-update
--          delete-branch: false
--          title: ${{ steps.setup.outputs.title }}
--          token: ${{ secrets.GITHUB_TOKEN }}
+-  buildInputs = [
+-    expat
+-    ffmpeg
+-    file
+-    flac
+-    gtk3
+-    lame
+-    libid3tag
+-    libjack2
+-    libmad
+-    libopus
+-    libsbsms_2_3_0
+-    libsndfile
+-    libvorbis
+-    lilv
+-    lv2
+-    mpg123
+-    opusfile
+-    pcre
+-    portmidi
+-    rapidjson
+-    serd
+-    sord
+-    soundtouch
+-    soxr
+-    sqlite
+-    sratom
+-    suil
+-    twolame
+-    portaudio
+-    wavpack
+-    wxGTK32
+-  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    alsa-lib # for portaudio
+-    at-spi2-core
+-    dbus
+-    libepoxy
+-    libXdmcp
+-    libXtst
+-    libpthreadstubs
+-    libxkbcommon
+-    libselinux
+-    libsepol
+-    libuuid
+-    util-linux
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    AppKit
+-    CoreAudioKit # for portaudio
+-    libpng
+-    libjpeg
+-  ];
+-
+-  cmakeFlags = [
+-    "-DAUDACITY_BUILD_LEVEL=2"
+-    "-DAUDACITY_REV_LONG=nixpkgs"
+-    "-DAUDACITY_REV_TIME=nixpkgs"
+-    "-DDISABLE_DYNAMIC_LOADING_FFMPEG=ON"
+-    "-Daudacity_conan_enabled=Off"
+-    "-Daudacity_use_ffmpeg=loaded"
+-    "-Daudacity_has_vst3=Off"
+-    "-Daudacity_has_crashreports=Off"
+-
+-    # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
+-    "-DCMAKE_SKIP_BUILD_RPATH=ON"
+-
+-    # Fix duplicate store paths
+-    "-DCMAKE_INSTALL_LIBDIR=lib"
+-  ];
+-
+-  # [ 57%] Generating LightThemeAsCeeCode.h...
+-  # ../../utils/image-compiler: error while loading shared libraries:
+-  # lib-theme.so: cannot open shared object file: No such file or directory
+-  preBuild = ''
+-    export LD_LIBRARY_PATH=$PWD/Release/lib/audacity
+-  '';
+-
+-  doCheck = false; # Test fails
+-
+-  dontWrapGApps = true;
+-
+-  # Replace audacity's wrapper, to:
+-  # - put it in the right place, it shouldn't be in "$out/audacity"
+-  # - Add the ffmpeg dynamic dependency
+-  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    wrapProgram "$out/bin/audacity" \
+-      "''${gappsWrapperArgs[@]}" \
+-      --prefix LD_LIBRARY_PATH : "$out/lib/audacity":${lib.makeLibraryPath [ ffmpeg ]} \
+-      --suffix AUDACITY_MODULES_PATH : "$out/lib/audacity/modules" \
+-      --suffix AUDACITY_PATH : "$out/share/audacity"
+-  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    mkdir -p $out/{Applications,bin}
+-    mv $out/Audacity.app $out/Applications/
+-    makeWrapper $out/Applications/Audacity.app/Contents/MacOS/Audacity $out/bin/audacity
+-  '';
+-
+-  meta = with lib; {
+-    description = "Sound editor with graphical UI";
+-    mainProgram = "audacity";
+-    homepage = "https://www.audacityteam.org";
+-    changelog = "https://github.com/audacity/audacity/releases";
+-    license = with licenses; [
+-      gpl2Plus
+-      # Must be GPL3 when building with "technologies that require it,
+-      # such as the VST3 audio plugin interface".
+-      # https://github.com/audacity/audacity/discussions/2142.
+-      gpl3
+-      # Documentation.
+-      cc-by-30
+-    ];
+-    maintainers = with maintainers; [ veprbl wegank ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/by-name/au/audacity/package.nix b/pkgs/by-name/au/audacity/package.nix
+new file mode 100644
+index 000000000000..629bad6526a1
+--- /dev/null
++++ b/pkgs/by-name/au/audacity/package.nix
+@@ -0,0 +1,207 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, cmake
++, makeWrapper
++, wrapGAppsHook3
++, pkg-config
++, python3
++, gettext
++, file
++, libvorbis
++, libmad
++, libjack2
++, lv2
++, lilv
++, mpg123
++, opusfile
++, rapidjson
++, serd
++, sord
++, sqlite
++, sratom
++, suil
++, libsndfile
++, soxr
++, flac
++, lame
++, twolame
++, expat
++, libid3tag
++, libopus
++, libuuid
++, ffmpeg
++, soundtouch
++, pcre
++, portaudio # given up fighting their portaudio.patch?
++, portmidi
++, linuxHeaders
++, alsa-lib
++, at-spi2-core
++, dbus
++, libepoxy
++, libXdmcp
++, libXtst
++, libpthreadstubs
++, libsbsms_2_3_0
++, libselinux
++, libsepol
++, libxkbcommon
++, util-linux
++, wavpack
++, wxGTK32
++, gtk3
++, libpng
++, libjpeg
++, darwin
++}:
++
++# TODO
++# 1. detach sbsms
++
++stdenv.mkDerivation rec {
++  pname = "audacity";
++  version = "3.6.4";
++
++  src = fetchFromGitHub {
++    owner = "audacity";
++    repo = "audacity";
++    rev = "Audacity-${version}";
++    hash = "sha256-72k79UFxhk8JUCnMzbU9lZ0Ua3Ui41EkhPGSnGkf9mE=";
++  };
++
++  postPatch = ''
++    mkdir src/private
++    substituteInPlace scripts/build/macOS/fix_bundle.py \
++      --replace "path.startswith('/usr/lib/')" "path.startswith('${builtins.storeDir}')"
++  '' + lib.optionalString stdenv.hostPlatform.isLinux ''
++    substituteInPlace libraries/lib-files/FileNames.cpp \
++      --replace /usr/include/linux/magic.h ${linuxHeaders}/include/linux/magic.h
++  '' + lib.optionalString (stdenv.hostPlatform.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "11.0") ''
++    sed -z -i "s/NSAppearanceName.*systemAppearance//" src/AudacityApp.mm
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    gettext
++    pkg-config
++    python3
++    makeWrapper
++    wrapGAppsHook3
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
++    linuxHeaders
++  ];
++
++  buildInputs = [
++    expat
++    ffmpeg
++    file
++    flac
++    gtk3
++    lame
++    libid3tag
++    libjack2
++    libmad
++    libopus
++    libsbsms_2_3_0
++    libsndfile
++    libvorbis
++    lilv
++    lv2
++    mpg123
++    opusfile
++    pcre
++    portmidi
++    rapidjson
++    serd
++    sord
++    soundtouch
++    soxr
++    sqlite
++    sratom
++    suil
++    twolame
++    portaudio
++    wavpack
++    wxGTK32
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
++    alsa-lib # for portaudio
++    at-spi2-core
++    dbus
++    libepoxy
++    libXdmcp
++    libXtst
++    libpthreadstubs
++    libxkbcommon
++    libselinux
++    libsepol
++    libuuid
++    util-linux
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.apple_sdk.frameworks.AppKit
++    darwin.apple_sdk.frameworks.CoreAudioKit # for portaudio
++    libpng
++    libjpeg
++  ];
++
++  cmakeFlags = [
++    "-DAUDACITY_BUILD_LEVEL=2"
++    "-DAUDACITY_REV_LONG=nixpkgs"
++    "-DAUDACITY_REV_TIME=nixpkgs"
++    "-DDISABLE_DYNAMIC_LOADING_FFMPEG=ON"
++    "-Daudacity_conan_enabled=Off"
++    "-Daudacity_use_ffmpeg=loaded"
++    "-Daudacity_has_vst3=Off"
++    "-Daudacity_has_crashreports=Off"
++
++    # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
++    "-DCMAKE_SKIP_BUILD_RPATH=ON"
++
++    # Fix duplicate store paths
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++  ];
++
++  # [ 57%] Generating LightThemeAsCeeCode.h...
++  # ../../utils/image-compiler: error while loading shared libraries:
++  # lib-theme.so: cannot open shared object file: No such file or directory
++  preBuild = ''
++    export LD_LIBRARY_PATH=$PWD/Release/lib/audacity
++  '';
++
++  doCheck = false; # Test fails
++
++  dontWrapGApps = true;
++
++  # Replace audacity's wrapper, to:
++  # - put it in the right place, it shouldn't be in "$out/audacity"
++  # - Add the ffmpeg dynamic dependency
++  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    wrapProgram "$out/bin/audacity" \
++      "''${gappsWrapperArgs[@]}" \
++      --prefix LD_LIBRARY_PATH : "$out/lib/audacity":${lib.makeLibraryPath [ ffmpeg ]} \
++      --suffix AUDACITY_MODULES_PATH : "$out/lib/audacity/modules" \
++      --suffix AUDACITY_PATH : "$out/share/audacity"
++  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p $out/{Applications,bin}
++    mv $out/Audacity.app $out/Applications/
++    makeWrapper $out/Applications/Audacity.app/Contents/MacOS/Audacity $out/bin/audacity
++  '';
++
++  meta = with lib; {
++    description = "Sound editor with graphical UI";
++    mainProgram = "audacity";
++    homepage = "https://www.audacityteam.org";
++    changelog = "https://github.com/audacity/audacity/releases";
++    license = with licenses; [
++      gpl2Plus
++      # Must be GPL3 when building with "technologies that require it,
++      # such as the VST3 audio plugin interface".
++      # https://github.com/audacity/audacity/discussions/2142.
++      gpl3
++      # Documentation.
++      cc-by-30
++    ];
++    maintainers = with maintainers; [ veprbl wegank ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d60050bd692d..fb4244945335 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28122,10 +28122,6 @@ with pkgs;
+     audacious = audacious.override { audacious-plugins = null; };
+   };
+ 
+-  audacity = callPackage ../applications/audio/audacity {
+-    inherit (darwin.apple_sdk.frameworks) AppKit CoreAudioKit;
+-  };
+-
+   audio-recorder = callPackage ../applications/audio/audio-recorder { };
+ 
+   auto-multiple-choice = callPackage ../applications/misc/auto-multiple-choice { };

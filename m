@@ -1,47 +1,78 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abiword: switch to a live source
-Date: Thu, 17 Oct 2024 19:17:40 +0000
-Message-ID: <349347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abiword: use a live src
+Date: Thu, 17 Oct 2024 19:17:41 +0000
+Message-ID: <349347.patch.b7bf99ac5030@nixpkgs.nixlore.dev>
+In-Reply-To: <349347@nixpkgs.nixlore.dev>
+References: <349347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349347/commits/b7bf99ac5030fe6bd6c33bf5a4616bbafc4f6b12
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch over to the source hosted on gnomes GitLab, which seems to be the most a live source.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/abiword/default.nix | 25 ++++++++++++++++----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349347
-base-commit: cff2da87665aa31b67161f31d4b9f49664b85c59
+diff --git a/pkgs/applications/office/abiword/default.nix b/pkgs/applications/office/abiword/default.nix
+index d03b60da6e73..87918b9e854f 100644
+--- a/pkgs/applications/office/abiword/default.nix
++++ b/pkgs/applications/office/abiword/default.nix
+@@ -1,7 +1,9 @@
+ { lib
+ , stdenv
+-, fetchurl
++, fetchFromGitLab
+ , fetchpatch
++, autoreconfHook269
++, autoconf-archive
+ , pkg-config
+ , gtk3
+ , fribidi
+@@ -24,9 +26,12 @@ stdenv.mkDerivation rec {
+   pname = "abiword";
+   version = "3.0.5";
+ 
+-  src = fetchurl {
+-    url = "https://www.abisource.com/downloads/abiword/${version}/source/${pname}-${version}.tar.gz";
+-    hash = "sha256-ElckfplwUI1tFFbT4zDNGQnEtCsl4PChvDJSbW86IbQ=";
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "World";
++    repo = "AbiWord";
++    rev = "refs/tags/release-${version}";
++    hash = "sha256-Z55qPm4MYwbG8bvXpX2TH8bxQaJjvb3Em1ymM1XwGqo=";
+   };
+ 
+   patches = [
+@@ -38,6 +43,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [
++    autoreconfHook269
++    autoconf-archive
+     pkg-config
+     wrapGAppsHook3
+     perl
+@@ -62,10 +69,18 @@ stdenv.mkDerivation rec {
+   strictDeps = true;
+   enableParallelBuilding = true;
+ 
++  postPatch = ''
++    patchShebangs ./tools/cdump/xp/cdump.pl ./po/ui-backport.pl
++  '';
++
++  preAutoreconf = ''
++    ./autogen-common.sh
++  '';
++
+   meta = with lib; {
+     description = "Word processing program, similar to Microsoft Word";
+     mainProgram = "abiword";
+-    homepage = "https://www.abisource.com/";
++    homepage = "https://gitlab.gnome.org/World/AbiWord/";
+     license = licenses.gpl3;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ pSub ylwghst sna ];

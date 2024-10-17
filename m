@@ -1,70 +1,71 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/27] haskellPackages.hlint_3_2_8: remove at 3.2.8
-Date: Thu, 17 Oct 2024 13:07:25 +0000
-Message-ID: <349279.patch.df4385bac355@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/27] haskellPackages.mmorph_1_1_3: remove at 1.1.3
+Date: Thu, 17 Oct 2024 13:07:26 +0000
+Message-ID: <349279.patch.70ff16bfc31f@nixpkgs.nixlore.dev>
 In-Reply-To: <349279@nixpkgs.nixlore.dev>
 References: <349279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349279/commits/df4385bac355b448f32fdb4a558b9acee9fa14c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349279/commits/70ff16bfc31fe84a09425ef0a3c43995b943748d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration-hackage2nix/main.yaml       |  1 -
- .../haskell-modules/hackage-packages.nix      | 28 -------------------
- 2 files changed, 29 deletions(-)
+ .../haskell-modules/configuration-ghc-8.6.x.nix   |  2 --
+ .../configuration-hackage2nix/main.yaml           |  1 -
+ .../haskell-modules/hackage-packages.nix          | 15 ---------------
+ 3 files changed, 18 deletions(-)
 
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+index 4272012f27a3..cadef334c5ed 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+@@ -99,8 +99,6 @@ self: super: {
+   # vector 0.12.2 indroduced doctest checks that don’t work on older compilers
+   vector = dontCheck super.vector;
+ 
+-  mmorph = super.mmorph_1_1_3;
+-
+   # https://github.com/haskellari/time-compat/issues/23
+   time-compat = dontCheck super.time-compat;
+ 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index deb6cfb5d5c1..199a02f02bff 100644
+index 199a02f02bff..3924c3b20799 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -67,7 +67,6 @@ extra-packages:
-   - happy == 1.19.12                    # for ghcjs
-   - hashable == 1.4.7.0                 # allows GHC 9.10
-   - ansi-wl-pprint >= 0.6 && < 0.7      # 2024-03-23: required for ghcjs
--  - hlint == 3.2.8                      # 2022-09-21: needed for hls on ghc 8.8
-   - hlint == 3.4.1                      # 2022-09-21: needed for hls with ghc-lib-parser 9.2
-   - hnix-store-core < 0.7               # 2023-12-11: required by hnix-store-remote 0.6
-   - hpack == 0.36.0                     # 2024-07-27: required for stack-2.15.7 to match upstream stack release
+@@ -85,7 +85,6 @@ extra-packages:
+   - lsp-types == 2.0.2.0                # 2024-02-28: need for dhall-lsp-server unstable
+   - lsp < 2.5                           # 2024-07-08: need for koka
+   - lsp-types < 2.2                     # 2024-07-08: need for koka
+-  - mmorph == 1.1.3                     # Newest working version of mmorph on ghc 8.6.5. needed for hls
+   - network == 2.6.3.1                  # required by pkgs/games/hedgewars/default.nix, 2020-11-15
+   - optparse-applicative < 0.16         # needed for niv-0.2.19
+   - fourmolu == 0.14.0.0                # 2023-11-13: for ghc-lib-parser 9.6 compat
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index f469af7501c9..349cc82e05a1 100644
+index 349cc82e05a1..8c1f99f08afd 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -153899,34 +153899,6 @@ self: {
-        license = lib.licenses.mit;
-      }) {inherit (pkgs) libsass;};
+@@ -208454,21 +208454,6 @@ self: {
+        maintainers = [ lib.maintainers.mpscholten ];
+      }) {};
  
--  "hlint_3_2_8" = callPackage
--    ({ mkDerivation, aeson, ansi-terminal, base, bytestring, cmdargs
--     , containers, cpphs, data-default, directory, extra, file-embed
--     , filepath, filepattern, ghc-lib-parser, ghc-lib-parser-ex
--     , hscolour, process, refact, text, transformers, uniplate
--     , unordered-containers, utf8-string, vector, yaml
--     }:
+-  "mmorph_1_1_3" = callPackage
+-    ({ mkDerivation, base, mtl, transformers, transformers-compat }:
 -     mkDerivation {
--       pname = "hlint";
--       version = "3.2.8";
--       sha256 = "14nvq71kn1lhqx02r69f949p33rhxi466fwmxj9g0wd5191jawrs";
--       isLibrary = true;
--       isExecutable = true;
--       enableSeparateDataOutput = true;
+-       pname = "mmorph";
+-       version = "1.1.3";
+-       sha256 = "0rfsy9n9mlinpmqi2s17fhc67fzma2ig5fbmh6m5m830canzf8vr";
 -       libraryHaskellDepends = [
--         aeson ansi-terminal base bytestring cmdargs containers cpphs
--         data-default directory extra file-embed filepath filepattern
--         ghc-lib-parser ghc-lib-parser-ex hscolour process refact text
--         transformers uniplate unordered-containers utf8-string vector yaml
+-         base mtl transformers transformers-compat
 -       ];
--       executableHaskellDepends = [ base ];
--       description = "Source code suggestions";
+-       description = "Monad morphisms";
 -       license = lib.licenses.bsd3;
 -       hydraPlatforms = lib.platforms.none;
--       mainProgram = "hlint";
--       maintainers = [ lib.maintainers.maralorn ];
+-       maintainers = [ lib.maintainers.Gabriella439 ];
 -     }) {};
 -
-   "hlint_3_4_1" = callPackage
-     ({ mkDerivation, aeson, ansi-terminal, base, bytestring, cmdargs
-      , containers, cpphs, data-default, deriving-aeson, directory, extra
+   "mmorph" = callPackage
+     ({ mkDerivation, base, mtl, transformers, transformers-compat }:
+      mkDerivation {

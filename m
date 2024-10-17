@@ -1,101 +1,36 @@
 From: "lukts30" <llukas21307@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] libguestfs: build appliance daemon (guestfsd)
-Date: Thu, 17 Oct 2024 18:29:00 +0000
-Message-ID: <349339.patch.3eb0e27d7a25@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] libguestfs-appliance: 1.46.0 -> 1.54.0
+Date: Thu, 17 Oct 2024 18:29:01 +0000
+Message-ID: <349339.patch.f07863da2cd0@nixpkgs.nixlore.dev>
 In-Reply-To: <349339@nixpkgs.nixlore.dev>
 References: <349339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349339/commits/3eb0e27d7a250be860af775042e15cd8b38e576d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349339/commits/f07863da2cd0341a3b707437e7c8a3838f59541a
 X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libguestfs/package.nix | 27 +++++++++++++++++++++++---
- 1 file changed, 24 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libguestfs-appliance/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libguestfs/package.nix b/pkgs/by-name/li/libguestfs/package.nix
-index 33ed25d6d52f..ae369c1d314a 100644
---- a/pkgs/by-name/li/libguestfs/package.nix
-+++ b/pkgs/by-name/li/libguestfs/package.nix
-@@ -5,6 +5,7 @@
-   pkg-config,
-   autoreconfHook,
-   makeWrapper,
-+  removeReferencesTo,
-   libxcrypt,
-   ncurses,
-   cpio,
-@@ -20,7 +21,7 @@
-   libcap,
-   libcap_ng,
-   libconfig,
--  systemd,
-+  systemdLibs,
-   fuse,
-   yajl,
-   libvirt,
-@@ -61,6 +62,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs =
-     [
-       autoreconfHook
-+      removeReferencesTo
-       bison
-       cdrkit
-       cpio
-@@ -94,7 +96,7 @@ stdenv.mkDerivation rec {
-       libcap
-       libcap_ng
-       libconfig
--      systemd
-+      systemdLibs
-       fuse
-       yajl
-       libvirt
-@@ -114,6 +116,10 @@ stdenv.mkDerivation rec {
-       gettext-stub
-       ounit
-     ])
-+    ++ [
-+      ocamlPackages'.augeas
-+      (hivex.override { ocamlPackages = ocamlPackages'; })
-+    ]
-     ++ lib.optional javaSupport jdk;
+diff --git a/pkgs/by-name/li/libguestfs-appliance/package.nix b/pkgs/by-name/li/libguestfs-appliance/package.nix
+index 2de991519e0a..9282997335d3 100644
+--- a/pkgs/by-name/li/libguestfs-appliance/package.nix
++++ b/pkgs/by-name/li/libguestfs-appliance/package.nix
+@@ -6,11 +6,11 @@
  
-   prePatch = ''
-@@ -129,9 +135,14 @@ stdenv.mkDerivation rec {
-     patchShebangs .
-   '';
-   configureFlags = [
-+    "--enable-daemon"
-+    "--enable-install-daemon"
-     "--disable-appliance"
--    "--disable-daemon"
-     "--with-distro=NixOS"
-+    "--disable-perl" # build broken since 1.53.x
-+    "--with-readline"
-+    "CPPFLAGS=-I${lib.getDev libxml2}/include/libxml2"
-+    "INSTALL_OCAMLLIB=${placeholder "out"}/lib/ocaml"
-     "--with-guestfs-path=${placeholder "out"}/lib/guestfs"
-   ] ++ lib.optionals (!javaSupport) [ "--without-java" ];
-   patches = [ ./libguestfs-syms.patch ];
-@@ -141,7 +152,17 @@ stdenv.mkDerivation rec {
-   installFlags = [ "REALLY_INSTALL=yes" ];
-   enableParallelBuilding = true;
+ stdenvNoCC.mkDerivation rec {
+   pname = "libguestfs-appliance";
+-  version = "1.46.0";
++  version = "1.54.0";
  
-+  outputs = [
-+    "out"
-+    "guestfsd"
-+  ];
-+
-   postInstall = ''
-+    # move guestfsd (the component running in the appliance) to a separate output
-+    mkdir -p $guestfsd/bin
-+    mv $out/sbin/guestfsd $guestfsd/bin/guestfsd
-+    remove-references-to -t $out $guestfsd/bin/guestfsd
-+
-     mv "$out/lib/ocaml/guestfs" "$OCAMLFIND_DESTDIR/guestfs"
-     for bin in $out/bin/*; do
-       wrapProgram "$bin" \
+   src = fetchurl {
+     url = "http://download.libguestfs.org/binaries/appliance/appliance-${version}.tar.xz";
+-    hash = "sha256-p1UN5wv3y+V5dFMG5yM3bVf1vaoDzQnVv9apfwC4gNg=";
++    hash = "sha256-D7f4Cnjx+OmLfqQWmauyXZiSjayG9TCmxftj0iOPFso=";
+   };
+ 
+   installPhase = ''

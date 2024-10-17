@@ -1,33 +1,74 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] linux_5_10: 5.10.226 -> 5.10.227
-Date: Thu, 17 Oct 2024 14:17:07 +0000
-Message-ID: <349289.patch.2a1497e916a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] linux-firmware: 20240909 -> 20241017
+Date: Thu, 17 Oct 2024 14:17:08 +0000
+Message-ID: <349289.patch.beb7aeeca178@nixpkgs.nixlore.dev>
 In-Reply-To: <349289@nixpkgs.nixlore.dev>
 References: <349289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349289/commits/2a1497e916a4feae70ae495f22bac3c32408c9dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349289/commits/beb7aeeca17873a52b00252ec07d89da7423f4e7
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../linux/firmware/linux-firmware/default.nix | 31 ++++++++++++++++---
+ 1 file changed, 26 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 0f0795c27211..e4f61b03c104 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -12,8 +12,8 @@
-         "hash": "sha256:0yp1705rjadv2v7hw2yq9n3bxgqzmlyam2bnp49p10jnfkavpgng"
-     },
-     "5.10": {
--        "version": "5.10.226",
--        "hash": "sha256:19hwwl5sbya65mch7fwmji2cli9b8796zjqbmkybjrarg1j9m8gn"
-+        "version": "5.10.227",
-+        "hash": "sha256:1hknbfxq59731zmxgig7b69lfdmgh5jdg391hapvmlrh07hrvq2j"
-     },
-     "5.4": {
-         "version": "5.4.284",
+diff --git a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
+index ce75a4e30495..a3fa3f511b19 100644
+--- a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
++++ b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
+@@ -1,25 +1,46 @@
+ { stdenvNoCC
+ , fetchzip
++, findutils
+ , lib
++, python3
+ , rdfind
+ , which
++, writeShellScriptBin
+ }:
+-
+-stdenvNoCC.mkDerivation rec {
++let
++  # check-whence.py attempts to call `git ls-files`, but we don't have a .git,
++  # because we've just downloaded a snapshot. We do, however, know that we're
++  # in a perfectly pristine tree, so we can fake just enough of git to run it.
++  gitStub = writeShellScriptBin "git" ''
++    if [ "$1" == "ls-files" ]; then
++      ${lib.getExe findutils} -type f -printf "%P\n"
++    else
++      echo "Git stub called with unexpected arguments $@" >&2
++      exit 1
++    fi
++  '';
++in stdenvNoCC.mkDerivation rec {
+   pname = "linux-firmware";
+-  version = "20240909";
++  version = "20241017";
+ 
+   src = fetchzip {
+     url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/snapshot/linux-firmware-${version}.tar.gz";
+-    hash = "sha256-3nwo4lGTV5PlsxZXa5D/7upaB+5XfXFZHbgEO5jnRrw=";
++    hash = "sha256-q4StJdoLCHQThFTzhxETDYlQP/ywmb3vwCr13xtrQzc=";
+   };
+ 
++  postUnpack = ''
++    patchShebangs .
++  '';
++
+   nativeBuildInputs = [
++    gitStub
++    python3
+     rdfind
+     which
+   ];
+ 
+-  installFlags = [ "DESTDIR=$(out)" ];
++  installTargets = [ "install" "dedup" ];
++  makeFlags = [ "DESTDIR=$(out)" ];
+ 
+   # Firmware blobs do not need fixing and should not be modified
+   dontFixup = true;

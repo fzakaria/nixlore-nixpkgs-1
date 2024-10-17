@@ -1,15 +1,15 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpt4all: GPU not detected
-Date: Thu, 03 Oct 2024 15:12:45 +0000
-Message-ID: <298997.c2391678986@nixpkgs.nixlore.dev>
-In-Reply-To: <298997@nixpkgs.nixlore.dev>
-References: <298997@nixpkgs.nixlore.dev>
+Subject: Re: `vscodium` package in 23.11 channel is no longer updating to recent major versions
+Date: Thu, 17 Oct 2024 16:33:15 +0000
+Message-ID: <299004.c2420005835@nixpkgs.nixlore.dev>
+In-Reply-To: <299004@nixpkgs.nixlore.dev>
+References: <299004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298997#issuecomment-2391678986
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299004#issuecomment-2420005835
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak I opened #346185 which should (maybe) solve the problem.
+In 24.05 the latest versions are usually backported.

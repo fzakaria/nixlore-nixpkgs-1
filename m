@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.pytensor
-Date: Wed, 16 Oct 2024 12:13:00 +0000
-Message-ID: <327140.c2416645316@nixpkgs.nixlore.dev>
-In-Reply-To: <327140@nixpkgs.nixlore.dev>
-References: <327140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] nixos/systemd-networkd: add PREF64 related options
+Date: Thu, 17 Oct 2024 19:35:10 +0000
+Message-ID: <327190.closed.1729193710@nixpkgs.nixlore.dev>
+In-Reply-To: <327190@nixpkgs.nixlore.dev>
+References: <327190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327140#issuecomment-2416645316
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327190
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error message `error: tensorflow-2.13.0 not supported for interpreter python3.12` suggest that you should instead use e.g. `python310Packages.pytensor`, at least until tensorflow is updated for Python 3.12.
+Closed without merging.

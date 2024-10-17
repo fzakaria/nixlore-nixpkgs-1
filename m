@@ -1,49 +1,47 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Revert "openexr_3: 3.2.4 -> 3.3.0"
-Date: Thu, 17 Oct 2024 06:54:23 +0000
-Message-ID: <349220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "openexr_3: 3.2.4 -> 3.3.0"
+Date: Thu, 17 Oct 2024 06:54:24 +0000
+Message-ID: <349220.patch.e7ea92f2c0d2@nixpkgs.nixlore.dev>
+In-Reply-To: <349220@nixpkgs.nixlore.dev>
+References: <349220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349220/commits/e7ea92f2c0d2dc6b7f6c63fc33b62749f6e7c2a9
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit https://github.com/NixOS/nixpkgs/commit/6f7657be4c73074053d7ba31cd1b05e076190ef9.
+This reverts commit 6f7657be4c73074053d7ba31cd1b05e076190ef9.
 
-Causes a libjxl test to fail.  Bisected to https://github.com/AcademySoftwareFoundation/openexr/commit/e4e6cf2eb64900c8f25414fc4b682b1b9eb370d7, which doesn't look like an intentional behavior change, so let's revert this until that's figured out.  I've [reported](https://github.com/libjxl/libjxl/issues/3901) it to libjxl, and will report it to openexr once they confirm it's not a problem on their end.
+Causes a libjxl test to fail.  Bisected to openexr commit
+e4e6cf2 ("Initial conversion of input file to use core"), which
+doesn't look like an intentional behavior change, so let's revert this
+until that's figured out.  I've reported it to libjxl, and will report
+it to openexr once they confirm it's not a problem on their end.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Link: https://github.com/libjxl/libjxl/issues/3901
 ---
+ pkgs/development/libraries/openexr/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349220
-base-commit: 47f2d87e32d2f5ae8475109ca31b76ed04a0b373
+diff --git a/pkgs/development/libraries/openexr/3.nix b/pkgs/development/libraries/openexr/3.nix
+index 44a50ba52c7c..56562f771698 100644
+--- a/pkgs/development/libraries/openexr/3.nix
++++ b/pkgs/development/libraries/openexr/3.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "openexr";
+-  version = "3.3.0";
++  version = "3.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "AcademySoftwareFoundation";
+     repo = "openexr";
+     rev = "v${version}";
+-    hash = "sha256-/B0IMbPnixLR10KrE2n9n2Ny/pLIsG6DpBJn8Ax79oE=";
++    hash = "sha256-mVUxxYe6teiJ18PQ9703/kjBpJ9+a7vcDme+NwtQQQM=";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "doc" ];

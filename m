@@ -1,15 +1,17 @@
-From: "fndov" <fndov@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixedit: init at 1.0.0
-Date: Thu, 17 Oct 2024 00:34:21 +0000
-Message-ID: <349169.c2418247305@nixpkgs.nixlore.dev>
-In-Reply-To: <349169@nixpkgs.nixlore.dev>
-References: <349169@nixpkgs.nixlore.dev>
+Subject: Re: Unable to open link in plex-desktop
+Date: Thu, 17 Oct 2024 00:37:03 +0000
+Message-ID: <349158.c2418249822@nixpkgs.nixlore.dev>
+In-Reply-To: <349158@nixpkgs.nixlore.dev>
+References: <349158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349169#issuecomment-2418247305
-X-GitHub-Login: fndov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349158#issuecomment-2418249822
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been requested to keep the PR at only one commit. I can implement any change but I want to how drupol suggests I proceed.
+There have been a few issues that look similar to this. Could you let me know if the solutions in #342824 or #341968 solve this? Adding `xdg.portal.xdgOpenUsePortal` has usually helped with links not working.
+
+The error message looks a little different though so these may not help here.

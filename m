@@ -1,28 +1,45 @@
-From: "lukts30" <lukts30@users.noreply.github.com>
+From: "tuncbkose" <tuncbkose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] libguestfs: move to by-name, 1.50.1 -> 1.54.0
-Date: Thu, 17 Oct 2024 19:13:13 +0000
-Message-ID: <349339.rc1805294779@nixpkgs.nixlore.dev>
-In-Reply-To: <349339.rc1805264026@nixpkgs.nixlore.dev>
-References: <349339@nixpkgs.nixlore.dev> <349339.rc1805264026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tdf: 0-unstable-2024-05-29 -> 0-unstable-2024-10-09
+Date: Thu, 17 Oct 2024 19:13:58 +0000
+Message-ID: <349345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349339#discussion_r1805294779
-X-GitHub-Login: lukts30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349345
+X-GitHub-Login: tuncbkose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libguestfs-with-appliance/package.nix b/pkgs/by-name/li/libguestfs-with-appliance/package.nix
-> @@ -1,3 +1,12 @@
-> [...]
-> +  libguestfs,
-> +  libguestfs-appliance,
-> +}:
->  
-> -libguestfs.override { appliance = libguestfs-appliance; }
-> +# https://github.com/NixOS/nixpkgs/issues/280881
-> +lib.warnIf (builtins.compareVersions libguestfs.version libguestfs-appliance.version > 0)
-> +  "libguestfs and libguestfs-appliance versions are out of sync, runtime errors may occur!"
+## Things done
 
-This is just my attempt to prevent the same error creeping in again.
-I also asked upstream for a clarification https://github.com/libguestfs/libguestfs/issues/156#issuecomment-2420335042.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349345
+base-commit: 8a885ee383f56ed20f44ffc65a2c5d7c42f562b9

@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.swisshydrodata: 0.1.0 -> 0.2.1
-Date: Thu, 17 Oct 2024 22:37:43 +0000
-Message-ID: <349413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.swisshydrodata: 0.1.0 -> 0.2.1
+Date: Thu, 17 Oct 2024 22:37:44 +0000
+Message-ID: <349413.patch.0d9ec5106270@nixpkgs.nixlore.dev>
+In-Reply-To: <349413@nixpkgs.nixlore.dev>
+References: <349413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349413/commits/0d9ec5106270e3596f6fd93fa87d4d42c1598f42
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,58 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Bouni/swisshydrodata/compare/refs/tags/0.1.0...0.2.1
 
 Changelog: https://github.com/Bouni/swisshydrodata/releases/tag/0.2.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/swisshydrodata/default.nix | 23 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349413
-base-commit: ca1c3b1e9f7e0269a00c0ddad30f7d393c186249
+diff --git a/pkgs/development/python-modules/swisshydrodata/default.nix b/pkgs/development/python-modules/swisshydrodata/default.nix
+index 24048a199746..c1c9bb698d47 100644
+--- a/pkgs/development/python-modules/swisshydrodata/default.nix
++++ b/pkgs/development/python-modules/swisshydrodata/default.nix
+@@ -3,23 +3,29 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
+-  requests,
++  pythonOlder,
+   requests-mock,
++  requests,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "swisshydrodata";
+-  version = "0.1.0";
+-  format = "setuptools";
++  version = "0.2.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.12";
+ 
+   src = fetchFromGitHub {
+     owner = "Bouni";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "1rdgfc6zg5j3fvrpbqs9vc3n5m66r5yljawyl7nmrqd5lwq1lqak";
++    repo = "swisshydrodata";
++    rev = "refs/tags/${version}";
++    hash = "sha256-RcVwo61HZ02JEOHsSY/W8j2OTBN25oR2JunLZ5i6yVI=";
+   };
+ 
+-  propagatedBuildInputs = [ requests ];
++  build-system = [ setuptools ];
++
++  dependencies = [ requests ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+@@ -31,7 +37,8 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python client to get data from the Swiss federal Office for Environment FEON";
+     homepage = "https://github.com/bouni/swisshydrodata";
+-    license = with licenses; [ mit ];
++    changelog = "https://github.com/Bouni/swisshydrodata/releases/tag/${version}";
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

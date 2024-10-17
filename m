@@ -1,27 +1,15 @@
 From: "Balssh" <Balssh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins.blink-cmp: init at 0.3.1
-Date: Thu, 17 Oct 2024 19:11:13 +0000
-Message-ID: <348105.rc1805292661@nixpkgs.nixlore.dev>
-In-Reply-To: <348105.rc1804542682@nixpkgs.nixlore.dev>
-References: <348105@nixpkgs.nixlore.dev> <348105.rc1804542682@nixpkgs.nixlore.dev>
+Date: Thu, 17 Oct 2024 19:42:53 +0000
+Message-ID: <348105.c2420387260@nixpkgs.nixlore.dev>
+In-Reply-To: <348105@nixpkgs.nixlore.dev>
+References: <348105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348105#discussion_r1805292661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348105#issuecomment-2420387260
 X-GitHub-Login: Balssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/blink-cmp/default.nix b/pkgs/applications/editors/vim/plugins/blink-cmp/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  pname = "blink-cmp";
-> +  inherit version src;
-> +  preInstall = ''
-> +    mkdir -p target/release
-> +    ln -s ${blink-fuzzy-lib}/lib/libblink_cmp_fuzzy.${libExt} target/release/libblink_cmp_fuzzy.${libExt}
-> +  '';
-> +  meta = {
-> +    description = "Performant, batteries-included completion plugin for Neovim ";
-
-Fixed
+Ok, applied all your suggestions, everything should be ready now.

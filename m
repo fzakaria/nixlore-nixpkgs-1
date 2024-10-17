@@ -1,15 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: fix byte index bounds checking
-Date: Thu, 17 Oct 2024 08:42:13 +0000
-Message-ID: <349230.c2418925929@nixpkgs.nixlore.dev>
-In-Reply-To: <349230@nixpkgs.nixlore.dev>
-References: <349230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.triton*: 3.0.0 -> 3.1.0
+Date: Thu, 17 Oct 2024 08:43:06 +0000
+Message-ID: <349159.c2418927850@nixpkgs.nixlore.dev>
+In-Reply-To: <349159@nixpkgs.nixlore.dev>
+References: <349159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349230#issuecomment-2418925929
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349159#issuecomment-2418927850
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should I close this, then? This is a regression with neovim `0.10.2`.
+> GPU: 1x H100
+
+Maybe we should consider marking tests with a grading of "system features", e.g. based on vram size (e.g. `"cuda-80gb"`). We're not doing that yet because there would be many orthogonal dimensions, like cuda capabilities. An alternative is to hard-code GPU names for derivations where it matters

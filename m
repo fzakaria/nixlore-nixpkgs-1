@@ -2,14 +2,14 @@ From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos-rebuild: unknown option `-I'
 Date: Thu, 17 Oct 2024 08:36:02 +0000
-Message-ID: <349182.c2418913055@nixpkgs.nixlore.dev>
+Message-ID: <349182.closed.1729154162@nixpkgs.nixlore.dev>
 In-Reply-To: <349182@nixpkgs.nixlore.dev>
 References: <349182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349182#issuecomment-2418913055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349182
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by https://github.com/NixOS/nixpkgs/pull/348886
+Closed.

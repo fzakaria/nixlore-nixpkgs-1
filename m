@@ -1,18 +1,30 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zziplib: 0.13.74 -> 0.13.78
-Date: Thu, 17 Oct 2024 12:34:36 +0000
-Message-ID: <348977.c2419422192@nixpkgs.nixlore.dev>
-In-Reply-To: <348977@nixpkgs.nixlore.dev>
-References: <348977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.aiostreammagic: 2.5.0 -> 2.6.0
+Date: Thu, 17 Oct 2024 12:42:06 +0000
+Message-ID: <348974.c2419441987@nixpkgs.nixlore.dev>
+In-Reply-To: <348974@nixpkgs.nixlore.dev>
+References: <348974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348977#issuecomment-2419422192
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348974#issuecomment-2419441987
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres merge failed:
-```
-403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 348974`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.cambridge_audio
+- python311Packages.aiostreammagic
+- python311Packages.aiostreammagic.dist
+- python312Packages.aiostreammagic
+- python312Packages.aiostreammagic.dist

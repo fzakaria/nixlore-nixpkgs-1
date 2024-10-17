@@ -1,27 +1,55 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: init
+Subject: [PATCH 1/3] plasma-panel-colorizer: 0.5.2 -> 1.0.0
 Date: Thu, 17 Oct 2024 21:34:15 +0000
-Message-ID: <349360.rc1805464614@nixpkgs.nixlore.dev>
-In-Reply-To: <349360.rc1805431627@nixpkgs.nixlore.dev>
-References: <349360@nixpkgs.nixlore.dev> <349360.rc1805431627@nixpkgs.nixlore.dev>
+Message-ID: <349385.patch.a7c13860366d@nixpkgs.nixlore.dev>
+In-Reply-To: <349385@nixpkgs.nixlore.dev>
+References: <349385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#discussion_r1805464614
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349385/commits/a7c13860366df9ba74067a1535837d5245591b9b
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/mk-cargo-vendor-deps-script.py b/pkgs/build-support/rust/mk-cargo-vendor-deps-script.py
-> @@ -0,0 +1,223 @@
-> [...]
-> +
-> +            dir_name = f"{pkg["name"]}-{pkg["version"]}"
-> +            crate_out_dir = os.path.join(out_dir, dir_name)
-> +            shutil.copytree(crate_tree, crate_out_dir)
-> +            os.chmod(crate_out_dir, 0o755)
-> +
-> +            with open(os.path.join(crate_out_dir, ".cargo-checksum.json"), "w") as f:
-> +                f.write('{"files":{},"package":null}')
+---
+ pkgs/by-name/pl/plasma-panel-colorizer/package.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-This function was accidentally left behind
+diff --git a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
+index 2ee82abcf42a..230225e367b6 100644
+--- a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
++++ b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
+@@ -8,21 +8,30 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "plasma-panel-colorizer";
+-  version = "0.5.2";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "luisbocanegra";
+     repo = "plasma-panel-colorizer";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-+JweNB+zjbXh6Htyvu2vgogAr5Fl5wDPCpm6GV18NJ0=";
++    hash = "sha256-O+qIsYF0E+9LeiDcOUh8pZVY1rVoMlniju6yLact2Bc=";
+   };
+ 
+   nativeBuildInputs = [
+     cmake
+     kdePackages.extra-cmake-modules
++  ];
++
++  buildInputs = [
+     kdePackages.plasma-desktop
+   ];
+ 
++  cmakeFlags = [
++    (lib.cmakeBool "INSTALL_PLASMOID" true)
++    (lib.cmakeBool "BUILD_PLUGIN" true)
++    (lib.cmakeFeature "Qt6_DIR" "${kdePackages.qtbase}/lib/cmake/Qt6")
++  ];
++
+   dontWrapQtApps = true;
+ 
+   meta = {

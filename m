@@ -1,30 +1,17 @@
-From: "arevilla8" <arevilla8@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: PACKAGENAME
-Date: Thu, 17 Oct 2024 10:28:16 +0000
-Message-ID: <349252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylelint-lsp: fix script launch issue on macOS
+Date: Thu, 17 Oct 2024 10:29:51 +0000
+Message-ID: <349120.r2374811618@nixpkgs.nixlore.dev>
+In-Reply-To: <349120@nixpkgs.nixlore.dev>
+References: <349120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349252
-X-GitHub-Login: arevilla8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349120#pullrequestreview-2374811618
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-**Metadata**
-
-* homepage URL:
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/349252
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

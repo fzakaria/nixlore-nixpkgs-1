@@ -1,19 +1,67 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim: make the derivation more composable
-Date: Thu, 17 Oct 2024 11:53:39 +0000
-Message-ID: <344541.c2419320256@nixpkgs.nixlore.dev>
-In-Reply-To: <344541@nixpkgs.nixlore.dev>
-References: <344541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types: attrsWith named placeholder
+Date: Thu, 17 Oct 2024 14:17:16 +0000
+Message-ID: <344216.c2419681449@nixpkgs.nixlore.dev>
+In-Reply-To: <344216@nixpkgs.nixlore.dev>
+References: <344216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344541#issuecomment-2419320256
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344216#issuecomment-2419681449
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey, thanks for your efforts.
->
-> Speaking of eventual problems: Some commit between [b69de56](https://github.com/NixOS/nixpkgs/commit/b69de56fac8c2b6f8fd27f2eca01dcda8e0a4221)..[d4f247e](https://github.com/NixOS/nixpkgs/commit/d4f247e89f6e10120f911e2e2d2254a050d0f732) caused `programs.neovim.plugins.<plugin>.config` ([example](https://github.com/obreitwi/dot_nixos/blob/main/modules/home/neovim/default.nix?rgh-link-date=2024-10-17T10%3A07%3A38Z#L25)) to not show up in the final `vimrc` at all.
+@infinisil Was somehow still stuck with the name merging.
+Previously `attrsOf` used:
 
-This sounds like what we were discussing over at https://github.com/nix-community/nixvim/pull/2343#issuecomment-2400152325 (onwards)
+`functor = (defaultFunctor name) // { wrapped = elemType; };`
+Note that 
+`wrapped = elemType; `
+
+Then in `defaultTypeMerge` we got this pice of code:
+
+```nix
+...
+    else if (f.wrapped != null && f'.wrapped != null) && (wrapped != null)
+       then f.type wrapped
+    # value types
+    else if (f.payload != null && f'.payload != null) && (payload != null)
+       then f.type payload
+```
+
+This means if we omit `wrapped` then `f.type`  is called with `payload` and `f.binOp` is executed to merge the name.
+But if `wrapped` is omited, the manual wont build. (Not sure why and if this is a bug in the manual, since all other tests pass)
+
+I found a possible solution: To switch the order of `payload` and `wrapped`
+not sure if this affects lazyness. All tests where fine, the manual could be built and name merging worked.
+
+```nix
+    # value types
+    else if (f.payload != null && f'.payload != null) && (payload != null)
+       then f.type payload
+    # composed types
+    else if (f.wrapped != null && f'.wrapped != null) && (wrapped != null)
+       then f.type wrapped
+```
+
+I also noticed that maybe both `wrapped`  and `payload` should return null if they are null instead of continuing to the next condition branch.
+
+
+```nix
+    # value types
+    else if (f.payload != null && f'.payload != null)
+       # both f and f' have payload, If merged payload is null we should return null and not try f.type wrapped instead because the merge of payload failed already.
+       then 
+         if payload != null 
+         then f.type payload 
+         else null
+       
+    # composed types
+    else if (f.wrapped != null && f'.wrapped != null)
+      # same with wrapped
+       then          
+         if wrapped != null
+         then f.type wrapped 
+         else null
+```

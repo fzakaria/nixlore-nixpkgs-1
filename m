@@ -1,55 +1,39 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] plasma-panel-colorizer: 0.5.2 -> 1.0.0
-Date: Thu, 17 Oct 2024 21:34:15 +0000
-Message-ID: <349385.patch.a7c13860366d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] plasma-panel-colorizer: add updateScript
+Date: Thu, 17 Oct 2024 21:34:16 +0000
+Message-ID: <349385.patch.6476dee80dfc@nixpkgs.nixlore.dev>
 In-Reply-To: <349385@nixpkgs.nixlore.dev>
 References: <349385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349385/commits/a7c13860366df9ba74067a1535837d5245591b9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349385/commits/6476dee80dfc937925f1dd89a0da893484aa9b4b
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pl/plasma-panel-colorizer/package.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/by-name/pl/plasma-panel-colorizer/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-index 2ee82abcf42a..230225e367b6 100644
+index 230225e367b6..ad599a42a6bb 100644
 --- a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
 +++ b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-@@ -8,21 +8,30 @@
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   cmake,
+   kdePackages,
++  nix-update-script,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "plasma-panel-colorizer";
--  version = "0.5.2";
-+  version = "1.0.0";
+@@ -34,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "luisbocanegra";
-     repo = "plasma-panel-colorizer";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-+JweNB+zjbXh6Htyvu2vgogAr5Fl5wDPCpm6GV18NJ0=";
-+    hash = "sha256-O+qIsYF0E+9LeiDcOUh8pZVY1rVoMlniju6yLact2Bc=";
-   };
- 
-   nativeBuildInputs = [
-     cmake
-     kdePackages.extra-cmake-modules
-+  ];
-+
-+  buildInputs = [
-     kdePackages.plasma-desktop
-   ];
- 
-+  cmakeFlags = [
-+    (lib.cmakeBool "INSTALL_PLASMOID" true)
-+    (lib.cmakeBool "BUILD_PLUGIN" true)
-+    (lib.cmakeFeature "Qt6_DIR" "${kdePackages.qtbase}/lib/cmake/Qt6")
-+  ];
-+
    dontWrapQtApps = true;
  
++  passthru.updateScript = nix-update-script { };
++
    meta = {
+     description = "Fully-featured widget to bring Latte-Dock and WM status bar customization features to the default KDE Plasma panel";
+     homepage = "https://github.com/luisbocanegra/plasma-panel-colorizer";

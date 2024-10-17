@@ -1,17 +1,29 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build failure: `python3Packages.flaks-mail`
-Date: Thu, 17 Oct 2024 22:18:49 +0000
-Message-ID: <349350.c2420717708@nixpkgs.nixlore.dev>
-In-Reply-To: <349350@nixpkgs.nixlore.dev>
-References: <349350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.4.30 -> 6.4.31
+Date: Thu, 17 Oct 2024 22:20:11 +0000
+Message-ID: <349407.c2420719421@nixpkgs.nixlore.dev>
+In-Reply-To: <349407@nixpkgs.nixlore.dev>
+References: <349407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349350#issuecomment-2420717708
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349407#issuecomment-2420719421
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is just a normal build failure of `pgadmin4` caused by `flask-mail`. The reason you're seeing different results between `nix build nixpkgs#pgadmin4` and `nixos-rebuild` is most likely that the version of nixpkgs differs between the two (the issue only arises on newer Python versions).
+## `nixpkgs-review` result
 
-I've opened #349408 to disable the tests.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349407`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- armitage
+- metasploit
+- msfpc
+- social-engineer-toolkit

@@ -1,56 +1,58 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/27] haskellPackages.foundation_0_0_28: remove at 0.0.28
-Date: Thu, 17 Oct 2024 13:07:19 +0000
-Message-ID: <349279.patch.0cfd9d3eec59@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/27] haskellPackages.ghc-api-compat_8_6: remove at 8.6
+Date: Thu, 17 Oct 2024 13:07:20 +0000
+Message-ID: <349279.patch.e459c0a2caef@nixpkgs.nixlore.dev>
 In-Reply-To: <349279@nixpkgs.nixlore.dev>
 References: <349279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349279/commits/0cfd9d3eec59eabd6ba787c23eebc9682bf3a285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349279/commits/e459c0a2caef7c8444d8d80a5192cacbd4c97efd
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration-hackage2nix/main.yaml            |  1 -
- .../haskell-modules/hackage-packages.nix           | 14 --------------
- 2 files changed, 15 deletions(-)
+ .../configuration-hackage2nix/main.yaml          |  1 -
+ .../haskell-modules/hackage-packages.nix         | 16 ----------------
+ 2 files changed, 17 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index bd0abd6d826d..412d9860c850 100644
+index 412d9860c850..bfae92c38572 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -51,7 +51,6 @@ extra-packages:
-   - apply-refact == 0.11.*              # 2023-02-02: needed for hls-hlint-plugin on GHC 9.2
+@@ -52,7 +52,6 @@ extra-packages:
    - attoparsec == 0.13.*                # 2022-02-23: Needed to compile elm for now
    - crackNum < 3.0                      # 2021-05-21: 3.0 removed the lib which sbv 7.13 uses
--  - foundation < 0.0.29                 # 2022-08-30: last version to support GHC < 8.10
    - ghc-api-compat == 8.10.7            # 2022-02-17: preserve for GHC 8.10.7
-   - ghc-api-compat == 8.6               # 2021-09-07: preserve for GHC 8.8.4
+-  - ghc-api-compat == 8.6               # 2021-09-07: preserve for GHC 8.8.4
    - ghc-exactprint == 0.6.*             # 2022-12-12: needed for GHC < 9.2
+   - ghc-exactprint == 1.5.*             # 2023-03-30: needed for GHC == 9.2
+   - ghc-exactprint == 1.6.*             # 2023-03-30: needed for GHC == 9.4
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 13a2233de419..d4f184922b5b 100644
+index d4f184922b5b..2f8249095c3a 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -112780,20 +112780,6 @@ self: {
-        mainProgram = "foscam-sort";
-      }) {};
+@@ -120184,22 +120184,6 @@ self: {
+        hydraPlatforms = lib.platforms.none;
+      }) {deriveConstants = null; genprimopcode = null;};
  
--  "foundation_0_0_28" = callPackage
--    ({ mkDerivation, base, basement, gauge, ghc-prim }:
+-  "ghc-api-compat_8_6" = callPackage
+-    ({ mkDerivation, ghc }:
 -     mkDerivation {
--       pname = "foundation";
--       version = "0.0.28";
--       sha256 = "06hsh40qwmy2nfkrd9m8lfhi6arziixdw9pn379m6a7cga2vjcnh";
--       libraryHaskellDepends = [ base basement ghc-prim ];
--       testHaskellDepends = [ base basement ];
--       benchmarkHaskellDepends = [ base basement gauge ];
--       description = "Alternative prelude with batteries and no dependencies";
+-       pname = "ghc-api-compat";
+-       version = "8.6";
+-       sha256 = "1pxnb5qrf9fz7ghy68xvpdc44fh2kz3f9i5cn66ch7k0ah8j2w3s";
+-       revision = "1";
+-       editedCabalFile = "01i6h8358n148nzjx6k774d2i2hm6dhgpx162ppkmwmim17f3zyn";
+-       libraryHaskellDepends = [ ghc ];
+-       doHaddock = false;
+-       description = "GHC-API compatibility helpers";
 -       license = lib.licenses.bsd3;
 -       hydraPlatforms = lib.platforms.none;
+-       broken = true;
 -     }) {};
 -
-   "foundation" = callPackage
-     ({ mkDerivation, base, basement, gauge, ghc-prim }:
+   "ghc-api-compat_8_10_7" = callPackage
+     ({ mkDerivation, base, ghc }:
       mkDerivation {

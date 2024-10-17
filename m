@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sqruff: init at 0.17.0
-Date: Thu, 17 Oct 2024 19:39:11 +0000
-Message-ID: <342435.merged.1729193951@nixpkgs.nixlore.dev>
-In-Reply-To: <342435@nixpkgs.nixlore.dev>
-References: <342435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edopro: init
+Date: Thu, 17 Oct 2024 21:39:24 +0000
+Message-ID: <342365.c2420650513@nixpkgs.nixlore.dev>
+In-Reply-To: <342365@nixpkgs.nixlore.dev>
+References: <342365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342435
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342365#issuecomment-2420650513
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d8bdbd1721a6a50f91275b0b67b134d4a521391.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4702

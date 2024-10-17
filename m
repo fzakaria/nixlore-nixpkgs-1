@@ -1,61 +1,74 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/27] haskellPackages.hspec-golden_0_1_0_3: remove at 0.1.0.3
-Date: Thu, 17 Oct 2024 13:07:28 +0000
-Message-ID: <349279.patch.2ec5127f2126@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/27] haskellPackages.network_2_6_3_1: remove at 2.6.3.1
+Date: Thu, 17 Oct 2024 13:07:29 +0000
+Message-ID: <349279.patch.04b5b42e00c5@nixpkgs.nixlore.dev>
 In-Reply-To: <349279@nixpkgs.nixlore.dev>
 References: <349279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349279/commits/2ec5127f212629cfe085ee2acb4bd533480529b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349279/commits/04b5b42e00c571c39055938cf3b58bf0a1400556
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
+ .../haskell-modules/configuration-common.nix  |  1 -
  .../configuration-hackage2nix/main.yaml       |  1 -
  .../haskell-modules/hackage-packages.nix      | 19 -------------------
- 2 files changed, 20 deletions(-)
+ 3 files changed, 21 deletions(-)
 
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index ac9eecff5f1a..5cfc252374e2 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -724,7 +724,6 @@ self: super: {
+   nats-queue = dontCheck super.nats-queue;
+   netpbm = dontCheck super.netpbm;
+   network = dontCheck super.network;
+-  network_2_6_3_1 = dontCheck super.network_2_6_3_1; # package is missing files for test
+   network-dbus = dontCheck super.network-dbus;
+   notcpp = dontCheck super.notcpp;
+   ntp-control = dontCheck super.ntp-control;
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index bce4055dac13..4e235bff7a69 100644
+index 4e235bff7a69..f64f2e5ad5e3 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -74,7 +74,6 @@ extra-packages:
-   - hspec-discover < 2.8                # 2022-04-07: Needed for tasty-hspec 1.1.6
-   - hspec-megaparsec == 2.2.0           # 2023-11-18: Latest version compatible with ghc 9.0, needed for HLS
-   - hspec-meta < 2.8                    # 2022-12-07: Needed for elmPackages.elm / hspec-discover
--  - hspec-golden == 0.1.*               # 2022-04-07: Needed for elm-format
-   - http2 < 3.3                         # 2023-08-24: Needed for twain <https://github.com/alexmingoia/twain/issues/5>
-   - immortal == 0.2.2.1                 # required by Hasura 1.3.1, 2020-08-20
-   - language-docker == 11.0.0           # required by hadolint 2.12.0, 2022-11-16
+@@ -83,7 +83,6 @@ extra-packages:
+   - lsp-types == 2.0.2.0                # 2024-02-28: need for dhall-lsp-server unstable
+   - lsp < 2.5                           # 2024-07-08: need for koka
+   - lsp-types < 2.2                     # 2024-07-08: need for koka
+-  - network == 2.6.3.1                  # required by pkgs/games/hedgewars/default.nix, 2020-11-15
+   - optparse-applicative < 0.16         # needed for niv-0.2.19
+   - fourmolu == 0.14.0.0                # 2023-11-13: for ghc-lib-parser 9.6 compat
+   - fourmolu == 0.15.0.0                # 2024-07-07: for ghc 9.8 compat
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 76ced99fd75a..f1aad9d61570 100644
+index f1aad9d61570..e418d48ededd 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -164039,25 +164039,6 @@ self: {
-        license = lib.licenses.bsd3;
+@@ -219265,25 +219265,6 @@ self: {
+        broken = true;
       }) {};
  
--  "hspec-golden_0_1_0_3" = callPackage
--    ({ mkDerivation, base, directory, hspec, hspec-core
--     , optparse-applicative, silently
+-  "network_2_6_3_1" = callPackage
+-    ({ mkDerivation, base, bytestring, doctest, HUnit, test-framework
+-     , test-framework-hunit, unix
 -     }:
 -     mkDerivation {
--       pname = "hspec-golden";
--       version = "0.1.0.3";
--       sha256 = "1d5ab34n0f1wk1q86qlb7x2b49abzzh08jh7j52nbrvnxld2j64l";
--       isLibrary = true;
--       isExecutable = true;
--       libraryHaskellDepends = [ base directory hspec-core ];
--       executableHaskellDepends = [ base directory optparse-applicative ];
--       testHaskellDepends = [ base directory hspec hspec-core silently ];
--       description = "Golden tests for hspec";
--       license = lib.licenses.mit;
+-       pname = "network";
+-       version = "2.6.3.1";
+-       sha256 = "1rl2gl37cf4k0ddsq93q15fwdz1l25nhl4w205krbh7d5dg5y12p";
+-       revision = "1";
+-       editedCabalFile = "1mfwybinwdfb05pvlg3hkiql4pazp9rp1agz777ijj44njkgn416";
+-       libraryHaskellDepends = [ base bytestring unix ];
+-       testHaskellDepends = [
+-         base bytestring doctest HUnit test-framework test-framework-hunit
+-       ];
+-       description = "Low-level networking interface";
+-       license = lib.licenses.bsd3;
 -       hydraPlatforms = lib.platforms.none;
--       mainProgram = "hgold";
 -     }) {};
 -
-   "hspec-golden" = callPackage
-     ({ mkDerivation, ansi-terminal, base, directory, filepath, hspec
-      , hspec-core, hspec-discover, optparse-applicative, silently
+   "network" = callPackage
+     ({ mkDerivation, base, bytestring, deepseq, directory, hspec
+      , hspec-discover, HUnit, QuickCheck, temporary

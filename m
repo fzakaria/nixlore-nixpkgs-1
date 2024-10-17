@@ -1,93 +1,28 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glycin-loaders: 1.0.1 -> 1.1.1
-Date: Thu, 17 Oct 2024 21:11:42 +0000
-Message-ID: <349368.patch.096186d8744c@nixpkgs.nixlore.dev>
-In-Reply-To: <349368@nixpkgs.nixlore.dev>
-References: <349368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: init
+Date: Thu, 17 Oct 2024 21:13:08 +0000
+Message-ID: <349360.rc1805439785@nixpkgs.nixlore.dev>
+In-Reply-To: <349360.rc1805422412@nixpkgs.nixlore.dev>
+References: <349360@nixpkgs.nixlore.dev> <349360.rc1805422412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349368/commits/096186d8744c8c69d4b9f71374ca76ac4e97ab88
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#discussion_r1805439785
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/sophie-h/glycin/-/compare/1.0.1...1.1.1
+> diff --git a/pkgs/build-support/rust/mk-cargo-vendor-deps-script.py b/pkgs/build-support/rust/mk-cargo-vendor-deps-script.py
+> @@ -0,0 +1,223 @@
+> [...]
+> +
+> +    if calculated_checksum != expected_checksum:
+> +        raise Exception(f"Hash mismatch! File fetched from {url} had checksum {calculated_checksum}, expected {expected_checksum}.")
+> +
+> +
+> +# TODO: support other repositories
+> +#       or maybe allow getting downloadUrl through an API request
+> +def download_tarball(args: tuple[dict, str]):
 
-https://gitlab.gnome.org/sophie-h/glycin/-/blob/main/NEWS
----
- pkgs/by-name/gl/glycin-loaders/package.nix | 33 ++++++++++++++--------
- 1 file changed, 22 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/gl/glycin-loaders/package.nix b/pkgs/by-name/gl/glycin-loaders/package.nix
-index 7804acd778f7..80ea584a6389 100644
---- a/pkgs/by-name/gl/glycin-loaders/package.nix
-+++ b/pkgs/by-name/gl/glycin-loaders/package.nix
-@@ -3,29 +3,31 @@
- , fetchurl
- , substituteAll
- , bubblewrap
-+, cairo
- , cargo
- , git
-+, gnome
-+, gtk4
-+, lcms2
-+, libheif
-+, libjxl
-+, librsvg
-+, libseccomp
-+, libxml2
- , meson
- , ninja
- , pkg-config
- , rustc
- , rustPlatform
--, gtk4
--, cairo
--, libheif
--, libxml2
--, libseccomp
--, libjxl
--, gnome
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glycin-loaders";
--  version = "1.0.1";
-+  version = "1.1.1";
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/glycin-loaders/${lib.versions.majorMinor finalAttrs.version}/glycin-loaders-${finalAttrs.version}.tar.xz";
--    hash = "sha256-0PAiRi/1VYVuheqUBHRHC7NrN8n/y8umOgP+XpVDcM8=";
-+    url = "mirror://gnome/sources/glycin/${lib.versions.majorMinor finalAttrs.version}/glycin-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-Vg7kIWfB7SKCZhjmHYPkkUDbW/R6Zam6js4s1z0qSqg=";
-   };
- 
-   patches = [
-@@ -49,15 +51,24 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     gtk4 # for GdkTexture
-     cairo
-+    lcms2
-     libheif
-     libxml2 # for librsvg crate
-+    librsvg
-     libseccomp
-     libjxl
-   ];
- 
-+  mesonFlags = [
-+    "-Dglycin-loaders=true"
-+    "-Dlibglycin=false"
-+    "-Dvapi=false"
-+  ];
-+
-   passthru = {
-     updateScript = gnome.updateScript {
--      packageName = "glycin-loaders";
-+      attrPath = "glycin-loaders";
-+      packageName = "glycin";
-     };
- 
-     glycinPathsPatch = substituteAll {
+I think this needed to be done in order to work with multi-threading.
+I'll look into it if this is required.

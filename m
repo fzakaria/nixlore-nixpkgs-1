@@ -1,29 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.deepdiff: 7.0.1 -> 8.0.1
-Date: Thu, 17 Oct 2024 17:10:04 +0000
-Message-ID: <348567.rc1805132279@nixpkgs.nixlore.dev>
-In-Reply-To: <348567.rc1802182645@nixpkgs.nixlore.dev>
-References: <348567@nixpkgs.nixlore.dev> <348567.rc1802182645@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_zfs=5Funstable:_2.2.6_=E2=86=92_2.3.0-rc2?=
+Date: Thu, 17 Oct 2024 17:28:40 +0000
+Message-ID: <348703.c2420107128@nixpkgs.nixlore.dev>
+In-Reply-To: <348703@nixpkgs.nixlore.dev>
+References: <348703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348567#discussion_r1805132279
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348703#issuecomment-2420107128
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/orderly-set/default.nix b/pkgs/development/python-modules/orderly-set/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "orderly_set"
-> +  ];
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    mypy
-
-> For the same reason, there is no need for static analysis.
-
-Same with this.
+These older functions are an off-by-one problem in my head. Good catch. However it did build build & run locally for me on the other front which is a bit concerning. I will try to look when I am free again, but I may be busy til the weekend

@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lzfse: modernize derivation
-Date: Thu, 17 Oct 2024 02:12:50 +0000
-Message-ID: <348766.r2373998338@nixpkgs.nixlore.dev>
-In-Reply-To: <348766@nixpkgs.nixlore.dev>
-References: <348766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svix-server: 1.30.0 -> 1.38.0
+Date: Thu, 17 Oct 2024 03:03:17 +0000
+Message-ID: <348824.c2418398256@nixpkgs.nixlore.dev>
+In-Reply-To: <348824@nixpkgs.nixlore.dev>
+References: <348824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348766#pullrequestreview-2373998338
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348824#issuecomment-2418398256
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be better if each change would be made in a separate commit here, such as nixfmt, removing `with lib`, etc.
+~~@NixOS/nixpkgs-merge-bot merge~~

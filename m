@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-process-exporter: 0.8.3 -> 0.8.4
-Date: Thu, 17 Oct 2024 16:28:06 +0000
-Message-ID: <349321.patch.81b010c18a25@nixpkgs.nixlore.dev>
-In-Reply-To: <349321@nixpkgs.nixlore.dev>
-References: <349321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resolvconf: use correct output files when used with dnsmasq
+Date: Thu, 17 Oct 2024 16:29:00 +0000
+Message-ID: <349320.rc1805083751@nixpkgs.nixlore.dev>
+In-Reply-To: <349320.patch.403604ca66e8@nixpkgs.nixlore.dev>
+References: <349320@nixpkgs.nixlore.dev> <349320.patch.403604ca66e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349321/commits/81b010c18a25d50e4c49b9f6fcf74b0fb3ffc70b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349320#discussion_r1805083751
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/process-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/config/resolvconf.nix b/nixos/modules/config/resolvconf.nix
+> @@ -134,6 +142,8 @@ in
+>      (lib.mkIf cfg.enable {
+>        users.groups.resolvconf = {};
+>  
+> +      networking.resolvconf.subscriberFiles = [ "/etc/resolv.conf" ];
 
-diff --git a/pkgs/servers/monitoring/prometheus/process-exporter.nix b/pkgs/servers/monitoring/prometheus/process-exporter.nix
-index 5404153c07d9..7b80f8d32308 100644
---- a/pkgs/servers/monitoring/prometheus/process-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/process-exporter.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "process-exporter";
--  version = "0.8.3";
-+  version = "0.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "ncabatoff";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-E14TaxNQ0P/cgs8ZRZ5wxxsdJaXeb7grO+pNaGhz00s=";
-+    sha256 = "sha256-l767shpUFTLJV3yd9MhG5h7QTIKonwCPDW4PYQ2lTcg=";
-   };
- 
-   vendorHash = "sha256-Mmcc7Tp71OH5BQgMYMRhokqNDOqCudaUaCNzjOGoQ68=";
+I did this instead of a default, so it would be merged with the other values.

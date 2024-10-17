@@ -1,49 +1,41 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] trace-cmd: 3.2 -> 3.3.1 + add updateScript
-Date: Thu, 17 Oct 2024 15:46:55 +0000
-Message-ID: <349309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] trace-cmd: Add updateScript
+Date: Thu, 17 Oct 2024 15:46:56 +0000
+Message-ID: <349309.patch.dd21919e9f65@nixpkgs.nixlore.dev>
+In-Reply-To: <349309@nixpkgs.nixlore.dev>
+References: <349309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349309/commits/dd21919e9f6507b84a8a5e6d44f70c41bd5396a2
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-- https://git.kernel.org/pub/scm/utils/trace-cmd/trace-cmd.git/tag/?h=trace-cmd-v3.3
-- https://git.kernel.org/pub/scm/utils/trace-cmd/trace-cmd.git/tag/?h=trace-cmd-v3.3.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/trace-cmd/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349309
-base-commit: b88b49c98470a3daf7c09d200777e1c1a1bc2494
+diff --git a/pkgs/os-specific/linux/trace-cmd/default.nix b/pkgs/os-specific/linux/trace-cmd/default.nix
+index 80b20c555b4e..48da6b31b240 100644
+--- a/pkgs/os-specific/linux/trace-cmd/default.nix
++++ b/pkgs/os-specific/linux/trace-cmd/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchpatch, fetchzip, pkg-config, asciidoc, xmlto, docbook_xsl, docbook_xml_dtd_45, libxslt, libtraceevent, libtracefs, zstd, sourceHighlight }:
++{ lib, stdenv, fetchpatch, fetchzip, pkg-config, asciidoc, xmlto, docbook_xsl, docbook_xml_dtd_45, libxslt, libtraceevent, libtracefs, zstd, sourceHighlight, gitUpdater }:
+ stdenv.mkDerivation rec {
+   pname = "trace-cmd";
+   version = "3.2";
+@@ -61,6 +61,12 @@ stdenv.mkDerivation rec {
+     "BASH_COMPLETE_DIR=${placeholder "out"}/share/bash-completion/completions"
+   ];
+ 
++  passthru.updateScript = gitUpdater {
++    # No nicer place to find latest release.
++    url = "https://git.kernel.org/pub/scm/utils/trace-cmd/trace-cmd.git";
++    rev-prefix = "trace-cmd-v";
++  };
++
+   meta = with lib; {
+     description = "User-space tools for the Linux kernel ftrace subsystem";
+     mainProgram = "trace-cmd";

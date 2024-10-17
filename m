@@ -1,47 +1,48 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "Jeremy Kolb" <kjeremy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.lcov-cobertura: fix missing distutils at runtime
-Date: Thu, 17 Oct 2024 17:49:23 +0000
-Message-ID: <349333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lcov-cobertura: fix missing distutils at runtime
+Date: Thu, 17 Oct 2024 17:49:24 +0000
+Message-ID: <349333.patch.e40493401b13@nixpkgs.nixlore.dev>
+In-Reply-To: <349333@nixpkgs.nixlore.dev>
+References: <349333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349333/commits/e40493401b135cc26ccb71b7c5fae231b307eb9e
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #349331
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/lcov-cobertura/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349333
-base-commit: b792bab7c3dd9cfb1323dd4ea96db77698cc0dab
+diff --git a/pkgs/development/python-modules/lcov-cobertura/default.nix b/pkgs/development/python-modules/lcov-cobertura/default.nix
+index 0f1697c7f62f..f17dfec5900a 100644
+--- a/pkgs/development/python-modules/lcov-cobertura/default.nix
++++ b/pkgs/development/python-modules/lcov-cobertura/default.nix
+@@ -3,12 +3,14 @@
+   buildPythonPackage,
+   fetchPypi,
+   pythonOlder,
++  setuptools,
++  distutils,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "lcov-cobertura";
+   version = "2.0.2";
+-  format = "setuptools";
++  pyproject = true;
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+@@ -17,6 +19,9 @@ buildPythonPackage rec {
+     hash = "sha256-xs40e/PuZ/jV0CDNZiYmo1lM8r5yfMY0qg0R+j9/E3Q=";
+   };
+ 
++  build-system = [ setuptools ];
++  dependencies = [ distutils ];
++
+   doCheck = true;
+   pythonImportsCheck = [ "lcov_cobertura" ];
+ 

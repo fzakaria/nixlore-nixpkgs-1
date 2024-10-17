@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyqt6: 6.7.0.dev2404081550 -> 6.8.0.dev2410061818
-Date: Thu, 17 Oct 2024 01:29:07 +0000
-Message-ID: <348697.c2418306073@nixpkgs.nixlore.dev>
-In-Reply-To: <348697@nixpkgs.nixlore.dev>
-References: <348697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-cursors: 0.3.1 -> 0.4.0
+Date: Thu, 17 Oct 2024 01:50:23 +0000
+Message-ID: <348675.r2373980592@nixpkgs.nixlore.dev>
+In-Reply-To: <348675@nixpkgs.nixlore.dev>
+References: <348675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348697#issuecomment-2418306073
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348675#pullrequestreview-2373980592
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, Fedora is shipping a snapshot too. We could potentially source this package from their SRPMs to get a more stable link.
+Approved.
+
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>

@@ -1,107 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.pycrdt: 0.9.16 -> 0.10.3
-Date: Thu, 17 Oct 2024 20:00:42 +0000
-Message-ID: <349040.c2420416026@nixpkgs.nixlore.dev>
-In-Reply-To: <349040@nixpkgs.nixlore.dev>
-References: <349040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librespot: 0.4.2 -> 0.5.0
+Date: Thu, 17 Oct 2024 21:18:30 +0000
+Message-ID: <348942.r2376316931@nixpkgs.nixlore.dev>
+In-Reply-To: <348942@nixpkgs.nixlore.dev>
+References: <348942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349040#issuecomment-2420416026
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348942#pullrequestreview-2376316931
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 349040`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- python311Packages.jupyter-collaboration
-- python311Packages.jupyter-collaboration.dist
-- python311Packages.jupyter-ydoc
-- python311Packages.jupyter-ydoc.dist
-- python311Packages.pycrdt
-- python311Packages.pycrdt-websocket
-- python311Packages.pycrdt-websocket.dist
-- python311Packages.pycrdt.dist
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-ydoc
-- python312Packages.jupyter-ydoc.dist
-- python312Packages.pycrdt
-- python312Packages.pycrdt-websocket
-- python312Packages.pycrdt-websocket.dist
-- python312Packages.pycrdt.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- python311Packages.jupyter-collaboration
-- python311Packages.jupyter-collaboration.dist
-- python311Packages.jupyter-ydoc
-- python311Packages.jupyter-ydoc.dist
-- python311Packages.pycrdt
-- python311Packages.pycrdt-websocket
-- python311Packages.pycrdt-websocket.dist
-- python311Packages.pycrdt.dist
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-ydoc
-- python312Packages.jupyter-ydoc.dist
-- python312Packages.pycrdt
-- python312Packages.pycrdt-websocket
-- python312Packages.pycrdt-websocket.dist
-- python312Packages.pycrdt.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- python311Packages.jupyter-collaboration
-- python311Packages.jupyter-collaboration.dist
-- python311Packages.jupyter-ydoc
-- python311Packages.jupyter-ydoc.dist
-- python311Packages.pycrdt
-- python311Packages.pycrdt-websocket
-- python311Packages.pycrdt-websocket.dist
-- python311Packages.pycrdt.dist
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-ydoc
-- python312Packages.jupyter-ydoc.dist
-- python312Packages.pycrdt
-- python312Packages.pycrdt-websocket
-- python312Packages.pycrdt-websocket.dist
-- python312Packages.pycrdt.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- python311Packages.jupyter-collaboration
-- python311Packages.jupyter-collaboration.dist
-- python311Packages.jupyter-ydoc
-- python311Packages.jupyter-ydoc.dist
-- python311Packages.pycrdt
-- python311Packages.pycrdt-websocket
-- python311Packages.pycrdt-websocket.dist
-- python311Packages.pycrdt.dist
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-ydoc
-- python312Packages.jupyter-ydoc.dist
-- python312Packages.pycrdt
-- python312Packages.pycrdt-websocket
-- python312Packages.pycrdt-websocket.dist
-- python312Packages.pycrdt.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

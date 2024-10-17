@@ -1,15 +1,15 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.stdenv: propagate sdkRoot via extraBuildInputs
-Date: Thu, 17 Oct 2024 08:01:25 +0000
-Message-ID: <308366.closed.1729152085@nixpkgs.nixlore.dev>
-In-Reply-To: <308366@nixpkgs.nixlore.dev>
-References: <308366@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.scrapy
+Date: Thu, 17 Oct 2024 08:09:07 +0000
+Message-ID: <308235.c2418856608@nixpkgs.nixlore.dev>
+In-Reply-To: <308235@nixpkgs.nixlore.dev>
+References: <308235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308366
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308235#issuecomment-2418856608
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed in #309729

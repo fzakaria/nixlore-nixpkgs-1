@@ -1,27 +1,21 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/dhcpcd: harden and run as unprivileged user
-Date: Wed, 16 Oct 2024 11:46:54 +0000
-Message-ID: <336988.c2416581075@nixpkgs.nixlore.dev>
+Date: Thu, 17 Oct 2024 13:17:11 +0000
+Message-ID: <336988.c2419523606@nixpkgs.nixlore.dev>
 In-Reply-To: <336988@nixpkgs.nixlore.dev>
 References: <336988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336988#issuecomment-2416581075
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336988#issuecomment-2419523606
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you share your config so I can test this setup?
+> Something like this maybe?
 
-I think `services.dnsmasq.enable = true` is sufficient.  You want to make sure you're hitting this bit in the dnsmasq module:
+Looks good: I would just name the option `subscribersFiles`, since that's what openresolv calls them, and maybe make it internal.
 
-```
-    networking.resolvconf = lib.mkIf cfg.resolveLocalQueries {
-      useLocalResolver = lib.mkDefault true;
-
-      extraConfig = ''
-        dnsmasq_conf=/etc/dnsmasq-conf.conf
-        dnsmasq_resolv=/etc/dnsmasq-resolv.conf
-      '';
-```
+> SUBSCRIBER OPTIONS
+>      openresolv ships with subscribers for the name servers dnsmasq(8), named(8), pdnsd(8), pdns_recursor(1), and unbound(8). 
+>      Each subscriber  can  create  configuration files which should be included in the subscribers main configuration file.

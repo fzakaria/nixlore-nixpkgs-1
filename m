@@ -1,30 +1,24 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] overmind: remove adisbladis as maintainer
-Date: Thu, 17 Oct 2024 02:39:00 +0000
-Message-ID: <349184.patch.b4816a2ccb8b@nixpkgs.nixlore.dev>
-In-Reply-To: <349184@nixpkgs.nixlore.dev>
-References: <349184@nixpkgs.nixlore.dev>
+Subject: Re: gotenberg fails because LibreOffice tries to write temp file to /
+Date: Thu, 17 Oct 2024 02:39:19 +0000
+Message-ID: <349123.c2418371483@nixpkgs.nixlore.dev>
+In-Reply-To: <349123@nixpkgs.nixlore.dev>
+References: <349123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349184/commits/b4816a2ccb8bdd9d74ab22f2f86fcb3c66e5d245
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349123#issuecomment-2418371483
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/overmind/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Anything that we add, no matter if it's used or not, is downloaded by every consumer of nixpkgs.
 
-diff --git a/pkgs/applications/misc/overmind/default.nix b/pkgs/applications/misc/overmind/default.nix
-index ebdf67ca7a16..ceaec16839f9 100644
---- a/pkgs/applications/misc/overmind/default.nix
-+++ b/pkgs/applications/misc/overmind/default.nix
-@@ -24,6 +24,6 @@ buildGoModule rec {
-     description = "Process manager for Procfile-based applications and tmux";
-     mainProgram = "overmind";
-     license = with licenses; [ mit ];
--    maintainers = [ maintainers.adisbladis ];
-+    maintainers = [ ];
-   };
- }
+I agree on the general idea of keeping downloads small, but the size is negligible versus the positive impact of automatic testing.
+
+A gzip'd empty `.xls` is 1 KB.
+That's about as much as the systemd hardening flags in this module, and 4x less than the module's option definitions.
+
+The time saved across users from automatic testing has a huge impact in turn.
+
+That said, we can also `fetchurl` it if we prefer that, e.g. sticking it here as an attachment into a Github comment.

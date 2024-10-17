@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] system76-power & system76-scheduler: pkgs.linuxPackages -> pkgs
-Date: Thu, 17 Oct 2024 16:22:35 +0000
-Message-ID: <342921.merged.1729182155@nixpkgs.nixlore.dev>
-In-Reply-To: <342921@nixpkgs.nixlore.dev>
-References: <342921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] haskellPackages: Assorted build fixes
+Date: Thu, 17 Oct 2024 21:15:58 +0000
+Message-ID: <342755.c2420588387@nixpkgs.nixlore.dev>
+In-Reply-To: <342755@nixpkgs.nixlore.dev>
+References: <342755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342921
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342755#issuecomment-2420588387
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76e0284e88749dcf441819fd6dd0c3fd9b710219.
+This is amazingly thorough. Thank you so much.
+
+I was just confused by vivid missing a link until I read the commit message. Would you mind putting that message into a comment anyway? Then the next time someone tries to figure out whether they can drop the override they don’t go looking for the repo.

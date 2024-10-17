@@ -1,15 +1,19 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/etc-overlay: avoid rebuilding the initrd every time the etc contents change
-Date: Thu, 17 Oct 2024 13:07:41 +0000
-Message-ID: <340722.c2419501086@nixpkgs.nixlore.dev>
-In-Reply-To: <340722@nixpkgs.nixlore.dev>
-References: <340722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxGTK32: 3.2.5 -> 3.2.6
+Date: Thu, 17 Oct 2024 19:37:42 +0000
+Message-ID: <340711.r2376118171@nixpkgs.nixlore.dev>
+In-Reply-To: <340711@nixpkgs.nixlore.dev>
+References: <340711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340722#issuecomment-2419501086
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340711#pullrequestreview-2376118171
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome! Sorry for the lengthy review in waves. Thank you for enduring!
+Approved.
+
+Diff LGTM, upstream changes skimmed. Required to unblock wxpython update.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

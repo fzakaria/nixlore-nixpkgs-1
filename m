@@ -1,17 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babelstone-han: 13.0.3 -> 16.0.3
-Date: Thu, 17 Oct 2024 14:19:26 +0000
-Message-ID: <348730.r2375399517@nixpkgs.nixlore.dev>
-In-Reply-To: <348730@nixpkgs.nixlore.dev>
-References: <348730@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_zfs=5Funstable:_2.2.6_=E2=86=92_2.3.0-rc2?=
+Date: Thu, 17 Oct 2024 16:51:09 +0000
+Message-ID: <348703.c2420038402@nixpkgs.nixlore.dev>
+In-Reply-To: <348703@nixpkgs.nixlore.dev>
+References: <348703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348730#pullrequestreview-2375399517
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348703#issuecomment-2420038402
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for the contribution! The diff looks good to me except for needing a more permanent URL. The other commits will need squashing into the first one; if you’d like to be a maintainer of the package you’ll need to add yourself to `maintainers/maintainer-list.nix` in another commit first.
+@toastal if you rebase I can test it locally :)

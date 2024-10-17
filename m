@@ -1,15 +1,15 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-24.05] git: 2.44.1 -> 2.44.2
-Date: Thu, 17 Oct 2024 15:21:49 +0000
-Message-ID: <349020.c2419847913@nixpkgs.nixlore.dev>
-In-Reply-To: <349020@nixpkgs.nixlore.dev>
-References: <349020@nixpkgs.nixlore.dev>
+Subject: Re: man: System manpages have higher priority than user manpages
+Date: Thu, 17 Oct 2024 15:46:08 +0000
+Message-ID: <348946.c2419905151@nixpkgs.nixlore.dev>
+In-Reply-To: <348946@nixpkgs.nixlore.dev>
+References: <348946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349020#issuecomment-2419847913
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348946#issuecomment-2419905151
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @primeos @wmertens @kashw2 @globin
+I think `PATH` has been preferred so far since it also works correctly-ish with `nix-shell`, see https://github.com/NixOS/nix/pull/4702.

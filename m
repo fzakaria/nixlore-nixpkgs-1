@@ -1,27 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-make: fix shell completion
-Date: Thu, 17 Oct 2024 00:28:17 +0000
-Message-ID: <349104.c2418232150@nixpkgs.nixlore.dev>
-In-Reply-To: <349104@nixpkgs.nixlore.dev>
-References: <349104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: optionally hide buy button
+Date: Thu, 17 Oct 2024 00:28:19 +0000
+Message-ID: <349147.rc1803952641@nixpkgs.nixlore.dev>
+In-Reply-To: <349147.rc1803948250@nixpkgs.nixlore.dev>
+References: <349147@nixpkgs.nixlore.dev> <349147.rc1803948250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349104#issuecomment-2418232150
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349147#discussion_r1803952641
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 349104`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cargo-make
-- open-scq30
+That was my initial plan but we'd have to rework the packaging cause I currently don't see a way to override `immich.web`. Do you?

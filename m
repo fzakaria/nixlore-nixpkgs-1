@@ -1,34 +1,241 @@
-From: =?utf-8?q?Sergio_Migu=C3=A9ns_Iglesias?= <sergio@lony.xyz>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dwlb: add lonyelon as maintainer
-Date: Thu, 17 Oct 2024 20:29:35 +0000
-Message-ID: <349363.patch.e42bafccd5a3@nixpkgs.nixlore.dev>
-In-Reply-To: <349363@nixpkgs.nixlore.dev>
-References: <349363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruff: 0.6.9 -> 0.7.0
+Date: Thu, 17 Oct 2024 20:30:03 +0000
+Message-ID: <349354.c2420494973@nixpkgs.nixlore.dev>
+In-Reply-To: <349354@nixpkgs.nixlore.dev>
+References: <349354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349363/commits/e42bafccd5a315fec399c3953c15209f51152756
-X-GitHub-Login: lonyelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349354#issuecomment-2420494973
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dw/dwlb/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dw/dwlb/package.nix b/pkgs/by-name/dw/dwlb/package.nix
-index 7c74f8197925..1c3354d54f02 100644
---- a/pkgs/by-name/dw/dwlb/package.nix
-+++ b/pkgs/by-name/dw/dwlb/package.nix
-@@ -66,7 +66,10 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/kolunmi/dwlb";
-     license = lib.licenses.gpl3Plus;
-     mainProgram = "dwlb";
--    maintainers = with lib.maintainers; [ bot-wxt1221 ];
-+    maintainers = with lib.maintainers; [
-+      bot-wxt1221
-+      lonyelon
-+    ];
-     platforms = wayland.meta.platforms;
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349354`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 51 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- nbqa
+- nbqa.dist
+- openapi-python-client
+- openapi-python-client.dist
+- python311Packages.explorerscript
+- python311Packages.explorerscript.dist
+- python311Packages.ifcopenshell
+- python311Packages.marimo
+- python311Packages.marimo.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-dtef.dist
+- python311Packages.skytemple-files
+- python311Packages.skytemple-files.dist
+- python311Packages.skytemple-ssb-debugger
+- python311Packages.skytemple-ssb-debugger.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.ifcopenshell
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-dtef.dist
+- python312Packages.skytemple-files
+- python312Packages.skytemple-files.dist
+- python312Packages.skytemple-ssb-debugger
+- python312Packages.skytemple-ssb-debugger.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- skytemple
+- skytemple.dist
+- vunnel
+- vunnel.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 51 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- nbqa
+- nbqa.dist
+- openapi-python-client
+- openapi-python-client.dist
+- python311Packages.explorerscript
+- python311Packages.explorerscript.dist
+- python311Packages.ifcopenshell
+- python311Packages.marimo
+- python311Packages.marimo.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-dtef.dist
+- python311Packages.skytemple-files
+- python311Packages.skytemple-files.dist
+- python311Packages.skytemple-ssb-debugger
+- python311Packages.skytemple-ssb-debugger.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.ifcopenshell
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-dtef.dist
+- python312Packages.skytemple-files
+- python312Packages.skytemple-files.dist
+- python312Packages.skytemple-ssb-debugger
+- python312Packages.skytemple-ssb-debugger.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- skytemple
+- skytemple.dist
+- vunnel
+- vunnel.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 16 packages marked as broken and skipped:
+
+- nbqa
+- nbqa.dist
+- python311Packages.ifcopenshell
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-dtef.dist
+- python311Packages.skytemple-files
+- python311Packages.skytemple-files.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.ifcopenshell
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-dtef.dist
+- python312Packages.skytemple-files
+- python312Packages.skytemple-files.dist
+
+  :white_check_mark: 29 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- openapi-python-client
+- openapi-python-client.dist
+- python311Packages.explorerscript
+- python311Packages.explorerscript.dist
+- python311Packages.marimo
+- python311Packages.marimo.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- vunnel
+- vunnel.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 16 packages marked as broken and skipped:
+
+- nbqa
+- nbqa.dist
+- python311Packages.ifcopenshell
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-dtef.dist
+- python311Packages.skytemple-files
+- python311Packages.skytemple-files.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.ifcopenshell
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-dtef.dist
+- python312Packages.skytemple-files
+- python312Packages.skytemple-files.dist
+
+  :white_check_mark: 29 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- openapi-python-client
+- openapi-python-client.dist
+- python311Packages.explorerscript
+- python311Packages.explorerscript.dist
+- python311Packages.marimo
+- python311Packages.marimo.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- vunnel
+- vunnel.dist

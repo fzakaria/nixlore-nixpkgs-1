@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.pycrdt: 0.9.16 -> 0.10.3
-Date: Thu, 17 Oct 2024 22:23:52 +0000
-Message-ID: <349040.merged.1729203832@nixpkgs.nixlore.dev>
-In-Reply-To: <349040@nixpkgs.nixlore.dev>
-References: <349040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zziplib: 0.13.74 -> 0.13.78
+Date: Thu, 17 Oct 2024 22:31:30 +0000
+Message-ID: <348977.c2420731719@nixpkgs.nixlore.dev>
+In-Reply-To: <348977@nixpkgs.nixlore.dev>
+References: <348977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349040
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348977#issuecomment-2420731719
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e3772cdac0352b8f18065ff17fb8d156e3f95f1.
+@NixOS/nixpkgs-merge-bot merge

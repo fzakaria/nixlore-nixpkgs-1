@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixedit: init at 1.0.0
-Date: Thu, 17 Oct 2024 05:24:46 +0000
-Message-ID: <349169.rc1804127162@nixpkgs.nixlore.dev>
-In-Reply-To: <349169.rc1803938892@nixpkgs.nixlore.dev>
-References: <349169@nixpkgs.nixlore.dev> <349169.rc1803938892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorrt: fix cudnn version
+Date: Thu, 17 Oct 2024 05:29:02 +0000
+Message-ID: <349127.r2374188350@nixpkgs.nixlore.dev>
+In-Reply-To: <349127@nixpkgs.nixlore.dev>
+References: <349127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349169#discussion_r1804127162
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349127#pullrequestreview-2374188350
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixedit/package.nix b/pkgs/by-name/ni/nixedit/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  '';
-> +
-> +  doInstallCheck = true;
-> +  installCheckPhase = ''
-> +    if ! uname -a | grep "NixOS" > /dev/null; then
-> +      echo "This package can only be installed on NixOS."
-> +      exit 1
-> +    fi
+Approved.
 
-Stop making me repeat myself: https://github.com/NixOS/nixpkgs/pull/349119#discussion_r1803924064
+I haven't tested the change, but this looks OK to me.
+
+Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>

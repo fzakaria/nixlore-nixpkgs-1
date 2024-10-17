@@ -1,29 +1,43 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "StridBot" <StridBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-initrd: add missing kmod-blacklist src
-Date: Thu, 17 Oct 2024 09:03:47 +0000
-Message-ID: <348505.c2418973512@nixpkgs.nixlore.dev>
-In-Reply-To: <348505@nixpkgs.nixlore.dev>
-References: <348505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lenovo-legion: 0.0.12 -> 0.0.18 with patches in master
+Date: Thu, 17 Oct 2024 09:24:52 +0000
+Message-ID: <348417.c2419019675@nixpkgs.nixlore.dev>
+In-Reply-To: <348417@nixpkgs.nixlore.dev>
+References: <348417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348505#issuecomment-2418973512
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348417#issuecomment-2419019675
+X-GitHub-Login: StridBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> **chatgpt:** This command is reading the entire content of the source file (`$src`), searching for text that starts with `## file: iwlwifi.conf`, followed by any characters (across multiple lines), and ending with `##`. It then replaces that entire section with just `##`. The processed content is written to a new file (`$out`). 
+Result of `nixpkgs-review pr 348417` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'd guess the initial intention was to remove the section of  `## file: iwlwifi.conf` up to the next `## file: ...`, which does nothing right now because there is no other section after.
+  6 packages marked as broken and skipped:
 
-As it is currently doing nothing, we should be fine with removing it. Not sure we still want to remove the section, I don't think the referenced paths are available:
+- linuxKernel.packages.linux_5_10.lenovo-legion-module
+- linuxKernel.packages.linux_5_10_hardened.lenovo-legion-module
+- linuxKernel.packages.linux_5_4.lenovo-legion-module
+- linuxKernel.packages.linux_5_4_hardened.lenovo-legion-module
+- linuxPackages_5_10_hardened.lenovo-legion-module
+- linuxPackages_5_4_hardened.lenovo-legion-module
 
-```
-# /etc/modprobe.d/iwlwifi.conf
-# iwlwifi will dyamically load either iwldvm or iwlmvm depending on the
-# microcode file installed on the system.  When removing iwlwifi, first
-# remove the iwl?vm module and then iwlwifi.
-remove iwlwifi \
-(/run/booted-system/sw/bin/lsmod | /run/booted-system/sw/bin/grep -o -e ^iwlmvm -e ^iwldvm -e ^iwlwifi | /run/booted-system/sw/bin/xargs /run/booted-system/sw/bin/rmmod) \
-&& /run/booted-system/sw/bin/modprobe -r mac80211
-```
+  16 packages built:
+
+- lenovo-legion
+- lenovo-legion.dist
+- linuxKernel.packages.linux_5_15.lenovo-legion-module
+- linuxPackages_5_15_hardened.lenovo-legion-module (linuxKernel.packages.linux_5_15_hardened.lenovo-legion-module)
+- linuxKernel.packages.linux_6_1.lenovo-legion-module
+- linuxKernel.packages.linux_6_10.lenovo-legion-module
+- linuxPackages_latest.lenovo-legion-module (linuxKernel.packages.linux_6_11.lenovo-legion-module)
+- linuxPackages_6_1_hardened.lenovo-legion-module (linuxKernel.packages.linux_6_1_hardened.lenovo-legion-module)
+- linuxPackages.lenovo-legion-module (linuxKernel.packages.linux_6_6.lenovo-legion-module)
+- linuxPackages_hardened.lenovo-legion-module (linuxPackages_6_6_hardened.lenovo-legion-module)
+- linuxPackages_latest-libre.lenovo-legion-module (linuxKernel.packages.linux_latest_libre.lenovo-legion-module)
+- linuxPackages-libre.lenovo-legion-module (linuxKernel.packages.linux_libre.lenovo-legion-module)
+- linuxPackages_lqx.lenovo-legion-module (linuxKernel.packages.linux_lqx.lenovo-legion-module)
+- linuxPackages_xanmod.lenovo-legion-module (linuxKernel.packages.linux_xanmod.lenovo-legion-module)
+- linuxPackages_xanmod_latest.lenovo-legion-module (linuxKernel.packages.linux_xanmod_latest.lenovo-legion-module ,linuxPackages_xanmod_stable.lenovo-legion-module)
+- linuxPackages_zen.lenovo-legion-module (linuxKernel.packages.linux_zen.lenovo-legion-module)

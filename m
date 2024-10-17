@@ -1,52 +1,76 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] coqPackages.coqutil: init at {0.0.5,0.0.6}
-Date: Thu, 17 Oct 2024 01:04:16 +0000
-Message-ID: <349174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coqPackages.coqutil: init at {0.0.5,0.0.6}
+Date: Thu, 17 Oct 2024 01:04:17 +0000
+Message-ID: <349174.patch.2a3d61b2a83d@nixpkgs.nixlore.dev>
+In-Reply-To: <349174@nixpkgs.nixlore.dev>
+References: <349174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349174/commits/2a3d61b2a83d2af38ffa8cd85dd4ff78b2cad414
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add <https://github.com/mit-plv/coqutil>
-
-Dependency of https://github.com/NixOS/nixpkgs/pull/349128
-
-Related:
-- #349179
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../coq-modules/coqutil/default.nix           | 38 +++++++++++++++++++
+ pkgs/top-level/coq-packages.nix               |  1 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/coq-modules/coqutil/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349174
-base-commit: 9763bb5fd96ccec6ed423ce188cddb04e4bbf23d
+diff --git a/pkgs/development/coq-modules/coqutil/default.nix b/pkgs/development/coq-modules/coqutil/default.nix
+new file mode 100644
+index 000000000000..a1a3d88c1ea0
+--- /dev/null
++++ b/pkgs/development/coq-modules/coqutil/default.nix
+@@ -0,0 +1,38 @@
++{
++  coq,
++  findutils,
++  lib,
++  mkCoqDerivation,
++  version ? null,
++}:
++
++mkCoqDerivation {
++  pname = "coqutil";
++  owner = "mit-plv";
++
++  inherit version;
++  defaultVersion =
++    with lib.versions;
++    lib.switch coq.version [
++      {
++        case = range "8.11" "8.20";
++        out = "0.0.6";
++      }
++      {
++        case = range "8.11" "8.20";
++        out = "0.0.5";
++      }
++    ] null;
++
++  releaseRev = v: "v${v}";
++  release."0.0.6".sha256 = "sha256-c/ddrj0ahuaj9Zu7YBqK7Q0ur+LK7Fgaa//nxQpQcm4=";
++  release."0.0.5".sha256 = "sha256-vkZIAAr82GNuCGlCVRgSCj/nqIdD8FITBiX1a8fybqw=";
++
++  nativeBuildInputs = [ findutils ];
++
++  meta = {
++    description = "Coq library for tactics, basic definitions, sets, maps";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ stepbrobd ];
++  };
++}
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index e4c1daf1a9df..7b6dd161bd22 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -57,6 +57,7 @@ let
+       coqprime = callPackage ../development/coq-modules/coqprime {};
+       coqtail-math = callPackage ../development/coq-modules/coqtail-math {};
+       coquelicot = callPackage ../development/coq-modules/coquelicot {};
++      coqutil = callPackage ../development/coq-modules/coqutil {};
+       corn = callPackage ../development/coq-modules/corn {};
+       deriving = callPackage ../development/coq-modules/deriving {};
+       dpdgraph = callPackage ../development/coq-modules/dpdgraph {};

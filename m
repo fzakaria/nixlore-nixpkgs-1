@@ -1,39 +1,31 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] plasma-panel-colorizer: add updateScript
-Date: Thu, 17 Oct 2024 21:34:16 +0000
-Message-ID: <349385.patch.6476dee80dfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] plasma-panel-colorizer: enable strictDeps
+Date: Thu, 17 Oct 2024 21:34:17 +0000
+Message-ID: <349385.patch.a25a056294fd@nixpkgs.nixlore.dev>
 In-Reply-To: <349385@nixpkgs.nixlore.dev>
 References: <349385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349385/commits/6476dee80dfc937925f1dd89a0da893484aa9b4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349385/commits/a25a056294fd911badbfb0ec96245543a72851d0
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pl/plasma-panel-colorizer/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/pl/plasma-panel-colorizer/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-index 230225e367b6..ad599a42a6bb 100644
+index ad599a42a6bb..a60aab0957e5 100644
 --- a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
 +++ b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   cmake,
-   kdePackages,
-+  nix-update-script,
- }:
+@@ -27,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
+     kdePackages.plasma-desktop
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -34,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   dontWrapQtApps = true;
- 
-+  passthru.updateScript = nix-update-script { };
++  strictDeps = true;
 +
-   meta = {
-     description = "Fully-featured widget to bring Latte-Dock and WM status bar customization features to the default KDE Plasma panel";
-     homepage = "https://github.com/luisbocanegra/plasma-panel-colorizer";
+   cmakeFlags = [
+     (lib.cmakeBool "INSTALL_PLASMOID" true)
+     (lib.cmakeBool "BUILD_PLUGIN" true)

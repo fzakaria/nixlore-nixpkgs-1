@@ -1,41 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.typer-shell: 0.1.11 -> 0.1.12
-Date: Thu, 17 Oct 2024 22:04:58 +0000
-Message-ID: <349405.patch.f7adc837bce0@nixpkgs.nixlore.dev>
-In-Reply-To: <349405@nixpkgs.nixlore.dev>
-References: <349405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.protobuf: propagate pkgs.protobuf
+Date: Thu, 17 Oct 2024 22:06:20 +0000
+Message-ID: <349270.rc1805499438@nixpkgs.nixlore.dev>
+In-Reply-To: <349270.patch.c3777a81ecaa@nixpkgs.nixlore.dev>
+References: <349270@nixpkgs.nixlore.dev> <349270.patch.c3777a81ecaa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349405/commits/f7adc837bce0cf296dcd525188fc8fed68b75a09
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349270#discussion_r1805499438
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/FergusFettes/typer-shell/compare/refs/tags/v0.1.11...v0.1.12
----
- pkgs/development/python-modules/typer-shell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/protobuf/default.nix b/pkgs/development/python-modules/protobuf/default.nix
 
-diff --git a/pkgs/development/python-modules/typer-shell/default.nix b/pkgs/development/python-modules/typer-shell/default.nix
-index bed80e598648..eed96f61780a 100644
---- a/pkgs/development/python-modules/typer-shell/default.nix
-+++ b/pkgs/development/python-modules/typer-shell/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "typer-shell";
--  version = "0.1.11";
-+  version = "0.1.12";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "FergusFettes";
-     repo = "typer-shell";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pxi4FGxDRMcW4q6h4lQzqGPLhdcfElMaR6aZV85h2Os=";
-+    hash = "sha256-fnqI+nKMaQocBWd9i/lqq8OzKwFdxJ8+7aYG5sNQ55E=";
-   };
- 
-   pythonRelaxDeps = [
+RE: Splicing
+
+Unless there's even more magic that I know not of, I think splicing doesn't work this way yet:
+
+![image](https://github.com/user-attachments/assets/a6f21b61-d994-45cf-b939-cb987754c550)
+
+But maybe that's what @Artturin's https://github.com/NixOS/nixpkgs/pull/349316 would change?

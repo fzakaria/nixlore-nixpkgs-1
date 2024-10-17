@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tailscale-derper: init
-Date: Wed, 09 Oct 2024 15:05:02 +0000
-Message-ID: <306533.merged.1728486302@nixpkgs.nixlore.dev>
-In-Reply-To: <306533@nixpkgs.nixlore.dev>
-References: <306533@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsMusl.go
+Date: Thu, 17 Oct 2024 11:17:59 +0000
+Message-ID: <306331.c2419248237@nixpkgs.nixlore.dev>
+In-Reply-To: <306331@nixpkgs.nixlore.dev>
+References: <306331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306533
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306331#issuecomment-2419248237
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 689b9903ac764777c4b6a9885fd9f7aaf43bdfd5.
+Same as #322760

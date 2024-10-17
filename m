@@ -1,41 +1,51 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 11.2.2 -> 11.2.2+security-01, fix CVE-2024-9264
-Date: Thu, 17 Oct 2024 20:48:28 +0000
-Message-ID: <349364.patch.e9ddacf23668@nixpkgs.nixlore.dev>
-In-Reply-To: <349364@nixpkgs.nixlore.dev>
-References: <349364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: init
+Date: Thu, 17 Oct 2024 20:51:13 +0000
+Message-ID: <349360.rc1805418929@nixpkgs.nixlore.dev>
+In-Reply-To: <349360.r2376259821@nixpkgs.nixlore.dev>
+References: <349360@nixpkgs.nixlore.dev> <349360.r2376259821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349364/commits/e9ddacf236687203430818c49a3eff17e0be3517
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#discussion_r1805418929
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/grafana/grafana/releases/tag/v11.2.2%2Bsecurity-01
----
- pkgs/servers/monitoring/grafana/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/rust/mk-cargo-vendor-deps-script.py b/pkgs/build-support/rust/mk-cargo-vendor-deps-script.py
+> @@ -0,0 +1,223 @@
+> [...]
+> +        if response.status_code == 200:
+> +            with open(destination_path, 'wb') as file:
+> +                for chunk in response.iter_content(1024):  # Download in chunks
+> +                    if chunk:  # Filter out keep-alive chunks
+> +                        file.write(chunk)
+> +                        sha256_hash.update(chunk)  # Update checksum while writing to file
+> +        else:
+> +            raise Exception(f"Failed to download file from {url}. Status code: {response.status_code}")
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 529200dd1f16..d2b4fc16d436 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -9,7 +9,7 @@
- # TODO: Go back to using buildGoModule when upgrading to grafana 11.3.
- buildGo122Module rec {
-   pname = "grafana";
--  version = "11.2.2";
-+  version = "11.2.2+security-01";
- 
-   subPackages = [ "pkg/cmd/grafana" "pkg/cmd/grafana-server" "pkg/cmd/grafana-cli" ];
- 
-@@ -17,7 +17,7 @@ buildGo122Module rec {
-     owner = "grafana";
-     repo = "grafana";
-     rev = "v${version}";
--    hash = "sha256-rELvOqKVf/Dmh38fxvvFzNM9zRQF9J8OyidXJvuubzs=";
-+    hash = "sha256-1ZDX0R3t6CAdIfrYfR373olGL5orSDs2iwriAszl7qk=";
-   };
- 
-   # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
+I would invert the condition to avoid too much nesting:
+
+```py
+def download_file_with_checksum(url: str, destination_path: str, expected_checksum: str):
+    with .. as:
+        if ...:
+            with .. as:
+                for ..:
+                    if ...:
+                        ...
+        else:
+            raise
+```
+to
+```py
+def download_file_with_checksum(url: str, destination_path: str, expected_checksum: str):
+    with .. as:
+        if not ...:
+            raise
+        
+        with .. as:
+            for ..:
+                if ...:
+                    ...
+```

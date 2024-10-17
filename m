@@ -1,21 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytensor: set version to 2.25.5
-Date: Thu, 17 Oct 2024 18:20:43 +0000
-Message-ID: <349310.r2375966699@nixpkgs.nixlore.dev>
-In-Reply-To: <349310@nixpkgs.nixlore.dev>
-References: <349310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pingu: fix build
+Date: Thu, 17 Oct 2024 18:21:17 +0000
+Message-ID: <349311.c2420235657@nixpkgs.nixlore.dev>
+In-Reply-To: <349311@nixpkgs.nixlore.dev>
+References: <349311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349310#pullrequestreview-2375966699
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349311#issuecomment-2420235657
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-If indeed the issue was nixpkgs-specific, not sure this got past nixpkgs-review in https://github.com/NixOS/nixpkgs/pull/346130?
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Thank you!

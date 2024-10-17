@@ -1,48 +1,79 @@
-From: "yuanw" <yuanw@users.noreply.github.com>
+From: "yuanw" <me@yuanwang.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: Enable darwin builds for some packages depending on mesa
-Date: Thu, 17 Oct 2024 02:57:48 +0000
-Message-ID: <349186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: Enable darwin builds for some packages depending on mesa
+Date: Thu, 17 Oct 2024 02:57:49 +0000
+Message-ID: <349186.patch.00bf0698b1c6@nixpkgs.nixlore.dev>
+In-Reply-To: <349186@nixpkgs.nixlore.dev>
+References: <349186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349186/commits/00bf0698b1c653da3f7ebf9c41b31f6047a0d0f9
 X-GitHub-Login: yuanw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think haskell packages nanovg and monomer were marked with badPlatforms with darwin were due to mesa cannot build on darwin. https://github.com/NixOS/nixpkgs/pull/272166 fix mesa build on darwin. I tested build a monomer app on aarch64-darwin, the app renders correctly afaict.
-drop mesa related darwin badPlatforms
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+update package.yaml
 ---
+ .../haskell-modules/configuration-hackage2nix/main.yaml       | 4 ----
+ pkgs/development/haskell-modules/hackage-packages.nix         | 4 ----
+ 2 files changed, 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349186
-base-commit: 50ff8798aeb981dcc1176a5fd6a1684aa22daf1c
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 9eb04c0be56a..926ba3f1bea7 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -742,10 +742,7 @@ unsupported-platforms:
+   mpi-hs-cereal:                                [ aarch64-linux, platforms.darwin ]
+   mpi-hs-store:                                 [ aarch64-linux, platforms.darwin ]
+   mplayer-spot:                                 [ aarch64-linux, platforms.darwin ]
+-  monomer:                                      [ platforms.darwin ] # depends on mesa
+-  monomer-hagrid:                               [ platforms.darwin ] # depends on mesa
+   mptcp-pm:                                     [ platforms.darwin ]
+-  nanovg:                                       [ platforms.darwin ] # depends on mesa
+   netlink:                                      [ platforms.darwin ]
+   network-unexceptional:                        [ platforms.darwin ] # depends on posix-api
+   notifications-tray-icon:                      [ platforms.darwin ] # depends on gi-dbusmenu
+@@ -763,7 +760,6 @@ unsupported-platforms:
+   reactive-balsa:                               [ platforms.darwin ] # depends on alsa-core
+   reflex-dom-fragment-shader-canvas:            [ platforms.darwin, aarch64-linux ]
+   reflex-localize-dom:                          [ platforms.darwin, aarch64-linux ]
+-  rsi-break:                                    [ platforms.darwin ] # depends on monomer
+   rtlsdr:                                       [ platforms.darwin ]
+   rubberband:                                   [ platforms.darwin ]
+   SDL-mixer:                                    [ platforms.darwin ] # depends on mesa
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 36e6f49b756c..61bdb6a72bf7 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -212236,7 +212236,6 @@ self: {
+        ];
+        description = "A GUI library for writing native Haskell applications";
+        license = lib.licenses.bsd3;
+-       badPlatforms = lib.platforms.darwin;
+        mainProgram = "dev-test-app";
+      }) {inherit (pkgs) glew;};
+ 
+@@ -212287,7 +212286,6 @@ self: {
+        testToolDepends = [ hspec-discover ];
+        description = "A datagrid widget for the Monomer library";
+        license = lib.licenses.mit;
+-       badPlatforms = lib.platforms.darwin;
+        hydraPlatforms = lib.platforms.none;
+        broken = true;
+      }) {};
+@@ -218057,7 +218055,6 @@ self: {
+        testHaskellDepends = [ base containers hspec inline-c QuickCheck ];
+        description = "Haskell bindings for nanovg";
+        license = lib.licenses.isc;
+-       badPlatforms = lib.platforms.darwin;
+      }) {inherit (pkgs) freetype; inherit (pkgs) glew; 
+          inherit (pkgs) libGL; inherit (pkgs) libGLU; 
+          inherit (pkgs.xorg) libX11;};
+@@ -267894,7 +267891,6 @@ self: {
+        testHaskellDepends = [ base ];
+        description = "Let your mind know that your hands need a rest!";
+        license = lib.licenses.bsd2;
+-       badPlatforms = lib.platforms.darwin;
+        hydraPlatforms = lib.platforms.none;
+        broken = true;
+      }) {};

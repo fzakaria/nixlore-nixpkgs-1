@@ -1,45 +1,48 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "arthsmn" <arthsmn@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] valuta: 1.2.0 -> 1.3.2
-Date: Thu, 17 Oct 2024 22:46:56 +0000
-Message-ID: <349416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] valuta: 1.2.0 -> 1.3.2
+Date: Thu, 17 Oct 2024 22:46:57 +0000
+Message-ID: <349416.patch.a50f68331620@nixpkgs.nixlore.dev>
+In-Reply-To: <349416@nixpkgs.nixlore.dev>
+References: <349416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349416/commits/a50f68331620a7ac1566a3fed7d39fa30a23780b
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/va/valuta/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349416
-base-commit: ca1c3b1e9f7e0269a00c0ddad30f7d393c186249
+diff --git a/pkgs/by-name/va/valuta/package.nix b/pkgs/by-name/va/valuta/package.nix
+index 3c59df5164c3..a9ea0aeda8cd 100644
+--- a/pkgs/by-name/va/valuta/package.nix
++++ b/pkgs/by-name/va/valuta/package.nix
+@@ -15,7 +15,7 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "valuta";
+-  version = "1.2.0";
++  version = "1.3.2";
+ 
+   pyproject = false;
+ 
+@@ -23,7 +23,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "ideveCore";
+     repo = "Valuta";
+     rev = "v${version}";
+-    hash = "sha256-ygroF9hlmsjQTocly7CNL6zQi4N6h8va/ZkJ8w8QHms=";
++    hash = "sha256-g2x+pqs7dXdTMSxzSU5TeQtE+Q+tdQ93xaMtUVEE5/U=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -43,6 +43,7 @@ python3Packages.buildPythonApplication rec {
+   ];
+ 
+   propagatedBuildInputs = with python3Packages; [
++    babel
+     dbus-python
+     pygobject3
+   ];

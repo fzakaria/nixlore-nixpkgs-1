@@ -1,17 +1,26 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: optionally hide buy button
-Date: Thu, 17 Oct 2024 00:30:31 +0000
-Message-ID: <349147.rc1803956534@nixpkgs.nixlore.dev>
-In-Reply-To: <349147.rc1803948250@nixpkgs.nixlore.dev>
-References: <349147@nixpkgs.nixlore.dev> <349147.rc1803948250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beedii: init at 1.0.0
+Date: Thu, 17 Oct 2024 00:31:24 +0000
+Message-ID: <349097.c2418244093@nixpkgs.nixlore.dev>
+In-Reply-To: <349097@nixpkgs.nixlore.dev>
+References: <349097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349147#discussion_r1803956534
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349097#issuecomment-2418244093
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+## `nixpkgs-review` result
 
-I think reworking the package is a good idea. I recently had to apply a package to the server and noticed that I sort of got lucky that I could apply it. It probably makes sense to structure each package so that patches and tweaks can be applied in an obvious way to each component separately.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349097`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- beedii

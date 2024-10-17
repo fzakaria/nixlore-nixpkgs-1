@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python312Packages.jupyter-console` build failure on x86_64-linux as of `8ff900b1`
-Date: Thu, 17 Oct 2024 19:42:35 +0000
-Message-ID: <347371.c2420386770@nixpkgs.nixlore.dev>
-In-Reply-To: <347371@nixpkgs.nixlore.dev>
-References: <347371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-redis-exporter: 1.63.0 -> 1.65.0
+Date: Thu, 17 Oct 2024 19:55:56 +0000
+Message-ID: <347246.merged.1729194956@nixpkgs.nixlore.dev>
+In-Reply-To: <347246@nixpkgs.nixlore.dev>
+References: <347246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347371#issuecomment-2420386770
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347246
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe I fixed it in https://github.com/NixOS/nixpkgs/pull/349010.
+Merged into master as 37f1d8ff1ac96e1ecf860f7c82e7130ba1f0c736.

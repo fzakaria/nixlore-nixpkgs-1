@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qogir-kde: 0-unstable-2024-09-01 -> 0-unstable-2024-09-21
-Date: Thu, 17 Oct 2024 11:22:42 +0000
-Message-ID: <344970.merged.1729164162@nixpkgs.nixlore.dev>
-In-Reply-To: <344970@nixpkgs.nixlore.dev>
-References: <344970@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 24.11 - Feature Freeze & Release Blockers
+Date: Thu, 17 Oct 2024 15:08:39 +0000
+Message-ID: <344920.c2419816472@nixpkgs.nixlore.dev>
+In-Reply-To: <344920@nixpkgs.nixlore.dev>
+References: <344920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344970
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344920#issuecomment-2419816472
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff3e9d65c8fd2f2cc79be786a1c49f6341e2401f.
+With #347810 being merged, the Xen Project Hypervisor is ready for 24.11. The current collectd PR, the documentation and the VM/stubdom builder are scheduled for 25.05.

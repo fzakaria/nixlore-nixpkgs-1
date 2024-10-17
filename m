@@ -1,15 +1,16 @@
-From: "lukts30" <lukts30@users.noreply.github.com>
+From: "magistau" <magistau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libguestfs-with-appliance: use symlinkJoin & patch GUESTFS_DEFAULT_PATH
-Date: Thu, 17 Oct 2024 18:32:26 +0000
-Message-ID: <345999.closed.1729189946@nixpkgs.nixlore.dev>
-In-Reply-To: <345999@nixpkgs.nixlore.dev>
-References: <345999@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `python3Packages.jaraco-path` on darwin
+Date: Thu, 17 Oct 2024 19:35:00 +0000
+Message-ID: <346003.c2420374546@nixpkgs.nixlore.dev>
+In-Reply-To: <346003@nixpkgs.nixlore.dev>
+References: <346003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345999
-X-GitHub-Login: lukts30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346003#issuecomment-2420374546
+X-GitHub-Login: magistau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+rel: #333311
+probably fixed by #336801?

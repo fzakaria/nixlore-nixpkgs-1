@@ -1,27 +1,31 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dnsdiag: init at 2.5.0
-Date: Thu, 17 Oct 2024 23:11:07 +0000
-Message-ID: <348593.rc1805569881@nixpkgs.nixlore.dev>
-In-Reply-To: <348593.rc1801008680@nixpkgs.nixlore.dev>
-References: <348593@nixpkgs.nixlore.dev> <348593.rc1801008680@nixpkgs.nixlore.dev>
+Date: Thu, 17 Oct 2024 23:15:39 +0000
+Message-ID: <348593.c2420825258@nixpkgs.nixlore.dev>
+In-Reply-To: <348593@nixpkgs.nixlore.dev>
+References: <348593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348593#discussion_r1805569881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348593#issuecomment-2420825258
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/attack-flow/package.nix b/pkgs/by-name/at/attack-flow/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  lib,
-> +  python3,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +python3.pkgs.buildPythonApplication rec {
-> +  pname = "attack-flow";
-> +  version = "2.1.7";
+## `nixpkgs-review` result
 
-`attack-flow` should have been part of this PR. Sorry for that.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 348593`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- dnsdiag
+- dnsdiag.dist
+- python311Packages.cymruwhois
+- python311Packages.cymruwhois.dist
+- python312Packages.cymruwhois
+- python312Packages.cymruwhois.dist

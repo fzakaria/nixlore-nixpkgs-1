@@ -1,15 +1,23 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tensorstore: add aarch64-linux support
-Date: Thu, 17 Oct 2024 19:24:13 +0000
-Message-ID: <347615.merged.1729193053@nixpkgs.nixlore.dev>
-In-Reply-To: <347615@nixpkgs.nixlore.dev>
-References: <347615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscod{e,ium}: add url handler startupWMClass
+Date: Thu, 17 Oct 2024 20:18:39 +0000
+Message-ID: <347688.c2420476609@nixpkgs.nixlore.dev>
+In-Reply-To: <347688@nixpkgs.nixlore.dev>
+References: <347688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347615
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347688#issuecomment-2420476609
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0250de1b2e5500c26fb16a9a0e5f5a0d2e9aadaf.
+@dramforever My suspicions have been confirmed: vscode sets another wmclass for the url handler, meaning this is indeed a upstream issue beyond the desktop items
+
+![grafik](https://github.com/user-attachments/assets/53bf0137-194f-4119-aafb-1685e9707492)
+
+(Note that these were both opened with the regular desktop file)
+
+---
+
+Edit: This got fixed very recently and should hit v1.95 (https://github.com/microsoft/vscode/pull/231472 / https://github.com/microsoft/vscode/issues/154693)

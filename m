@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntpstat: init at 0.6
-Date: Thu, 17 Oct 2024 04:16:10 +0000
-Message-ID: <349196.rc1804078469@nixpkgs.nixlore.dev>
-In-Reply-To: <349196.patch.67147392357b@nixpkgs.nixlore.dev>
-References: <349196@nixpkgs.nixlore.dev> <349196.patch.67147392357b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] mattermost: 9.5.10 -> 9.5.11
+Date: Thu, 17 Oct 2024 04:16:12 +0000
+Message-ID: <349197.c2418462742@nixpkgs.nixlore.dev>
+In-Reply-To: <349197@nixpkgs.nixlore.dev>
+References: <349197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349196#discussion_r1804078469
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349197#issuecomment-2418462742
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nt/ntpstat/package.nix b/pkgs/by-name/nt/ntpstat/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  '';
-> +
-> +  installPhase = ''
-> +    make prefix=$out install
-> +  '';
-> +
-> +  meta = {
-> +    description = "Print NTP status";
-
-```suggestion
-    description = "Print the ntpd or chronyd synchronisation status";
-```
+Just cherry picked the version bump, since, by sheer chance, matterbridge was right next to these in all-packages.nix and got moved to by-name too, but not in release-24.05!

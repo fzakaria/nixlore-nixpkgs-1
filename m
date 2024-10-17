@@ -1,75 +1,66 @@
-From: "K900" <me@0upti.me>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] linux-firmware: 20240909 -> 20241017
+Subject: [PATCH 1/2] splice.nix: make `pkgs` `splicedPackages` when required
 Date: Thu, 17 Oct 2024 16:13:49 +0000
-Message-ID: <349315.patch.e1eef410db34@nixpkgs.nixlore.dev>
-In-Reply-To: <349315@nixpkgs.nixlore.dev>
-References: <349315@nixpkgs.nixlore.dev>
+Message-ID: <349316.patch.41960fcdacba@nixpkgs.nixlore.dev>
+In-Reply-To: <349316@nixpkgs.nixlore.dev>
+References: <349316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349315/commits/e1eef410db34eae6a8ccccf5ae564ade129e10b2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349316/commits/41960fcdacbafa81ed5daf40d378b490fc5e81ca
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit beb7aeeca17873a52b00252ec07d89da7423f4e7)
----
- .../linux/firmware/linux-firmware/default.nix | 31 ++++++++++++++++---
- 1 file changed, 26 insertions(+), 5 deletions(-)
+This will make `pkgs` used in `callPackage`, and `pkgsCross.X.pkgs` have
+packages with `__spliced`.
 
-diff --git a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-index ce75a4e30495..a3fa3f511b19 100644
---- a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-@@ -1,25 +1,46 @@
- { stdenvNoCC
- , fetchzip
-+, findutils
- , lib
-+, python3
- , rdfind
- , which
-+, writeShellScriptBin
- }:
--
--stdenvNoCC.mkDerivation rec {
-+let
-+  # check-whence.py attempts to call `git ls-files`, but we don't have a .git,
-+  # because we've just downloaded a snapshot. We do, however, know that we're
-+  # in a perfectly pristine tree, so we can fake just enough of git to run it.
-+  gitStub = writeShellScriptBin "git" ''
-+    if [ "$1" == "ls-files" ]; then
-+      ${lib.getExe findutils} -type f -printf "%P\n"
-+    else
-+      echo "Git stub called with unexpected arguments $@" >&2
-+      exit 1
-+    fi
-+  '';
-+in stdenvNoCC.mkDerivation rec {
-   pname = "linux-firmware";
--  version = "20240909";
-+  version = "20241017";
+https://www.github.com/NixOS/nixpkgs/blob/3029741718f4c765fbc5ebf76bea3d6c8ff15fe5/pkgs/development/interpreters/python/passthrufun.nix#L37
+
+https://www.github.com/NixOS/nixpkgs/blob/d2bd9a39dec88eddd5c192abee69939e67f43d12/pkgs/top-level/python-packages.nix#L10720
+
+```
+nix-repl> pkgsCross.aarch64-multiplatform.python3Packages.protobuf4.protobuf.__spliced
+error:
+       … while evaluating the attribute 'aarch64-multiplatform.python3Packages.protobuf4.protobuf.__spliced'
+         at /home/artturin/nixgits/my-nixpkgs/.worktree/1/pkgs/development/python-modules/protobuf/4.nix:119:13:
+          118|   passthru = {
+          119|     inherit protobuf;
+             |             ^
+          120|   };
+
+       error: attribute '__spliced' missing
+       at «string»:1:1:
+            1| pkgsCross.aarch64-multiplatform.python3Packages.protobuf4.protobuf.__spliced
+             | ^
+```
+
+to
+
+```
+nix-repl> pkgsCross.aarch64-multiplatform.python3Packages.protobuf4.protobuf.__spliced
+{
+  buildBuild = «derivation /nix/store/s7da5mfvx4h1n86j78knaj9cprglxqz6-protobuf-25.4.drv»;
+  buildHost = «derivation /nix/store/s7da5mfvx4h1n86j78knaj9cprglxqz6-protobuf-25.4.drv»;
+  buildTarget = «repeated»;
+  hostHost = «derivation /nix/store/mszvybzs4zxh43awyrjnybsfcb265n9r-protobuf-aarch64-unknown-linux-gnu-25.4.drv»;
+  hostTarget = «repeated»;
+}
+```
+---
+ pkgs/top-level/splice.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+index 3b600c22f60e..e9e1ba02bf81 100644
+--- a/pkgs/top-level/splice.nix
++++ b/pkgs/top-level/splice.nix
+@@ -151,6 +151,8 @@ in
  
-   src = fetchzip {
-     url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/snapshot/linux-firmware-${version}.tar.gz";
--    hash = "sha256-3nwo4lGTV5PlsxZXa5D/7upaB+5XfXFZHbgEO5jnRrw=";
-+    hash = "sha256-q4StJdoLCHQThFTzhxETDYlQP/ywmb3vwCr13xtrQzc=";
-   };
+   newScope = extra: lib.callPackageWith (pkgsForCall // extra);
  
-+  postUnpack = ''
-+    patchShebangs .
-+  '';
++  pkgs = if actuallySplice then splicedPackages // { recurseForDerivations = false; } else pkgs;
 +
-   nativeBuildInputs = [
-+    gitStub
-+    python3
-     rdfind
-     which
-   ];
- 
--  installFlags = [ "DESTDIR=$(out)" ];
-+  installTargets = [ "install" "dedup" ];
-+  makeFlags = [ "DESTDIR=$(out)" ];
- 
-   # Firmware blobs do not need fixing and should not be modified
-   dontFixup = true;
+   # prefill 2 fields of the function for convenience
+   makeScopeWithSplicing = lib.makeScopeWithSplicing splicePackages pkgs.newScope;
+   makeScopeWithSplicing' = lib.makeScopeWithSplicing' { inherit splicePackages; inherit (pkgs) newScope; };

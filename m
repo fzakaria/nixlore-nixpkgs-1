@@ -1,15 +1,21 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "chrisguida" <chrisguida@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tetrio-desktop: run with --in-process-gpu flag
-Date: Mon, 07 Oct 2024 22:29:51 +0000
-Message-ID: <309975.c2398035619@nixpkgs.nixlore.dev>
-In-Reply-To: <309975@nixpkgs.nixlore.dev>
-References: <309975@nixpkgs.nixlore.dev>
+Subject: Re: nss-cacert fails to build with extra cert
+Date: Thu, 17 Oct 2024 23:57:37 +0000
+Message-ID: <309623.c2420887566@nixpkgs.nixlore.dev>
+In-Reply-To: <309623@nixpkgs.nixlore.dev>
+References: <309623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309975#issuecomment-2398035619
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309623#issuecomment-2420887566
+X-GitHub-Login: chrisguida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good, thank you for your work and testing @qubitnano even if this didn't get merged :sweat_smile:
+it seems this is breaking the new version of nss-cacert:
+
+`security.pki.certificateFiles = [ "/root/cert" ];`
+
+It worked on the old version and is preventing from from updating my system.
+
+What is the new way to install a custom cert?

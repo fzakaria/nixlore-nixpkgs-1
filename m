@@ -1,38 +1,28 @@
-From: "Ali Rizvi" <perm-iterate-0b@icloud.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ansiwrap: mark as broken
-Date: Thu, 17 Oct 2024 01:08:39 +0000
-Message-ID: <349175.patch.fbe291163918@nixpkgs.nixlore.dev>
-In-Reply-To: <349175@nixpkgs.nixlore.dev>
-References: <349175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixedit: init at 1.0.0
+Date: Thu, 17 Oct 2024 01:11:06 +0000
+Message-ID: <349169.rc1803978169@nixpkgs.nixlore.dev>
+In-Reply-To: <349169.patch.5287eab07efe@nixpkgs.nixlore.dev>
+References: <349169@nixpkgs.nixlore.dev> <349169.patch.5287eab07efe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349175/commits/fbe291163918fb606994e568dcf182f0d29cdbb5
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349169#discussion_r1803978169
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansiwrap/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ni/nixedit/package.nix b/pkgs/by-name/ni/nixedit/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  coreutils,
+> +  makeWrapper,
+> +  dialog,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "nixedit";
+> +  version = "1.0.0";
 
-diff --git a/pkgs/development/python-modules/ansiwrap/default.nix b/pkgs/development/python-modules/ansiwrap/default.nix
-index f45f8c0ccaf0..48963155d0c0 100644
---- a/pkgs/development/python-modules/ansiwrap/default.nix
-+++ b/pkgs/development/python-modules/ansiwrap/default.nix
-@@ -9,7 +9,6 @@
-   setuptools,
-   textwrap3,
- }:
--
- buildPythonPackage rec {
-   pname = "ansiwrap";
-   version = "0.8.4";
-@@ -47,5 +46,7 @@ buildPythonPackage rec {
-     changelog = "https://github.com/jonathaneunice/ansiwrap/blob/master/CHANGES.yml";
-     license = licenses.asl20;
-     maintainers = [ ];
-+
-+    broken = true;
-   };
- }
+The upstream repo has no tags. How do you know  this is 1.0.0?
+("It is in my mind, I am an upstream developer"  is not acceptable.)

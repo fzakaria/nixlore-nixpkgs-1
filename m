@@ -1,51 +1,81 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencv: restore sfm module
-Date: Thu, 17 Oct 2024 21:32:30 +0000
-Message-ID: <349383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencv4: restore sfm module
+Date: Thu, 17 Oct 2024 21:32:31 +0000
+Message-ID: <349383.patch.029555ec8d58@nixpkgs.nixlore.dev>
+In-Reply-To: <349383@nixpkgs.nixlore.dev>
+References: <349383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349383/commits/029555ec8d5802df415d530aa5a8962d5354f918
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The sfm module in opencv was removed in #119193. This change restores it by adding glog as a dependency again.
-
-Fixes #298916
-
-cc @RuRo
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
+ pkgs/development/libraries/opencv/4.x.nix   | 10 ++++++++--
+ pkgs/development/libraries/opencv/tests.nix |  5 +++--
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349383
-base-commit: 48513a6a02950f7269a047d7fd2e77d0c4191c84
+diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+index 0a48e4da8563..e05c1f65dd12 100644
+--- a/pkgs/development/libraries/opencv/4.x.nix
++++ b/pkgs/development/libraries/opencv/4.x.nix
+@@ -10,6 +10,7 @@
+ , hdf5
+ , boost
+ , glib
++, glog
+ , gflags
+ , protobuf_21
+ , config
+@@ -305,6 +306,7 @@ effectiveStdenv.mkDerivation {
+     boost
+     gflags
+     glib
++    glog
+     pcre2
+     protobuf_21
+     zlib
+@@ -397,11 +399,13 @@ effectiveStdenv.mkDerivation {
+     cmake
+     pkg-config
+     unzip
+-  ] ++ optionals enablePython [
++  ] ++ optionals enablePython ([
+     pythonPackages.pip
+     pythonPackages.wheel
+     pythonPackages.setuptools
+-  ] ++ optionals enableCuda [
++  ] ++ optionals (effectiveStdenv.hostPlatform == effectiveStdenv.buildPlatform) [
++    pythonPackages.pythonImportsCheckHook
++  ]) ++ optionals enableCuda [
+     cudaPackages.cuda_nvcc
+   ];
+ 
+@@ -545,6 +549,8 @@ effectiveStdenv.mkDerivation {
+     popd
+   '';
+ 
++  pythonImportsCheck = [ "cv2" "cv2.sfm" ];
++
+   passthru = {
+     cudaSupport = enableCuda;
+ 
+diff --git a/pkgs/development/libraries/opencv/tests.nix b/pkgs/development/libraries/opencv/tests.nix
+index dec10c1b13ab..a06d7994794f 100644
+--- a/pkgs/development/libraries/opencv/tests.nix
++++ b/pkgs/development/libraries/opencv/tests.nix
+@@ -49,8 +49,9 @@ let
+     export OPENCV_TEST_DATA_PATH="$tmpPath/opencv_extra/testdata"
+     export OPENCV_SAMPLES_DATA_PATH="${opencv4.package_tests}/samples/data"
+ 
+-    #ignored tests because of gtest error - "Test code is not available due to compilation error with GCC 11"
+-    export GTEST_FILTER="-AsyncAPICancelation/cancel*"
++    # ignored tests because of gtest error - "Test code is not available due to compilation error with GCC 11"
++    # ignore test due to numerical instability
++    export GTEST_FILTER="-AsyncAPICancelation/cancel*:Photo_CalibrateDebevec.regression"
+   '';
+   accuracyTests = lib.optionalString runAccuracyTests ''
+     ${ builtins.concatStringsSep "\n"

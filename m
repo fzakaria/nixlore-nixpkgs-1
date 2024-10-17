@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: init
-Date: Thu, 17 Oct 2024 20:58:24 +0000
-Message-ID: <349360.rc1805425878@nixpkgs.nixlore.dev>
+Date: Thu, 17 Oct 2024 20:59:22 +0000
+Message-ID: <349360.rc1805426754@nixpkgs.nixlore.dev>
 In-Reply-To: <349360.r2376259821@nixpkgs.nixlore.dev>
 References: <349360@nixpkgs.nixlore.dev> <349360.r2376259821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#discussion_r1805425878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#discussion_r1805426754
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,230 @@
 > [...]
 > +
+> +    if calculated_checksum != expected_checksum:
+> +        raise Exception(f"Hash mismatch! File fetched from {url} had checksum {calculated_checksum}, expected {expected_checksum}.")
+> +
 > +
 > +# TODO: support other repositories
 > +#       or maybe allow getting downloadUrl through an API request
 > +def download_tarball(args: tuple[dict, str]):
-> +    pkg, out_dir = args
-> +    downloadUrl = "https://crates.io/api/v1/crates"
-> +    url = f"{downloadUrl}/{pkg["name"]}/{pkg["version"]}/download"
 
-We may want to use `urllib.urljoin` (also `downloadUrl` -> to pep8 `download_url`)
+A `TypeDict` would provide more insight on what keys the dictionary has

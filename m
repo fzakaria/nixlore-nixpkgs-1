@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: immersed: An difference between immersed's directory name and pname attribute
-Date: Thu, 17 Oct 2024 08:32:34 +0000
-Message-ID: <349194.closed.1729153954@nixpkgs.nixlore.dev>
-In-Reply-To: <349194@nixpkgs.nixlore.dev>
-References: <349194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: fix byte index bounds checking
+Date: Thu, 17 Oct 2024 08:33:49 +0000
+Message-ID: <349230.r2374534790@nixpkgs.nixlore.dev>
+In-Reply-To: <349230@nixpkgs.nixlore.dev>
+References: <349230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349194
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349230#pullrequestreview-2374534790
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
+
+Let's not patch neovim. It's easy enough to use nightly if you have the issue https://github.com/nix-community/neovim-nightly-overlay/

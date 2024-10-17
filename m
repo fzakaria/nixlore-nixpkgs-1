@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.findpython: 0.6.1 -> 0.6.2
-Date: Thu, 17 Oct 2024 09:23:03 +0000
-Message-ID: <349193.merged.1729156983@nixpkgs.nixlore.dev>
-In-Reply-To: <349193@nixpkgs.nixlore.dev>
-References: <349193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greetd.tuigreet: add man page
+Date: Thu, 17 Oct 2024 09:23:35 +0000
+Message-ID: <349180.rc1804421841@nixpkgs.nixlore.dev>
+In-Reply-To: <349180.rc1804061522@nixpkgs.nixlore.dev>
+References: <349180@nixpkgs.nixlore.dev> <349180.rc1804061522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349193
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349180#discussion_r1804421841
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 874f1fa74d316bbf742a9d9f1d075edda73c5bbc.
+> diff --git a/pkgs/applications/display-managers/greetd/tuigreet.nix b/pkgs/applications/display-managers/greetd/tuigreet.nix
+> @@ -16,6 +18,14 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>    cargoHash = "sha256-RkJjAmZ++4nc/lLh8g0LxGq2DjZGxQEjFOl8Yzx116A=";
+> 
+> +  nativeBuildInputs = [ scdoc ];
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/share/man/man1
+> +
+> +    scdoc < contrib/man/tuigreet-1.scd > $out/share/man/man1/tuigreet.1
+
+scdoc is still needed, but the output can be installed by `installManpage` to indicate that we are installing manpage here

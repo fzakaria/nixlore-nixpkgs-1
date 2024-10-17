@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.python-bsblan: 0.6.2 -> 0.6.4
-Date: Thu, 17 Oct 2024 21:54:12 +0000
-Message-ID: <349398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pyrisco: 0.6.4 -> 0.6.5
+Date: Thu, 17 Oct 2024 21:54:29 +0000
+Message-ID: <349399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349399
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/liudger/python-bsblan/compare/refs/tags/v0.6.2...v0.6.4
+Diff: https://github.com/OnFreund/pyrisco/compare/refs/tags/v0.6.4...v0.6.5
 
-Changelog: https://github.com/liudger/python-bsblan/releases/tag/v0.6.4
+Changelog: https://github.com/OnFreund/pyrisco/releases/tag/v0.6.5
 
 ## Things done
 
@@ -45,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/349398
-base-commit: ec1e6b5535e31c031fbdc382ab27f0c063491251
+GitHub: https://github.com/NixOS/nixpkgs/pull/349399
+base-commit: 67a6f34ca0281aaa7397738aeadf828fe654b3a3

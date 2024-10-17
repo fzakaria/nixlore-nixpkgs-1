@@ -1,16 +1,15 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.XSParseKeyword: 0.44 -> 0.46
-Date: Thu, 17 Oct 2024 13:58:10 +0000
-Message-ID: <349112.c2419630039@nixpkgs.nixlore.dev>
-In-Reply-To: <349112@nixpkgs.nixlore.dev>
-References: <349112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.bugzilla: misc refactoring
+Date: Thu, 17 Oct 2024 13:58:50 +0000
+Message-ID: <349141.c2419631674@nixpkgs.nixlore.dev>
+In-Reply-To: <349141@nixpkgs.nixlore.dev>
+References: <349141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349112#issuecomment-2419630039
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349141#issuecomment-2419631674
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build perl538Packages.XSParseKeyword
-@ofborg build perl540Packages.XSParseKeyword
+@dotlambda That is not a new package. I am not sure I should rename it here, or touch the build system configuration. This PR only bumps the version. I assume there are good reasons to do the proposed refactoring, but perhaps these changes belong to a separate PR? Let me know, I am new to the project and don't know what is acceptable here.

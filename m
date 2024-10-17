@@ -1,15 +1,30 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: apparmor-d
-Date: Wed, 16 Oct 2024 15:29:13 +0000
-Message-ID: <331645.c2417178065@nixpkgs.nixlore.dev>
-In-Reply-To: <331645@nixpkgs.nixlore.dev>
-References: <331645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hunspellDicts.id_ID: init at 24.8.0.2
+Date: Thu, 17 Oct 2024 13:51:41 +0000
+Message-ID: <331917.rc1804830242@nixpkgs.nixlore.dev>
+In-Reply-To: <331917.patch.0ae7f47d5de0@nixpkgs.nixlore.dev>
+References: <331917@nixpkgs.nixlore.dev> <331917.patch.0ae7f47d5de0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331645#issuecomment-2417178065
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331917#discussion_r1804830242
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am currently working on making the packaging more useful, with the ultimate goal to have apparmor.d properly integrared into the nixos module system. Current progress is good, and i did also manage to patch some of the path specifics of apparmor.d. But i am not done yet either. I'll likely open a draft PR some time next week when i have talked with more people about the future of apparmor.d on nixos.
+> diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
+> @@ -846,6 +846,31 @@ rec {
+> [...]
+>    };
+>  
+> +  /* INDONESIA */
+> +
+> +  id_ID = mkDict rec {
+> +    pname = "hunspell-dict-id-libreoffice";
+> +    version = "24.8.0.2";
+> +    dictFileName = "id_ID";
+
+```suggestion
+    dictFileName = "id_ID";
+    sourceRoot = "id";
+```

@@ -1,51 +1,34 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: gotenberg fails because LibreOffice tries to write temp file to /
-Date: Thu, 17 Oct 2024 03:10:21 +0000
-Message-ID: <349123.c2418404605@nixpkgs.nixlore.dev>
+Date: Thu, 17 Oct 2024 03:10:24 +0000
+Message-ID: <349123.c2418404643@nixpkgs.nixlore.dev>
 In-Reply-To: <349123@nixpkgs.nixlore.dev>
 References: <349123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349123#issuecomment-2418404605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349123#issuecomment-2418404643
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Checking now if increasing `--api-timeout` fixes it.
+Another thing that's currently bad with the server:
 
-@pyrox0 I got it to work now with `--api-timeout=300s`. The server I have this on is bit slow.
+`systemctl stop gotenberg.service` has an unnecessary delay, even when the queue is empty; this makes NixOS operations slow:
 
-My full config that works:
-
-```nix
-  services.paperless = {
-    enable = true;
-    consumptionDir = "/heimserver/paperless-inbox";
-    consumptionDirIsPublic = true;
-    settings = {
-      PAPERLESS_CONSUMER_RECURSIVE = true;
-      PAPERLESS_OCR_LANGUAGE = "deu+eng";
-      PAPERLESS_TIKA_ENABLED = "1";
-      PAPERLESS_TIKA_GOTENBERG_ENDPOINT = "http://localhost:${toString config.services.gotenberg.port}";
-      PAPERLESS_TIKA_ENDPOINT = "http://${config.services.tika.listenAddress}:${toString config.services.tika.port}";
-    };
-  };
-  services.tika = {
-    enable = true;
-    package = unstable.tika; # TODO: Remove with NixOS >= 24.11
-  };
-  services.gotenberg = {
-    enable = true;
-    package = unstable.gotenberg; # TODO: Remove with NixOS >= 24.11
-    timeout = 300;
-  };
-  systemd.services.gotenberg.environment = {
-    HOME = "/run/gotenberg";
-  };
-  systemd.services.gotenberg.serviceConfig = {
-     SystemCallFilter = lib.mkAfter ["@chown"]; # TODO remove when fixed
-     WorkingDirectory = "/run/gotenberg";
-     RuntimeDirectory = "gotenberg";
-  };
 ```
+Oct 17 03:06:22 hp2 systemd[1]: Stopping Gotenberg API server...
+Oct 17 03:06:22 hp2 gotenberg[3541371]: [SYSTEM] graceful shutdown of 30s
+Oct 17 03:06:22 hp2 gotenberg[3541371]: [SYSTEM] prometheus: application stopped
+Oct 17 03:06:22 hp2 gotenberg[3541371]: [SYSTEM] api: application stopped
+  -- 30 seconds sleep here
+Oct 17 03:06:52 hp2 gotenberg[3541371]: [SYSTEM] chromium: application stopped
+Oct 17 03:06:52 hp2 gotenberg[3541371]: [SYSTEM] libreoffice-api: application stopped
+Oct 17 03:06:52 hp2 systemd[1]: gotenberg.service: Deactivated successfully.
+```
+
+That sleep seems to apply only to the `chromium` and `libreoffice-api` parts.
+
+We should try to make it so that it stops without timeout if the queue is empty.
+
+**Edit:** Filed as https://github.com/gotenberg/gotenberg/issues/1022

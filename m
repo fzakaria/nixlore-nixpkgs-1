@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] system76-power & system76-scheduler: pkgs.linuxPackages -> pkgs
-Date: Thu, 17 Oct 2024 06:21:57 +0000
-Message-ID: <342921.c2418626565@nixpkgs.nixlore.dev>
-In-Reply-To: <342921@nixpkgs.nixlore.dev>
-References: <342921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: import missing googleapis-common-protos dep
+Date: Thu, 17 Oct 2024 07:23:22 +0000
+Message-ID: <342865.merged.1729149802@nixpkgs.nixlore.dev>
+In-Reply-To: <342865@nixpkgs.nixlore.dev>
+References: <342865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342921#issuecomment-2418626565
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342865
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you mind squashing the aliases for each package into the commits that move the attributes?  It's nice if there isn't an in-between state where the alias isn't there.
+Merged into master as 5d89e8af0c6abf02ea2bbe98d11f489c3ed0e2d5.

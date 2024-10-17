@@ -1,29 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixedit: init at 1.0.0
-Date: Thu, 17 Oct 2024 05:48:33 +0000
-Message-ID: <349169.rc1804146920@nixpkgs.nixlore.dev>
-In-Reply-To: <349169.patch.5287eab07efe@nixpkgs.nixlore.dev>
-References: <349169@nixpkgs.nixlore.dev> <349169.patch.5287eab07efe@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] python312Packages.js2py: mark insecure
+Date: Thu, 17 Oct 2024 05:55:41 +0000
+Message-ID: <349209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349169#discussion_r1804146920
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349209
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixedit/package.nix b/pkgs/by-name/ni/nixedit/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "nixedit";
-> +  version = "1.0.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "fndov";
-> +    repo = "nixedit";
-> +    rev = "72b7ca8933efbf0d4295b7c7704eac2fb66d9b69";
+Bot-based backport to `release-24.05`, triggered by a label in #348943.
 
-```suggestion
-    rev = "refs/tags/${version}";
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349209
+base-commit: 84c2b044c021d61a36ef6f7dc451f4e57e750d53

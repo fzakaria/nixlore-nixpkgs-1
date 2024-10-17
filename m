@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "alexyao2015" <alexyao2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gotenberg fails because LibreOffice tries to write temp file to /
-Date: Thu, 17 Oct 2024 03:17:18 +0000
-Message-ID: <349123.c2418410518@nixpkgs.nixlore.dev>
-In-Reply-To: <349123@nixpkgs.nixlore.dev>
-References: <349123@nixpkgs.nixlore.dev>
+Subject: Re: System Monitor Sensor Freeze
+Date: Thu, 17 Oct 2024 03:18:24 +0000
+Message-ID: <349162.c2418411449@nixpkgs.nixlore.dev>
+In-Reply-To: <349162@nixpkgs.nixlore.dev>
+References: <349162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349123#issuecomment-2418410518
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349162#issuecomment-2418411449
+X-GitHub-Login: alexyao2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pyrox0 I suspect that `--gotenberg-graceful-shutdown-duration` is simply not working as advertised. I'll file an upstream issue to clarify.
+Okay huge improvement on unstable. No issues there. Sorry about the false reports.

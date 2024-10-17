@@ -1,55 +1,19 @@
-From: "Ali Rizvi" <perm-iterate-0b@icloud.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] greetd.tuigreet: add man page
-Date: Thu, 17 Oct 2024 01:51:04 +0000
-Message-ID: <349180.patch.fc6f12b97848@nixpkgs.nixlore.dev>
-In-Reply-To: <349180@nixpkgs.nixlore.dev>
-References: <349180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ncspot: 1.1.2 -> 1.2.0
+Date: Thu, 17 Oct 2024 01:55:07 +0000
+Message-ID: <349167.c2418329338@nixpkgs.nixlore.dev>
+In-Reply-To: <349167@nixpkgs.nixlore.dev>
+References: <349167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349180/commits/fc6f12b97848aec765ee84f0dfdc110851024316
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349167#issuecomment-2418329338
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../display-managers/greetd/tuigreet.nix      | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 349167` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/display-managers/greetd/tuigreet.nix b/pkgs/applications/display-managers/greetd/tuigreet.nix
-index 11ca43c61436..39e6d482f2c0 100644
---- a/pkgs/applications/display-managers/greetd/tuigreet.nix
-+++ b/pkgs/applications/display-managers/greetd/tuigreet.nix
-@@ -1,8 +1,11 @@
--{ lib
--, rustPlatform
--, fetchFromGitHub
--}:
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
- 
-+  installShellFiles,
-+  scdoc,
-+}:
- rustPlatform.buildRustPackage rec {
-   pname = "tuigreet";
-   version = "0.9.1";
-@@ -16,6 +19,16 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoHash = "sha256-RkJjAmZ++4nc/lLh8g0LxGq2DjZGxQEjFOl8Yzx116A=";
- 
-+  nativeBuildInputs = [
-+    installShellFiles
-+    scdoc
-+  ];
-+
-+  postInstall = ''
-+    scdoc < contrib/man/tuigreet-1.scd > tuigreet.1
-+    installManPage tuigreet.1
-+  '';
-+
-   meta = {
-     description = "Graphical console greeter for greetd";
-     homepage = "https://github.com/apognu/tuigreet";
+  1 package built:
+
+- ncspot

@@ -1,97 +1,49 @@
-From: "Shaw Vrana" <shaw@vranix.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pydot: 2.0.0 -> 3.0.2
-Date: Wed, 16 Oct 2024 23:59:36 +0000
-Message-ID: <349165.patch.eea166ce530e@nixpkgs.nixlore.dev>
-In-Reply-To: <349165@nixpkgs.nixlore.dev>
-References: <349165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] home-assistant-custom-components.homematicip_local: 1.65.0 -> 1.67.0
+Date: Thu, 17 Oct 2024 00:01:37 +0000
+Message-ID: <349166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349165/commits/eea166ce530e6b363ae8e3671a1b58cc49d69d8b
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349166
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #349144
----
- .../python-modules/pydot/default.nix          | 34 +++++++------------
- 1 file changed, 13 insertions(+), 21 deletions(-)
+Diff: https://github.com/danielperna84/custom_homematic/compare/refs/tags/1.65.0...1.67.0
 
-diff --git a/pkgs/development/python-modules/pydot/default.nix b/pkgs/development/python-modules/pydot/default.nix
-index 3cad1aafe06c..282fb753587f 100644
---- a/pkgs/development/python-modules/pydot/default.nix
-+++ b/pkgs/development/python-modules/pydot/default.nix
-@@ -2,30 +2,37 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   substituteAll,
-   graphviz,
-   pytestCheckHook,
-   chardet,
-+  parameterized,
-   pythonOlder,
-   pyparsing,
- }:
- 
- buildPythonPackage rec {
-   pname = "pydot";
--  version = "2.0.0";
--  format = "setuptools";
-+  version = "3.0.2";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-YCRq8hUSP6Bi8hzXkb5n3aI6bygN8J9okZ5jeh5PMjU=";
-+    hash = "sha256-kYDaVAtRs6oJ+/gRQLPt++IxXXeOhYmn0KSmnEEzK64=";
-   };
- 
-+  build-system = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [ pyparsing ];
- 
-   nativeCheckInputs = [
-     chardet
-+    parameterized
-     pytestCheckHook
-   ];
- 
-@@ -36,29 +43,14 @@ buildPythonPackage rec {
-     })
-   ];
- 
--  postPatch = ''
--    # test_graphviz_regression_tests also fails upstream: https://github.com/pydot/pydot/pull/198
--    substituteInPlace test/pydot_unittest.py \
--      --replace "test_graphviz_regression_tests" "no_test_graphviz_regression_tests" \
--    # Patch path for pytestCheckHook
--    substituteInPlace test/pydot_unittest.py \
--      --replace "shapefile_dir = os.path.join(test_dir, 'from-past-to-future')" "shapefile_dir = 'test/from-past-to-future'" \
--      --replace "path = os.path.join(test_dir, TESTS_DIR_1)" "path = os.path.join('test/', TESTS_DIR_1)"
--  '';
--
--  pytestFlagsArray = [ "test/pydot_unittest.py" ];
--
--  disabledTests = [
--    # broken, fixed after 2.0.0
--    "test_graph_with_shapefiles"
--  ];
-+  pytestFlagsArray = [ "test/test_pydot.py" ];
- 
-   pythonImportsCheck = [ "pydot" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Allows to create both directed and non directed graphs from Python";
-     homepage = "https://github.com/erocarrera/pydot";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     maintainers = [ ];
-   };
- }
+Changelog: https://github.com/danielperna84/custom_homematic/blob/1.67.0/changelog.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349166
+base-commit: f67841950fe8e33ae6597cc2dac1bc179c3c2627

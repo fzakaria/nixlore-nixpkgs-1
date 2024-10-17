@@ -1,39 +1,84 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] os-prober: 1.81 -> 1.83
-Date: Thu, 17 Oct 2024 23:04:17 +0000
-Message-ID: <349423.patch.4e063a0511ad@nixpkgs.nixlore.dev>
-In-Reply-To: <349423@nixpkgs.nixlore.dev>
-References: <349423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.types-requests: 2.32.0.20240914 -> 2.32.0.20241016
+Date: Thu, 17 Oct 2024 23:08:29 +0000
+Message-ID: <349418.c2420794074@nixpkgs.nixlore.dev>
+In-Reply-To: <349418@nixpkgs.nixlore.dev>
+References: <349418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349423/commits/4e063a0511ad910b7c1a6bcba324ffce9efe3047
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349418#issuecomment-2420794074
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/os-prober/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/misc/os-prober/default.nix b/pkgs/tools/misc/os-prober/default.nix
-index f48aae8e6df5..cfe673bd58f6 100644
---- a/pkgs/tools/misc/os-prober/default.nix
-+++ b/pkgs/tools/misc/os-prober/default.nix
-@@ -11,14 +11,14 @@ lvm2        # lvs
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.81";
-+  version = "1.83";
-   pname = "os-prober";
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "installer-team";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-3FXfGadIcmKp4qn6ZDcOSQHYsUNP2ObL1cJesNle+8A=";
-+    sha256 = "sha256-cTufM82YE1L7d3kIOtncICInBPEw4o4NzQXB4uDrMKI=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349418`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.tabcmd
+- python311Packages.tabcmd.dist
+- python312Packages.tabcmd
+- python312Packages.tabcmd.dist
+
+  :x: 14 packages failed to build:
+
+- cwltool
+- cwltool.dist
+- python311Packages.cwl-upgrader
+- python311Packages.cwl-upgrader.dist
+- python311Packages.cwl-utils
+- python311Packages.cwl-utils.dist
+- python311Packages.schema-salad
+- python311Packages.schema-salad.dist
+- python312Packages.cwl-upgrader
+- python312Packages.cwl-upgrader.dist
+- python312Packages.cwl-utils
+- python312Packages.cwl-utils.dist
+- python312Packages.schema-salad
+- python312Packages.schema-salad.dist
+
+  :white_check_mark: 35 packages built:
+
+- gphotos-sync
+- gphotos-sync.dist
+- home-assistant-component-tests.vicare
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.djangorestframework-stubs
+- python311Packages.djangorestframework-stubs.dist
+- python311Packages.jsonargparse
+- python311Packages.jsonargparse.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python311Packages.pyarr
+- python311Packages.pyarr.dist
+- python311Packages.pyvicare-neo
+- python311Packages.pyvicare-neo.dist
+- python311Packages.types-requests
+- python311Packages.types-requests.dist
+- python311Packages.unstructured-api-tools
+- python311Packages.unstructured-api-tools.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.djangorestframework-stubs
+- python312Packages.djangorestframework-stubs.dist
+- python312Packages.jsonargparse
+- python312Packages.jsonargparse.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.pyarr
+- python312Packages.pyarr.dist
+- python312Packages.pyvicare-neo
+- python312Packages.pyvicare-neo.dist
+- python312Packages.types-requests
+- python312Packages.types-requests.dist
+- python312Packages.unstructured-api-tools
+- python312Packages.unstructured-api-tools.dist

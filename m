@@ -1,19 +1,26 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gotenberg fails because LibreOffice tries to write temp file to /
-Date: Thu, 17 Oct 2024 02:23:17 +0000
-Message-ID: <349123.c2418356223@nixpkgs.nixlore.dev>
-In-Reply-To: <349123@nixpkgs.nixlore.dev>
-References: <349123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greetd.tuigreet: add man page
+Date: Thu, 17 Oct 2024 02:27:47 +0000
+Message-ID: <349180.c2418360319@nixpkgs.nixlore.dev>
+In-Reply-To: <349180@nixpkgs.nixlore.dev>
+References: <349180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349123#issuecomment-2418356223
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349180#issuecomment-2418360319
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > We'd need to create test files or something, and they would need to be added to nixpkgs
-> 
-> @pyrox0 That should be no problem at all. We just add an XLS file containing `hello world` and check it in.
+## `nixpkgs-review` result
 
-I'm aware of what we could do, my issue is with the constantly bloating size of the nixpkgs tarball. Anything that we add, no matter if it's used or not, is downloaded by every consumer of nixpkgs. Therefore putting testing data inside nixpkgs is not something I see as a good thing.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349180`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- greetd.tuigreet

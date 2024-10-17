@@ -1,45 +1,77 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dependency-track: 4.11.7 -> 4.12.0
-Date: Thu, 17 Oct 2024 10:37:10 +0000
-Message-ID: <349255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dependency-track: 4.11.7 -> 4.12.0
+Date: Thu, 17 Oct 2024 10:37:11 +0000
+Message-ID: <349255.patch.2ffd202e4569@nixpkgs.nixlore.dev>
+In-Reply-To: <349255@nixpkgs.nixlore.dev>
+References: <349255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349255/commits/2ffd202e4569df67ed19bbaebe3808ae9561a3af
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/dependency-track/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349255
-base-commit: b628bd00fbf8e2c5916a648ddc6e72a955af4e11
+diff --git a/pkgs/by-name/de/dependency-track/package.nix b/pkgs/by-name/de/dependency-track/package.nix
+index 64f45f5c0619..ae33be78335c 100644
+--- a/pkgs/by-name/de/dependency-track/package.nix
++++ b/pkgs/by-name/de/dependency-track/package.nix
+@@ -3,6 +3,7 @@
+   buildNpmPackage,
+   fetchFromGitHub,
+   jre_headless,
++  protobuf,
+   cyclonedx-cli,
+   makeWrapper,
+   maven,
+@@ -10,7 +11,7 @@
+   nixosTests,
+ }:
+ let
+-  version = "4.11.7";
++  version = "4.12.0";
+ 
+   frontend = buildNpmPackage {
+     pname = "dependency-track-frontend";
+@@ -20,10 +21,10 @@ let
+       owner = "DependencyTrack";
+       repo = "frontend";
+       rev = version;
+-      hash = "sha256-hgBDzzG90gunnlZeektzdBIdatNjbkDVmNLbxjyxAXE=";
++      hash = "sha256-7omFxT3WBQp6xftgU6ttGgwIGbLXLetQz2ySvsgsQic=";
+     };
+ 
+-    npmDepsHash = "sha256-veyt7fn4g/eh/+2CapQxlEssZP8cQXONpI6sSW299tk=";
++    npmDepsHash = "sha256-LZg3n1+L6tvfC0gBKf8YZd/UMDz04v1V9qrJZrAr4W4=";
+     forceGitDeps = true;
+     makeCacheWritable = true;
+ 
+@@ -40,7 +41,7 @@ maven.buildMavenPackage rec {
+     owner = "DependencyTrack";
+     repo = "dependency-track";
+     rev = version;
+-    hash = "sha256-BMkn9WnUGs4RxH5I1QQ2UDrlo32JcbfjfFcOG5YogLI=";
++    hash = "sha256-FJ4VNDpmVBXU1/URb/Rnu0LXAbxKw6Zd7MPbN4bs9eY=";
+   };
+ 
+   patches = [
+@@ -48,8 +49,14 @@ maven.buildMavenPackage rec {
+     ./0001-add-junixsocket.patch
+   ];
+ 
++  postPatch = ''
++    substituteInPlace pom.xml \
++      --replace-fail '<protocArtifact>''${tool.protoc.version}</protocArtifact>' \
++      "<protocCommand>${protobuf}/bin/protoc</protocCommand>"
++  '';
++
+   mvnJdk = jre_headless;
+-  mvnHash = "sha256-c/JwBiKsXuWbCm1dTCrVc+V/1G7Eii1mUW8xDyewyLs=";
++  mvnHash = "sha256-YrlGVJ0Hp9VHfMD0+hT/9q8tskft6RvszmU4tRAXSAY=";
+   manualMvnArtifacts = [ "com.coderplus.maven.plugins:copy-rename-maven-plugin:1.0.1" ];
+   buildOffline = true;
+ 

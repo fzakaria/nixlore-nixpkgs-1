@@ -1,15 +1,15 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: nix 2.18.5 -> 2.24.7
-Date: Thu, 17 Oct 2024 15:11:58 +0000
-Message-ID: <343147.closed.1729177918@nixpkgs.nixlore.dev>
-In-Reply-To: <343147@nixpkgs.nixlore.dev>
-References: <343147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjxl: 0.10.3 -> 0.11.0
+Date: Thu, 17 Oct 2024 15:31:02 +0000
+Message-ID: <343546.merged.1729179062@nixpkgs.nixlore.dev>
+In-Reply-To: <343546@nixpkgs.nixlore.dev>
+References: <343546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343147
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343546
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging-next as ce5a18153baed7e4d19af4f494fa97f085d9135f.

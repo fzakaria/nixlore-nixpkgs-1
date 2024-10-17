@@ -1,22 +1,16 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "TBWanderer" <TBWanderer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clps2c-compiler: init at 1.0.1
-Date: Tue, 15 Oct 2024 11:53:42 +0000
-Message-ID: <339716.rc1801021780@nixpkgs.nixlore.dev>
-In-Reply-To: <339716.rc1763719581@nixpkgs.nixlore.dev>
-References: <339716@nixpkgs.nixlore.dev> <339716.rc1763719581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cwe-client-cli: 0.3.2 -> 0.3.3
+Date: Thu, 17 Oct 2024 13:19:13 +0000
+Message-ID: <339629.c2419530216@nixpkgs.nixlore.dev>
+In-Reply-To: <339629@nixpkgs.nixlore.dev>
+References: <339629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339716#discussion_r1801021780
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339629#issuecomment-2419530216
+X-GitHub-Login: TBWanderer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clps2c-compiler/package.nix b/pkgs/by-name/cl/clps2c-compiler/package.nix
-> @@ -0,0 +1,74 @@
-> +{
-> +  pkgs,
-
-> I think it would be preferable to pass keystone here instead of using pkgs.
-
-@Gigahawk what do you think about this?
+@Aleksanaa 
+Please merge. I've been waiting for this for a whole month, but nothing has changed.

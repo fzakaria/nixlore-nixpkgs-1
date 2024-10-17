@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.tabula-py: 2.9.3 -> 2.10.0
-Date: Thu, 17 Oct 2024 16:13:53 +0000
-Message-ID: <349317.patch.77f43fedfa3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.tabula-py: update disabled
+Date: Thu, 17 Oct 2024 16:13:54 +0000
+Message-ID: <349317.patch.c4e6c85dc352@nixpkgs.nixlore.dev>
 In-Reply-To: <349317@nixpkgs.nixlore.dev>
 References: <349317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349317/commits/77f43fedfa3fc1d1b70d70f3d44628e05e845cef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349317/commits/c4e6c85dc35222e23d69bc0066044778cc9e1a70
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tabula-py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/tabula-py/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/tabula-py/default.nix b/pkgs/development/python-modules/tabula-py/default.nix
-index 0299d511c25a..5e6144a25034 100644
+index 5e6144a25034..f923942c99be 100644
 --- a/pkgs/development/python-modules/tabula-py/default.nix
 +++ b/pkgs/development/python-modules/tabula-py/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "tabula-py";
--  version = "2.9.3";
-+  version = "2.10.0";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   version = "2.10.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "chezou";
-     repo = "tabula-py";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-dEcVIlK3M7zqRMN7W7mnnMPWhM2A4/qvf0aY61ko4yE=";
-+    hash = "sha256-PQbwm9ho3XtpmZ7N7ASkrV8gk9Jom+yQKlt2fUa948s=";
-   };
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
  
-   postPatch = ''
+   src = fetchFromGitHub {
+     owner = "chezou";

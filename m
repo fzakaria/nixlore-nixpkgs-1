@@ -1,15 +1,17 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-cli,tctl: pack as two seperated packages
-Date: Thu, 17 Oct 2024 02:23:17 +0000
-Message-ID: <342695.c2418356222@nixpkgs.nixlore.dev>
-In-Reply-To: <342695@nixpkgs.nixlore.dev>
-References: <342695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] system76-power & system76-scheduler: pkgs.linuxPackages -> pkgs
+Date: Thu, 17 Oct 2024 06:08:23 +0000
+Message-ID: <342921.r2374240936@nixpkgs.nixlore.dev>
+In-Reply-To: <342921@nixpkgs.nixlore.dev>
+References: <342921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342695#issuecomment-2418356222
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342921#pullrequestreview-2374240936
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 friendly ping
+Approved.
+
+Reviewed-by: cmm <cmm@users.noreply.github.com>

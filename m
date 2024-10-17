@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixedit: init at 1.0.0
-Date: Thu, 17 Oct 2024 03:59:00 +0000
-Message-ID: <349169.rc1804069228@nixpkgs.nixlore.dev>
-In-Reply-To: <349169.rc1803939150@nixpkgs.nixlore.dev>
-References: <349169@nixpkgs.nixlore.dev> <349169.rc1803939150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: Enable darwin builds for some packages depending on mesa
+Date: Thu, 17 Oct 2024 03:59:05 +0000
+Message-ID: <349186.c2418448138@nixpkgs.nixlore.dev>
+In-Reply-To: <349186@nixpkgs.nixlore.dev>
+References: <349186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349169#discussion_r1804069228
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349186#issuecomment-2418448138
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixedit/package.nix b/pkgs/by-name/ni/nixedit/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    fi
-> +
-> +    $out/bin/nixedit --help > /dev/null
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/fndov/nixedit";
-> +    description = "A NixOS Multipurpose CLI/TUI Utility";
-
-It does start with an indefinite article.
+OK, I had a look and the ones that just depend on `libGL` should probably be fine, but the ones that pull in both `libGL` and `libX11` are wrong – they’ll need `libGLX` (which is indeed Mesa on Darwin). I suspect, however, that `libX11` should probably be conditional on platform and that these packages can actually work with native OpenGL on macOS.

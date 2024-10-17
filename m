@@ -1,39 +1,17 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.cloudflare: 4.41.0 -> 4.44.0
-Date: Thu, 17 Oct 2024 00:29:15 +0000
-Message-ID: <349171.patch.7327944d2663@nixpkgs.nixlore.dev>
-In-Reply-To: <349171@nixpkgs.nixlore.dev>
-References: <349171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: optionally hide buy button
+Date: Thu, 17 Oct 2024 00:30:31 +0000
+Message-ID: <349147.rc1803956534@nixpkgs.nixlore.dev>
+In-Reply-To: <349147.rc1803948250@nixpkgs.nixlore.dev>
+References: <349147@nixpkgs.nixlore.dev> <349147.rc1803948250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349171/commits/7327944d26639901bb3b5e545d0002f0b45f2500
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349147#discussion_r1803956534
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 2657346fc47c..c20d30b61692 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -234,13 +234,13 @@
-     "vendorHash": "sha256-j3qdi19dxJL+R8Xa6MDag6KHMuBnzEZ9lUhuSAEZOAQ="
-   },
-   "cloudflare": {
--    "hash": "sha256-9M7PQEBg0qDmyz2B35krNUF9dDo0g28JomFor7b/Nsc=",
-+    "hash": "sha256-R6cJQaBnsARO3qg48ijqVdyrSivLN3Wf96yqTjuaN/c=",
-     "homepage": "https://registry.terraform.io/providers/cloudflare/cloudflare",
-     "owner": "cloudflare",
-     "repo": "terraform-provider-cloudflare",
--    "rev": "v4.41.0",
-+    "rev": "v4.44.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-uLkoG0m3v1vohXO03nCrfxEhvJYfJOvYSIHsgYCjKtc="
-+    "vendorHash": "sha256-g575BZRdCekfUgF78DENloCeM8TTz5OhLxxgb1OkElc="
-   },
-   "cloudfoundry": {
-     "hash": "sha256-1nYncJLVU/f9WD6Quh9IieIXgixPzbPk4zbtI1zmf9g=",
+I think reworking the package is a good idea. I recently had to apply a package to the server and noticed that I sort of got lucky that I could apply it. It probably makes sense to structure each package so that patches and tweaks can be applied in an obvious way to each component separately.

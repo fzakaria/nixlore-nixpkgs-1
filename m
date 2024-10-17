@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Balssh" <Balssh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.krb5: fix build
-Date: Thu, 17 Oct 2024 15:28:58 +0000
-Message-ID: <348188.c2419864983@nixpkgs.nixlore.dev>
-In-Reply-To: <348188@nixpkgs.nixlore.dev>
-References: <348188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.blink-cmp: init at 0.3.1
+Date: Thu, 17 Oct 2024 19:11:03 +0000
+Message-ID: <348105.rc1805292513@nixpkgs.nixlore.dev>
+In-Reply-To: <348105.rc1804544871@nixpkgs.nixlore.dev>
+References: <348105@nixpkgs.nixlore.dev> <348105.rc1804544871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348188#issuecomment-2419864983
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348105#discussion_r1805292513
+X-GitHub-Login: Balssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/editors/vim/plugins/blink-cmp/default.nix b/pkgs/applications/editors/vim/plugins/blink-cmp/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    mkdir -p target/release
+> +    ln -s ${blink-fuzzy-lib}/lib/libblink_cmp_fuzzy.${libExt} target/release/libblink_cmp_fuzzy.${libExt}
+> +  '';
+> +  meta = {
+> +    description = "Performant, batteries-included completion plugin for Neovim ";
+> +    homepage = "https://github.com/saghen/blink.cmp";
+> +  };
+> +  doInstallCheck = true;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4697
+Added

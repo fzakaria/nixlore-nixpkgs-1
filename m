@@ -1,241 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruff: 0.6.9 -> 0.7.0
-Date: Thu, 17 Oct 2024 20:30:03 +0000
-Message-ID: <349354.c2420494973@nixpkgs.nixlore.dev>
-In-Reply-To: <349354@nixpkgs.nixlore.dev>
-References: <349354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: init
+Date: Thu, 17 Oct 2024 20:42:15 +0000
+Message-ID: <349360.rc1805409675@nixpkgs.nixlore.dev>
+In-Reply-To: <349360.r2376259821@nixpkgs.nixlore.dev>
+References: <349360@nixpkgs.nixlore.dev> <349360.r2376259821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349354#issuecomment-2420494973
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#discussion_r1805409675
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/build-support/rust/mk-cargo-vendor-deps-script.py b/pkgs/build-support/rust/mk-cargo-vendor-deps-script.py
+> @@ -0,0 +1,223 @@
+> [...]
+> +import sys
+> +
+> +import requests
+> +import tomli
+> +
+> +
+> +def eprint(text: str):
+> +    print(text, file=sys.stderr)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 349354`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 51 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- nbqa
-- nbqa.dist
-- openapi-python-client
-- openapi-python-client.dist
-- python311Packages.explorerscript
-- python311Packages.explorerscript.dist
-- python311Packages.ifcopenshell
-- python311Packages.marimo
-- python311Packages.marimo.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.skytemple-dtef
-- python311Packages.skytemple-dtef.dist
-- python311Packages.skytemple-files
-- python311Packages.skytemple-files.dist
-- python311Packages.skytemple-ssb-debugger
-- python311Packages.skytemple-ssb-debugger.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.explorerscript
-- python312Packages.explorerscript.dist
-- python312Packages.ifcopenshell
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- python312Packages.skytemple-dtef
-- python312Packages.skytemple-dtef.dist
-- python312Packages.skytemple-files
-- python312Packages.skytemple-files.dist
-- python312Packages.skytemple-ssb-debugger
-- python312Packages.skytemple-ssb-debugger.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- skytemple
-- skytemple.dist
-- vunnel
-- vunnel.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 51 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- nbqa
-- nbqa.dist
-- openapi-python-client
-- openapi-python-client.dist
-- python311Packages.explorerscript
-- python311Packages.explorerscript.dist
-- python311Packages.ifcopenshell
-- python311Packages.marimo
-- python311Packages.marimo.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.skytemple-dtef
-- python311Packages.skytemple-dtef.dist
-- python311Packages.skytemple-files
-- python311Packages.skytemple-files.dist
-- python311Packages.skytemple-ssb-debugger
-- python311Packages.skytemple-ssb-debugger.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.explorerscript
-- python312Packages.explorerscript.dist
-- python312Packages.ifcopenshell
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- python312Packages.skytemple-dtef
-- python312Packages.skytemple-dtef.dist
-- python312Packages.skytemple-files
-- python312Packages.skytemple-files.dist
-- python312Packages.skytemple-ssb-debugger
-- python312Packages.skytemple-ssb-debugger.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- skytemple
-- skytemple.dist
-- vunnel
-- vunnel.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 16 packages marked as broken and skipped:
-
-- nbqa
-- nbqa.dist
-- python311Packages.ifcopenshell
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.skytemple-dtef
-- python311Packages.skytemple-dtef.dist
-- python311Packages.skytemple-files
-- python311Packages.skytemple-files.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python312Packages.ifcopenshell
-- python312Packages.skytemple-dtef
-- python312Packages.skytemple-dtef.dist
-- python312Packages.skytemple-files
-- python312Packages.skytemple-files.dist
-
-  :white_check_mark: 29 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- openapi-python-client
-- openapi-python-client.dist
-- python311Packages.explorerscript
-- python311Packages.explorerscript.dist
-- python311Packages.marimo
-- python311Packages.marimo.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.explorerscript
-- python312Packages.explorerscript.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- vunnel
-- vunnel.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 16 packages marked as broken and skipped:
-
-- nbqa
-- nbqa.dist
-- python311Packages.ifcopenshell
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.skytemple-dtef
-- python311Packages.skytemple-dtef.dist
-- python311Packages.skytemple-files
-- python311Packages.skytemple-files.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python312Packages.ifcopenshell
-- python312Packages.skytemple-dtef
-- python312Packages.skytemple-dtef.dist
-- python312Packages.skytemple-files
-- python312Packages.skytemple-files.dist
-
-  :white_check_mark: 29 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- openapi-python-client
-- openapi-python-client.dist
-- python311Packages.explorerscript
-- python311Packages.explorerscript.dist
-- python311Packages.marimo
-- python311Packages.marimo.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.explorerscript
-- python312Packages.explorerscript.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- vunnel
-- vunnel.dist
+```suggestion
+eprint = functools.partial(file=sys.stderr)
+```

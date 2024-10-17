@@ -1,17 +1,25 @@
-From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: bizhawk
-Date: Thu, 12 Sep 2024 00:39:04 +0000
-Message-ID: <301131.c2345031837@nixpkgs.nixlore.dev>
-In-Reply-To: <301131@nixpkgs.nixlore.dev>
-References: <301131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simple64: init at 2024.09.1; simple64-netplay-server: init at 2024.06.1
+Date: Thu, 17 Oct 2024 14:18:07 +0000
+Message-ID: <301287.rc1804878974@nixpkgs.nixlore.dev>
+In-Reply-To: <301287.patch.80aa9b2146c1@nixpkgs.nixlore.dev>
+References: <301287@nixpkgs.nixlore.dev> <301287.patch.80aa9b2146c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301131#issuecomment-2345031837
-X-GitHub-Login: YoshiRulz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301287#discussion_r1804878974
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not at all! You're welcome to re-use any of that for inclusion in Nixpkgs. I haven't done it because I don't think it would fit the contribution guidelines. (And that's partly because I wanted to keep historic versions usable from `master`, while Nixpkgs expects you to pin it.)
+> diff --git a/pkgs/by-name/si/simple64-netplay-server/package.nix b/pkgs/by-name/si/simple64-netplay-server/package.nix
+> @@ -0,0 +1,27 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildGoModule rec {
 
-And as you say, we do already have a working setup checked-in to our repo. Anyone watching this thread who just wants to run EmuHawk can go to https://github.com/TASEmulators/BizHawk#nixnixos to get started.
+I think buildGoPackage is recommended.

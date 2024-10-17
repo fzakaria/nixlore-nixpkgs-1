@@ -1,51 +1,54 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.hunk-nvim: init at 2024-09-19
-Date: Thu, 17 Oct 2024 10:49:22 +0000
-Message-ID: <349260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.hunk-nvim: init at 2024-09-19
+Date: Thu, 17 Oct 2024 10:49:23 +0000
+Message-ID: <349260.patch.294db84cc769@nixpkgs.nixlore.dev>
+In-Reply-To: <349260@nixpkgs.nixlore.dev>
+References: <349260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349260/commits/294db84cc769355e196969192104efa52798a1b4
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A tool for splitting diffs in Neovim
-
-Primarily built to be used with [jujutsu](https://github.com/martinvonz/jj) as an alternative diff-editor to it's `:builtin` option.
-
-Homepage: https://github.com/julienvincent/hunk.nvim
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349260
-base-commit: 0a0c9e56cd7cfe1b18745fd5c6c741a3d1b6a0ca
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 01c5e79950e4..f0120852a898 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -5015,6 +5015,18 @@ final: prev:
+     meta.homepage = "https://github.com/othree/html5.vim/";
+   };
+ 
++  hunk-nvim = buildVimPlugin {
++    pname = "hunk.nvim";
++    version = "2024-09-19";
++    src = fetchFromGitHub {
++      owner = "julienvincent";
++      repo = "hunk.nvim";
++      rev = "eb89245a66bdfce10436d15923bf4deb43d23c96";
++      sha256 = "19j3gcv83gpqqpk39dd1q3wd7p3wrxgry57i3z21rchmd13dzfq9";
++    };
++    meta.homepage = "https://github.com/julienvincent/hunk.nvim/";
++  };
++
+   hydra-nvim = buildVimPlugin {
+     pname = "hydra.nvim";
+     version = "2024-09-05";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index c4d547e962e4..304b5d7e595e 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -419,6 +419,7 @@ https://github.com/smoka7/hop.nvim/,,
+ https://github.com/rktjmp/hotpot.nvim/,,
+ https://github.com/lewis6991/hover.nvim/,HEAD,
+ https://github.com/othree/html5.vim/,HEAD,
++https://github.com/julienvincent/hunk.nvim/,HEAD,
+ https://github.com/nvimtools/hydra.nvim/,HEAD,
+ https://github.com/mboughaba/i3config.vim/,,
+ https://github.com/cocopon/iceberg.vim/,,

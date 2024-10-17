@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cadical: 2.0.0 -> 2.1.0
-Date: Thu, 17 Oct 2024 09:36:02 +0000
-Message-ID: <348755.merged.1729157762@nixpkgs.nixlore.dev>
-In-Reply-To: <348755@nixpkgs.nixlore.dev>
-References: <348755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: remove qt5.mkDerivation usage (trivial cases)
+Date: Thu, 17 Oct 2024 09:43:35 +0000
+Message-ID: <348577.r2374705033@nixpkgs.nixlore.dev>
+In-Reply-To: <348577@nixpkgs.nixlore.dev>
+References: <348577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348755
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348577#pullrequestreview-2374705033
+X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b003f9debfcc406431b2b28d8ed779bffde2d6c2.
+Approved.
+
+LGTM
+I tested synology-drive-client and it worked fine :+1:
+
+Reviewed-by: MoritzBoehme <MoritzBoehme@users.noreply.github.com>

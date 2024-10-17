@@ -1,47 +1,76 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/27] haskellPackages: clean up no longer needed `extra-packages`
-Date: Thu, 17 Oct 2024 13:07:08 +0000
-Message-ID: <349279@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/27] haskellPackages.Cabal_3_6_3_0: remove at 3.6.3.0
+Date: Thu, 17 Oct 2024 13:07:09 +0000
+Message-ID: <349279.patch.cd3949a15c7c@nixpkgs.nixlore.dev>
+In-Reply-To: <349279@nixpkgs.nixlore.dev>
+References: <349279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349279/commits/cd3949a15c7c4a1e5023968e9fbd972ef85d735a
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also remove `taskell` which has been broken for a long time and abandoned by upstream.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/languages-frameworks/haskell.section.md   |  2 +-
+ .../configuration-hackage2nix/main.yaml       |  1 -
+ .../haskell-modules/hackage-packages.nix      | 20 -------------------
+ 3 files changed, 1 insertion(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349279
-base-commit: 087b35da82a258d470f0eff62985a5250cfdda44
+diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+index 247daf8d1dbe..97b961c0dfae 100644
+--- a/doc/languages-frameworks/haskell.section.md
++++ b/doc/languages-frameworks/haskell.section.md
+@@ -760,7 +760,7 @@ that depend on that library, you may want to use:
+ 
+ ```nix
+ haskellPackages.haskell-ci.overrideScope (self: super: {
+-  Cabal = self.Cabal_3_6_2_0;
++  Cabal = self.Cabal_3_14_0_0;
+ })
+ ```
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 77d858cde2a3..08f56e361bc5 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -41,7 +41,6 @@ default-package-overrides:
+ extra-packages:
+   - Cabal == 3.2.*                      # Used for packages needing newer Cabal on ghc 8.6 and 8.8
+   - Cabal-syntax == 3.6.*               # Dummy package that ensures packages depending on Cabal-syntax can work for Cabal < 3.8
+-  - Cabal == 3.6.*                      # used for packages needing newer Cabal on ghc 8.10 and 9.0
+   - Cabal-syntax == 3.8.*               # version required for ormolu and fourmolu on ghc 9.2 and 9.0
+   - Cabal-syntax == 3.10.*
+   - Cabal == 3.10.*
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 3e782963166b..87fdc24bc10a 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -2886,26 +2886,6 @@ self: {
+        hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+-  "Cabal_3_6_3_0" = callPackage
+-    ({ mkDerivation, array, base, binary, bytestring, containers
+-     , deepseq, directory, filepath, mtl, parsec, pretty, process, text
+-     , time, transformers, unix
+-     }:
+-     mkDerivation {
+-       pname = "Cabal";
+-       version = "3.6.3.0";
+-       sha256 = "0xxbciinap6938jldj16009s4rqjdd9dbbjvnjzgzs58sj4gx89g";
+-       setupHaskellDepends = [ mtl parsec ];
+-       libraryHaskellDepends = [
+-         array base binary bytestring containers deepseq directory filepath
+-         mtl parsec pretty process text time transformers unix
+-       ];
+-       doCheck = false;
+-       description = "A framework for packaging Haskell software";
+-       license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-     }) {};
+-
+   "Cabal_3_10_3_0" = callPackage
+     ({ mkDerivation, array, base, bytestring, Cabal-syntax, containers
+      , deepseq, directory, filepath, mtl, parsec, pretty, process, text

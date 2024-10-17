@@ -1,45 +1,68 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] alsaequal: 0.6 -> 0.7.1
-Date: Thu, 17 Oct 2024 19:46:08 +0000
-Message-ID: <349355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] alsaequal: switch to live src
+Date: Thu, 17 Oct 2024 19:46:09 +0000
+Message-ID: <349355.patch.13bf9925ac22@nixpkgs.nixlore.dev>
+In-Reply-To: <349355@nixpkgs.nixlore.dev>
+References: <349355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349355/commits/13bf9925ac22f3755695659ad2ed97e127289a3e
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/audio/alsaequal/default.nix    | 12 +++++++-----
+ pkgs/tools/audio/alsaequal/makefile.patch |  4 ++--
+ 2 files changed, 9 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349355
-base-commit: cd286b21e4acb0d10ba8e8d190abeaebbc59ab1d
+diff --git a/pkgs/tools/audio/alsaequal/default.nix b/pkgs/tools/audio/alsaequal/default.nix
+index 73b95f9fe7cc..24bef265b24d 100644
+--- a/pkgs/tools/audio/alsaequal/default.nix
++++ b/pkgs/tools/audio/alsaequal/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl
++{ lib, stdenv, fetchFromGitHub
+ , alsa-lib, caps
+ }:
+ 
+@@ -6,9 +6,11 @@ stdenv.mkDerivation rec {
+   pname = "alsaequal";
+   version = "0.6";
+ 
+-  src = fetchurl {
+-    url = "https://thedigitalmachine.net/tools/alsaequal-${version}.tar.bz2";
+-    sha256 = "1w3g9q5z3nrn3mwdhaq6zsg0jila8d102dgwgrhj9vfx58apsvli";
++  src = fetchFromGitHub {
++    owner = "bassdr";
++    repo = "alsaequal";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-cCo8qWQv4bQ+RvH43Xbj+Q4qC5DmvracBuzI96EAnhY=";
+   };
+ 
+   buildInputs = [ alsa-lib ];
+@@ -36,7 +38,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Real-time adjustable equalizer plugin for ALSA";
+-    homepage = "https://thedigitalmachine.net/alsaequal.html";
++    homepage = "https://github.com/bassdr/alsaequal";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ ymeister ];
+   };
+diff --git a/pkgs/tools/audio/alsaequal/makefile.patch b/pkgs/tools/audio/alsaequal/makefile.patch
+index ee8aa170d60b..5fd7062d73de 100644
+--- a/pkgs/tools/audio/alsaequal/makefile.patch
++++ b/pkgs/tools/audio/alsaequal/makefile.patch
+@@ -4,8 +4,8 @@
+ 
+  install: all
+  	@echo Installing...
+--	$(Q)install -m 644 $(SND_PCM_BIN) ${DESTDIR}/usr/lib/alsa-lib/
+--	$(Q)install -m 644 $(SND_CTL_BIN) ${DESTDIR}/usr/lib/alsa-lib/
++-	$(Q)install -m 644 $(SND_PCM_BIN) /usr/lib/alsa-lib/
++-	$(Q)install -m 644 $(SND_CTL_BIN) /usr/lib/alsa-lib/
+ +	$(Q)install -m 755 $(SND_PCM_BIN) ${DESTDIR}/lib/alsa-lib/
+ +	$(Q)install -m 755 $(SND_CTL_BIN) ${DESTDIR}/lib/alsa-lib/
+ 

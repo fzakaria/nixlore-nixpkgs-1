@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zziplib: 0.13.74 -> 0.13.78
-Date: Thu, 17 Oct 2024 22:55:25 +0000
-Message-ID: <348977.c2420767071@nixpkgs.nixlore.dev>
-In-Reply-To: <348977@nixpkgs.nixlore.dev>
-References: <348977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terranix: 2.7.0 -> 2.8.0
+Date: Thu, 17 Oct 2024 23:46:44 +0000
+Message-ID: <348818.r2376572335@nixpkgs.nixlore.dev>
+In-Reply-To: <348818@nixpkgs.nixlore.dev>
+References: <348818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348977#issuecomment-2420767071
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348818#pullrequestreview-2376572335
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, something seems weird here
+Approved.
+
+Reviewed-by: mrVanDalo <mrVanDalo@users.noreply.github.com>

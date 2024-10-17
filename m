@@ -1,52 +1,60 @@
-From: "pcasaretto" <pcasaretto@users.noreply.github.com>
+From: "pcasaretto" <paulo.casaretto@shopify.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lnav: add prql support
-Date: Thu, 17 Oct 2024 13:40:52 +0000
-Message-ID: <349284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lnav: add prql support
+Date: Thu, 17 Oct 2024 13:40:53 +0000
+Message-ID: <349284.patch.244e595e0bf0@nixpkgs.nixlore.dev>
+In-Reply-To: <349284@nixpkgs.nixlore.dev>
+References: <349284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349284/commits/244e595e0bf0a6a1cdbc2e6e1caf4410d99cce9f
 X-GitHub-Login: pcasaretto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added PRQL support for lnav.
-PRQL support was introduced recently and for recent builds you would get a
-```
-✘ error: PRQL is not supported in this build
-```
-when you tried querying.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [X] (Package updates) Added a release notes entry if the change is major or breaking
-  - [X] (Module updates) Added a release notes entry if the change is significant
-  - [X] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ln/lnav/package.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349284
-base-commit: b93b330c2927fba80a00441d31d92446a46ee0a6
+diff --git a/pkgs/by-name/ln/lnav/package.nix b/pkgs/by-name/ln/lnav/package.nix
+index e498376f1db3..98805ed8c2ba 100644
+--- a/pkgs/by-name/ln/lnav/package.nix
++++ b/pkgs/by-name/ln/lnav/package.nix
+@@ -16,6 +16,9 @@
+   gpm,
+   libarchive,
+   nix-update-script,
++  cargo,
++  rustPlatform,
++  rustc,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -40,6 +43,9 @@ stdenv.mkDerivation rec {
+     zlib
+     curl.dev
+     re2c
++    cargo
++    rustPlatform.cargoSetupHook
++    rustc
+   ];
+   buildInputs = [
+     bzip2
+@@ -48,10 +54,16 @@ stdenv.mkDerivation rec {
+     readline
+     sqlite
+     curl
+-    gpm
+     libarchive
+   ];
+ 
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    src = "${src}/src/third-party/prqlc-c";
++    hash = "sha256-jfmr6EuNW2mEHTEVHn6YnBDMzKxKI097vEFHXC4NT2Y=";
++  };
++
++  cargoRoot = "src/third-party/prqlc-c";
++
+   preConfigure = ''
+     ./autogen.sh
+   '';

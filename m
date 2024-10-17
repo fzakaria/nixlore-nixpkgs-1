@@ -1,47 +1,70 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] youtrack_2022_3: drop
-Date: Thu, 17 Oct 2024 19:47:32 +0000
-Message-ID: <349356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] youtrack_2022_3: drop
+Date: Thu, 17 Oct 2024 19:47:33 +0000
+Message-ID: <349356.patch.6b4ac7dc1128@nixpkgs.nixlore.dev>
+In-Reply-To: <349356@nixpkgs.nixlore.dev>
+References: <349356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349356/commits/6b4ac7dc11280444cea4846ad90899603ebb233d
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop youtrack 2022.3 support. Support for YT >= 2023 was included in NixOS 24.05, so we can drop it now.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/yo/youtrack_2022_3/package.nix | 32 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ 2 files changed, 1 insertion(+), 32 deletions(-)
+ delete mode 100644 pkgs/by-name/yo/youtrack_2022_3/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349356
-base-commit: 37efe91349599a357415d6e5f15685b63e0891ab
+diff --git a/pkgs/by-name/yo/youtrack_2022_3/package.nix b/pkgs/by-name/yo/youtrack_2022_3/package.nix
+deleted file mode 100644
+index 5e1ab1a754f5..000000000000
+--- a/pkgs/by-name/yo/youtrack_2022_3/package.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ lib, stdenv, fetchurl, makeWrapper, jdk17, gawk }:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "youtrack";
+-  version = "2022.3.65371";
+-
+-  jar = fetchurl {
+-    url = "https://download.jetbrains.com/charisma/youtrack-${finalAttrs.version}.jar";
+-    hash = "sha256-NQKWmKEq5ljUXd64zY27Nj8TU+uLdA37chbFVdmwjNs=";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  dontUnpack = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-    makeWrapper ${jdk17}/bin/java $out/bin/youtrack \
+-      --add-flags "\$YOUTRACK_JVM_OPTS -jar $jar" \
+-      --prefix PATH : "${lib.makeBinPath [ gawk ]}" \
+-      --set JRE_HOME ${jdk17}
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "Issue tracking and project management tool for developers";
+-    maintainers = lib.teams.serokell.members ++ [ lib.maintainers.leona ];
+-    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+-    # https://www.jetbrains.com/youtrack/buy/license.html
+-    license = lib.licenses.unfree;
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 16bc4f059475..8425541915f8 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1775,6 +1775,7 @@ mapAliases {
+   yafaray-core = libyafaray; # Added 2022-09-23
+   yarn2nix-moretea-openssl_1_1 = throw "'yarn2nix-moretea-openssl_1_1' has been removed."; # Added 2023-02-04
+   yi = throw "'yi' has been removed, as it was broken and unmaintained"; # added 2024-05-09
++  youtrack_2022_3 = throw "'youtrack_2022_3' has been removed as it was deprecated. Please update to the 'youtrack' package."; # Added 2024-10-17
+   yrd = throw "'yrd' has been removed, as it was broken and unmaintained"; # added 2024-05-27
+   yubikey-manager4 = throw "yubikey-manager4 has been removed, since it is no longer required by yubikey-manager-qt. Please update to yubikey-manager."; # Added 2024-01-14
+   yuzu-ea = throw "yuzu-ea has been removed from nixpkgs, as it has been taken down upstream"; # Added 2024-03-04

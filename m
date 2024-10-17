@@ -1,15 +1,29 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.coqutil: init at {0.0.5,0.0.6}
-Date: Thu, 17 Oct 2024 09:08:53 +0000
-Message-ID: <349174.merged.1729156133@nixpkgs.nixlore.dev>
-In-Reply-To: <349174@nixpkgs.nixlore.dev>
-References: <349174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 2.0.18 -> 2.0.20
+Date: Thu, 17 Oct 2024 09:09:04 +0000
+Message-ID: <349233.rc1804400470@nixpkgs.nixlore.dev>
+In-Reply-To: <349233.patch.bff96234a226@nixpkgs.nixlore.dev>
+References: <349233@nixpkgs.nixlore.dev> <349233.patch.bff96234a226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349174
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349233#discussion_r1804400470
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d685d67289afaff9f6a09a05a01cbc825d1bc9c.
+> diff --git a/pkgs/servers/mqtt/mosquitto/default.nix b/pkgs/servers/mqtt/mosquitto/default.nix
+> @@ -30,13 +30,13 @@ let
+> [...]
+>  stdenv.mkDerivation rec {
+>    pname = "mosquitto";
+> -  version = "2.0.18";
+> +  version = "2.0.20";
+>  
+>    src = fetchFromGitHub {
+>      owner = "eclipse";
+>      repo = pname;
+
+optional:
+
+https://github.com/NixOS/nixpkgs/issues/277994

@@ -1,47 +1,42 @@
 From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] await: 1.0.2 -> 1.0.5
-Date: Thu, 17 Oct 2024 14:33:11 +0000
-Message-ID: <349294.patch.b388e7b56592@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] await: add basic version test
+Date: Thu, 17 Oct 2024 14:33:12 +0000
+Message-ID: <349294.patch.bff72c175e95@nixpkgs.nixlore.dev>
 In-Reply-To: <349294@nixpkgs.nixlore.dev>
 References: <349294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349294/commits/b388e7b5659289aa7bbf51da94c509f63edd0eb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349294/commits/bff72c175e954e53706d2db80dc9d46a32ea325f
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/aw/await/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/aw/await/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/aw/await/package.nix b/pkgs/by-name/aw/await/package.nix
-index 56726df19e57..ea427d012ff0 100644
+index ea427d012ff0..8369cd6015ae 100644
 --- a/pkgs/by-name/aw/await/package.nix
 +++ b/pkgs/by-name/aw/await/package.nix
-@@ -7,13 +7,13 @@
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   installShellFiles,
++  versionCheckHook,
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "await";
--  version = "1.0.2";
-+  version = "1.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "slavaGanzin";
-     repo = "await";
-     rev = "v${version}";
--    hash = "sha256-qvSRuRLZnUptXYknyRn4GgmYtj9BnI8flN6EhadbKMw=";
-+    hash = "sha256-0U9eLQDvHnRUJt46AI4bDWZfGynqjaWs9teidWP3RsA=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     install -Dm755 await -t $out/bin
-     install -Dm444 LICENSE -t $out/share/licenses/await
-     install -Dm444 README.md -t $out/share/doc/await
--    installShellCompletion --cmd await autocomplete.{bash,fish,zsh}
-+    installShellCompletion --cmd await autocompletions/await.{bash,fish,zsh}
- 
+@@ -35,6 +36,11 @@ stdenv.mkDerivation rec {
      runHook postInstall
    '';
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++
+   meta = with lib; {
+     description = "Small binary that runs a list of commands in parallel and awaits termination";
+     homepage = "https://await-cli.app";

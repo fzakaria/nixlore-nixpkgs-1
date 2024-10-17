@@ -1,17 +1,19 @@
-From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: frigate requires ffmpeg-full
-Date: Thu, 17 Oct 2024 17:33:53 +0000
-Message-ID: <344114.c2420116125@nixpkgs.nixlore.dev>
-In-Reply-To: <344114@nixpkgs.nixlore.dev>
-References: <344114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types: attrsWith named placeholder
+Date: Thu, 17 Oct 2024 19:56:07 +0000
+Message-ID: <344216.c2420408489@nixpkgs.nixlore.dev>
+In-Reply-To: <344216@nixpkgs.nixlore.dev>
+References: <344216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344114#issuecomment-2420116125
-X-GitHub-Login: PhilippWoelfel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344216#issuecomment-2420408489
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can think of lots of reasons why users may not have a choice of graphics card, or people may already have NVIDIAs for various reasons.
+@infinisil @roberth what do you think about this. I have this  questions still in mind:
 
-Anyway, an option to choose the ffmpeg package is a pragmatic solution. The example in the doc could be with `ffmpeg-full` - this would point users in the right direction.
+- [ ] Should `<name>` be configured via parameter  `name` ? Because in the linked Issue everyone seemed convince that it shouldn't but it seems fine if i look at this implementation? (some alternatives: `label`,`keyName` `s`, `keys`, `descriptor` ....
+- [ ] Should `defaultTypeMerge` return early? (see https://github.com/NixOS/nixpkgs/pull/344216#issuecomment-2419681449)
+- [ ] Is it required that the functor still needs `wrapped`? (Because that means we need both `payload` and `wrapped`, which seems is a new case that never happened before?)

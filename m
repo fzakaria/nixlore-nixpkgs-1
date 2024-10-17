@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] simple64: init at 2024.09.1; simple64-netplay-server: init at 2024.06.1
-Date: Thu, 17 Oct 2024 14:20:49 +0000
-Message-ID: <301287.rc1804884776@nixpkgs.nixlore.dev>
+Date: Thu, 17 Oct 2024 14:22:26 +0000
+Message-ID: <301287.rc1804887438@nixpkgs.nixlore.dev>
 In-Reply-To: <301287.rc1804878974@nixpkgs.nixlore.dev>
 References: <301287@nixpkgs.nixlore.dev> <301287.rc1804878974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301287#discussion_r1804884776
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301287#discussion_r1804887438
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +buildGoModule rec {
 
-I think you can just read the documentation. https://nixos.org/manual/nixpkgs/unstable/#ssec-go-legacy
+That's the other way around, `buildGoPackage` is deprecated.
+See https://nixos.org/manual/nixpkgs/unstable/#ssec-go-legacy

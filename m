@@ -1,47 +1,19 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mysql-shell-innovation: 9.0.1 -> 9.1.0
-Date: Thu, 17 Oct 2024 02:19:54 +0000
-Message-ID: <349181.patch.cbcee2460787@nixpkgs.nixlore.dev>
-In-Reply-To: <349181@nixpkgs.nixlore.dev>
-References: <349181@nixpkgs.nixlore.dev>
+Subject: Re: gotenberg fails because LibreOffice tries to write temp file to /
+Date: Thu, 17 Oct 2024 02:23:17 +0000
+Message-ID: <349123.c2418356223@nixpkgs.nixlore.dev>
+In-Reply-To: <349123@nixpkgs.nixlore.dev>
+References: <349123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349181/commits/cbcee246078791c6831999bf54b6815929e6589b
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349123#issuecomment-2418356223
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/mysql-shell/innovation.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> > We'd need to create test files or something, and they would need to be added to nixpkgs
+> 
+> @pyrox0 That should be no problem at all. We just add an XLS file containing `hello world` and check it in.
 
-diff --git a/pkgs/development/tools/mysql-shell/innovation.nix b/pkgs/development/tools/mysql-shell/innovation.nix
-index 14ff96542c46..411c867334d0 100644
---- a/pkgs/development/tools/mysql-shell/innovation.nix
-+++ b/pkgs/development/tools/mysql-shell/innovation.nix
-@@ -34,8 +34,8 @@
- let
-   pythonDeps = with python3.pkgs; [ certifi paramiko pyyaml ];
- 
--  mysqlShellVersion = "9.0.1";
--  mysqlServerVersion = "9.0.1";
-+  mysqlShellVersion = "9.1.0";
-+  mysqlServerVersion = "9.1.0";
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mysql-shell-innovation";
-@@ -44,11 +44,11 @@ stdenv.mkDerivation (finalAttrs: {
-   srcs = [
-     (fetchurl {
-       url = "https://dev.mysql.com/get/Downloads/MySQL-${lib.versions.majorMinor mysqlServerVersion}/mysql-${mysqlServerVersion}.tar.gz";
--      hash = "sha256-GPpl8epq6nHkGP4FSFUtmijeaOK4vDupU2WZ60WaZgY=";
-+      hash = "sha256-UsNnUjm/2dPIMiT/IAKqbihvq5e/WytcoahcnDR3Zvw=";
-     })
-     (fetchurl {
-       url = "https://dev.mysql.com/get/Downloads/MySQL-Shell/mysql-shell-${finalAttrs.version}-src.tar.gz";
--      hash = "sha256-F77W+cY1X29p4DIA1JOxJ6jAKT+8Qz4LkHh91MASlE0=";
-+      hash = "sha256-YHlM/heqV8vQnIGxwEESXx+wRVr++TFjSb00tPwBb2s=";
-     })
-   ];
- 
+I'm aware of what we could do, my issue is with the constantly bloating size of the nixpkgs tarball. Anything that we add, no matter if it's used or not, is downloaded by every consumer of nixpkgs. Therefore putting testing data inside nixpkgs is not something I see as a good thing.

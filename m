@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.scramp: 1.4.4 -> 1.4.5, python311Packages.pg8000: 1.31.1 -> 1.31.2
-Date: Sun, 29 Sep 2024 22:32:51 +0000
-Message-ID: <319917.closed.1727649171@nixpkgs.nixlore.dev>
-In-Reply-To: <319917@nixpkgs.nixlore.dev>
-References: <319917@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_kvmtool_2023-07-12_=E2=86=92_New_snapshot_v?= =?utf-8?q?ersion?=
+Date: Thu, 17 Oct 2024 07:17:20 +0000
+Message-ID: <319611.c2418752762@nixpkgs.nixlore.dev>
+In-Reply-To: <319611@nixpkgs.nixlore.dev>
+References: <319611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319917
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319611#issuecomment-2418752762
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed in #320221

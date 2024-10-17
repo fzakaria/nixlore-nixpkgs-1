@@ -1,61 +1,47 @@
-From: "zyhe16" <zyhe16@users.noreply.github.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: opentelemetry-proto
-Date: Thu, 17 Oct 2024 21:00:26 +0000
-Message-ID: <349361.c2420565136@nixpkgs.nixlore.dev>
-In-Reply-To: <349361@nixpkgs.nixlore.dev>
-References: <349361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.opentelemetry-proto: use protobuf4
+Date: Thu, 17 Oct 2024 21:01:41 +0000
+Message-ID: <349365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349361#issuecomment-2420565136
-X-GitHub-Login: zyhe16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349365
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue when building open-webui.
-```console
-error: builder for '/nix/store/7v11hlp2qcmj8180xhxf26k92nmaqc9b-python3.12-opentelemetry-proto-1.26.0.drv' failed with exit code 1;
-       last 25 log lines:
-       > Using pythonImportsCheckPhase
-       > Sourcing python-namespaces-hook
-       > Sourcing python-catch-conflicts-hook.sh
-       > Sourcing pytest-check-hook
-       > Using pytestCheckPhase
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/sf1lvr2jk9l42l9z5v1hc2l05gsh8z32-source
-       > source root is source/opentelemetry-proto
-       > setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/opentelemetry-proto/tests/test_proto.py
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > Executing pypaBuildPhase
-       > Creating a wheel...
-       > * Getting build dependencies for wheel...
-       > * Building wheel...
-       > Successfully built opentelemetry_proto-1.26.0-py3-none-any.whl
-       > Finished creating a wheel...
-       > Finished executing pypaBuildPhase
-       > Running phase: pythonRuntimeDepsCheckHook
-       > Executing pythonRuntimeDepsCheck
-       > Checking runtime dependencies for opentelemetry_proto-1.26.0-py3-none-any.whl
-       >   - protobuf<5.0,>=3.19 not satisfied by version 5.28.2
-       For full logs, run 'nix log /nix/store/7v11hlp2qcmj8180xhxf26k92nmaqc9b-python3.12-opentelemetry-proto-1.26.0.drv'.
-error: 1 dependencies of derivation '/nix/store/lp90yd20zs72xq7yvb5gxx66rdgv5z1z-python3.12-opentelemetry-exporter-otlp-proto-grpc-1.26.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/4vk7r0crdagckhrp3d2z6gj0nsf632m8-python3.12-chromadb-0.5.11.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/xwmqdi4ykpc4d3j0svsgi3c4206qrmwh-open-webui-0.3.32.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/mpg24ab5z9iv9w2b0p4l2qrn9gv4mx3d-unit-open-webui.service.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/9r0vsiqxxyqick0vryz1341ca2n17i9r-system-units.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/fwqypclbv63bdbgrl66ddzhlzb86pdvv-etc.drv' failed to build
-```
-```console
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.4, NixOS, 24.11 (Vicuna), 24.11.20241017.2a3888a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - channels(root): `"nixos, nixpkgs, unstable"`
- - nixpkgs: `/home/ate329/.nix-defexpr/channels/nixpkgs`
-```
+Fixes #349361.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349365
+base-commit: c4c95cac8161486a52f901a27ccdb5f8e80380b1

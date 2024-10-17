@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdftitle: 0.11 -> 0.14
-Date: Thu, 17 Oct 2024 12:44:58 +0000
-Message-ID: <348128.merged.1729169098@nixpkgs.nixlore.dev>
-In-Reply-To: <348128@nixpkgs.nixlore.dev>
-References: <348128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alcom: init at 1.8.1
+Date: Thu, 17 Oct 2024 13:03:46 +0000
+Message-ID: <348118.r2375180594@nixpkgs.nixlore.dev>
+In-Reply-To: <348118@nixpkgs.nixlore.dev>
+References: <348118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348128
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348118#pullrequestreview-2375180594
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11c0f38dc0a705aab3b032792d7eda080fac14ed.
+Approved.
+
+Reviewed-by: bddvlpr <bddvlpr@users.noreply.github.com>

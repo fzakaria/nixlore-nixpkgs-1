@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "curl: disable fetchpatch passthru test on darwin"
-Date: Thu, 17 Oct 2024 13:48:11 +0000
-Message-ID: <348024.merged.1729172891@nixpkgs.nixlore.dev>
-In-Reply-To: <348024@nixpkgs.nixlore.dev>
-References: <348024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/README: More anchors to link to
+Date: Thu, 17 Oct 2024 14:30:10 +0000
+Message-ID: <347808.merged.1729175410@nixpkgs.nixlore.dev>
+In-Reply-To: <347808@nixpkgs.nixlore.dev>
+References: <347808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348024
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347808
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f092f903aa71c7d930d5e3b7d2604f990d48f36.
+Merged into master as 131f480cc1599edcad948753794737733b6f4d6c.

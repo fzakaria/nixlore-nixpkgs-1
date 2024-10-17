@@ -1,27 +1,26 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "Hannes1909" <Hannes1909@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-ssh: 0.16.3 -> 0.17.0-unstable-2024-10-15
-Date: Thu, 17 Oct 2024 17:31:20 +0000
-Message-ID: <348857.rc1805156760@nixpkgs.nixlore.dev>
-In-Reply-To: <348857.rc1805060683@nixpkgs.nixlore.dev>
-References: <348857@nixpkgs.nixlore.dev> <348857.rc1805060683@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: haskellPackages.unordered-containers checks are freezing
+Date: Thu, 17 Oct 2024 17:45:51 +0000
+Message-ID: <349053.c2420137458@nixpkgs.nixlore.dev>
+In-Reply-To: <349053@nixpkgs.nixlore.dev>
+References: <349053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348857#discussion_r1805156760
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349053#issuecomment-2420137458
+X-GitHub-Login: Hannes1909
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gu/guile-ssh/package.nix b/pkgs/by-name/gu/guile-ssh/package.nix
-> @@ -12,22 +11,16 @@
-> [...]
-> -    hash = "sha256-P29U88QrCjoyl/wdTPZbiMoykd/v6ul6CW/IJn9UAyw=";
-> +    rev = "9336580f92f83bb73041c5374b400144a56b4c35";
-> +    hash = "sha256-Hwg0xaNSm/SEZfzczjb7o8TJXfzT1mmOk1rJROxahLQ=";
->    };
->  
-> -  patches = [
-> -    (fetchpatch {
-> -      url = "https://github.com/artyom-poptsov/guile-ssh/pull/31/commits/38636c978f257d5228cd065837becabf5da16854.patch";
+Can confirm, unordered-container tests did hang for me at:
 
-My mistake, I removed the patch because I thought it corresponded to a commit contained by the latest unstable.
+```
+Test suite unordered-containers-tests: RUNNING...
+All
+  Properties
+    Data.HashMap.Lazy
+      instances
+        Eq
+```
+
+Disabling obs-vkcapture in home-manager did the trick. Thanks!

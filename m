@@ -1,71 +1,84 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/27] haskellPackages.mmorph_1_1_3: remove at 1.1.3
-Date: Thu, 17 Oct 2024 13:07:26 +0000
-Message-ID: <349279.patch.70ff16bfc31f@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/27] haskellPackages.hpack_0_36_0: remove at 0.36.0
+Date: Thu, 17 Oct 2024 13:07:27 +0000
+Message-ID: <349279.patch.1ffb275a57b7@nixpkgs.nixlore.dev>
 In-Reply-To: <349279@nixpkgs.nixlore.dev>
 References: <349279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349279/commits/70ff16bfc31fe84a09425ef0a3c43995b943748d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349279/commits/1ffb275a57b7074638b49f3c7a2a8308fed18455
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-ghc-8.6.x.nix   |  2 --
- .../configuration-hackage2nix/main.yaml           |  1 -
- .../haskell-modules/hackage-packages.nix          | 15 ---------------
- 3 files changed, 18 deletions(-)
+ .../configuration-hackage2nix/main.yaml       |  1 -
+ .../haskell-modules/hackage-packages.nix      | 42 -------------------
+ 2 files changed, 43 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-index 4272012f27a3..cadef334c5ed 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-@@ -99,8 +99,6 @@ self: super: {
-   # vector 0.12.2 indroduced doctest checks that don’t work on older compilers
-   vector = dontCheck super.vector;
- 
--  mmorph = super.mmorph_1_1_3;
--
-   # https://github.com/haskellari/time-compat/issues/23
-   time-compat = dontCheck super.time-compat;
- 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 199a02f02bff..3924c3b20799 100644
+index 3924c3b20799..bce4055dac13 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -85,7 +85,6 @@ extra-packages:
-   - lsp-types == 2.0.2.0                # 2024-02-28: need for dhall-lsp-server unstable
-   - lsp < 2.5                           # 2024-07-08: need for koka
-   - lsp-types < 2.2                     # 2024-07-08: need for koka
--  - mmorph == 1.1.3                     # Newest working version of mmorph on ghc 8.6.5. needed for hls
-   - network == 2.6.3.1                  # required by pkgs/games/hedgewars/default.nix, 2020-11-15
-   - optparse-applicative < 0.16         # needed for niv-0.2.19
-   - fourmolu == 0.14.0.0                # 2023-11-13: for ghc-lib-parser 9.6 compat
+@@ -69,7 +69,6 @@ extra-packages:
+   - ansi-wl-pprint >= 0.6 && < 0.7      # 2024-03-23: required for ghcjs
+   - hlint == 3.4.1                      # 2022-09-21: needed for hls with ghc-lib-parser 9.2
+   - hnix-store-core < 0.7               # 2023-12-11: required by hnix-store-remote 0.6
+-  - hpack == 0.36.0                     # 2024-07-27: required for stack-2.15.7 to match upstream stack release
+   - hspec < 2.8                         # 2022-04-07: Needed for tasty-hspec 1.1.6
+   - hspec-core < 2.8                    # 2022-04-07: Needed for tasty-hspec 1.1.6
+   - hspec-discover < 2.8                # 2022-04-07: Needed for tasty-hspec 1.1.6
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 349cc82e05a1..8c1f99f08afd 100644
+index 8c1f99f08afd..76ced99fd75a 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -208454,21 +208454,6 @@ self: {
-        maintainers = [ lib.maintainers.mpscholten ];
+@@ -158196,48 +158196,6 @@ self: {
+        mainProgram = "hp2pretty";
       }) {};
  
--  "mmorph_1_1_3" = callPackage
--    ({ mkDerivation, base, mtl, transformers, transformers-compat }:
+-  "hpack_0_36_0" = callPackage
+-    ({ mkDerivation, aeson, base, bifunctors, bytestring, Cabal
+-     , containers, crypton, deepseq, directory, filepath, Glob, hspec
+-     , hspec-discover, http-client, http-client-tls, http-types, HUnit
+-     , infer-license, interpolate, mockery, mtl, pretty, QuickCheck
+-     , scientific, template-haskell, temporary, text, transformers
+-     , unordered-containers, vector, yaml
+-     }:
 -     mkDerivation {
--       pname = "mmorph";
--       version = "1.1.3";
--       sha256 = "0rfsy9n9mlinpmqi2s17fhc67fzma2ig5fbmh6m5m830canzf8vr";
+-       pname = "hpack";
+-       version = "0.36.0";
+-       sha256 = "0ypaagr7a5bvziybbzr3b4lixs3dv6fdkjj3lq7h71z51wd4xpm0";
+-       revision = "1";
+-       editedCabalFile = "1zh5rsf38xmwp7lf80iifrhnkl80lri4xzlhz2n5df3vc0dqzya8";
+-       isLibrary = true;
+-       isExecutable = true;
 -       libraryHaskellDepends = [
--         base mtl transformers transformers-compat
+-         aeson base bifunctors bytestring Cabal containers crypton deepseq
+-         directory filepath Glob http-client http-client-tls http-types
+-         infer-license mtl pretty scientific text transformers
+-         unordered-containers vector yaml
 -       ];
--       description = "Monad morphisms";
--       license = lib.licenses.bsd3;
+-       executableHaskellDepends = [
+-         aeson base bifunctors bytestring Cabal containers crypton deepseq
+-         directory filepath Glob http-client http-client-tls http-types
+-         infer-license mtl pretty scientific text transformers
+-         unordered-containers vector yaml
+-       ];
+-       testHaskellDepends = [
+-         aeson base bifunctors bytestring Cabal containers crypton deepseq
+-         directory filepath Glob hspec http-client http-client-tls
+-         http-types HUnit infer-license interpolate mockery mtl pretty
+-         QuickCheck scientific template-haskell temporary text transformers
+-         unordered-containers vector yaml
+-       ];
+-       testToolDepends = [ hspec-discover ];
+-       description = "A modern format for Haskell packages";
+-       license = lib.licenses.mit;
 -       hydraPlatforms = lib.platforms.none;
--       maintainers = [ lib.maintainers.Gabriella439 ];
+-       mainProgram = "hpack";
 -     }) {};
 -
-   "mmorph" = callPackage
-     ({ mkDerivation, base, mtl, transformers, transformers-compat }:
-      mkDerivation {
+   "hpack" = callPackage
+     ({ mkDerivation, aeson, base, bifunctors, bytestring, Cabal
+      , containers, crypton, deepseq, directory, filepath, Glob, hspec

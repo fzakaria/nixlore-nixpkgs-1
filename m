@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/etc-overlay: avoid rebuilding the initrd every time the etc contents change
-Date: Wed, 16 Oct 2024 20:21:13 +0000
-Message-ID: <340722.merged.1729110073@nixpkgs.nixlore.dev>
-In-Reply-To: <340722@nixpkgs.nixlore.dev>
-References: <340722@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_topiary:_0.3.0_=E2=86=92_0.4.0?=
+Date: Thu, 17 Oct 2024 09:17:54 +0000
+Message-ID: <340964.c2419004624@nixpkgs.nixlore.dev>
+In-Reply-To: <340964@nixpkgs.nixlore.dev>
+References: <340964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340722
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340964#issuecomment-2419004624
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 771524058790a365e90e245b36d20e69cd2fce0f.
+@Lassulus & by that I mean is this a good idea perhaps to circumvent the upstream bash dependency issue since cargo fetching submodules isn’t easy with nix?

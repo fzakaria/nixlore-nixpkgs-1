@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.findpython: 0.6.1 -> 0.6.2
-Date: Thu, 17 Oct 2024 03:48:04 +0000
-Message-ID: <349193.patch.aa846afcad6c@nixpkgs.nixlore.dev>
-In-Reply-To: <349193@nixpkgs.nixlore.dev>
-References: <349193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-make: fix shell completion
+Date: Thu, 17 Oct 2024 03:56:54 +0000
+Message-ID: <349104.r2374092013@nixpkgs.nixlore.dev>
+In-Reply-To: <349104@nixpkgs.nixlore.dev>
+References: <349104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349193/commits/aa846afcad6cdec0c4ccf329b242fecb5af85f02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349104#pullrequestreview-2374092013
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/findpython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/findpython/default.nix b/pkgs/development/python-modules/findpython/default.nix
-index 140c912543ed..16cb43c7d198 100644
---- a/pkgs/development/python-modules/findpython/default.nix
-+++ b/pkgs/development/python-modules/findpython/default.nix
-@@ -16,7 +16,7 @@
- 
- let
-   pname = "findpython";
--  version = "0.6.1";
-+  version = "0.6.2";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -26,7 +26,7 @@ buildPythonPackage {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-VuUrQJqSvL1JXPmByFrPE387PlHMdptG66IZuxq3Uzw=";
-+    hash = "sha256-4MdbqfNaf5u0Qj6zG9FzWMzPFXYbaDcxdxkXeu/0ZyM=";
-   };
- 
-   nativeBuildInputs = [ pdm-backend ];
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

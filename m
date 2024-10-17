@@ -1,32 +1,39 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "lukts30" <lukts30@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: opentelemetry-proto
-Date: Thu, 17 Oct 2024 20:24:36 +0000
-Message-ID: <349361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] libguestfs: move to by-name, 1.50.1 -> 1.54.0
+Date: Thu, 17 Oct 2024 20:25:14 +0000
+Message-ID: <349339.c2420487444@nixpkgs.nixlore.dev>
+In-Reply-To: <349339@nixpkgs.nixlore.dev>
+References: <349339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349361
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349339#issuecomment-2420487444
+X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-opentelemetry-proto needs `protobuf<5.0`
+Result of `nixpkgs-review pr 349339` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Notify maintainers
+  1 package failed to build:
 
-### Metadata
+- vagrant
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
----
+  12 packages built:
 
-Add a :+1: [reaction] to [issues you find important].
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- libguestfs
+- libguestfs-appliance
+- libguestfs-with-appliance
+- libguestfs-with-appliance.guestfsd
+- libguestfs.guestfsd
+- python311Packages.guestfs
+- python311Packages.guestfs.dist
+- python312Packages.guestfs
+- python312Packages.guestfs.dist
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Vagant error is unrelated: https://github.com/NixOS/nixpkgs/issues/348938
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/349361
+But it is a bit odd to use the plain `libguestfs` to get access to `virt-sysprep` since it forces the end user to set a `LIBGUESTFS_PATH`.
+It seems that no (nixpkgs) vagrant user actually uses this feature, unlike `guestfs-tools`, there were complaints that led to the switch to `libguestfs-with-appliance`

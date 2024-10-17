@@ -1,40 +1,35 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] openscap: replace reference to perl538Package with perlPackages
-Date: Thu, 17 Oct 2024 14:07:44 +0000
-Message-ID: <349288.patch.77f4df0265c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] deliantra-server: replace reference to perl540 with perl
+Date: Thu, 17 Oct 2024 14:07:45 +0000
+Message-ID: <349288.patch.f01b5e1e7900@nixpkgs.nixlore.dev>
 In-Reply-To: <349288@nixpkgs.nixlore.dev>
 References: <349288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349288/commits/77f4df0265c345cd1033ddc0d879d7f8aab99b17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349288/commits/f01b5e1e7900038b05953cd6cfeee3f906e13238
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openscap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/op/openscap/package.nix b/pkgs/by-name/op/openscap/package.nix
-index 4f807219d31f..aee857f3f8b8 100644
---- a/pkgs/by-name/op/openscap/package.nix
-+++ b/pkgs/by-name/op/openscap/package.nix
-@@ -37,7 +37,7 @@
-   perl,
-   doxygen,
-   pkg-config,
--  perl538Packages,
-+  perlPackages,
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 13e2179df50d..9f4dc284f9e9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34585,11 +34585,7 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
-   ];
+   darkplaces = callPackage ../games/darkplaces { };
  
-   buildInputs =
--    with perl538Packages;
-+    with perlPackages;
-     [
-       XMLXPath
-       LinuxACL
+-  deliantra-server = callPackage ../games/deliantra/server.nix {
+-    # perl538 defines 'struct object' in sv.h. many conflicts result
+-    perl = perl540;
+-    perlPackages = perl540Packages;
+-  };
++  deliantra-server = callPackage ../games/deliantra/server.nix { };
+   deliantra-arch = callPackage ../games/deliantra/arch.nix { };
+   deliantra-maps = callPackage ../games/deliantra/maps.nix { };
+   deliantra-data = callPackage ../games/deliantra/data.nix { };

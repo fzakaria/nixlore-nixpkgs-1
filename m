@@ -1,50 +1,44 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.meta: init at 0.012
-Date: Thu, 17 Oct 2024 15:15:02 +0000
-Message-ID: <349300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.meta: init at 0.012
+Date: Thu, 17 Oct 2024 15:15:03 +0000
+Message-ID: <349300.patch.a76c4c2efbbf@nixpkgs.nixlore.dev>
+In-Reply-To: <349300@nixpkgs.nixlore.dev>
+References: <349300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349300/commits/a76c4c2efbbf7663505f43bb5c281467753ab0cb
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://metacpan.org/release/PEVANS/meta-0.012
-- new dependency for `perlPackages.NetAsyncWebSocket` update (to follow, cf https://metacpan.org/release/PEVANS/Net-Async-WebSocket-0.14)
-
-That said, since this attr's name is `meta`, I'm not sure how it'll clash (or not, since with qualifications it becomes `perl540Packages.meta`, etc...) Let me know if we need to change it 🙇
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349300
-base-commit: dd53ef232cf8398c6832dcc9e6c4194bf109e70e
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index f1d40ccc835b..48ee3e4a7dab 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -15711,6 +15711,21 @@ with self; {
+     };
+   };
+ 
++  meta = buildPerlModule {
++    pname = "meta";
++    version = "0.012";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/P/PE/PEVANS/meta-0.012.tar.gz";
++      hash = "sha256-Fx0J0wn4APVTTQE4tXMDmpYfEDtDaKhBC3dogzFuuFk=";
++    };
++    buildInputs = [ Test2Suite ];
++    meta = {
++      description = "Meta-programming API";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
++      maintainers = [ maintainers.zakame ];
++    };
++  };
++
+   MetaBuilder = buildPerlModule {
+     pname = "Meta-Builder";
+     version = "0.004";

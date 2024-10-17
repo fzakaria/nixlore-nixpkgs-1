@@ -1,54 +1,37 @@
 From: "Ali Rizvi" <perm-iterate-0b@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] av-98: mark as broken
-Date: Thu, 17 Oct 2024 01:08:38 +0000
-Message-ID: <349175.patch.6671f72cf649@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ansiwrap: mark as broken
+Date: Thu, 17 Oct 2024 01:08:39 +0000
+Message-ID: <349175.patch.fbe291163918@nixpkgs.nixlore.dev>
 In-Reply-To: <349175@nixpkgs.nixlore.dev>
 References: <349175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349175/commits/6671f72cf649e140576b5fcdadc4b1270e40393c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349175/commits/fbe291163918fb606994e568dcf182f0d29cdbb5
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/av-98/default.nix        | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/ansiwrap/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/av-98/default.nix b/pkgs/applications/networking/browsers/av-98/default.nix
-index d17dfb8e28cb..1356adff7973 100644
---- a/pkgs/applications/networking/browsers/av-98/default.nix
-+++ b/pkgs/applications/networking/browsers/av-98/default.nix
-@@ -1,6 +1,9 @@
--{ lib, python3Packages, fetchgit }:
+diff --git a/pkgs/development/python-modules/ansiwrap/default.nix b/pkgs/development/python-modules/ansiwrap/default.nix
+index f45f8c0ccaf0..48963155d0c0 100644
+--- a/pkgs/development/python-modules/ansiwrap/default.nix
++++ b/pkgs/development/python-modules/ansiwrap/default.nix
+@@ -9,7 +9,6 @@
+   setuptools,
+   textwrap3,
+ }:
 -
--python3Packages.buildPythonApplication rec {
-+{
-+  lib,
-+  python3Packages,
-+  fetchgit,
-+}:
-+python3Packages.buildPythonApplication {
-   pname = "av-98";
-   version = "1.0.2dev";
- 
-@@ -10,7 +13,10 @@ python3Packages.buildPythonApplication rec {
-     sha256 = "09iskh33hl5aaif763j1fmbz7yvf0yqsxycfd41scj7vbwdsbxl0";
-   };
- 
--  propagatedBuildInputs = with python3Packages; [ ansiwrap cryptography ];
-+  propagatedBuildInputs = with python3Packages; [
-+    ansiwrap
-+    cryptography
-+  ];
- 
-   # No tests are available
-   doCheck = false;
-@@ -22,5 +28,7 @@ python3Packages.buildPythonApplication rec {
-     mainProgram = "av98";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ ehmry ];
+ buildPythonPackage rec {
+   pname = "ansiwrap";
+   version = "0.8.4";
+@@ -47,5 +46,7 @@ buildPythonPackage rec {
+     changelog = "https://github.com/jonathaneunice/ansiwrap/blob/master/CHANGES.yml";
+     license = licenses.asl20;
+     maintainers = [ ];
 +
 +    broken = true;
    };

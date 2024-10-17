@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monkeysAudio: 10.74 -> 10.76
-Date: Thu, 17 Oct 2024 17:11:52 +0000
-Message-ID: <348797.merged.1729185112@nixpkgs.nixlore.dev>
-In-Reply-To: <348797@nixpkgs.nixlore.dev>
-References: <348797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-ssh: 0.16.3 -> 0.17.0-unstable-2024-10-15
+Date: Thu, 17 Oct 2024 17:31:20 +0000
+Message-ID: <348857.rc1805156760@nixpkgs.nixlore.dev>
+In-Reply-To: <348857.rc1805060683@nixpkgs.nixlore.dev>
+References: <348857@nixpkgs.nixlore.dev> <348857.rc1805060683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348797
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348857#discussion_r1805156760
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bb8125f18568393fbfc590b6c8ae11454ea7e9b.
+> diff --git a/pkgs/by-name/gu/guile-ssh/package.nix b/pkgs/by-name/gu/guile-ssh/package.nix
+> @@ -12,22 +11,16 @@
+> [...]
+> -    hash = "sha256-P29U88QrCjoyl/wdTPZbiMoykd/v6ul6CW/IJn9UAyw=";
+> +    rev = "9336580f92f83bb73041c5374b400144a56b4c35";
+> +    hash = "sha256-Hwg0xaNSm/SEZfzczjb7o8TJXfzT1mmOk1rJROxahLQ=";
+>    };
+>  
+> -  patches = [
+> -    (fetchpatch {
+> -      url = "https://github.com/artyom-poptsov/guile-ssh/pull/31/commits/38636c978f257d5228cd065837becabf5da16854.patch";
+
+My mistake, I removed the patch because I thought it corresponded to a commit contained by the latest unstable.

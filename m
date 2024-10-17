@@ -1,16 +1,14 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.mozart-api: 3.4.1.8.8 -> 4.1.1.116.0
-Date: Thu, 17 Oct 2024 22:48:21 +0000
-Message-ID: <349417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.types-requests: 2.32.0.20240914 -> 2.32.0.20241016
+Date: Thu, 17 Oct 2024 22:49:48 +0000
+Message-ID: <349418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349418
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Changelog: https://github.com/bang-olufsen/mozart-open-api/releases/tag/4.1.1.116.0
 
 ## Things done
 
@@ -43,5 +41,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/349417
-base-commit: ed66eb1d74a4fcce56f62ec1e53947136f1c987e
+GitHub: https://github.com/NixOS/nixpkgs/pull/349418
+base-commit: bbc5fc397587151966f7235e41dd453d4686a86e

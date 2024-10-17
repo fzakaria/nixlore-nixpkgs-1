@@ -1,102 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cwltool: 3.1.20240708091337 -> 3.1.20241024121129
-Date: Thu, 17 Oct 2024 22:49:51 +0000
-Message-ID: <349418.patch.5f587e764d38@nixpkgs.nixlore.dev>
-In-Reply-To: <349418@nixpkgs.nixlore.dev>
-References: <349418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.aiortm: 0.9.12 -> 0.9.17
+Date: Thu, 17 Oct 2024 22:51:12 +0000
+Message-ID: <349419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349418/commits/5f587e764d381cacb1c1f06d368ebfe591dbfb79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349419
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/common-workflow-language/cwltool/compare/refs/tags/3.1.20241024121129...3.1.20241024121129
+Diff: https://github.com/MartinHjelmare/aiortm/compare/refs/tags/v0.9.12...v0.9.17
 
-Changelog: https://github.com/common-workflow-language/cwltool/releases/tag/3.1.20241024121129
+Changelog: https://github.com/MartinHjelmare/aiortm/blob/v0.9.17/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../science/misc/cwltool/default.nix          | 45 ++++++++++---------
- 1 file changed, 24 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/applications/science/misc/cwltool/default.nix b/pkgs/applications/science/misc/cwltool/default.nix
-index 1c616866a173..3557406e52b0 100644
---- a/pkgs/applications/science/misc/cwltool/default.nix
-+++ b/pkgs/applications/science/misc/cwltool/default.nix
-@@ -1,41 +1,44 @@
--{ lib
--, fetchFromGitHub
--, git
--, nodejs
--, python3
-+{
-+  lib,
-+  fetchFromGitHub,
-+  git,
-+  nodejs,
-+  python3,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "cwltool";
--  version = "3.1.20240708091337";
-+  version = "3.1.20241024121129";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "common-workflow-language";
-     repo = "cwltool";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Umxh8sRBy7fC6+GrcN1q4iO0KVpmUhGPtnqZZK/6c9M=";
-+    hash = "sha256-MocgfELgis9b+byeDU7mDQcXnLhaWBtvGbqm7MtRdf8=";
-   };
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "ruamel.yaml >= 0.16, < 0.19" "ruamel.yaml" \
--      --replace "prov == 1.5.1" "prov" \
--      --replace '"schema-salad >= 8.4.20230426093816, < 9",' "" \
--      --replace "PYTEST_RUNNER + " ""
-+      --replace-fail "ruamel.yaml >= 0.16, < 0.19" "ruamel.yaml" \
-+      --replace-fail "prov == 1.5.1" "prov" \
-+      --replace-fail '"schema-salad >= 8.7, < 9",' '"schema-salad",' \
-+      --replace-fail "PYTEST_RUNNER + " ""
-     substituteInPlace pyproject.toml \
--      --replace "ruamel.yaml>=0.16.0,<0.18" "ruamel.yaml" \
--      --replace "mypy==1.10.0" "mypy==1.10.*"
-+      --replace-fail "ruamel.yaml>=0.16.0,<0.18" "ruamel.yaml" \
-+      --replace-fail "mypy==1.13.0" "mypy"
-   '';
- 
--  nativeBuildInputs = [
--    git
--  ] ++ (with python3.pkgs; [
--    setuptools
--    setuptools-scm
--  ]);
-+  nativeBuildInputs =
-+    [
-+      git
-+    ]
-+    ++ (with python3.pkgs; [
-+      setuptools
-+      setuptools-scm
-+    ]);
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3.pkgs; [
-     argcomplete
-     bagit
-     coloredlogs
-@@ -84,10 +87,10 @@ python3.pkgs.buildPythonApplication rec {
- 
-   meta = with lib; {
-     description = "Common Workflow Language reference implementation";
--    mainProgram = "cwltool";
-     homepage = "https://www.commonwl.org";
-     changelog = "https://github.com/common-workflow-language/cwltool/releases/tag/${version}";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ veprbl ];
-+    mainProgram = "cwltool";
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349419
+base-commit: ca1c3b1e9f7e0269a00c0ddad30f7d393c186249

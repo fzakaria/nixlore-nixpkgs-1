@@ -1,29 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rill: init at 0.46.6
-Date: Mon, 14 Oct 2024 08:06:06 +0000
-Message-ID: <323429.rc1798949820@nixpkgs.nixlore.dev>
-In-Reply-To: <323429.patch.ba660589411f@nixpkgs.nixlore.dev>
-References: <323429@nixpkgs.nixlore.dev> <323429.patch.ba660589411f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sql-formatter: 15.4.2 -> 15.4.3, migrate from nodePackages
+Date: Thu, 17 Oct 2024 02:07:10 +0000
+Message-ID: <323304.c2418342645@nixpkgs.nixlore.dev>
+In-Reply-To: <323304@nixpkgs.nixlore.dev>
+References: <323304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323429#discussion_r1798949820
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323304#issuecomment-2418342645
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/rill/package.nix b/pkgs/by-name/ri/rill/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://www.rilldata.com";
-> +    description = "Effortlessly transforming data sets into powerful, opinionated dashboards using SQL";
-> +    maintainers = with lib.maintainers; [ ByteSudoer ];
-> +    platforms = [ "x86_64-linux" ];
-> +    license = with lib.licenses;[ apsl20 ];
+> how long does this take to build on your system? linux ofborg times out after 1 hour, and darwin fails with ` > error Error: EACCES: permission denied, open '/tmp/home/.yarnrc'`
 
-```suggestion
-    license = with lib.licenses;[ asl20 ];
-```
+There was an error with `npmInstallHook`, I've confirmed this now works with `yarnInstallHook`.

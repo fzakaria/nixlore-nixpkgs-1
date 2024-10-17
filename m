@@ -1,76 +1,57 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/27] haskellPackages.Cabal_3_6_3_0: remove at 3.6.3.0
-Date: Thu, 17 Oct 2024 13:07:09 +0000
-Message-ID: <349279.patch.cd3949a15c7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/27] haskellPackages.directory_1_3_7_1: remove at 1.3.7.1
+Date: Thu, 17 Oct 2024 13:07:10 +0000
+Message-ID: <349279.patch.5b205678d78a@nixpkgs.nixlore.dev>
 In-Reply-To: <349279@nixpkgs.nixlore.dev>
 References: <349279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349279/commits/cd3949a15c7c4a1e5023968e9fbd972ef85d735a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349279/commits/5b205678d78a43daea2fe0ba4d713e1aae595874
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/haskell.section.md   |  2 +-
- .../configuration-hackage2nix/main.yaml       |  1 -
- .../haskell-modules/hackage-packages.nix      | 20 -------------------
- 3 files changed, 1 insertion(+), 22 deletions(-)
+ .../configuration-hackage2nix/main.yaml           |  1 -
+ .../haskell-modules/hackage-packages.nix          | 15 ---------------
+ 2 files changed, 16 deletions(-)
 
-diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
-index 247daf8d1dbe..97b961c0dfae 100644
---- a/doc/languages-frameworks/haskell.section.md
-+++ b/doc/languages-frameworks/haskell.section.md
-@@ -760,7 +760,7 @@ that depend on that library, you may want to use:
- 
- ```nix
- haskellPackages.haskell-ci.overrideScope (self: super: {
--  Cabal = self.Cabal_3_6_2_0;
-+  Cabal = self.Cabal_3_14_0_0;
- })
- ```
- 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 77d858cde2a3..08f56e361bc5 100644
+index 08f56e361bc5..17dc7d700fb2 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -41,7 +41,6 @@ default-package-overrides:
- extra-packages:
-   - Cabal == 3.2.*                      # Used for packages needing newer Cabal on ghc 8.6 and 8.8
-   - Cabal-syntax == 3.6.*               # Dummy package that ensures packages depending on Cabal-syntax can work for Cabal < 3.8
--  - Cabal == 3.6.*                      # used for packages needing newer Cabal on ghc 8.10 and 9.0
-   - Cabal-syntax == 3.8.*               # version required for ormolu and fourmolu on ghc 9.2 and 9.0
-   - Cabal-syntax == 3.10.*
+@@ -46,7 +46,6 @@ extra-packages:
    - Cabal == 3.10.*
+   - Cabal == 3.12.*                     # version required for cabal-install and other packages
+   - Cabal-syntax == 3.12.*              # version required for cabal-install and other packages
+-  - directory == 1.3.7.*                # required to build cabal-install 3.10.* with GHC 9.2
+   - Diff < 0.4                          # required by liquidhaskell-0.8.10.2: https://github.com/ucsd-progsys/liquidhaskell/issues/1729
+   - aeson < 2                           # required by pantry-0.5.2
+   - apply-refact == 0.9.*               # 2022-12-12: needed for GHC < 9.2
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 3e782963166b..87fdc24bc10a 100644
+index 87fdc24bc10a..488f29981197 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -2886,26 +2886,6 @@ self: {
-        hydraPlatforms = lib.platforms.none;
+@@ -91055,21 +91055,6 @@ self: {
+        broken = true;
       }) {};
  
--  "Cabal_3_6_3_0" = callPackage
--    ({ mkDerivation, array, base, binary, bytestring, containers
--     , deepseq, directory, filepath, mtl, parsec, pretty, process, text
--     , time, transformers, unix
--     }:
+-  "directory_1_3_7_1" = callPackage
+-    ({ mkDerivation, base, filepath, time, unix }:
 -     mkDerivation {
--       pname = "Cabal";
--       version = "3.6.3.0";
--       sha256 = "0xxbciinap6938jldj16009s4rqjdd9dbbjvnjzgzs58sj4gx89g";
--       setupHaskellDepends = [ mtl parsec ];
--       libraryHaskellDepends = [
--         array base binary bytestring containers deepseq directory filepath
--         mtl parsec pretty process text time transformers unix
--       ];
--       doCheck = false;
--       description = "A framework for packaging Haskell software";
+-       pname = "directory";
+-       version = "1.3.7.1";
+-       sha256 = "1z8frwbr0kdk47x3xasq7ifzcrwl7ryh1aqgf202xv4cakb8a9yw";
+-       revision = "2";
+-       editedCabalFile = "142wr326wma17cjmdh8z02rwxc76712bky1f46vqr33g1wdsqyxj";
+-       libraryHaskellDepends = [ base filepath time unix ];
+-       testHaskellDepends = [ base filepath time unix ];
+-       description = "Platform-agnostic library for filesystem operations";
 -       license = lib.licenses.bsd3;
 -       hydraPlatforms = lib.platforms.none;
 -     }) {};
 -
-   "Cabal_3_10_3_0" = callPackage
-     ({ mkDerivation, array, base, bytestring, Cabal-syntax, containers
-      , deepseq, directory, filepath, mtl, parsec, pretty, process, text
+   "directory_1_3_8_5" = callPackage
+     ({ mkDerivation, base, filepath, time, unix }:
+      mkDerivation {

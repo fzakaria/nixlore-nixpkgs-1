@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable FF support for hid-nvidia-shield
-Date: Thu, 17 Oct 2024 15:51:22 +0000
-Message-ID: <348329.closed.1729180282@nixpkgs.nixlore.dev>
-In-Reply-To: <348329@nixpkgs.nixlore.dev>
-References: <348329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xwayland-satellite: 0.4 -> 0.4-unstable-2024-09-15
+Date: Thu, 17 Oct 2024 16:23:05 +0000
+Message-ID: <348543.r2375723971@nixpkgs.nixlore.dev>
+In-Reply-To: <348543@nixpkgs.nixlore.dev>
+References: <348543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348329
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348543#pullrequestreview-2375723971
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: sodiboo <sodiboo@users.noreply.github.com>

@@ -1,22 +1,51 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glycin-loaders: 1.0.1 -> 1.1.1
-Date: Thu, 17 Oct 2024 22:02:13 +0000
-Message-ID: <349368.rc1805496548@nixpkgs.nixlore.dev>
-In-Reply-To: <349368.patch.096186d8744c@nixpkgs.nixlore.dev>
-References: <349368@nixpkgs.nixlore.dev> <349368.patch.096186d8744c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.telekasten-nvim: add missing dependencies
+Date: Thu, 17 Oct 2024 22:02:44 +0000
+Message-ID: <349346.c2420679275@nixpkgs.nixlore.dev>
+In-Reply-To: <349346@nixpkgs.nixlore.dev>
+References: <349346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349368#discussion_r1805496548
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349346#issuecomment-2420679275
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glycin-loaders/package.nix b/pkgs/by-name/gl/glycin-loaders/package.nix
-> @@ -47,14 +50,23 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->  
->    buildInputs = [
-> +    gobject-introspection
+## `nixpkgs-review` result
 
-Why do we need g-i when we do not build the C library (so there is nothing to bind to).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349346`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.telekasten-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.telekasten-nvim
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.telekasten-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.telekasten-nvim
+- vimPluginsUpdater

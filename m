@@ -1,74 +1,33 @@
-From: "K900" <me@0upti.me>
+From: "Rahul Rameshbabu" <sergeantsagara@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] linux-firmware: 20240909 -> 20241017
-Date: Thu, 17 Oct 2024 14:17:08 +0000
-Message-ID: <349289.patch.beb7aeeca178@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] linux: enable FF support for hid-nvidia-shield
+Date: Thu, 17 Oct 2024 14:17:09 +0000
+Message-ID: <349289.patch.75e9810da8a2@nixpkgs.nixlore.dev>
 In-Reply-To: <349289@nixpkgs.nixlore.dev>
 References: <349289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349289/commits/beb7aeeca17873a52b00252ec07d89da7423f4e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349289/commits/75e9810da8a272e23eb81bb08d21c6d2e64a4ccb
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/firmware/linux-firmware/default.nix | 31 ++++++++++++++++---
- 1 file changed, 26 insertions(+), 5 deletions(-)
+Enables FF support for 2017 NVIDIA SHIELD (Thunderstrike) controller.
 
-diff --git a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-index ce75a4e30495..a3fa3f511b19 100644
---- a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-@@ -1,25 +1,46 @@
- { stdenvNoCC
- , fetchzip
-+, findutils
- , lib
-+, python3
- , rdfind
- , which
-+, writeShellScriptBin
- }:
--
--stdenvNoCC.mkDerivation rec {
-+let
-+  # check-whence.py attempts to call `git ls-files`, but we don't have a .git,
-+  # because we've just downloaded a snapshot. We do, however, know that we're
-+  # in a perfectly pristine tree, so we can fake just enough of git to run it.
-+  gitStub = writeShellScriptBin "git" ''
-+    if [ "$1" == "ls-files" ]; then
-+      ${lib.getExe findutils} -type f -printf "%P\n"
-+    else
-+      echo "Git stub called with unexpected arguments $@" >&2
-+      exit 1
-+    fi
-+  '';
-+in stdenvNoCC.mkDerivation rec {
-   pname = "linux-firmware";
--  version = "20240909";
-+  version = "20241017";
- 
-   src = fetchzip {
-     url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/snapshot/linux-firmware-${version}.tar.gz";
--    hash = "sha256-3nwo4lGTV5PlsxZXa5D/7upaB+5XfXFZHbgEO5jnRrw=";
-+    hash = "sha256-q4StJdoLCHQThFTzhxETDYlQP/ywmb3vwCr13xtrQzc=";
-   };
- 
-+  postUnpack = ''
-+    patchShebangs .
-+  '';
-+
-   nativeBuildInputs = [
-+    gitStub
-+    python3
-     rdfind
-     which
-   ];
- 
--  installFlags = [ "DESTDIR=$(out)" ];
-+  installTargets = [ "install" "dedup" ];
-+  makeFlags = [ "DESTDIR=$(out)" ];
- 
-   # Firmware blobs do not need fixing and should not be modified
-   dontFixup = true;
+Signed-off-by: Rahul Rameshbabu <sergeantsagara@protonmail.com>
+---
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 14800b895bd6..9ba531988229 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -993,6 +993,7 @@ let
+       JOYSTICK_PSXPAD_SPI_FF = yes;
+       LOGIG940_FF        = yes;
+       NINTENDO_FF        = whenAtLeast "5.16" yes;
++      NVIDIA_SHIELD_FF   = whenAtLeast "6.5" yes;
+       PLAYSTATION_FF     = whenAtLeast "5.12" yes;
+       SONY_FF            = yes;
+       SMARTJOYPLUS_FF    = yes;

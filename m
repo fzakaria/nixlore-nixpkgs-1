@@ -1,47 +1,49 @@
-From: "abhisheksingh0x558" <abhisheksingh0x558@users.noreply.github.com>
+From: "Abhishek Singh" <abhisheksingh0x558@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fnlfmt: 0.3.1 -> 0.3.2
-Date: Thu, 17 Oct 2024 05:36:56 +0000
-Message-ID: <349207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fnlfmt: 0.3.1 -> 0.3.2
+Date: Thu, 17 Oct 2024 05:36:57 +0000
+Message-ID: <349207.patch.d977b90826b5@nixpkgs.nixlore.dev>
+In-Reply-To: <349207@nixpkgs.nixlore.dev>
+References: <349207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349207/commits/d977b90826b58a8f9b4ca37659e3c36c11cfcae8
 X-GitHub-Login: abhisheksingh0x558
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[CHANGELOG](https://git.sr.ht/~technomancy/fnlfmt/tree/main/item/changelog.md#032--2024-09-02)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/fnlfmt/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349207
-base-commit: 47626c904b01b31ba104247714ae4700a3cb240e
+diff --git a/pkgs/development/tools/fnlfmt/default.nix b/pkgs/development/tools/fnlfmt/default.nix
+index 14c783ce845b..a5f325ebdab8 100644
+--- a/pkgs/development/tools/fnlfmt/default.nix
++++ b/pkgs/development/tools/fnlfmt/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fnlfmt";
+-  version = "0.3.1";
++  version = "0.3.2";
+ 
+   src = fetchFromSourcehut {
+     owner = "~technomancy";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-rhbYG0TpqAZnbLaZOG739/pDA61Dwb4Y1HhBxWLtOus=";
++    repo = "fnlfmt";
++    rev = "refs/tags/${version}";
++    hash = "sha256-LYHhKC8iA4N8DdCH8GfSOkN/e+W3YjkFhVSDQraKoFk=";
+   };
+ 
+   nativeBuildInputs = [ luaPackages.fennel ];
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     runHook preBuild
+ 
+     echo "#!${lua}/bin/lua" > fnlfmt
+-    ${luaPackages.fennel}/bin/fennel --require-as-include --compile cli.fnl >> fnlfmt
++    ${luaPackages.fennel}/bin/fennel --require-as-include --compile tags/${version}/cli.fnl >> fnlfmt
+     chmod +x fnlfmt
+ 
+     runHook postBuild

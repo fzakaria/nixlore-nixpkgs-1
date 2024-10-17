@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.scrapy
-Date: Thu, 17 Oct 2024 08:09:08 +0000
-Message-ID: <308235.closed.1729152548@nixpkgs.nixlore.dev>
-In-Reply-To: <308235@nixpkgs.nixlore.dev>
-References: <308235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roxterm: 3.14.3 -> 3.15.2
+Date: Thu, 17 Oct 2024 10:21:47 +0000
+Message-ID: <308256.c2419139998@nixpkgs.nixlore.dev>
+In-Reply-To: <308256@nixpkgs.nixlore.dev>
+References: <308256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308235
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308256#issuecomment-2419139998
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4694

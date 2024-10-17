@@ -1,43 +1,15 @@
-From: "StridBot" <StridBot@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lenovo-legion: 0.0.12 -> 0.0.18 with patches in master
-Date: Thu, 17 Oct 2024 09:24:52 +0000
-Message-ID: <348417.c2419019675@nixpkgs.nixlore.dev>
-In-Reply-To: <348417@nixpkgs.nixlore.dev>
-References: <348417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.impatience: 0.5.1 -> 0.5.2
+Date: Thu, 17 Oct 2024 09:30:16 +0000
+Message-ID: <348360.merged.1729157416@nixpkgs.nixlore.dev>
+In-Reply-To: <348360@nixpkgs.nixlore.dev>
+References: <348360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348417#issuecomment-2419019675
-X-GitHub-Login: StridBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348360
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 348417` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages marked as broken and skipped:
-
-- linuxKernel.packages.linux_5_10.lenovo-legion-module
-- linuxKernel.packages.linux_5_10_hardened.lenovo-legion-module
-- linuxKernel.packages.linux_5_4.lenovo-legion-module
-- linuxKernel.packages.linux_5_4_hardened.lenovo-legion-module
-- linuxPackages_5_10_hardened.lenovo-legion-module
-- linuxPackages_5_4_hardened.lenovo-legion-module
-
-  16 packages built:
-
-- lenovo-legion
-- lenovo-legion.dist
-- linuxKernel.packages.linux_5_15.lenovo-legion-module
-- linuxPackages_5_15_hardened.lenovo-legion-module (linuxKernel.packages.linux_5_15_hardened.lenovo-legion-module)
-- linuxKernel.packages.linux_6_1.lenovo-legion-module
-- linuxKernel.packages.linux_6_10.lenovo-legion-module
-- linuxPackages_latest.lenovo-legion-module (linuxKernel.packages.linux_6_11.lenovo-legion-module)
-- linuxPackages_6_1_hardened.lenovo-legion-module (linuxKernel.packages.linux_6_1_hardened.lenovo-legion-module)
-- linuxPackages.lenovo-legion-module (linuxKernel.packages.linux_6_6.lenovo-legion-module)
-- linuxPackages_hardened.lenovo-legion-module (linuxPackages_6_6_hardened.lenovo-legion-module)
-- linuxPackages_latest-libre.lenovo-legion-module (linuxKernel.packages.linux_latest_libre.lenovo-legion-module)
-- linuxPackages-libre.lenovo-legion-module (linuxKernel.packages.linux_libre.lenovo-legion-module)
-- linuxPackages_lqx.lenovo-legion-module (linuxKernel.packages.linux_lqx.lenovo-legion-module)
-- linuxPackages_xanmod.lenovo-legion-module (linuxKernel.packages.linux_xanmod.lenovo-legion-module)
-- linuxPackages_xanmod_latest.lenovo-legion-module (linuxKernel.packages.linux_xanmod_latest.lenovo-legion-module ,linuxPackages_xanmod_stable.lenovo-legion-module)
-- linuxPackages_zen.lenovo-legion-module (linuxKernel.packages.linux_zen.lenovo-legion-module)
+Merged into master as 932e8aa98cafcdd3ca66172a6a12dbb9f622106a.

@@ -1,24 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-ssh: 0.16.3 -> 0.17.0-unstable-2024-10-15
-Date: Thu, 17 Oct 2024 15:58:55 +0000
-Message-ID: <348857.rc1805043872@nixpkgs.nixlore.dev>
-In-Reply-To: <348857.patch.64ef94693a59@nixpkgs.nixlore.dev>
-References: <348857@nixpkgs.nixlore.dev> <348857.patch.64ef94693a59@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jupyter-collaboration: 2.1.2 -> 2.1.3
+Date: Thu, 17 Oct 2024 15:59:24 +0000
+Message-ID: <349010.merged.1729180764@nixpkgs.nixlore.dev>
+In-Reply-To: <349010@nixpkgs.nixlore.dev>
+References: <349010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348857#discussion_r1805043872
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349010
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gu/guile-ssh/package.nix b/pkgs/by-name/gu/guile-ssh/package.nix
-> @@ -12,22 +11,16 @@
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "guile-ssh";
-> -  version = "0.16.3";
-> +  # XXX: using unstable to ensure proper build with libssh 0.11.1 (https://github.com/artyom-poptsov/guile-ssh/issues/42)
-> +  version = "unstable-2024-10-15";
-
-the new [convention](https://github.com/NixOS/nixpkgs/pull/280312/files) is to use `0-unstable-....` instead of `unstable-....`
+Merged into master as 0c14fd47b316d4ecc7388de0596aaededbe9252c.

@@ -1,36 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.pygmars: 0.8.1 -> 0.9.0
-Date: Thu, 17 Oct 2024 23:11:31 +0000
-Message-ID: <349421.c2420810578@nixpkgs.nixlore.dev>
-In-Reply-To: <349421@nixpkgs.nixlore.dev>
-References: <349421@nixpkgs.nixlore.dev>
+Subject: Documentation: nixfmt error shows an invalid command
+Date: Thu, 17 Oct 2024 23:11:51 +0000
+Message-ID: <349424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349421#issuecomment-2420810578
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349424
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Problem
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+When some change [fails the formatting rules](https://github.com/NixOS/nixpkgs/actions/runs/11361780921/job/31602219282?pr=348978#step:7:51), the error says:
+```
+Some new/changed Nix files are not properly formatted
+Please go to the Nixpkgs root directory, run `nix-shell`, then:
+nixfmt 'pkgs/development/interpreters/gauche/boot.nix'
+If you're having trouble, please ping @NixOS/nix-formatting
+```
+But running nix-shell in root is not possible:
+```
+$ nix-shell
+error:
+       … while calling the 'throw' builtin
 
-Command: `nixpkgs-review pr 349421`
+         at /Users/viraptor/src/nixpkgs/pkgs/top-level/all-packages.nix:106:36:
+
+          105|   ### Evaluating the entire Nixpkgs naively will fail, make failure fast
+          106|   AAAAAASomeThingsFailToEvaluate = throw ''
+...
+```
+
+## Proposal
+
+Fix the error message to be possible to run.
+
+@NixOS/nix-formatting 
 
 ---
-### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+Add a :+1: [reaction] to [issues you find important].
 
-- python312Packages.scancode-toolkit
-- python312Packages.scancode-toolkit.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 6 packages built:
-
-- python311Packages.pygmars
-- python311Packages.pygmars.dist
-- python311Packages.scancode-toolkit
-- python311Packages.scancode-toolkit.dist
-- python312Packages.pygmars
-- python312Packages.pygmars.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/349424

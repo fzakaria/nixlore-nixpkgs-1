@@ -1,54 +1,48 @@
-From: "Ali Rizvi" <perm-iterate-0b@icloud.com>
+From: "yuanw" <yuanw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.bugzilla: update 3.2.0 -> 3.3.0
-Date: Thu, 17 Oct 2024 02:51:04 +0000
-Message-ID: <349185.patch.778ade01d993@nixpkgs.nixlore.dev>
-In-Reply-To: <349185@nixpkgs.nixlore.dev>
-References: <349185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: Enable darwin builds for some packages depending on mesa
+Date: Thu, 17 Oct 2024 02:57:48 +0000
+Message-ID: <349186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349185/commits/778ade01d99365ef2123f30c742b41e1d181b036
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349186
+X-GitHub-Login: yuanw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bugzilla/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+I think haskell packages nanovg and monomer were marked with badPlatforms with darwin were due to mesa cannot build on darwin. https://github.com/NixOS/nixpkgs/pull/272166 fix mesa build on darwin. I tested build a monomer app on aarch64-darwin, the app renders correctly afaict.
+drop mesa related darwin badPlatforms
 
-diff --git a/pkgs/development/python-modules/bugzilla/default.nix b/pkgs/development/python-modules/bugzilla/default.nix
-index 3125ed30624f..4ddc77de4c47 100644
---- a/pkgs/development/python-modules/bugzilla/default.nix
-+++ b/pkgs/development/python-modules/bugzilla/default.nix
-@@ -3,19 +3,20 @@
-   buildPythonPackage,
-   fetchPypi,
-   requests,
-+  responses,
-   pytestCheckHook,
-   glibcLocalesUtf8,
- }:
- 
- buildPythonPackage rec {
-   pname = "bugzilla";
--  version = "3.2.0";
-+  version = "3.3.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
--    pname = "python-${pname}";
-+    pname = "python_${pname}";
-     inherit version;
--    sha256 = "TvyM+il4N8nk6rIg4ZcXZxW9Ye4zzsLBsPJ5DweGA4c=";
-+    sha256 = "sha256-4YIgFx4DPrO6YAxNE5NZ0BqhrOwdrrxDCJEORQdj3kc=";
-   };
- 
-   propagatedBuildInputs = [ requests ];
-@@ -23,6 +24,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytestCheckHook
-     glibcLocalesUtf8
-+    responses
-   ];
- 
-   preCheck = ''
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349186
+base-commit: 50ff8798aeb981dcc1176a5fd6a1684aa22daf1c

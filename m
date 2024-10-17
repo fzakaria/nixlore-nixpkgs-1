@@ -1,22 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resolvconf: use correct output files when used with dnsmasq
-Date: Thu, 17 Oct 2024 16:29:00 +0000
-Message-ID: <349320.rc1805083751@nixpkgs.nixlore.dev>
-In-Reply-To: <349320.patch.403604ca66e8@nixpkgs.nixlore.dev>
-References: <349320@nixpkgs.nixlore.dev> <349320.patch.403604ca66e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-icons: use nix-update-script instead of unstableGitUpdater
+Date: Thu, 17 Oct 2024 16:29:13 +0000
+Message-ID: <349303.r2375736408@nixpkgs.nixlore.dev>
+In-Reply-To: <349303@nixpkgs.nixlore.dev>
+References: <349303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349320#discussion_r1805083751
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349303#pullrequestreview-2375736408
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/resolvconf.nix b/nixos/modules/config/resolvconf.nix
-> @@ -134,6 +142,8 @@ in
->      (lib.mkIf cfg.enable {
->        users.groups.resolvconf = {};
->  
-> +      networking.resolvconf.subscriberFiles = [ "/etc/resolv.conf" ];
+Changes requested.
 
-I did this instead of a default, so it would be merged with the other values.
+Could you also run this file through the pinned `nixfmt`?

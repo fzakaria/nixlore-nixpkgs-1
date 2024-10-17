@@ -1,24 +1,49 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: fix build by backporting patch
-Date: Thu, 17 Oct 2024 16:29:56 +0000
-Message-ID: <349297.rc1805084903@nixpkgs.nixlore.dev>
-In-Reply-To: <349297.patch.f0dce5f0ba46@nixpkgs.nixlore.dev>
-References: <349297@nixpkgs.nixlore.dev> <349297.patch.f0dce5f0ba46@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytensor: set version to 2.25.5
+Date: Thu, 17 Oct 2024 16:31:39 +0000
+Message-ID: <349310.c2420002934@nixpkgs.nixlore.dev>
+In-Reply-To: <349310@nixpkgs.nixlore.dev>
+References: <349310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349297#discussion_r1805084903
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349310#issuecomment-2420002934
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-> @@ -58,6 +59,13 @@ stdenv.mkDerivation rec {
->      hash = "sha256-UU57ZgH1sxCXspwfKXScw08aJYiv+k526U8q8N1tA+4=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch2 {
-> +      url = "https://gitlab.com/mbunkus/mkvtoolnix/-/commit/fc83003f541ac690fe308c3f4ac36e62814a40db.diff";
+## `nixpkgs-review` result
 
-Can you use `.patch` instead of `.diff`?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349310`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist

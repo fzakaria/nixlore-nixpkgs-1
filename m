@@ -1,40 +1,40 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/40] python312Packages.dbus-next: pytest-cov -> pytest-cov-stub
-Date: Thu, 17 Oct 2024 16:40:28 +0000
-Message-ID: <349324.patch.195c9123542c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/40] python312Packages.echo: pytest-cov -> pytest-cov-stub
+Date: Thu, 17 Oct 2024 16:40:29 +0000
+Message-ID: <349324.patch.6244788e1e21@nixpkgs.nixlore.dev>
 In-Reply-To: <349324@nixpkgs.nixlore.dev>
 References: <349324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349324/commits/195c9123542cd2489685a0a5273516fe3d622a2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349324/commits/6244788e1e21fc20525fb2403978ce2461127494
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dbus-next/default.nix | 4 ++--
+ pkgs/development/python-modules/echo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbus-next/default.nix b/pkgs/development/python-modules/dbus-next/default.nix
-index 117fa8c08948..038186c8d3aa 100644
---- a/pkgs/development/python-modules/dbus-next/default.nix
-+++ b/pkgs/development/python-modules/dbus-next/default.nix
-@@ -6,7 +6,7 @@
-   setuptools,
-   dbus,
-   pytest,
+diff --git a/pkgs/development/python-modules/echo/default.nix b/pkgs/development/python-modules/echo/default.nix
+index a07f10e8a4b1..376938a55cbe 100644
+--- a/pkgs/development/python-modules/echo/default.nix
++++ b/pkgs/development/python-modules/echo/default.nix
+@@ -11,7 +11,7 @@
+   qtpy,
+   pyqt6,
+   pytestCheckHook,
 -  pytest-cov,
 +  pytest-cov-stub,
-   pytest-asyncio,
-   pytest-timeout,
  }:
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
+ 
+ buildPythonPackage rec {
+@@ -51,7 +51,7 @@ buildPythonPackage rec {
+ 
    nativeCheckInputs = [
-     dbus
-     pytest
+     pytestCheckHook
 -    pytest-cov
 +    pytest-cov-stub
-     pytest-asyncio
-     pytest-timeout
    ];
+ 
+   pythonImportsCheck = [ "echo" ];

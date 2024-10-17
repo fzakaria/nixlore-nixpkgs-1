@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "vinylen" <vinylen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] localsend: remove absolute path in desktop entry
-Date: Thu, 17 Oct 2024 03:48:50 +0000
-Message-ID: <348584.merged.1729136930@nixpkgs.nixlore.dev>
-In-Reply-To: <348584@nixpkgs.nixlore.dev>
-References: <348584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] desed: 1.2.1 -> 1.2.2
+Date: Thu, 17 Oct 2024 06:00:22 +0000
+Message-ID: <348746.closed.1729144822@nixpkgs.nixlore.dev>
+In-Reply-To: <348746@nixpkgs.nixlore.dev>
+References: <348746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348584
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348746
+X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a5940b539fdd56ace90d5e79a926e5e2694ba45.
+Closed without merging.

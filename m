@@ -1,15 +1,15 @@
-From: "will" <will@users.noreply.github.com>
+From: "banger696" <banger696@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] crystal: 1.11 -> 1.14
-Date: Tue, 15 Oct 2024 16:47:31 +0000
-Message-ID: <303173.c2414525448@nixpkgs.nixlore.dev>
-In-Reply-To: <303173@nixpkgs.nixlore.dev>
-References: <303173@nixpkgs.nixlore.dev>
+Subject: Re: mission center fails to launch
+Date: Fri, 18 Oct 2024 17:25:57 +0000
+Message-ID: <303336.c2422926717@nixpkgs.nixlore.dev>
+In-Reply-To: <303336@nixpkgs.nixlore.dev>
+References: <303336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303173#issuecomment-2414525448
-X-GitHub-Login: will
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303336#issuecomment-2422926717
+X-GitHub-Login: banger696
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @david50407 @manveru @peterhoeg @donovanglover
+I am seeing the same problem with the flathub on Solus 4.6

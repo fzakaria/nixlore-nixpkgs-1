@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] transmission_4-{qt,gtk}: fix darwin build, install darwin application bundle
-Date: Mon, 16 Sep 2024 14:05:06 +0000
-Message-ID: <271650.closed.1726495506@nixpkgs.nixlore.dev>
-In-Reply-To: <271650@nixpkgs.nixlore.dev>
-References: <271650@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rustc 1.73.0 (cross-compilation)
+Date: Fri, 18 Oct 2024 12:41:04 +0000
+Message-ID: <271736.c2422387106@nixpkgs.nixlore.dev>
+In-Reply-To: <271736@nixpkgs.nixlore.dev>
+References: <271736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271650
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271736#issuecomment-2422387106
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed in #274853

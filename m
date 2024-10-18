@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_libspelling_0.2.1_=E2=86=92_0.4.3?=
-Date: Fri, 18 Oct 2024 08:35:43 +0000
-Message-ID: <349477.c2421835810@nixpkgs.nixlore.dev>
-In-Reply-To: <349477@nixpkgs.nixlore.dev>
-References: <349477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.05] rsync: fix missing ipv6 support (again)
+Date: Fri, 18 Oct 2024 08:37:30 +0000
+Message-ID: <349349.c2421839202@nixpkgs.nixlore.dev>
+In-Reply-To: <349349@nixpkgs.nixlore.dev>
+References: <349349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349477#issuecomment-2421835810
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349349#issuecomment-2421839202
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(for possible merge conflicts, 0.4.2 is on [staging-next](https://github.com/NixOS/nixpkgs/commits/staging-next/pkgs/development/libraries/libspelling/default.nix))
+I successfully built this on macOS 14.7. rsync now successfully transfers files via IPv6 and invoking it with the `--ipv6` flag makes it call `ssh -6`.

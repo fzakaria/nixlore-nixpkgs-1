@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/bind: harden systemd service
-Date: Fri, 18 Oct 2024 19:11:35 +0000
-Message-ID: <349548.rc1806923458@nixpkgs.nixlore.dev>
-In-Reply-To: <349548.patch.63cd2b8e03e7@nixpkgs.nixlore.dev>
-References: <349548@nixpkgs.nixlore.dev> <349548.patch.63cd2b8e03e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-io-dkms: 1.0.2 -> 1.0.4
+Date: Fri, 18 Oct 2024 19:16:09 +0000
+Message-ID: <349436.c2423088669@nixpkgs.nixlore.dev>
+In-Reply-To: <349436@nixpkgs.nixlore.dev>
+References: <349436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349548#discussion_r1806923458
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349436#issuecomment-2423088669
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
-> @@ -249,29 +249,68 @@ in
-> [...]
-> +    };
->      systemd.services.bind = {
->        description = "BIND Domain Name Server";
->        after = [ "network.target" ];
->        wantedBy = [ "multi-user.target" ];
->  
->        preStart = ''
-> -        mkdir -m 0755 -p /etc/bind
+Result of nixpkgs-review pr 349436 run on x86_64-linux
 
-Love those changes regardless if the hardening :+1:
+2 packages marked as broken and skipped:
+linuxKernel.packages.linux_5_4_hardened.system76-io linuxPackages_5_4_hardened.system76-io
+
+17 packages built:
+linuxKernel.packages.linux_5_10.system76-io linuxPackages_5_10_hardened.system76-io linuxKernel.packages.linux_5_15.system76-io linuxPackages_5_15_hardened.system76-io linuxKernel.packages.linux_5_4.system76-io linuxKernel.packages.linux_6_1.system76-io linuxKernel.packages.linux_6_10.system76-io linuxPackages_latest.system76-io linuxPackages_6_1_hardened.system76-io linuxPackages.system76-io linuxPackages_hardened.system76-io linuxPackages_latest-libre.system76-io linuxPackages-libre.system76-io linuxPackages_lqx.system76-io linuxPackages_xanmod.system76-io linuxPackages_xanmod_latest.system76-io linuxPackages_zen.system76-io

@@ -1,16 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mdpls
-Date: Fri, 18 Oct 2024 00:58:03 +0000
-Message-ID: <347794.c2421010357@nixpkgs.nixlore.dev>
-In-Reply-To: <347794@nixpkgs.nixlore.dev>
-References: <347794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-search-cli: unstable-2023-09-12 -> v0.2.0+commit.7d6b4c5
+Date: Fri, 18 Oct 2024 02:36:17 +0000
+Message-ID: <347778.c2421152348@nixpkgs.nixlore.dev>
+In-Reply-To: <347778@nixpkgs.nixlore.dev>
+References: <347778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347794#issuecomment-2421010357
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347778#issuecomment-2421152348
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to already exist here: 
-https://github.com/NixOS/nixpkgs/issues/313749
+No worries. I actually [missed](https://github.com/NixOS/nixpkgs/pull/344603) an earlier PR which is now merged. Thank you!

@@ -1,36 +1,27 @@
-From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docs/release-notes: document deprecations in Go ecosystem
-Date: Fri, 18 Oct 2024 08:23:45 +0000
-Message-ID: <349482.patch.1ddf2d83e38a@nixpkgs.nixlore.dev>
-In-Reply-To: <349482@nixpkgs.nixlore.dev>
-References: <349482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calamares: improve unfree check box description
+Date: Fri, 18 Oct 2024 08:25:19 +0000
+Message-ID: <349447.rc1806094852@nixpkgs.nixlore.dev>
+In-Reply-To: <349447.rc1805946345@nixpkgs.nixlore.dev>
+References: <349447@nixpkgs.nixlore.dev> <349447.rc1805946345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349482/commits/1ddf2d83e38a1f17784e69fc0860dc3bc460d333
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349447#discussion_r1806094852
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
----
- nixos/doc/manual/release-notes/rl-2411.section.md | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/tools/misc/calamares/0004-Adds-unfree-qml-to-packagechooserq.patch b/pkgs/tools/misc/calamares/0004-Adds-unfree-qml-to-packagechooserq.patch
+> @@ -78,7 +78,7 @@ index 000000000..5e36d77d9
+>  +                    width: 600
+>  +                    height: 150
+>  +                    anchors.centerIn: parent
+> -+                    text: qsTr("NixOS is fully open source, but it also provides software packages with unfree licenses. By default unfree packages are not allowed, but you can enable it here. If you check this box, software installed might have additional End User License Agreements (EULAs) attached. If not enabled, some hardware might not work fully when no suitable open source drivers are available.
+> ")
+> ++                    text: qsTr("NixOS is fully open source, but it also provides optional software packages that do not respect user freedom and are not open source. By default such unfree packages are not allowed, but you can enable it here. If you check this box, you agree that unfree software may be installed which might have additional End User License Agreements (EULAs) that you need to agree to. If not enabled, some hardware (particularly Nvidia GPUs and some WiFi chips) might not work or not work optimally.
+> ")
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 39bd3065d63d..a57633fae2d1 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -627,6 +627,12 @@
-   `goModules`, `modRoot`, `vendorHash`, `deleteVendor`, and `proxyVendor` are now passed as derivation attributes.
-   `goModules` and `vendorHash` are no longer placed under `passthru`.
- 
-+- `buildFlags`/`buildFlagsArray` on `buildGoModule` have been deprecated. 24.11 is the last release where `buildGoModule` accepts these flags (while throwing a warning).
-+  Use the [`ldflags`](https://nixos.org/manual/nixpkgs/unstable/#var-go-ldflags) and/or [`tags`](https://nixos.org/manual/nixpkgs/unstable/#var-go-tags) attributes or
-+  [the environment](https://nixos.org/manual/nixpkgs/unstable/#ssec-go-environment) instead.
-+
-+- `buildGoPackage` has been deprecated. 24.11 is the last release with `buildGoPackage` available.
-+
- - `hareHook` has been added as the language framework for Hare. From now on, it,
-   not the `hare` package, should be added to `nativeBuildInputs` when building
-   Hare programs.
+> Unfree license does not mean it's not open source. There are plenty of open source licenses and projects that violate some aspect of the four freedoms.
+
+I‘m confused – do you mean “source‐available” licenses? It’s generally widely agreed that “open source” and “Free software” are essentially synonyms modulo political connotations (hence terms like “FOSS”), and the “open source” terminology was popularized by the Open Source Initiative, which is generally considered one of the canonical sources for FOSS licence approvals and whose [Open Source Definition](https://opensource.org/osd) is based on Debian’s DFSG and [covers essentially the exact same requirements as the Four Freedoms](https://en.wikipedia.org/w/index.php?title=The_Free_Software_Definition&oldid=1244014290#Comparison_with_The_Open_Source_Definition). I think “not open source” is exactly the intended connotation of `lib.licenses.unfree{,Redistributable}`.

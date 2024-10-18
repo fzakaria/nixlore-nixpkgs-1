@@ -1,228 +1,38 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kmonad: init
-Date: Fri, 18 Oct 2024 09:19:15 +0000
-Message-ID: <349489.patch.c9160efd8169@nixpkgs.nixlore.dev>
-In-Reply-To: <349489@nixpkgs.nixlore.dev>
-References: <349489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sogo: 5.11.0 -> 5.11.2
+Date: Fri, 18 Oct 2024 09:21:32 +0000
+Message-ID: <349490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349489/commits/c9160efd8169760283d8bb5aa7f16162bc85833f
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349490
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix              |   1 +
- nixos/modules/services/hardware/kmonad.nix | 190 +++++++++++++++++++++
- 2 files changed, 191 insertions(+)
- create mode 100644 nixos/modules/services/hardware/kmonad.nix
+Since sogo and the sope library need to be updated together, I combined the changes in on PR. Replaces #347289
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 6ac03cca94e9..c66b916d7d74 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -593,6 +593,7 @@
-   ./services/hardware/irqbalance.nix
-   ./services/hardware/joycond.nix
-   ./services/hardware/kanata.nix
-+  ./services/hardware/kmonad.nix
-   ./services/hardware/lcd.nix
-   ./services/hardware/libinput.nix
-   ./services/hardware/lirc.nix
-diff --git a/nixos/modules/services/hardware/kmonad.nix b/nixos/modules/services/hardware/kmonad.nix
-new file mode 100644
-index 000000000000..bc1b5409f9dd
---- /dev/null
-+++ b/nixos/modules/services/hardware/kmonad.nix
-@@ -0,0 +1,190 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.kmonad;
-+
-+  # Per-keyboard options:
-+  keyboard =
-+    { name, ... }:
-+    {
-+      options = {
-+        name = lib.mkOption {
-+          type = lib.types.str;
-+          example = "laptop-internal";
-+          description = "Keyboard name.";
-+        };
-+
-+        device = lib.mkOption {
-+          type = lib.types.path;
-+          example = "/dev/input/by-id/some-dev";
-+          description = "Path to the keyboard's device file.";
-+        };
-+
-+        extraGroups = lib.mkOption {
-+          type = lib.types.listOf lib.types.str;
-+          default = [ ];
-+          description = ''
-+            Extra permission groups to attach to the KMonad instance for
-+            this keyboard.
-+
-+            Since KMonad runs as an unprivileged user, it may sometimes
-+            need extra permissions in order to read the keyboard device
-+            file.  If your keyboard's device file isn't in the input
-+            group you'll need to list its group in this option.
-+          '';
-+        };
-+
-+        defcfg = {
-+          enable = lib.mkEnableOption ''
-+            Automatically generate the defcfg block.
-+
-+            When this is option is set to true the config option for
-+            this keyboard should not include a defcfg block.
-+          '';
-+
-+          compose = {
-+            key = lib.mkOption {
-+              type = lib.types.nullOr lib.types.str;
-+              default = "ralt";
-+              description = "The (optional) compose key to use.";
-+            };
-+
-+            delay = lib.mkOption {
-+              type = lib.types.int;
-+              default = 5;
-+              description = "The delay (in milliseconds) between compose key sequences.";
-+            };
-+          };
-+
-+          fallthrough = lib.mkEnableOption "Re-emit unhandled key events.";
-+
-+          allowCommands = lib.mkEnableOption "Allow keys to run shell commands.";
-+        };
-+
-+        config = lib.mkOption {
-+          type = lib.types.lines;
-+          description = "Keyboard configuration.";
-+        };
-+      };
-+
-+      config = {
-+        name = lib.mkDefault name;
-+      };
-+    };
-+
-+  # Create a complete KMonad configuration file:
-+  mkCfg =
-+    keyboard:
-+    let
-+      defcfg = ''
-+        (defcfg
-+          input  (device-file "${keyboard.device}")
-+          output (uinput-sink "kmonad-${keyboard.name}")
-+          ${
-+            lib.optionalString (keyboard.defcfg.compose.key != null) ''
-+              cmp-seq ${keyboard.defcfg.compose.key}
-+              cmp-seq-delay ${toString keyboard.defcfg.compose.delay}
-+            ''
-+          }
-+          fallthrough ${lib.boolToString keyboard.defcfg.fallthrough}
-+          allow-cmd ${lib.boolToString keyboard.defcfg.allowCommands}
-+        )
-+      '';
-+    in
-+    pkgs.writeTextFile {
-+      name = "kmonad-${keyboard.name}.cfg";
-+      text = lib.optionalString keyboard.defcfg.enable (defcfg + "\n") + keyboard.config;
-+      checkPhase = "${cfg.package}/bin/kmonad -d $out";
-+    };
-+
-+  # Build a systemd path config that starts the service below when a
-+  # keyboard device appears:
-+  mkPath =
-+    keyboard:
-+    let
-+      name = "kmonad-${keyboard.name}";
-+    in
-+    lib.nameValuePair name {
-+      description = "KMonad trigger for ${keyboard.device}";
-+      wantedBy = [ "paths.target" ];
-+      pathConfig = {
-+        Unit = "${name}.service";
-+        PathExists = keyboard.device;
-+      };
-+    };
-+
-+  # Build a systemd service that starts KMonad:
-+  mkService =
-+    keyboard:
-+    let
-+      cmd = [
-+        (lib.getExe cfg.package)
-+        "--input"
-+        ''device-file "${keyboard.device}"''
-+      ] ++ cfg.extraArgs ++ [ "${mkCfg keyboard}" ];
-+    in
-+    lib.nameValuePair "kmonad-${keyboard.name}" {
-+      description = "KMonad for ${keyboard.device}";
-+      script = lib.escapeShellArgs cmd;
-+      unitConfig = {
-+        # Control rate limiting.
-+        # Stop the restart logic if we restart more than
-+        # StartLimitBurst times in a period of StartLimitIntervalSec.
-+        StartLimitIntervalSec = 2;
-+        StartLimitBurst = 5;
-+      };
-+      serviceConfig = {
-+        Restart = "always";
-+        # Restart at increasing intervals from 2s to 1m
-+        RestartSec = 2;
-+        RestartSteps = 30;
-+        RestartMaxDelaySec = "1min";
-+        Nice = -20;
-+        DynamicUser = true;
-+        User = "kmonad";
-+        Group = "kmonad";
-+        SupplementaryGroups = [
-+          # These ensure that our dynamic user has access to the device node
-+          config.users.groups.input.name
-+          config.users.groups.uinput.name
-+        ] ++ keyboard.extraGroups;
-+      };
-+    };
-+in
-+{
-+  options.services.kmonad = {
-+    enable = lib.mkEnableOption "KMonad: An advanced keyboard manager.";
-+
-+    package = lib.mkPackageOption pkgs "kmonad" { };
-+
-+    keyboards = lib.mkOption {
-+      type = lib.types.attrsOf (lib.types.submodule keyboard);
-+      default = { };
-+      description = "Keyboard configuration.";
-+    };
-+
-+    extraArgs = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-+      default = [ ];
-+      example = [
-+        "--log-level"
-+        "debug"
-+      ];
-+      description = "Extra arguments to pass to KMonad.";
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    hardware.uinput.enable = true;
-+
-+    systemd = {
-+      paths = lib.mapAttrs' (_: mkPath) cfg.keyboards;
-+      services = lib.mapAttrs' (_: mkService) cfg.keyboards;
-+    };
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349490
+base-commit: 02e3707a2caed1765bf9f5e5a9fe3b3655b47f0a

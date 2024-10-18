@@ -1,15 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 24.11 - Feature Freeze & Release Blockers
-Date: Thu, 17 Oct 2024 16:20:31 +0000
-Message-ID: <344920.c2419980760@nixpkgs.nixlore.dev>
-In-Reply-To: <344920@nixpkgs.nixlore.dev>
-References: <344920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] u-root{,-cmds}: init; gobusybox: init; mkuimage: init
+Date: Fri, 18 Oct 2024 07:26:40 +0000
+Message-ID: <344853.c2421642897@nixpkgs.nixlore.dev>
+In-Reply-To: <344853@nixpkgs.nixlore.dev>
+References: <344853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344920#issuecomment-2419980760
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344853#issuecomment-2421642897
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're not holding back a release for PyQt. They still have over a month, hopefully they get their stuff together.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 344853`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- gobusybox
+- mkuimage
+- u-root
+- u-root-cmds

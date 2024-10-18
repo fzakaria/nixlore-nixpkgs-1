@@ -1,37 +1,26 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_`linuxPackages=5Fzen`_`6.10.9`_=E2=86=92_`6.11.?= =?utf-8?q?4-zen1`?=
-Date: Fri, 18 Oct 2024 18:43:17 +0000
-Message-ID: <349596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k0sctl: add changelog to meta
+Date: Fri, 18 Oct 2024 18:43:32 +0000
+Message-ID: <349595.c2423041469@nixpkgs.nixlore.dev>
+In-Reply-To: <349595@nixpkgs.nixlore.dev>
+References: <349595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349596
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349595#issuecomment-2423041469
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: `linuxPackages_zen.kernel`
-- Latest released version: `6.11.4-zen1`
+## `nixpkgs-review` result
 
-- Current version on the unstable channel: `6.10.9`
-- Current version on the stable/release channel: `6.10.9`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@thiagokokada @JerrySM64
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+Command: `nixpkgs-review pr 349595`
 
 ---
+### `x86_64-linux`
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 1 package built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/349596
+- k0sctl

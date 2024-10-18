@@ -1,18 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-containers: inherit {base,extra}Modules
-Date: Fri, 18 Oct 2024 14:36:49 +0000
-Message-ID: <349163.c2422629840@nixpkgs.nixlore.dev>
-In-Reply-To: <349163@nixpkgs.nixlore.dev>
-References: <349163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clouddrive2: init at 0.7.21
+Date: Fri, 18 Oct 2024 14:53:02 +0000
+Message-ID: <349204.c2422662555@nixpkgs.nixlore.dev>
+In-Reply-To: <349204@nixpkgs.nixlore.dev>
+References: <349204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349163#issuecomment-2422629840
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349204#issuecomment-2422662555
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thanks for opening this PR, and I'm glad we aligned on this.
-
-`extraModules` is somewhat of a mystery to me too; all I know is it defaults to `getEnv "NIXOS_EXTRA_MODULE_PATH"` which is very ad hoc and something I kind of wish didn't exist but also didn't seem to do much harm.
-This makes me consider that we should perhaps just deprecate and remove it.
+@SuperSandro2000 Done. Thanks for your review!

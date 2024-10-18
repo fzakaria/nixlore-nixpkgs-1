@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libzbc: 6.1.0 -> 6.2.0
-Date: Fri, 18 Oct 2024 21:03:15 +0000
-Message-ID: <349319.merged.1729285395@nixpkgs.nixlore.dev>
-In-Reply-To: <349319@nixpkgs.nixlore.dev>
-References: <349319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: Remove forcing static build on Windows
+Date: Fri, 18 Oct 2024 21:14:52 +0000
+Message-ID: <349540.c2423242894@nixpkgs.nixlore.dev>
+In-Reply-To: <349540@nixpkgs.nixlore.dev>
+References: <349540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349319
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349540#issuecomment-2423242894
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e22d08c1f7ff999d4e2387dcaf483c818bca1727.
+Commit msg should have `curl:` in the beginning

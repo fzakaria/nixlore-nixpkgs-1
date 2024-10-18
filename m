@@ -1,49 +1,73 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] golly: 4.2 -> 4.3
-Date: Fri, 18 Oct 2024 08:16:24 +0000
-Message-ID: <349481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] golly: 4.2 -> 4.3
+Date: Fri, 18 Oct 2024 08:16:25 +0000
+Message-ID: <349481.patch.6d4311828315@nixpkgs.nixlore.dev>
+In-Reply-To: <349481@nixpkgs.nixlore.dev>
+References: <349481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349481/commits/6d431182831597316374558b94c5bfe561befffe
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream update, fixing build.
-
-Runs. Will self-merge after CI.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/misc/golly/default.nix | 12 +++++-------
+ pkgs/top-level/all-packages.nix                  |  1 -
+ 2 files changed, 5 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349481
-base-commit: d3a7fdf5b8741ae00f6254f038d3ef270182da4f
+diff --git a/pkgs/applications/science/misc/golly/default.nix b/pkgs/applications/science/misc/golly/default.nix
+index b509387fe883..8a2bb17d2d53 100644
+--- a/pkgs/applications/science/misc/golly/default.nix
++++ b/pkgs/applications/science/misc/golly/default.nix
+@@ -1,15 +1,15 @@
+-{lib, stdenv, fetchurl, wxGTK, perl, python3, zlib, libGLU, libGL, libX11, SDL2}:
++{lib, stdenv, fetchurl, wxGTK, python3, zlib, libGLU, libGL, libX11, SDL2}:
+ stdenv.mkDerivation rec {
+   pname = "golly";
+-  version = "4.2";
++  version = "4.3";
+ 
+   src = fetchurl {
+-    hash = "sha256-VpEoqSPaZMP/AGIYZAbk5R/f8Crqvx8pKYN1O9Bl6V0=";
++    hash = "sha256-UdJHgGPn7FDN4rYTgfPBAoYE5FGC43TP8OFBmYIqCB0=";
+     url="mirror://sourceforge/project/golly/golly/golly-${version}/golly-${version}-src.tar.gz";
+   };
+ 
+   buildInputs = [
+-    wxGTK perl python3 zlib libGLU libGL libX11 SDL2
++    wxGTK python3 zlib libGLU libGL libX11 SDL2
+   ];
+ 
+   nativeBuildInputs = [
+@@ -22,16 +22,14 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     sed -e 's@PYTHON_SHLIB@${python3}/lib/libpython3.so@' -i wxprefs.cpp
+-    sed -e 's@PERL_SHLIB@'"$(find "${perl}/lib/" -name libperl.so)"'@' -i wxprefs.cpp
+     ! grep _SHLIB *.cpp
+ 
+     grep /lib/libpython wxprefs.cpp
+-    grep /libperl wxprefs.cpp
+   '';
+ 
+   makeFlags=[
+     "-f" "makefile-gtk"
+-    "ENABLE_SOUND=1" "ENABLE_PERL=1"
++    "ENABLE_SOUND=1"
+     "GOLLYDIR=${placeholder "out"}/share/golly"
+   ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 977659829075..3a2d14416407 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36766,7 +36766,6 @@ with pkgs;
+         curl
+       ];
+     });
+-    perl = perl540;
+   };
+ 
+   megam = callPackage ../applications/science/misc/megam {

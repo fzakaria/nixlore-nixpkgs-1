@@ -1,36 +1,19 @@
-From: "imxyy1soope1" <imxyy1soope1@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_wpsoffice(-cn)_11.1.0.11723_=E2=86=92_12.1.0.17?= =?utf-8?q?885?=
-Date: Fri, 18 Oct 2024 02:48:43 +0000
-Message-ID: <349441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.mozart-api: 3.4.1.8.8 -> 4.1.1.116.0
+Date: Fri, 18 Oct 2024 03:01:51 +0000
+Message-ID: <349417.r2376855952@nixpkgs.nixlore.dev>
+In-Reply-To: <349417@nixpkgs.nixlore.dev>
+References: <349417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349441
-X-GitHub-Login: imxyy1soope1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349417#pullrequestreview-2376855952
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: wpsoffice(-cn)
-- Latest released version: 12.1.0.17885
+Approved.
 
-- Current version on the unstable channel: 11.1.0.11723
-- Current version on the stable/release channel: 11.1.0.11720
+This should wait for home-assistant/core#128573 to be in a release, otherwise looks good!
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@Ninlives
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/349441
+Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>

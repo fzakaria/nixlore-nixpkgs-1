@@ -1,29 +1,21 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch-ocl: init at 0.2.0
-Date: Fri, 18 Oct 2024 16:02:08 +0000
-Message-ID: <349547.rc1806726499@nixpkgs.nixlore.dev>
-In-Reply-To: <349547.patch.ec3981c5a76a@nixpkgs.nixlore.dev>
-References: <349547@nixpkgs.nixlore.dev> <349547.patch.ec3981c5a76a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.10.9 -> 0.11.0
+Date: Fri, 18 Oct 2024 16:02:12 +0000
+Message-ID: <349492.r2378495512@nixpkgs.nixlore.dev>
+In-Reply-To: <349492@nixpkgs.nixlore.dev>
+References: <349492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349547#discussion_r1806726499
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349492#pullrequestreview-2378495512
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytorch-ocl/default.nix b/pkgs/development/python-modules/pytorch-ocl/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  pname = "pytorch-ocl";
-> +  version = "0.2.0";
-> +  format = "other";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "artyom-beilis";
-> +    repo = "pytorch_dlprim";
-> +    rev = "${version}";
+Changes requested.
 
-```suggestion
-    rev = "${finalAttrs.version}";
-```
+Manual upgrade worked well for me.
+
+However, I think this is too disruptive to submit to 24.05. The release will be EOL soon anyways, so it may even work out.
+
+I'd even go as far as putting it into the release notes. WDYT?

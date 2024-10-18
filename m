@@ -1,40 +1,46 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-panel: 1.28.2 -> 1.28.4
-Date: Fri, 18 Oct 2024 12:23:39 +0000
-Message-ID: <349526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-panel: 1.28.2 -> 1.28.4
+Date: Fri, 18 Oct 2024 12:23:40 +0000
+Message-ID: <349526.patch.baefd488bce8@nixpkgs.nixlore.dev>
+In-Reply-To: <349526@nixpkgs.nixlore.dev>
+References: <349526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349526/commits/baefd488bce8f243a95168f540b75c2c814d52ba
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/mate-desktop/mate-panel/compare/v1.28.2...v1.28.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/349526
-base-commit: 13bb3040aebb54bb116f2450eba78afa6ecaaffb
+ pkgs/desktops/mate/mate-panel/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
+index db6edf8df3f0..305c9e50ca78 100644
+--- a/pkgs/desktops/mate/mate-panel/default.nix
++++ b/pkgs/desktops/mate/mate-panel/default.nix
+@@ -25,11 +25,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mate-panel";
+-  version = "1.28.2";
++  version = "1.28.4";
+ 
+   src = fetchurl {
+     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "Z4pD6DeqJxhJQgT93xm7kGzwfl2A/S4d3nRfJtKtujM=";
++    hash = "sha256-AvCesDFMKsGXtvCJlQpXHNujm/0D1sOguP13JSqWiHQ=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = [
+     glib
+     gtk3
+-    # See https://github.com/mate-desktop/mate-panel/issues/1402
++    # Optionally for the ca.desrt.dconf-editor.Settings schema
+     # This is propagated for mate_panel_applet_settings_new and applet's wrapGAppsHook3
+     dconf-editor
+   ];

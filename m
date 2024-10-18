@@ -1,43 +1,45 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.sotabenchapi: init at 0.0.16
-Date: Fri, 18 Oct 2024 07:10:19 +0000
-Message-ID: <349472.patch.3add64b034f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.torchbench: init at 0.0.31
+Date: Fri, 18 Oct 2024 07:10:20 +0000
+Message-ID: <349472.patch.1f8a363d2966@nixpkgs.nixlore.dev>
 In-Reply-To: <349472@nixpkgs.nixlore.dev>
 References: <349472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349472/commits/3add64b034f745c18c4548eb72394d71a71c838c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349472/commits/1f8a363d2966628423d23419b3380f3c5085526d
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
 ---
- .../python-modules/sotabenchapi/default.nix   | 52 +++++++++++++++++++
+ .../python-modules/torchbench/default.nix     | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/sotabenchapi/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/torchbench/default.nix
 
-diff --git a/pkgs/development/python-modules/sotabenchapi/default.nix b/pkgs/development/python-modules/sotabenchapi/default.nix
+diff --git a/pkgs/development/python-modules/torchbench/default.nix b/pkgs/development/python-modules/torchbench/default.nix
 new file mode 100644
-index 000000000000..b8a1b0b918da
+index 000000000000..3593ae792130
 --- /dev/null
-+++ b/pkgs/development/python-modules/sotabenchapi/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/torchbench/default.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +  setuptools,
-+  click,
-+  requests,
-+  tabulate,
++  numpy,
++  opencv4,
++  sotabenchapi,
++  torch,
++  torchvision,
++  tqdm,
 +}:
 +
 +let
-+  version = "0.0.16";
-+  pname = "sotabenchapi";
++  version = "0.0.31";
++  pname = "torchbench";
 +in
 +buildPythonPackage {
 +  inherit pname version;
@@ -45,7 +47,7 @@ index 000000000000..b8a1b0b918da
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-thbVH4aLmEgi8K17PkmbUg4nHqGj+dEiXPDILjvQMzk=";
++    hash = "sha256-EBZzcnRT50KREIOPrr/OZTJ4639ZUEejcelh3QSBcZ8=";
 +  };
 +
 +  # requirements.txt is missing in the Pypi archive and this makes the setup.py script fails
@@ -58,35 +60,38 @@ index 000000000000..b8a1b0b918da
 +  ];
 +
 +  dependencies = [
-+    click
-+    requests
-+    tabulate
++    numpy
++    opencv4
++    sotabenchapi
++    torch
++    torchvision
++    tqdm
 +  ];
 +
 +  pythonImportsCheck = [
-+    "sotabenchapi"
++    "torchbench"
 +  ];
 +
 +  # No tests
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Easily benchmark Machine Learning models on selected tasks and datasets";
-+    homepage = "https://pypi.org/project/sotabenchapi/";
++    description = "Easily benchmark machine learning models in PyTorch";
++    homepage = "https://github.com/paperswithcode/torchbench";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ drupol ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 65af3652b187..3b0a36a5925e 100644
+index 3b0a36a5925e..3a65e161ce41 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14649,6 +14649,8 @@ self: super: with self; {
+@@ -15778,6 +15778,8 @@ self: super: with self; {
+     triton = self.triton-bin;
+   };
  
-   sortedcontainers = callPackage ../development/python-modules/sortedcontainers { };
- 
-+  sotabenchapi = callPackage ../development/python-modules/sotabenchapi { };
++  torchbench = callPackage ../development/python-modules/torchbench { };
 +
-   soundcard = callPackage ../development/python-modules/soundcard { };
+   torchsnapshot = callPackage ../development/python-modules/torchsnapshot { };
  
-   soundcloud-v2 = callPackage ../development/python-modules/soundcloud-v2 { };
+   torchWithCuda = self.torch.override {

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bolt-launcher: init at 0.9.0
-Date: Fri, 18 Oct 2024 17:02:38 +0000
-Message-ID: <338470.c2422891702@nixpkgs.nixlore.dev>
-In-Reply-To: <338470@nixpkgs.nixlore.dev>
-References: <338470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
+Date: Fri, 18 Oct 2024 19:09:43 +0000
+Message-ID: <338264.c2423079684@nixpkgs.nixlore.dev>
+In-Reply-To: <338264@nixpkgs.nixlore.dev>
+References: <338264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338470#issuecomment-2422891702
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#issuecomment-2423079684
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2047
+Sorry for forgetting about this. The ofborg failure looks like a build sandbox thing, maybe. The default setting on macOS (used by Hydra) is to leave it disabled, but ofborg uses the sandbox since it‘s building stuff from random users on the internet.

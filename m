@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lcov-cobertura: fix missing distutils at runtime
-Date: Fri, 18 Oct 2024 15:42:21 +0000
-Message-ID: <349333.c2422758455@nixpkgs.nixlore.dev>
-In-Reply-To: <349333@nixpkgs.nixlore.dev>
-References: <349333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clang: skip the `-nostdlibinc` patch on Darwin; ld64: search standard library locations
+Date: Fri, 18 Oct 2024 15:43:30 +0000
+Message-ID: <349555.r2378460188@nixpkgs.nixlore.dev>
+In-Reply-To: <349555@nixpkgs.nixlore.dev>
+References: <349555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349333#issuecomment-2422758455
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349555#pullrequestreview-2378460188
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because you didn't import distutils at the time.
+Shouldn't this be targetPlatform? When cross compiling from Darwin to Linux, we'd want the same behaviour as building natively on Linux, right?

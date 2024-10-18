@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemc: 3.0.0 -> 3.0.1
-Date: Fri, 18 Oct 2024 06:10:14 +0000
-Message-ID: <349464.patch.50993cc4ecbb@nixpkgs.nixlore.dev>
-In-Reply-To: <349464@nixpkgs.nixlore.dev>
-References: <349464@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sdrangel
+Date: Fri, 18 Oct 2024 06:10:49 +0000
+Message-ID: <349450.c2421510898@nixpkgs.nixlore.dev>
+In-Reply-To: <349450@nixpkgs.nixlore.dev>
+References: <349450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349464/commits/50993cc4ecbb03c4f6fb8c52578014743716af62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349450#issuecomment-2421510898
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/electronics/systemc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Build on Hydra:
+https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.sdrangel.x86_64-linux
+https://hydra.nixos.org/build/274784914
 
-diff --git a/pkgs/applications/science/electronics/systemc/default.nix b/pkgs/applications/science/electronics/systemc/default.nix
-index 089ccd85c033..54f9a080c1d2 100644
---- a/pkgs/applications/science/electronics/systemc/default.nix
-+++ b/pkgs/applications/science/electronics/systemc/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "systemc";
--  version = "3.0.0";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "accellera-official";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-qeQUrPhD+Gb1lResM7NZzO/vEgJd3NE6lbnM380VVa0=";
-+    sha256 = "sha256-ReYRKx7H9rxVhvY9gAdxrMu5nlsK2FcVIzfgvZroD/E=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Should have been fixed upstream in:
+https://github.com/f4exb/sdrangel/pull/2245
+https://github.com/f4exb/sdrangel/pull/2245/commits/5103b270918e362907445c64e328032755bab225
+that is included in `7.22.1`
+
+Update to `7.22.1` was merged ~4 days ago, so it is just a matter of waiting until it gets to unstable:
+https://github.com/NixOS/nixpkgs/pull/346895

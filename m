@@ -1,43 +1,75 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyopencl: 2024.2.7 -> 2024.3
-Date: Fri, 18 Oct 2024 21:27:08 +0000
-Message-ID: <349637.patch.1287aeaf0ff1@nixpkgs.nixlore.dev>
-In-Reply-To: <349637@nixpkgs.nixlore.dev>
-References: <349637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cohere: 5.11.0 -> 5.11.1
+Date: Fri, 18 Oct 2024 21:28:16 +0000
+Message-ID: <349631.c2423257242@nixpkgs.nixlore.dev>
+In-Reply-To: <349631@nixpkgs.nixlore.dev>
+References: <349631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349637/commits/1287aeaf0ff112016acb8aa3eb8939ec5196793f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349631#issuecomment-2423257242
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/inducer/pyopencl/compare/refs/tags/v2024.2.7...v2024.3
+## `nixpkgs-review` result
 
-Changelog: https://github.com/inducer/pyopencl/releases/tag/v2024.3
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349631`
+
 ---
- pkgs/development/python-modules/pyopencl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
-index edf4a4bfe7a2..3af43a63a73c 100644
---- a/pkgs/development/python-modules/pyopencl/default.nix
-+++ b/pkgs/development/python-modules/pyopencl/default.nix
-@@ -31,7 +31,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "pyopencl";
--  version = "2024.2.7";
-+  version = "2024.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     repo = "pyopencl";
-     rev = "refs/tags/v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-VeaEDYnGfMYf9/WqMIZ9g4KounD48eWF3Romt79RMEQ=";
-+    hash = "sha256-HE7dARgKnZxqjAXX4iI1ml0N2BalyTo+ZAzjC2ThEN8=";
-   };
- 
-   build-system = [
+  :white_check_mark: 8 packages built:
+
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist

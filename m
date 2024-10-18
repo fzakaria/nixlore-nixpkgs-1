@@ -1,30 +1,21 @@
-From: "YoshiRulz" <OSSYoshiRulz+git@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wine: Fix static Musl build (though the output still isn't static)
-Date: Fri, 18 Oct 2024 12:21:18 +0000
-Message-ID: <349524.patch.7447fa4b50f5@nixpkgs.nixlore.dev>
-In-Reply-To: <349524@nixpkgs.nixlore.dev>
-References: <349524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 11.2.2 -> 11.2.2+security-01, fix CVE-2024-9264
+Date: Fri, 18 Oct 2024 12:22:09 +0000
+Message-ID: <349364.c2422350666@nixpkgs.nixlore.dev>
+In-Reply-To: <349364@nixpkgs.nixlore.dev>
+References: <349364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349524/commits/7447fa4b50f5de96c41b3634a630382f3beeb63d
-X-GitHub-Login: YoshiRulz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349364#issuecomment-2422350666
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/wine/base.nix | 1 +
- 1 file changed, 1 insertion(+)
+> It doesn't look like nixos is shipping duckdb by default with grafana either so by default we should be good ... at least i think so 🙈
 
-diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
-index b08d0116077e..3b054a115bdc 100644
---- a/pkgs/applications/emulators/wine/base.nix
-+++ b/pkgs/applications/emulators/wine/base.nix
-@@ -116,6 +116,7 @@ lib.optionalAttrs (buildScript != null) { builder = buildScript; }
- 
-   configureFlags = prevConfigFlags
-     ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--with-wine-tools=${lib.getOutput "tools" pkgsBuildHost.wine64Packages.minimal}"
-+    ++ lib.optional stdenv.hostPlatform.isStatic "--without-freetype" # no idea why, but it was failing with "checking for -lfreetype... <...>-musl-1.2.3-bin/bin/ldd: conftest: Not a valid dynamic program"
-     ++ lib.optionals supportFlags.waylandSupport [ "--with-wayland" ]
-     ++ lib.optionals supportFlags.vulkanSupport [ "--with-vulkan" ]
-     ++ lib.optionals ((stdenv.hostPlatform.isDarwin && !supportFlags.xineramaSupport) || !supportFlags.x11Support) [ "--without-x" ];
+Not by default, but there are numerous installations out there and you certainly can add `duckdb` to the service's PATH.
+
+> (so stable with 10.4 is not affected)
+
+Yeah, took a look at the patch this morning and it seems as if the component didn't exist in 10.4.

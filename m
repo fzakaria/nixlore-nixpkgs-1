@@ -1,97 +1,92 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.monkeytype: init at 23.3.0
-Date: Fri, 18 Oct 2024 07:10:18 +0000
-Message-ID: <349472.patch.cf5c8c3369f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.sotabenchapi: init at 0.0.16
+Date: Fri, 18 Oct 2024 07:10:19 +0000
+Message-ID: <349472.patch.3add64b034f7@nixpkgs.nixlore.dev>
 In-Reply-To: <349472@nixpkgs.nixlore.dev>
 References: <349472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349472/commits/cf5c8c3369f01fd3365a1ec8afecd4cf1ea2a08d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349472/commits/3add64b034f745c18c4548eb72394d71a71c838c
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
 ---
- .../python-modules/monkeytype/default.nix     | 58 +++++++++++++++++++
+ .../python-modules/sotabenchapi/default.nix   | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/monkeytype/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sotabenchapi/default.nix
 
-diff --git a/pkgs/development/python-modules/monkeytype/default.nix b/pkgs/development/python-modules/monkeytype/default.nix
+diff --git a/pkgs/development/python-modules/sotabenchapi/default.nix b/pkgs/development/python-modules/sotabenchapi/default.nix
 new file mode 100644
-index 000000000000..1f24608c8d17
+index 000000000000..b8a1b0b918da
 --- /dev/null
-+++ b/pkgs/development/python-modules/monkeytype/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/python-modules/sotabenchapi/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
 +  setuptools,
-+  libcst,
-+  mypy-extensions,
-+  pytestCheckHook,
++  click,
++  requests,
++  tabulate,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "monkeytype";
-+  version = "23.3.0";
++let
++  version = "0.0.16";
++  pname = "sotabenchapi";
++in
++buildPythonPackage {
++  inherit pname version;
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "Instagram";
-+    repo = "MonkeyType";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-DQ/3go53+0PQkhZcL2dX8MI/z4Iq7kTYd5EbacMNxT4=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-thbVH4aLmEgi8K17PkmbUg4nHqGj+dEiXPDILjvQMzk=";
 +  };
++
++  # requirements.txt is missing in the Pypi archive and this makes the setup.py script fails
++  postPatch = ''
++    touch requirements.txt
++  '';
 +
 +  build-system = [
 +    setuptools
 +  ];
 +
 +  dependencies = [
-+    libcst
-+    mypy-extensions
++    click
++    requests
++    tabulate
 +  ];
 +
 +  pythonImportsCheck = [
-+    "monkeytype"
++    "sotabenchapi"
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # Disable broken tests
-+    "test_excludes_site_packages"
-+    "test_callee_throws_recovers"
-+    "test_nested_callee_throws_recovers"
-+    "test_caller_handles_callee_exception"
-+    "test_generator_trace"
-+    "test_return_none"
-+    "test_access_property"
-+  ];
++  # No tests
++  doCheck = false;
 +
 +  meta = {
-+    description = "Python library that generates static type annotations by collecting runtime types";
-+    homepage = "https://github.com/Instagram/MonkeyType/";
-+    changelog = "https://github.com/Instagram/MonkeyType/blob/${src.rev}/CHANGES.rst";
-+    license = lib.licenses.bsd3;
++    description = "Easily benchmark Machine Learning models on selected tasks and datasets";
++    homepage = "https://pypi.org/project/sotabenchapi/";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ drupol ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 064264aa5a10..65af3652b187 100644
+index 65af3652b187..3b0a36a5925e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8149,6 +8149,8 @@ self: super: with self; {
+@@ -14649,6 +14649,8 @@ self: super: with self; {
  
-   monkeyhex = callPackage ../development/python-modules/monkeyhex { };
+   sortedcontainers = callPackage ../development/python-modules/sortedcontainers { };
  
-+  monkeytype = callPackage ../development/python-modules/monkeytype { };
++  sotabenchapi = callPackage ../development/python-modules/sotabenchapi { };
 +
-   monosat = pkgs.monosat.python {
-     inherit buildPythonPackage;
-     inherit (self) cython pytestCheckHook;
+   soundcard = callPackage ../development/python-modules/soundcard { };
+ 
+   soundcloud-v2 = callPackage ../development/python-modules/soundcloud-v2 { };

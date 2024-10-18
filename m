@@ -1,29 +1,15 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch-ocl: init at 0.2.0
-Date: Fri, 18 Oct 2024 16:01:40 +0000
-Message-ID: <349547.rc1806725948@nixpkgs.nixlore.dev>
-In-Reply-To: <349547.patch.ec3981c5a76a@nixpkgs.nixlore.dev>
-References: <349547@nixpkgs.nixlore.dev> <349547.patch.ec3981c5a76a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clang: skip the `-nostdlibinc` patch on Darwin; ld64: search standard library locations
+Date: Fri, 18 Oct 2024 16:02:05 +0000
+Message-ID: <349555.c2422794227@nixpkgs.nixlore.dev>
+In-Reply-To: <349555@nixpkgs.nixlore.dev>
+References: <349555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349547#discussion_r1806725948
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349555#issuecomment-2422794227
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytorch-ocl/default.nix b/pkgs/development/python-modules/pytorch-ocl/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "DLPrimitives/OpenCL out of tree backend for pytorch";
-> +    maintainers = with maintainers; [ gm6k ];
-> +    license = licenses.mit;
-> +    homepage = "https://github.com/artyom-beilis/pytorch_dlprim";
-> +    changelog = "https://github.com/artyom-beilis/pytorch_dlprim/releases/tag/${src.rev}";
-> +  };
-> +}
-
-```suggestion
-})
-```
+Oh, sorry, I misread you as talking about cross the other way around. I think it is safe for cross to Linux. This patch is only here to stop host platform stuff leaking in on non‐NixOS Linux. But it can’t really leak in on macOS because the stuff that would leak in isn’t there. And you’d have a cross sysroot for that case, anyway. But I guess the compiler would behave slightly differently (i.e., better, basically).

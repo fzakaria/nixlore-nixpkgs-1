@@ -1,49 +1,33 @@
-From: "winniehell" <winniehell@users.noreply.github.com>
+From: "Winnie" <winniehell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quarto: QUARTO_R / QUARTO_PYTHON is a single path not a list
-Date: Fri, 18 Oct 2024 12:27:01 +0000
-Message-ID: <349527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quarto: QUARTO_R / QUARTO_PYTHON is a single path not a list
+Date: Fri, 18 Oct 2024 12:27:02 +0000
+Message-ID: <349527.patch.62b9fd499b52@nixpkgs.nixlore.dev>
+In-Reply-To: <349527@nixpkgs.nixlore.dev>
+References: <349527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349527/commits/62b9fd499b52622c3bb545233fc639a4601fbdc1
 X-GitHub-Login: winniehell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `--prefix` overriding the path results in the following warning:
-```
-WARNING: Specified QUARTO_PYTHON '/nix/store/b8b3khwk9s3lpvk3v44qb6ybjykxs1z2-python3-3.11.9-env/bin/python3:.venv/bin/python' does not exist.
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/quarto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349527
-base-commit: 8dc497720dc793e2e23263df4148f8d1eddd788c
+diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
+index a3a633af6c94..50d327d1c452 100644
+--- a/pkgs/development/libraries/quarto/default.nix
++++ b/pkgs/development/libraries/quarto/default.nix
+@@ -44,8 +44,8 @@ stdenv.mkDerivation (final: {
+       --prefix QUARTO_ESBUILD : ${lib.getExe esbuild} \
+       --prefix QUARTO_DART_SASS : ${lib.getExe dart-sass} \
+       --prefix QUARTO_TYPST : ${lib.getExe typst} \
+-      ${lib.optionalString (rWrapper != null) "--prefix QUARTO_R : ${rWrapper.override { packages = [ rPackages.rmarkdown ] ++ extraRPackages; }}/bin/R"} \
+-      ${lib.optionalString (python3 != null) "--prefix QUARTO_PYTHON : ${python3.withPackages (ps: with ps; [ jupyter ipython ] ++ (extraPythonPackages ps))}/bin/python3"}
++      ${lib.optionalString (rWrapper != null) "--set-default QUARTO_R ${rWrapper.override { packages = [ rPackages.rmarkdown ] ++ extraRPackages; }}/bin/R"} \
++      ${lib.optionalString (python3 != null) "--set-default QUARTO_PYTHON ${python3.withPackages (ps: with ps; [ jupyter ipython ] ++ (extraPythonPackages ps))}/bin/python3"}
+   '';
+ 
+   installPhase = ''

@@ -1,105 +1,72 @@
 From: "Ali Rizvi" <perm-iterate-0b@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] libideviceactivation: 1.1.1 -> 1.1.1-unstable-2024-05-29
-Date: Fri, 18 Oct 2024 16:05:20 +0000
-Message-ID: <349567.patch.4837770d437f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] libtatsu: init at 1.0.4-unstable-2024-10-10
+Date: Fri, 18 Oct 2024 16:05:21 +0000
+Message-ID: <349567.patch.e6a2d036d250@nixpkgs.nixlore.dev>
 In-Reply-To: <349567@nixpkgs.nixlore.dev>
 References: <349567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349567/commits/4837770d437fea0d961371c1020eb41a44f0025a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349567/commits/e6a2d036d250af5d83a173b80bc79b2323107c6a
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../li/libideviceactivation/package.nix       | 49 ++++++++++---------
- 1 file changed, 27 insertions(+), 22 deletions(-)
+ pkgs/by-name/li/libtatsu/package.nix | 47 ++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/li/libtatsu/package.nix
 
-diff --git a/pkgs/by-name/li/libideviceactivation/package.nix b/pkgs/by-name/li/libideviceactivation/package.nix
-index dffe780d28a8..955ed2c1576a 100644
---- a/pkgs/by-name/li/libideviceactivation/package.nix
-+++ b/pkgs/by-name/li/libideviceactivation/package.nix
-@@ -1,55 +1,60 @@
- {
+diff --git a/pkgs/by-name/li/libtatsu/package.nix b/pkgs/by-name/li/libtatsu/package.nix
+new file mode 100644
+index 000000000000..2723aeeab822
+--- /dev/null
++++ b/pkgs/by-name/li/libtatsu/package.nix
+@@ -0,0 +1,47 @@
++{
 +  lib,
-   stdenv,
-   fetchFromGitHub,
--  lib,
--  pkg-config,
++  stdenv,
++  fetchFromGitHub,
 +  unstableGitUpdater,
 +
-   automake,
-   autoreconfHook,
--  libtool,
--  libplist,
++  autoreconfHook,
 +  pkg-config,
 +
 +  curl,
-   libimobiledevice,
 +  libplist,
-+  libtool,
-   libxml2,
--  curl,
-   usbmuxd,
- }:
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libideviceactivation";
--  version = "1.1.1";
-+  version = "1.1.1-unstable-2024-05-29";
- 
-   src = fetchFromGitHub {
-     owner = "libimobiledevice";
-     repo = "libideviceactivation";
--    rev = "refs/tags/${finalAttrs.version}";
--    hash = "sha256-owcQpCN4+A785oy9pCboJIyfpgZ6X+8PRzqGtWpYl2w=";
-+    rev = "ecc10ef8048c6591b936c5ca1b0971157087e6b2";
-+    hash = "sha256-iD6TJGwKjR6otzN0KL4BX+6DeEX5Z0oJcZlfzHr1lMc=";
-   };
- 
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libtatsu";
++  version = "1.0.4-unstable-2024-10-10";
++
++  src = fetchFromGitHub {
++    owner = "libimobiledevice";
++    repo = "libtatsu";
++    rev = "ec295dd6585a900207125d41fab8535ce0c8d3dc";
++    hash = "sha256-xp0he1MFaIk2DUCsgs/pTmGEpLwQBiTPf/hTKSA17YE=";
++  };
++
 +  passthru.updateScript = unstableGitUpdater { };
 +
-   nativeBuildInputs = [
--    pkg-config
-     automake
-     autoreconfHook
++  nativeBuildInputs = [
++    autoreconfHook
 +    pkg-config
-   ];
- 
-   buildInputs = [
--    libtool
--    libplist
++  ];
++
++  buildInputs = [
 +    curl
-     libimobiledevice
 +    libplist
-+    libtool
-     libxml2
--    curl
-     usbmuxd
-   ];
- 
--  installFlags = [ "PREFIX=$(out)" ];
--
--  meta = {
++  ];
++
++  preAutoreconf = ''
++    export RELEASE_VERSION=${finalAttrs.version}
++  '';
++
 +  meta = with lib; {
-+    homepage = "https://github.com/libimobiledevice/libideviceactivation";
-     description = "Library to manage the activation process of Apple iOS devices";
--    homepage = "https://libimobiledevice.org";
--    license = with lib.licenses; [
--      lgpl21
--      gpl3
-+    license = with licenses; [
-+      gpl3Only
-+      lgpl21Only
-+    ];
++    homepage = "https://github.com/libimobiledevice/libtatsu";
++    description = "Library handling the communication with Apple's Tatsu Signing Server (TSS).";
++    license = licenses.lgpl21Only;
 +    platforms = platforms.unix;
-+    maintainers = with maintainers; [
-+      clebs
-+      frontear
-     ];
-     mainProgram = "ideviceactivation";
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ clebs ];
-   };
- })
++    maintainers = with maintainers; [ frontear ];
++  };
++})

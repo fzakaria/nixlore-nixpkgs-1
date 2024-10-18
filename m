@@ -1,45 +1,136 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.dragonfly: refactor
-Date: Fri, 18 Oct 2024 19:08:08 +0000
-Message-ID: <349603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.dragonfly: refactor
+Date: Fri, 18 Oct 2024 19:08:09 +0000
+Message-ID: <349603.patch.6d9e33719a7d@nixpkgs.nixlore.dev>
+In-Reply-To: <349603@nixpkgs.nixlore.dev>
+References: <349603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349603/commits/6d9e33719a7d690b78cda1ceb5a1184cdeba6308
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/dragonfly/default.nix      | 66 +++++++++++--------
+ 1 file changed, 37 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349603
-base-commit: c11ff943a2fda11c69f304d544d34646b45823cc
+diff --git a/pkgs/development/python-modules/dragonfly/default.nix b/pkgs/development/python-modules/dragonfly/default.nix
+index 072192a23b5d..9ae5f9c4b816 100644
+--- a/pkgs/development/python-modules/dragonfly/default.nix
++++ b/pkgs/development/python-modules/dragonfly/default.nix
+@@ -1,69 +1,76 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
+   decorator,
++  fetchFromGitHub,
++  json-rpc,
++  kaldi-active-grammar,
++  lark,
+   packaging,
++  psutil,
+   pynput,
+-  regex,
+-  lark,
+-  enum34,
+   pyperclip,
+-  six,
++  pythonOlder,
++  regex,
+   requests,
+-  psutil,
+-  json-rpc,
+-  werkzeug,
+-  kaldi-active-grammar,
++  setuptools,
++  six,
+   sounddevice,
+   webrtcvad,
+-  setuptools,
+-  xdotool,
++  werkzeug,
+   wmctrl,
++  xdotool,
+   xorg,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "dragonfly";
+   version = "0.35.0";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "dictation-toolbox";
+-    repo = pname;
+-    rev = version;
++    repo = "dragonfly";
++    rev = "refs/tags/${version}";
+     hash = "sha256-sqEEEr5/KG3cn4rmOGJt9zMNAjeLO6h3NJgg0EyewrM=";
+   };
+ 
+   postPatch = ''
+-    substituteInPlace setup.py --replace 'lark-parser == 0.8.*' 'lark'
+     substituteInPlace dragonfly/actions/keyboard/_x11_xdotool.py \
+-      --replace 'xdotool = "xdotool"'${" "}'xdotool = "${xdotool}/bin/xdotool"'
++      --replace-fail 'xdotool = "xdotool"'${" "}'xdotool = "${xdotool}/bin/xdotool"'
+     substituteInPlace dragonfly/windows/x11_window.py \
+-      --replace 'xdotool = "xdotool"'${" "}'xdotool = "${xdotool}/bin/xdotool"' \
+-      --replace 'xprop = "xprop"'${" "}'xprop = "${xorg.xprop}/bin/xprop"' \
+-      --replace 'wmctrl = "wmctrl"'${" "}'wmctrl = "${wmctrl}/bin/wmctrl"'
++      --replace-fail 'xdotool = "xdotool"'${" "}'xdotool = "${xdotool}/bin/xdotool"' \
++      --replace-fail 'xprop = "xprop"'${" "}'xprop = "${xorg.xprop}/bin/xprop"' \
++      --replace-fail 'wmctrl = "wmctrl"'${" "}'wmctrl = "${wmctrl}/bin/wmctrl"'
+   '';
+ 
++  pythonRemoveDeps = [ "lark-parser" ];
++
+   propagatedBuildInputs = [
+     decorator
++    json-rpc
++    lark
+     packaging
++    psutil
+     pynput
+-    regex
+-    lark
+-    enum34
+     pyperclip
+-    six
++    regex
+     requests
+-    psutil
+-    json-rpc
+-    werkzeug
+-    kaldi-active-grammar # for the Kaldi engine
+-    sounddevice
+-    webrtcvad
+     setuptools # needs pkg_resources at runtime
++    six
++    werkzeug
+   ];
+ 
++  optional-dependencies = {
++    kaldi = [
++      kaldi-active-grammar
++      sounddevice
++      webrtcvad
++    ];
++  };
++
+   # Too many tests fail because of the unusual environment or
+   # because of the missing dependencies for some of the engines.
+   doCheck = false;
+@@ -73,6 +80,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Speech recognition framework allowing powerful Python-based scripting";
+     homepage = "https://github.com/dictation-toolbox/dragonfly";
++    changelog = "https://github.com/dictation-toolbox/dragonfly/blob/${version}/CHANGELOG.rst";
+     license = licenses.lgpl3Plus;
+     maintainers = [ ];
+   };

@@ -1,30 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ring-doorbell: 0.9.6 -> 0.9.8
-Date: Fri, 18 Oct 2024 17:54:25 +0000
-Message-ID: <349586.c2422967358@nixpkgs.nixlore.dev>
-In-Reply-To: <349586@nixpkgs.nixlore.dev>
-References: <349586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] md-tui: 0.8.6 -> 0.8.7
+Date: Fri, 18 Oct 2024 18:02:53 +0000
+Message-ID: <349562.r2378693141@nixpkgs.nixlore.dev>
+In-Reply-To: <349562@nixpkgs.nixlore.dev>
+References: <349562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349586#issuecomment-2422967358
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349562#pullrequestreview-2378693141
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 349586`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.ring
-- python311Packages.ring-doorbell
-- python311Packages.ring-doorbell.dist
-- python312Packages.ring-doorbell
-- python312Packages.ring-doorbell.dist
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

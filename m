@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/49] openssh: Limit capabilities of the sshd service
-Date: Fri, 18 Oct 2024 14:22:36 +0000
-Message-ID: <348701.r2378251759@nixpkgs.nixlore.dev>
-In-Reply-To: <348701@nixpkgs.nixlore.dev>
-References: <348701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ddclient: Fix ip command with usev4 and usev6
+Date: Fri, 18 Oct 2024 17:55:04 +0000
+Message-ID: <348622.r2378680595@nixpkgs.nixlore.dev>
+In-Reply-To: <348622@nixpkgs.nixlore.dev>
+References: <348622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348701#pullrequestreview-2378251759
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348622#pullrequestreview-2378680595
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks! But can you please change the commit prefix from "ddclient:" to "nixos/ddclient:"?

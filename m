@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud30: 30.0.0 -> 30.0.1
-Date: Fri, 18 Oct 2024 15:07:44 +0000
-Message-ID: <349277.merged.1729264064@nixpkgs.nixlore.dev>
-In-Reply-To: <349277@nixpkgs.nixlore.dev>
-References: <349277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/eval-config: Deprecate NIXOS_EXTRA_MODULE_PATH
+Date: Fri, 18 Oct 2024 15:07:49 +0000
+Message-ID: <349549.c2422693053@nixpkgs.nixlore.dev>
+In-Reply-To: <349549@nixpkgs.nixlore.dev>
+References: <349549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349277
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349549#issuecomment-2422693053
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b792bab7c3dd9cfb1323dd4ea96db77698cc0dab.
+I initially wrongly claimed this variable wasn't documented; that's `extraModules` that's not documented.
+
+I still need to evaluate what to do with that. It's not as easy to remove, so maybe we shouldn't. Instead unify with `extraBaseModules` in the test framework, and document it? Something for later.

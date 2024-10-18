@@ -1,47 +1,96 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "Isidor Zeuner" <nix@quidecco.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytorch-ocl: init at 0.2.0
-Date: Fri, 18 Oct 2024 14:27:00 +0000
-Message-ID: <349547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytorch-ocl: init at 0.2.0
+Date: Fri, 18 Oct 2024 14:27:01 +0000
+Message-ID: <349547.patch.ec3981c5a76a@nixpkgs.nixlore.dev>
+In-Reply-To: <349547@nixpkgs.nixlore.dev>
+References: <349547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349547/commits/ec3981c5a76a7971f178d5e3bcbbc918d8e476c1
 X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding an out-of-tree backend to use pytorch accelerated by OpenCL devices.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pytorch-ocl/default.nix    | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytorch-ocl/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349547
-base-commit: 75d8eea61e93c46fed1919f9ec798b7911378b22
+diff --git a/pkgs/development/python-modules/pytorch-ocl/default.nix b/pkgs/development/python-modules/pytorch-ocl/default.nix
+new file mode 100644
+index 000000000000..60efe00bf7ff
+--- /dev/null
++++ b/pkgs/development/python-modules/pytorch-ocl/default.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  cmake,
++  torch,
++  ocl-icd,
++  opencl-clhpp,
++  sqlite,
++  python,
++}:
++buildPythonPackage rec {
++  pname = "pytorch-ocl";
++  version = "0.2.0";
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "artyom-beilis";
++    repo = "pytorch_dlprim";
++    rev = "${version}";
++    hash = "sha256-N0NjpRWFAYeh2GQu8PPTtf4ZG2Jp9fgttjCbWOYQOmg=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  dependencies = [
++    torch
++    ocl-icd
++    opencl-clhpp
++    sqlite
++  ];
++
++  dontUseSetuptoolsBuild = true;
++  dontUsePipInstall = true;
++  dontUseSetuptoolsCheck = true;
++
++  postInstall = ''
++    mkdir -p $out/${python.sitePackages}
++    mv $out/python/* $out/${python.sitePackages}
++    rmdir $out/python
++  '';
++
++  pythonImportsCheck = [
++    "pytorch_ocl"
++  ];
++
++  meta = with lib; {
++    description = "DLPrimitives/OpenCL out of tree backend for pytorch";
++    maintainers = with maintainers; [ gm6k ];
++    license = licenses.mit;
++    homepage = "https://github.com/artyom-beilis/pytorch_dlprim";
++    changelog = "https://github.com/artyom-beilis/pytorch_dlprim/releases/tag/${src.rev}";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 32b58b06c195..fe888b360e4e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12993,6 +12993,8 @@ self: super: with self; {
+ 
+   pytorch-msssim = callPackage ../development/python-modules/pytorch-msssim { };
+ 
++  pytorch-ocl = callPackage ../development/python-modules/pytorch-ocl { };
++
+   pytorch-pfn-extras = callPackage ../development/python-modules/pytorch-pfn-extras { };
+ 
+   pytraccar = callPackage ../development/python-modules/pytraccar { };

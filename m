@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jmir1" <jmir1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: remove qt5.mkDerivation usage (trivial cases)
-Date: Fri, 18 Oct 2024 09:40:23 +0000
-Message-ID: <348577.c2421985901@nixpkgs.nixlore.dev>
-In-Reply-To: <348577@nixpkgs.nixlore.dev>
-References: <348577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ddclient: Fix ip command with usev4 and usev6
+Date: Fri, 18 Oct 2024 12:07:37 +0000
+Message-ID: <348622.c2422321265@nixpkgs.nixlore.dev>
+In-Reply-To: <348622@nixpkgs.nixlore.dev>
+References: <348622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348577#issuecomment-2421985901
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348622#issuecomment-2422321265
+X-GitHub-Login: jmir1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@bjornfor can you review this?

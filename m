@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Golang: add support for the `gcflags` attribute
-Date: Fri, 04 Oct 2024 09:35:09 +0000
-Message-ID: <277609.closed.1728034509@nixpkgs.nixlore.dev>
-In-Reply-To: <277609@nixpkgs.nixlore.dev>
-References: <277609@nixpkgs.nixlore.dev>
+Subject: Re: Mastodon package will break on next release due to change to yarn lockfile v2
+Date: Fri, 18 Oct 2024 12:19:29 +0000
+Message-ID: <277697.c2422345853@nixpkgs.nixlore.dev>
+In-Reply-To: <277697@nixpkgs.nixlore.dev>
+References: <277697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277609
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277697#issuecomment-2422345853
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#337545 was merged.

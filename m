@@ -1,15 +1,18 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mosquitto: 2.0.18 -> 2.0.20
-Date: Fri, 18 Oct 2024 12:27:32 +0000
-Message-ID: <349233.c2422361426@nixpkgs.nixlore.dev>
+Date: Fri, 18 Oct 2024 12:31:22 +0000
+Message-ID: <349233.c2422368493@nixpkgs.nixlore.dev>
 In-Reply-To: <349233@nixpkgs.nixlore.dev>
 References: <349233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349233#issuecomment-2422361426
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349233#issuecomment-2422368493
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was something between 2.0.18 and 2.0.20 with upstream. Nothing wrong on our side.
+The [changelog](https://github.com/eclipse/mosquitto/blob/v2.0.20/ChangeLog.txt) does mention:
+
+> Client library:
+> - Fix cmake build on OS X. Closes `#3125` (eclipse/mosquitto#3125).

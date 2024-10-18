@@ -1,17 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport_14: remove
-Date: Fri, 18 Oct 2024 19:29:39 +0000
-Message-ID: <349546.r2378838694@nixpkgs.nixlore.dev>
-In-Reply-To: <349546@nixpkgs.nixlore.dev>
-References: <349546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-ipmi-exporter: 1.8.0 -> 1.9.0
+Date: Fri, 18 Oct 2024 19:35:17 +0000
+Message-ID: <349463.r2378846301@nixpkgs.nixlore.dev>
+In-Reply-To: <349463@nixpkgs.nixlore.dev>
+References: <349463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349546#pullrequestreview-2378838694
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349463#pullrequestreview-2378846301
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

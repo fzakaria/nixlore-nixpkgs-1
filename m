@@ -1,55 +1,62 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.pyipp: 0.16.0 -> 0.17.0
-Date: Fri, 18 Oct 2024 15:21:20 +0000
-Message-ID: <349556.patch.4f560da920d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] home-assistant: 2024.10.2 -> 2024.10.3
+Date: Fri, 18 Oct 2024 15:21:21 +0000
+Message-ID: <349556.patch.5f3bbf8a5dd2@nixpkgs.nixlore.dev>
 In-Reply-To: <349556@nixpkgs.nixlore.dev>
 References: <349556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349556/commits/4f560da920d6a7d4042a12f68cf8fa13946e0b9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349556/commits/5f3bbf8a5dd2ef61db05d2793b04fd2e8b66646f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ctalkington/python-ipp/releases/tag/0.17.0
+https://github.com/home-assistant/core/releases/tag/2024.10.3
 ---
- pkgs/development/python-modules/pyipp/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyipp/default.nix b/pkgs/development/python-modules/pyipp/default.nix
-index 284fb8368ffd..e3d051ab07d9 100644
---- a/pkgs/development/python-modules/pyipp/default.nix
-+++ b/pkgs/development/python-modules/pyipp/default.nix
-@@ -12,12 +12,13 @@
-   pytest-asyncio,
-   pytestCheckHook,
-   pythonOlder,
-+  syrupy,
-   yarl,
- }:
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 58dbbd5cc0a1..8fe00f2433a4 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "pyipp";
--  version = "0.16.0";
-+  version = "0.17.0";
-   pyproject = true;
+ {
+-  version = "2024.10.2";
++  version = "2024.10.3";
+   components = {
+     "3_day_blinds" = ps: with ps; [
+     ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 6fc00b593afc..94b9758dccb5 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -408,7 +408,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
  
-   disabled = pythonOlder "3.9";
-@@ -26,7 +27,7 @@ buildPythonPackage rec {
-     owner = "ctalkington";
-     repo = "python-ipp";
+   # Don't forget to run update-component-packages.py after updating
+-  hassVersion = "2024.10.2";
++  hassVersion = "2024.10.3";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -426,13 +426,13 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
      rev = "refs/tags/${version}";
--    hash = "sha256-ddI9K0lJDZbVgO+hptP4I+EH//5vOoFDYXWxGALF8Ik=";
-+    hash = "sha256-B3x6WkTSTGlZWMAK2BTA2EVVz+IvB3QL+arZGBAkZsE=";
+-    hash = "sha256-YHK6SJJok1FGtFfD2C2QFCtWzNK1ZiOGZe/kbQFkMvU=";
++    hash = "sha256-kxxa7FI2wIpE3bEifNyjtEHj7rsuImQvxGd6I46ySqM=";
    };
  
-   postPatch = ''
-@@ -49,6 +50,7 @@ buildPythonPackage rec {
-     aresponses
-     pytest-asyncio
-     pytestCheckHook
-+    syrupy
-   ];
+   # Secondary source is pypi sdist for translations
+   sdist = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-mVKokL6EcvLMvOEKIw1dlEQeXaxMLO8ExMOzw6r1eCs=";
++    hash = "sha256-DhDdCvov5/Yf2MnY2veV8W/lYk3LTDzxYpbAsbjxWcg=";
+   };
  
-   __darwinAllowLocalNetworking = true;
+   build-system = with python.pkgs; [

@@ -1,27 +1,32 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/misc/docker-registry: fix extraConfig docs
-Date: Fri, 18 Oct 2024 23:18:14 +0000
-Message-ID: <349495.rc1807087611@nixpkgs.nixlore.dev>
-In-Reply-To: <349495.patch.00e1112f9b7b@nixpkgs.nixlore.dev>
-References: <349495@nixpkgs.nixlore.dev> <349495.patch.00e1112f9b7b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: restore sfm module
+Date: Fri, 18 Oct 2024 23:20:08 +0000
+Message-ID: <349383.rc1807088385@nixpkgs.nixlore.dev>
+In-Reply-To: <349383.patch.029555ec8d58@nixpkgs.nixlore.dev>
+References: <349383@nixpkgs.nixlore.dev> <349383.patch.029555ec8d58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349495#discussion_r1807087611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349383#discussion_r1807088385
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/docker-registry.nix b/nixos/modules/services/misc/docker-registry.nix
-> @@ -96,7 +96,12 @@ in {
-> [...]
->      extraConfig = lib.mkOption {
->        description = ''
-> -        Docker extra registry configuration via environment variables.
-> +        Docker extra registry configuration.
-> +      '';
-> +      example = lib.literalExpression ''
-> +        {
-> +          log.level = "debug";
+> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+> @@ -401,6 +403,8 @@ effectiveStdenv.mkDerivation {
+>      pythonPackages.pip
+>      pythonPackages.wheel
+>      pythonPackages.setuptools
+> +  ] ++ optionals (enablePython && effectiveStdenv.hostPlatform == effectiveStdenv.buildPlatform) [
+> +    pythonPackages.pythonImportsCheckHook
+>    ] ++ optionals enableCuda [
 
-You are sure we don't need to quote the left side?
+```suggestion
+  ] ++ optionals enablePython ([
+    pythonPackages.pip
+    pythonPackages.wheel
+    pythonPackages.setuptools
+  ] ++ optionals (effectiveStdenv.hostPlatform == effectiveStdenv.buildPlatform) [
+    pythonPackages.pythonImportsCheckHook
+  ]) ++ optionals enableCuda [
+```

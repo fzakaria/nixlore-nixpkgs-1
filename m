@@ -1,15 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Update request: write_stylus sha256 changed
-Date: Fri, 18 Oct 2024 15:45:09 +0000
-Message-ID: <281368.c2422763221@nixpkgs.nixlore.dev>
+Date: Fri, 18 Oct 2024 15:52:46 +0000
+Message-ID: <281368.c2422777065@nixpkgs.nixlore.dev>
 In-Reply-To: <281368@nixpkgs.nixlore.dev>
 References: <281368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281368#issuecomment-2422763221
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281368#issuecomment-2422777065
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can use archive.org link (though currently archive.org is down).
+No need. The more specific `http://www.styluslabs.com/write/write300.tar.gz` works.

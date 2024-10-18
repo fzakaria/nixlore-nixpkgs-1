@@ -1,15 +1,26 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosquitto: 2.0.18 -> 2.0.19
-Date: Fri, 18 Oct 2024 13:56:07 +0000
-Message-ID: <349530.closed.1729259767@nixpkgs.nixlore.dev>
-In-Reply-To: <349530@nixpkgs.nixlore.dev>
-References: <349530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lcov-cobertura: fix missing distutils at runtime
+Date: Fri, 18 Oct 2024 13:56:11 +0000
+Message-ID: <349333.rc1806535048@nixpkgs.nixlore.dev>
+In-Reply-To: <349333.patch.e40493401b13@nixpkgs.nixlore.dev>
+References: <349333@nixpkgs.nixlore.dev> <349333.patch.e40493401b13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349530
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349333#discussion_r1806535048
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/lcov-cobertura/default.nix b/pkgs/development/python-modules/lcov-cobertura/default.nix
+> @@ -17,6 +18,9 @@ buildPythonPackage rec {
+>      hash = "sha256-xs40e/PuZ/jV0CDNZiYmo1lM8r5yfMY0qg0R+j9/E3Q=";
+>    };
+>  
+> +  build-system = [ setuptools ];
+> +  dependencies = [ setuptools ];
+
+```suggestion
+
+  dependencies = [ distutils ];
+```

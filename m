@@ -1,22 +1,17 @@
-From: "philipp-baumann" <philipp-baumann@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Segfault when loading a package in R on Mac M1
-Date: Fri, 18 Oct 2024 07:54:08 +0000
-Message-ID: <293777.c2421724148@nixpkgs.nixlore.dev>
+Date: Fri, 18 Oct 2024 21:12:10 +0000
+Message-ID: <293777.c2423239898@nixpkgs.nixlore.dev>
 In-Reply-To: <293777@nixpkgs.nixlore.dev>
 References: <293777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293777#issuecomment-2421724148
-X-GitHub-Login: philipp-baumann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293777#issuecomment-2423239898
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @jbedo Can we change to not inheriting `R_LIBS_USER`, which is the default on both macOS and linux for nix R builds, if it exists? It causes a lot of pain and runtime impurity by default, which should really be avoided. We use `R_LIBS_SITE` in nix. Shall i make a separate issue for it? @kaneplusplus we have `rix::rix_init()` that writes a custom `.Rprofile` that removes `R_LIBS_USER` from .libPaths() by default. It works, but i really would like that R packaged in nixpkgs has a better default.
-> 
-> I don't think that's a good idea, there are users that rely on that functionality. I also generally prefer to keep behaviour as close to upstream as possible. We already have ways to increase purity (e.g., the `--pure`) flag.
+The tradeoff is between two groups of users, those who manage R dependencies with Nix exclusively and those that do not. The change you're suggesting diverges from upstream behaviour and favours the former group at the expense of the latter. Either way does not prevent users from achieving their goals, but I feel not changing upstream defaults is least surprising and also has lower maintenance cost, particularly with documentation.
 
-`nix-shell --pure` does not change the system-polluted `.libPaths()`, since its a runtime purity problem. I still think its a bad idea to have this default.
-
-1. it puts offnew nix R users and future contributors, because its just an unpleasant experience if you are not a computer scientist and want to learn about nix and profit from it. We have seen quite some issues ourselves and seen people struggling with segfaults and unnoticed package loads from an existing R user library on the host system.
-2. its so easy if users rely on that functionality to just set `.libPaths()` to include `R_LIBS_USERS`. What use cases do see that cannot be tackled otherwise?
+This discussion is worthwhile however offtopic for this issue, let's continue in a new one.

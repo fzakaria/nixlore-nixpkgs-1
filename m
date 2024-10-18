@@ -1,17 +1,22 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lib.mkOptions: allow arbitrary option metadata
-Date: Fri, 18 Oct 2024 16:27:33 +0000
-Message-ID: <341199.c2422837509@nixpkgs.nixlore.dev>
-In-Reply-To: <341199@nixpkgs.nixlore.dev>
-References: <341199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modules/virtualisation: add shared options, merge various diskSize options
+Date: Fri, 18 Oct 2024 16:32:10 +0000
+Message-ID: <341058.rc1806758973@nixpkgs.nixlore.dev>
+In-Reply-To: <341058.rc1806585929@nixpkgs.nixlore.dev>
+References: <341058@nixpkgs.nixlore.dev> <341058.rc1806585929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341199#issuecomment-2422837509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341058#discussion_r1806758973
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Came up with an implementation. Could use a few more tests for corner cases and other things we care about, and docs of course. For now I'm curious about the performance impact and whether anything needs to be added to make this practical.
+> diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
+> @@ -70,6 +76,9 @@ in
+>      };
+>    };
+>  
+> +  config.virtualisation.diskSize = lib.mkDefault (3 * 1024);
 
-I think inheriting meta attributes into submodules could be nice, but that requires changes to the merge function; same for `attrTag` support (although something ad hoc could work there too, not sure if it needs to rely on its context for that anyway).
+I know numbers are kind ridiculous, but they're spaced apart to provide ample opportunity to wiggle more things in as needed. I'd go for like 1490, just for the unlikely case that something else needs to be in between.

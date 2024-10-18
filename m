@@ -1,19 +1,27 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] haskellPackages: Assorted build fixes
-Date: Fri, 18 Oct 2024 01:49:09 +0000
-Message-ID: <342755.c2421066409@nixpkgs.nixlore.dev>
-In-Reply-To: <342755@nixpkgs.nixlore.dev>
-References: <342755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eternallands: init at 1.9.6.1-unstable-2024-07-31; cal3d: init at 0.120
+Date: Fri, 18 Oct 2024 10:47:16 +0000
+Message-ID: <342637.rc1806300382@nixpkgs.nixlore.dev>
+In-Reply-To: <342637.patch.9e17c54cfcba@nixpkgs.nixlore.dev>
+References: <342637@nixpkgs.nixlore.dev> <342637.patch.9e17c54cfcba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342755#issuecomment-2421066409
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342637#discussion_r1806300382
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would you mind putting that message into a comment anyway?
+> diff --git a/pkgs/by-name/et/eternallands/package.nix b/pkgs/by-name/et/eternallands/package.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +      }
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "http://www.eternal-lands.com";
+> +    description = "Free 3D fantasy MMORPG";
+> +    # https://github.com/raduprv/Eternal-Lands/blob/master/eternal_lands_license.txt
+> +    license = lib.licenses.free; # TODO: fix license (probably unfree)
 
-OK, done, thanks @maralorn.
-
-Also while looking for the author's e-mail address, I noticed that [vivid-0.5.2.1](https://hackage.haskell.org/package/vivid-0.5.2.1) was released about a week ago, which fixes the compile error.
+The data is certainly unfree: "You are not allowed to use the Binary Data that comes with the Official Eternal Lands Client without our prior approval."

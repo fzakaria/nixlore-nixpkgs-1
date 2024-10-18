@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "takeda" <takeda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lenovo-legion: 0.0.12 -> 0.0.18 with patches in master
-Date: Fri, 18 Oct 2024 18:10:49 +0000
-Message-ID: <348417.rc1806856281@nixpkgs.nixlore.dev>
-In-Reply-To: <348417.rc1804586849@nixpkgs.nixlore.dev>
-References: <348417@nixpkgs.nixlore.dev> <348417.rc1804586849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fabric: fix build, add pynacl to inputs
+Date: Fri, 18 Oct 2024 18:11:19 +0000
+Message-ID: <348552.rc1806856904@nixpkgs.nixlore.dev>
+In-Reply-To: <348552.rc1799787435@nixpkgs.nixlore.dev>
+References: <348552@nixpkgs.nixlore.dev> <348552.rc1799787435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348417#discussion_r1806856281
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348552#discussion_r1806856904
+X-GitHub-Login: takeda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/lenovo-legion/app.nix b/pkgs/os-specific/linux/lenovo-legion/app.nix
-> @@ -1,37 +1,45 @@
-> [...]
-> +  wrapQtAppsHook,
-> +  python3,
-> +}:
->  
->  python3.pkgs.buildPythonApplication rec {
->    pname = "lenovo-legion-app";
-> -  version = "0.0.12";
-> +  version = "0.0.18";
+> diff --git a/pkgs/development/python-modules/fabric/default.nix b/pkgs/development/python-modules/fabric/default.nix
+> @@ -32,6 +33,7 @@ buildPythonPackage rec {
+>      paramiko
+>      cryptography
+>      decorator
+> +    pynacl
 
-This should have been set but in postPatch we should only set 0.0.18
+@fabaff any idea why it is hanging and refused to get out of staging-next to main for so long?

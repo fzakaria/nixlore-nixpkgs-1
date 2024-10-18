@@ -2,15 +2,14 @@ From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Documentation: nixfmt error shows an invalid command
 Date: Fri, 18 Oct 2024 03:53:49 +0000
-Message-ID: <349424.c2421280068@nixpkgs.nixlore.dev>
+Message-ID: <349424.closed.1729223629@nixpkgs.nixlore.dev>
 In-Reply-To: <349424@nixpkgs.nixlore.dev>
 References: <349424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349424#issuecomment-2421280068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349424
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I realised I checked out an ancient branch 🤦 
-Let me close this then...
+Closed.

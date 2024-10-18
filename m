@@ -1,17 +1,17 @@
-From: "amiryal" <amiryal@users.noreply.github.com>
+From: "youwen5" <youwen5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_4: init at 3.4.0.preview2
-Date: Fri, 18 Oct 2024 07:28:26 +0000
-Message-ID: <347238.r2377234477@nixpkgs.nixlore.dev>
-In-Reply-To: <347238@nixpkgs.nixlore.dev>
-References: <347238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Fri, 18 Oct 2024 07:48:20 +0000
+Message-ID: <347222.c2421696835@nixpkgs.nixlore.dev>
+In-Reply-To: <347222@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347238#pullrequestreview-2377234477
-X-GitHub-Login: amiryal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2421696835
+X-GitHub-Login: youwen5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I will look into supporting darwin a little bit later on, but I can't guarantee that I will maintain it.
 
-Reviewed-by: amiryal <amiryal@users.noreply.github.com>
+Even the regular Firefox (in nixpkgs) doesn't support any -darwin platforms so I'm not sure if it's possible for Zen to. Can anyone knowledgeable about our Firefox build infrastructure confirm?

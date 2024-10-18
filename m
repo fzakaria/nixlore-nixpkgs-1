@@ -1,12 +1,12 @@
 From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tests.cc-wrapper: Run with an empty path
-Date: Fri, 18 Oct 2024 18:45:24 +0000
-Message-ID: <349585.r2378766838@nixpkgs.nixlore.dev>
-In-Reply-To: <349585@nixpkgs.nixlore.dev>
-References: <349585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: Hardcode path to `mktemp` and `rm` if possible
+Date: Fri, 18 Oct 2024 18:46:25 +0000
+Message-ID: <349589.r2378768395@nixpkgs.nixlore.dev>
+In-Reply-To: <349589@nixpkgs.nixlore.dev>
+References: <349589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349585#pullrequestreview-2378766838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349589#pullrequestreview-2378768395
 X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

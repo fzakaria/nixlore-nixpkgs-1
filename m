@@ -1,51 +1,50 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cc-wrapper: Hardcode path to `mktemp` and `rm` if possible
-Date: Fri, 18 Oct 2024 18:11:37 +0000
-Message-ID: <349589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cc-wrapper: Hardcode path to `mktemp` and `rm` if possible
+Date: Fri, 18 Oct 2024 18:11:38 +0000
+Message-ID: <349589.patch.985072e2ce4a@nixpkgs.nixlore.dev>
+In-Reply-To: <349589@nixpkgs.nixlore.dev>
+References: <349589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349589/commits/985072e2ce4afa4201b49a20154fcc888aaccec5
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes https://github.com/NixOS/nixpkgs/pull/310195 and https://github.com/NixOS/nixpkgs/pull/316700
-```
-if (( "${NIX_CC_USE_RESPONSE_FILE:-0}" >= 1 )); then
-    responseFile=$(/nix/store/razasrvdg7ckplfmvdxv4ia3wbayr94s-bootstrap-tools/bin/mktemp "${TMPDIR:-/tmp}/cc-params.XXXXXX")
-    trap '/nix/store/razasrvdg7ckplfmvdxv4ia3wbayr94s-bootstrap-tools/bin/rm -f -- "$responseFile"' EXIT
-```
-## Things done
+These commands are run after the path backup is restored
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: IlyaNiklyaev <ilya.niklyaev@gmail.com>
 ---
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh | 4 ++--
+ pkgs/build-support/cc-wrapper/default.nix   | 2 ++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349589
-base-commit: cafd52fe5e7a03cbe0b61c56bc067bb3f59aadea
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index 4cc661721f44..a539f9da4318 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -251,8 +251,8 @@ if [[ -e @out@/nix-support/cc-wrapper-hook ]]; then
+ fi
+ 
+ if (( "${NIX_CC_USE_RESPONSE_FILE:-@use_response_file_by_default@}" >= 1 )); then
+-    responseFile=$(mktemp "${TMPDIR:-/tmp}/cc-params.XXXXXX")
+-    trap 'rm -f -- "$responseFile"' EXIT
++    responseFile=$(@mktemp@ "${TMPDIR:-/tmp}/cc-params.XXXXXX")
++    trap '@rm@ -f -- "$responseFile"' EXIT
+     printf "%q\n" \
+        ${extraBefore+"${extraBefore[@]}"} \
+        ${params+"${params[@]}"} \
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 01f91b408e38..37eb6692e731 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -741,6 +741,8 @@ stdenvNoCC.mkDerivation {
+     # TODO(@sternenseemann): rename env var via stdenv rebuild
+     shell = getBin runtimeShell + runtimeShell.shellPath or "";
+     gnugrep_bin = optionalString (!nativeTools) gnugrep;
++    rm = if nativeTools then "rm" else lib.getExe' coreutils "rm";
++    mktemp = if nativeTools then "mktemp" else lib.getExe' coreutils "mktemp";
+     # stdenv.cc.cc should not be null and we have nothing better for now.
+     # if the native impure bootstrap is gotten rid of this can become `inherit cc;` again.
+     cc = optionalString (!nativeTools) cc;

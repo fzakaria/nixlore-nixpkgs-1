@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] calamares: improve unfree check box description
-Date: Fri, 18 Oct 2024 08:25:19 +0000
-Message-ID: <349447.rc1806094852@nixpkgs.nixlore.dev>
+Date: Fri, 18 Oct 2024 08:26:39 +0000
+Message-ID: <349447.rc1806097006@nixpkgs.nixlore.dev>
 In-Reply-To: <349447.rc1805946345@nixpkgs.nixlore.dev>
 References: <349447@nixpkgs.nixlore.dev> <349447.rc1805946345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349447#discussion_r1806094852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349447#discussion_r1806097006
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > ++                    text: qsTr("NixOS is fully open source, but it also provides optional software packages that do not respect user freedom and are not open source. By default such unfree packages are not allowed, but you can enable it here. If you check this box, you agree that unfree software may be installed which might have additional End User License Agreements (EULAs) that you need to agree to. If not enabled, some hardware (particularly Nvidia GPUs and some WiFi chips) might not work or not work optimally.
 > ")
 
-> Unfree license does not mean it's not open source. There are plenty of open source licenses and projects that violate some aspect of the four freedoms.
-
-I‘m confused – do you mean “source‐available” licenses? It’s generally widely agreed that “open source” and “Free software” are essentially synonyms modulo political connotations (hence terms like “FOSS”), and the “open source” terminology was popularized by the Open Source Initiative, which is generally considered one of the canonical sources for FOSS licence approvals and whose [Open Source Definition](https://opensource.org/osd) is based on Debian’s DFSG and [covers essentially the exact same requirements as the Four Freedoms](https://en.wikipedia.org/w/index.php?title=The_Free_Software_Definition&oldid=1244014290#Comparison_with_The_Open_Source_Definition). I think “not open source” is exactly the intended connotation of `lib.licenses.unfree{,Redistributable}`.
+If we want to be explicit that we’re using a term of art then perhaps we could say “and are not Free and Open Source Software”, but I don’t think that this objection is based on a standard definition of “open source”.

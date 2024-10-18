@@ -1,55 +1,39 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.pyclipper: refactor
-Date: Fri, 18 Oct 2024 16:49:13 +0000
-Message-ID: <349577.patch.c991dc942c0e@nixpkgs.nixlore.dev>
-In-Reply-To: <349577@nixpkgs.nixlore.dev>
-References: <349577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.amaranth: 0.5.2 -> 0.5.3
+Date: Fri, 18 Oct 2024 16:53:33 +0000
+Message-ID: <349564.c2422877363@nixpkgs.nixlore.dev>
+In-Reply-To: <349564@nixpkgs.nixlore.dev>
+References: <349564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349577/commits/c991dc942c0e093ac2cf5fceeca19a67faf1a392
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349564#issuecomment-2422877363
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyclipper/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyclipper/default.nix b/pkgs/development/python-modules/pyclipper/default.nix
-index 0b08fb4377bd..d016c8bd7003 100644
---- a/pkgs/development/python-modules/pyclipper/default.nix
-+++ b/pkgs/development/python-modules/pyclipper/default.nix
-@@ -2,27 +2,26 @@
-   lib,
-   fetchFromGitHub,
-   buildPythonPackage,
-+  setuptools,
-   setuptools-scm,
-   cython,
-   pytestCheckHook,
--  pythonOlder,
- }:
- 
- buildPythonPackage rec {
-   pname = "pyclipper";
-   version = "1.3.0.post6";
--  format = "setuptools";
--
--  disabled = pythonOlder "3.7";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fonttools";
--    repo = pname;
-+    repo = "pyclipper";
-     rev = "refs/tags/${version}";
-     hash = "sha256-s2D0ipDatAaF7A1RYOKyI31nkfc/WL3vHWsAMbo+WcY=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-+    setuptools
-     setuptools-scm
-     cython
-   ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349564`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- glasgow
+- glasgow.dist
+- python311Packages.amaranth
+- python311Packages.amaranth-boards
+- python311Packages.amaranth-boards.dist
+- python311Packages.amaranth-soc
+- python311Packages.amaranth-soc.dist
+- python311Packages.amaranth.dist
+- python312Packages.amaranth
+- python312Packages.amaranth-boards
+- python312Packages.amaranth-boards.dist
+- python312Packages.amaranth-soc
+- python312Packages.amaranth-soc.dist
+- python312Packages.amaranth.dist

@@ -1,45 +1,57 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.python-benedict: refactor
-Date: Fri, 18 Oct 2024 18:35:27 +0000
-Message-ID: <349594.patch.d5c9d7c54036@nixpkgs.nixlore.dev>
-In-Reply-To: <349594@nixpkgs.nixlore.dev>
-References: <349594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.karton-core: 5.5.0 -> 5.5.1
+Date: Fri, 18 Oct 2024 18:37:10 +0000
+Message-ID: <349590.c2423031552@nixpkgs.nixlore.dev>
+In-Reply-To: <349590@nixpkgs.nixlore.dev>
+References: <349590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349594/commits/d5c9d7c54036242a846b5cf8af2992c7682845ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349590#issuecomment-2423031552
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-benedict/default.nix            | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python-benedict/default.nix b/pkgs/development/python-modules/python-benedict/default.nix
-index e00f202b18a3..5f488ef1741e 100644
---- a/pkgs/development/python-modules/python-benedict/default.nix
-+++ b/pkgs/development/python-modules/python-benedict/default.nix
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-   version = "0.34.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "fabiocaccamo";
-@@ -39,11 +39,9 @@ buildPythonPackage rec {
- 
-   pythonRelaxDeps = [ "boto3" ];
- 
--  nativeBuildInputs = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     python-fsutil
-     python-slugify
-     requests
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349590`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 32 packages built:
+
+- python311Packages.karton-asciimagic
+- python311Packages.karton-asciimagic.dist
+- python311Packages.karton-autoit-ripper
+- python311Packages.karton-autoit-ripper.dist
+- python311Packages.karton-classifier
+- python311Packages.karton-classifier.dist
+- python311Packages.karton-config-extractor
+- python311Packages.karton-config-extractor.dist
+- python311Packages.karton-core
+- python311Packages.karton-core.dist
+- python311Packages.karton-dashboard
+- python311Packages.karton-dashboard.dist
+- python311Packages.karton-mwdb-reporter
+- python311Packages.karton-mwdb-reporter.dist
+- python311Packages.karton-yaramatcher
+- python311Packages.karton-yaramatcher.dist
+- python312Packages.karton-asciimagic
+- python312Packages.karton-asciimagic.dist
+- python312Packages.karton-autoit-ripper
+- python312Packages.karton-autoit-ripper.dist
+- python312Packages.karton-classifier
+- python312Packages.karton-classifier.dist
+- python312Packages.karton-config-extractor
+- python312Packages.karton-config-extractor.dist
+- python312Packages.karton-core
+- python312Packages.karton-core.dist
+- python312Packages.karton-dashboard
+- python312Packages.karton-dashboard.dist
+- python312Packages.karton-mwdb-reporter
+- python312Packages.karton-mwdb-reporter.dist
+- python312Packages.karton-yaramatcher
+- python312Packages.karton-yaramatcher.dist

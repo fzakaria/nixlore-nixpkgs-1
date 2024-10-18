@@ -1,51 +1,68 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.llama-cpp-python: use stdenv from cudaPackages
-Date: Fri, 18 Oct 2024 23:29:54 +0000
-Message-ID: <349657.patch.f4e43ac27394@nixpkgs.nixlore.dev>
-In-Reply-To: <349657@nixpkgs.nixlore.dev>
-References: <349657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typst: 0.11.1 -> 0.12.0
+Date: Fri, 18 Oct 2024 23:30:43 +0000
+Message-ID: <349652.c2423369033@nixpkgs.nixlore.dev>
+In-Reply-To: <349652@nixpkgs.nixlore.dev>
+References: <349652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349657/commits/f4e43ac273943bedb957d13fcdcf0cba4203e9bc
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349652#issuecomment-2423369033
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/llama-cpp-python/default.nix       | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/llama-cpp-python/default.nix b/pkgs/development/python-modules/llama-cpp-python/default.nix
-index 30eaf7ee6b77..4c0391858e4a 100644
---- a/pkgs/development/python-modules/llama-cpp-python/default.nix
-+++ b/pkgs/development/python-modules/llama-cpp-python/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   cmake,
-   fetchFromGitHub,
-@@ -23,14 +24,18 @@
-   scipy,
-   huggingface-hub,
- }:
--
--buildPythonPackage rec {
--  pname = "llama-cpp-python";
-+let
-   version = "0.3.1";
-+in
-+buildPythonPackage {
-+  pname = "llama-cpp-python";
-+  inherit version;
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-+  stdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
-+
-   src = fetchFromGitHub {
-     owner = "abetlen";
-     repo = "llama-cpp-python";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349652`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- typst
+- typst-live
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+
+  :white_check_mark: 4 packages built:
+
+- quarto
+- quartoMinimal
+- typst
+- typst-live
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- typst
+- typst-live
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- quarto
+- quartoMinimal
+- typst
+- typst-live

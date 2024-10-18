@@ -1,15 +1,27 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.05] rsync: fix missing ipv6 support (again)
-Date: Fri, 18 Oct 2024 08:37:30 +0000
-Message-ID: <349349.c2421839202@nixpkgs.nixlore.dev>
-In-Reply-To: <349349@nixpkgs.nixlore.dev>
-References: <349349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] application-title-bar: 0.7.3 -> 0.7.5; nixfmt; modernize
+Date: Fri, 18 Oct 2024 08:40:35 +0000
+Message-ID: <349414.rc1806116687@nixpkgs.nixlore.dev>
+In-Reply-To: <349414.patch.dc5a9cd8b539@nixpkgs.nixlore.dev>
+References: <349414@nixpkgs.nixlore.dev> <349414.patch.dc5a9cd8b539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349349#issuecomment-2421839202
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349414#discussion_r1806116687
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I successfully built this on macOS 14.7. rsync now successfully transfers files via IPv6 and invoking it with the `--ipv6` flag makes it call `ssh -6`.
+> diff --git a/pkgs/by-name/ap/application-title-bar/package.nix b/pkgs/by-name/ap/application-title-bar/package.nix
+> @@ -1,18 +1,19 @@
+> [...]
+> +  kdePackages,
+> +  nix-update-script,
+>  }:
+>  
+> -stdenv.mkDerivation (finalAttrs: {
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+>    pname = "application-title-bar";
+>    version = "0.7.3";
+
+consider updating to v0.7.5

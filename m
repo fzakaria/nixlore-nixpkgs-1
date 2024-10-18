@@ -1,58 +1,54 @@
-From: "bn-c" <bn-c@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: ida-free
-Date: Fri, 18 Oct 2024 02:18:58 +0000
-Message-ID: <349439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-io-dkms: 1.0.2 -> 1.0.4
+Date: Fri, 18 Oct 2024 02:20:48 +0000
+Message-ID: <349436.rc1805742116@nixpkgs.nixlore.dev>
+In-Reply-To: <349436.rc1805717585@nixpkgs.nixlore.dev>
+References: <349436@nixpkgs.nixlore.dev> <349436.rc1805717585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349439
-X-GitHub-Login: bn-c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349436#discussion_r1805742116
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/os-specific/linux/system76-io/default.nix b/pkgs/os-specific/linux/system76-io/default.nix
+> @@ -1,6 +1,6 @@
+>  { lib, stdenv, fetchFromGitHub, kernel }:
+>  let
+> -  version = "1.0.2";
+> +  version = "1.0.4";
+>    sha256 = "sha256-DWUjQmoojkzFv1p4Xyt0kOwwqQ216ocO5yR/ujhhMPA=";
 
-Steps to reproduce the behavior:
-1. add package to user.packages
-2. Hash mismatch on icon_free drv when rebuilding
+Sooo the build worked:
 
-### Build log
 ```
-error: hash mismatch in fixed-output derivation '/nix/store/3125f6qlr4v5aa7pnza0ampakqvyyr3a-icon_free.png.drv':
-         specified: sha256-widkv2VGh+eOauUK/6Sz/e2auCNFAsc8n9z0fdrSnW0=
-            got:    sha256-7v4jBeJYxeLMMZcKPfteLM6gkns/eE1Q0jChZaMSpas=
-error: 1 dependencies of derivation '/nix/store/swrsmmhpy4ikf5x5cbv8s3gq3m52d2s4-ida-free-8.4.240320.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/cwrs35r4anvxva70hbjgax4mldvcza7c-home-manager-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/0m11gbdj0h21rs5ljjbh0prddfp960sc-home-manager-generation.drv' failed to build
+aaronh@drack:~/Projects/NixOS/nixpkgs$ nix-build . -QA linuxPackages.system76-io --no-out-link
+this derivation will be built:
+  /nix/store/iy5pvr57bir5dkgiyhfg529w61f6525s-system76-io-module-1.0.4-6.6.56.drv
+these 11 paths will be fetched (255.03 MiB download, 871.71 MiB unpacked):
+  /nix/store/wxgwfw64c1rmsi8nhdb0dz8s4haycj6b-elfutils-0.191-bin
+  /nix/store/5zc6x2aylvgzi32qna61fshgi6abgvmx-elfutils-0.191-dev
+  /nix/store/qswh3390mf0shsrbq54md3l8w3jxxcfd-getopt-1.1.6
+  /nix/store/bbcq7nbvp2wqdjm1j2qxqlmpm3maqnx5-libffi-3.4.6
+  /nix/store/9dvhqgc1bqsq7xf8x6bhl7gf65zdzhc4-linux-6.6.56
+  /nix/store/1y6fh888kww9xqgnm6c46dh3n6jnb816-linux-6.6.56-dev
+  /nix/store/q6ps95qsbib1rnz9n9d8h9k65kb5khml-pahole-1.27
+  /nix/store/sqipvgf0vwdd7ra956rbvv30wh1cnzs3-python3-minimal-3.12.6
+  /nix/store/5wvsiqhdwiypi7kgcl3qbs7mz5icphc3-setup-debug-info-dirs-hook
+  /nix/store/zmahjcp2d5pddxi53mhk2fx2mjmhxxy7-source
+  /nix/store/d9bdvx6sgigmgsydnr7svrh3w9p8yimv-uname
+copying path '/nix/store/zmahjcp2d5pddxi53mhk2fx2mjmhxxy7-source' from 'https://cache.nixos.org'...
+copying path '/nix/store/5wvsiqhdwiypi7kgcl3qbs7mz5icphc3-setup-debug-info-dirs-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/9dvhqgc1bqsq7xf8x6bhl7gf65zdzhc4-linux-6.6.56' from 'https://cache.nixos.org'...
+copying path '/nix/store/qswh3390mf0shsrbq54md3l8w3jxxcfd-getopt-1.1.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/q6ps95qsbib1rnz9n9d8h9k65kb5khml-pahole-1.27' from 'https://cache.nixos.org'...
+copying path '/nix/store/wxgwfw64c1rmsi8nhdb0dz8s4haycj6b-elfutils-0.191-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/bbcq7nbvp2wqdjm1j2qxqlmpm3maqnx5-libffi-3.4.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/d9bdvx6sgigmgsydnr7svrh3w9p8yimv-uname' from 'https://cache.nixos.org'...
+copying path '/nix/store/sqipvgf0vwdd7ra956rbvv30wh1cnzs3-python3-minimal-3.12.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/5zc6x2aylvgzi32qna61fshgi6abgvmx-elfutils-0.191-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/1y6fh888kww9xqgnm6c46dh3n6jnb816-linux-6.6.56-dev' from 'https://cache.nixos.org'...
+building '/nix/store/iy5pvr57bir5dkgiyhfg529w61f6525s-system76-io-module-1.0.4-6.6.56.drv'...
+/nix/store/glibjf1bjrqn0gnmv8ypx9y4x627mbh0-system76-io-module-1.0.4-6.6.56
 ```
-
-### Additional context
-This seems to be an easy fix, possibly the source url changed out the png file. Thus hash need to be updated
-
-### Notify maintainers
-
-@msanft 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- nix-shell -p nix-info --run "nix-info -m"                                                                                 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.56, NixOS, 24.05 (Uakari), 24.05.20241014.c0b1da3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - nixpkgs: `/nix/store/wdk3xa0vwx7swjdl1samf1bccvyyzfc1-source`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/349439

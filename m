@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SafariKnight" <SafariKnight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexget: 3.11.46 -> 3.11.48
-Date: Fri, 18 Oct 2024 23:03:22 +0000
-Message-ID: <349575.merged.1729292602@nixpkgs.nixlore.dev>
-In-Reply-To: <349575@nixpkgs.nixlore.dev>
-References: <349575@nixpkgs.nixlore.dev>
+Subject: Package request: rtl8188gu drivers
+Date: Fri, 18 Oct 2024 23:21:42 +0000
+Message-ID: <349653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349575
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349653
+X-GitHub-Login: SafariKnight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a27a0ec473bc8bceddd649e3310354d62a49ff6.
+**Project description**
+
+Drivers for wifi adapters
+
+**Metadata**
+
+* source URL: https://github.com/McMCCRU/rtl8188gu
+* license: gpl2
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/349653

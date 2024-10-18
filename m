@@ -1,45 +1,55 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fasmg: add updateScript, kd3c -> kl0e
-Date: Fri, 18 Oct 2024 23:49:16 +0000
-Message-ID: <349661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fasmg: add updateScript
+Date: Fri, 18 Oct 2024 23:49:17 +0000
+Message-ID: <349661.patch.00434af50777@nixpkgs.nixlore.dev>
+In-Reply-To: <349661@nixpkgs.nixlore.dev>
+References: <349661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349661/commits/00434af50777422d9225f1eccbb33b1ff3dd82e5
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/fasmg/default.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349661
-base-commit: 2c910a0e25d85d205c08d5895f48025d20f1864e
+diff --git a/pkgs/development/compilers/fasmg/default.nix b/pkgs/development/compilers/fasmg/default.nix
+index e98715795458..918c434a3918 100644
+--- a/pkgs/development/compilers/fasmg/default.nix
++++ b/pkgs/development/compilers/fasmg/default.nix
+@@ -1,5 +1,13 @@
+ { lib, stdenv
+ , fetchzip
++
++# update script
++, writeScript
++, coreutils
++, curl
++, gnugrep
++, htmlq
++, nix-update
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -48,6 +56,18 @@ stdenv.mkDerivation rec {
+     cp docs/*.txt $doc/share/doc/fasmg
+   '';
+ 
++  passthru.updateScript = writeScript "update-fasmg.sh" ''
++    export PATH="${lib.makeBinPath [ coreutils curl gnugrep htmlq nix-update ]}:$PATH"
++    version=$(
++      curl 'https://flatassembler.net/download.php' \
++        | htmlq .links a.boldlink  -a href \
++        | grep -E '^fasmg\..*\.zip$' \
++        | head -n1 \
++        | cut -d. -f2
++    )
++    nix-update fasmg --version "$version"
++  '';
++
+   meta = with lib; {
+     description = "x86(-64) macro assembler to binary, MZ, PE, COFF, and ELF";
+     mainProgram = "fasmg";

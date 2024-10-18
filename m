@@ -1,17 +1,25 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leftwm: 0.5.1->0.5.3
-Date: Fri, 18 Oct 2024 11:01:05 +0000
-Message-ID: <349476.c2422202890@nixpkgs.nixlore.dev>
-In-Reply-To: <349476@nixpkgs.nixlore.dev>
-References: <349476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libogg: build shared library
+Date: Fri, 18 Oct 2024 11:02:56 +0000
+Message-ID: <349503.rc1806317471@nixpkgs.nixlore.dev>
+In-Reply-To: <349503.patch.3841fc7d5106@nixpkgs.nixlore.dev>
+References: <349503@nixpkgs.nixlore.dev> <349503.patch.3841fc7d5106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349476#issuecomment-2422202890
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349503#discussion_r1806317471
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On a second thought, I am not sure if we need to keep the patch file in the repo?
+> diff --git a/pkgs/development/libraries/libogg/default.nix b/pkgs/development/libraries/libogg/default.nix
+> @@ -28,6 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      cmake
+>    ];
+>  
+> +  cmakeFlags = [
+> +    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
 
-Edit: I have the fixup ready to push locally, so just let me know how to proceed.
+```suggestion
+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+```

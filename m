@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-containers: inherit {base,extra}Modules
-Date: Fri, 18 Oct 2024 11:15:04 +0000
-Message-ID: <349163.closed.1729250104@nixpkgs.nixlore.dev>
-In-Reply-To: <349163@nixpkgs.nixlore.dev>
-References: <349163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 2.0.18 -> 2.0.20
+Date: Fri, 18 Oct 2024 11:31:34 +0000
+Message-ID: <349233.c2422257616@nixpkgs.nixlore.dev>
+In-Reply-To: <349233@nixpkgs.nixlore.dev>
+References: <349233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349163
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349233#issuecomment-2422257616
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This seems to be the same with https://github.com/eclipse/mosquitto/issues/3025. I have no idea what is going wrong with their cmake files, would be good to ask a cmake expert to check it.

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mockgen: 0.4.0 -> 0.5.0
-Date: Fri, 18 Oct 2024 19:38:55 +0000
-Message-ID: <349462.merged.1729280335@nixpkgs.nixlore.dev>
-In-Reply-To: <349462@nixpkgs.nixlore.dev>
-References: <349462@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pyreqwest-impersonate
+Date: Fri, 18 Oct 2024 19:42:26 +0000
+Message-ID: <349432.c2423124515@nixpkgs.nixlore.dev>
+In-Reply-To: <349432@nixpkgs.nixlore.dev>
+References: <349432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349462
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349432#issuecomment-2423124515
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f726b02ab7f5855aa96ed73b8090c81ef53fb7cf.
+I tried to fix it in #349614 (pyreqwest-impersonate has been renammed PRIMP), without luck so far. Do you have a clue?

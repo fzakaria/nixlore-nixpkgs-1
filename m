@@ -1,10 +1,12 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "VuiMuich" <vuimuich@quantentunnel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] leftwm: 0.5.1->0.5.3
-Date: Fri, 18 Oct 2024 07:53:23 +0000
-Message-ID: <349476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] leftwm: 0.5.1->0.5.3
+Date: Fri, 18 Oct 2024 07:53:24 +0000
+Message-ID: <349476.patch.3ef9b2ec4639@nixpkgs.nixlore.dev>
+In-Reply-To: <349476@nixpkgs.nixlore.dev>
+References: <349476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349476/commits/3ef9b2ec4639002b67d07619555b00eb500eb754
 X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 Update to release Version `0.5.3` also remove patches and fixes specific
 to `0.5.1`
-*Note:* `0.5.2` had a build issue on 32bit arch, therefore upstream released a quick fixup version
-
-Regarding test of the binaries in `./result/bin/`: only tested the cli commands, as running the wm from this build is a bit tedious to test, but I generally live on the `main` branch of leftwm 24/7 so it should be all fine.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+*Note:* 0.5.2 was not buildable oh 32bit arch, therefore a quick fixup
+release
 ---
+ .../window-managers/leftwm/default.nix            | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349476
-base-commit: d5627dfcd4510a1f874ee2967e72c12efd7feb25
+diff --git a/pkgs/applications/window-managers/leftwm/default.nix b/pkgs/applications/window-managers/leftwm/default.nix
+index 2518d1fe4295..00bfbe66f661 100644
+--- a/pkgs/applications/window-managers/leftwm/default.nix
++++ b/pkgs/applications/window-managers/leftwm/default.nix
+@@ -11,25 +11,16 @@ in
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "leftwm";
+-  version = "0.5.1";
++  version = "0.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "leftwm";
+     repo = "leftwm";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-wn5DurPWFwSUtc5naEL4lBSQpKWTJkugpN9mKx+Ed2Y=";
++    hash = "sha256-3voGKM6MKisc+ZVdZ5sCrs3XVfeRayozIk4SXNjw820=";
+   };
+ 
+-  cargoPatches = [
+-    # This pacth can be removed with the next version bump, it just updates the `time` crate
+-    ./update-time-crate.patch
+-  ];
+-
+-  # To show the "correct" git-hash in `leftwm-check` we manually set the GIT_HASH env variable
+-  # can be remove together with the above patch
+-  GIT_HASH = "36609e0 patched";
+-
+-  cargoHash = "sha256-SNq76pTAPSUGVRp/+fwCjSMP/lKVzh6wU+WZW5n/yjg=";
++  cargoHash = "sha256-w8qgNXxd6tZ1eMpQQqDoax76zYxTVHgVAlchQaRnMCc=";
+ 
+   buildInputs = rpathLibs;
+ 

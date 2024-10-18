@@ -1,17 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/eval-config: Deprecate NIXOS_EXTRA_MODULE_PATH
-Date: Fri, 18 Oct 2024 15:07:49 +0000
-Message-ID: <349549.c2422693053@nixpkgs.nixlore.dev>
-In-Reply-To: <349549@nixpkgs.nixlore.dev>
-References: <349549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nextcloud30: 30.0.0 -> 30.0.1
+Date: Fri, 18 Oct 2024 15:08:13 +0000
+Message-ID: <349551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349549#issuecomment-2422693053
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349551
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I initially wrongly claimed this variable wasn't documented; that's `extraModules` that's not documented.
+Bot-based backport to `release-24.05`, triggered by a label in #349277.
 
-I still need to evaluate what to do with that. It's not as easy to remove, so maybe we shouldn't. Instead unify with `extraBaseModules` in the test framework, and document it? Something for later.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349551
+base-commit: 4a3f2d3195b60d07530574988df92e049372c10e

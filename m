@@ -1,15 +1,17 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ida-free
-Date: Fri, 18 Oct 2024 08:40:26 +0000
-Message-ID: <348619.closed.1729240826@nixpkgs.nixlore.dev>
-In-Reply-To: <348619@nixpkgs.nixlore.dev>
-References: <348619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: remove qt5.mkDerivation usage (trivial cases)
+Date: Fri, 18 Oct 2024 09:40:13 +0000
+Message-ID: <348577.r2377574026@nixpkgs.nixlore.dev>
+In-Reply-To: <348577@nixpkgs.nixlore.dev>
+References: <348577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348619
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348577#pullrequestreview-2377574026
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>

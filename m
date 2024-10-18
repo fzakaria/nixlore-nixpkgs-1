@@ -1,15 +1,21 @@
-From: "fndov" <fndov@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixedit: init at 1.0.0
-Date: Fri, 18 Oct 2024 02:49:27 +0000
-Message-ID: <349169.c2421164431@nixpkgs.nixlore.dev>
-In-Reply-To: <349169@nixpkgs.nixlore.dev>
-References: <349169@nixpkgs.nixlore.dev>
+Subject: Re: Yubikey not recognised by gpg
+Date: Fri, 18 Oct 2024 03:16:41 +0000
+Message-ID: <349249.c2421210425@nixpkgs.nixlore.dev>
+In-Reply-To: <349249@nixpkgs.nixlore.dev>
+References: <349249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349169#issuecomment-2421164431
-X-GitHub-Login: fndov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349249#issuecomment-2421210425
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have solved every comment and request except for switching to resholve or patsh, which makes no difference. And I fixed the maintainers section to pass the remaining check. There isn't more to change unless I receive another request from this moment forward.
+@foolnotion Oddly enough, I had to completely delete the `scdaemon.conf` file off my system (managed via home-manager), and I had the following options set for it
+```
+  programs.gpg.scdaemonSettings = {
+    reader-port = "Yubico Yubi";
+    disable-ccid = true;
+  };
+```

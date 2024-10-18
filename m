@@ -1,30 +1,26 @@
-From: "hellodword" <46193371+hellodword@users.noreply.github.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ida-free: fix hash mismatchin of icon
-Date: Fri, 18 Oct 2024 02:36:19 +0000
-Message-ID: <349440.patch.6b3d803ddddc@nixpkgs.nixlore.dev>
-In-Reply-To: <349440@nixpkgs.nixlore.dev>
-References: <349440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-io-dkms: 1.0.2 -> 1.0.4
+Date: Fri, 18 Oct 2024 02:36:24 +0000
+Message-ID: <349436.rc1805753331@nixpkgs.nixlore.dev>
+In-Reply-To: <349436.patch.202cc3dad73d@nixpkgs.nixlore.dev>
+References: <349436@nixpkgs.nixlore.dev> <349436.patch.202cc3dad73d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349440/commits/6b3d803ddddc6ad7612e16986aaee95fdd243859
-X-GitHub-Login: hellodword
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349436#discussion_r1805753331
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/id/ida-free/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/system76-io/default.nix b/pkgs/os-specific/linux/system76-io/default.nix
+> @@ -28,9 +28,9 @@ stdenv.mkDerivation {
+>    '';
+>  
+>    meta = with lib; {
+> -    maintainers = [ maintainers.khumba ];
+> +    maintainers = [ maintainers.khumba ahoneybun];
 
-diff --git a/pkgs/by-name/id/ida-free/package.nix b/pkgs/by-name/id/ida-free/package.nix
-index 594163049b3a..d825ade468d9 100644
---- a/pkgs/by-name/id/ida-free/package.nix
-+++ b/pkgs/by-name/id/ida-free/package.nix
-@@ -36,7 +36,6 @@ stdenv.mkDerivation rec {
- 
-   icon = fetchurl {
-     urls = [
--      "https://www.hex-rays.com/products/ida/news/8_1/images/icon_free.png"
-       "https://web.archive.org/web/20221105181231if_/https://hex-rays.com/products/ida/news/8_1/images/icon_free.png"
-     ];
-     hash = "sha256-widkv2VGh+eOauUK/6Sz/e2auCNFAsc8n9z0fdrSnW0=";
+The full expression for the attribute set representing you as a maintainer is `lib.maintainers.ahoneybun`.  The `with lib` puts everything in `lib` into scope, so `ahoneybun` still can't be referenced directly.  Either of the following lines would work:
+
+    maintainers = [ maintainers.khumba maintainers.ahoneybun ];
+    maintainers = with maintainers; [ khumba ahoneybun ];

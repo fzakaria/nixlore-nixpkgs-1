@@ -1,18 +1,27 @@
-From: "adamnejm" <adamnejm@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: messages about fd8 and fd9 leaking during stage 1
-Date: Fri, 18 Oct 2024 05:30:42 +0000
-Message-ID: <342082.c2421436695@nixpkgs.nixlore.dev>
-In-Reply-To: <342082@nixpkgs.nixlore.dev>
-References: <342082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ninjabrain-bot: init at 1.5.1
+Date: Fri, 18 Oct 2024 06:31:39 +0000
+Message-ID: <342187.rc1805942249@nixpkgs.nixlore.dev>
+In-Reply-To: <342187.rc1804818687@nixpkgs.nixlore.dev>
+References: <342187@nixpkgs.nixlore.dev> <342187.rc1804818687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342082#issuecomment-2421436695
-X-GitHub-Login: adamnejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342187#discussion_r1805942249
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What are the security implications of this?
+> diff --git a/pkgs/by-name/ni/ninjabrain-bot/package.nix b/pkgs/by-name/ni/ninjabrain-bot/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +      desktopName = "Ninjabrain Bot";
+> +    })
+> +  ];
+> +
+> +  meta = {
+> +    description = "Accurate stronghold calculator for Minecraft speedrunning.";
+> +    homepage = "https://github.com/Ninjabrain1/Ninjabrain-Bot";
+> +    maintainers = with lib.maintainers; [ emilio-barradas ];
 
-I'm using disk encryption setup configured by the default _NixOS 24.05_ installer, which I 
-believe is similar to [LVM on LUKS](https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system#LVM_on_LUKS) and this warning is worrying.
+In that case, unfree is correct. You could also ask Ninjabrain to provide a license. But then all 20 contributors have to agree on a license..

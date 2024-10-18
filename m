@@ -1,26 +1,36 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "imxyy1soope1" <imxyy1soope1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system76-io-dkms: 1.0.2 -> 1.0.4
-Date: Fri, 18 Oct 2024 02:36:24 +0000
-Message-ID: <349436.rc1805753331@nixpkgs.nixlore.dev>
-In-Reply-To: <349436.patch.202cc3dad73d@nixpkgs.nixlore.dev>
-References: <349436@nixpkgs.nixlore.dev> <349436.patch.202cc3dad73d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_wpsoffice(-cn)_11.1.0.11723_=E2=86=92_12.1.0.17?= =?utf-8?q?885?=
+Date: Fri, 18 Oct 2024 02:48:43 +0000
+Message-ID: <349441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349436#discussion_r1805753331
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349441
+X-GitHub-Login: imxyy1soope1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/system76-io/default.nix b/pkgs/os-specific/linux/system76-io/default.nix
-> @@ -28,9 +28,9 @@ stdenv.mkDerivation {
->    '';
->  
->    meta = with lib; {
-> -    maintainers = [ maintainers.khumba ];
-> +    maintainers = [ maintainers.khumba ahoneybun];
+- Package name: wpsoffice(-cn)
+- Latest released version: 12.1.0.17885
 
-The full expression for the attribute set representing you as a maintainer is `lib.maintainers.ahoneybun`.  The `with lib` puts everything in `lib` into scope, so `ahoneybun` still can't be referenced directly.  Either of the following lines would work:
+- Current version on the unstable channel: 11.1.0.11723
+- Current version on the stable/release channel: 11.1.0.11720
 
-    maintainers = [ maintainers.khumba maintainers.ahoneybun ];
-    maintainers = with maintainers; [ khumba ahoneybun ];
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@Ninlives
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/349441

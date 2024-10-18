@@ -1,17 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrong timezone in Proton
-Date: Fri, 18 Oct 2024 04:48:39 +0000
-Message-ID: <338266.c2421360046@nixpkgs.nixlore.dev>
-In-Reply-To: <338266@nixpkgs.nixlore.dev>
-References: <338266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bolt-launcher: init at 0.9.0
+Date: Fri, 18 Oct 2024 06:42:27 +0000
+Message-ID: <338470.rc1805955814@nixpkgs.nixlore.dev>
+In-Reply-To: <338470.patch.0ffaf9bfca26@nixpkgs.nixlore.dev>
+References: <338470@nixpkgs.nixlore.dev> <338470.patch.0ffaf9bfca26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338266#issuecomment-2421360046
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338470#discussion_r1805955814
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you can demonstrate that this issue is exclusive to NixOS it's on us to solve of course.
+> diff --git a/pkgs/by-name/bo/bolt-launcher/package.nix b/pkgs/by-name/bo/bolt-launcher/package.nix
+> @@ -0,0 +1,178 @@
+> [...]
+> +      SDL2
+> +      libGL
+> +    ]);
+> +
+> +  runScript = "${bolt.name}";
+> +  meta = {
+> +    homepage = "https://github.com/Adamcake/Bolt";
+> +    description = "An alternative launcher for your favourite MMO";
 
-It does look like a duplicate though, so please redirect discussion to that thread.
+```suggestion
+    description = "An alternative launcher for RuneScape";
+```

@@ -1,27 +1,17 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-play: init at 1.5.8
-Date: Fri, 18 Oct 2024 22:49:02 +0000
-Message-ID: <349627.rc1807076692@nixpkgs.nixlore.dev>
-In-Reply-To: <349627.rc1807075333@nixpkgs.nixlore.dev>
-References: <349627@nixpkgs.nixlore.dev> <349627.rc1807075333@nixpkgs.nixlore.dev>
+Subject: Re: gpu-screen-recorder: fails to record
+Date: Fri, 18 Oct 2024 22:49:42 +0000
+Message-ID: <349648.c2423339719@nixpkgs.nixlore.dev>
+In-Reply-To: <349648@nixpkgs.nixlore.dev>
+References: <349648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349627#discussion_r1807076692
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349648#issuecomment-2423339719
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/google-play/package.nix b/pkgs/by-name/go/google-play/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  lib,
-> +  fetchFromGitHub,
-> +  buildGoModule,
-> +}:
-> +
-> +buildGoModule rec {
-> +  pname = "google-play";
-> +  version = "2024-10-18";
+> I see. In other distros the gpu-screen-recorder binary and gsr-kms-server binary are in the same directory. This error happens when they are not. Maybe this can be solved in the nix package, but I can make it fallback to PATH environment variable if not found there.
 
-Because it does not have releases, I didn't notice that it has tags. Will change to use tags in a bit.
+It may simply just be adding another wrapper to the postInstall portion, like here: https://github.com/NixOS/nixpkgs/blob/5785b6bb5eaae44e627d541023034e1601455827/pkgs/applications/video/gpu-screen-recorder/default.nix#L73

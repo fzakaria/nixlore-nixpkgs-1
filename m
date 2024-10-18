@@ -1,75 +1,95 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python312Packages.gflanguages: 0.6.2 -> 0.6.5
-Date: Fri, 18 Oct 2024 19:20:45 +0000
-Message-ID: <349610.patch.43d5c63843e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python312Packages.shaperglot: 0.5.0 -> 0.6.4
+Date: Fri, 18 Oct 2024 19:20:46 +0000
+Message-ID: <349610.patch.26239229cddc@nixpkgs.nixlore.dev>
 In-Reply-To: <349610@nixpkgs.nixlore.dev>
 References: <349610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349610/commits/43d5c63843e556b3dbcf2d4d0192adc19fd118b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349610/commits/26239229cddc3fad4dd0c02f79c0c5d5ff2971cf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googlefonts/lang/releases/tag/v0.6.5
----
- .../python-modules/gflanguages/default.nix     | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+Diff: https://github.com/googlefonts/shaperglot/compare/refs/tags/v0.5.0...v0.6.4
 
-diff --git a/pkgs/development/python-modules/gflanguages/default.nix b/pkgs/development/python-modules/gflanguages/default.nix
-index d01f8ec3cb29..95084d373e82 100644
---- a/pkgs/development/python-modules/gflanguages/default.nix
-+++ b/pkgs/development/python-modules/gflanguages/default.nix
-@@ -5,6 +5,7 @@
+Changelog: https://github.com/googlefonts/shaperglot/releases/tag/v0.6.4
+---
+ .../python-modules/shaperglot/default.nix     | 33 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/shaperglot/default.nix b/pkgs/development/python-modules/shaperglot/default.nix
+index 20c898c07698..9a5d761acf71 100644
+--- a/pkgs/development/python-modules/shaperglot/default.nix
++++ b/pkgs/development/python-modules/shaperglot/default.nix
+@@ -6,9 +6,10 @@
+   num2words,
    protobuf,
    pytestCheckHook,
-   pythonOlder,
-+  regex,
-   setuptools,
++  pythonOlder,
+   pyyaml,
+-  setuptools,
    setuptools-scm,
-   uharfbuzz,
-@@ -13,14 +14,14 @@
++  setuptools,
+   strictyaml,
+   termcolor,
+   ufo2ft,
+@@ -18,17 +19,29 @@
  
  buildPythonPackage rec {
-   pname = "gflanguages";
--  version = "0.6.2";
-+  version = "0.6.5";
-   pyproject = true;
+   pname = "shaperglot";
+-  version = "0.5.0";
++  version = "0.6.4";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-v93mXDwHT/8Tau78ApLUR+dQCpL9jmRQp0BT5y/sfq4=";
-+    hash = "sha256-wMhRVWdjKiEfzswnAWqKfzHrpJj0U4q8tzDBGshNryo=";
+-  # PyPI source tarballs omit tests, fetch from Github instead
+   src = fetchFromGitHub {
+     owner = "googlefonts";
+     repo = "shaperglot";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-jmYB1tsMMpFs0X/FW3z9el2nFr8De2jR1dO658w7U4Q=";
++    hash = "sha256-O6z7TJpC54QkqX5/G1HKSvaDYty7B9BnCQ4FpsLsEMs=";
    };
  
-   # Relax the dependency on protobuf 3. Other packages in the Google Fonts
-@@ -36,7 +37,10 @@ buildPythonPackage rec {
-     setuptools-scm
-   ];
- 
--  dependencies = [ protobuf ];
-+  dependencies = [
-+    protobuf
-+    regex
+-  pyproject = true;
++  env.PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools>=75.0.0" "setuptools"
++  '';
++
++  build-system = [
++    setuptools
++    setuptools-scm
 +  ];
  
-   nativeCheckInputs = [
-     pytestCheckHook
-@@ -44,6 +48,14 @@ buildPythonPackage rec {
+   dependencies = [
+     gflanguages
+@@ -41,19 +54,17 @@ buildPythonPackage rec {
+     vharfbuzz
      youseedee
    ];
+-  build-system = [
+-    setuptools
+-    setuptools-scm
+-  ];
  
-+  pythonImportsCheck = [ "gflanguages" ];
-+
-+  disabledTests = [
-+    # AssertionError
-+    "test_exemplars_are_in_script"
-+    "test_sample_texts_are_in_script"
-+  ];
+-  doCheck = true;
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  pythonImportsCheck = [ "shaperglot" ];
 +
    meta = with lib; {
-     description = "Python library for Google Fonts language metadata";
-     homepage = "https://github.com/googlefonts/lang";
+     description = "Tool to test OpenType fonts for language support";
+-    mainProgram = "shaperglot";
+     homepage = "https://github.com/googlefonts/shaperglot";
++    changelog = "https://github.com/googlefonts/shaperglot/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ danc86 ];
++    mainProgram = "shaperglot";
+   };
+ }

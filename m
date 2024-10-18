@@ -1,15 +1,27 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] objfw: init at 1.1.7
-Date: Fri, 18 Oct 2024 22:39:29 +0000
-Message-ID: <348756.c2423332428@nixpkgs.nixlore.dev>
-In-Reply-To: <348756@nixpkgs.nixlore.dev>
-References: <348756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msedgedriver: init at 130.0.2849.1
+Date: Fri, 18 Oct 2024 22:41:41 +0000
+Message-ID: <348821.rc1807073631@nixpkgs.nixlore.dev>
+In-Reply-To: <348821.patch.a97965860486@nixpkgs.nixlore.dev>
+References: <348821@nixpkgs.nixlore.dev> <348821.patch.a97965860486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348756#issuecomment-2423332428
-X-GitHub-Login: steeleduncan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348821#discussion_r1807073631
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NotAShelf Thanks! I've split those changes into two commits and updated now
+> diff --git a/pkgs/by-name/ms/msedgedriver/package.nix b/pkgs/by-name/ms/msedgedriver/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    nspr
+> +    nss
+> +  ];
+> +
+> +  nativeBuildInputs = lib.optionals (!stdenvNoCC.hostPlatform.isDarwin) [ autoPatchelfHook ];
+> +
+> +  installPhase =
+> +    if !stdenvNoCC.hostPlatform.isDarwin then
+
+Please invert this condition to make things simpler

@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] xrootd: 5.6.6 -> 5.7.1
-Date: Fri, 18 Oct 2024 04:16:22 +0000
-Message-ID: <345954.rc1805827363@nixpkgs.nixlore.dev>
+Date: Fri, 18 Oct 2024 08:01:34 +0000
+Message-ID: <345954.rc1806060606@nixpkgs.nixlore.dev>
 In-Reply-To: <345954.rc1789304250@nixpkgs.nixlore.dev>
 References: <345954@nixpkgs.nixlore.dev> <345954.rc1789304250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345954#discussion_r1805827363
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345954#discussion_r1806060606
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,21 @@ Content-Transfer-Encoding: 8bit
 >      # Workaround systemd static build breakage
 >      systemd = if systemd.meta.broken then null else systemd;
 
-Update: I cannot make `pkgsStatic.xrootd` build so far, as `pkgsStatic.scitokens-cpp` fails to build. Let's move on as is and fix it later.
+> It can be moved into `package.nix` by optionally injecting systemd into `buildInputs`.
+
+Currently, I add it systematically to `buildInputs` (as soon as the hostPlatform is linux).
+Do you want me to introduce back a conditional on `systemd.meta.broken` ?
+
+Like so for instance:
+```
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [
+-      systemd
+-      voms
+-    ];
++    ++ lib.optionals stdenv.hostPlatform.isLinux (
++      [
++        voms
++      ]
++      ++ lib.optional (!systemd.meta.broken) systemd
++    );
+```

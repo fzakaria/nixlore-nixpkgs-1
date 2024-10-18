@@ -1,19 +1,15 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/jupyter: set user primary group
-Date: Fri, 18 Oct 2024 10:05:38 +0000
-Message-ID: <349415.r2377639976@nixpkgs.nixlore.dev>
+Date: Fri, 18 Oct 2024 10:05:43 +0000
+Message-ID: <349415.merged.1729245943@nixpkgs.nixlore.dev>
 In-Reply-To: <349415@nixpkgs.nixlore.dev>
 References: <349415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349415#pullrequestreview-2377639976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349415
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Merged into master as dddcb351406f9fd670470cc51bb0d95fc50a5209.

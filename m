@@ -1,24 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dependency-track: 4.11.7 -> 4.12.0
-Date: Fri, 18 Oct 2024 23:54:42 +0000
-Message-ID: <349255.c2423383618@nixpkgs.nixlore.dev>
-In-Reply-To: <349255@nixpkgs.nixlore.dev>
-References: <349255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/virtualisation: additional configuration options
+Date: Fri, 18 Oct 2024 23:56:20 +0000
+Message-ID: <349537.r2379124927@nixpkgs.nixlore.dev>
+In-Reply-To: <349537@nixpkgs.nixlore.dev>
+References: <349537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349255#issuecomment-2423383618
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349537#pullrequestreview-2379124927
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-349255-to-release-24.05 origin/release-24.05
-cd .worktree/backport-349255-to-release-24.05
-git switch --create backport-349255-to-release-24.05
-git cherry-pick -x 2ffd202e4569df67ed19bbaebe3808ae9561a3af
-```
+Nice addition. I haven't reviewed this module before so I would appreciate if someone could take over, but I've had a look.
+It would help me to have tests for this. In particular the hardcoding of `networks` defaults doesn't seem particularly robust to me.

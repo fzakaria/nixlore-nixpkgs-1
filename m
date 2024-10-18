@@ -1,58 +1,47 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.compiler.ghc8107: use build libffi during bootstrapping
-Date: Fri, 18 Oct 2024 16:18:47 +0000
-Message-ID: <349570.patch.7122470c61d6@nixpkgs.nixlore.dev>
-In-Reply-To: <349570@nixpkgs.nixlore.dev>
-References: <349570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wiki-js: 2.5.304 -> 2.5.305, reduce closure size by 50%
+Date: Fri, 18 Oct 2024 16:26:01 +0000
+Message-ID: <349571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349570/commits/7122470c61d6da6473ea33c6d402021cdad2cb6b
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349571
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport a patch (which probably addresses a completely unrelated issue
-with hadrian and system libffi for GHC >= 9.2.3) that stops Cabal from
-handling libffi includes in libraries/ghci. This allows for cc-wrapper
-to freely pick the correct libffi which is important when cross
-compiling GHC as we need to correctly pick between build and host/target
-libffi each time.
+ChangeLog: https://github.com/requarks/wiki/releases/tag/v2.5.305
 
-This fixes the build of pkgsCross.riscv64.haskell.compiler.ghc8107.
+## Things done
 
-Tested
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- haskell.packages.ghc8107.cabal2nix (x86_64-linux, aarch64-linux)
-- pkgsCross.riscv64.haskell.compiler.ghc8107 (x86_64-linux)
-
-Could not test darwin because rcodesign is broken at the moment (?).
 ---
- pkgs/development/compilers/ghc/8.10.7.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
-index 2f031e6fbf4a..03e4facd0198 100644
---- a/pkgs/development/compilers/ghc/8.10.7.nix
-+++ b/pkgs/development/compilers/ghc/8.10.7.nix
-@@ -298,6 +298,20 @@ stdenv.mkDerivation (rec {
-       url = "https://gitlab.haskell.org/ghc/ghc/-/commit/8f7dd5710b80906ea7a3e15b7bb56a883a49fed8.patch";
-       hash = "sha256-C636Nq2U8YOG/av7XQmG3L1rU0bmC9/7m7Hty5pm5+s=";
-     })
-+
-+    # Backport part of <https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7111> to 8.10.7
-+    # The change we are interested in is that Cabal no longer sets include-dirs
-+    # for the GHCi library delegating to the system search path or (in our case)
-+    # cc-wrapper. Without this patch, the target libffi ends up in there (which
-+    # we provide via --with-ffi-includes) which breaks bootstrapping e.g. when
-+    # cross compiling GHC. Without include-dirs, cc-wrapper and splicing will
-+    # correctly pick the suitable libffi out of the build environment.
-+    (fetchpatch {
-+      name = "ghci-no-libffi-include.patch";
-+      url = "https://gitlab.haskell.org/ghc/ghc/-/commit/b2721819f391ab49871271283f32df54810c4387.patch";
-+      sha256 = "1rmv3132xhxbka97v0rx7r6larx5f5nnvs4mgm9q3rmgpjyd1vf9";
-+      includes = [ "libraries/ghci/ghci.cabal.in" ];
-+    })
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # Make Block.h compile with c++ compilers. Remove with the next release
-     (fetchpatch {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349571
+base-commit: 6b6a7fcdff4cd1c1d0e3de468e0f138e7a71c75f

@@ -1,51 +1,49 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.submitit: init at 1.5.2
-Date: Fri, 18 Oct 2024 07:10:17 +0000
-Message-ID: <349472.patch.9e79075ad9f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.monkeytype: init at 23.3.0
+Date: Fri, 18 Oct 2024 07:10:18 +0000
+Message-ID: <349472.patch.cf5c8c3369f0@nixpkgs.nixlore.dev>
 In-Reply-To: <349472@nixpkgs.nixlore.dev>
 References: <349472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349472/commits/9e79075ad9f6533d934b9e4ae834a88f2ff39906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349472/commits/cf5c8c3369f01fd3365a1ec8afecd4cf1ea2a08d
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/submitit/default.nix       | 62 +++++++++++++++++++
+ .../python-modules/monkeytype/default.nix     | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/submitit/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/monkeytype/default.nix
 
-diff --git a/pkgs/development/python-modules/submitit/default.nix b/pkgs/development/python-modules/submitit/default.nix
+diff --git a/pkgs/development/python-modules/monkeytype/default.nix b/pkgs/development/python-modules/monkeytype/default.nix
 new file mode 100644
-index 000000000000..eb39da57d935
+index 000000000000..1f24608c8d17
 --- /dev/null
-+++ b/pkgs/development/python-modules/submitit/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/monkeytype/default.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  cloudpickle,
-+  flit-core,
-+  typing-extensions,
++  libcst,
++  mypy-extensions,
 +  pytestCheckHook,
-+  pytest-asyncio,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "submitit";
-+  version = "1.5.2";
++  pname = "monkeytype";
++  version = "23.3.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "facebookincubator";
-+    repo = "submitit";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-PDQLzqQjoBAZM9FKsoRby26Pbh4nik3SltIHUw/xWcY=";
++    owner = "Instagram";
++    repo = "MonkeyType";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-DQ/3go53+0PQkhZcL2dX8MI/z4Iq7kTYd5EbacMNxT4=";
 +  };
 +
 +  build-system = [
@@ -53,49 +51,47 @@ index 000000000000..eb39da57d935
 +  ];
 +
 +  dependencies = [
-+    cloudpickle
-+    flit-core
-+    typing-extensions
++    libcst
++    mypy-extensions
++  ];
++
++  pythonImportsCheck = [
++    "monkeytype"
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest-asyncio
-+  ];
-+
-+  pythonImportsCheck = [
-+    "submitit"
 +  ];
 +
 +  disabledTests = [
-+    # These tests are broken
-+    "test_snapshot"
-+    "test_snapshot_excludes"
-+    "test_job_use_snapshot_cwd"
-+    "test_job_use_snapshot_modules"
-+    "test_nested_pickling"
-+    "test_setup"
-+    "test_requeuing"
++    # Disable broken tests
++    "test_excludes_site_packages"
++    "test_callee_throws_recovers"
++    "test_nested_callee_throws_recovers"
++    "test_caller_handles_callee_exception"
++    "test_generator_trace"
++    "test_return_none"
++    "test_access_property"
 +  ];
 +
 +  meta = {
-+    changelog = "https://github.com/facebookincubator/submitit/releases/tag/${version}";
-+    description = "Python 3.8+ toolbox for submitting jobs to Slurm";
-+    homepage = "https://github.com/facebookincubator/submitit";
-+    license = lib.licenses.mit;
++    description = "Python library that generates static type annotations by collecting runtime types";
++    homepage = "https://github.com/Instagram/MonkeyType/";
++    changelog = "https://github.com/Instagram/MonkeyType/blob/${src.rev}/CHANGES.rst";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ drupol ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f9459619033f..064264aa5a10 100644
+index 064264aa5a10..65af3652b187 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15144,6 +15144,8 @@ self: super: with self; {
+@@ -8149,6 +8149,8 @@ self: super: with self; {
  
-   subliminal = callPackage ../development/python-modules/subliminal { };
+   monkeyhex = callPackage ../development/python-modules/monkeyhex { };
  
-+  submitit = callPackage ../development/python-modules/submitit { };
++  monkeytype = callPackage ../development/python-modules/monkeytype { };
 +
-   subprocess-tee = callPackage ../development/python-modules/subprocess-tee { };
- 
-   subunit = callPackage ../development/python-modules/subunit {
+   monosat = pkgs.monosat.python {
+     inherit buildPythonPackage;
+     inherit (self) cython pytestCheckHook;

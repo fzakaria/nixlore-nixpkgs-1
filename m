@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.tabula-py: 2.9.3 -> 2.10.0
-Date: Fri, 18 Oct 2024 18:41:14 +0000
-Message-ID: <349317.merged.1729276874@nixpkgs.nixlore.dev>
-In-Reply-To: <349317@nixpkgs.nixlore.dev>
-References: <349317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.wxpython: 4.2.1 -> 4.2.2
+Date: Fri, 18 Oct 2024 18:43:12 +0000
+Message-ID: <349353.r2378763530@nixpkgs.nixlore.dev>
+In-Reply-To: <349353@nixpkgs.nixlore.dev>
+References: <349353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349317
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349353#pullrequestreview-2378763530
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 678a30ffbc81938b2c011476e0196585b1164a01.
+Approved.
+
+kicad-unstable was failing before. Dependents of this package I've tested do seem to work.
+
+Reviewed-by: artemist <artemist@users.noreply.github.com>

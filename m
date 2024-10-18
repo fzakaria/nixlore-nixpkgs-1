@@ -1,15 +1,15 @@
-From: "jceb" <jceb@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sogo: 5.11.0 -> 5.11.1
-Date: Fri, 18 Oct 2024 09:00:16 +0000
-Message-ID: <347289.closed.1729242016@nixpkgs.nixlore.dev>
-In-Reply-To: <347289@nixpkgs.nixlore.dev>
-References: <347289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Rename macos-builder.nix -> nix-builder-vm.nix
+Date: Fri, 18 Oct 2024 09:26:21 +0000
+Message-ID: <347255.merged.1729243581@nixpkgs.nixlore.dev>
+In-Reply-To: <347255@nixpkgs.nixlore.dev>
+References: <347255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347289
-X-GitHub-Login: jceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347255
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 01eb8df5f119e2392efa591b6b023905e993ea7f.

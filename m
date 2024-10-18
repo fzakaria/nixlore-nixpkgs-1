@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qhexedit2: init at 0.8.9
-Date: Fri, 18 Oct 2024 15:40:37 +0000
-Message-ID: <343340.c2422755433@nixpkgs.nixlore.dev>
-In-Reply-To: <343340@nixpkgs.nixlore.dev>
-References: <343340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] protonvpn-gui: 4.4.4 -> 4.6.0
+Date: Fri, 18 Oct 2024 19:27:03 +0000
+Message-ID: <343204.c2423103725@nixpkgs.nixlore.dev>
+In-Reply-To: <343204@nixpkgs.nixlore.dev>
+References: <343204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343340#issuecomment-2422755433
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343204#issuecomment-2423103725
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I rebased it on the latest master branch and it still works on my machine. I don't know exactly why this is happening on your machine: `platform-linux: wireguard: set-device, message #0 was rejected: Address already in use`
+I don't know exactly what to do at the present time regarding this PR. We can also wait until someone else who has ProtonVPN tests it and see if it works as expected, or wait until a new version and see if this is fixed by something in upstream.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2047
+That being said, I don't feel comfortable pushing this into master until we have a clear confirmation that the package works as expected for everybody (and hopefully root-cause the previously mentioned issue).

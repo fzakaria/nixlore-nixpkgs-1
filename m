@@ -1,15 +1,15 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: tensorflow-rocm
-Date: Tue, 15 Oct 2024 21:45:22 +0000
-Message-ID: <311739.c2415221898@nixpkgs.nixlore.dev>
-In-Reply-To: <311739@nixpkgs.nixlore.dev>
-References: <311739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kresd: add link to upstream doc
+Date: Fri, 18 Oct 2024 08:29:39 +0000
+Message-ID: <311915.merged.1729240179@nixpkgs.nixlore.dev>
+In-Reply-To: <311915@nixpkgs.nixlore.dev>
+References: <311915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311739#issuecomment-2415221898
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311915
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ROCm/tensorflow-upstream/issues/2719
+Merged into master as a8f84a9dffb7805a2668004e1a3e427bdbc48413.

@@ -1,40 +1,54 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pyreqwest-impersonate
-Date: Fri, 18 Oct 2024 00:44:42 +0000
-Message-ID: <349432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium,chromedriver: 129.0.6668.100 -> 130.0.6723.58
+Date: Fri, 18 Oct 2024 00:46:51 +0000
+Message-ID: <349427.c2420991714@nixpkgs.nixlore.dev>
+In-Reply-To: <349427@nixpkgs.nixlore.dev>
+References: <349427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349432
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349427#issuecomment-2420991714
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Build log
+Result of `nixpkgs-review pr 349427` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://hydra.nixos.org/build/274261734
+  1 package failed to build:
 
-Looks like missing a NEEDED of libstdc++?
+- gotenberg
 
-### Notify maintainers
+  32 packages built:
 
-@drupol 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/349432
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- flaresolverr
+- grafana-kiosk
+- mermaid-cli
+- mermaid-filter
+- percollate
+- playwright-test
+- puppeteer-cli
+- python311Packages.great-tables
+- python311Packages.great-tables.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- python311Packages.shiny
+- python311Packages.shiny.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback

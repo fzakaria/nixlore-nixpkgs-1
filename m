@@ -1,47 +1,46 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/paperless: fix shellcheck findings with enableStrictShellChecks enabled
-Date: Fri, 18 Oct 2024 15:28:36 +0000
-Message-ID: <349559.patch.c4a7c0fae545@nixpkgs.nixlore.dev>
-In-Reply-To: <349559@nixpkgs.nixlore.dev>
-References: <349559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zfs: fix shellcheck findings with enableStrictShellChecks enabled
+Date: Fri, 18 Oct 2024 15:30:51 +0000
+Message-ID: <349560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349559/commits/c4a7c0fae5457e7cb348c44b108203aa2af3c164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349560
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/paperless.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index 73f09d804f29..988d54d65695 100644
---- a/nixos/modules/services/misc/paperless.nix
-+++ b/nixos/modules/services/misc/paperless.nix
-@@ -290,11 +290,12 @@ in
-       ''
-       + optionalString (cfg.passwordFile != null) ''
-         export PAPERLESS_ADMIN_USER="''${PAPERLESS_ADMIN_USER:-admin}"
--        export PAPERLESS_ADMIN_PASSWORD=$(cat $CREDENTIALS_DIRECTORY/PAPERLESS_ADMIN_PASSWORD)
-+        PAPERLESS_ADMIN_PASSWORD=$(cat "$CREDENTIALS_DIRECTORY/PAPERLESS_ADMIN_PASSWORD")
-+        export PAPERLESS_ADMIN_PASSWORD
-         superuserState="$PAPERLESS_ADMIN_USER:$PAPERLESS_ADMIN_PASSWORD"
-         superuserStateFile="${cfg.dataDir}/superuser-state"
- 
--        if [[ $(cat "$superuserStateFile" 2>/dev/null) != $superuserState ]]; then
-+        if [[ $(cat "$superuserStateFile" 2>/dev/null) != "$superuserState" ]]; then
-           ${cfg.package}/bin/paperless-ngx manage_superuser
-           echo "$superuserState" > "$superuserStateFile"
-         fi
-@@ -353,7 +354,8 @@ in
-             tr -dc A-Za-z0-9 < /dev/urandom | head -c64 | ${pkgs.moreutils}/bin/sponge '${secretKeyFile}'
-           )
-         fi
--        export PAPERLESS_SECRET_KEY=$(cat '${secretKeyFile}')
-+        PAPERLESS_SECRET_KEY="$(cat '${secretKeyFile}')"
-+        export PAPERLESS_SECRET_KEY
-         if [[ ! $PAPERLESS_SECRET_KEY ]]; then
-           echo "PAPERLESS_SECRET_KEY is empty, refusing to start."
-           exit 1
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349560
+base-commit: f7db4165e1e8b299692cfa77338a65b2c8413b85

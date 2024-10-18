@@ -1,15 +1,19 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.84.1 -> 2.89.1
-Date: Fri, 18 Oct 2024 14:59:00 +0000
-Message-ID: <349520.merged.1729263540@nixpkgs.nixlore.dev>
-In-Reply-To: <349520@nixpkgs.nixlore.dev>
-References: <349520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system76-power: 1.1.23 -> 1.2.1
+Date: Fri, 18 Oct 2024 15:02:54 +0000
+Message-ID: <349351.r2378375155@nixpkgs.nixlore.dev>
+In-Reply-To: <349351@nixpkgs.nixlore.dev>
+References: <349351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349520
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349351#pullrequestreview-2378375155
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d140764658b42f2162e3abda713bdb6a269f89ce.
+Approved.
+
+This fixes a build issue for system76-power as well.
+
+Reviewed-by: ahoneybun <ahoneybun@users.noreply.github.com>

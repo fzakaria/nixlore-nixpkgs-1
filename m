@@ -1,47 +1,119 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.primp: init at 0.6.4
-Date: Fri, 18 Oct 2024 19:33:56 +0000
-Message-ID: <349614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.primp: init at 0.6.4
+Date: Fri, 18 Oct 2024 19:33:57 +0000
+Message-ID: <349614.patch.3243b04f1138@nixpkgs.nixlore.dev>
+In-Reply-To: <349614@nixpkgs.nixlore.dev>
+References: <349614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349614/commits/3243b04f1138ee08d2d64dbe15fe09740fe54399
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should fix: https://github.com/NixOS/nixpkgs/issues/349432
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/primp/default.nix          | 78 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/development/python-modules/primp/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349614
-base-commit: a05b8fcd6922ae147163a1e5aa2d849721f10099
+diff --git a/pkgs/development/python-modules/primp/default.nix b/pkgs/development/python-modules/primp/default.nix
+new file mode 100644
+index 000000000000..97db576116cd
+--- /dev/null
++++ b/pkgs/development/python-modules/primp/default.nix
+@@ -0,0 +1,78 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++  rustPlatform,
++  pytest,
++  runCommand,
++  boringssl,
++  libiconv,
++  SystemConfiguration,
++  patchelf,
++  gcc-unwrapped,
++  python,
++}:
++
++let
++  # boring-sys expects the static libraries in build/ instead of lib/
++  boringssl-wrapper = runCommand "boringssl-wrapper" { } ''
++    mkdir $out
++    cd $out
++    ln -s ${boringssl.out}/lib build
++    ln -s ${boringssl.dev}/include include
++  '';
++in
++buildPythonPackage rec {
++  pname = "primp";
++  version = "0.6.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "deedy5";
++    repo = "primp";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-wCD99eEU4RW8kUJY72cXhJh5124PVd6kJt+HZjm/hFI=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-iY6TSc7GU6OWVUpW6qpwH4g9/eGKhP/YZ5PQoO8NmVc=";
++  };
++
++  nativeBuildInputs = [
++    rustPlatform.bindgenHook
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  # TODO: Can we improve this?
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
++    ${lib.getExe patchelf} --add-rpath ${lib.getLib gcc-unwrapped.lib} --add-needed libstdc++.so.6 $out/${python.sitePackages}/primp/primp.abi3.so
++  '';
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    libiconv
++    SystemConfiguration
++  ];
++
++  env.BORING_BSSL_PATH = boringssl-wrapper;
++
++  optional-dependencies = {
++    dev = [ pytest ];
++  };
++
++  # Test use network
++  doCheck = false;
++
++  pythonImportsCheck = [ "primp" ];
++
++  meta = {
++    changelog = "https://github.com/deedy5/primp/releases/tag/${version}";
++    description = "PRIMP (Python Requests IMPersonate). The fastest python HTTP client that can impersonate web browsers.";
++    homepage = "https://github.com/deedy5/primp";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ drupol ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5aeb2982c082..c6fa8983009d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10154,6 +10154,10 @@ self: super: with self; {
+ 
+   ppk2-api = callPackage ../development/python-modules/ppk2-api { };
+ 
++  primp = callPackage ../development/python-modules/primp {
++    inherit (pkgs.darwin.apple_sdk.frameworks) SystemConfiguration;
++  };
++
+   print-color = callPackage ../development/python-modules/print-color { };
+ 
+   private-gpt = callPackage ../development/python-modules/private-gpt { };

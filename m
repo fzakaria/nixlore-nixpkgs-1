@@ -1,12 +1,12 @@
 From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] msedgedriver: init at 130.0.2849.1
-Date: Fri, 18 Oct 2024 20:04:28 +0000
-Message-ID: <348821.rc1806967871@nixpkgs.nixlore.dev>
+Date: Fri, 18 Oct 2024 20:06:22 +0000
+Message-ID: <348821.rc1806969340@nixpkgs.nixlore.dev>
 In-Reply-To: <348821.rc1806942458@nixpkgs.nixlore.dev>
 References: <348821@nixpkgs.nixlore.dev> <348821.rc1806942458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348821#discussion_r1806967871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348821#discussion_r1806969340
 X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [
 > +    stdenv.cc.cc.lib
 
-lets see if it works without it
+it is still starting without it and seems to have all dependencies, ill remove it

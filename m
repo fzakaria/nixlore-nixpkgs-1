@@ -1,15 +1,31 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ida-free: remove icon due to hash mismatch
-Date: Fri, 18 Oct 2024 08:39:59 +0000
-Message-ID: <348232.closed.1729240799@nixpkgs.nixlore.dev>
-In-Reply-To: <348232@nixpkgs.nixlore.dev>
-References: <348232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-abbr: adding completions + removing redudant bin directory
+Date: Fri, 18 Oct 2024 10:16:54 +0000
+Message-ID: <348162.rc1806257744@nixpkgs.nixlore.dev>
+In-Reply-To: <348162.patch.d90af1448cfa@nixpkgs.nixlore.dev>
+References: <348162@nixpkgs.nixlore.dev> <348162.patch.d90af1448cfa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348232
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348162#discussion_r1806257744
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/shells/zsh/zsh-abbr/default.nix b/pkgs/shells/zsh/zsh-abbr/default.nix
+> @@ -17,9 +17,11 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    installPhase = ''
+> -    install -D zsh-abbr.zsh $out/share/zsh/${pname}/abbr.plugin.zsh
+> -    # Needed so that `man` can find the manpage, since it looks via PATH
+> -    mkdir -p $out/bin
+> +    install -D zsh-abbr.plugin.zsh $out/share/zsh/${pname}/zsh-abbr.plugin.zsh
+> +    install -D zsh-abbr.zsh        $out/share/zsh/${pname}/zsh-abbr.zsh
+> +    install -D completions/_abbr   $out/share/zsh/${pname}/completions/_abbr
+
+Nit: (Untested.) 
+
+```suggestion
+    install zsh-abbr.plugin.zsh zsh-abbr.zsh completions/_abbr -Dt $out/share/zsh/${pname}/
+```

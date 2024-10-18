@@ -1,22 +1,17 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.pyqt6 (calibre dependency)
-Date: Fri, 18 Oct 2024 19:09:10 +0000
-Message-ID: <348845.c2423078988@nixpkgs.nixlore.dev>
-In-Reply-To: <348845@nixpkgs.nixlore.dev>
-References: <348845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: Fix broken `-I` option
+Date: Fri, 18 Oct 2024 19:20:34 +0000
+Message-ID: <348886.c2423094678@nixpkgs.nixlore.dev>
+In-Reply-To: <348886@nixpkgs.nixlore.dev>
+References: <348886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348845#issuecomment-2423078988
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348886#issuecomment-2423094678
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Regarding ^: That will not properly work as qt is impure and loading two qt versions usually results in crashes and weird behavior.
+@andersk I *strongly* recommend against using nixpkgs master in the general case.
 
-Ah, right, thank you, @SuperSandro2000. Qt is impure. For some reason it currently seems to work for me, almost unusual.
-
-> closing because this got fixed in the linked PR on master
-
-Then let's wait until it is in unstable. 🤞🏻🤞🏻
-https://nixpk.gs/pr-tracker.html?pr=348697
+@danwdart As with any bad nixos upgrade, you can rollback your system. `nixos-rebuild --rollback switch`

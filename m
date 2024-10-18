@@ -1,72 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.gin-config: refactor
-Date: Fri, 18 Oct 2024 19:08:01 +0000
-Message-ID: <349602.patch.a0c1b891e236@nixpkgs.nixlore.dev>
-In-Reply-To: <349602@nixpkgs.nixlore.dev>
-References: <349602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.dragonfly: refactor
+Date: Fri, 18 Oct 2024 19:08:08 +0000
+Message-ID: <349603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349602/commits/a0c1b891e236e1eba16251fc0f62cd8db97010a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349603
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add optional-dependencies
----
- .../python-modules/gin-config/default.nix     | 26 ++++++++++++-------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/gin-config/default.nix b/pkgs/development/python-modules/gin-config/default.nix
-index a64a1683d373..4259da579642 100644
---- a/pkgs/development/python-modules/gin-config/default.nix
-+++ b/pkgs/development/python-modules/gin-config/default.nix
-@@ -2,31 +2,39 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  six,
--  enum34,
-+  pythonOlder,
-+  setuptools,
-+  tensorflow,
-+  torch,
- }:
- 
- buildPythonPackage rec {
-   pname = "gin-config";
-   version = "0.5.0";
--  format = "setuptools";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0c6ea5026ded927c8c93c990b01c695257c1df446e45e549a158cfbc79e19ed6";
-+    hash = "sha256-DG6lAm3tknyMk8mQsBxpUlfB30RuReVJoVjPvHnhntY=";
-   };
- 
--  propagatedBuildInputs = [
--    six
--    enum34
--  ];
-+  build-system = [ setuptools ];
-+
-+  optional-dependencies = {
-+    tensorflow = [ tensorflow ];
-+    torch = [ torch ];
-+  };
- 
-   # PyPI archive does not ship with tests
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "gin" ];
-+
-   meta = with lib; {
--    homepage = "https://github.com/google/gin-config";
-     description = "Gin provides a lightweight configuration framework for Python, based on dependency injection";
-+    homepage = "https://github.com/google/gin-config";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ jethro ];
-   };
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349603
+base-commit: c11ff943a2fda11c69f304d544d34646b45823cc

@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-search-cli: unstable-2023-09-12 -> v0.2.0+commit.7d6b4c5
-Date: Fri, 18 Oct 2024 02:36:17 +0000
-Message-ID: <347778.c2421152348@nixpkgs.nixlore.dev>
-In-Reply-To: <347778@nixpkgs.nixlore.dev>
-References: <347778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sip: 6.8.3 -> 6.8.6
+Date: Fri, 18 Oct 2024 02:38:45 +0000
+Message-ID: <347606.merged.1729219125@nixpkgs.nixlore.dev>
+In-Reply-To: <347606@nixpkgs.nixlore.dev>
+References: <347606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347778#issuecomment-2421152348
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347606
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries. I actually [missed](https://github.com/NixOS/nixpkgs/pull/344603) an earlier PR which is now merged. Thank you!
+Merged into staging as 0b155c10e0daa5b9b2aa8e4dd1fc21c6809f8648.

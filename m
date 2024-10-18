@@ -1,22 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-wallpapers: init at 0-unstable-2024-09-27
-Date: Thu, 17 Oct 2024 22:24:47 +0000
-Message-ID: <348146.rc1805519335@nixpkgs.nixlore.dev>
-In-Reply-To: <348146@nixpkgs.nixlore.dev>
-References: <348146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: 3.2.1 -> 3.3.1
+Date: Fri, 18 Oct 2024 03:51:51 +0000
+Message-ID: <348179.merged.1729223511@nixpkgs.nixlore.dev>
+In-Reply-To: <348179@nixpkgs.nixlore.dev>
+References: <348179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348146#discussion_r1805519335
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348179
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
-> @@ -147,6 +147,7 @@ in
->          "/etc/gtk-3.0"
->          "/lib" # FIXME: remove and update debug-info.nix
->          "/sbin"
-> +        "/share/backgrounds"
-
-This list should be reduced and not be increased, and items in it should be defined in the modules that make uses of them.
+Merged into master as 1b2191acb7ba6c385b306fdd11a321e53a603fd3.

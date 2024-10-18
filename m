@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osc-cli: unpin defusedxml
-Date: Fri, 18 Oct 2024 02:23:06 +0000
-Message-ID: <347327.merged.1729218186@nixpkgs.nixlore.dev>
-In-Reply-To: <347327@nixpkgs.nixlore.dev>
-References: <347327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Fri, 18 Oct 2024 03:00:17 +0000
+Message-ID: <347222.r2376854751@nixpkgs.nixlore.dev>
+In-Reply-To: <347222@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347327
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#pullrequestreview-2376854751
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ff7ec39efacfa3f3986500767aba7ec1676dc56.
+Approved.
+
+Reviewed-by: Titaniumtown <Titaniumtown@users.noreply.github.com>

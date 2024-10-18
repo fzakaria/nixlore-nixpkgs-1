@@ -1,48 +1,74 @@
-From: "magistau" <magistau@users.noreply.github.com>
+From: "Alice Carroll" <git@alice-carroll.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains-mono: build from source
-Date: Fri, 18 Oct 2024 19:31:32 +0000
-Message-ID: <349612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains-mono: build from source
+Date: Fri, 18 Oct 2024 19:31:33 +0000
+Message-ID: <349612.patch.e6963216a65a@nixpkgs.nixlore.dev>
+In-Reply-To: <349612@nixpkgs.nixlore.dev>
+References: <349612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349612/commits/e6963216a65a2cc81f883ba68d3c75cccbfed7fa
 X-GitHub-Login: magistau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build JetBrains Mono from source according to [README](https://github.com/JetBrains/JetBrainsMono?tab=readme-ov-file#building-from-source-files). This allows patching font sources for example.
-~~Currently broken on darwin, hence drafted.~~ Builds successfully on darwin now.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/je/jetbrains-mono/package.nix | 34 ++++++++++++++--------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349612
-base-commit: ce4f3d5aa4102674192bfd1717a0a3a36d02b889
+diff --git a/pkgs/by-name/je/jetbrains-mono/package.nix b/pkgs/by-name/je/jetbrains-mono/package.nix
+index 7cd572f94316..f41034881872 100644
+--- a/pkgs/by-name/je/jetbrains-mono/package.nix
++++ b/pkgs/by-name/je/jetbrains-mono/package.nix
+@@ -1,29 +1,39 @@
+ {
+   lib,
+   stdenvNoCC,
+-  fetchzip,
++  fetchFromGitHub,
++  python3Packages,
+ }:
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "jetbrains-mono";
+   version = "2.304";
+ 
+-  src = fetchzip {
+-    url = "https://github.com/JetBrains/JetBrainsMono/releases/download/v${version}/JetBrainsMono-${version}.zip";
+-    sha256 = "sha256-rv5A3F1zdcUJkmw09st1YxmEIkIoYJaMYGyZjic8jfc=";
+-    stripRoot = false;
++  src = fetchFromGitHub {
++    owner = "jetbrains";
++    repo = "jetbrainsmono";
++    rev = "v${version}";
++    hash = "sha256-SW9d5yVud2BWUJpDOlqYn1E1cqicIHdSZjbXjqOAQGw=";
+   };
+ 
+-  dontPatch = true;
+-  dontConfigure = true;
+-  dontBuild = true;
+-  doCheck = false;
+-  dontFixup = true;
++  env."PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION" = "python";
++
++  nativeBuildInputs = [
++    python3Packages.gftools
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++    gftools builder sources/config.yaml
++    runHook postBuild
++  '';
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -Dm644 -t $out/share/fonts/truetype/ fonts/ttf/*.ttf
+-    install -Dm644 -t $out/share/fonts/truetype/ fonts/variable/*.ttf
++    install -Dm644 -t "$out/share/fonts/opentype/" fonts/otf/*.otf
++    install -Dm644 -t "$out/share/fonts/truetype/" fonts/ttf/*.ttf
++    install -Dm644 -t "$out/share/fonts/truetype/" fonts/variable/*.ttf
++    install -Dm644 -t "$out/share/fonts/WOFF2/" fonts/webfonts/*.woff2
+     runHook postInstall
+   '';
+ 

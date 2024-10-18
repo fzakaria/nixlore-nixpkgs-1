@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.20.2 -> 0.20.4
-Date: Fri, 18 Oct 2024 14:30:31 +0000
-Message-ID: <349543.r2378296946@nixpkgs.nixlore.dev>
-In-Reply-To: <349543@nixpkgs.nixlore.dev>
-References: <349543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-analyzer: use current LLVM version
+Date: Fri, 18 Oct 2024 14:40:07 +0000
+Message-ID: <349410.c2422636464@nixpkgs.nixlore.dev>
+In-Reply-To: <349410@nixpkgs.nixlore.dev>
+References: <349410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349543#pullrequestreview-2378296946
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349410#issuecomment-2422636464
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Thanks for the context. I agree on the correct direction forward and that it seems fine to merge this until that is achieved.

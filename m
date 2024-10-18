@@ -1,45 +1,158 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] python312Packages.afdko: refactor
-Date: Fri, 18 Oct 2024 19:20:40 +0000
-Message-ID: <349610@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] python312Packages.afdko: refactor
+Date: Fri, 18 Oct 2024 19:20:41 +0000
+Message-ID: <349610.patch.6df0f3133b86@nixpkgs.nixlore.dev>
+In-Reply-To: <349610@nixpkgs.nixlore.dev>
+References: <349610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349610/commits/6df0f3133b861db990b45fc52c26ceb11614e187
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/afdko/default.nix          | 85 +++++++++----------
+ 1 file changed, 40 insertions(+), 45 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349610
-base-commit: 6b6a7fcdff4cd1c1d0e3de468e0f138e7a71c75f
+diff --git a/pkgs/development/python-modules/afdko/default.nix b/pkgs/development/python-modules/afdko/default.nix
+index 5ca70cdd1498..3181ecda7639 100644
+--- a/pkgs/development/python-modules/afdko/default.nix
++++ b/pkgs/development/python-modules/afdko/default.nix
+@@ -1,52 +1,47 @@
+ {
+   lib,
+   stdenv,
++  # Enables some expensive tests, useful for verifying an update
++  afdko,
++  antlr4_9,
++  booleanoperations,
+   buildPythonPackage,
+-  fetchFromGitHub,
+-  pythonOlder,
+-  fonttools,
++  cmake,
+   defcon,
+-  lxml,
+-  fs,
+-  unicodedata2,
+-  zopfli,
+-  brotlipy,
+-  fontpens,
+-  brotli,
++  fetchFromGitHub,
+   fontmath,
++  fontpens,
++  fonttools,
++  libxml2,
+   mutatormath,
+-  booleanoperations,
+-  ufoprocessor,
+-  ufonormalizer,
+-  tqdm,
+-  setuptools-scm,
+-  scikit-build,
+-  cmake,
+   ninja,
+-  antlr4_9,
+-  libxml2,
+   pytestCheckHook,
+-  # Enables some expensive tests, useful for verifying an update
++  pythonOlder,
+   runAllTests ? false,
+-  afdko,
++  scikit-build,
++  setuptools-scm,
++  tqdm,
++  ufonormalizer,
++  ufoprocessor,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "afdko";
+   version = "4.0.1";
+-  format = "pyproject";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "adobe-type-tools";
+-    repo = pname;
++    repo = "afdko";
+     rev = "refs/tags/${version}";
+     hash = "sha256-I5GKPkbyQX8QNSZgNB3wPKdWwpx8Xkklesu1M7nhgp8=";
+   };
+ 
++  build-system = [ setuptools-scm ];
++
+   nativeBuildInputs = [
+-    setuptools-scm
+     scikit-build
+     cmake
+     ninja
+@@ -78,23 +73,23 @@ buildPythonPackage rec {
+   # setup.py will always (re-)execute cmake in buildPhase
+   dontConfigure = true;
+ 
+-  propagatedBuildInputs = [
+-    booleanoperations
+-    fonttools
+-    lxml # fonttools[lxml], defcon[lxml] extra
+-    fs # fonttools[ufo] extra
+-    unicodedata2 # fonttools[unicode] extra
+-    brotlipy # fonttools[woff] extra
+-    zopfli # fonttools[woff] extra
+-    fontpens
+-    brotli
+-    defcon
+-    fontmath
+-    mutatormath
+-    ufoprocessor
+-    ufonormalizer
+-    tqdm
+-  ];
++  dependencies =
++    [
++      booleanoperations
++      defcon
++      fontmath
++      fontpens
++      fonttools
++      mutatormath
++      tqdm
++      ufonormalizer
++      ufoprocessor
++    ]
++    ++ defcon.optional-dependencies.lxml
++    ++ fonttools.optional-dependencies.lxml
++    ++ fonttools.optional-dependencies.ufo
++    ++ fonttools.optional-dependencies.unicode
++    ++ fonttools.optional-dependencies.woff;
+ 
+   # Use system libxml2
+   FORCE_SYSTEM_LIBXML2 = true;
+@@ -116,7 +111,7 @@ buildPythonPackage rec {
+       "test_waterfallplot"
+     ]
+     ++ lib.optionals (stdenv.cc.isGNU) [
+-      # broke in the gcc 13 → 14 update
++      # broke in the gcc 13 -> 14 update
+       "test_dump"
+       "test_input_formats"
+       "test_other_input_formats"
+@@ -146,10 +141,10 @@ buildPythonPackage rec {
+   };
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/adobe-type-tools/afdko/blob/${version}/NEWS.md";
+     description = "Adobe Font Development Kit for OpenType";
++    changelog = "https://github.com/adobe-type-tools/afdko/blob/${version}/NEWS.md";
+     homepage = "https://adobe-type-tools.github.io/afdko";
+     license = licenses.asl20;
+-    maintainers = [ maintainers.sternenseemann ];
++    maintainers = with maintainers; [ sternenseemann ];
+   };
+ }

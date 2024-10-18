@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Balssh" <Balssh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] mihomo-party: 1.4.5 -> 1.5.6
-Date: Fri, 18 Oct 2024 15:54:48 +0000
-Message-ID: <348111.c2422781294@nixpkgs.nixlore.dev>
-In-Reply-To: <348111@nixpkgs.nixlore.dev>
-References: <348111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.blink-cmp: init at 0.3.1
+Date: Fri, 18 Oct 2024 16:30:34 +0000
+Message-ID: <348105.rc1806757299@nixpkgs.nixlore.dev>
+In-Reply-To: <348105.rc1806059128@nixpkgs.nixlore.dev>
+References: <348105@nixpkgs.nixlore.dev> <348105.rc1806059128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348111#issuecomment-2422781294
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348105#discussion_r1806757299
+X-GitHub-Login: Balssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4708
+Done.

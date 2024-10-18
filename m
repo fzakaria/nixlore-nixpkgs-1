@@ -1,42 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.numpy-stl: 3.1.1 -> 3.1.2
-Date: Fri, 18 Oct 2024 19:07:15 +0000
-Message-ID: <349599.patch.d1fb047a9c42@nixpkgs.nixlore.dev>
-In-Reply-To: <349599@nixpkgs.nixlore.dev>
-References: <349599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [24.05] firefox-bin: fix `webgpu` support
+Date: Fri, 18 Oct 2024 19:07:51 +0000
+Message-ID: <349600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349599/commits/d1fb047a9c420202d001ac98522d2f246f74c01f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349600
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/wolph/numpy-stl/releases/tag/v3.1.2
----
- pkgs/development/python-modules/numpy-stl/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Did not test firefox-bin, only tested the firefox from flake-firefox-nightly but I'm assuming both have the same issue.
 
-diff --git a/pkgs/development/python-modules/numpy-stl/default.nix b/pkgs/development/python-modules/numpy-stl/default.nix
-index ef46c1724e03..bf7bac7f9950 100644
---- a/pkgs/development/python-modules/numpy-stl/default.nix
-+++ b/pkgs/development/python-modules/numpy-stl/default.nix
-@@ -12,14 +12,15 @@
- 
- buildPythonPackage rec {
-   pname = "numpy-stl";
--  version = "3.1.1";
-+  version = "3.1.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-947qYsgJOL9T6pFPpbbJL0SPDqtWCeDlpzfd4DlAQzQ=";
-+    pname = "numpy_stl";
-+    inherit version;
-+    hash = "sha256-crRpUN+jZC3xx7hzz6eKVIUzckuQdHjFZ9tC/fV+49I=";
-   };
- 
-   build-system = [ setuptools ];
+https://www.github.com/nix-community/flake-firefox-nightly/issues/36 (cherry picked from commit d41ca97ddc1e3e47c12e9fa25b06d0cf67095635)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349600
+base-commit: b9562c824b11473587286eb499680129c2d0d4f1

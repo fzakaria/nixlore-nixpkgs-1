@@ -1,15 +1,28 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-analyzer: use current LLVM version
-Date: Fri, 18 Oct 2024 14:21:23 +0000
-Message-ID: <349410.c2422595232@nixpkgs.nixlore.dev>
-In-Reply-To: <349410@nixpkgs.nixlore.dev>
-References: <349410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-mail: disable broken tests
+Date: Fri, 18 Oct 2024 14:22:09 +0000
+Message-ID: <349408.c2422596805@nixpkgs.nixlore.dev>
+In-Reply-To: <349408@nixpkgs.nixlore.dev>
+References: <349408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349410#issuecomment-2422595232
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349408#issuecomment-2422596805
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-However this might cause a mass-rebuild, so maybe we want to merge this pull request before.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+## `nixpkgs-review` result
+
+:white_check_mark: 8 packages built:
+
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- python311Packages.flask-mail
+- python311Packages.flask-mail.dist
+- python312Packages.flask-mail
+- python312Packages.flask-mail.dist

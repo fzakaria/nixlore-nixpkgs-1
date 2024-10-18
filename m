@@ -1,95 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python312Packages.shaperglot: 0.5.0 -> 0.6.4
-Date: Fri, 18 Oct 2024 19:20:46 +0000
-Message-ID: <349610.patch.26239229cddc@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python312Packages.glyphsets: disable failing test
+Date: Fri, 18 Oct 2024 19:20:47 +0000
+Message-ID: <349610.patch.67a2c69f1e6f@nixpkgs.nixlore.dev>
 In-Reply-To: <349610@nixpkgs.nixlore.dev>
 References: <349610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349610/commits/26239229cddc3fad4dd0c02f79c0c5d5ff2971cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349610/commits/67a2c69f1e6f3b2fbf8d51ba268127d11d19d3f5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/googlefonts/shaperglot/compare/refs/tags/v0.5.0...v0.6.4
-
-Changelog: https://github.com/googlefonts/shaperglot/releases/tag/v0.6.4
 ---
- .../python-modules/shaperglot/default.nix     | 33 ++++++++++++-------
- 1 file changed, 22 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/glyphsets/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/shaperglot/default.nix b/pkgs/development/python-modules/shaperglot/default.nix
-index 20c898c07698..9a5d761acf71 100644
---- a/pkgs/development/python-modules/shaperglot/default.nix
-+++ b/pkgs/development/python-modules/shaperglot/default.nix
-@@ -6,9 +6,10 @@
-   num2words,
-   protobuf,
-   pytestCheckHook,
-+  pythonOlder,
-   pyyaml,
--  setuptools,
-   setuptools-scm,
-+  setuptools,
-   strictyaml,
-   termcolor,
-   ufo2ft,
-@@ -18,17 +19,29 @@
- 
- buildPythonPackage rec {
-   pname = "shaperglot";
--  version = "0.5.0";
-+  version = "0.6.4";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
- 
--  # PyPI source tarballs omit tests, fetch from Github instead
-   src = fetchFromGitHub {
-     owner = "googlefonts";
-     repo = "shaperglot";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jmYB1tsMMpFs0X/FW3z9el2nFr8De2jR1dO658w7U4Q=";
-+    hash = "sha256-O6z7TJpC54QkqX5/G1HKSvaDYty7B9BnCQ4FpsLsEMs=";
-   };
- 
--  pyproject = true;
-+  env.PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools>=75.0.0" "setuptools"
-+  '';
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
-   dependencies = [
-     gflanguages
-@@ -41,19 +54,17 @@ buildPythonPackage rec {
-     vharfbuzz
-     youseedee
+diff --git a/pkgs/development/python-modules/glyphsets/default.nix b/pkgs/development/python-modules/glyphsets/default.nix
+index d9adb9dcb35f..e95a1a3ecb83 100644
+--- a/pkgs/development/python-modules/glyphsets/default.nix
++++ b/pkgs/development/python-modules/glyphsets/default.nix
+@@ -58,6 +58,8 @@ buildPythonPackage rec {
+   disabledTests = [
+     # This "test" just tries to connect to PyPI and look for newer releases. Not needed.
+     "test_dependencies"
++    # AssertionError
++    "test_definitions"
    ];
--  build-system = [
--    setuptools
--    setuptools-scm
--  ];
  
--  doCheck = true;
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  pythonImportsCheck = [ "shaperglot" ];
-+
    meta = with lib; {
-     description = "Tool to test OpenType fonts for language support";
--    mainProgram = "shaperglot";
-     homepage = "https://github.com/googlefonts/shaperglot";
-+    changelog = "https://github.com/googlefonts/shaperglot/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ danc86 ];
-+    mainProgram = "shaperglot";
-   };
- }

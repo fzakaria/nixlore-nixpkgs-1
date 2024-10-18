@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python build failing with error Python.h:44:10: fatal error: crypt.h: No such file or directory aarch64-linux
-Date: Fri, 18 Oct 2024 10:49:50 +0000
-Message-ID: <282807.closed.1729248590@nixpkgs.nixlore.dev>
-In-Reply-To: <282807@nixpkgs.nixlore.dev>
-References: <282807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustPlatform.importCargoLock: allow duplicated packages with git.
+Date: Fri, 18 Oct 2024 19:09:49 +0000
+Message-ID: <282798.c2423079878@nixpkgs.nixlore.dev>
+In-Reply-To: <282798@nixpkgs.nixlore.dev>
+References: <282798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282807
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282798#issuecomment-2423079878
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Is there something we can help with here? Testing or anything

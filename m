@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypi-eeprom: Add flashrom to path
-Date: Fri, 18 Oct 2024 11:51:57 +0000
-Message-ID: <343718.c2422292193@nixpkgs.nixlore.dev>
-In-Reply-To: <343718@nixpkgs.nixlore.dev>
-References: <343718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wooting-udev-rules: add rules for Wooting 80HE
+Date: Fri, 18 Oct 2024 14:01:42 +0000
+Message-ID: <344009.c2422550546@nixpkgs.nixlore.dev>
+In-Reply-To: <344009@nixpkgs.nixlore.dev>
+References: <344009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343718#issuecomment-2422292193
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344009#issuecomment-2422550546
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> we should probably change the package version to the current date
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4706
+Set the `version` to the date of my original commit.

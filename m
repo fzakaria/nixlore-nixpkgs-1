@@ -1,15 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_python311Packages.cupy_12.2.0_=E2=86=92_13.?= =?utf-8?q?0.0?=
-Date: Fri, 18 Oct 2024 10:49:02 +0000
-Message-ID: <282814.closed.1729248542@nixpkgs.nixlore.dev>
-In-Reply-To: <282814@nixpkgs.nixlore.dev>
-References: <282814@nixpkgs.nixlore.dev>
+Subject: Re: Python build failing with error Python.h:44:10: fatal error: crypt.h: No such file or directory aarch64-linux
+Date: Fri, 18 Oct 2024 10:49:50 +0000
+Message-ID: <282807.closed.1729248590@nixpkgs.nixlore.dev>
+In-Reply-To: <282807@nixpkgs.nixlore.dev>
+References: <282807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282807
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

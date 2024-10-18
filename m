@@ -1,49 +1,52 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/test-instrumentation: fix shellcheck findings with enableStrictShellChecks enabled
-Date: Fri, 18 Oct 2024 17:00:16 +0000
-Message-ID: <349579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/test-instrumentation: fix shellcheck findings with enableStrictShellChecks enabled
+Date: Fri, 18 Oct 2024 17:00:17 +0000
+Message-ID: <349579.patch.5c30f8caf44f@nixpkgs.nixlore.dev>
+In-Reply-To: <349579@nixpkgs.nixlore.dev>
+References: <349579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349579/commits/5c30f8caf44ff3ec6ab17977db4ad2e6f087a248
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking issue #349572
-
-I recommend cherry-picking https://github.com/NixOS/nixpkgs/pull/349573 (8e6cc2f3f6b2b8606dc3c521737bfe0677c56014) to run tests with `systemd.enableStrictShellChecks` enabled.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ nixos/modules/testing/test-instrumentation.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349579
-base-commit: ef56e777fedaa4da8c66a150081523c5de1e0171
+diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
+index 050c817e8718..208bf4f85488 100644
+--- a/nixos/modules/testing/test-instrumentation.nix
++++ b/nixos/modules/testing/test-instrumentation.nix
+@@ -19,8 +19,19 @@ let
+         export HOME=/root
+         export DISPLAY=:0.0
+ 
++        # Determine if this script is ran with nounset
++        strict="false"
++        if set -o | grep --quiet --perl-regexp "nounset\s+on"; then
++            strict="true"
++        fi
++
+         if [[ -e /etc/profile ]]; then
++            # TODO: Currently shell profiles are not checked at build time,
++            # so we need to unset stricter options to source them
++            set +o nounset
++            # shellcheck disable=SC1091
+             source /etc/profile
++            [ "$strict" = "true" ] && set -o nounset
+         fi
+ 
+         # Don't use a pager when executing backdoor
+@@ -45,7 +56,7 @@ let
+         # we can also run non-NixOS guests during tests. This, however, is
+         # mostly futureproofing as the test instrumentation is still very
+         # tightly coupled to NixOS.
+-        PS1= exec ${pkgs.coreutils}/bin/env bash --norc /dev/hvc0
++        PS1="" exec ${pkgs.coreutils}/bin/env bash --norc /dev/hvc0
+       '';
+       serviceConfig.KillSignal = "SIGHUP";
+   };

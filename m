@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/team-list: remove asymmetric from jitsi
-Date: Fri, 18 Oct 2024 12:33:49 +0000
-Message-ID: <349515.merged.1729254829@nixpkgs.nixlore.dev>
-In-Reply-To: <349515@nixpkgs.nixlore.dev>
-References: <349515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] river-bsp-layout: init at 2.1.0
+Date: Fri, 18 Oct 2024 12:36:08 +0000
+Message-ID: <349430.rc1806422347@nixpkgs.nixlore.dev>
+In-Reply-To: <349430.patch.fc8ab329cc61@nixpkgs.nixlore.dev>
+References: <349430@nixpkgs.nixlore.dev> <349430.patch.fc8ab329cc61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349515
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349430#discussion_r1806422347
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08b573cd047a557de48df7832d6aabf780869e14.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1708,6 +1708,12 @@
+>      githubId = 718812;
+>      name = "Antoine R. Dumont";
+>    };
+> +  areif-dev = {
+> +    email = "aj@ajreifsnyder.com";
+> +    github = "areif-dev";
+> +    githubID = 53097078;
+
+```suggestion
+    githubId = 53097078;
+```

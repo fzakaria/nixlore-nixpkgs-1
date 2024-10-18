@@ -1,49 +1,152 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/ntpd: cleanup; add tests
-Date: Fri, 18 Oct 2024 21:14:08 +0000
-Message-ID: <349633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/ntpd: format with nixfmt-rfc-style
+Date: Fri, 18 Oct 2024 21:14:09 +0000
+Message-ID: <349633.patch.297f21e357b6@nixpkgs.nixlore.dev>
+In-Reply-To: <349633@nixpkgs.nixlore.dev>
+References: <349633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349633/commits/297f21e357b63ca45814467824e61c48e1d610fa
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Brings the NTPd service more in line with modern services, reducing its security impact on a system, and also adds tests to ensure it works properly. Currently the tests are very basic, but they ensure that the unit starts properly and that userland tools are able to communicate with ntpd.
-
-Part of #349572
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/services/networking/ntp/ntpd.nix  | 79 ++++++++++++-------
+ 1 file changed, 51 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349633
-base-commit: 0065f778752685fca1be1df542ff13ddc42bd32e
+diff --git a/nixos/modules/services/networking/ntp/ntpd.nix b/nixos/modules/services/networking/ntp/ntpd.nix
+index e7ea8866d79b..4cc33fb007ed 100644
+--- a/nixos/modules/services/networking/ntp/ntpd.nix
++++ b/nixos/modules/services/networking/ntp/ntpd.nix
+@@ -1,4 +1,9 @@
+-{ config, lib, pkgs, ... }:
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
+ 
+ with lib;
+ 
+@@ -25,7 +30,12 @@ let
+     ${cfg.extraConfig}
+   '';
+ 
+-  ntpFlags = [ "-c" "${configFile}" "-u" "ntp:ntp" ] ++ cfg.extraFlags;
++  ntpFlags = [
++    "-c"
++    "${configFile}"
++    "-u"
++    "ntp:ntp"
++  ] ++ cfg.extraFlags;
+ 
+ in
+ 
+@@ -58,7 +68,14 @@ in
+           recommended in section 6.5.1.1.3, answer "No" of
+           https://support.ntp.org/Support/AccessRestrictions
+         '';
+-        default = [ "limited" "kod" "nomodify" "notrap" "noquery" "nopeer" ];
++        default = [
++          "limited"
++          "kod"
++          "nomodify"
++          "notrap"
++          "noquery"
++          "nopeer"
++        ];
+       };
+ 
+       restrictSource = mkOption {
+@@ -69,7 +86,13 @@ in
+           The default flags allow peers to be added by ntpd from configured
+           pool(s), but not by other means.
+         '';
+-        default = [ "limited" "kod" "nomodify" "notrap" "noquery" ];
++        default = [
++          "limited"
++          "kod"
++          "nomodify"
++          "notrap"
++          "noquery"
++        ];
+       };
+ 
+       servers = mkOption {
+@@ -96,14 +119,13 @@ in
+         type = types.listOf types.str;
+         description = "Extra flags passed to the ntpd command.";
+         example = literalExpression ''[ "--interface=eth0" ]'';
+-        default = [];
++        default = [ ];
+       };
+ 
+     };
+ 
+   };
+ 
+-
+   ###### implementation
+ 
+   config = mkIf config.services.ntp.enable {
+@@ -113,34 +135,35 @@ in
+     environment.systemPackages = [ pkgs.ntp ];
+     services.timesyncd.enable = mkForce false;
+ 
+-    systemd.services.systemd-timedated.environment = { SYSTEMD_TIMEDATED_NTP_SERVICES = "ntpd.service"; };
++    systemd.services.systemd-timedated.environment = {
++      SYSTEMD_TIMEDATED_NTP_SERVICES = "ntpd.service";
++    };
+ 
+-    users.users.ntp =
+-      { isSystemUser = true;
+-        group = "ntp";
+-        description = "NTP daemon user";
+-        home = stateDir;
+-      };
+-    users.groups.ntp = {};
++    users.users.ntp = {
++      isSystemUser = true;
++      group = "ntp";
++      description = "NTP daemon user";
++      home = stateDir;
++    };
++    users.groups.ntp = { };
+ 
+-    systemd.services.ntpd =
+-      { description = "NTP Daemon";
++    systemd.services.ntpd = {
++      description = "NTP Daemon";
+ 
+-        wantedBy = [ "multi-user.target" ];
+-        wants = [ "time-sync.target" ];
+-        before = [ "time-sync.target" ];
++      wantedBy = [ "multi-user.target" ];
++      wants = [ "time-sync.target" ];
++      before = [ "time-sync.target" ];
+ 
+-        preStart =
+-          ''
+-            mkdir -m 0755 -p ${stateDir}
+-            chown ntp ${stateDir}
+-          '';
++      preStart = ''
++        mkdir -m 0755 -p ${stateDir}
++        chown ntp ${stateDir}
++      '';
+ 
+-        serviceConfig = {
+-          ExecStart = "@${ntp}/bin/ntpd ntpd -g ${builtins.toString ntpFlags}";
+-          Type = "forking";
+-        };
++      serviceConfig = {
++        ExecStart = "@${ntp}/bin/ntpd ntpd -g ${builtins.toString ntpFlags}";
++        Type = "forking";
+       };
++    };
+ 
+   };
+ 

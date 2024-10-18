@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sayonara: 1.7.0-stable3 -> 1.10.0-stable1
-Date: Wed, 11 Sep 2024 20:02:08 +0000
-Message-ID: <285110.merged.1726084928@nixpkgs.nixlore.dev>
-In-Reply-To: <285110@nixpkgs.nixlore.dev>
-References: <285110@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: musl (building on darwin for x86_64-unknown-linux-musl)
+Date: Fri, 18 Oct 2024 10:32:39 +0000
+Message-ID: <285141.c2422147108@nixpkgs.nixlore.dev>
+In-Reply-To: <285141@nixpkgs.nixlore.dev>
+References: <285141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285110
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285141#issuecomment-2422147108
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65c93486f25ae11baa1724599f99f600cda8b0c7.
+Fixed in #229439

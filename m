@@ -1,45 +1,22 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wiki-js: unpack into `source`
-Date: Fri, 18 Oct 2024 16:26:03 +0000
-Message-ID: <349571.patch.3dc2d9597203@nixpkgs.nixlore.dev>
-In-Reply-To: <349571@nixpkgs.nixlore.dev>
-References: <349571@nixpkgs.nixlore.dev>
+Subject: Tracking issue: Make all systemd unit scripts work with enableStrictShellChecks enabled
+Date: Fri, 18 Oct 2024 16:27:50 +0000
+Message-ID: <349572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349571/commits/3dc2d959720359f2e61254d237dc1e8ede3d883f
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349572
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We effectively copy everything into `$out` (but this isn't using
-`buildCommand` to allow applying custom patches). However, this had the
-effect that `env-vars` was also copied into `$out` retaining a reference
-to the source tarball.
+## Issue description
 
-Removing that reduces the closure size from 765.5M to 388.8M, i.e. by
-about 50.7%.
+#311394 introduced a new option to make use of `pkgs.writeShellApplication` for systemd unit scripts. Many services in NixOS currently don't build with this option enabled. Let's track fixes in this issue.
+
+## How to find issues
+
+Enable `systemd.enableStrictShellChecks` and try to build your systems or NixOS tests. Most of these are going to be low-hanging fruits, so this is a great opportunity for new contributors!
+
 ---
- pkgs/servers/web-apps/wiki-js/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
-index 23d96bc39ef7..362230da8dd2 100644
---- a/pkgs/servers/web-apps/wiki-js/default.nix
-+++ b/pkgs/servers/web-apps/wiki-js/default.nix
-@@ -9,6 +9,15 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-beP9k1msJjg9IQbU/CmzTodjMvUnWrLYcw0EleR1OJk=";
-   };
- 
-+  # Unpack the tarball into a subdir. All the contents are copied into `$out`.
-+  # Unpacking into the parent directory would also copy `env-vars` into `$out`
-+  # in the `installPhase` which ultimately means that the package retains
-+  # references to build tools and the tarball.
-+  preUnpack = ''
-+    mkdir source
-+    cd source
-+  '';
-+
-   sourceRoot = ".";
- 
-   dontBuild = true;
+GitHub: https://github.com/NixOS/nixpkgs/issues/349572

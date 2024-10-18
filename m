@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosquitto: 2.0.18 -> 2.0.20
-Date: Fri, 18 Oct 2024 02:03:24 +0000
-Message-ID: <349233.c2421081807@nixpkgs.nixlore.dev>
-In-Reply-To: <349233@nixpkgs.nixlore.dev>
-References: <349233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.bugzilla: misc refactoring
+Date: Fri, 18 Oct 2024 02:19:33 +0000
+Message-ID: <349141.c2421125328@nixpkgs.nixlore.dev>
+In-Reply-To: <349141@nixpkgs.nixlore.dev>
+References: <349141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349233#issuecomment-2421081807
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349141#issuecomment-2421125328
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`x86_64-darwin` build broken https://logs.ofborg.org/?key=nixos/nixpkgs.349233&attempt_id=9d4cea02-01e1-431a-8a17-d5ef34cd45fe
+> AFAIU the rename is to match the name of the package with the one in PyPI.
+
+Indeed.

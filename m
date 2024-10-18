@@ -1,47 +1,70 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] `buildGoModule`: remove `buildFlags`/`buildFlagsArray`
-Date: Fri, 18 Oct 2024 09:05:11 +0000
-Message-ID: <349487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildGoModule: remove `buildFlags`/`buildFlagsArray`
+Date: Fri, 18 Oct 2024 09:05:12 +0000
+Message-ID: <349487.patch.36223da9c194@nixpkgs.nixlore.dev>
+In-Reply-To: <349487@nixpkgs.nixlore.dev>
+References: <349487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349487/commits/36223da9c1947297cf10b92682e7be60a97a33e3
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both have been deprecated for long, and a warning was added to the 24.11 release for the upcoming removal.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
+ pkgs/build-support/go/module.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349487
-base-commit: bd6de6fc37e8f2a69ede8ab89cc47bad2925714f
+diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+index 3a3ae71de508..3b735dba266c 100644
+--- a/pkgs/build-support/go/module.nix
++++ b/pkgs/build-support/go/module.nix
+@@ -54,10 +54,6 @@
+   # Go build flags.
+ , GOFLAGS ? [ ]
+ 
+-  # Needed for buildFlags{,Array} warning
+-, buildFlags ? "" # deprecated
+-, buildFlagsArray ? "" # deprecated
+-
+ , ...
+ }@args':
+ 
+@@ -213,8 +209,6 @@ in
+     '');
+ 
+     buildPhase = args.buildPhase or (
+-      lib.warnIf (buildFlags != "" || buildFlagsArray != "")
+-        "`buildFlags`/`buildFlagsArray` are deprecated and will be removed in the 24.11 release. Use the `ldflags` and/or `tags` attributes instead of `buildFlags`/`buildFlagsArray`"
+       lib.warnIf (builtins.elem "-buildid=" ldflags)
+         "`-buildid=` is set by default as ldflag by buildGoModule"
+     ''
+@@ -232,12 +226,13 @@ in
+       buildGoDir() {
+         local cmd="$1" dir="$2"
+ 
+-        declare -ga buildFlagsArray
+         declare -a flags
+-        flags+=($buildFlags "''${buildFlagsArray[@]}")
+         flags+=(''${tags:+-tags=''${tags// /,}})
+         flags+=(''${ldflags:+-ldflags="$ldflags"})
+         flags+=("-p" "$NIX_BUILD_CORES")
++        if (( "''${NIX_DEBUG:-0}" >= 1 )); then
++          flags+=(-x)
++        fi
+ 
+         if [ "$cmd" = "test" ]; then
+           flags+=(-vet=off)
+@@ -267,10 +262,6 @@ in
+         fi
+       }
+ 
+-      if (( "''${NIX_DEBUG:-0}" >= 1 )); then
+-        buildFlagsArray+=(-x)
+-      fi
+-
+       if [ -z "$enableParallelBuilding" ]; then
+           export NIX_BUILD_CORES=1
+       fi

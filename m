@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pyfa: init at 2.60.1
-Date: Fri, 18 Oct 2024 15:45:37 +0000
-Message-ID: <314934.c2422764078@nixpkgs.nixlore.dev>
+Date: Fri, 18 Oct 2024 18:33:08 +0000
+Message-ID: <314934.r2378740659@nixpkgs.nixlore.dev>
 In-Reply-To: <314934@nixpkgs.nixlore.dev>
 References: <314934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314934#issuecomment-2422764078
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314934#pullrequestreview-2378740659
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4707
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

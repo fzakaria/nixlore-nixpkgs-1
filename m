@@ -1,27 +1,35 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: init
-Date: Fri, 18 Oct 2024 22:46:33 +0000
-Message-ID: <349360.rc1807075637@nixpkgs.nixlore.dev>
-In-Reply-To: <349360.rc1805413303@nixpkgs.nixlore.dev>
-References: <349360@nixpkgs.nixlore.dev> <349360.rc1805413303@nixpkgs.nixlore.dev>
+Subject: Re: `quarto` cannot `render`
+Date: Fri, 18 Oct 2024 22:51:10 +0000
+Message-ID: <349444.c2423340779@nixpkgs.nixlore.dev>
+In-Reply-To: <349444@nixpkgs.nixlore.dev>
+References: <349444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#discussion_r1807075637
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349444#issuecomment-2423340779
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/mk-cargo-vendor-deps-script.py b/pkgs/build-support/rust/mk-cargo-vendor-deps-script.py
-> @@ -0,0 +1,223 @@
-> [...]
-> +
-> +
-> +def parse_git_source(source: str):
-> +    matches = re.match('git\\+([^?]+)(\\?(rev|tag|branch)=(.*))?#(.*)', source)
-> +    if matches is None:
-> +        raise Exception(f"Unable to process git source: {source}")
-> +    url, _, type_, value, git_sha_rev = matches.groups()
-> +    return {"url": url, "type": type_, "value": value, "git_sha_rev": git_sha_rev}
+Got it. Yeah, seems like some change broke something within the last couple of days.
 
-This is great
+I expect this to work on the QMD snippet you posted.
+
+```bash
+let 
+  pkgs = import (builtins.fetchTarball "https://github.com/nixos/nixpkgs/archive/194846768975b7ad2c4988bdb82572c00222c0d7.tar.gz") {};
+in
+pkgs.mkShell {
+  packages = [ 
+    (pkgs.quarto.override {
+      extraPythonPackages = ps: [
+        ps.numpy
+        ps.pandas
+        ps.xarray
+      ];
+    }) 
+    pkgs.texliveFull
+  ];
+}
+```

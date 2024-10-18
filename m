@@ -1,27 +1,25 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] modules/virtualisation: add shared options, merge various diskSize options
-Date: Fri, 18 Oct 2024 09:14:37 +0000
-Message-ID: <341058.rc1806168094@nixpkgs.nixlore.dev>
+Date: Fri, 18 Oct 2024 09:22:28 +0000
+Message-ID: <341058.rc1806178513@nixpkgs.nixlore.dev>
 In-Reply-To: <341058@nixpkgs.nixlore.dev>
 References: <341058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341058#discussion_r1806168094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341058#discussion_r1806178513
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
-> @@ -23,17 +41,16 @@ in
-> [...]
-> +      options.boot.isContainer = lib.mkOption {
-> +        default = false;
-> +        internal = true;
-> +      };
->      }
->    ];
+> @@ -15,6 +20,19 @@ in
+>    imports = [
+>      ../virtualisation/qemu-vm.nix
 >  
-> +  options.virtualisation.description = "The maximum disk space allocated to the runner in megabytes";
+> +    (lib.mkRenamedOptionModuleWith {
+> +      sinceRelease = 2411;
 
-This can't be right. Declarations in `options` must be either individual options or nested attrsets of them. This is a string instead. It might not be accessed and therefore not be reported, but I'm not sure of that. Either way, this seems semantically wrong as well.
+While I'm not a big fan of it, some of these `darwin-builder` options are effectively aliases grouped together for UX purposes. For consistency, could leave this option alone and make it set `virtualisation.diskSize`, following the other options as examples.
+@Gabriella439, author of the module, wdyt? Should we standardize on generic options for these?
+It would mesh with the generalization in https://github.com/NixOS/nixpkgs/pull/347255

@@ -1,119 +1,57 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.primp: init at 0.6.4
-Date: Fri, 18 Oct 2024 19:33:57 +0000
-Message-ID: <349614.patch.3243b04f1138@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.duckduckgo-search: 6.2.13 -> 6.3.2
+Date: Fri, 18 Oct 2024 19:33:58 +0000
+Message-ID: <349614.patch.8acc475795c7@nixpkgs.nixlore.dev>
 In-Reply-To: <349614@nixpkgs.nixlore.dev>
 References: <349614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349614/commits/3243b04f1138ee08d2d64dbe15fe09740fe54399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349614/commits/8acc475795c7bb275cee5819f525609ccb7a87a1
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/primp/default.nix          | 78 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/development/python-modules/primp/default.nix
+ .../python-modules/duckduckgo-search/default.nix          | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/primp/default.nix b/pkgs/development/python-modules/primp/default.nix
-new file mode 100644
-index 000000000000..97db576116cd
---- /dev/null
-+++ b/pkgs/development/python-modules/primp/default.nix
-@@ -0,0 +1,78 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  pytest,
-+  runCommand,
-+  boringssl,
-+  libiconv,
-+  SystemConfiguration,
-+  patchelf,
-+  gcc-unwrapped,
-+  python,
-+}:
-+
-+let
-+  # boring-sys expects the static libraries in build/ instead of lib/
-+  boringssl-wrapper = runCommand "boringssl-wrapper" { } ''
-+    mkdir $out
-+    cd $out
-+    ln -s ${boringssl.out}/lib build
-+    ln -s ${boringssl.dev}/include include
-+  '';
-+in
-+buildPythonPackage rec {
-+  pname = "primp";
-+  version = "0.6.4";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "deedy5";
-+    repo = "primp";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-wCD99eEU4RW8kUJY72cXhJh5124PVd6kJt+HZjm/hFI=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    hash = "sha256-iY6TSc7GU6OWVUpW6qpwH4g9/eGKhP/YZ5PQoO8NmVc=";
-+  };
-+
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+  ];
-+
-+  # TODO: Can we improve this?
-+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    ${lib.getExe patchelf} --add-rpath ${lib.getLib gcc-unwrapped.lib} --add-needed libstdc++.so.6 $out/${python.sitePackages}/primp/primp.abi3.so
-+  '';
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    libiconv
-+    SystemConfiguration
-+  ];
-+
-+  env.BORING_BSSL_PATH = boringssl-wrapper;
-+
-+  optional-dependencies = {
-+    dev = [ pytest ];
-+  };
-+
-+  # Test use network
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "primp" ];
-+
-+  meta = {
-+    changelog = "https://github.com/deedy5/primp/releases/tag/${version}";
-+    description = "PRIMP (Python Requests IMPersonate). The fastest python HTTP client that can impersonate web browsers.";
-+    homepage = "https://github.com/deedy5/primp";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5aeb2982c082..c6fa8983009d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10154,6 +10154,10 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
+index 2dbb14050aad..f46263cc70b2 100644
+--- a/pkgs/development/python-modules/duckduckgo-search/default.nix
++++ b/pkgs/development/python-modules/duckduckgo-search/default.nix
+@@ -5,7 +5,7 @@
+   fetchFromGitHub,
+   pythonOlder,
+   setuptools,
+-  pyreqwest-impersonate,
++  primp,
  
-   ppk2-api = callPackage ../development/python-modules/ppk2-api { };
+   # Optional dependencies
+   lxml,
+@@ -13,7 +13,7 @@
  
-+  primp = callPackage ../development/python-modules/primp {
-+    inherit (pkgs.darwin.apple_sdk.frameworks) SystemConfiguration;
-+  };
-+
-   print-color = callPackage ../development/python-modules/print-color { };
+ buildPythonPackage rec {
+   pname = "duckduckgo-search";
+-  version = "6.2.13";
++  version = "6.3.2";
+   pyproject = true;
  
-   private-gpt = callPackage ../development/python-modules/private-gpt { };
+   disabled = pythonOlder "3.8";
+@@ -22,14 +22,14 @@ buildPythonPackage rec {
+     owner = "deedy5";
+     repo = "duckduckgo_search";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-KRg6Rya3qhp8VUb1rdDWulGzfY7LEzuCD9HyF48LdOo=";
++    hash = "sha256-5AuPAv78ePrnCr5L4CfIu/fq7Ha19zC78zg8JLu3U2A=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+     click
+-    pyreqwest-impersonate
++    primp
+   ];
+ 
+   optional-dependencies = {

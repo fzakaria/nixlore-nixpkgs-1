@@ -1,27 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Yethal" <Yethal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: init
-Date: Fri, 18 Oct 2024 22:02:25 +0000
-Message-ID: <349360.rc1807053273@nixpkgs.nixlore.dev>
-In-Reply-To: <349360.rc1805422412@nixpkgs.nixlore.dev>
-References: <349360@nixpkgs.nixlore.dev> <349360.rc1805422412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/virtualisation: additional configuration options
+Date: Fri, 18 Oct 2024 22:13:58 +0000
+Message-ID: <349537.c2423312541@nixpkgs.nixlore.dev>
+In-Reply-To: <349537@nixpkgs.nixlore.dev>
+References: <349537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#discussion_r1807053273
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349537#issuecomment-2423312541
+X-GitHub-Login: Yethal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/mk-cargo-vendor-deps-script.py b/pkgs/build-support/rust/mk-cargo-vendor-deps-script.py
-> @@ -0,0 +1,223 @@
-> [...]
-> +
-> +    if calculated_checksum != expected_checksum:
-> +        raise Exception(f"Hash mismatch! File fetched from {url} had checksum {calculated_checksum}, expected {expected_checksum}.")
-> +
-> +
-> +# TODO: support other repositories
-> +#       or maybe allow getting downloadUrl through an API request
-> +def download_tarball(args: tuple[dict, str]):
-
-Found out that `pool.starmap` does the unpacking automatically.
+@roberth

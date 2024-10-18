@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] foxmarks: init at 2.1.0
-Date: Fri, 18 Oct 2024 22:31:01 +0000
-Message-ID: <349592.rc1807068789@nixpkgs.nixlore.dev>
-In-Reply-To: <349592.patch.cf9c82a24236@nixpkgs.nixlore.dev>
-References: <349592@nixpkgs.nixlore.dev> <349592.patch.cf9c82a24236@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_openai-whisper-cpp_1.7.0_=E2=86=92_1.7.1?=
+Date: Fri, 18 Oct 2024 22:31:09 +0000
+Message-ID: <349626.c2423325912@nixpkgs.nixlore.dev>
+In-Reply-To: <349626@nixpkgs.nixlore.dev>
+References: <349626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349592#discussion_r1807068789
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349626#issuecomment-2423325912
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foxmarks/package.nix b/pkgs/by-name/fo/foxmarks/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "foxmarks";
-> +  version = "2.1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "zer0-x";
-> +    repo = pname;
+I'm not the maintainer for this package https://search.nixos.org/packages?channel=unstable&show=openai-whisper-cpp&from=0&size=50&sort=relevance&type=packages&query=openai-whisper-cpp
 
-```suggestion
-    repo = "foxmarks";
-```
+@dit7ya @hughobrien You should look in to using cmake for the package, it installs the libs too.

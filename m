@@ -1,29 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] epic: 2.0.1 -> 3.0
-Date: Fri, 18 Oct 2024 14:27:14 +0000
-Message-ID: <349535.rc1806599217@nixpkgs.nixlore.dev>
-In-Reply-To: <349535.patch.23142ecd11ac@nixpkgs.nixlore.dev>
-References: <349535@nixpkgs.nixlore.dev> <349535.patch.23142ecd11ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-cpufreq: copy icon to correct location
+Date: Fri, 18 Oct 2024 14:27:40 +0000
+Message-ID: <349532.r2378290074@nixpkgs.nixlore.dev>
+In-Reply-To: <349532@nixpkgs.nixlore.dev>
+References: <349532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349535#discussion_r1806599217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349532#pullrequestreview-2378290074
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ep/epic5/package.nix b/pkgs/by-name/ep/epic5/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  ];
-> +
-> +  nativeBuildInputs = [
-> +    perl
-> +  ];
-> +
-> +  meta = {
-> +    homepage = "http://epicsol.org";
+Approved.
 
-```suggestion
-    homepage = "https://epicsol.org";
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

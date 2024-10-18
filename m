@@ -1,17 +1,15 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terranix: 2.7.0 -> 2.8.0
-Date: Thu, 17 Oct 2024 23:46:44 +0000
-Message-ID: <348818.r2376572335@nixpkgs.nixlore.dev>
-In-Reply-To: <348818@nixpkgs.nixlore.dev>
-References: <348818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] ptyxis: 46.6 -> 47.2
+Date: Fri, 18 Oct 2024 02:11:44 +0000
+Message-ID: <348981.merged.1729217504@nixpkgs.nixlore.dev>
+In-Reply-To: <348981@nixpkgs.nixlore.dev>
+References: <348981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348818#pullrequestreview-2376572335
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348981
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mrVanDalo <mrVanDalo@users.noreply.github.com>
+Merged into staging-next as d5d93c04fba74fcc44d673eceb90e8150302a4ad.

@@ -1,37 +1,20 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: 3.30.4 -> 3.30.5
-Date: Fri, 18 Oct 2024 06:15:33 +0000
-Message-ID: <349465.patch.16cbbf66510f@nixpkgs.nixlore.dev>
-In-Reply-To: <349465@nixpkgs.nixlore.dev>
-References: <349465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] present: fix crash caused by dependency
+Date: Fri, 18 Oct 2024 06:22:23 +0000
+Message-ID: <349466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349465/commits/16cbbf66510f4fc496e313ae7e11ce28ea225464
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349466
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://cmake.org/cmake/help/latest/release/3.30.html#id25
----
- pkgs/by-name/cm/cmake/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #348837.
 
-diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-index 4ccac7799541..4c94ca9e9f2a 100644
---- a/pkgs/by-name/cm/cmake/package.nix
-+++ b/pkgs/by-name/cm/cmake/package.nix
-@@ -48,11 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString isMinimalBuild "-minimal"
-     + lib.optionalString cursesUI "-cursesUI"
-     + lib.optionalString qt5UI "-qt5UI";
--  version = "3.30.4";
-+  version = "3.30.5";
- 
-   src = fetchurl {
-     url = "https://cmake.org/files/v${lib.versions.majorMinor finalAttrs.version}/cmake-${finalAttrs.version}.tar.gz";
--    hash = "sha256-x1nJcnTx56qq/LHw0mH53pvzpdbst+LfYWMkpG/nBLI=";
-+    hash = "sha256-n1XhpAUI8vKbfgZfoIwp+CxAL6BALag5//5koldVqG0=";
-   };
- 
-   patches = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349466
+base-commit: 4eb33fe664af7b41a4c446f87d20c9a0a6321fa3

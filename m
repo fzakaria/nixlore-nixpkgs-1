@@ -1,36 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paul-pw" <paul-pw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dpdk: 23.11 -> 24.07
-Date: Fri, 18 Oct 2024 17:49:33 +0000
-Message-ID: <349587.patch.84549eeb5183@nixpkgs.nixlore.dev>
-In-Reply-To: <349587@nixpkgs.nixlore.dev>
-References: <349587@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_vkdt_0.7.0_=E2=86=92_0.9.0?=
+Date: Fri, 18 Oct 2024 17:51:16 +0000
+Message-ID: <349588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349587/commits/84549eeb5183373526abdbe2fde9d231e2005ff7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349588
+X-GitHub-Login: paul-pw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dp/dpdk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: vkdt
+- Latest released version: 0.9.0
 
-diff --git a/pkgs/by-name/dp/dpdk/package.nix b/pkgs/by-name/dp/dpdk/package.nix
-index f49a723e2b0a..a0cea804b54e 100644
---- a/pkgs/by-name/dp/dpdk/package.nix
-+++ b/pkgs/by-name/dp/dpdk/package.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dpdk";
--  version = "23.11";
-+  version = "24.07";
- 
-   src = fetchurl {
-     url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
--    sha256 = "sha256-ZPpY/fyelRDo5BTjvt0WW9PUykZaIxsoAyP4PNU/2GU=";
-+    sha256 = "sha256-mUT35fJo56ybQZPizVTvbZj24dfd3JZ8d65PZhbW+70=";
-   };
- 
-   nativeBuildInputs = [
+- Current version on the unstable channel: 0.7.0
+- Current version on the stable/release channel: 0.7.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@paperdigits
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/349588

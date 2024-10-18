@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/immich: do not set services.redis.servers.immich.user
-Date: Fri, 18 Oct 2024 08:19:46 +0000
-Message-ID: <345126.merged.1729239586@nixpkgs.nixlore.dev>
-In-Reply-To: <345126@nixpkgs.nixlore.dev>
-References: <345126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xrdp: 0.9.25.1 -> 0.10.1, xorgxrdp: 0.9.20 -> 0.10.2
+Date: Fri, 18 Oct 2024 09:56:36 +0000
+Message-ID: <345334.r2377618528@nixpkgs.nixlore.dev>
+In-Reply-To: <345334@nixpkgs.nixlore.dev>
+References: <345334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345126
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345334#pullrequestreview-2377618528
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 267847014a6c6a357edb7407a0e11025a7d9a736.
+Approved.
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>

@@ -1,26 +1,29 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: PureRef
-Date: Fri, 18 Oct 2024 11:56:00 +0000
-Message-ID: <349517.c2422299254@nixpkgs.nixlore.dev>
-In-Reply-To: <349517@nixpkgs.nixlore.dev>
-References: <349517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] angular-language-server: init at 18.2.0
+Date: Fri, 18 Oct 2024 11:56:41 +0000
+Message-ID: <349521.rc1806375732@nixpkgs.nixlore.dev>
+In-Reply-To: <349521.patch.b1a395d84f0e@nixpkgs.nixlore.dev>
+References: <349521@nixpkgs.nixlore.dev> <349521.patch.b1a395d84f0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349517#issuecomment-2422299254
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349521#discussion_r1806375732
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like they now hand out a "bad" download key if your user agent is cURL. Clearing the UA seems to work:
+> diff --git a/pkgs/by-name/an/angular-language-server/package.nix b/pkgs/by-name/an/angular-language-server/package.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "angular-language-server";
+> +  version = "18.2.0";
+> +  src = fetchFromGitHub {
+> +    owner = "angular";
+> +    repo = "vscode-ng-language-service";
+> +    rev = "v${finalAttrs.version}";
 
-```shell
-$ key=$(curl -H "User-Agent:" "https://www.pureref.com/download.php" --silent | grep '%3D%3D' | cut -d '"' -f2)                                                      
-$ curl -L "https://www.pureref.com/files/build.php?build=LINUX64.Appimage&version=2.0.3&downloadKey=$key" --output PureRef-2.0.3_x64.Appimage
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100 28.7M  100 28.7M    0     0  18.3M      0  0:00:01  0:00:01 --:--:-- 28.6M
-$ file PureRef-2.0.3_x64.Appimage 
-PureRef-2.0.3_x64.Appimage: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+```suggestion
+    rev = "refs/tags/v${finalAttrs.version}";
 ```

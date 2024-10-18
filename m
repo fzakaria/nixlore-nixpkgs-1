@@ -1,15 +1,24 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `update_installed_extensions.sh` will ALWAYS fail with the redhat.java (and possibly others) extensions
-Date: Tue, 08 Oct 2024 20:17:06 +0000
-Message-ID: <329271.c2400743139@nixpkgs.nixlore.dev>
-In-Reply-To: <329271@nixpkgs.nixlore.dev>
-References: <329271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuxguitar: 1.5.5 -> 1.6.3
+Date: Fri, 18 Oct 2024 08:44:20 +0000
+Message-ID: <329133.rc1806122060@nixpkgs.nixlore.dev>
+In-Reply-To: <329133.patch.8f9dbd094b32@nixpkgs.nixlore.dev>
+References: <329133@nixpkgs.nixlore.dev> <329133.patch.8f9dbd094b32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329271#issuecomment-2400743139
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329133#discussion_r1806122060
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue still exists, even with the aforementioned "fix" of re-downloading the package. I suspect upstream repacks the extensions in some cases, which leads to a different FOD. May or may not be related to #347212, I don't actually know the full internals of extension FODs on nixpkgs so this may not be true.
+> diff --git a/pkgs/applications/editors/music/tuxguitar/default.nix b/pkgs/applications/editors/music/tuxguitar/default.nix
+> @@ -39,7 +55,7 @@ in stdenv.mkDerivation rec {
+>        TuxGuitar is a multitrack guitar tablature editor and player written
+>        in Java-SWT. It can open GuitarPro, PowerTab and TablEdit files.
+>      '';
+> -    homepage = "http://www.tuxguitar.com.ar/";
+> +    homepage = "https://github.com/helge17/tuxguitar";
+>      sourceProvenance = with sourceTypes; [ binaryBytecode ];
+
+Does this need updated?

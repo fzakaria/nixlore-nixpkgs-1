@@ -1,40 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pydeps: 1.12.20 -> 2.0.1
-Date: Fri, 18 Oct 2024 18:53:21 +0000
-Message-ID: <349597.patch.50cb719406de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.pydeps: refactor
+Date: Fri, 18 Oct 2024 18:53:22 +0000
+Message-ID: <349597.patch.6f826631587b@nixpkgs.nixlore.dev>
 In-Reply-To: <349597@nixpkgs.nixlore.dev>
 References: <349597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349597/commits/50cb719406de741592ee8d40b1075e71063c95c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349597/commits/6f826631587b63fc813bb08fbf0b9ef08edd3468
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydeps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pydeps/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pydeps/default.nix b/pkgs/development/python-modules/pydeps/default.nix
-index 23f9353ac9ca..54d379b1b6de 100644
+index 54d379b1b6de..f2633d060b14 100644
 --- a/pkgs/development/python-modules/pydeps/default.nix
 +++ b/pkgs/development/python-modules/pydeps/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "pydeps";
--  version = "1.12.20";
-+  version = "2.0.1";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   version = "2.0.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
      owner = "thebjorn";
-     repo = "pydeps";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-d6EeeNem+HfuipKF5ZOI48c11j0ozGrBP4XlqTx+fJ4=";
-+    hash = "sha256-ZLFcaWzu8iYBnbSh1Ua4fvFyYD5q71R/iIqzRUKRn1E=";
+@@ -25,11 +25,11 @@ buildPythonPackage rec {
+     hash = "sha256-ZLFcaWzu8iYBnbSh1Ua4fvFyYD5q71R/iIqzRUKRn1E=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+   buildInputs = [ graphviz ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     graphviz
+     stdlib-list
+   ];
+@@ -55,10 +55,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Python module dependency visualization";
+-    mainProgram = "pydeps";
+     homepage = "https://github.com/thebjorn/pydeps";
+     changelog = "https://github.com/thebjorn/pydeps/releases/tag/v${version}";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ fab ];
++    mainProgram = "pydeps";
+   };
+ }

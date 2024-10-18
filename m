@@ -1,59 +1,47 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mapserver: modernize
-Date: Fri, 18 Oct 2024 15:12:39 +0000
-Message-ID: <349552.patch.61ef66f8e760@nixpkgs.nixlore.dev>
-In-Reply-To: <349552@nixpkgs.nixlore.dev>
-References: <349552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] octoprint: fix build
+Date: Fri, 18 Oct 2024 15:15:22 +0000
+Message-ID: <349553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349552/commits/61ef66f8e7605fb8228cc6e9ceea0163d9b4a5b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349553
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mapserver/package.nix | 25 +++++++++++++------------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ma/mapserver/package.nix b/pkgs/by-name/ma/mapserver/package.nix
-index 7e8820ba582f..43996b4c92d5 100644
---- a/pkgs/by-name/ma/mapserver/package.nix
-+++ b/pkgs/by-name/ma/mapserver/package.nix
-@@ -70,23 +70,24 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optional withPython python3;
- 
-   cmakeFlags = [
--    "-DWITH_KML=ON"
--    "-DWITH_SOS=ON"
--    "-DWITH_RSVG=ON"
--    "-DWITH_CURL=ON"
--    "-DWITH_CLIENT_WMS=ON"
--    "-DWITH_CLIENT_WFS=ON"
-+    (lib.cmakeBool "WITH_KML" true)
-+    (lib.cmakeBool "WITH_SOS" true)
-+    (lib.cmakeBool "WITH_RSVG" true)
-+    (lib.cmakeBool "WITH_CURL" true)
-+    (lib.cmakeBool "WITH_CLIENT_WMS" true)
-+    (lib.cmakeBool "WITH_CLIENT_WFS" true)
-+    (lib.cmakeBool "WITH_PYTHON" withPython)
- 
-     # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
--    "-DCMAKE_SKIP_BUILD_RPATH=ON"
--  ] ++ lib.optional withPython "-DWITH_PYTHON=ON";
-+    (lib.cmakeBool "CMAKE_SKIP_BUILD_RPATH" true)
-+  ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Platform for publishing spatial data and interactive mapping applications to the web";
-     homepage = "https://mapserver.org/";
-     changelog = "https://mapserver.org/development/changelog/";
--    license = licenses.mit;
--    maintainers = teams.geospatial.members;
--    platforms = platforms.unix;
-+    license = lib.licenses.mit;
-+    maintainers = lib.teams.geospatial.members;
-+    platforms = lib.platforms.unix;
-   };
- }
+fix `werkzeug` override due to recent changes in `werkzeug` derivation
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349553
+base-commit: b792bab7c3dd9cfb1323dd4ea96db77698cc0dab

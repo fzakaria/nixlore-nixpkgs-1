@@ -1,27 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] application-title-bar: 0.7.3 -> 0.7.5; nixfmt; modernize
-Date: Fri, 18 Oct 2024 09:07:28 +0000
-Message-ID: <349414.rc1806158458@nixpkgs.nixlore.dev>
-In-Reply-To: <349414.rc1806116687@nixpkgs.nixlore.dev>
-References: <349414@nixpkgs.nixlore.dev> <349414.rc1806116687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] matrix-synapse: 1.116.0 -> 1.117.0
+Date: Fri, 18 Oct 2024 09:09:18 +0000
+Message-ID: <349357.merged.1729242558@nixpkgs.nixlore.dev>
+In-Reply-To: <349357@nixpkgs.nixlore.dev>
+References: <349357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349414#discussion_r1806158458
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349357
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/application-title-bar/package.nix b/pkgs/by-name/ap/application-title-bar/package.nix
-> @@ -1,18 +1,19 @@
-> [...]
-> +  kdePackages,
-> +  nix-update-script,
->  }:
->  
-> -stdenv.mkDerivation (finalAttrs: {
-> +stdenvNoCC.mkDerivation (finalAttrs: {
->    pname = "application-title-bar";
->    version = "0.7.3";
-
-Updated package
+Merged into release-24.05 as 4a3f2d3195b60d07530574988df92e049372c10e.

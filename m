@@ -1,37 +1,30 @@
-From: "paul-pw" <paul-pw@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_vkdt_0.7.0_=E2=86=92_0.9.0?=
-Date: Fri, 18 Oct 2024 17:51:16 +0000
-Message-ID: <349588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ring-doorbell: 0.9.6 -> 0.9.8
+Date: Fri, 18 Oct 2024 17:54:25 +0000
+Message-ID: <349586.c2422967358@nixpkgs.nixlore.dev>
+In-Reply-To: <349586@nixpkgs.nixlore.dev>
+References: <349586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349588
-X-GitHub-Login: paul-pw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349586#issuecomment-2422967358
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: vkdt
-- Latest released version: 0.9.0
+## `nixpkgs-review` result
 
-- Current version on the unstable channel: 0.7.0
-- Current version on the stable/release channel: 0.7.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@paperdigits
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+Command: `nixpkgs-review pr 349586`
 
 ---
+### `x86_64-linux`
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 5 packages built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/349588
+- home-assistant-component-tests.ring
+- python311Packages.ring-doorbell
+- python311Packages.ring-doorbell.dist
+- python312Packages.ring-doorbell
+- python312Packages.ring-doorbell.dist

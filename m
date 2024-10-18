@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/coturn: set up sandboxing
-Date: Fri, 18 Oct 2024 18:53:57 +0000
-Message-ID: <348396.c2423056319@nixpkgs.nixlore.dev>
-In-Reply-To: <348396@nixpkgs.nixlore.dev>
-References: <348396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2: 5.9.2 -> 5.9.6
+Date: Fri, 18 Oct 2024 21:19:15 +0000
+Message-ID: <348420.merged.1729286355@nixpkgs.nixlore.dev>
+In-Reply-To: <348420@nixpkgs.nixlore.dev>
+References: <348420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348396#issuecomment-2423056319
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348420
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything else?
+Merged into master as cb1aa3d19f5414d24fda94b7dc66ce36859d0631.

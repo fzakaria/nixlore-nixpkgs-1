@@ -1,30 +1,26 @@
-From: "AlexNly" <AlexNly@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: betterdisplay
-Date: Fri, 18 Oct 2024 23:25:48 +0000
-Message-ID: <349655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svdtools: 0.3.18 -> 0.3.19
+Date: Fri, 18 Oct 2024 23:26:51 +0000
+Message-ID: <349619.c2423366284@nixpkgs.nixlore.dev>
+In-Reply-To: <349619@nixpkgs.nixlore.dev>
+References: <349619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349655
-X-GitHub-Login: AlexNly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349619#issuecomment-2423366284
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## `nixpkgs-review` result
 
-**Metadata**
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-* homepage URL:https://github.com/waydabber/BetterDisplay
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
+Command: `nixpkgs-review pr 349619`
 
 ---
+### `x86_64-linux`
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 1 package built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/349655
+- svdtools

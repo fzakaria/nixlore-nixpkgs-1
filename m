@@ -1,50 +1,84 @@
-From: "dvcorreia" <dvcorreia@users.noreply.github.com>
+From: "Diogo Correia" <dv_correia@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] copywrite: init at 0.19.0
-Date: Fri, 18 Oct 2024 23:23:28 +0000
-Message-ID: <349654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] copywrite: init at 0.19.0
+Date: Fri, 18 Oct 2024 23:23:29 +0000
+Message-ID: <349654.patch.613babf6a65d@nixpkgs.nixlore.dev>
+In-Reply-To: <349654@nixpkgs.nixlore.dev>
+References: <349654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349654/commits/613babf6a65d5c01fe89b4008300c8d7ce4c512e
 X-GitHub-Login: dvcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copywrite provides utilities for managing copyright headers and license files.
-You can use it to report on what licenses repos are using, add LICENSE files, and add or validate the presence of copyright headers on source code files.
-
-I've been using this tool for quite some time and it is fairly nice. Previously I would install it with Go, but migrating some CIs to Nix made it useful to have it upstream.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/copywrite/package.nix | 59 +++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/co/copywrite/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349654
-base-commit: d5e5e7198bf74d2bde7adb4266d35aed8de7390f
+diff --git a/pkgs/by-name/co/copywrite/package.nix b/pkgs/by-name/co/copywrite/package.nix
+new file mode 100644
+index 000000000000..f25a3272f76c
+--- /dev/null
++++ b/pkgs/by-name/co/copywrite/package.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  testers,
++  copywrite,
++}:
++
++let
++  commitHash = "6ed520a710166c6094098b786c63f212604654a4"; # matches tag release
++  shortCommitHash = builtins.substring 0 7 commitHash;
++in
++buildGoModule rec {
++  pname = "copywrite";
++  version = "0.19.0";
++
++  src = fetchFromGitHub {
++    owner = "hashicorp";
++    repo = "copywrite";
++    rev = "v${version}";
++    hash = "sha256-DmlPioaw/wMk8GoBYNG24P4J1C6h0bjVjjOuMYW6Tgo=";
++  };
++
++  vendorHash = "sha256-ZIu0/fue3xi+YVE9GFsVjCNs8t3c3TWH8O0xUzJdim8=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/hashicorp/copywrite/cmd.version=${version}"
++    "-X github.com/hashicorp/copywrite/cmd.commit=${shortCommitHash}"
++  ];
++
++  env.CGO_ENABLED = 0;
++
++  nativeBuildInputs = [ installShellFiles ];
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    $out/bin/copywrite completion bash > copywrite.bash
++    $out/bin/copywrite completion zsh > copywrite.zsh
++    $out/bin/copywrite completion fish > copywrite.fish
++    installShellCompletion copywrite.{bash,zsh,fish}
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = copywrite;
++    command = "copywrite --version";
++    version = "${version}-${shortCommitHash}";
++  };
++
++  meta = {
++    description = "Automate copyright headers and license files at scale";
++    mainProgram = "copywrite";
++    homepage = "https://github.com/hashicorp/copywrite";
++    changelog = "https://github.com/hashicorp/copywrite/releases/tag/v${version}";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ dvcorreia ];
++  };
++}

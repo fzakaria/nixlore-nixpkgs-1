@@ -1,49 +1,135 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.llama-cpp-python: init at 0.3.1
-Date: Fri, 18 Oct 2024 23:29:51 +0000
-Message-ID: <349657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.llama-cpp-python: init at 0.3.1
+Date: Fri, 18 Oct 2024 23:29:52 +0000
+Message-ID: <349657.patch.17c58cde1623@nixpkgs.nixlore.dev>
+In-Reply-To: <349657@nixpkgs.nixlore.dev>
+References: <349657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349657/commits/17c58cde1623229a7f34973ca49fb9204badddda
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unlike previous attempt https://github.com/NixOS/nixpkgs/pull/268712
-
-this uses bundled version of llama-cpp, also tested CUDA support
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../llama-cpp-python/default.nix              | 96 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 98 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llama-cpp-python/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349657
-base-commit: e4ee7324f9c1977c16a9f2426ac4aee102c5a36b
+diff --git a/pkgs/development/python-modules/llama-cpp-python/default.nix b/pkgs/development/python-modules/llama-cpp-python/default.nix
+new file mode 100644
+index 000000000000..9a2f9458a875
+--- /dev/null
++++ b/pkgs/development/python-modules/llama-cpp-python/default.nix
+@@ -0,0 +1,96 @@
++{
++  lib,
++  buildPythonPackage,
++  cmake,
++  fetchFromGitHub,
++  gitUpdater,
++  ninja,
++  pathspec,
++  pyproject-metadata,
++  pytestCheckHook,
++  pythonOlder,
++  scikit-build-core,
++
++  config,
++  cudaSupport ? config.cudaSupport,
++  cudaPackages ? { },
++
++  diskcache,
++  jinja2,
++  numpy,
++  typing-extensions,
++  scipy,
++  huggingface-hub,
++}:
++
++buildPythonPackage rec {
++  pname = "llama-cpp-python";
++  version = "0.3.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "abetlen";
++    repo = "llama-cpp-python";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-eO1zvNJZBE5BCnbgbh00tFIRWBCWor1lIsrLXs/HFds=";
++    fetchSubmodules = true;
++  };
++
++  dontUseCmakeConfigure = true;
++  SKBUILD_CMAKE_ARGS = lib.strings.concatStringsSep ";" (
++    lib.optionals cudaSupport [
++      "-DGGML_CUDA=on"
++      "-DCUDAToolkit_ROOT=${lib.getDev cudaPackages.cuda_nvcc}"
++      "-DCMAKE_CUDA_COMPILER=${lib.getExe cudaPackages.cuda_nvcc}"
++    ]
++  );
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pathspec
++    pyproject-metadata
++    scikit-build-core
++  ];
++
++  buildInputs = lib.optionals cudaSupport (
++    with cudaPackages;
++    [
++      cuda_cudart # cuda_runtime.h
++      cuda_cccl # <thrust/*>
++      libcublas # cublas_v2.h
++    ]
++  );
++
++  propagatedBuildInputs = [
++    diskcache
++    jinja2
++    numpy
++    typing-extensions
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    scipy
++    huggingface-hub
++  ];
++
++  disabledTests = [
++    # tries to download model from huggingface-hub
++    "test_real_model"
++    "test_real_llama"
++  ];
++
++  pythonImportsCheck = [ "llama_cpp" ];
++
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
++  meta = {
++    description = "Python bindings for llama.cpp";
++    homepage = "https://github.com/abetlen/llama-cpp-python";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kirillrdy ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e15b48dcb152..64247563f162 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7366,6 +7366,8 @@ self: super: with self; {
+ 
+   lizard = callPackage ../development/python-modules/lizard { };
+ 
++  llama-cpp-python = callPackage ../development/python-modules/llama-cpp-python { };
++
+   llama-cloud = callPackage ../development/python-modules/llama-cloud { };
+ 
+   llama-index = callPackage ../development/python-modules/llama-index { };

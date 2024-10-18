@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: don't use system rm and mktemp
-Date: Fri, 18 Oct 2024 18:12:45 +0000
-Message-ID: <310195.closed.1729275165@nixpkgs.nixlore.dev>
-In-Reply-To: <310195@nixpkgs.nixlore.dev>
-References: <310195@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud28 notify_push Failed to connect to database
+Date: Fri, 18 Oct 2024 18:25:34 +0000
+Message-ID: <310335.closed.1729275934@nixpkgs.nixlore.dev>
+In-Reply-To: <310335@nixpkgs.nixlore.dev>
+References: <310335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310195
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310335
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

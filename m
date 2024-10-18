@@ -1,47 +1,59 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-play: init at 1.5.8
-Date: Fri, 18 Oct 2024 20:39:39 +0000
-Message-ID: <349627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-play: init at 1.5.8
+Date: Fri, 18 Oct 2024 20:39:40 +0000
+Message-ID: <349627.patch.942de9aafb51@nixpkgs.nixlore.dev>
+In-Reply-To: <349627@nixpkgs.nixlore.dev>
+References: <349627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349627/commits/942de9aafb51f31f63f9512d77208b3a76ad87bd
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Google Play](https://github.com/3052/google): download APK from Google Play or send API requests.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/google-play/package.nix | 34 +++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/go/google-play/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349627
-base-commit: 6b64e01e92272c3d06e114b8eeb5e09b1435bedb
+diff --git a/pkgs/by-name/go/google-play/package.nix b/pkgs/by-name/go/google-play/package.nix
+new file mode 100644
+index 000000000000..4dece9445825
+--- /dev/null
++++ b/pkgs/by-name/go/google-play/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++}:
++
++buildGoModule rec {
++  pname = "google-play";
++  version = "1.5.8";
++
++  src = fetchFromGitHub {
++    owner = "3052";
++    repo = "google";
++    rev = "v${version}";
++    hash = "sha256-viAqy/vFbkzW45oCUd3kvkR/8BzPYe/XdPJEpeSmcY0=";
++  };
++
++  subPackages = [
++    "internal/play"
++    "internal/badging"
++  ];
++
++  vendorHash = "sha256-C04/LcTcXaVzl74cTJBIZT+1mBw+cmOT8TllWIm4Jt4=";
++
++  meta = {
++    description = "CLI app to download APK from Google Play or send API requests";
++    maintainers = with lib.maintainers; [ ulysseszhan ];
++    # https://polyformproject.org/licenses/noncommercial/1.0.0
++    license = lib.licenses.unfree;
++    homepage = "https://github.com/3052/google";
++    mainProgram = "play";
++    platforms = lib.platforms.unix;
++  };
++}

@@ -1,27 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/libvirt: fix shellcheck findings with enableStrictShellChecks enabled
-Date: Fri, 18 Oct 2024 22:45:47 +0000
-Message-ID: <349620.rc1807075305@nixpkgs.nixlore.dev>
-In-Reply-To: <349620.rc1807072128@nixpkgs.nixlore.dev>
-References: <349620@nixpkgs.nixlore.dev> <349620.rc1807072128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-play: init at 1.5.8
+Date: Fri, 18 Oct 2024 22:45:52 +0000
+Message-ID: <349627.rc1807075333@nixpkgs.nixlore.dev>
+In-Reply-To: <349627.patch.942de9aafb51@nixpkgs.nixlore.dev>
+References: <349627@nixpkgs.nixlore.dev> <349627.patch.942de9aafb51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349620#discussion_r1807075305
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349627#discussion_r1807075333
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-> @@ -426,9 +426,11 @@ in
+> diff --git a/pkgs/by-name/go/google-play/package.nix b/pkgs/by-name/go/google-play/package.nix
+> @@ -0,0 +1,34 @@
 > [...]
->              libvirt/nwfilter/*.xml );
->          do
-> -            mkdir -p /var/lib/$(dirname $i) -m 755
-> -            if [ ! -e /var/lib/$i ]; then
-> -              cp -pd ${cfg.package}/var/lib/$i /var/lib/$i
-> +            # Intended behavior
-> +            # shellcheck disable=SC2174
-> +            mkdir -p "/var/lib/$(dirname "$i")" -m 755
+> +  lib,
+> +  fetchFromGitHub,
+> +  buildGoModule,
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "google-play";
+> +  version = "2024-10-18";
 
-Yes, but the for loop includes files that are two folders deep. I thought about rewriting this code using `install` perhaps.
+Why not package https://github.com/3052/google/releases/tag/v1.5.8 ?

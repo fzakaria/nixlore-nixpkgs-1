@@ -1,38 +1,47 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bitwarden-desktop
-Date: Fri, 18 Oct 2024 09:34:01 +0000
-Message-ID: <349491.c2421972511@nixpkgs.nixlore.dev>
-In-Reply-To: <349491@nixpkgs.nixlore.dev>
-References: <349491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-whatsapp: 0.10.9 -> 0.11.0
+Date: Fri, 18 Oct 2024 09:35:17 +0000
+Message-ID: <349492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349491#issuecomment-2421972511
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349492
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't seem to reproduce this on master or 27e30d1 (from your `nix-info`):
+https://github.com/mautrix/whatsapp/releases/tag/v0.11.0
 
-```text
-Running phase: checkPhase
-~/source/apps/desktop/desktop_native ~/source
-Executing cargoCheckHook
-+ cargo test -j 2 --profile release --target x86_64-unknown-linux-gnu --offline -- --test-threads=2 --skip=password::password::tests::test
-warning: `/build/.cargo/config` is deprecated in favor of `config.toml`
-note: if you need to support cargo 1.38 or earlier, you can symlink `config` to `config.toml`
-   Compiling proc-macro2 v1.0.86
-   Compiling unicode-ident v1.0.12
-   Compiling serde v1.0.209
-   Compiling quote v1.0.37
-   Compiling syn v2.0.77
-   Compiling equivalent v1.0.1
-   Compiling libc v0.2.155
-   Compiling hashbrown v0.14.5
-   Compiling indexmap v2.5.0
-   Compiling toml_datetime v0.6.8
-   Compiling serde_spanned v0.6.7
-   Compiling cfg-if v1.0.0
-   Compiling winnow v0.6.18
-   ... continues and build completes ...
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349492
+base-commit: e4048428cfa48a945ade2c9c1d6fc85416b99bf5

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystfel: 0.11.0 -> 0.11.1
-Date: Fri, 18 Oct 2024 06:26:27 +0000
-Message-ID: <348763.c2421529381@nixpkgs.nixlore.dev>
-In-Reply-To: <348763@nixpkgs.nixlore.dev>
-References: <348763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtbase: enable debug info
+Date: Fri, 18 Oct 2024 06:59:24 +0000
+Message-ID: <348759.merged.1729234764@nixpkgs.nixlore.dev>
+In-Reply-To: <348759@nixpkgs.nixlore.dev>
+References: <348759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348763#issuecomment-2421529381
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348759
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4704
+Merged into staging-next as a07d9f487da45947c1c17095e0aabcee5d764cb9.

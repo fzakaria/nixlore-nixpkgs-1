@@ -1,15 +1,17 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-abbr: adding completions + removing redudant bin directory
-Date: Fri, 18 Oct 2024 14:39:57 +0000
-Message-ID: <348162.c2422636111@nixpkgs.nixlore.dev>
-In-Reply-To: <348162@nixpkgs.nixlore.dev>
-References: <348162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mihomo-party: 1.4.5 -> 1.5.6
+Date: Fri, 18 Oct 2024 15:54:48 +0000
+Message-ID: <348111.c2422781294@nixpkgs.nixlore.dev>
+In-Reply-To: <348111@nixpkgs.nixlore.dev>
+References: <348111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348162#issuecomment-2422636111
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348111#issuecomment-2422781294
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At this point it's rewriting the whole `installPhase` -> one unified commit.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4708

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: Fix broken `-I` option
-Date: Fri, 18 Oct 2024 16:24:55 +0000
-Message-ID: <348886.c2422833170@nixpkgs.nixlore.dev>
-In-Reply-To: <348886@nixpkgs.nixlore.dev>
-References: <348886@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.pyqt6 (calibre dependency)
+Date: Fri, 18 Oct 2024 18:08:49 +0000
+Message-ID: <348845.c2422989045@nixpkgs.nixlore.dev>
+In-Reply-To: <348845@nixpkgs.nixlore.dev>
+References: <348845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348886#issuecomment-2422833170
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348845#issuecomment-2422989045
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/run-current-system-sw-bin-nixos-rebuild-unknown-option-i/54537/2
+Regarding ^: That will not properly work as qt is impure and loading two qt versions usually results in crashes and weird behavior.

@@ -1,27 +1,47 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.torchbench: 0.0.31
-Date: Sat, 19 Oct 2024 15:27:07 +0000
-Message-ID: <349472.rc1807386373@nixpkgs.nixlore.dev>
-In-Reply-To: <349472.patch.3add64b034f7@nixpkgs.nixlore.dev>
-References: <349472@nixpkgs.nixlore.dev> <349472.patch.3add64b034f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] erlang: 25.3.2.13 -> 25.3.2.15, erlang_26: 26.2.5.1 -> 26.2.5.4, erlang_27: 27.0.1 -> 27.1.2
+Date: Sat, 19 Oct 2024 15:27:08 +0000
+Message-ID: <349428.c2423965133@nixpkgs.nixlore.dev>
+In-Reply-To: <349428@nixpkgs.nixlore.dev>
+References: <349428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349472#discussion_r1807386373
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349428#issuecomment-2423965133
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sotabenchapi/default.nix b/pkgs/development/python-modules/sotabenchapi/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-thbVH4aLmEgi8K17PkmbUg4nHqGj+dEiXPDILjvQMzk=";
-> +  };
-> +
-> +  postPatch = ''
-> +    touch requirements.txt
-> +  '';
+Currently still building but the so far failing dependency now build
+```diff
+diff --git a/pkgs/servers/pleroma/default.nix b/pkgs/servers/pleroma/default.nix
+index 565fb8ad52e3..2d56d3d3f4c9 100644
+--- a/pkgs/servers/pleroma/default.nix
++++ b/pkgs/servers/pleroma/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   beamPackages,
+   fetchFromGitHub,
+   fetchFromGitLab,
+@@ -11,6 +12,7 @@
+   vips,
+   pkg-config,
+   glib,
++  darwin,
+   ...
+ }:
+ 
+@@ -94,7 +96,7 @@ beamPackages.mixRelease rec {
+         buildInputs = [
+           vips
+           glib.dev
+-        ];
++        ] ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Foundation darwin.apple_sdk.frameworks.AppKit darwin.apple_sdk.frameworks.Kerberos ];
+         VIX_COMPILATION_MODE = "PLATFORM_PROVIDED_LIBVIPS";
+       };
+ 
+```
 
-You removed my comments ?
+edit: build succeeded

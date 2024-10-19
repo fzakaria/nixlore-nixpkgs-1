@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_technitium-dns-server_13.0.1_=E2=86=92_13.0?= =?utf-8?q?.2?=
-Date: Sat, 19 Oct 2024 20:51:13 +0000
-Message-ID: <347138.closed.1729371073@nixpkgs.nixlore.dev>
-In-Reply-To: <347138@nixpkgs.nixlore.dev>
-References: <347138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Sat, 19 Oct 2024 21:54:16 +0000
+Message-ID: <347222.r2379753834@nixpkgs.nixlore.dev>
+In-Reply-To: <347222@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347138
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#pullrequestreview-2379753834
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Titaniumtown <Titaniumtown@users.noreply.github.com>

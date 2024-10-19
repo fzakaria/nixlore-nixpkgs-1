@@ -1,15 +1,16 @@
-From: "allout58" <allout58@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ersatztv: init at 0.8.7-beta; nixos/ersatztv init module
-Date: Tue, 15 Oct 2024 01:45:13 +0000
-Message-ID: <330706.closed.1728956713@nixpkgs.nixlore.dev>
-In-Reply-To: <330706@nixpkgs.nixlore.dev>
-References: <330706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-output-monitor: 2.1.2 -> 2.1.3
+Date: Sat, 19 Oct 2024 15:08:58 +0000
+Message-ID: <330720.c2423942938@nixpkgs.nixlore.dev>
+In-Reply-To: <330720@nixpkgs.nixlore.dev>
+References: <330720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330706
-X-GitHub-Login: allout58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330720#issuecomment-2423942938
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-24.05`:
+- #349802

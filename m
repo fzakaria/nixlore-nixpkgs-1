@@ -1,26 +1,15 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] monit: 5.34.0 -> 5.34.2
-Date: Sat, 19 Oct 2024 23:12:10 +0000
-Message-ID: <348610.c2424279818@nixpkgs.nixlore.dev>
+Date: Sat, 19 Oct 2024 23:12:33 +0000
+Message-ID: <348610.merged.1729379553@nixpkgs.nixlore.dev>
 In-Reply-To: <348610@nixpkgs.nixlore.dev>
 References: <348610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348610#issuecomment-2424279818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348610
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 348610`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- monit
+Merged into master as 92d82d989a419f92358a19bb92044df88096a8d0.

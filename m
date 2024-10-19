@@ -1,17 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: remove more unmaintained gtk2 packages
-Date: Sat, 19 Oct 2024 17:11:28 +0000
-Message-ID: <349744.rc1807430605@nixpkgs.nixlore.dev>
-In-Reply-To: <349744.rc1807421472@nixpkgs.nixlore.dev>
-References: <349744@nixpkgs.nixlore.dev> <349744.rc1807421472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rdkafka: switch to cmake, split outputs, remove static library from non-static targets, fix static build
+Date: Sat, 19 Oct 2024 17:35:15 +0000
+Message-ID: <349725.r2379651521@nixpkgs.nixlore.dev>
+In-Reply-To: <349725@nixpkgs.nixlore.dev>
+References: <349725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349744#discussion_r1807430605
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349725#pullrequestreview-2379651521
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/viewnior/default.nix b/pkgs/applications/graphics/viewnior/default.nix
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/349819
+Built `pkgsStatic.rdkafka` on `x86_64-linux` and `aarch64-darwin`.
+
+Reviewed-by: tobim <tobim@users.noreply.github.com>

@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: 0.6.0 -> 0.7.0
-Date: Fri, 18 Oct 2024 23:00:47 +0000
-Message-ID: <347635.merged.1729292447@nixpkgs.nixlore.dev>
-In-Reply-To: <347635@nixpkgs.nixlore.dev>
-References: <347635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] less: adopt and rewrite (staging)
+Date: Sat, 19 Oct 2024 00:03:11 +0000
+Message-ID: <347958.rc1807114784@nixpkgs.nixlore.dev>
+In-Reply-To: <347958.rc1797543376@nixpkgs.nixlore.dev>
+References: <347958@nixpkgs.nixlore.dev> <347958.rc1797543376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347635
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347958#discussion_r1807114784
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c4d1ac6f43755f883b74b46bfd4c54075944761.
+> diff --git a/pkgs/by-name/le/less/package.nix b/pkgs/by-name/le/less/package.nix
+> @@ -22,21 +27,30 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    configureFlags = [
+> -    # Look for 'sysless' in /etc.
+> -    "--sysconfdir=/etc"
+> -    "--with-regex=pcre2"
+> -  ] ++ lib.optional withSecure "--with-secure";
+> +    "--sysconfdir=/etc" # Look for 'sysless' in /etc
+> +    (lib.withFeatureAs true "regex" "pcre2")
+> +    (lib.withFeature withSecure "secure")
+
+Well, this PR changes nothing when compared to the previous one.
+At most it includes a `"--with-secure-no"` flag.
+
+Ah, and strictDeps!

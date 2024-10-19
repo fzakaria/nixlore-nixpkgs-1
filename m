@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] os-prober: 1.81 -> 1.83
-Date: Sat, 19 Oct 2024 20:09:48 +0000
-Message-ID: <349856.patch.4e063a0511ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixosTests.os-prober: fix
+Date: Sat, 19 Oct 2024 20:09:49 +0000
+Message-ID: <349856.patch.739f62465206@nixpkgs.nixlore.dev>
 In-Reply-To: <349856@nixpkgs.nixlore.dev>
 References: <349856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349856/commits/4e063a0511ad910b7c1a6bcba324ffce9efe3047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349856/commits/739f62465206a75be4128c7cf54e7ffa62fe63af
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/os-prober/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/os-prober.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/os-prober/default.nix b/pkgs/tools/misc/os-prober/default.nix
-index f48aae8e6df5..cfe673bd58f6 100644
---- a/pkgs/tools/misc/os-prober/default.nix
-+++ b/pkgs/tools/misc/os-prober/default.nix
-@@ -11,14 +11,14 @@ lvm2        # lvs
- }:
+diff --git a/nixos/tests/os-prober.nix b/nixos/tests/os-prober.nix
+index 034de0620d88..18b646c80890 100644
+--- a/nixos/tests/os-prober.nix
++++ b/nixos/tests/os-prober.nix
+@@ -84,6 +84,10 @@ in {
+           docbook5
+           docbook_xsl_ns
+           grub2
++          nixos-artwork.wallpapers.simple-dark-gray-bootloader
++          perlPackages.FileCopyRecursive
++          perlPackages.XMLSAX
++          perlPackages.XMLSAXBase
+           kbd
+           kbd.dev
+           kmod.dev
+@@ -92,16 +96,20 @@ in {
+           libxml2.bin
+           libxslt.bin
+           nixos-artwork.wallpapers.simple-dark-gray-bottom
+-          ntp
++          perlPackages.ConfigIniFiles
++          perlPackages.FileSlurp
++          perlPackages.JSON
+           perlPackages.ListCompare
+           perlPackages.XMLLibXML
+-          python3
++          # make-options-doc/default.nix
++          (python3.withPackages (p: [ p.mistune ]))
+           shared-mime-info
+-          stdenv
+           sudo
++          switch-to-configuration-ng
+           texinfo
+           unionfs-fuse
+           xorg.lndir
++          os-prober
  
- stdenv.mkDerivation rec {
--  version = "1.81";
-+  version = "1.83";
-   pname = "os-prober";
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "installer-team";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-3FXfGadIcmKp4qn6ZDcOSQHYsUNP2ObL1cJesNle+8A=";
-+    sha256 = "sha256-cTufM82YE1L7d3kIOtncICInBPEw4o4NzQXB4uDrMKI=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+           # add curl so that rather than seeing the test attempt to download
+           # curl's tarball, we see what it's trying to download

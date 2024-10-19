@@ -1,71 +1,40 @@
-From: "eymeric" <eymericdechelette@gmail.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] antares: add .desktop file install
-Date: Sat, 19 Oct 2024 15:32:09 +0000
-Message-ID: <349806.patch.4fec5df90879@nixpkgs.nixlore.dev>
-In-Reply-To: <349806@nixpkgs.nixlore.dev>
-References: <349806@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_gcc_14.2_=E2=86=92_15?=
+Date: Sat, 19 Oct 2024 15:33:55 +0000
+Message-ID: <349807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349806/commits/4fec5df9087951b55334aa3052e47c058c759a6e
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349807
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/antares/package.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+- Package name: gcc 15
+- Latest released version: 15
 
-diff --git a/pkgs/by-name/an/antares/package.nix b/pkgs/by-name/an/antares/package.nix
-index eea89f2ff8dd..e5cc1e500a47 100644
---- a/pkgs/by-name/an/antares/package.nix
-+++ b/pkgs/by-name/an/antares/package.nix
-@@ -4,6 +4,8 @@
-   buildNpmPackage,
-   electron,
-   nodejs,
-+  makeDesktopItem,
-+  copyDesktopItems,
- }:
- 
- buildNpmPackage rec {
-@@ -28,6 +30,8 @@ buildNpmPackage rec {
- 
-   buildInputs = [ nodejs ];
- 
-+  nativeBuildInputs = [ copyDesktopItems ];
-+
-   npmBuildScript = "compile";
- 
-   installPhase = ''
-@@ -38,12 +42,30 @@ buildNpmPackage rec {
-     makeWrapper ${lib.getExe electron} $out/bin/antares \
-       --add-flags $out/lib/node_modules/antares/main.js
-     runHook postInstall
-+
-+    # Install icon files
-+    mkdir -pv $out/share/icon/
-+    cp assets/icon.ico $out/share/icon/antares.ico
-   '';
- 
-   npmFlags = [ "--legacy-peer-deps" ];
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-   env.PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
- 
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = pname;
-+      desktopName = "Antares SQL";
-+      exec = pname;
-+      icon = pname;
-+      terminal = false;
-+      type = "Application";
-+      startupWMClass = pname;
-+      comment = "A modern, fast and productivity driven SQL client with a focus in UX";
-+      categories = [ "Development" ];
-+    })
-+  ];
-+
-   meta = with lib; {
-     description = "Modern, fast and productivity driven SQL client with a focus in UX";
-     homepage = "https://github.com/antares-sql/antares";
+- Current version on the unstable channel: gcc14
+- Current version on the stable/release channel: gcc14
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@vcunat
+@Synthetica9
+@Ericson2314
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+It's a recent version that I think that was released ~2 days ago: https://gcc.gnu.org/gcc-15/changes.html
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/349807

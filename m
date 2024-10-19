@@ -1,15 +1,30 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tellico: 3.5.5 -> 4.0.1
-Date: Sat, 19 Oct 2024 22:43:00 +0000
-Message-ID: <349210.merged.1729377780@nixpkgs.nixlore.dev>
-In-Reply-To: <349210@nixpkgs.nixlore.dev>
-References: <349210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bartender: 5.1.8 -> 5.2.3
+Date: Sat, 19 Oct 2024 22:47:26 +0000
+Message-ID: <349098.r2379773556@nixpkgs.nixlore.dev>
+In-Reply-To: <349098@nixpkgs.nixlore.dev>
+References: <349098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349098#pullrequestreview-2379773556
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf32a94bc9fa79d957f68a710e5982fc3502f3d4.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349098`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bartender
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

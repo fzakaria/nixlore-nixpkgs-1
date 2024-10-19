@@ -1,17 +1,32 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_zfs=5Funstable:_2.2.6_=E2=86=92_2.3.0-rc2?=
-Date: Sat, 19 Oct 2024 15:31:48 +0000
-Message-ID: <348703.c2423968532@nixpkgs.nixlore.dev>
-In-Reply-To: <348703@nixpkgs.nixlore.dev>
-References: <348703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/swapspace: init module
+Date: Sat, 19 Oct 2024 15:50:42 +0000
+Message-ID: <348588.rc1807391348@nixpkgs.nixlore.dev>
+In-Reply-To: <348588.rc1800377347@nixpkgs.nixlore.dev>
+References: <348588@nixpkgs.nixlore.dev> <348588.rc1800377347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348703#issuecomment-2423968532
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348588#discussion_r1807391348
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems there are failures that will require 2.3.x-specific features. My main motivator isn’t getting the latest ZFS features, but rather not getting left in the dust as kernels get deprecated & OpenZFS lags fairly regularly.
+> diff --git a/nixos/modules/services/system/swapspace.nix b/nixos/modules/services/system/swapspace.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +        "swap.target"
+> +      ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      documentation = [ "man:swapspace(8)" ];
+> +      description = "Swapspace, a dynamic swap space manager";
+> +      serviceConfig = {
+> +        ExecStart = "${lib.getExe cfg.package} -c ${configFile}";
+> +        StateDirectory = lib.mkIf (cfg.settings.swappath == "/var/lib/swapspace") "swapspace";
 
-https://paste.sr.ht/~toastal/2cf1d54a473aa1ae6add02328020e7c2975040b0
+```shell
+$ sudo ls -l /var/lib | rg swapspace
+drwx------  2 root            root            4096 Oct 15 12:04 swapspace
+$ ls -l /var/lib/swapspace
+"/var/lib/swapspace": Permission denied (os error 13)
+```

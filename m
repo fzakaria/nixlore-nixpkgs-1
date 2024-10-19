@@ -1,15 +1,47 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pppd: 2.5.0 -> 2.5.1
-Date: Sat, 19 Oct 2024 09:15:43 +0000
-Message-ID: <349639.closed.1729329343@nixpkgs.nixlore.dev>
-In-Reply-To: <349639@nixpkgs.nixlore.dev>
-References: <349639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstyle: 0.11.35 -> 0.12.0
+Date: Sat, 19 Oct 2024 09:24:45 +0000
+Message-ID: <349730.c2423716029@nixpkgs.nixlore.dev>
+In-Reply-To: <349730@nixpkgs.nixlore.dev>
+References: <349730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349639
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349730#issuecomment-2423716029
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349730`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typstyle
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typstyle
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typstyle
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typstyle

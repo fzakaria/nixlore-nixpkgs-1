@@ -1,56 +1,101 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opengist: 1.6.1 -> 1.7.5
-Date: Sat, 19 Oct 2024 07:20:38 +0000
-Message-ID: <349718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opengist: 1.6.1 -> 1.7.5
+Date: Sat, 19 Oct 2024 07:20:39 +0000
+Message-ID: <349718.patch.f9bd834055a2@nixpkgs.nixlore.dev>
+In-Reply-To: <349718@nixpkgs.nixlore.dev>
+References: <349718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349718/commits/f9bd834055a24d6d776d7331357cf9745e511407
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-nixfmt
-add self as maintainer
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-    - cross compiled and ran with emulation (nixos binfmt)
-    - result -> /nix/store/zr9f6l5zaihnvndmnyjvspsf3agzqs7n-opengist-aarch64-unknown-linux-gnu-1.7.5
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-  ```
-  1 package updated:
-  opengist (1.6.1 → 1.7.5)
-  1 package built:
-  opengist
-  ```
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
+ pkgs/by-name/op/opengist/package.nix | 40 +++++++++++++++++++++-------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349718
-base-commit: 8474a26e8ab59ff4a60c600e042ea2b363e4abd1
+diff --git a/pkgs/by-name/op/opengist/package.nix b/pkgs/by-name/op/opengist/package.nix
+index 03b23225ada8..c19fc6fcc702 100644
+--- a/pkgs/by-name/op/opengist/package.nix
++++ b/pkgs/by-name/op/opengist/package.nix
+@@ -1,20 +1,37 @@
+-{ lib, buildGoModule, buildNpmPackage, fetchFromGitHub, moreutils, jq, git }:
++{
++  lib,
++  buildGoModule,
++  buildNpmPackage,
++  fetchFromGitHub,
++  moreutils,
++  npm-lockfile-fix,
++  jq,
++  git,
++}:
+ let
+   # finalAttrs when 🥺 (buildGoModule does not support them)
+   # https://github.com/NixOS/nixpkgs/issues/273815
+-  version = "1.6.1";
++  version = "1.7.5";
+   src = fetchFromGitHub {
+     owner = "thomiceli";
+     repo = "opengist";
+     rev = "v${version}";
+-    hash = "sha256-rJ8oiH08kSSFNgPHKGo68Oi1i3L1SEJyHuzoxKMOZME=";
++    hash = "sha256-mZ4j9UWdKa3nygcRO5ceyONetkks3ZGWxvzD34eOXew=";
++
++    # follow https://github.com/thomiceli/opengist/pull/350 and remove here
++    postFetch = ''
++      ${lib.getExe npm-lockfile-fix} $out/package-lock.json
++    '';
+   };
+ 
+   frontend = buildNpmPackage {
+     pname = "opengist-frontend";
+     inherit version src;
+ 
+-    nativeBuildInputs = [ moreutils jq ];
++    nativeBuildInputs = [
++      moreutils
++      jq
++    ];
+ 
+     # npm complains of "invalid package". shrug. we can give it a version.
+     preBuild = ''
+@@ -33,15 +50,17 @@ let
+       cp -R public $out
+     '';
+ 
+-    npmDepsHash = "sha256-Sy321tIQOOrypk+EOGGixEzrPdhA9U8Hak+DOS+d00A=";
++    npmDepsHash = "sha256-cITkgRvWOml6uH77WkiNgFedEuPNze63Gntet09uS5w=";
+   };
+ in
+ buildGoModule {
+   pname = "opengist";
+   inherit version src;
+-  vendorHash = "sha256-IorqXJKzUTUL5zfKRipZaJtRlwVOmTwolJXFG/34Ais=";
+-  tags = [
+-    "fs_embed"
++  vendorHash = "sha256-6PpS/dsonc/akBn8NwUIVFNe2FjynAhF1TYIYT9K/ws=";
++  tags = [ "fs_embed" ];
++  ldflags = [
++    "-s"
++    "-X github.com/thomiceli/opengist/internal/config.OpengistVersion=v${version}"
+   ];
+ 
+   # required for tests
+@@ -62,10 +81,11 @@ buildGoModule {
+ 
+   meta = {
+     description = "Self-hosted pastebin powered by Git";
+-    mainProgram = "opengist";
+     homepage = "https://github.com/thomiceli/opengist";
+     license = lib.licenses.agpl3Only;
+-    maintainers = [ ];
++    changelog = "https://github.com/thomiceli/opengist/blob/master/CHANGELOG.md";
+     platforms = lib.platforms.unix;
++    maintainers = [ ];
++    mainProgram = "opengist";
+   };
+ }

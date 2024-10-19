@@ -1,80 +1,84 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] leafpad: remove
-Date: Sat, 19 Oct 2024 11:21:29 +0000
-Message-ID: <349744.patch.9fb2ae4da5c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] qxw: remove
+Date: Sat, 19 Oct 2024 11:21:30 +0000
+Message-ID: <349744.patch.f82db33d804f@nixpkgs.nixlore.dev>
 In-Reply-To: <349744@nixpkgs.nixlore.dev>
 References: <349744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349744/commits/9fb2ae4da5c25cb567e4d5b30eeea5a864af9493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349744/commits/f82db33d804f5dd87d374cf87bd135baa3757a3a
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/leafpad/default.nix | 28 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 30 deletions(-)
- delete mode 100644 pkgs/applications/editors/leafpad/default.nix
+ pkgs/applications/editors/qxw/default.nix | 32 -----------------------
+ pkgs/top-level/aliases.nix                |  1 +
+ pkgs/top-level/all-packages.nix           |  2 --
+ 3 files changed, 1 insertion(+), 34 deletions(-)
+ delete mode 100644 pkgs/applications/editors/qxw/default.nix
 
-diff --git a/pkgs/applications/editors/leafpad/default.nix b/pkgs/applications/editors/leafpad/default.nix
+diff --git a/pkgs/applications/editors/qxw/default.nix b/pkgs/applications/editors/qxw/default.nix
 deleted file mode 100644
-index b5beb0d74d8a..000000000000
---- a/pkgs/applications/editors/leafpad/default.nix
+index 53cdbcfc2707..000000000000
+--- a/pkgs/applications/editors/qxw/default.nix
 +++ /dev/null
-@@ -1,28 +0,0 @@
--{ lib, stdenv, fetchurl, intltool, pkg-config, gtk2 }:
+@@ -1,32 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, gtk2, pcre }:
 -
 -stdenv.mkDerivation rec {
--  version = "0.8.19";
--  pname = "leafpad";
+-  pname = "qxw";
+-  version = "20200708";
+-
 -  src = fetchurl {
--    url = "https://download.savannah.gnu.org/releases/leafpad/${pname}-${version}.tar.gz";
--    sha256 = "sha256-B9P3EvTb0KMyUf0d7hTiGv3J+SCQ/HaMEasKxVatvpc=";
+-    url = "https://www.quinapalus.com/qxw-${version}.tar.gz";
+-    sha256 = "1si3ila7137c7x4mp3jv1q1mh3jp0p4khir1yz1rwy0mp3znwv7d";
 -  };
 -
--  nativeBuildInputs = [ pkg-config intltool ];
--  buildInputs = [ gtk2 ];
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ gtk2 pcre ];
 -
--  hardeningDisable = [ "format" ];
+-  makeFlags = [ "DESTDIR=$(out)" ];
 -
--  configureFlags = [
--    "--enable-chooser"
--  ];
+-  patchPhase = ''
+-    sed -i 's/ `dpkg-buildflags[^`]*`//g;
+-            /mkdir -p/d;
+-            s/cp -a/install -D/;
+-            s,/usr/games,/bin,' Makefile
+-  '';
 -
 -  meta = with lib; {
--    description = "Notepad clone for GTK 2.0";
--    homepage = "http://tarot.freeshell.org/leafpad";
+-    description = "Program to help create and publish crosswords";
+-    homepage = "https://www.quinapalus.com/qxw.html";
+-    license = licenses.gpl2;
+-    maintainers = [ maintainers.tckmn ];
 -    platforms = platforms.linux;
--    maintainers = [ maintainers.flosse ];
--    license = licenses.gpl3;
--    mainProgram = "leafpad";
+-    mainProgram = "qxw";
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 5cbb59c38390..d46f3ab7ec34 100644
+index d46f3ab7ec34..a01d0d55719e 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -568,6 +568,7 @@ mapAliases {
-   LASzip = laszip; # Added 2024-06-12
-   LASzip2 = laszip_2; # Added 2024-06-12
-   latinmodern-math = lmmath;
-+  leafpad = throw "'leafpad' has been removed due to lack of maintenance upstream. Consider using 'xfce.mouspad' instead"; # Added 2024-10-19
-   ledger_agent = ledger-agent; # Added 2024-01-07
-   lfs = dysk; # Added 2023-07-03
-   libAfterImage = throw "'libAfterImage' has been removed from nixpkgs, as it's no longer in development for a long time"; # Added 2024-06-01
+@@ -984,6 +984,7 @@ mapAliases {
+   quicklispPackagesFor = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   quicklispPackagesGCL = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   quicklispPackagesSBCL = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
++  qxw = throw "'qxw' has been removed due to lack of maintenance upstream. Consider using 'crosswords' instead"; # Added 2024-10-19
+ 
+   ### R ###
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 37c8ca584fdf..6ef2cb0a9710 100644
+index 6ef2cb0a9710..0934286e692b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9577,8 +9577,6 @@ with pkgs;
+@@ -32057,8 +32057,6 @@ with pkgs;
+     inherit (__splicedPackages.libsForQt5) qtbase qtwebengine wrapQtAppsHook qtwayland;
+   };
  
-   ldns = callPackage ../development/libraries/ldns { };
- 
--  leafpad = callPackage ../applications/editors/leafpad { };
+-  qxw = callPackage ../applications/editors/qxw { };
 -
-   leanblueprint = with python3Packages; toPythonApplication leanblueprint;
- 
-   leanify = callPackage ../tools/misc/leanify { };
+   rakarrack = callPackage ../applications/audio/rakarrack {
+     fltk = fltk13;
+   };

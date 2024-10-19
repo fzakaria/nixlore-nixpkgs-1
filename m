@@ -1,34 +1,51 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/by-name/li/libamqpcpp/package.nix
-Date: Sat, 19 Oct 2024 12:55:27 +0000
-Message-ID: <349764.patch.09f9e5f3b658@nixpkgs.nixlore.dev>
-In-Reply-To: <349764@nixpkgs.nixlore.dev>
-References: <349764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] c-intro-and-ref: init at 0.0-unstable-2024-08-31
+Date: Sat, 19 Oct 2024 12:56:47 +0000
+Message-ID: <349765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349764/commits/09f9e5f3b65840009a254caf4585895bec9b371e
-X-GitHub-Login: fliiiix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349765
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libamqpcpp/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Add [GNU C Language Introduction and Reference Manual](https://www.gnu.org/software/c-intro-and-ref/) by Richard Stallman, et al. Until now, the manual is installed as a PDF file `share/doc/c-intro-and-ref/c.pdf` and a series of Info documents `share/info/c.info*`.
 
-diff --git a/pkgs/by-name/li/libamqpcpp/package.nix b/pkgs/by-name/li/libamqpcpp/package.nix
-index a90098b269e2..dfabbdb40c3a 100644
---- a/pkgs/by-name/li/libamqpcpp/package.nix
-+++ b/pkgs/by-name/li/libamqpcpp/package.nix
-@@ -17,9 +17,10 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-iaOXdDIJOBXHyjE07CvU4ApTh71lmtMCyU46AV+MGXQ=";
-   };
- 
--  buildInputs = [ openssl ];
-   nativeBuildInputs = [ cmake ];
- 
-+  buildInputs = [ openssl ];
-+
-   patches = [ ./libamqpcpp-darwin.patch ];
- 
-   enableParallelBuilding = true;
+## Limitations
+
+- The DocBook output failed to build: `Not a HASH reference at (texinfo)/share/texinfo/Texinfo/Convert/DocBook.pm`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349765
+base-commit: a28378e0b3fecc8f38f08d6597f1d75a2e8d5eb8

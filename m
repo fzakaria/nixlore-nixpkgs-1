@@ -1,45 +1,74 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] viewnior: switch to gtk3 PR
-Date: Sat, 19 Oct 2024 17:10:50 +0000
-Message-ID: <349819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] viewnior: switch to a pr which combines other PRs
+Date: Sat, 19 Oct 2024 17:10:51 +0000
+Message-ID: <349819.patch.286a40b27cdd@nixpkgs.nixlore.dev>
+In-Reply-To: <349819@nixpkgs.nixlore.dev>
+References: <349819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349819/commits/286a40b27cdd1e220984701361aa07f6a17168ed
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://www.github.com/hellosiyan/Viewnior/pull/108
+https://www.github.com/hellosiyan/Viewnior/pull/130
+https://www.github.com/hellosiyan/Viewnior/pull/135
 ---
+ .../graphics/viewnior/default.nix             | 30 +++++++------------
+ 1 file changed, 10 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349819
-base-commit: 926039f1cfb14d80da26728d6361456908945a29
+diff --git a/pkgs/applications/graphics/viewnior/default.nix b/pkgs/applications/graphics/viewnior/default.nix
+index bfd707f55132..70d28b6e5aee 100644
+--- a/pkgs/applications/graphics/viewnior/default.nix
++++ b/pkgs/applications/graphics/viewnior/default.nix
+@@ -1,30 +1,20 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, meson, ninja, pkg-config, desktop-file-utils, gtk2, libpng, exiv2, lcms
++{ lib, stdenv, fetchFromGitHub, fetchpatch, meson, ninja, pkg-config, desktop-file-utils, gtk3, libpng, exiv2, lcms
+ , intltool, gettext, shared-mime-info, glib, gdk-pixbuf, perl}:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "viewnior";
+-  version = "1.8";
++  pname = "viewnior-gtk3";
++  version = "1.8-unstable-2023-11-23";
+ 
+   src = fetchFromGitHub {
+-    owner = "hellosiyan";
++    #owner = "hellosiyan";
++    #repo = "Viewnior";
++    owner = "Artturin";
+     repo = "Viewnior";
+-    rev = "${pname}-${version}";
+-    hash = "sha256-LTahMmcAqgqviUxR624kTozJGTniAAGWKo1ZqXjoG5M=";
++    # https://github.com/hellosiyan/Viewnior/pull/142
++    rev = "23ce6e5630b24509d8009f17a833ad9e59b85fab";
++    hash = "sha256-+/f0+og1Dd7eJK7P83+q4lf4SjzW2g6qNk8ZTxNAuDA=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "viewnior-1.8-change-exiv2-AutoPtr-to-unique_ptr.patch";
+-      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-gfx/viewnior/files/viewnior-1.8-change-exiv2-AutoPtr-to-unique_ptr.patch?id=002882203ad6a2b08ce035a18b95844a9f4b85d0";
+-      hash = "sha256-O3/d7qMiOsYJmz7ekoLM6oaHcuYjEbAfPFuDUWSybfE=";
+-    })
+-    (fetchpatch {
+-      name = "viewnior-1.8-add-support-for-exiv-0.28.0-errors.patch";
+-      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-gfx/viewnior/files/viewnior-1.8-add-support-for-exiv-0.28.0-errors.patch?id=002882203ad6a2b08ce035a18b95844a9f4b85d0";
+-      hash = "sha256-Zjc4CIlelAkbyvX2F1yo/qJjUajtAgF4+FoHWFEIPWY=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     meson
+     ninja
+@@ -35,7 +25,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    gtk2
++    gtk3
+     libpng
+     exiv2
+     lcms

@@ -1,15 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: use SeaBIOS' `passthru.firmware` attribute
-Date: Fri, 18 Oct 2024 20:42:23 +0000
-Message-ID: <345324.merged.1729284143@nixpkgs.nixlore.dev>
-In-Reply-To: <345324@nixpkgs.nixlore.dev>
-References: <345324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxotron: 2023-07-16 -> 2024-09-23
+Date: Sat, 19 Oct 2024 13:30:25 +0000
+Message-ID: <345437.r2379436736@nixpkgs.nixlore.dev>
+In-Reply-To: <345437@nixpkgs.nixlore.dev>
+References: <345437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345324
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345437#pullrequestreview-2379436736
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b6a7fcdff4cd1c1d0e3de468e0f138e7a71c75f.
+Approved.
+
+Result of `nixpkgs-review pr 345437` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- foxotron
+
+---
+
+LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

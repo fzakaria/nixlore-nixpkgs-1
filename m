@@ -1,27 +1,15 @@
-From: "lonyelon" <lonyelon@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwlb: add option to set custom config.h
-Date: Sat, 19 Oct 2024 11:15:46 +0000
-Message-ID: <349363.rc1807293434@nixpkgs.nixlore.dev>
-In-Reply-To: <349363.rc1806003788@nixpkgs.nixlore.dev>
-References: <349363@nixpkgs.nixlore.dev> <349363.rc1806003788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [perl-updates] remove perl538, rename perl540 to perl5
+Date: Sat, 19 Oct 2024 11:16:23 +0000
+Message-ID: <349288.merged.1729336583@nixpkgs.nixlore.dev>
+In-Reply-To: <349288@nixpkgs.nixlore.dev>
+References: <349288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349363#discussion_r1807293434
-X-GitHub-Login: lonyelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349288
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dw/dwlb/package.nix b/pkgs/by-name/dw/dwlb/package.nix
-> @@ -38,14 +39,37 @@ stdenv.mkDerivation {
-> [...]
-> +    description = "A fast, feature-complete bar for dwl";
->      homepage = "https://github.com/kolunmi/dwlb";
->      license = lib.licenses.gpl3Plus;
->      mainProgram = "dwlb";
-> -    maintainers = with lib.maintainers; [ bot-wxt1221 ];
-> +    maintainers = with lib.maintainers; [
-> +      bot-wxt1221
-> +      lonyelon
-
-Done
+Merged into perl-updates as 491deacb3a246793178ed1a7e1d71ded14a26da9.

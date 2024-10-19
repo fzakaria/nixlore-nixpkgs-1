@@ -1,27 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pixlet: init at 0.33.5
-Date: Sat, 19 Oct 2024 08:26:39 +0000
-Message-ID: <344798.rc1807244521@nixpkgs.nixlore.dev>
-In-Reply-To: <344798.patch.1a2038b4483b@nixpkgs.nixlore.dev>
-References: <344798@nixpkgs.nixlore.dev> <344798.patch.1a2038b4483b@nixpkgs.nixlore.dev>
+Subject: Re: gnome missing 'gnome-backgrounds' attribute, won't rebuild
+Date: Sat, 19 Oct 2024 10:14:33 +0000
+Message-ID: <344987.c2423741688@nixpkgs.nixlore.dev>
+In-Reply-To: <344987@nixpkgs.nixlore.dev>
+References: <344987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344798#discussion_r1807244521
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344987#issuecomment-2423741688
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pixlet/package.nix b/pkgs/by-name/pi/pixlet/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  buildInputs = [
-> +    libwebp
-> +  ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp $GOPATH/bin/pixlet $out/bin/
-> +  '';
+As mentioned above, on 24.05 you need
 
-`runHook preInstall`, `runHook postInstall`
+```nix
+environment.gnome.excludePackages = [ pkgs.gnome.gnome-backgrounds ];
+```
+
+on 24.11 or later it was moved:
+
+```
+environment.gnome.excludePackages = [ pkgs.gnome-backgrounds ];
+```

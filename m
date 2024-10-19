@@ -1,33 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bump yoda and rivet to next major versions, switch to hepmc3
-Date: Sat, 19 Oct 2024 18:14:28 +0000
-Message-ID: <349825.c2424115906@nixpkgs.nixlore.dev>
-In-Reply-To: <349825@nixpkgs.nixlore.dev>
-References: <349825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/suricata: Fix module and add to module-list
+Date: Sat, 19 Oct 2024 18:16:06 +0000
+Message-ID: <349826.rc1807440434@nixpkgs.nixlore.dev>
+In-Reply-To: <349826@nixpkgs.nixlore.dev>
+References: <349826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349825#issuecomment-2424115906
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349826#discussion_r1807440434
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 349825` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/suricata/default.nix b/nixos/modules/services/networking/suricata/default.nix
+> @@ -22,7 +22,10 @@ let
+>      ;
+>  in
+>  {
+> -  meta.maintainers = with lib.maintainers; [ felbinger ];
+> +  meta = {
+> +    maintainers = with lib.maintainers; [ felbinger ];
+> +    buildDocsInSandbox = false;
 
-  1 package failed to build:
+Only 43 hits for `git grep "buildDocsInSandbox = false"` in all of nixpkgs. I don't think that option should be set lightly.
 
-- python312Packages.fastnlo-toolkit
-
-  11 packages built:
-
-- fastnlo-toolkit
-- herwig
-- professor
-- python311Packages.fastnlo-toolkit
-- python311Packages.rivet
-- python311Packages.yoda
-- rivet (python312Packages.rivet)
-- yoda (python312Packages.yoda)
-- sherpa
-- thepeg
-- yoda-with-root
+I suspect things like `default = "${cfg.package}/etc/suricata/reference.config";` in `nixos/modules/services/networking/suricata/settings.nix` is why it fails. Try using `defaultText = ...` and make it build with the default settings?

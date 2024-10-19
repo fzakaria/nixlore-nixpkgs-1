@@ -1,43 +1,67 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pysqueezebox: 0.9.4 -> 10.0.0
-Date: Sat, 19 Oct 2024 13:49:30 +0000
-Message-ID: <349781.patch.b090ba05999f@nixpkgs.nixlore.dev>
-In-Reply-To: <349781@nixpkgs.nixlore.dev>
-References: <349781@nixpkgs.nixlore.dev>
+Subject: Build failure: lunarvim
+Date: Sat, 19 Oct 2024 13:52:49 +0000
+Message-ID: <349782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349781/commits/b090ba05999fd9222656460352c592f7e0724f63
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349782
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rajlaud/pysqueezebox/compare/refs/tags/v0.9.4...v10.0.0
+### Steps To Reproduce
 
-Changelog: https://github.com/rajlaud/pysqueezebox/releases/tag/v10.0.0
+Steps to reproduce the behavior:
+1. build *lunarvim* `nix build github:nixos/nixpkgs/9fd64fc3499912546ce76ad1b4dae6d017f98b07#lunarvim`
+
+### Build log
+```
+error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:34:12:
+           33|
+           34|   strict = derivationStrict drvAttrs;
+             |            ^
+           35|
+
+       … while evaluating derivation 'lunarvim-1.4.0'
+         whose name attribute is located at /nix/store/02kyk6ji56wvs3ic6pngqk3x86jrkanz-source/pkgs/stdenv/generic/make-derivation.nix:336:7
+
+       … while evaluating attribute 'installPhase' of derivation 'lunarvim-1.4.0'
+         at /nix/store/02kyk6ji56wvs3ic6pngqk3x86jrkanz-source/pkgs/by-name/lu/lunarvim/package.nix:101:3:
+          100|
+          101|   installPhase = ''
+             |   ^
+          102|     runHook preInstall
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: 'utillinux' has been renamed to/replaced by 'util-linux'
+```
+### Notify maintainers
+
+@ProminentRetail @lebensterben
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.4, NixOS, 24.11 (Vicuna), 24.11.20241018.c4a6d1b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/8p6g5kry9shcjl00pc9gr763bm8hqkcc-source`
+```
 ---
- pkgs/development/python-modules/pysqueezebox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysqueezebox/default.nix b/pkgs/development/python-modules/pysqueezebox/default.nix
-index 88324b4ef490..cd43bb9211e6 100644
---- a/pkgs/development/python-modules/pysqueezebox/default.nix
-+++ b/pkgs/development/python-modules/pysqueezebox/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "pysqueezebox";
--  version = "0.9.4";
-+  version = "10.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "rajlaud";
-     repo = "pysqueezebox";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xi+mjrEF581NL8iRlEijKEO1CgXUr+u5hgq6UJWfoXA=";
-+    hash = "sha256-p9EwzkKkNi/jGMXx4sPTSpPk3Uq3Na8WElolNryu2N4=";
-   };
- 
-   build-system = [ setuptools ];
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/349782

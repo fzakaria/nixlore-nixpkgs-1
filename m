@@ -1,46 +1,67 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dr56ekgbb" <dr56ekgbb@mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waveterm: 0.8.10 -> 0.8.12
-Date: Sat, 19 Oct 2024 16:46:51 +0000
-Message-ID: <349815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waveterm: 0.8.10 -> 0.8.12
+Date: Sat, 19 Oct 2024 16:46:52 +0000
+Message-ID: <349815.patch.98b70abd0b12@nixpkgs.nixlore.dev>
+In-Reply-To: <349815@nixpkgs.nixlore.dev>
+References: <349815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349815/commits/98b70abd0b12662a2ff64ddc2beec9b6f924d6a4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wavetermdev/waveterm/releases
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wa/waveterm/package.nix | 10 +++++-----
+ pkgs/by-name/wa/waveterm/update.sh   |  5 ++---
+ 2 files changed, 7 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349815
-base-commit: 746cf3d0e76c1bc57d4be5e1397b07fabad54bf6
+diff --git a/pkgs/by-name/wa/waveterm/package.nix b/pkgs/by-name/wa/waveterm/package.nix
+index 9d13d24abdc8..7f762178a93c 100644
+--- a/pkgs/by-name/wa/waveterm/package.nix
++++ b/pkgs/by-name/wa/waveterm/package.nix
+@@ -33,7 +33,7 @@
+ 
+ let
+   pname = "waveterm";
+-  version = "0.8.10";
++  version = "0.8.12";
+ 
+   src =
+     let
+@@ -46,10 +46,10 @@ let
+         aarch64-darwin = "Wave-darwin-arm64-${version}.zip";
+       };
+       hash = selectSystem {
+-        x86_64-linux = "sha256-jhXHuzHMwo9U5B+FA2xAreOYRVroMCXqDo+9pjAyh0Q=";
+-        aarch64-linux = "sha256-JnKkjG67uvYNod+uosJ+svTAm9bulJzTpza3jQie1yQ=";
+-        x86_64-darwin = "sha256-Dk/pKZrqkjKc7WEGkrLdZdgUEaz8ndXjZuINyVNxEa8=";
+-        aarch64-darwin = "sha256-FgBbUrp+Z9K4gmM4mew0NQ2yIjuC+cgYrrYkjv0Ohhg=";
++        x86_64-linux = "sha256-lk+YBlsgS2kOsaesKJ0XMCnbxq5iza/0xG6qWjHLZA8=";
++        aarch64-linux = "sha256-57j5qp/1jGiqJP6Qmfw5XkoyXkNpnaTepfhSzlISExM=";
++        x86_64-darwin = "sha256-jBFkBC4PcWSQNw8A2w+2iUnSLoRvXQ3A0CVqkqfx4dI=";
++        aarch64-darwin = "sha256-pQ3TXKhiCI164qmmDkDFb3WUjd/lX1MnAOWqsQICHR4=";
+       };
+     in
+     fetchurl {
+diff --git a/pkgs/by-name/wa/waveterm/update.sh b/pkgs/by-name/wa/waveterm/update.sh
+index 7950a65e8dfa..d56927f60bb0 100755
+--- a/pkgs/by-name/wa/waveterm/update.sh
++++ b/pkgs/by-name/wa/waveterm/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p bash curl coreutils jq common-updater-scripts
++#!nix-shell -i bash -p bash nixVersions.latest curl coreutils jq common-updater-scripts
+ 
+ latestTag=$(curl https://api.github.com/repos/wavetermdev/waveterm/releases/latest | jq -r ".tag_name")
+ latestVersion="$(expr "$latestTag" : 'v\(.*\)')"
+@@ -19,7 +19,6 @@ for i in \
+     "aarch64-darwin Wave-darwin-arm64"; do
+     set -- $i
+     prefetch=$(nix-prefetch-url "https://github.com/wavetermdev/waveterm/releases/download/v$latestVersion/$2-$latestVersion.zip")
+-    hash=$(nix-hash --type sha256 --to-sri $prefetch)
+-
++    hash=$(nix hash convert --hash-algo sha256 --to sri $prefetch)
+     update-source-version waveterm $latestVersion $hash --system=$1 --ignore-same-version
+ done

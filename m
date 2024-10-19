@@ -1,35 +1,19 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] viewnior: Use x11
-Date: Sat, 19 Oct 2024 17:10:53 +0000
-Message-ID: <349819.patch.e547a1fe90d2@nixpkgs.nixlore.dev>
-In-Reply-To: <349819@nixpkgs.nixlore.dev>
-References: <349819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] desed: 1.2.1-unstable-2024-09-06 -> 1.2.2
+Date: Sat, 19 Oct 2024 17:12:55 +0000
+Message-ID: <349799.c2424095668@nixpkgs.nixlore.dev>
+In-Reply-To: <349799@nixpkgs.nixlore.dev>
+References: <349799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349819/commits/e547a1fe90d236401b1cbd98f1948a46caaab255
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349799#issuecomment-2424095668
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/viewnior/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+The documentation for `nix-update-script` is [here](https://github.com/NixOS/nixpkgs/tree/master/pkgs#automatic-package-updates).
 
-diff --git a/pkgs/applications/graphics/viewnior/default.nix b/pkgs/applications/graphics/viewnior/default.nix
-index 8f7b72db2f50..a38c247e7f21 100644
---- a/pkgs/applications/graphics/viewnior/default.nix
-+++ b/pkgs/applications/graphics/viewnior/default.nix
-@@ -45,6 +45,12 @@ stdenv.mkDerivation rec {
-         ];
-       }
-     }"
-+
-+    # gtk3 viewnior can be launched in wayland mode and does so by default
-+    # but moving around in a zoomed in image doesn't work
-+    gappsWrapperArgs+=(
-+      --set-default GDK_BACKEND x11
-+    )
-   '';
- 
-   meta = with lib; {
+Basically it allows for automatic package bumps.
+
+Since you are the maintainer and the package is under `pkgs/by-name/` you are able to then [request a merge](https://github.com/NixOS/nixpkgs/blob/746cf3d0e76c1bc57d4be5e1397b07fabad54bf6/CONTRIBUTING.md#how-to-merge-pull-requests-yourself) from the `nixpkgs-merge-bot`.

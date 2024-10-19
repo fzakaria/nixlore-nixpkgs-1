@@ -1,15 +1,19 @@
-From: "L-Trump" <L-Trump@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clouddrive2: init at 0.7.21
-Date: Sat, 19 Oct 2024 10:13:11 +0000
-Message-ID: <349204.c2423741173@nixpkgs.nixlore.dev>
-In-Reply-To: <349204@nixpkgs.nixlore.dev>
-References: <349204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: Enable darwin builds for some packages depending on mesa
+Date: Sat, 19 Oct 2024 10:50:33 +0000
+Message-ID: <349186.c2423757316@nixpkgs.nixlore.dev>
+In-Reply-To: <349186@nixpkgs.nixlore.dev>
+References: <349186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349204#issuecomment-2423741173
-X-GitHub-Login: L-Trump
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349186#issuecomment-2423757316
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Bot-wxt1221 Done. Thanks for your review!
+I am sorry, but your commit message still does not adhere to the contributing guidelines. I suggest:
+
+`haskellPackages: Enable darwin builds for some packages depending on mesa`
+
+Otherwise we are fine and I will merge when that is fixed, thank you!

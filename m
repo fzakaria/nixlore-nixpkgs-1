@@ -1,10 +1,12 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomo" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paxctl: remove setup hook
-Date: Sat, 19 Oct 2024 04:34:58 +0000
-Message-ID: <349693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paxctl: remove setup hook
+Date: Sat, 19 Oct 2024 04:34:59 +0000
+Message-ID: <349693.patch.bc3e365f83e6@nixpkgs.nixlore.dev>
+In-Reply-To: <349693@nixpkgs.nixlore.dev>
+References: <349693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349693/commits/bc3e365f83e688cbe789182d7263a68c57b52c0c
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 It only contained the `paxmark` function, which was a nonstandard abstraction for the `paxctl` command.
 
-I'm not dropping the package as suggested in https://github.com/NixOS/nixpkgs/issues/341722#issuecomment-2350916704, since the package's maintainer hasn't responded to the idea.
-
 Closes #341722
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/paxctl/default.nix   | 2 --
+ pkgs/os-specific/linux/paxctl/setup-hook.sh | 8 --------
+ 2 files changed, 10 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/paxctl/setup-hook.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349693
-base-commit: 46127d1789f6b54a1487b24dc7acd856d46652c7
+diff --git a/pkgs/os-specific/linux/paxctl/default.nix b/pkgs/os-specific/linux/paxctl/default.nix
+index e15b17378d9e..bdddcacf195f 100644
+--- a/pkgs/os-specific/linux/paxctl/default.nix
++++ b/pkgs/os-specific/linux/paxctl/default.nix
+@@ -22,8 +22,6 @@ stdenv.mkDerivation rec {
+     "MANDIR=share/man/man1"
+   ];
+ 
+-  setupHook = ./setup-hook.sh;
+-
+   meta = with lib; {
+     description = "Tool for controlling PaX flags on a per binary basis";
+     mainProgram = "paxctl";
+diff --git a/pkgs/os-specific/linux/paxctl/setup-hook.sh b/pkgs/os-specific/linux/paxctl/setup-hook.sh
+deleted file mode 100644
+index 11a6bb9910f9..000000000000
+--- a/pkgs/os-specific/linux/paxctl/setup-hook.sh
++++ /dev/null
+@@ -1,8 +0,0 @@
+-# PaX-mark binaries.
+-paxmark() {
+-    local flags="$1"
+-    shift
+-
+-    paxctl -c "$@"
+-    paxctl -zex -${flags} "$@"
+-}

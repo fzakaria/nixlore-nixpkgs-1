@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `pkgsStatic.perl` (Perl interpreter statically linked to Musl libc)
-Date: Fri, 18 Oct 2024 06:53:45 +0000
-Message-ID: <295608.closed.1729234425@nixpkgs.nixlore.dev>
-In-Reply-To: <295608@nixpkgs.nixlore.dev>
-References: <295608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-japanese: init at 0-unstable-2023-08-02
+Date: Sat, 19 Oct 2024 17:08:44 +0000
+Message-ID: <295849.c2424094257@nixpkgs.nixlore.dev>
+In-Reply-To: <295849@nixpkgs.nixlore.dev>
+References: <295849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295608
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295849#issuecomment-2424094257
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4714

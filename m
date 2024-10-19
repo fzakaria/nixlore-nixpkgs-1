@@ -1,15 +1,16 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] percona: update packages, init 8.4
-Date: Sat, 19 Oct 2024 18:19:39 +0000
-Message-ID: <346027.c2424119688@nixpkgs.nixlore.dev>
-In-Reply-To: <346027@nixpkgs.nixlore.dev>
-References: <346027@nixpkgs.nixlore.dev>
+Subject: Re: Ryujinx has been removed. Need to decide next steps.
+Date: Sat, 19 Oct 2024 19:22:41 +0000
+Message-ID: <345758.c2424155490@nixpkgs.nixlore.dev>
+In-Reply-To: <345758@nixpkgs.nixlore.dev>
+References: <345758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346027#issuecomment-2424119688
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345758#issuecomment-2424155490
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The forgot to change the passtru.test to the new package name, made a fix for that in #349757
+Even the case of Yuzu is unclear.
+We just provide the script, the inputs for the script are up to you.

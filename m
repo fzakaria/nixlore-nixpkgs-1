@@ -1,68 +1,34 @@
-From: "fliiiix" <hi@l33t.name>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libamqpcpp: build with cmake support
-Date: Sat, 19 Oct 2024 12:55:26 +0000
-Message-ID: <349764.patch.f25c0853b511@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/by-name/li/libamqpcpp/package.nix
+Date: Sat, 19 Oct 2024 12:55:27 +0000
+Message-ID: <349764.patch.09f9e5f3b658@nixpkgs.nixlore.dev>
 In-Reply-To: <349764@nixpkgs.nixlore.dev>
 References: <349764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349764/commits/f25c0853b511abeb674386bd6331be6bf9b1d267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349764/commits/09f9e5f3b65840009a254caf4585895bec9b371e
 X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libamqpcpp/package.nix | 26 ++++++++++++++++----------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ pkgs/by-name/li/libamqpcpp/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/li/libamqpcpp/package.nix b/pkgs/by-name/li/libamqpcpp/package.nix
-index 8905f2c4da3e..a90098b269e2 100644
+index a90098b269e2..dfabbdb40c3a 100644
 --- a/pkgs/by-name/li/libamqpcpp/package.nix
 +++ b/pkgs/by-name/li/libamqpcpp/package.nix
-@@ -1,29 +1,35 @@
--{ lib, stdenv, fetchFromGitHub, openssl }:
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  openssl,
-+}:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libamqpcpp";
-   version = "4.3.27";
- 
-   src = fetchFromGitHub {
-     owner = "CopernicaMarketingSoftware";
-     repo = "AMQP-CPP";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
+@@ -17,9 +17,10 @@ stdenv.mkDerivation (finalAttrs: {
      sha256 = "sha256-iaOXdDIJOBXHyjE07CvU4ApTh71lmtMCyU46AV+MGXQ=";
    };
  
-   buildInputs = [ openssl ];
-+  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ openssl ];
+   nativeBuildInputs = [ cmake ];
  
++  buildInputs = [ openssl ];
++
    patches = [ ./libamqpcpp-darwin.patch ];
  
--  makeFlags = [ "PREFIX=$(out)" ];
--
    enableParallelBuilding = true;
-+  doCheck = true;
- 
--  meta = with lib; {
-+  meta = {
-     description = "Library for communicating with a RabbitMQ server";
-     homepage = "https://github.com/CopernicaMarketingSoftware/AMQP-CPP";
--    license = licenses.asl20;
--    maintainers = [ maintainers.mjp ];
--    platforms = platforms.all;
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ mjp ];
-+    platforms = lib.platforms.all;
-   };
--}
-+})

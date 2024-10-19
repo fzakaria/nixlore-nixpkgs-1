@@ -1,104 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pygit2: 1.15.0 -> 1.16.0, tartufo: 5.0.1 -> 5.0.2
-Date: Sat, 19 Oct 2024 19:36:58 +0000
-Message-ID: <349844.c2424167938@nixpkgs.nixlore.dev>
-In-Reply-To: <349844@nixpkgs.nixlore.dev>
-References: <349844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pdfarranger: Add macOS support
+Date: Sat, 19 Oct 2024 19:37:02 +0000
+Message-ID: <349832.rc1807459998@nixpkgs.nixlore.dev>
+In-Reply-To: <349832.patch.89e25822d8c7@nixpkgs.nixlore.dev>
+References: <349832@nixpkgs.nixlore.dev> <349832.patch.89e25822d8c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349844#issuecomment-2424167938
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349832#discussion_r1807459998
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 349844` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/pd/pdfarranger/package.nix b/pkgs/by-name/pd/pdfarranger/package.nix
+> @@ -20,7 +21,18 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +      pkgs.gettext
+> +    ];
+> +
+> +  patchPhase =
+> +    ''''
+> +    + lib.optionals pkgs.stdenv.isDarwin ''
+> +      LINTL="${lib.getLib pkgs.gettext}/lib/libintl.8.dylib"
+> +      sed -i "s@return 'libintl.8.dylib'@return '$LINTL'@" pdfarranger/pdfarranger.py
 
-  8 packages failed to build:
-
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- git-annex-metadata-gui
-- git-annex-metadata-gui.dist
-- python311Packages.git-annex-adapter
-- python311Packages.git-annex-adapter.dist
-- python312Packages.git-annex-adapter
-- python312Packages.git-annex-adapter.dist
-
-  75 packages built:
-
-- charmcraft
-- charmcraft.dist
-- dvc (python312Packages.dvc)
-- dvc.dist (python312Packages.dvc.dist)
-- gallia
-- gallia.dist
-- gitfs
-- gitfs.dist
-- gitless
-- gitless.dist
-- mercurialFull
-- powerline (python312Packages.powerline)
-- powerline.dist (python312Packages.powerline.dist)
-- python311Packages.craft-application
-- python311Packages.craft-application.dist
-- python311Packages.dvc
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-hdfs.dist
-- python311Packages.dvc.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.gftools
-- python311Packages.gftools.dist
-- python311Packages.gto
-- python311Packages.gto.dist
-- python311Packages.mmcv
-- python311Packages.mmcv.dist
-- python311Packages.mmengine
-- python311Packages.mmengine.dist
-- python311Packages.notobuilder
-- python311Packages.notobuilder.dist
-- python311Packages.powerline
-- python311Packages.powerline.dist
-- python311Packages.pygit2
-- python311Packages.pygit2.dist
-- python311Packages.scmrepo
-- python311Packages.scmrepo.dist
-- python312Packages.craft-application
-- python312Packages.craft-application.dist
-- python312Packages.dvc-gdrive
-- python312Packages.dvc-gdrive.dist
-- python312Packages.dvc-hdfs
-- python312Packages.dvc-hdfs.dist
-- python312Packages.dvclive
-- python312Packages.dvclive.dist
-- python312Packages.gftools
-- python312Packages.gftools.dist
-- python312Packages.gto
-- python312Packages.gto.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python312Packages.notobuilder
-- python312Packages.notobuilder.dist
-- python312Packages.pygit2
-- python312Packages.pygit2.dist
-- python312Packages.scmrepo
-- python312Packages.scmrepo.dist
-- rockcraft
-- rockcraft.dist
-- snapcraft
-- snapcraft.dist
-- sourcehut.gitsrht
-- sourcehut.gitsrht.dist
-- sourcehut.listssrht
-- sourcehut.listssrht.dist
-- sourcehut.mansrht
-- sourcehut.mansrht.dist
-- tartufo
-- tartufo.dist
-- turtle
-- turtle.dist
+please use `substituteInPlace --replace-fail` or a patch instead. If the code you are patching changes, sed will silently do nothing and linux people will not notice the breakage.

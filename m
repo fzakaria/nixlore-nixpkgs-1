@@ -1,29 +1,19 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "lukts30" <lukts30@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluetooth not working on latest nixos-unstable commit
-Date: Sat, 19 Oct 2024 08:19:27 +0000
-Message-ID: <346443.c2423684677@nixpkgs.nixlore.dev>
-In-Reply-To: <346443@nixpkgs.nixlore.dev>
-References: <346443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-v2v: init at 2.6.0
+Date: Sat, 19 Oct 2024 10:43:51 +0000
+Message-ID: <346205.c2423755087@nixpkgs.nixlore.dev>
+In-Reply-To: <346205@nixpkgs.nixlore.dev>
+References: <346205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346443#issuecomment-2423684677
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346205#issuecomment-2423755087
+X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed that the Bluetooth device discovery (and consequently, a Bluetooth mouse I own) stopped working after updating from https://github.com/paveloom/nixpkgs/commits/2809d61 to https://github.com/paveloom/nixpkgs/commits/3222e4f7.
+Result of `nixpkgs-review pr 346205` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Here's the log of the changes to `bluez` that happened in the meantime:
+  1 package built:
 
-```console
-$ git log --oneline --grep bluez 2809d61..3222e4f
-3052d8e23003 bluez: add patch for musl 1.2.5
-ae51a98646ce bluez: 5.76 -> 5.78 (#341994)
-c4ba2c64b4d8 bluez: 5.76 -> 5.78
-478bc3b40ccd bluez: python3.pkgs -> python3Packages
-eeb076b7eda8 bluez: substitute --replace with --replace-fail (#337280)
-b232187bd351 bluez: substitute --replace with --replace-fail
-```
-
-So, could the update to the new version have caused this? I tried reverting the commits, but that's too much to recompile.
+- virt-v2v

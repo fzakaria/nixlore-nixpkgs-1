@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "abhisheksingh0x558" <abhisheksingh0x558@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.10.9 -> 0.11.0
-Date: Sat, 19 Oct 2024 19:17:51 +0000
-Message-ID: <349492.merged.1729365471@nixpkgs.nixlore.dev>
-In-Reply-To: <349492@nixpkgs.nixlore.dev>
-References: <349492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.unimpaired-nvim: init at 2024-10-17
+Date: Sat, 19 Oct 2024 19:19:29 +0000
+Message-ID: <349318.c2424153602@nixpkgs.nixlore.dev>
+In-Reply-To: <349318@nixpkgs.nixlore.dev>
+References: <349318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349492
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349318#issuecomment-2424153602
+X-GitHub-Login: abhisheksingh0x558
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 617552d2c118b8f98f768a8cbf939b4b1a6a228e.
+> > @HeitorAugustoLN thanks for approving the pr; who can help merge it?
+> 
+> You will need to wait for a nixpkgs commiter to merge it.
+
+Thanks for letting me know

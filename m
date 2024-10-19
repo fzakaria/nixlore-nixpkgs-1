@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight-qt: 6.0.1 -> 6.1.0
-Date: Fri, 18 Oct 2024 23:22:42 +0000
-Message-ID: <343717.merged.1729293762@nixpkgs.nixlore.dev>
-In-Reply-To: <343717@nixpkgs.nixlore.dev>
-References: <343717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] podman-desktop: 0.12.0 -> 1.13.2
+Date: Sat, 19 Oct 2024 03:05:40 +0000
+Message-ID: <343648.merged.1729307140@nixpkgs.nixlore.dev>
+In-Reply-To: <343648@nixpkgs.nixlore.dev>
+References: <343648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343717
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343648
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1812eb562c2253492e7f2f0122b40177e46826c.
+Merged into master as 8017b961d7b1569647f432097ead1bf85eebbcc0.

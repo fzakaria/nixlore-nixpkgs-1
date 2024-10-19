@@ -1,12 +1,12 @@
 From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/niri: init module
-Date: Sat, 19 Oct 2024 21:56:52 +0000
-Message-ID: <348193.rc1807487349@nixpkgs.nixlore.dev>
-In-Reply-To: <348193.rc1807021012@nixpkgs.nixlore.dev>
-References: <348193@nixpkgs.nixlore.dev> <348193.rc1807021012@nixpkgs.nixlore.dev>
+Date: Sat, 19 Oct 2024 22:01:29 +0000
+Message-ID: <348193.rc1807487741@nixpkgs.nixlore.dev>
+In-Reply-To: <348193.rc1807105579@nixpkgs.nixlore.dev>
+References: <348193@nixpkgs.nixlore.dev> <348193.rc1807105579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348193#discussion_r1807487349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348193#discussion_r1807487741
 X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,22 +15,23 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/programs/wayland/niri.nix b/nixos/modules/programs/wayland/niri.nix
 > @@ -0,0 +1,90 @@
 > [...]
-> +    };
+> +          displayManager.sessionPackages = [ cfg.package ];
 > +
-> +    # Recommended by upstream
-> +    # https://github.com/YaLTeR/niri/wiki/Important-Software#portals
-> +    portalPackage = lib.mkPackageOption pkgs "xdg-desktop-portal-gnome" {
-> +      # https://github.com/NixOS/nixpkgs/pull/348193#discussion_r1798515394
-> +      extraDescription = "Note: `xdg-desktop-portal-gnome` is required for screencast support";
-> +    };
+> +          # Recommended by upstream
+> +          # https://github.com/YaLTeR/niri/wiki/Important-Software#portals
+> +          gnome.gnome-keyring.enable = lib.mkDefault true;
+> +        };
+> +
+> +        systemd.packages = [ cfg.package ];
 
-> it may still be nice to have at the user's choice for things like the file chooser
+> it makes sure that any additional logic that gets added to the nixos systemd stuff, will also take niri into account
 
-this should be done by adding the other portal in question, and setting `xdg.portal.config.niri."
-org.freedesktop.impl.portal.FileChooser" = [ "lxqt" ];`.
+yeah ok, fair enough. i agree that this is probably more correct.
 
-changing the portal in this option will just break screencast functionality. you don't need to swap out the whole portal if you prefer one file chooser over another, they can coexist.
+> This is also fairly common with modules from what I've seen
 
-> This also allows for easily using a modified version of `xdg-deskop-portal-gnome`
+checks out. from a glance, the first few results using this are a close split between "isn't actually installed in `environment.systemPackages`, but adds the service using `systemd.packages`" (e.g. [stratis](https://github.com/NixOS/nixpkgs/blob/bd95a9ab27e843d42e6bc6b6bebf5587b460b6e8/nixos/modules/tasks/stratis.nix#L12-L13)) and "present in both" (e.g. [gpaste](https://github.com/NixOS/nixpkgs/blob/bd95a9ab27e843d42e6bc6b6bebf5587b460b6e8/nixos/modules/programs/gpaste.nix#L21-L23))
 
-fair enough, but given that [even the *gnome module* doesn't include this option](https://github.com/NixOS/nixpkgs/blob/4c2fcb090b1f3e5b47eaa7bd33913b574a11e0a0/nixos/modules/services/x11/desktop-managers/gnome.nix#L283), i don't see it being used by any niri user, ever. and if a user wants to change the gnome portal, they can always use an overlay to do so. (and if they're enabling the niri and gnome environments at the same time, they probably *should* use an overlay to do so, else they'll have two distinct `xdg-desktop-portal-gnome` installed, and that probably doesn't work out too well, if the system even builds at all)
+---
+
+acceptable.

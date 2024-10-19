@@ -1,17 +1,27 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: fix locale fallback on non-nixos systems
-Date: Sat, 19 Oct 2024 19:09:04 +0000
-Message-ID: <347965.r2379681466@nixpkgs.nixlore.dev>
-In-Reply-To: <347965@nixpkgs.nixlore.dev>
-References: <347965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
+Date: Sat, 19 Oct 2024 19:15:55 +0000
+Message-ID: <348025.rc1807454997@nixpkgs.nixlore.dev>
+In-Reply-To: <348025.patch.fc65e45ad605@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev> <348025.patch.fc65e45ad605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347965#pullrequestreview-2379681466
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1807454997
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Content-wise the patch makes sense to me, but I don't have the time to verify it behaves as we'd hope :(
+> diff --git a/doc/stdenv/passthru.chapter.md b/doc/stdenv/passthru.chapter.md
+> @@ -75,17 +75,16 @@ The Nixpkgs systems for continuous integration [Hydra](https://hydra.nixos.org/)
+> [...]
+> +- For content-addressed derivations, they test the executable __after__ rewriting instead of _before_, catching cases when the rewriting would break the executable.
+> 
+> -It is also possible to use `passthru.tests` to test the version with [`testVersion`](#tester-testVersion), but since that is pretty trivial and recommended thing to do, we recommend using [`versionCheckHook`](#versioncheckhook) for that, which has the following advantages over `passthru.tests`:
+> -
+> -- If the `versionCheckPhase` (the phase defined by [`versionCheckHook`](#versioncheckhook)) fails, it triggers a failure which can't be ignored if you use the package, or if you find out about it in a [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review) report.
+> -- Sometimes packages become silently broken - meaning they fail to launch but their build passes because they don't perform any tests in the `checkPhase`. If you use this tool infrequently, such a silent breakage may rot in your system / profile configuration, and you will not notice the failure until you will want to use this package. Testing such basic functionality ensures you have to deal with the failure when you update your system / profile.
+> -- When you open a PR, [ofborg](https://github.com/NixOS/ofborg)'s CI _will_ run `passthru.tests` of [packages that are directly changed by your PR (according to your commits' messages)](https://github.com/NixOS/ofborg?tab=readme-ov-file#automatic-building), but if you'd want to use the [`@ofborg build`](https://github.com/NixOS/ofborg?tab=readme-ov-file#build) command for dependent packages, you won't have to specify in addition the `.tests` attribute of the packages you want to build, and no body will be able to avoid these tests.
+> +It is also possible to use `passthru.tests` to test the version with [`testers.testVersion`](#tester-testVersion).
 
-That said, I have no issues with this change because I think it's an improvement over what we do currently.
+Although mentioned above, isn't worth mentioning `versionCheckHook` again as an  alternative?

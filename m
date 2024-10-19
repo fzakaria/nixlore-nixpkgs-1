@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apt: 2.9.7 -> 2.9.8
-Date: Sat, 19 Oct 2024 01:05:03 +0000
-Message-ID: <349280.c2423420326@nixpkgs.nixlore.dev>
-In-Reply-To: <349280@nixpkgs.nixlore.dev>
-References: <349280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.torchbench: 0.0.31
+Date: Sat, 19 Oct 2024 01:06:43 +0000
+Message-ID: <349472.rc1807132612@nixpkgs.nixlore.dev>
+In-Reply-To: <349472.patch.1f8a363d2966@nixpkgs.nixlore.dev>
+References: <349472@nixpkgs.nixlore.dev> <349472.patch.1f8a363d2966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349280#issuecomment-2423420326
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349472#discussion_r1807132612
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/development/python-modules/torchbench/default.nix b/pkgs/development/python-modules/torchbench/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  requests,
+> +  submitit,
+> +  tabulate,
+> +  transformers,
+> +}:
+> +
+> +buildPythonPackage {
+> +  pname = "torchbench";
+
+`torchbench` is [another project](https://pypi.org/project/torchbench/). How about `torch-bench`?

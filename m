@@ -1,23 +1,21 @@
-From: "rodfersou" <rodfersou@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: openai-whisper-cpp with VULKAN support
-Date: Sat, 19 Oct 2024 01:41:04 +0000
-Message-ID: <349669.c2423433657@nixpkgs.nixlore.dev>
+Date: Sat, 19 Oct 2024 01:45:19 +0000
+Message-ID: <349669.c2423443625@nixpkgs.nixlore.dev>
 In-Reply-To: <349669@nixpkgs.nixlore.dev>
 References: <349669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349669#issuecomment-2423433657
-X-GitHub-Login: rodfersou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349669#issuecomment-2423443625
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Artturin 
+Heres a guide to get you started
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests
 
-I tagged you because the instructions said to tag the last ones that change the package.
+You can pretty much copy what cudaSupport is doing but change things to vulkanSupport
+After you change the file you can build the package by doing
 
-Actually, I would be happy to try to code myself, but I still don't have experience contributing to nixpkgs.
-
-I'll keep the issue open if someone else is interested in this feature.
-
-If not, I'll try later, but it's more of a wish than a need.
+`nix-build -A openai-whisper-cpp`

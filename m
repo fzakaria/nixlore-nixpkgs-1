@@ -1,17 +1,26 @@
-From: "agbrooks" <agbrooks@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tcl-9_0,tk-9_0: init
-Date: Sat, 19 Oct 2024 02:03:22 +0000
-Message-ID: <344852.c2423477368@nixpkgs.nixlore.dev>
-In-Reply-To: <344852@nixpkgs.nixlore.dev>
-References: <344852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] archivemount: 0.9.1 -> 1
+Date: Sat, 19 Oct 2024 03:21:44 +0000
+Message-ID: <344990.c2423543914@nixpkgs.nixlore.dev>
+In-Reply-To: <344990@nixpkgs.nixlore.dev>
+References: <344990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344852#issuecomment-2423477368
-X-GitHub-Login: agbrooks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344990#issuecomment-2423543914
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @agbrooks are you still maintaining the tcl package? looks like 8.6 is stuck on a point release from 2022
+## `nixpkgs-review` result
 
-Yes, just had my hands pretty full recently. Thanks for the reminder! I'd be happy to approve a PR updating it, otherwise, I suspect I'll have a chance to address that this weekend.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 344990`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- archivemount

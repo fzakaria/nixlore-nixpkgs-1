@@ -1,42 +1,22 @@
-From: "Yasin Uslu" <nepjua@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 2.0.0 -> 2.0.2
-Date: Sat, 19 Oct 2024 15:16:57 +0000
-Message-ID: <349803.patch.8671d601edd7@nixpkgs.nixlore.dev>
-In-Reply-To: <349803@nixpkgs.nixlore.dev>
-References: <349803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nix-output-monitor: 2.1.2 -> 2.1.3
+Date: Sat, 19 Oct 2024 15:17:55 +0000
+Message-ID: <349802.c2423949764@nixpkgs.nixlore.dev>
+In-Reply-To: <349802@nixpkgs.nixlore.dev>
+References: <349802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349803/commits/8671d601edd7871417c82a539f35e51f8cb0c904
-X-GitHub-Login: yasinuslu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349802#issuecomment-2423949764
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deno/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 349802` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index efb9cdcf7941..a69da614b6c3 100644
---- a/pkgs/by-name/de/deno/package.nix
-+++ b/pkgs/by-name/de/deno/package.nix
-@@ -19,16 +19,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "2.0.0";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = "deno";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-3PfAjn2zWgxJOYgKwR7lvXu+rIENIHBMPwMM6dWNgR4=";
-+    hash = "sha256-nbwLkkO1ucRmlgGDRCJLHPpu4lk0xLQvz3wWpq7rics=";
-   };
- 
--  cargoHash = "sha256-3r5B9yWXKO/8ah+Etflws8RnlRTAdaaC5HZMlZduyHE=";
-+  cargoHash = "sha256-y/hAEu8c/CFS4mfp4f/pvPJRz4cxGoi39uIUbn5J+Pw=";
- 
-   postPatch = ''
-     # upstream uses lld on aarch64-darwin for faster builds
+  4 packages built:
+
+- nh
+- nix-fast-build
+- nix-fast-build.dist
+- nix-output-monitor

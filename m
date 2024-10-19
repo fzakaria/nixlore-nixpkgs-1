@@ -1,32 +1,25 @@
-From: "SpiderUnderUrBed" <SpiderUnderUrBed@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: LiME
-Date: Sat, 19 Oct 2024 21:19:28 +0000
-Message-ID: <349867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgmodeler: add desktop file
+Date: Sat, 19 Oct 2024 21:20:09 +0000
+Message-ID: <349868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349867
-X-GitHub-Login: SpiderUnderUrBed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349868
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+The package didn't have one, so we create one.
 
-LiME is a memory dumping utility made by 504ensicsLabs. It is used in conjunction with volatility for memory analysis for many things in the cybersecurity space.
+Fixes #235717
 
-**Metadata**
+## Things done
 
-* homepage URL: (None)
-* source URL:  https://github.com/504ensicsLabs/LiME
-* license: GPLv2
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/349867
+GitHub: https://github.com/NixOS/nixpkgs/pull/349868
+base-commit: bd95a9ab27e843d42e6bc6b6bebf5587b460b6e8

@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linkding: init at 1.36.0
-Date: Sat, 19 Oct 2024 08:47:21 +0000
-Message-ID: <341963.r2379297527@nixpkgs.nixlore.dev>
-In-Reply-To: <341963@nixpkgs.nixlore.dev>
-References: <341963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: deprecate latestCompatibleLinuxPackages
+Date: Sat, 19 Oct 2024 09:33:45 +0000
+Message-ID: <341596.c2423720449@nixpkgs.nixlore.dev>
+In-Reply-To: <341596@nixpkgs.nixlore.dev>
+References: <341596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341963#pullrequestreview-2379297527
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341596#issuecomment-2423720449
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+https://discourse.nixos.org/t/zfs-latestcompatiblelinuxpackages/54512/13

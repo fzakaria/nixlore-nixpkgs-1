@@ -1,22 +1,28 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: init
-Date: Sat, 19 Oct 2024 17:00:39 +0000
-Message-ID: <349360.c2424086571@nixpkgs.nixlore.dev>
-In-Reply-To: <349360@nixpkgs.nixlore.dev>
-References: <349360@nixpkgs.nixlore.dev>
+Date: Sat, 19 Oct 2024 17:03:09 +0000
+Message-ID: <349360.rc1807428606@nixpkgs.nixlore.dev>
+In-Reply-To: <349360.rc1807385488@nixpkgs.nixlore.dev>
+References: <349360@nixpkgs.nixlore.dev> <349360.rc1807385488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#issuecomment-2424086571
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#discussion_r1807428606
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > What about using `black --max-length 79` to ensure pep8 compliance & flake8 E501 rule? It would also make the diff easier to read in split mode (as it is ~90 chars)
-> > 
-> > 
-> > I think we can just use ruff format and ruff check. Pretty much the same thing but also more potential lints and also faster.
-> 
-> Yeah, i suggested black because i've been using it for years ahah, has long has it complies with pep8 i believe it's fine
+> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +  cacert,
+> +}:
+> +
+> +let
+> +  replaceWorkspaceValues = writers.writePython3Bin "replace-workspace-values" {
+> +    libraries = with python3Packages; [
+> +      tomli
+> +      tomli-w
 
-ruff format should be almost 100% compatible to black.
+`tomli-w` is only used by `replace-workspace-values.py`, which I didn't write.
+I migrated over to `tomllib` for the vendor script.

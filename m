@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: link native-messaging-hosts to correct location
-Date: Sat, 19 Oct 2024 15:43:32 +0000
-Message-ID: <303562.c2423990940@nixpkgs.nixlore.dev>
-In-Reply-To: <303562@nixpkgs.nixlore.dev>
-References: <303562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rethink-sans: init at 0-unstable-2023-10-11
+Date: Sat, 19 Oct 2024 17:08:46 +0000
+Message-ID: <303589.c2424094272@nixpkgs.nixlore.dev>
+In-Reply-To: <303589@nixpkgs.nixlore.dev>
+References: <303589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303562#issuecomment-2423990940
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303589#issuecomment-2424094272
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we merge this?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4714

@@ -1,47 +1,63 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.kunifiedpush: unstable -> 1.0.0, enable by default on Plasma 6
-Date: Sat, 19 Oct 2024 17:57:12 +0000
-Message-ID: <349830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.kunifiedpush: unstable -> 1.0.0, enable by default on Plasma 6
+Date: Sat, 19 Oct 2024 17:57:13 +0000
+Message-ID: <349830.patch.8ac75ddb6f41@nixpkgs.nixlore.dev>
+In-Reply-To: <349830@nixpkgs.nixlore.dev>
+References: <349830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349830/commits/8ac75ddb6f41ae59ef1bc422e49ad0b17d586250
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blogs.kde.org/2024/10/19/kunifiedpush-1.0.0-is-out/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/services/desktop-managers/plasma6.nix |  1 +
+ pkgs/kde/misc/kunifiedpush/default.nix            | 15 ++++++---------
+ 2 files changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349830
-base-commit: ba9222ea0306013afa40aa648f04a4b1d4b331e6
+diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
+index eca4862b16f1..890bda68e77c 100644
+--- a/nixos/modules/services/desktop-managers/plasma6.nix
++++ b/nixos/modules/services/desktop-managers/plasma6.nix
+@@ -79,6 +79,7 @@ in {
+         kio-fuse # fuse interface for KIO
+         kpackage # provides kpackagetool tool
+         kservice # provides kbuildsycoca6 tool
++        kunifiedpush # provides a background service and a KCM
+         kwallet # provides helper service
+         kwallet-pam # provides helper service
+         kwalletmanager # provides KCMs and stuff
+diff --git a/pkgs/kde/misc/kunifiedpush/default.nix b/pkgs/kde/misc/kunifiedpush/default.nix
+index 5e9ac62a9732..6585f47b6680 100644
+--- a/pkgs/kde/misc/kunifiedpush/default.nix
++++ b/pkgs/kde/misc/kunifiedpush/default.nix
+@@ -1,21 +1,18 @@
+ {
+   lib,
+   mkKdeDerivation,
+-  fetchFromGitLab,
++  fetchurl,
+   qtwebsockets,
+   kdeclarative,
+   kpackage,
+ }:
+-mkKdeDerivation {
++mkKdeDerivation rec {
+   pname = "kunifiedpush";
+-  version = "unstable-2024-02-19";
++  version = "1.0.0";
+ 
+-  src = fetchFromGitLab {
+-    domain = "invent.kde.org";
+-    owner = "libraries";
+-    repo = "kunifiedpush";
+-    rev = "b89a31fb4f333a4e5d6c475a030147c8bdcffec6";
+-    hash = "sha256-bhlsEP7cLuA6Rj6nrpp5iC3uolc02twNMLsWl+d/BXo=";
++  src = fetchurl {
++    url = "mirror://kde/stable/kunifiedpush/kunifiedpush-${version}.tar.xz";
++    sha256 = "sha256-Ld66ITBtAwcRTsUKLDgVnsYjWfn8bN1Y2jCjafvVUM8=";
+   };
+ 
+   extraBuildInputs = [

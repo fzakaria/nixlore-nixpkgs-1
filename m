@@ -1,35 +1,33 @@
-From: "Michael Paepcke" <git@paepcke.de>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add paepcke
-Date: Sat, 19 Oct 2024 05:23:16 +0000
-Message-ID: <349695.patch.31abcf57440e@nixpkgs.nixlore.dev>
-In-Reply-To: <349695@nixpkgs.nixlore.dev>
-References: <349695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.rdkit: 2023.09.5 -> 2024.09.1
+Date: Sat, 19 Oct 2024 05:24:36 +0000
+Message-ID: <349694.c2423578612@nixpkgs.nixlore.dev>
+In-Reply-To: <349694@nixpkgs.nixlore.dev>
+References: <349694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349695/commits/31abcf57440edb068b25ad7bf47a9020fdc4e823
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349694#issuecomment-2423578612
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 349694` at 47104b52 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6449c5df140e..8f2b91874d43 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16187,6 +16187,12 @@
-     githubId = 10776658;
-     name = "Patrick Gordon";
-   };
-+  paepcke = {
-+    email = "git@paepcke.de";
-+    github = "paepckehh";
-+    githubId = 120342602;
-+    name = "Michael Paepcke";
-+  };
-   paholg = {
-     email = "paho@paholg.com";
-     github = "paholg";
+  :white_check_mark: 4 packages built:
+
+- python311Packages.meeko
+- python311Packages.rdkit
+- python312Packages.meeko
+- python312Packages.rdkit
+
+--------
+
+Result of `nixpkgs-review pr 349694` at 47104b52 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.meeko
+- python311Packages.rdkit
+- python312Packages.meeko
+- python312Packages.rdkit

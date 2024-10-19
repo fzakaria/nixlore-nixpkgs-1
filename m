@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zziplib: 0.13.74 -> 0.13.78
-Date: Sat, 19 Oct 2024 17:07:29 +0000
-Message-ID: <348977.merged.1729357649@nixpkgs.nixlore.dev>
-In-Reply-To: <348977@nixpkgs.nixlore.dev>
-References: <348977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sway: workaround idle inhibit not working in Firefox
+Date: Sat, 19 Oct 2024 17:09:58 +0000
+Message-ID: <348792.c2424094636@nixpkgs.nixlore.dev>
+In-Reply-To: <348792@nixpkgs.nixlore.dev>
+References: <348792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348977
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348792#issuecomment-2424094636
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ce18c05e870b1184b37038297b994e7f39de920.
+Thanks for the review request, I do not use Sway as such I can not test it. This should get some attention from `sway` maintainers. @Synthetica9 @ricarch97

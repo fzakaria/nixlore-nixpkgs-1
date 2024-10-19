@@ -1,18 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: init
-Date: Sat, 19 Oct 2024 10:18:40 +0000
-Message-ID: <349360.c2423743069@nixpkgs.nixlore.dev>
-In-Reply-To: <349360@nixpkgs.nixlore.dev>
-References: <349360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] erlang: 25.3.2.13 -> 25.3.2.15, erlang_26: 26.2.5.1 -> 26.2.5.4, erlang_27: 27.0.1 -> 27.1.2
+Date: Sat, 19 Oct 2024 11:04:25 +0000
+Message-ID: <349428.c2423762535@nixpkgs.nixlore.dev>
+In-Reply-To: <349428@nixpkgs.nixlore.dev>
+References: <349428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#issuecomment-2423743069
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349428#issuecomment-2423762535
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe later. Before that, I would like to see if there's even a demand for this new fetcher.
-
-No problem, I saw python and couldn't resist looking at it :eyes:
-hope for the best!
+Did you built it on aarch64 darwin ?
+All the other tests pass, this looks good to me. Are we good to go ?

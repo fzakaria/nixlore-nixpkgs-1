@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helmfile: 0.168.0 -> 0.169.0
-Date: Sat, 19 Oct 2024 18:42:00 +0000
-Message-ID: <349839.patch.41ce8a16c128@nixpkgs.nixlore.dev>
-In-Reply-To: <349839@nixpkgs.nixlore.dev>
-References: <349839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.robotframework: 7.1 -> 7.1.1
+Date: Sat, 19 Oct 2024 18:43:11 +0000
+Message-ID: <349837.r2379671111@nixpkgs.nixlore.dev>
+In-Reply-To: <349837@nixpkgs.nixlore.dev>
+References: <349837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349839/commits/41ce8a16c1286229b8331d984674de3148aaa58a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349837#pullrequestreview-2379671111
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/helmfile/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/helmfile/default.nix b/pkgs/applications/networking/cluster/helmfile/default.nix
-index 1aceae0b3182..cec05a410c2c 100644
---- a/pkgs/applications/networking/cluster/helmfile/default.nix
-+++ b/pkgs/applications/networking/cluster/helmfile/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "helmfile";
--  version = "0.168.0";
-+  version = "0.169.0";
- 
-   src = fetchFromGitHub {
-     owner = "helmfile";
-     repo = "helmfile";
-     rev = "v${version}";
--    hash = "sha256-qpYTYOzQWhjuVANOPpLDsYZyhvRl6FnNQz5ssDZHohw=";
-+    hash = "sha256-HGdNCGCJ8LsXyRSinNu1EDy9XuI7mTHONAgti2SETWw=";
-   };
- 
--  vendorHash = "sha256-pCP5PxxOLlqQBmqufpo6G69v4M+NxMpTlIUY6TnclVA=";
-+  vendorHash = "sha256-zWgza1eiO4UF/RL2Z4R4bvO+tgcN1KT8nBZor/plY+A=";
- 
-   proxyVendor = true; # darwin/linux hash mismatch
- 
+Just a few bugfixes: https://github.com/robotframework/robotframework/blob/master/doc/releasenotes/rf-7.1.1.rst#id7
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

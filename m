@@ -1,19 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msedgedriver: init at 130.0.2849.1
-Date: Fri, 18 Oct 2024 23:06:53 +0000
-Message-ID: <348821.r2379067115@nixpkgs.nixlore.dev>
-In-Reply-To: <348821@nixpkgs.nixlore.dev>
-References: <348821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.frozendict: 2.4.5 -> 2.4.6
+Date: Sat, 19 Oct 2024 00:14:09 +0000
+Message-ID: <348848.merged.1729296849@nixpkgs.nixlore.dev>
+In-Reply-To: <348848@nixpkgs.nixlore.dev>
+References: <348848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348821#pullrequestreview-2379067115
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348848
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on x86_64-linux, LGTM!
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Merged into master as efc1c323f5c84fd7a21dbf9f7cc264dadbaa8947.

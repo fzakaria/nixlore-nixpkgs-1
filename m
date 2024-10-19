@@ -1,51 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "thomaseizinger" <thomaseizinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.unimpaired-nvim: init at 2024-10-17
-Date: Sat, 19 Oct 2024 22:10:36 +0000
-Message-ID: <349318.c2424235504@nixpkgs.nixlore.dev>
-In-Reply-To: <349318@nixpkgs.nixlore.dev>
-References: <349318@nixpkgs.nixlore.dev>
+Subject: Re: Reference to `elixir` is not substitued in `elixir-ls` launch script
+Date: Sat, 19 Oct 2024 22:19:16 +0000
+Message-ID: <349446.c2424245443@nixpkgs.nixlore.dev>
+In-Reply-To: <349446@nixpkgs.nixlore.dev>
+References: <349446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349318#issuecomment-2424235504
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349446#issuecomment-2424245443
+X-GitHub-Login: thomaseizinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I think youve correctly identified the problem. Would you be willing to test your fix and submut a PR ? We would be happy to help get it merged
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I am happy to send a PR if I get some guidance on how implement this in a Nix-idiomatic way! (I am still a Nix beginner).
 
-Command: `nixpkgs-review pr 349318`
+I looked at the other substitutions and they all check for entire paths which doesn't work here I think and the word "elixir" occurs in other places in the script too!
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.unimpaired-nvim
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.unimpaired-nvim
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.unimpaired-nvim
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.unimpaired-nvim
-- vimPluginsUpdater
+Are there more sophisticated "patching tools" we can use?

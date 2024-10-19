@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.spotifyaio: 0.6.0 -> 0.7.0
-Date: Sat, 19 Oct 2024 19:20:08 +0000
-Message-ID: <349810.r2379685096@nixpkgs.nixlore.dev>
+Date: Sat, 19 Oct 2024 19:20:12 +0000
+Message-ID: <349810.merged.1729365612@nixpkgs.nixlore.dev>
 In-Reply-To: <349810@nixpkgs.nixlore.dev>
 References: <349810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349810#pullrequestreview-2379685096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349810
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 833a3a2c9ab0d09eeb80bf734ecbd51940904a50.

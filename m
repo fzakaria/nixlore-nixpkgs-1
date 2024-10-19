@@ -1,16 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "lonyelon" <lonyelon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] erlang: 25.3.2.13 -> 25.3.2.15, erlang_26: 26.2.5.1 -> 26.2.5.4, erlang_27: 27.0.1 -> 27.1.2
-Date: Sat, 19 Oct 2024 11:04:25 +0000
-Message-ID: <349428.c2423762535@nixpkgs.nixlore.dev>
-In-Reply-To: <349428@nixpkgs.nixlore.dev>
-References: <349428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwlb: add option to set custom config.h
+Date: Sat, 19 Oct 2024 11:13:49 +0000
+Message-ID: <349363.rc1807293221@nixpkgs.nixlore.dev>
+In-Reply-To: <349363.rc1806006339@nixpkgs.nixlore.dev>
+References: <349363@nixpkgs.nixlore.dev> <349363.rc1806006339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349428#issuecomment-2423762535
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349363#discussion_r1807293221
+X-GitHub-Login: lonyelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you built it on aarch64 darwin ?
-All the other tests pass, this looks good to me. Are we good to go ?
+> diff --git a/pkgs/by-name/dw/dwlb/package.nix b/pkgs/by-name/dw/dwlb/package.nix
+> @@ -3,17 +3,22 @@
+> [...]
+>    wayland-protocols,
+>    unstableGitUpdater,
+>    pixman,
+>    fcft,
+> -  wayland,
+> +  writeText,
+> +  # Boolean flags
+> +  withCustomConfigH ? (configH != null),
+
+What does this change?

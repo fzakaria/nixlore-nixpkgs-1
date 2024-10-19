@@ -1,29 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcomet: init at 2.10.0
-Date: Sat, 19 Oct 2024 08:25:27 +0000
-Message-ID: <344824.rc1807244228@nixpkgs.nixlore.dev>
-In-Reply-To: <344824.patch.a9c9efc92238@nixpkgs.nixlore.dev>
-References: <344824@nixpkgs.nixlore.dev> <344824.patch.a9c9efc92238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixlet: init at 0.33.5
+Date: Sat, 19 Oct 2024 08:26:39 +0000
+Message-ID: <344798.rc1807244521@nixpkgs.nixlore.dev>
+In-Reply-To: <344798.patch.1a2038b4483b@nixpkgs.nixlore.dev>
+References: <344798@nixpkgs.nixlore.dev> <344798.patch.1a2038b4483b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344824#discussion_r1807244228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344798#discussion_r1807244521
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitcomet/package.nix b/pkgs/by-name/bi/bitcomet/package.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/by-name/pi/pixlet/package.nix b/pkgs/by-name/pi/pixlet/package.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +  meta = {
-> +    homepage = "https://www.bitcomet.com";
-> +    description = "Free BitTorrent download client";
-> +    mainProgram = "bitcomet";
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> +    license = lib.licenses.unfree;
-> +    platforms = with lib.platforms; linux ++ darwin;
-> +    broken = !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64);
+> +  buildInputs = [
+> +    libwebp
+> +  ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp $GOPATH/bin/pixlet $out/bin/
+> +  '';
 
-```suggestion
-    platforms = [ "x86_64-linux" ];
-```
+`runHook preInstall`, `runHook postInstall`

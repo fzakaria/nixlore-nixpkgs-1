@@ -1,12 +1,12 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/niri: init module
-Date: Sat, 19 Oct 2024 20:48:17 +0000
-Message-ID: <348193.rc1807475288@nixpkgs.nixlore.dev>
-In-Reply-To: <348193.rc1807021012@nixpkgs.nixlore.dev>
-References: <348193@nixpkgs.nixlore.dev> <348193.rc1807021012@nixpkgs.nixlore.dev>
+Date: Sat, 19 Oct 2024 20:54:09 +0000
+Message-ID: <348193.rc1807475844@nixpkgs.nixlore.dev>
+In-Reply-To: <348193.rc1807105579@nixpkgs.nixlore.dev>
+References: <348193@nixpkgs.nixlore.dev> <348193.rc1807105579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348193#discussion_r1807475288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348193#discussion_r1807475844
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/programs/wayland/niri.nix b/nixos/modules/programs/wayland/niri.nix
 > @@ -0,0 +1,90 @@
 > [...]
-> +    };
+> +          displayManager.sessionPackages = [ cfg.package ];
 > +
-> +    # Recommended by upstream
-> +    # https://github.com/YaLTeR/niri/wiki/Important-Software#portals
-> +    portalPackage = lib.mkPackageOption pkgs "xdg-desktop-portal-gnome" {
-> +      # https://github.com/NixOS/nixpkgs/pull/348193#discussion_r1798515394
-> +      extraDescription = "Note: `xdg-desktop-portal-gnome` is required for screencast support";
-> +    };
+> +          # Recommended by upstream
+> +          # https://github.com/YaLTeR/niri/wiki/Important-Software#portals
+> +          gnome.gnome-keyring.enable = lib.mkDefault true;
+> +        };
+> +
+> +        systemd.packages = [ cfg.package ];
 
-> it may still be nice to have at the user's choice for things like the file chooser
+> It looks more complete like this and it makes sure that any additional logic that gets added to the nixos systemd stuff, will also take niri into account
 
-This also allows for easily using a modified version of `xdg-deskop-portal-gnome`; I don't see much harm in it with this note
+This is also fairly common with modules from what I've seen

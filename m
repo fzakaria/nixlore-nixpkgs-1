@@ -1,24 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuxguitar: 1.5.5 -> 1.6.3
-Date: Fri, 18 Oct 2024 08:44:20 +0000
-Message-ID: <329133.rc1806122060@nixpkgs.nixlore.dev>
-In-Reply-To: <329133.patch.8f9dbd094b32@nixpkgs.nixlore.dev>
-References: <329133@nixpkgs.nixlore.dev> <329133.patch.8f9dbd094b32@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lemurs: init
+Date: Sat, 19 Oct 2024 06:04:09 +0000
+Message-ID: <329496.c2423589694@nixpkgs.nixlore.dev>
+In-Reply-To: <329496@nixpkgs.nixlore.dev>
+References: <329496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329133#discussion_r1806122060
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329496#issuecomment-2423589694
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/music/tuxguitar/default.nix b/pkgs/applications/editors/music/tuxguitar/default.nix
-> @@ -39,7 +55,7 @@ in stdenv.mkDerivation rec {
->        TuxGuitar is a multitrack guitar tablature editor and player written
->        in Java-SWT. It can open GuitarPro, PowerTab and TablEdit files.
->      '';
-> -    homepage = "http://www.tuxguitar.com.ar/";
-> +    homepage = "https://github.com/helge17/tuxguitar";
->      sourceProvenance = with sourceTypes; [ binaryBytecode ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Does this need updated?
+https://discourse.nixos.org/t/lemurs-dm-doesnt-work/45300/3

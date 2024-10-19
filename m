@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox GUI Crash
-Date: Sat, 19 Oct 2024 04:41:20 +0000
-Message-ID: <349678.c2423566757@nixpkgs.nixlore.dev>
-In-Reply-To: <349678@nixpkgs.nixlore.dev>
-References: <349678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-spice: fix x86_64-darwin
+Date: Sat, 19 Oct 2024 05:04:17 +0000
+Message-ID: <349666.c2423573198@nixpkgs.nixlore.dev>
+In-Reply-To: <349666@nixpkgs.nixlore.dev>
+References: <349666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349678#issuecomment-2423566757
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349666#issuecomment-2423573198
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no such issues here, so it's likely specific to the devedition package. Can you try the normal Firefox package?
+ofborg giveth https://logs.ofborg.org/?key=nixos/nixpkgs.349666&attempt_id=f069ddc5-9ee2-44cd-b900-1451bdf993c7

@@ -1,15 +1,34 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "rickswe" <rickswe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmfile: 0.168.0 -> 0.169.0
-Date: Sat, 19 Oct 2024 20:02:01 +0000
-Message-ID: <349839.merged.1729368121@nixpkgs.nixlore.dev>
-In-Reply-To: <349839@nixpkgs.nixlore.dev>
-References: <349839@nixpkgs.nixlore.dev>
+Subject: Package request: pugjs
+Date: Sat, 19 Oct 2024 20:06:09 +0000
+Message-ID: <349851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349839
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349851
+X-GitHub-Login: rickswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7da8d352624b68897298c8088b9420f2d049f8ed.
+**Project description**
+
+I tried to look for it as pug, pugjs, template etc.. could not find it.
+
+pugjs formally known as jade.
+
+**Metadata**
+
+* homepage URL: https://pugjs.org/api/getting-started.html
+* source URL:
+* license: MIT
+* platforms: ALL
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/349851

@@ -1,46 +1,38 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_openjump:_2.2.1_=E2=86=92_2.3.0?=
-Date: Sat, 19 Oct 2024 19:07:33 +0000
-Message-ID: <349843@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_openjump:_2.2.1_=E2=86=92_2.3.0?=
+Date: Sat, 19 Oct 2024 19:07:34 +0000
+Message-ID: <349843.patch.4b93fe87b34d@nixpkgs.nixlore.dev>
+In-Reply-To: <349843@nixpkgs.nixlore.dev>
+References: <349843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349843/commits/4b93fe87b34dc59995084db0284d9e5dfbbb4d6f
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sourceforge.net/p/jump-pilot/news/
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/openjump/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349843
-base-commit: 14e4b47792bbf41bf3a612b45cef871c19c2cc98
+diff --git a/pkgs/by-name/op/openjump/package.nix b/pkgs/by-name/op/openjump/package.nix
+index f527bdd11aba..56172ace9892 100644
+--- a/pkgs/by-name/op/openjump/package.nix
++++ b/pkgs/by-name/op/openjump/package.nix
+@@ -14,12 +14,12 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openjump";
+-  version = "2.2.1";
+-  revision = "r5222%5B94156e5%5D";
++  version = "2.3.0";
++  revision = "r5279%5Bd24616e%5D";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/jump-pilot/OpenJUMP/${finalAttrs.version}/OpenJUMP-Portable-${finalAttrs.version}-${finalAttrs.revision}-PLUS.zip";
+-    hash = "sha256-+/AMmD6NDPy+2Gq1Ji5i/QWGU7FOsU+kKsWoNXcx/VI=";
++    hash = "sha256-IO44iGnFQt/ir1WlvBrEHjdC+0DZTfJIVAJgRcxrFMI=";
+   };
+ 
+   # TODO: build from source

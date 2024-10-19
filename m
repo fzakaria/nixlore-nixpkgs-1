@@ -1,489 +1,886 @@
 From: "polyfloyd" <floyd@polyfloyd.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/37] perlPackages: Deprecate shortenPerlShebang
-Date: Sat, 19 Oct 2024 11:19:14 +0000
-Message-ID: <349743.patch.637727353c8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/37] various: Stop using shortenPerlShebang
+Date: Sat, 19 Oct 2024 11:19:15 +0000
+Message-ID: <349743.patch.2e2fd3106581@nixpkgs.nixlore.dev>
 In-Reply-To: <349743@nixpkgs.nixlore.dev>
 References: <349743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349743/commits/637727353c8db2a71fa7f52e22426e19feb904fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349743/commits/2e2fd3106581c1688b0625a565b46693b705df0c
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/perl.section.md      |  33 +----
- .../setup-hooks/shorten-perl-shebang.sh       |  88 +------------
- .../perl-modules/generic/builder.sh           |   7 +-
- pkgs/top-level/perl-packages.nix              | 118 ++++++++++++++++--
- 4 files changed, 117 insertions(+), 129 deletions(-)
+ pkgs/by-name/bi/biber-ms/package.nix          |  5 -
+ pkgs/by-name/bi/biber/package.nix             |  6 --
+ pkgs/by-name/co/convos/package.nix            |  9 +-
+ pkgs/by-name/fe/feedgnuplot/package.nix       | 22 ++---
+ pkgs/by-name/ge/get_iplayer/package.nix       |  7 +-
+ .../by-name/oc/ocsinventory-agent/package.nix |  6 +-
+ pkgs/by-name/pg/pgformatter/package.nix       |  7 --
+ pkgs/by-name/pg/pgtop/package.nix             |  7 --
+ pkgs/by-name/sh/shelldap/package.nix          |  7 --
+ pkgs/by-name/wa/wakeonlan/package.nix         |  8 +-
+ .../perl-modules/ImageExifTool/default.nix    | 14 +--
+ .../perl-modules/Percona-Toolkit/default.nix  |  6 --
+ .../WWW-YoutubeViewer/default.nix             |  5 -
+ .../strip-nondeterminism/default.nix          |  7 --
+ .../development/tools/misc/sqitch/default.nix |  6 +-
+ pkgs/tools/misc/pgbadger/default.nix          | 11 ---
+ pkgs/tools/typesetting/tex/texlive/bin.nix    |  1 -
+ pkgs/top-level/perl-packages.nix              | 94 +------------------
+ 18 files changed, 15 insertions(+), 213 deletions(-)
 
-diff --git a/doc/languages-frameworks/perl.section.md b/doc/languages-frameworks/perl.section.md
-index 50fc4945ff76..dd95f3740837 100644
---- a/doc/languages-frameworks/perl.section.md
-+++ b/doc/languages-frameworks/perl.section.md
-@@ -71,7 +71,7 @@ To install it with `nix-env` instead: `nix-env -f. -iA perlPackages.ClassC3`.
- So what does `buildPerlPackage` do? It does the following:
- 
- 1. In the configure phase, it calls `perl Makefile.PL` to generate a Makefile. You can set the variable `makeMakerFlags` to pass flags to `Makefile.PL`
--2. It adds the contents of the `PERL5LIB` environment variable to `#! .../bin/perl` line of Perl scripts as `-Idir` flags. This ensures that a script can find its dependencies. (This can cause this shebang line to become too long for Darwin to handle; see the note below.)
-+2. It adds the contents of the `PERL5LIB` environment variable to a use lib statement at the start of Perl scripts. This ensures that a script can find its dependencies.
- 3. In the fixup phase, it writes the propagated build inputs (`propagatedBuildInputs`) to the file `$out/nix-support/propagated-user-env-packages`. `nix-env` recursively installs all packages listed in this file when you install a package that has it. This ensures that a Perl package can find its dependencies.
- 
- `buildPerlPackage` is built on top of `stdenv`, so everything can be customised in the usual way. For instance, the `BerkeleyDB` module has a `preConfigure` hook to generate a configuration file used by `Makefile.PL`:
-@@ -120,37 +120,6 @@ Dependencies on other Perl packages can be specified in the `buildInputs` and `p
- }
- ```
- 
--On Darwin, if a script has too many `-Idir` flags in its first line (its “shebang line”), it will not run. This can be worked around by calling the `shortenPerlShebang` function from the `postInstall` phase:
--
--```nix
--{
--  lib,
--  stdenv,
--  buildPerlPackage,
--  fetchurl,
+diff --git a/pkgs/by-name/bi/biber-ms/package.nix b/pkgs/by-name/bi/biber-ms/package.nix
+index 0ab78240ec49..1789c38419ef 100644
+--- a/pkgs/by-name/bi/biber-ms/package.nix
++++ b/pkgs/by-name/bi/biber-ms/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchFromGitHub,
+   perlPackages,
 -  shortenPerlShebang,
--}:
+   texlive,
+ }:
+ 
+@@ -78,7 +77,6 @@ perlPackages.buildPerlModule {
+     XMLWriter
+     autovivification
+   ];
+-  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+ 
+   preConfigure = ''
+     cp '${multiscriptBltxml}' t/tdata/multiscript.bltxml
+@@ -86,9 +84,6 @@ perlPackages.buildPerlModule {
+ 
+   postInstall = ''
+     mv "$out"/bin/biber{,-ms}
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    shortenPerlShebang "$out"/bin/biber-ms
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/by-name/bi/biber/package.nix b/pkgs/by-name/bi/biber/package.nix
+index ccc47ea66539..8f4ea872e8cd 100644
+--- a/pkgs/by-name/bi/biber/package.nix
++++ b/pkgs/by-name/bi/biber/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchpatch,
+   perlPackages,
+-  shortenPerlShebang,
+   texlive,
+ }:
+ 
+@@ -69,11 +68,6 @@ perlPackages.buildPerlModule {
+     TestDifferences
+     PerlIOutf8_strict
+   ];
+-  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
 -
--{
--  ImageExifTool = buildPerlPackage {
--    pname = "Image-ExifTool";
--    version = "12.50";
--
--    src = fetchurl {
--      url = "https://exiftool.org/Image-ExifTool-${version}.tar.gz";
--      hash = "sha256-vOhB/FwQMC8PPvdnjDvxRpU6jAZcC6GMQfc0AH4uwKg=";
--    };
--
--    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
--    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
--      shortenPerlShebang $out/bin/exiftool
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    shortenPerlShebang $out/bin/biber
+-  '';
+ 
+   meta = with lib; {
+     description = "Backend for BibLaTeX";
+diff --git a/pkgs/by-name/co/convos/package.nix b/pkgs/by-name/co/convos/package.nix
+index aa65ed66b656..74c3b41cfbeb 100644
+--- a/pkgs/by-name/co/convos/package.nix
++++ b/pkgs/by-name/co/convos/package.nix
+@@ -5,7 +5,6 @@
+   perl,
+   perlPackages,
+   makeWrapper,
+-  shortenPerlShebang,
+   openssl,
+   nixosTests,
+ }:
+@@ -21,10 +20,7 @@ perlPackages.buildPerlPackage rec {
+     sha256 = "sha256-dBvXo8y4OMKcb0imgnnzoklnPN3YePHDvy5rIBOkTfs=";
+   };
+ 
+-  nativeBuildInputs = [
+-    makeWrapper
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ shortenPerlShebang ];
++  nativeBuildInputs = [ makeWrapper ];
+ 
+   buildInputs = with perlPackages; [
+     CryptPassphrase
+@@ -108,9 +104,6 @@ perlPackages.buildPerlPackage rec {
+     cp -vR templates $out/templates
+     cp Makefile.PL $out/Makefile.PL
+   ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    shortenPerlShebang $out/bin/convos
+-  ''
+   + ''
+     wrapProgram $out/bin/convos --set MOJO_HOME $out
+   '';
+diff --git a/pkgs/by-name/fe/feedgnuplot/package.nix b/pkgs/by-name/fe/feedgnuplot/package.nix
+index 9b1f5e7380e3..c472eec8205d 100644
+--- a/pkgs/by-name/fe/feedgnuplot/package.nix
++++ b/pkgs/by-name/fe/feedgnuplot/package.nix
+@@ -8,7 +8,6 @@
+   perl,
+   perlPackages,
+   stdenv,
+-  shortenPerlShebang,
+   installShellFiles,
+ }:
+ 
+@@ -34,8 +33,7 @@ perlPackages.buildPerlPackage rec {
+   nativeBuildInputs = [
+     makeWrapper
+     installShellFiles
+-  ]
+-  ++ lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
++  ];
+ 
+   buildInputs = [
+     gnuplot
+@@ -57,18 +55,14 @@ perlPackages.buildPerlPackage rec {
+   # Tests require gnuplot 4.6.4 and are completely skipped with gnuplot 5.
+   doCheck = false;
+ 
+-  postInstall =
+-    lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/feedgnuplot
+-    ''
+-    + ''
+-      wrapProgram $out/bin/feedgnuplot \
+-          --prefix "PATH" ":" "$PATH" \
+-          --prefix "PERL5LIB" ":" "$PERL5LIB"
++  postInstall = ''
++    wrapProgram $out/bin/feedgnuplot \
++        --prefix "PATH" ":" "$PATH" \
++        --prefix "PERL5LIB" ":" "$PERL5LIB"
+ 
+-      installShellCompletion --bash --name feedgnuplot.bash completions/bash/feedgnuplot
+-      installShellCompletion --zsh completions/zsh/_feedgnuplot
 -    '';
--  };
--}
--```
--
--This will remove the `-I` flags from the shebang line, rewrite them in the `use lib` form, and put them on the next line instead. This function can be given any number of Perl scripts as arguments; it will modify them in-place.
--
- ### Generation from CPAN {#ssec-generation-from-CPAN}
++    installShellCompletion --bash --name feedgnuplot.bash completions/bash/feedgnuplot
++    installShellCompletion --zsh completions/zsh/_feedgnuplot
++  '';
  
- Nix expressions for Perl packages can be generated (almost) automatically from CPAN. This is done by the program `nix-generate-from-cpan`, which can be installed as follows:
-diff --git a/pkgs/build-support/setup-hooks/shorten-perl-shebang.sh b/pkgs/build-support/setup-hooks/shorten-perl-shebang.sh
-index 825da1bde962..e573ba0b13db 100644
---- a/pkgs/build-support/setup-hooks/shorten-perl-shebang.sh
-+++ b/pkgs/build-support/setup-hooks/shorten-perl-shebang.sh
-@@ -1,88 +1,4 @@
--# This setup hook modifies a Perl script so that any "-I" flags in its shebang
--# line are rewritten into a "use lib ..." statement on the next line. This gets
--# around a limitation in Darwin, which will not properly handle a script whose
--# shebang line exceeds 511 characters.
--#
--# Each occurrence of "-I /path/to/lib1" or "-I/path/to/lib2" is removed from
--# the shebang line, along with the single space that preceded it. These library
--# paths are placed into a new line of the form
--#
--#     use lib "/path/to/lib1", "/path/to/lib2";
--#
--# immediately following the shebang line. If a library appeared in the original
--# list more than once, only its first occurrence will appear in the output
--# list. In other words, the libraries are deduplicated, but the ordering of the
--# first appearance of each one is preserved.
--#
--# Any flags other than "-I" in the shebang line are left as-is, and the
--# interpreter is also left alone (although the script will abort if the
--# interpreter does not seem to be either "perl" or else "env" with "perl" as
--# its argument). Each line after the shebang line is left unchanged. Each file
--# is modified in place.
--#
--# Usage:
--#     shortenPerlShebang SCRIPT...
--
-+# Deprecated. Invocation in derivations can be safely removed.
- shortenPerlShebang() {
--    while [ $# -gt 0 ]; do
--        _shortenPerlShebang "$1"
--        shift
--    done
--}
--
--_shortenPerlShebang() {
--    local program="$1"
--
--    echo "shortenPerlShebang: rewriting shebang line in $program"
--
--    if ! isScript "$program"; then
--        die "shortenPerlShebang: refusing to modify $program because it is not a script"
--    fi
--
--    local temp="$(mktemp)"
--
--    gawk '
--        (NR == 1) {
--            if (!($0 ~ /\/(perl|env +perl)\>/)) {
--                print "shortenPerlShebang: script does not seem to be a Perl script" > "/dev/stderr"
--                exit 1
--            }
--            idx = 0
--            while (match($0, / -I ?([^ ]+)/, pieces)) {
--                matches[idx] = pieces[1]
--                idx++
--                $0 = gensub(/ -I ?[^ ]+/, "", 1, $0)
--            }
--            print $0
--            if (idx > 0) {
--                prefix = "use lib "
--                for (idx in matches) {
--                    path = matches[idx]
--                    if (!(path in seen)) {
--                        printf "%s\"%s\"", prefix, path
--                        seen[path] = 1
--                        prefix = ", "
--                    }
--                }
--                print ";"
--            }
--        }
--        (NR > 1 ) {
--            print
--        }
--    ' "$program" > "$temp" || die
--    # Preserve the mode of the original file
--    cp --preserve=mode --attributes-only "$program" "$temp"
--    mv "$temp" "$program"
--
--    # Measure the new shebang line length and make sure it's okay. We subtract
--    # one to account for the trailing newline that "head" included in its
--    # output.
--    local new_length=$(( $(head -n 1 "$program" | wc -c) - 1 ))
--
--    # Darwin is okay when the shebang line contains 511 characters, but not
--    # when it contains 512 characters.
--    if [ $new_length -ge 512 ]; then
--        die "shortenPerlShebang: shebang line is $new_length characters--still too long for Darwin!"
--    fi
-+  :
- }
-diff --git a/pkgs/development/perl-modules/generic/builder.sh b/pkgs/development/perl-modules/generic/builder.sh
-index 97d0bbcce7ac..afd42c840182 100644
---- a/pkgs/development/perl-modules/generic/builder.sh
-+++ b/pkgs/development/perl-modules/generic/builder.sh
-@@ -1,9 +1,10 @@
- PERL5LIB="$PERL5LIB${PERL5LIB:+:}$out/lib/perl5/site_perl"
+   meta = with lib; {
+     description = "General purpose pipe-oriented plotting tool";
+diff --git a/pkgs/by-name/ge/get_iplayer/package.nix b/pkgs/by-name/ge/get_iplayer/package.nix
+index 811f18801919..63f45dcb606e 100644
+--- a/pkgs/by-name/ge/get_iplayer/package.nix
++++ b/pkgs/by-name/ge/get_iplayer/package.nix
+@@ -4,7 +4,6 @@
+   fetchFromGitHub,
+   makeWrapper,
+   stdenv,
+-  shortenPerlShebang,
+   perl,
+   atomicparsley,
+   ffmpeg,
+@@ -23,7 +22,7 @@ perlPackages.buildPerlPackage rec {
+     hash = "sha256-O/mVtbudrYw0jKeSckZlgonFDiWxfeiVc8gdcy4iNBw=";
+   };
  
--perlFlags=
-+perlUseLibs='use lib'
- for i in $(IFS=:; echo $PERL5LIB); do
--    perlFlags="$perlFlags -I$i"
-+    perlUseLibs="$perlUseLibs \"$i\","
- done
-+perlUseLibs=$(echo "$perlUseLibs" | sed 's/,$/;/')
+-  nativeBuildInputs = [ makeWrapper ] ++ lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
++  nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ perl ];
+   propagatedBuildInputs = with perlPackages; [
+     LWP
+@@ -54,10 +53,6 @@ perlPackages.buildPerlPackage rec {
+     runHook postInstall
+   '';
  
- oldPreConfigure="$preConfigure"
- preConfigure() {
-@@ -15,7 +16,7 @@ preConfigure() {
-             first=$(dd if="$fn" count=2 bs=1 2> /dev/null)
-             if test "$first" = "#!"; then
-                 echo "patching $fn..."
--                sed -i "$fn" -e "s|^#\!\(.*\bperl\b.*\)$|#\!\1$perlFlags|"
-+                sed -i "$fn" -e "s|^#\!\(.*\bperl\b.*\)$|#\!\1\n$perlUseLibs|"
-             fi
-         fi
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    shortenPerlShebang $out/bin/.get_iplayer-wrapped
+-  '';
+-
+   passthru.tests.version = testers.testVersion {
+     package = get_iplayer;
+     command = "HOME=$(mktemp -d) get_iplayer --help";
+diff --git a/pkgs/by-name/oc/ocsinventory-agent/package.nix b/pkgs/by-name/oc/ocsinventory-agent/package.nix
+index 1a3ef373e127..f9c5bc2f1144 100644
+--- a/pkgs/by-name/oc/ocsinventory-agent/package.nix
++++ b/pkgs/by-name/oc/ocsinventory-agent/package.nix
+@@ -5,7 +5,6 @@
+   fetchFromGitHub,
+   fetchpatch,
+   makeWrapper,
+-  shortenPerlShebang,
+   coreutils,
+   dmidecode,
+   findutils,
+@@ -43,7 +42,7 @@ perlPackages.buildPerlPackage rec {
+     })
+   ];
+ 
+-  nativeBuildInputs = [ makeWrapper ] ++ lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
++  nativeBuildInputs = [ makeWrapper ];
+ 
+   buildInputs =
+     with perlPackages;
+@@ -94,10 +93,7 @@ perlPackages.buildPerlPackage rec {
+         util-linux # last, lsblk, mount
+       ];
+     in
+-    lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/ocsinventory-agent
+     ''
+-    + ''
+       wrapProgram $out/bin/ocsinventory-agent --prefix PATH : ${lib.makeBinPath runtimeDependencies}
+     '';
+ 
+diff --git a/pkgs/by-name/pg/pgformatter/package.nix b/pkgs/by-name/pg/pgformatter/package.nix
+index 05a491f51baa..0721b37acb20 100644
+--- a/pkgs/by-name/pg/pgformatter/package.nix
++++ b/pkgs/by-name/pg/pgformatter/package.nix
+@@ -1,9 +1,7 @@
+ {
+   lib,
+-  stdenv,
+   perlPackages,
+   fetchFromGitHub,
+-  shortenPerlShebang,
+ }:
+ 
+ perlPackages.buildPerlPackage rec {
+@@ -33,11 +31,6 @@ perlPackages.buildPerlPackage rec {
+       --replace "'INSTALLDIRS'  => \$INSTALLDIRS," "'INSTALLDIRS'  => \$INSTALLDIRS, 'INSTALLVENDORLIB' => 'bin/lib', 'INSTALLVENDORBIN' => 'bin', 'INSTALLVENDORSCRIPT' => 'bin', 'INSTALLVENDORMAN1DIR' => 'share/man/man1', 'INSTALLVENDORMAN3DIR' => 'share/man/man3',"
+   '';
+ 
+-  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    shortenPerlShebang $out/bin/pg_format
+-  '';
+-
+   doCheck = false;
+ 
+   meta = {
+diff --git a/pkgs/by-name/pg/pgtop/package.nix b/pkgs/by-name/pg/pgtop/package.nix
+index f34ae6c2e4f4..fdb3153caf5f 100644
+--- a/pkgs/by-name/pg/pgtop/package.nix
++++ b/pkgs/by-name/pg/pgtop/package.nix
+@@ -1,9 +1,7 @@
+ {
+   lib,
+-  stdenv,
+   perlPackages,
+   fetchFromGitHub,
+-  shortenPerlShebang,
+ }:
+ 
+ perlPackages.buildPerlPackage rec {
+@@ -27,11 +25,6 @@ perlPackages.buildPerlPackage rec {
+     LWP
+   ];
+ 
+-  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    shortenPerlShebang $out/bin/pgtop
+-  '';
+-
+   meta = {
+     description = "PostgreSQL clone of `mytop', which in turn is a `top' clone for MySQL";
+     mainProgram = "pgtop";
+diff --git a/pkgs/by-name/sh/shelldap/package.nix b/pkgs/by-name/sh/shelldap/package.nix
+index 3144a7fdce05..4b222ed0e8b7 100644
+--- a/pkgs/by-name/sh/shelldap/package.nix
++++ b/pkgs/by-name/sh/shelldap/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchFromGitHub,
+   perlPackages,
+-  shortenPerlShebang,
+ }:
+ 
+ perlPackages.buildPerlPackage rec {
+@@ -29,8 +28,6 @@ perlPackages.buildPerlPackage rec {
+     YAMLSyck
+   ];
+ 
+-  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+-
+   prePatch = ''
+     touch Makefile.PL
+   '';
+@@ -41,10 +38,6 @@ perlPackages.buildPerlPackage rec {
+     runHook postInstall
+   '';
+ 
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    shortenPerlShebang $out/bin/shelldap
+-  '';
+-
+   # no make target 'test', not tests provided by source
+   doCheck = false;
+ 
+diff --git a/pkgs/by-name/wa/wakeonlan/package.nix b/pkgs/by-name/wa/wakeonlan/package.nix
+index 4bc1b65674fd..2e36ef4d2275 100644
+--- a/pkgs/by-name/wa/wakeonlan/package.nix
++++ b/pkgs/by-name/wa/wakeonlan/package.nix
+@@ -1,10 +1,8 @@
+ {
+   lib,
+-  stdenv,
+   perlPackages,
+   fetchFromGitHub,
+   installShellFiles,
+-  shortenPerlShebang,
+ }:
+ 
+ perlPackages.buildPerlPackage rec {
+@@ -22,8 +20,7 @@ perlPackages.buildPerlPackage rec {
+ 
+   nativeBuildInputs = [
+     installShellFiles
+-  ]
+-  ++ lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
++  ];
+ 
+   nativeCheckInputs = [
+     perlPackages.TestPerlCritic
+@@ -38,9 +35,6 @@ perlPackages.buildPerlPackage rec {
+   installPhase = ''
+     install -Dt $out/bin wakeonlan
+     installManPage blib/man1/wakeonlan.1
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    shortenPerlShebang $out/bin/wakeonlan
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/perl-modules/ImageExifTool/default.nix b/pkgs/development/perl-modules/ImageExifTool/default.nix
+index b264606cd05a..5659a58e9a65 100644
+--- a/pkgs/development/perl-modules/ImageExifTool/default.nix
++++ b/pkgs/development/perl-modules/ImageExifTool/default.nix
+@@ -3,9 +3,7 @@
+   fetchFromGitHub,
+   gitUpdater,
+   lib,
+-  shortenPerlShebang,
+-  stdenv,
+-  versionCheckHook,
++  testers,
+ }:
+ 
+ buildPerlPackage rec {
+@@ -19,20 +17,10 @@ buildPerlPackage rec {
+     hash = "sha256-GPm3HOt7fNMbXRrV5V+ykJAfhww1O6NrD0l/7hA2i28=";
+   };
+ 
+-  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+-
+   postPatch = ''
+     patchShebangs exiftool
+   '';
+ 
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    shortenPerlShebang $out/bin/exiftool
+-  '';
+-
+-  doInstallCheck = true;
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+-  versionCheckProgramArg = "-ver";
+-
+   passthru = {
+     updateScript = gitUpdater { };
+   };
+diff --git a/pkgs/development/perl-modules/Percona-Toolkit/default.nix b/pkgs/development/perl-modules/Percona-Toolkit/default.nix
+index d27972dff455..f155a9542d47 100644
+--- a/pkgs/development/perl-modules/Percona-Toolkit/default.nix
++++ b/pkgs/development/perl-modules/Percona-Toolkit/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   fetchFromGitHub,
+   buildPerlPackage,
+-  shortenPerlShebang,
+   DBDmysql,
+   DBI,
+   IOSocketSSL,
+@@ -42,7 +41,6 @@ buildPerlPackage {
+ 
+   nativeBuildInputs = [
+     git
+-    shortenPerlShebang
+   ];
+ 
+   buildInputs = [
+@@ -64,10 +62,6 @@ buildPerlPackage {
+     export HOME=$TMPDIR
+   '';
+ 
+-  postInstall = ''
+-    shortenPerlShebang $(grep -l "/bin/env perl" $out/bin/*)
+-  '';
+-
+   meta = {
+     description = "Collection of advanced command-line tools to perform a variety of MySQL and system tasks";
+     homepage = "https://www.percona.com/software/database-tools/percona-toolkit";
+diff --git a/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix b/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix
+index 0669f5b7c7af..495b9f66e972 100644
+--- a/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix
++++ b/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix
+@@ -3,7 +3,6 @@
+   lib,
+   fetchFromGitHub,
+   buildPerlPackage,
+-  shortenPerlShebang,
+   LWP,
+   LWPProtocolHttps,
+   DataDump,
+@@ -22,16 +21,12 @@ buildPerlPackage rec {
+     sha256 = "9Z4fv2B0AnwtYsp7h9phnRMmHtBOMObIJvK8DmKQRxs=";
+   };
+ 
+-  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+   propagatedBuildInputs = [
+     LWP
+     LWPProtocolHttps
+     DataDump
+     JSON
+   ];
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    shortenPerlShebang $out/bin/youtube-viewer
+-  '';
+ 
+   passthru.updateScript = gitUpdater { };
+ 
+diff --git a/pkgs/development/perl-modules/strip-nondeterminism/default.nix b/pkgs/development/perl-modules/strip-nondeterminism/default.nix
+index 3d16d4cb245a..8a768ff7e444 100644
+--- a/pkgs/development/perl-modules/strip-nondeterminism/default.nix
++++ b/pkgs/development/perl-modules/strip-nondeterminism/default.nix
+@@ -7,7 +7,6 @@
+   ArchiveZip,
+   ArchiveCpio,
+   SubOverride,
+-  shortenPerlShebang,
+   gitUpdater,
+ }:
+ 
+@@ -29,7 +28,6 @@ buildPerlPackage rec {
+   };
+ 
+   strictDeps = true;
+-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ shortenPerlShebang ];
+   buildInputs = [
+     ArchiveZip
+     ArchiveCpio
+@@ -49,9 +47,6 @@ buildPerlPackage rec {
+     # we don’t need the debhelper script
+     rm $out/bin/dh_strip_nondeterminism
+     rm $out/share/man/man1/dh_strip_nondeterminism.1
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    shortenPerlShebang $out/bin/strip-nondeterminism
+   '';
+ 
+   installCheckPhase = ''
+@@ -60,8 +55,6 @@ buildPerlPackage rec {
+     runHook postInstallCheck
+   '';
+ 
+-  # running shortenPerlShebang in postBuild results in non-functioning binary 'exec format error'
+-  doCheck = !stdenv.hostPlatform.isDarwin;
+   doInstallCheck = true;
+ 
+   passthru = {
+diff --git a/pkgs/development/tools/misc/sqitch/default.nix b/pkgs/development/tools/misc/sqitch/default.nix
+index bbd7bef633ef..5e60898c76dc 100644
+--- a/pkgs/development/tools/misc/sqitch/default.nix
++++ b/pkgs/development/tools/misc/sqitch/default.nix
+@@ -3,7 +3,6 @@
+   lib,
+   perlPackages,
+   makeWrapper,
+-  shortenPerlShebang,
+   mysqlSupport ? false,
+   postgresqlSupport ? false,
+   sqliteSupport ? false,
+@@ -25,7 +24,7 @@ stdenv.mkDerivation {
+   pname = "sqitch";
+   version = sqitch.version;
+ 
+-  nativeBuildInputs = [ makeWrapper ] ++ lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
++  nativeBuildInputs = [ makeWrapper ];
+ 
+   src = sqitch;
+   dontBuild = true;
+@@ -39,9 +38,6 @@ stdenv.mkDerivation {
+         ln -s ${sqitch}/$d $out/$d
+       fi
      done
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    shortenPerlShebang $out/bin/sqitch
+   '';
+   dontStrip = true;
+   postFixup = ''
+diff --git a/pkgs/tools/misc/pgbadger/default.nix b/pkgs/tools/misc/pgbadger/default.nix
+index 3d8d76c2b886..8eab77a847cb 100644
+--- a/pkgs/tools/misc/pgbadger/default.nix
++++ b/pkgs/tools/misc/pgbadger/default.nix
+@@ -7,8 +7,6 @@
+   nix-update-script,
+   pgbadger,
+   PodMarkdown,
+-  shortenPerlShebang,
+-  stdenv,
+   testers,
+   TextCSV_XS,
+   which,
+@@ -29,13 +27,6 @@ buildPerlPackage rec {
+     patchShebangs ./pgbadger
+   '';
+ 
+-  # pgbadger has too many `-Idir` flags on its shebang line on Darwin,
+-  # causing the build to fail when trying to generate the documentation.
+-  # Rewrite the -I flags in `use lib` form.
+-  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    shortenPerlShebang ./pgbadger
+-  '';
+-
+   outputs = [ "out" ];
+ 
+   PERL_MM_OPT = "INSTALL_BASE=${placeholder "out"}";
+@@ -46,8 +37,6 @@ buildPerlPackage rec {
+     TextCSV_XS
+   ];
+ 
+-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ shortenPerlShebang ];
+-
+   nativeCheckInputs = [
+     bzip2
+     which
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index f7d4a1b408a9..5f15b950012e 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -43,7 +43,6 @@
+   woff2,
+   xxHash,
+   makeWrapper,
+-  shortenPerlShebang,
+   useFixedHashes,
+   asymptote,
+   biber-ms,
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8110742ec34d..cd6a5c21508f 100644
+index cd6a5c21508f..c0b5d53d0994 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2798,6 +2798,10 @@ with self;
-     };
-     propagatedBuildInputs = [ TaskWeaken ];
-     buildInputs = [ ExtUtilsDepends ];
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/utils/40walk.t
-+    '';
-     meta = {
-       description = "Helper functions for op tree manipulation";
-       homepage = "https://search.cpan.org/dist/B-Utils";
-@@ -4438,6 +4442,11 @@ with self;
-       TestWarn
-     ];
-     propagatedBuildInputs = [ HTMLParser ];
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/rt-84767.t
-+      rm t/param_list_context.t
-+    '';
-     meta = {
-       description = "Handle Common Gateway Interface requests and responses";
-       homepage = "https://metacpan.org/module/CGI";
-@@ -5293,6 +5302,12 @@ with self;
-       url = "mirror://cpan/authors/id/K/KM/KMX/Class-Throwable-0.13.tar.gz";
-       hash = "sha256-3JoR4Nq1bcIg3qjJT+PEfbXn3Xwe0E3IF4qlu3v7vM4=";
-     };
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/10_Class_Throwable_test.t
-+      rm t/20_Class_Throwable_subException_test.t
-+      rm t/35_Class_Throwable_sub_class_test.t
-+    '';
-     meta = {
-       description = "Minimal lightweight exception class";
-       license = with lib.licenses; [
-@@ -10215,6 +10230,10 @@ with self;
-       SafeIsa
-       TextBrew
-     ];
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/ResultSet/Errors.t
-+    '';
-     meta = {
-       description = "Simplify the common case stuff for DBIx::Class";
-       homepage = "https://github.com/frioux/DBIx-Class-Helpers";
-@@ -14402,6 +14421,10 @@ with self;
-       DirSelf
-       TestFatal
-     ];
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/eating_strict_error.t
-+    '';
-     meta = {
-       description = "Define functions and methods with parameter lists (\"subroutine signatures\")";
-       license = with lib.licenses; [
-@@ -22027,6 +22050,10 @@ with self;
-       TestDeep
-       TestNoWarnings
-     ];
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/20_parse_self.t
-+    '';
-     meta = {
-       description = "Find out what modules are used";
-       license = with lib.licenses; [
-@@ -27792,6 +27819,11 @@ with self;
-     postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-       shortenPerlShebang $out/bin/perlcritic
-     '';
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/20_policy_require_tidy_code.t
-+      rm t/03_pragmas.t
-+    '';
-     meta = {
-       description = "Critique Perl source code for best-practices";
-       homepage = "http://perlcritic.com";
-@@ -28510,6 +28542,10 @@ with self;
-     postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-       shortenPerlShebang $out/bin/pls
-     '';
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/02document-new.t
-+    '';
-     meta = {
-       description = "Perl Language Server";
-       homepage = "https://github.com/FractalBoy/perl-language-server";
-@@ -28630,10 +28666,12 @@ with self;
-       TaskWeaken
+@@ -20,7 +20,6 @@
+   fetchFromGitHub,
+   fetchFromGitLab,
+   perl,
+-  shortenPerlShebang,
+   nixosTests,
+ }:
+ 
+@@ -126,11 +125,7 @@ with self;
+       "man"
      ];
  
--    # Remove test that fails due to unexpected shebang after
--    # patchShebang.
--    preCheck = "rm t/03_document.t";
--
-+    preCheck = "
-+      # Remove test that fails due to unexpected shebang after patchShebang.
-+      rm t/03_document.t
-+      # Remove tests with hardcoded line numbers.
-+      rm t/29_logical_filename.t
-+    ";
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+     propagatedBuildInputs = [ FileNext ];
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/ack
+-    '';
+ 
+     # tests fails on nixos and hydra because of different purity issues
+     doCheck = false;
+@@ -1217,10 +1212,6 @@ with self;
+         --replace-fail http://cpanmetadb.plackperl.org https://cpanmetadb.plackperl.org
+     '';
+     propagatedBuildInputs = [ IOSocketSSL ];
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/cpanm
+-    '';
      meta = {
-       description = "Parse, Analyze and Manipulate Perl (without perl)";
-       homepage = "https://github.com/Perl-Critic/PPI";
-@@ -29209,6 +29247,10 @@ with self;
-       url = "mirror://cpan/authors/id/M/MA/MAREKR/Pod-Checker-1.75.tar.gz";
-       hash = "sha256-82O1dOxmCvbtvT5dTJ/8UVodRsvxx8ytmkbO0oh5wiE=";
-     };
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/pod/podchkenc.t
-+    '';
-     meta = {
-       description = "Verifies POD documentation contents for compliance with the POD format specifications";
-       license = with lib.licenses; [
-@@ -29319,6 +29361,10 @@ with self;
-     };
-     propagatedBuildInputs = [ MixinLinewise ];
-     buildInputs = [ TestDeep ];
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/non-pod.t
-+    '';
-     meta = {
-       description = "Read a POD document as a series of trivial events";
-       homepage = "https://github.com/rjbs/Pod-Eventual";
-@@ -30198,6 +30244,10 @@ with self;
-       AnyEvent
-       DataSExpression
+       description = "Get, unpack, build and install modules from CPAN";
+       homepage = "https://github.com/miyagawa/cpanminus";
+@@ -1258,10 +1249,6 @@ with self;
+       ParallelPipes
+       locallib
      ];
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/06.query.t
-+    '';
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/cpm
+-    '';
      meta = {
-       description = "Asynchronous Remote Procedure Stack";
-       license = with lib.licenses; [
-@@ -32052,6 +32102,11 @@ with self;
-       url = "mirror://cpan/authors/id/R/RG/RGARCIA/Sub-Identify-0.14.tar.gz";
-       hash = "sha256-Bo0nIIZRTdHoQrakCxvtuv7mOQDlsIiQ72cAA53vrW8=";
+       description = "Fast CPAN module installer";
+       homepage = "https://github.com/skaji/cpm";
+@@ -1309,7 +1296,6 @@ with self;
+       TextLayout
+     ]
+     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ Wx ];
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+ 
+     # Delete tests that fail when version env var is set, see
+     # https://github.com/ChordPro/chordpro/issues/293
+@@ -1318,7 +1304,6 @@ with self;
+     '';
+ 
+     postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/chordpro
+       rm $out/bin/wxchordpro # Wx not supported on darwin
+     '';
+     meta = {
+@@ -6646,14 +6631,10 @@ with self;
+       url = "mirror://cpan/authors/id/R/RJ/RJBS/CPAN-Mini-1.111017.tar.gz";
+       hash = "sha256-8gQpO+JqyEGsyHBEoYjbD1kegIgTFseiiK7A7s4wYVU=";
      };
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/04codelocation-pureperl.t
-+      rm t/04codelocation.t
-+    '';
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+     propagatedBuildInputs = [
+       FileHomeDir
+       LWPProtocolHttps
+     ];
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/minicpan
+-    '';
+ 
      meta = {
-       description = "Retrieve names of code references";
-       license = with lib.licenses; [
-@@ -32306,6 +32361,10 @@ with self;
-       url = "mirror://cpan/authors/id/D/DE/DEXTER/Symbol-Util-0.0203.tar.gz";
-       hash = "sha256-VbZh3SL5zpub5afgo/UomsAM0lTCHj2GAyiaVlrm3DI=";
+       description = "Create a minimal mirror of CPAN";
+@@ -7119,7 +7100,6 @@ with self;
+       url = "mirror://cpan/authors/id/B/BA/BARTB/Crypt-HSXKPasswd-v3.6.tar.gz";
+       hash = "sha256-lZ3MX58BG/ALha0i31ZrerK/XqHTYrDeD7WuKfvEWLM=";
      };
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/10use.t
-+    '';
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+     propagatedBuildInputs = [
+       Clone
+       DateTime
+@@ -7134,9 +7114,6 @@ with self;
+       TextUnidecode
+       TypeTiny
+     ];
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/hsxkpasswd
+-    '';
+ 
      meta = {
-       description = "Additional utils for Perl symbols manipulation";
-       license = with lib.licenses; [
-@@ -33526,6 +33585,10 @@ with self;
-       hash = "sha256-/NzkHVcnOIFYGt9oCiCmrfUaTDt+McP2mGb7kQk3AoA=";
-     };
-     propagatedBuildInputs = [ LogTrace ];
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/Test-Assertions.t
-+    '';
+       description = "Secure memorable password generator";
+@@ -7588,10 +7565,6 @@ with self;
+       LWP
+     ];
+ 
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/pgplet
+-    '';
+     doCheck = false; # test fails with 'No random source available!'
+ 
      meta = {
-       description = "Simple set of building blocks for both unit and runtime testing";
-       license = with lib.licenses; [ gpl2Only ];
-@@ -33621,6 +33684,14 @@ with self;
-       ModuleRuntime
+@@ -10619,10 +10592,6 @@ with self;
+       CaptureTiny
+       TestDifferences
+     ];
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/*
+-    '';
+     meta = {
+       description = "Powerful fast feature-rich Perl source code profiler";
+       homepage = "https://code.google.com/p/perl-devel-nytprof";
+@@ -11046,10 +11015,6 @@ with self;
+       TermUI
+       YAMLTiny
+     ];
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/dzil
+-    '';
+     doCheck = false;
+     meta = {
+       description = "Distribution builder; installer not included";
+@@ -11907,13 +11872,9 @@ with self;
+       Throwable
        TryTiny
      ];
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/runtests_die.t
-+      rm t/runtests_die_empty.t
-+      rm t/runtests_die_nearlyempty.t
-+      rm t/runtests_result.t
-+      rm t/todo.t
-+    '';
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+     postPatch = ''
+       patchShebangs --build util
+     '';
+-    preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang util/sendmail
+-    '';
      meta = {
-       description = "Easily create test classes in an xUnit/JUnit style";
-       license = with lib.licenses; [
-@@ -33946,6 +34017,10 @@ with self;
-       hash = "sha256-FWsT8Hdk92bYtFpDco8kOa+Bo1EmJUON6reDt4g+tTM=";
+       description = "Library for sending email";
+       homepage = "https://github.com/rjbs/Email-Sender";
+@@ -14823,10 +14784,6 @@ with self;
+       url = "mirror://cpan/authors/id/T/TO/TORBIAK/App-Git-Autofixup-0.004007.tar.gz";
+       hash = "sha256-2pe/dnKAlbO27nHaGfC/GUMBsvRd9HietU23Tt0hCjs=";
      };
-     propagatedBuildInputs = [ SubUplevel ];
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/return.t
-+    '';
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/git-autofixup
+-    '';
      meta = {
-       description = "Test exception-based code";
-       license = with lib.licenses; [
-@@ -34327,6 +34402,11 @@ with self;
-       url = "mirror://cpan/authors/id/L/LE/LEEJO/Test-LeakTrace-0.17.tar.gz";
-       hash = "sha256-d31k0pOPXqWGMA7vl+8D6stD1MGFPJw7EJHrMxFGeXA=";
-     };
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/09_info_more.t
-+      rm t/11_logfp.t
-+    '';
-     meta = {
-       description = "Traces memory leaks";
-       homepage = "https://metacpan.org/release/Test-LeakTrace";
-@@ -34608,6 +34688,10 @@ with self;
-       url = "mirror://cpan/authors/id/S/SY/SYP/Test-Mojibake-1.3.tar.gz";
-       hash = "sha256-j/51/5tpNSSIcn3Kc9uR+KoUtZ8voQTrdxfA1xpfGzM=";
-     };
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/02-bad-source.t
-+    '';
-     meta = {
-       description = "Check your source for encoding misbehavior";
-       homepage = "https://github.com/creaktive/Test-Mojibake";
-@@ -34820,6 +34904,13 @@ with self;
-       TextDiff
+       description = "Create fixup commits for topic branches";
+       license = with lib.licenses; [ artistic2 ];
+@@ -15605,16 +15562,12 @@ with self;
+       TermSk
+       namespaceclean
      ];
-     buildInputs = [ TestPerlCritic ];
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/perltidy.t
-+      rm t/list_files.t
-+      rm t/exclude_files.t
-+      rm t/exclude_perltidy.t
-+    '';
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+     patches = [
+       ../development/perl-modules/Hailo-fix-test-gld.patch
+     ];
+     postPatch = ''
+       patchShebangs bin
+     '';
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/hailo
+-    '';
      meta = {
-       description = "Check that all your files are tidy";
-       homepage = "https://metacpan.org/release/Test-PerlTidy";
-@@ -35217,13 +35308,15 @@ with self;
-       url = "mirror://cpan/authors/id/P/PL/PLICEASE/Test-Script-1.29.tar.gz";
-       hash = "sha256-iS5+bB6nsWcQkJlCz1wL2rcO7i79SqnBbqlS4rkPiVA=";
+       description = "Pluggable Markov engine analogous to MegaHAL";
+       homepage = "https://github.com/hailo/hailo";
+@@ -17329,10 +17282,6 @@ with self;
      };
--
-     buildInputs = [ Test2Suite ];
--
+     buildInputs = [ CanaryStability ];
+     propagatedBuildInputs = [ commonsense ];
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/treescan
+-    '';
+     meta = {
+       description = "Asynchronous/Advanced Input/Output";
+       license = with lib.licenses; [
+@@ -18473,8 +18422,7 @@ with self;
+     ];
+     nativeBuildInputs = [
+       pkgs.makeWrapper
+-    ]
+-    ++ lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
++    ];
+     makeMakerFlags = [
+       "TEXMF=\${tex}"
+       "NOMKTEXLSR"
+@@ -18482,11 +18430,6 @@ with self;
+     # shebangs need to be patched before executables are copied to $out
+     preBuild = ''
+       patchShebangs bin/
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      for file in bin/*; do
+-        shortenPerlShebang "$file"
+-      done
+     '';
+     postInstall = ''
+       for file in latexmlc latexmlmath latexmlpost ; do
+@@ -27798,7 +27741,6 @@ with self;
+       hash = "sha256-5c2V3j5DvOcHdRdidLqkBfMm/IdA3wBUu4FpdcyNNJs=";
+     };
+     buildInputs = [ TestDeep ];
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
      propagatedBuildInputs = [
-       CaptureTiny
-       ProbePerl
+       BKeywords
+       ConfigTiny
+@@ -27816,9 +27758,6 @@ with self;
+       Readonly
+       StringFormat
      ];
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/test_script__script_compiles.t
-+    '';
-     meta = {
-       description = "Basic cross-platform tests for scripts";
-       license = with lib.licenses; [
-@@ -35488,6 +35581,9 @@ with self;
-       hash = "sha256-mMoy5/L16om4v7mgYJl389FT4kLi5RcFEmy5VPGga1c=";
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/perlcritic
+-    '';
+     preCheck = ''
+       # Remove tests with hardcoded line numbers.
+       rm t/20_policy_require_tidy_code.t
+@@ -28538,10 +28477,6 @@ with self;
+       PodMarkdown
+       URI
+     ];
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/pls
+-    '';
+     preCheck = ''
+       # Remove tests with hardcoded line numbers.
+       rm t/02document-new.t
+@@ -29793,10 +29728,6 @@ with self;
+       url = "mirror://cpan/authors/id/S/SY/SYP/App-rainbarf-1.4.tar.gz";
+       hash = "sha256-TxOa01+q8t4GI9wLsd2J+lpDHlSL/sh97hlM8OJcyX0=";
      };
-     propagatedBuildInputs = [ SubUplevel ];
-+    # Tests fail because they hardcode line numbers which have been shifted due to the inclusion of
-+    # libraries.
-+    doCheck = false;
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/rainbarf
+-    '';
      meta = {
-       description = "Perl extension to test methods for warnings";
-       license = with lib.licenses; [
-@@ -35651,6 +35747,10 @@ with self;
-       hash = "sha256-36phHnFGrZyXabW89oiUmXa4Ny3354ekC5M6FI2JIDk=";
-     };
-     propagatedBuildInputs = [ XMLLibXML ];
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/simple.t
-+    '';
-     meta = {
-       description = "Test XML and HTML content and structure with XPath expressions";
-       license = with lib.licenses; [
-@@ -36496,9 +36596,11 @@ with self;
-       url = "mirror://cpan/authors/id/G/GF/GFUJI/Test-Vars-0.015.tar.gz";
-       hash = "sha256-4Y3RWCcuTsmTnh37M8dDGrTnXGtAsoDDi16AT9pHGlQ=";
-     };
+       description = "CPU/RAM/battery stats chart bar for tmux (and GNU screen)";
+       homepage = "https://github.com/creaktive/rainbarf";
+@@ -31271,13 +31202,6 @@ with self;
+       patchShebangs script
+     '';
+ 
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      for file in $out/bin/*; do
+-        shortenPerlShebang $file
+-      done
+-    '';
 -
-     buildInputs = [ ModuleBuildTiny ];
--
-+    preCheck = ''
-+      # Remove tests with hardcoded line numbers.
-+      rm t/03_warned.t
-+    '';
      meta = {
-       description = "Detects unused variables in perl modules";
-       homepage = "https://github.com/houseabsolute/p5-Test-Vars";
+       description = "SQL DDL transformations and more";
+       license = with lib.licenses; [
+@@ -31365,7 +31289,6 @@ with self;
+       TestRequires
+       TestTCP
+     ];
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+     propagatedBuildInputs = [
+       DataDump
+       HTTPParserXS
+@@ -31374,9 +31297,6 @@ with self;
+       NetServerSSPrefork
+       IOSocketINET6
+     ];
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/starman
+-    '';
+ 
+     doCheck = false; # binds to various TCP ports
+     meta = {
+@@ -36221,15 +36141,11 @@ with self;
+       url = "mirror://cpan/authors/id/B/BO/BOBTFISH/Text-Markdown-1.000031.tar.gz";
+       hash = "sha256-wZHG1ezrjLdcBWUZI2BmLSAtcWutB6IzxLMppChNxxs=";
+     };
+-    nativeBuildInputs = [ shortenPerlShebang ];
+     nativeCheckInputs = [
+       ListMoreUtils
+       TestDifferences
+       TestException
+     ];
+-    postInstall = ''
+-      shortenPerlShebang $out/bin/Markdown.pl
+-    '';
+     meta = {
+       description = "Convert Markdown syntax to (X)HTML";
+       license = with lib.licenses; [ bsd3 ];
+@@ -38543,11 +38459,7 @@ with self;
+       url = "mirror://cpan/authors/id/S/SI/SIXTEASE/XML-Entities-1.0002.tar.gz";
+       hash = "sha256-wyqk8wlXPXZIqy5Bb2K2sgZS8q2c/T7sgv1REB/nMQ0=";
+     };
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+     propagatedBuildInputs = [ LWP ];
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/download-entities.pl
+-    '';
+     meta = {
+       description = "Mapping of XML entities to Unicode";
+       license = with lib.licenses; [
+@@ -38633,14 +38545,10 @@ with self;
+       url = "mirror://cpan/authors/id/G/GR/GRANTM/XML-Filter-Sort-1.01.tar.gz";
+       hash = "sha256-UQWF85pJFszV+o1UXpYXnJHq9vx8l6QBp1aOhBFi+l8=";
+     };
+-    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+     propagatedBuildInputs = [
+       XMLSAX
+       XMLSAXWriter
+     ];
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      shortenPerlShebang $out/bin/xmlsort
+-    '';
+     meta = {
+       description = "SAX filter for sorting elements in XML";
+       license = with lib.licenses; [

@@ -1,15 +1,15 @@
-From: "Yethal" <Yethal@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/virtualisation: additional configuration options
-Date: Sat, 19 Oct 2024 07:49:49 +0000
-Message-ID: <349537.c2423660115@nixpkgs.nixlore.dev>
-In-Reply-To: <349537@nixpkgs.nixlore.dev>
-References: <349537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] libguestfs: move to by-name, 1.50.1 -> 1.54.0
+Date: Sat, 19 Oct 2024 07:53:48 +0000
+Message-ID: <349339.c2423661232@nixpkgs.nixlore.dev>
+In-Reply-To: <349339@nixpkgs.nixlore.dev>
+References: <349339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349537#issuecomment-2423660115
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349339#issuecomment-2423661232
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@benley @mkaito
+@lukts30: Ready for merge?

@@ -1,27 +1,18 @@
-From: "lonyelon" <lonyelon@users.noreply.github.com>
+From: "chiroptical" <chiroptical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwlb: add option to set custom config.h
-Date: Sat, 19 Oct 2024 11:16:27 +0000
-Message-ID: <349363.rc1807293520@nixpkgs.nixlore.dev>
-In-Reply-To: <349363.rc1806008544@nixpkgs.nixlore.dev>
-References: <349363@nixpkgs.nixlore.dev> <349363.rc1806008544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] erlang: 25.3.2.13 -> 25.3.2.15, erlang_26: 26.2.5.1 -> 26.2.5.4, erlang_27: 27.0.1 -> 27.1.2
+Date: Sat, 19 Oct 2024 11:21:39 +0000
+Message-ID: <349428.c2423771998@nixpkgs.nixlore.dev>
+In-Reply-To: <349428@nixpkgs.nixlore.dev>
+References: <349428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349363#discussion_r1807293520
-X-GitHub-Login: lonyelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349428#issuecomment-2423771998
+X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dw/dwlb/package.nix b/pkgs/by-name/dw/dwlb/package.nix
-> @@ -3,17 +3,22 @@
-> [...]
-> +  # Configurable options
-> +  configH ? null,
->  }:
->  
->  stdenv.mkDerivation {
->    pname = "dwlb";
-> -  version = "0-unstable-2024-05-16";
-> +  version = "1-unstable-2024-05-16";
+> Did you built it on aarch64 darwin ?
+> All the other tests pass, this looks good to me. Are we good to go ?
 
-Increase the version of the package as it has been updated without increasing the remote version.
+Yup, my OSX machine is aarch64 Darwin. The only issue is pleroma as stated above. Pretty sure we are good now!

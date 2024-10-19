@@ -1,40 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "chiroptical" <chiroptical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] chromium,chromedriver: 129.0.6668.100 -> 130.0.6723.58
-Date: Sat, 19 Oct 2024 00:27:51 +0000
-Message-ID: <349538.c2423403460@nixpkgs.nixlore.dev>
-In-Reply-To: <349538@nixpkgs.nixlore.dev>
-References: <349538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] erlang: 25.3.2.13 -> 25.3.2.15, erlang_26: 26.2.5.1 -> 26.2.5.4, erlang_27: 27.0.1 -> 27.1.2
+Date: Sat, 19 Oct 2024 00:34:15 +0000
+Message-ID: <349428.c2423406667@nixpkgs.nixlore.dev>
+In-Reply-To: <349428@nixpkgs.nixlore.dev>
+References: <349428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349538#issuecomment-2423403460
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349428#issuecomment-2423406667
+X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 349538` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  22 packages built:
-
-- aws-azure-login
-- chromedriver
-- chromium
-- chromium.sandbox
-- fast-cli
-- grafana-kiosk
-- mermaid-cli
-- mermaid-filter
-- percollate
-- playwright-test
-- puppeteer-cli
-- python311Packages.pytest-playwright
-- python311Packages.pytest-playwright.dist
-- python312Packages.pytest-playwright
-- python312Packages.pytest-playwright.dist
-- selendroid
-- selenium-server-standalone
-- sharedown
-- single-file-cli
-- sitespeed-io
-- vhs
-- wayback
+Okay, just waiting on the pass thru tests. I was able to build this again on OSX after the LANG change and it was the same (which is good). `pleroma` needs attention on OSX but that is irrelevant to this PR imo.

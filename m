@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.spotifyaio: 0.6.0 -> 0.7.0
-Date: Sat, 19 Oct 2024 15:49:45 +0000
-Message-ID: <349810.patch.d85e141f064d@nixpkgs.nixlore.dev>
-In-Reply-To: <349810@nixpkgs.nixlore.dev>
-References: <349810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.0.0 -> 2.0.2
+Date: Sat, 19 Oct 2024 15:50:47 +0000
+Message-ID: <349803.r2379561813@nixpkgs.nixlore.dev>
+In-Reply-To: <349803@nixpkgs.nixlore.dev>
+References: <349803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349810/commits/d85e141f064dccc1407c8510a6a01fc6085f99ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349803#pullrequestreview-2379561813
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/spotifyaio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/spotifyaio/default.nix b/pkgs/development/python-modules/spotifyaio/default.nix
-index f774c81ed81f..80a639896053 100644
---- a/pkgs/development/python-modules/spotifyaio/default.nix
-+++ b/pkgs/development/python-modules/spotifyaio/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "spotifyaio";
--  version = "0.6.0";
-+  version = "0.7.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "joostlek";
-     repo = "python-spotify";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-petG4uqySkrThs77zp6pl6bdP0Zeea5QEngDhbqdx6Y=";
-+    hash = "sha256-SWI2lXJ+JeoYsVaripSuL9pz5m9nRj+1986s3cEgVjE=";
-   };
- 
-   build-system = [ poetry-core ];
+Hi !
+
+Thanks for your first PR ! I'll wait for the CI to be done and then merge if everything is OK.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

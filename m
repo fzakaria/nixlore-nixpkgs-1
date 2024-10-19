@@ -1,77 +1,47 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages: zigpy, bellows, universal-silabs-flasher, zha
-Date: Sat, 19 Oct 2024 00:25:35 +0000
-Message-ID: <349664.c2423402376@nixpkgs.nixlore.dev>
-In-Reply-To: <349664@nixpkgs.nixlore.dev>
-References: <349664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-spice: fix x86_64-darwin
+Date: Sat, 19 Oct 2024 00:29:03 +0000
+Message-ID: <349666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349664#issuecomment-2423402376
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349666
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+applies https://github.com/NixOS/nixpkgs/pull/347635#pullrequestreview-2378690501
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 349664`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :x: 8 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- home-assistant-component-tests.homeassistant_green
-- home-assistant-component-tests.homeassistant_hardware
-- home-assistant-component-tests.homeassistant_sky_connect
-- home-assistant-component-tests.homeassistant_yellow
-- home-assistant-component-tests.otbr
-- home-assistant-component-tests.zha
-- python312Packages.zha
-- python312Packages.zha.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 41 packages built:
-
-- home-assistant-custom-components.xiaomi_gateway3
-- python311Packages.bellows
-- python311Packages.bellows.dist
-- python311Packages.universal-silabs-flasher
-- python311Packages.universal-silabs-flasher.dist
-- python311Packages.zigpy
-- python311Packages.zigpy-cc
-- python311Packages.zigpy-cc.dist
-- python311Packages.zigpy-deconz
-- python311Packages.zigpy-deconz.dist
-- python311Packages.zigpy-xbee
-- python311Packages.zigpy-xbee.dist
-- python311Packages.zigpy-zboss
-- python311Packages.zigpy-zboss.dist
-- python311Packages.zigpy-zigate
-- python311Packages.zigpy-zigate.dist
-- python311Packages.zigpy-znp
-- python311Packages.zigpy-znp.dist
-- python311Packages.zigpy.dist
-- python312Packages.bellows
-- python312Packages.bellows.dist
-- python312Packages.universal-silabs-flasher
-- python312Packages.universal-silabs-flasher.dist
-- python312Packages.zha-quirks
-- python312Packages.zha-quirks.dist
-- python312Packages.zigpy
-- python312Packages.zigpy-cc
-- python312Packages.zigpy-cc.dist
-- python312Packages.zigpy-deconz
-- python312Packages.zigpy-deconz.dist
-- python312Packages.zigpy-xbee
-- python312Packages.zigpy-xbee.dist
-- python312Packages.zigpy-zboss
-- python312Packages.zigpy-zboss.dist
-- python312Packages.zigpy-zigate
-- python312Packages.zigpy-zigate.dist
-- python312Packages.zigpy-znp
-- python312Packages.zigpy-znp.dist
-- python312Packages.zigpy.dist
-- zigpy-cli
-- zigpy-cli.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349666
+base-commit: 03d8f52dc68b5806e5bd50df835ca104941ce5f4

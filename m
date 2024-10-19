@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Changing default terminal in KDE does not work with console app file associations in Dolphin
-Date: Sat, 19 Oct 2024 07:46:01 +0000
-Message-ID: <349721.c2423659205@nixpkgs.nixlore.dev>
-In-Reply-To: <349721@nixpkgs.nixlore.dev>
-References: <349721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] unifi8: 8.4.62 -> 8.5.6
+Date: Sat, 19 Oct 2024 07:47:10 +0000
+Message-ID: <349668.r2379268855@nixpkgs.nixlore.dev>
+In-Reply-To: <349668@nixpkgs.nixlore.dev>
+References: <349668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349721#issuecomment-2423659205
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349668#pullrequestreview-2379268855
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this one might be fixed in 6.2.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

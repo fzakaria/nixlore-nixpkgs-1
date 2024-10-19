@@ -1,85 +1,88 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {equicord, equibop}: init
-Date: Sat, 19 Oct 2024 21:01:24 +0000
-Message-ID: <349863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] equicord: init at 1.10.4
+Date: Sat, 19 Oct 2024 21:01:25 +0000
+Message-ID: <349863.patch.c6df108b6a1a@nixpkgs.nixlore.dev>
+In-Reply-To: <349863@nixpkgs.nixlore.dev>
+References: <349863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349863/commits/c6df108b6a1a3fdcbe605d2f23d6f1832da0ec10
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **equicord: init at 1.10.4**
-- **equibop: init at 2.0.9**
-
-Adds Equicord and Equibop derivations based mostly on existing work done on
-Vencord and Vesktop respectively. The build process is almost exactly the same
-(minus some changes in variable names), so I expect everything to work as
-intended.
-
-**Equicord** needs testing, as I currently lack the bandwidth to test it.
-Equibop is tested, and seems to work as intended. Though I'll CC @TanvirOnGH for
-further testing and possibly @Scrumplex for their review as we base on Vencord
-and Vesktop.
-
-Fixes #333175
-
-P.S. Darwin support is omitted as I **do not** have a Darwin machine, and
-therefore will not make an effort to support it. Please open a pull request and
-add yourself as a maintaier if Darwin support is important to you.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See
-  [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)
-    (look inside
-    [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or
-    [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in
-    [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or
-    [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are
-    [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package)
-    to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using
-      `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all
-      changes have to be committed, also see
-      [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in
-      `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md)
-  (or backporting
-  [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md)
-  and
-  [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md)
-  Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or
-        breaking
-  - [ ] (Module updates) Added a release notes entry if the change is
-        significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS
-        module
-- [x] Fits
-      [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/eq/equicord/package.nix | 63 ++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/eq/equicord/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349863
-base-commit: df0f4a62f97b4815f653d098152874d0e7876820
+diff --git a/pkgs/by-name/eq/equicord/package.nix b/pkgs/by-name/eq/equicord/package.nix
+new file mode 100644
+index 000000000000..1e1772934fb0
+--- /dev/null
++++ b/pkgs/by-name/eq/equicord/package.nix
+@@ -0,0 +1,63 @@
++{
++  fetchFromGitHub,
++  git,
++  lib,
++  nodejs,
++  pnpm_9,
++  stdenv,
++  buildWebExtension ? false,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "equicord";
++  version = "1.10.4"; # from package.json
++
++  src = fetchFromGitHub {
++    owner = "Equicord";
++    repo = "Equicord";
++    rev = "440b68ea82b6fd44bf5ec70b759a0207ee9f4ca7";
++    hash = "sha256-9GIw8g2HZ6/5Lb4gtDyuBqZWi5YK5Uz0lo+u+LrIZwI=";
++  };
++
++  pnpmDeps = pnpm_9.fetchDeps {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-kGLF6uIr0xxlB5LaSqKiBKESbmWN7PzDErrCmiT6vXA=";
++  };
++
++  nativeBuildInputs = [
++    git
++    nodejs
++    pnpm_9.configHook
++  ];
++
++  env = {
++    EQUICORD_REMOTE = "${finalAttrs.src.owner}/${finalAttrs.src.repo}";
++    EQUICORD_HASH = "${finalAttrs.src.rev}";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++
++    pnpm run ${if buildWebExtension then "buildWeb" else "build"} \
++      -- --standalone --disable-updater
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    cp -r dist/${lib.optionalString buildWebExtension "chromium-unpacked/"} $out
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "The other cutest Discord client mod";
++    homepage = "https://github.com/Equicord/Equicord";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.linux;
++    maintainers = [
++      lib.maintainers.NotAShelf
++    ];
++  };
++})

@@ -1,19 +1,19 @@
-From: "jackmac92" <jackmac92@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python311Packages.wandb
-Date: Sat, 19 Oct 2024 04:15:26 +0000
-Message-ID: <349691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-spice: fix x86_64-darwin
+Date: Sat, 19 Oct 2024 04:20:33 +0000
+Message-ID: <349666.r2379212510@nixpkgs.nixlore.dev>
+In-Reply-To: <349666@nixpkgs.nixlore.dev>
+References: <349666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349691
-X-GitHub-Login: jackmac92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349666#pullrequestreview-2379212510
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Aider chat breaks home-manager build on ubuntu, seems to be since https://github.com/NixOS/nixpkgs/commit/1a7ad9eabbb44da5063195ffa2f6bf2056902623
+Approved.
 
-aider-chat is only present on nixpkgs-unstable, so maybe just a deal with it. but want it to work so thought I'd report
+I'd never seen `__darwinAllowLocalNetworking` :+1:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/349691
+Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>

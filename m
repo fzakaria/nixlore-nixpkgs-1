@@ -1,132 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.brotlipy: refactor
-Date: Sat, 19 Oct 2024 07:42:32 +0000
-Message-ID: <349609.c2423657518@nixpkgs.nixlore.dev>
-In-Reply-To: <349609@nixpkgs.nixlore.dev>
-References: <349609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add: servers/opnsense/opnborg - selfhosted opnsense appliance manager
+Date: Sat, 19 Oct 2024 07:43:23 +0000
+Message-ID: <349720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349609#issuecomment-2423657518
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349720
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 349609` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- selfhosted opnsense appliance configuration & backup management portal
 
-  114 packages built:
+## Things done
 
-- cve-bin-tool
-- cve-bin-tool.dist
-- deltachat-desktop
-- fira-math
-- fontbakery (python312Packages.fontbakery)
-- fontbakery.dist (python312Packages.fontbakery.dist)
-- home-assistant-component-tests.surepetcare
-- nanoemoji (python312Packages.nanoemoji)
-- nanoemoji.dist (python312Packages.nanoemoji.dist)
-- nomnatong
-- noto-fonts-color-emoji
-- openmoji-black
-- openmoji-color
-- python311Packages.afdko
-- python311Packages.afdko.dist
-- python311Packages.babelfont
-- python311Packages.babelfont.dist
-- python311Packages.brotli-asgi
-- python311Packages.brotli-asgi.dist
-- python311Packages.brotlipy
-- python311Packages.brotlipy.dist
-- python311Packages.bumpfontversion
-- python311Packages.bumpfontversion.dist
-- python311Packages.cffsubr
-- python311Packages.cffsubr.dist
-- python311Packages.collidoscope
-- python311Packages.collidoscope.dist
-- python311Packages.diffenator2
-- python311Packages.diffenator2.dist
-- python311Packages.fontbakery
-- python311Packages.fontbakery.dist
-- python311Packages.fontfeatures
-- python311Packages.fontfeatures.dist
-- python311Packages.fontmake
-- python311Packages.fontmake.dist
-- python311Packages.garminconnect-aio
-- python311Packages.garminconnect-aio.dist
-- python311Packages.gftools
-- python311Packages.gftools.dist
-- python311Packages.glyphsets
-- python311Packages.glyphsets.dist
-- python311Packages.glyphslib
-- python311Packages.glyphslib.dist
-- python311Packages.glyphtools
-- python311Packages.glyphtools.dist
-- python311Packages.nanoemoji
-- python311Packages.nanoemoji.dist
-- python311Packages.notobuilder
-- python311Packages.notobuilder.dist
-- python311Packages.nototools
-- python311Packages.nototools.dist
-- python311Packages.shaperglot
-- python311Packages.shaperglot.dist
-- python311Packages.statmake
-- python311Packages.statmake.dist
-- python311Packages.surepy
-- python311Packages.surepy.dist
-- python311Packages.ufo2ft
-- python311Packages.ufo2ft.dist
-- python311Packages.ufomerge
-- python311Packages.ufomerge.dist
-- python311Packages.vttlib
-- python311Packages.vttlib.dist
-- python312Packages.afdko
-- python312Packages.afdko.dist
-- python312Packages.babelfont
-- python312Packages.babelfont.dist
-- python312Packages.brotli-asgi
-- python312Packages.brotli-asgi.dist
-- python312Packages.brotlipy
-- python312Packages.brotlipy.dist
-- python312Packages.bumpfontversion
-- python312Packages.bumpfontversion.dist
-- python312Packages.cffsubr
-- python312Packages.cffsubr.dist
-- python312Packages.collidoscope
-- python312Packages.collidoscope.dist
-- python312Packages.diffenator2
-- python312Packages.diffenator2.dist
-- python312Packages.fontfeatures
-- python312Packages.fontfeatures.dist
-- python312Packages.fontmake
-- python312Packages.fontmake.dist
-- python312Packages.garminconnect-aio
-- python312Packages.garminconnect-aio.dist
-- python312Packages.gftools
-- python312Packages.gftools.dist
-- python312Packages.glyphsets
-- python312Packages.glyphsets.dist
-- python312Packages.glyphslib
-- python312Packages.glyphslib.dist
-- python312Packages.glyphtools
-- python312Packages.glyphtools.dist
-- python312Packages.notobuilder
-- python312Packages.notobuilder.dist
-- python312Packages.nototools
-- python312Packages.nototools.dist
-- shaperglot (python312Packages.shaperglot)
-- shaperglot.dist (python312Packages.shaperglot.dist)
-- python312Packages.statmake
-- python312Packages.statmake.dist
-- python312Packages.surepy
-- python312Packages.surepy.dist
-- python312Packages.ufo2ft
-- python312Packages.ufo2ft.dist
-- python312Packages.ufomerge
-- python312Packages.ufomerge.dist
-- python312Packages.vttlib
-- python312Packages.vttlib.dist
-- signal-desktop
-- signal-desktop-beta
-- smc-chilanka
-- twitter-color-emoji
-- whatsapp-emoji-font
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349720
+base-commit: 01d275a41d56984c1f233e5a4a2faf97ff2b88d6

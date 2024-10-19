@@ -1,102 +1,76 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] eboard: remove
-Date: Sat, 19 Oct 2024 11:21:26 +0000
-Message-ID: <349744.patch.a7e2595388d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] xarchive: remove
+Date: Sat, 19 Oct 2024 11:21:27 +0000
+Message-ID: <349744.patch.19f851fca1e6@nixpkgs.nixlore.dev>
 In-Reply-To: <349744@nixpkgs.nixlore.dev>
 References: <349744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349744/commits/a7e2595388d5346ee9f1e6af02c90736e3de11ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349744/commits/19f851fca1e61220c71f0e954387d019c32375e4
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/eboard/default.nix   | 26 --------------------------
- pkgs/games/eboard/eboard.patch  | 16 ----------------
- pkgs/top-level/aliases.nix      |  1 +
- pkgs/top-level/all-packages.nix |  2 --
- 4 files changed, 1 insertion(+), 44 deletions(-)
- delete mode 100644 pkgs/games/eboard/default.nix
- delete mode 100644 pkgs/games/eboard/eboard.patch
+ pkgs/tools/archivers/xarchive/default.nix | 24 -----------------------
+ pkgs/top-level/aliases.nix                |  1 +
+ pkgs/top-level/all-packages.nix           |  2 --
+ 3 files changed, 1 insertion(+), 26 deletions(-)
+ delete mode 100644 pkgs/tools/archivers/xarchive/default.nix
 
-diff --git a/pkgs/games/eboard/default.nix b/pkgs/games/eboard/default.nix
+diff --git a/pkgs/tools/archivers/xarchive/default.nix b/pkgs/tools/archivers/xarchive/default.nix
 deleted file mode 100644
-index 0250208fd48a..000000000000
---- a/pkgs/games/eboard/default.nix
+index 193e319cafdd..000000000000
+--- a/pkgs/tools/archivers/xarchive/default.nix
 +++ /dev/null
-@@ -1,26 +0,0 @@
--{ lib, stdenv, fetchurl, perl, pkg-config, gtk2 }:
+@@ -1,24 +0,0 @@
+-{ lib, stdenv, fetchurl, gtk2, pkg-config }:
 -
 -stdenv.mkDerivation rec {
--  pname = "eboard";
--  version = "1.1.1";
+-  version = "0.2.8-6";
+-  pname = "xarchive";
 -
 -  src = fetchurl {
--    url = "mirror://sourceforge/eboard/eboard-${version}.tar.bz2";
--    sha256 = "0vm25j1s2zg1lipwjv9qrcm877ikfmk1yh34i8f5l3bwd63115xd";
+-    url = "mirror://sourceforge/xarchive/${pname}-${version}.tar.gz";
+-    sha256 = "0chfim7z27s00naf43a61zsngwhvim14mg1p3csbv5i3f6m50xx4";
 -  };
 -
--  patches = [ ./eboard.patch ];
--
+-  nativeBuildInputs = [ pkg-config ];
 -  buildInputs = [ gtk2 ];
--  nativeBuildInputs = [ perl pkg-config ];
 -
 -  hardeningDisable = [ "format" ];
 -
--  env.NIX_CFLAGS_COMPILE = "-fpermissive";
--
 -  meta = {
--    homepage = "http://www.bergo.eng.br/eboard/";
--    description = "Chess interface for Unix-like systems";
--    platforms = lib.platforms.linux;
+-    description = "GTK front-end for command line archiving tools";
+-    maintainers = [ lib.maintainers.domenkozar ];
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.all;
+-    mainProgram = "xarchive";
 -  };
 -}
-diff --git a/pkgs/games/eboard/eboard.patch b/pkgs/games/eboard/eboard.patch
-deleted file mode 100644
-index f80c1b2f78d7..000000000000
---- a/pkgs/games/eboard/eboard.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
----- a/cimg.cc	2014-05-25 02:41:58.000000000 -0500
--+++ b/cimg.cc	2014-05-25 02:42:31.000000000 -0500
--@@ -94,11 +94,11 @@
--       ct == PNG_COLOR_TYPE_GRAY_ALPHA)
--     png_set_gray_to_rgb(pngp);
--
---  alloc(pngp->width,pngp->height);
--+  alloc(png_get_image_width(pngp, infp),png_get_image_height(pngp, infp));
--   if (!ok) { fclose(f); return; }
--   ok = 0;
--
---  for(i=0;i<pngp->height;i++) {
--+  for(i=0;i<png_get_image_height(pngp, infp);i++) {
--     png_read_row(pngp, (png_bytep) (&data[i*rowlen]), NULL);
--   }
--
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index beb3c5c040f1..93dc1667e46b 100644
+index 93dc1667e46b..0e92c1b50912 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -286,6 +286,7 @@ mapAliases {
+@@ -1240,6 +1240,7 @@ mapAliases {
+   ### X ###
  
-   EBTKS = ebtks; # Added 2024-01-21
-   eask = eask-cli; # Added 2024-09-05
-+  eboard = throw "'eboard' has been removed due to lack of maintenance upstream. Consider using 'kdePackages.knights' instead"; # Added 2024-10-19
-   ec2_ami_tools = throw "'ec2_ami_tools' has been renamed to/replaced by 'ec2-ami-tools'"; # Converted to throw 2024-10-17
-   ec2_api_tools = throw "'ec2_api_tools' has been renamed to/replaced by 'ec2-api-tools'"; # Converted to throw 2024-10-17
-   ec2-utils = amazon-ec2-utils; # Added 2022-02-01
+   x509-limbo = throw "'x509-limbo' has been removed from nixpkgs"; # Added 2024-10-22
++  xarchive = throw "'xarchive' has been removed due to lack of maintenance upstream. Consider using 'file-roller' instead"; # Added 2024-10-19
+   xbmc-retroarch-advanced-launchers = throw "'xbmc-retroarch-advanced-launchers' has been renamed to/replaced by 'kodi-retroarch-advanced-launchers'"; # Converted to throw 2024-10-17
+   xdg_utils = throw "'xdg_utils' has been renamed to/replaced by 'xdg-utils'"; # Converted to throw 2024-10-17
+   xen-light = throw "'xen-light' has been renamed to/replaced by 'xen-slim'"; # Added 2024-06-30
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3e409e7916fd..31e50735f328 100644
+index 31e50735f328..f3599d4f8545 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -34494,8 +34494,6 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Foundation AudioUnit AudioToolbox;
+@@ -13641,8 +13641,6 @@ with pkgs;
+     buildGoModule = buildGo123Module;
    };
  
--  eboard = callPackage ../games/eboard { };
+-  xarchive = callPackage ../tools/archivers/xarchive { };
 -
-   ecwolf = callPackage ../games/ecwolf { };
+   xarchiver = callPackage ../tools/archivers/xarchiver { };
  
-   egoboo = callPackage ../games/egoboo { };
+   xbanish = callPackage ../tools/X11/xbanish { };

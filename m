@@ -1,22 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/suricata: Fix module and add to module-list
-Date: Sat, 19 Oct 2024 18:35:17 +0000
-Message-ID: <349826.rc1807446770@nixpkgs.nixlore.dev>
-In-Reply-To: <349826.patch.9e608d46a92c@nixpkgs.nixlore.dev>
-References: <349826@nixpkgs.nixlore.dev> <349826.patch.9e608d46a92c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pop-launcher: 1.2.1 -> 1.2.4
+Date: Sat, 19 Oct 2024 18:35:30 +0000
+Message-ID: <349835.c2424131365@nixpkgs.nixlore.dev>
+In-Reply-To: <349835@nixpkgs.nixlore.dev>
+References: <349835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349826#discussion_r1807446770
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349835#issuecomment-2424131365
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/suricata/settings.nix b/nixos/modules/services/networking/suricata/settings.nix
-> @@ -603,12 +702,14 @@ in
->      "reference-config-file" = mkOption {
->        type = types.str;
->        default = "${cfg.package}/etc/suricata/reference.config";
-> +      defaultText = "/etc/suricata/reference.config";
+## `nixpkgs-review` result
 
-defaultText should represent the default, not something else. Please try `defaultText = "\${config.services.suricata.package}/etc/suricata/reference.config"`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349835`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- onagre
+- pop-launcher

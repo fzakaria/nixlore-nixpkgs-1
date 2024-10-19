@@ -1,29 +1,27 @@
-From: "jukremer" <jukremer@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettier-plugin-go-template: fix install script
-Date: Sat, 19 Oct 2024 05:57:17 +0000
-Message-ID: <349332.rc1807196163@nixpkgs.nixlore.dev>
-In-Reply-To: <349332.rc1807184069@nixpkgs.nixlore.dev>
-References: <349332@nixpkgs.nixlore.dev> <349332.rc1807184069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytorch-ocl: init at 0.2.0
+Date: Sat, 19 Oct 2024 06:57:12 +0000
+Message-ID: <349547.rc1807209386@nixpkgs.nixlore.dev>
+In-Reply-To: <349547.rc1806725317@nixpkgs.nixlore.dev>
+References: <349547@nixpkgs.nixlore.dev> <349547.rc1806725317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349332#discussion_r1807196163
-X-GitHub-Login: jukremer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349547#discussion_r1807209386
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prettier-plugin-go-template/package.nix b/pkgs/by-name/pr/prettier-plugin-go-template/package.nix
-> @@ -17,6 +17,13 @@ buildNpmPackage rec {
+> diff --git a/pkgs/development/python-modules/pytorch-ocl/default.nix b/pkgs/development/python-modules/pytorch-ocl/default.nix
+> @@ -0,0 +1,57 @@
 > [...]
->    npmDepsHash = "sha256-PpJnVZFRxpUHux2jIBDtyBS4qNo6IJY4kwTAq6stEVQ=";
->  
-> +  dontNpmPrune = true;
-> +
-> +  postInstall = ''
-> +    cd "$nodeModulesPath"
-> +    find -mindepth 1 -maxdepth 1 -type d | grep -Exv "\./(ulid|prettier)" | xargs rm -rf
-> +  '';
+> +  cmake,
+> +  torch,
+> +  ocl-icd,
+> +  opencl-clhpp,
+> +  sqlite,
+> +  python,
+> +}:
+> +buildPythonPackage rec {
 
-I'm not really sure, I searched on GitHub how others got it working and found [this](https://github.com/42LoCo42/obscura/blob/28a5f8377bab82895c9bc4f20ac8738cbb17caa1/packages/prettier-plugin-go-template.nix#L12). 
-
-Apart from ulid and prettier those are just dev dependencies.
+Ok, will try that. I only saw `buildPythonPackage` called on attrsets so far.

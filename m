@@ -1,45 +1,49 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.edk2-pytool-library: 0.21.12 -> 0.22.2
-Date: Sat, 19 Oct 2024 22:27:38 +0000
-Message-ID: <349877.patch.239b78ef5d67@nixpkgs.nixlore.dev>
-In-Reply-To: <349877@nixpkgs.nixlore.dev>
-References: <349877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.flask-compress: 1.15 -> 1.17
+Date: Sat, 19 Oct 2024 22:31:26 +0000
+Message-ID: <349878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349877/commits/239b78ef5d673b1e039fcbeffa9c482b9851f988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349878
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tianocore/edk2-pytool-library/compare/refs/tags/v0.21.12...v0.22.2
+Diff: https://github.com/colour-science/flask-compress/compare/refs/tags/v1.15...v1.17
 
-Changelog: https://github.com/tianocore/edk2-pytool-library/releases/tag/v0.22.2
+Changelog: https://github.com/colour-science/flask-compress/blob/v1.17/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/edk2-pytool-library/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/edk2-pytool-library/default.nix b/pkgs/development/python-modules/edk2-pytool-library/default.nix
-index a5c30114c4b9..67a309fcee04 100644
---- a/pkgs/development/python-modules/edk2-pytool-library/default.nix
-+++ b/pkgs/development/python-modules/edk2-pytool-library/default.nix
-@@ -17,16 +17,16 @@
- 
- buildPythonPackage rec {
-   pname = "edk2-pytool-library";
--  version = "0.21.12";
-+  version = "0.22.2";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.10";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "tianocore";
-     repo = "edk2-pytool-library";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-PIQ/OrZnm+WOlvTzCHb64/bj7/JGKBEbh6lHD0Pm0ro=";
-+    hash = "sha256-rauk8rY3i5fWUrE8lszyC9KBVjTZ7zhXO98cMhIiiz8=";
-   };
- 
-   build-system = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349878
+base-commit: 349f62b3f13893f9df8f79dbdb0bfb936d7ddb77

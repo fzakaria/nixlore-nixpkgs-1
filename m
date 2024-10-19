@@ -1,51 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cmp-nixpkgs-maintainers: 2024-10-15 -> 2024-10-19
-Date: Sat, 19 Oct 2024 21:42:16 +0000
-Message-ID: <349862.c2424227024@nixpkgs.nixlore.dev>
-In-Reply-To: <349862@nixpkgs.nixlore.dev>
-References: <349862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] detect-it-easy: init at 3.09
+Date: Sat, 19 Oct 2024 21:42:33 +0000
+Message-ID: <349841.rc1807485739@nixpkgs.nixlore.dev>
+In-Reply-To: <349841.patch.d6cd2901a282@nixpkgs.nixlore.dev>
+References: <349841@nixpkgs.nixlore.dev> <349841.patch.d6cd2901a282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349862#issuecomment-2424227024
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349841#discussion_r1807485739
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/de/detect-it-easy/package.nix b/pkgs/by-name/de/detect-it-easy/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +      icon = "die";
+> +      comment = finalAttrs.meta.description;
+> +      categories = [ "Development" ];
+> +    })
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = " Program for determining types of files for Windows, Linux and MacOS.";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 349862`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.cmp-nixpkgs-maintainers
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.cmp-nixpkgs-maintainers
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.cmp-nixpkgs-maintainers
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.cmp-nixpkgs-maintainers
-- vimPluginsUpdater
+```suggestion
+    description = "Program for determining types of files for Windows, Linux and MacOS.";
+```

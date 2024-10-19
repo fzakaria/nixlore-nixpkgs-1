@@ -1,45 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.python-registry: refactor
-Date: Sat, 19 Oct 2024 19:50:47 +0000
-Message-ID: <349849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.python-registry: refactor
+Date: Sat, 19 Oct 2024 19:50:48 +0000
+Message-ID: <349849.patch.92da05ac54bb@nixpkgs.nixlore.dev>
+In-Reply-To: <349849@nixpkgs.nixlore.dev>
+References: <349849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349849/commits/92da05ac54bb5ef8870ccbf295ab7c1a5e2b9e08
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-registry/default.nix               | 25 +++++++++++--------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349849
-base-commit: fe7f792235007a563b6b5a8cca273907431157d6
+diff --git a/pkgs/development/python-modules/python-registry/default.nix b/pkgs/development/python-modules/python-registry/default.nix
+index 04c6e81d3911..b08d82bb3e48 100644
+--- a/pkgs/development/python-modules/python-registry/default.nix
++++ b/pkgs/development/python-modules/python-registry/default.nix
+@@ -1,29 +1,33 @@
+ {
+   lib,
+   buildPythonPackage,
+-  enum-compat,
+   fetchFromGitHub,
+   pytestCheckHook,
+   unicodecsv,
++  pythonOlder,
++  setuptools,
+   six,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-registry";
+   version = "1.4";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "williballenthin";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "0gwx5jcribgmmbz0ikhz8iphz7yj2d2nmk24nkdrjd3y5irly11s";
++    repo = "python-registry";
++    rev = "refs/tags/${version}";
++    hash = "sha256-OgRPcyx+NJnbtETMakUT0p8Pb0Qfzgj+qvWtmJksnT8=";
+   };
+ 
+-  propagatedBuildInputs = [
+-    enum-compat
+-    unicodecsv
+-  ];
++  pythonRemoveDeps = [ "enum-compat" ];
++
++  build-system = [ setuptools ];
++
++  dependencies = [ unicodecsv ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+@@ -35,8 +39,9 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "Registry" ];
+ 
+   meta = with lib; {
+-    description = "Pure Python parser for Windows Registry hives";
++    description = "Module to parse the Windows Registry hives";
+     homepage = "https://github.com/williballenthin/python-registry";
++    changelog = "https://github.com/williballenthin/python-registry/releases/tag/${version}";
+     license = licenses.asl20;
+     maintainers = [ ];
+   };

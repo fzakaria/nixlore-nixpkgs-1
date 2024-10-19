@@ -1,53 +1,70 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: mod_dnssd
-Date: Sat, 19 Oct 2024 22:02:13 +0000
-Message-ID: <349871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.robotframework: 7.1 -> 7.1.1
+Date: Sat, 19 Oct 2024 22:02:21 +0000
+Message-ID: <349837.c2424232748@nixpkgs.nixlore.dev>
+In-Reply-To: <349837@nixpkgs.nixlore.dev>
+References: <349837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349871
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349837#issuecomment-2424232748
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## `nixpkgs-review` result
 
-Steps to reproduce the behavior:
-1. build *mod_dnssd*
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Build log
-```
-port-for-apache2.4.patch> trying http://bazaar.launchpad.net/~ubuntu-branches/ubuntu/vivid/mod-dnssd/vivid/download/package-import%40ubuntu.com-20130530193334-kqebiy78q534or5k/portforapache2.4.pat-20130530222510-7tlw5btqchd04edb-3/port-for-apache2.4.patch
-port-for-apache2.4.patch>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-port-for-apache2.4.patch>                                  Dload  Upload   Total   Spent    Left  Speed
-port-for-apache2.4.patch>   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-port-for-apache2.4.patch> curl: (22) The requested URL returned error: 404
-port-for-apache2.4.patch> error: cannot download port-for-apache2.4.patch from any mirror
-```
-### Additional context
-
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0-1073-azure, Ubuntu, 20.04.6 LTS (Focal Fossa), nobuild`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.24.9`
- - nixpkgs: `/nix/store/h5x7dvrz3gg20m1bh4dx333g1vvqsagp-source`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 349837`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/349871
+### `x86_64-darwin`
+
+  :white_check_mark: 45 packages built:
+
+- geogram
+- geogram.bin
+- geogram.dev
+- geogram.doc
+- geogram.lib
+- python311Packages.robomachine
+- python311Packages.robomachine.dist
+- python311Packages.robotframework
+- python311Packages.robotframework-databaselibrary
+- python311Packages.robotframework-databaselibrary.dist
+- python311Packages.robotframework-excellib
+- python311Packages.robotframework-excellib.dist
+- python311Packages.robotframework-pythonlibcore
+- python311Packages.robotframework-pythonlibcore.dist
+- python311Packages.robotframework-requests
+- python311Packages.robotframework-requests.dist
+- python311Packages.robotframework-selenium2library
+- python311Packages.robotframework-selenium2library.dist
+- python311Packages.robotframework-seleniumlibrary
+- python311Packages.robotframework-seleniumlibrary.dist
+- python311Packages.robotframework-sshlibrary
+- python311Packages.robotframework-sshlibrary.dist
+- python311Packages.robotframework.dist
+- python311Packages.robotstatuschecker
+- python311Packages.robotstatuschecker.dist
+- python311Packages.robotsuite
+- python311Packages.robotsuite.dist
+- python312Packages.robomachine
+- python312Packages.robomachine.dist
+- python312Packages.robotframework
+- python312Packages.robotframework-databaselibrary
+- python312Packages.robotframework-databaselibrary.dist
+- python312Packages.robotframework-excellib
+- python312Packages.robotframework-excellib.dist
+- python312Packages.robotframework-requests
+- python312Packages.robotframework-requests.dist
+- python312Packages.robotframework-sshlibrary
+- python312Packages.robotframework-sshlibrary.dist
+- python312Packages.robotframework.dist
+- python312Packages.robotstatuschecker
+- python312Packages.robotstatuschecker.dist
+- python312Packages.robotsuite
+- python312Packages.robotsuite.dist
+- robotframework-tidy
+- robotframework-tidy.dist

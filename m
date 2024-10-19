@@ -1,49 +1,109 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] universal-android-debloater: 1.0.3 -> 1.1.0
-Date: Sat, 19 Oct 2024 01:32:14 +0000
-Message-ID: <349670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] universal-android-debloater: 1.0.3 -> 1.1.0
+Date: Sat, 19 Oct 2024 01:32:15 +0000
+Message-ID: <349670.patch.877bd5dc7614@nixpkgs.nixlore.dev>
+In-Reply-To: <349670@nixpkgs.nixlore.dev>
+References: <349670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349670/commits/877bd5dc76147bb456ab90530c8353836939896f
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/releases
-
-update & reformatter
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../universal-android-debloater/package.nix   | 60 ++++++++++++-------
+ 1 file changed, 37 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349670
-base-commit: 30cae82b985d4c387c34c7087beef526bbc44313
+diff --git a/pkgs/by-name/un/universal-android-debloater/package.nix b/pkgs/by-name/un/universal-android-debloater/package.nix
+index 30803b31de5f..8fc5e35f5f7b 100644
+--- a/pkgs/by-name/un/universal-android-debloater/package.nix
++++ b/pkgs/by-name/un/universal-android-debloater/package.nix
+@@ -1,31 +1,33 @@
+-{ android-tools
+-, clang
+-, expat
+-, fetchFromGitHub
+-, fontconfig
+-, freetype
+-, lib
+-, libglvnd
+-, libxkbcommon
+-, wayland
+-, makeWrapper
+-, mold
+-, pkg-config
+-, rustPlatform
+-, xorg
++{
++  android-tools,
++  clang,
++  expat,
++  fetchFromGitHub,
++  fontconfig,
++  freetype,
++  lib,
++  libglvnd,
++  libxkbcommon,
++  wayland,
++  makeWrapper,
++  mold,
++  pkg-config,
++  rustPlatform,
++  xorg,
+ }:
++
+ rustPlatform.buildRustPackage rec {
+   pname = "universal-android-debloater";
+-  version = "1.0.3";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Universal-Debloater-Alliance";
+     repo = "universal-android-debloater-next-generation";
+     rev = "v${version}";
+-    hash = "sha256-yiCl6inPFveMO4IA2NwwpEmbRSmrZBeZR+eiKzGj6a0=";
++    hash = "sha256-o54gwFl2x0/nE1hiE5F8D18vQSNCKU9Oxiq8RA+yOoE=";
+   };
+ 
+-  cargoHash = "sha256-HqyOslcr3pwDvpZ8CNbAy2W5jGhWGWoe/rutq0leNaY=";
++  cargoHash = "sha256-Zm0zC9GZ2IsjVp5Phd38UAiBH8n0O/i56CEURBUapAg=";
+ 
+   buildInputs = [
+     expat
+@@ -49,17 +51,29 @@ rustPlatform.buildRustPackage rec {
+ 
+   postInstall = ''
+     wrapProgram $out/bin/uad-ng \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ fontconfig freetype libglvnd libxkbcommon wayland xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrandr ]} \
++      --prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          fontconfig
++          freetype
++          libglvnd
++          libxkbcommon
++          wayland
++          xorg.libX11
++          xorg.libXcursor
++          xorg.libXi
++          xorg.libXrandr
++        ]
++      } \
+       --suffix PATH : ${lib.makeBinPath [ android-tools ]}
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Tool to debloat non-rooted Android devices";
+     changelog = "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/${src.rev}/CHANGELOG.md";
+     homepage = "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation";
+-    license = licenses.gpl3Only;
++    license = lib.licenses.gpl3Only;
+     mainProgram = "uad-ng";
+-    maintainers = with maintainers; [ lavafroth ];
+-    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [ lavafroth ];
++    platforms = lib.platforms.linux;
+   };
+ }

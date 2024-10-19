@@ -1,47 +1,172 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] patroni: 4.0.2 -> 4.0.3
-Date: Sat, 19 Oct 2024 03:42:13 +0000
-Message-ID: <349685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] patroni: move to by-name and add updateScript
+Date: Sat, 19 Oct 2024 03:42:14 +0000
+Message-ID: <349685.patch.dc388874e2c9@nixpkgs.nixlore.dev>
+In-Reply-To: <349685@nixpkgs.nixlore.dev>
+References: <349685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349685/commits/dc388874e2c998c34d6e86107b74926502b28532
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/patroni/patroni/blob/v4.0.3/docs/releases.rst#version-403
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/patroni/package.nix  | 64 ++++++++++++++++++++++++++++
+ pkgs/servers/sql/patroni/default.nix | 61 --------------------------
+ pkgs/top-level/all-packages.nix      |  2 -
+ 3 files changed, 64 insertions(+), 63 deletions(-)
+ create mode 100644 pkgs/by-name/pa/patroni/package.nix
+ delete mode 100644 pkgs/servers/sql/patroni/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349685
-base-commit: 61253596816c4cd65e2a0f474cbc0ac0c6e0f7cf
+diff --git a/pkgs/by-name/pa/patroni/package.nix b/pkgs/by-name/pa/patroni/package.nix
+new file mode 100644
+index 000000000000..526ba2aa87f7
+--- /dev/null
++++ b/pkgs/by-name/pa/patroni/package.nix
+@@ -0,0 +1,64 @@
++{ lib
++, python3Packages
++, fetchFromGitHub
++, nixosTests
++, nix-update-script
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "patroni";
++  version = "4.0.2";
++
++  src = fetchFromGitHub {
++    owner = "zalando";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-ykTg5Zd4dU1D6dnj6QbNfGUXrSteKrQjV2hpIPhXGLU=";
++  };
++
++  propagatedBuildInputs = with python3Packages; [
++    boto3
++    click
++    consul
++    dnspython
++    kazoo
++    kubernetes
++    prettytable
++    psutil
++    psycopg2
++    pysyncobj
++    python-dateutil
++    python-etcd
++    pyyaml
++    tzlocal
++    urllib3
++    ydiff
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    flake8
++    mock
++    pytestCheckHook
++    pytest-cov
++    requests
++  ];
++
++  # Fix tests by preventing them from writing to /homeless-shelter.
++  preCheck = "export HOME=$(mktemp -d)";
++
++  pythonImportsCheck = [ "patroni" ];
++
++  passthru = {
++    tests.patroni = nixosTests.patroni;
++
++    updateScript = nix-update-script { };
++  };
++
++  meta = with lib; {
++    homepage = "https://patroni.readthedocs.io/en/latest/";
++    description = "Template for PostgreSQL HA with ZooKeeper, etcd or Consul";
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = teams.deshaw.members;
++  };
++}
+diff --git a/pkgs/servers/sql/patroni/default.nix b/pkgs/servers/sql/patroni/default.nix
+deleted file mode 100644
+index 19739f2bcca2..000000000000
+--- a/pkgs/servers/sql/patroni/default.nix
++++ /dev/null
+@@ -1,61 +0,0 @@
+-{ lib
+-, pythonPackages
+-, fetchFromGitHub
+-, nixosTests
+-}:
+-
+-pythonPackages.buildPythonApplication rec {
+-  pname = "patroni";
+-  version = "4.0.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "zalando";
+-    repo = pname;
+-    rev = "refs/tags/v${version}";
+-    sha256 = "sha256-ykTg5Zd4dU1D6dnj6QbNfGUXrSteKrQjV2hpIPhXGLU=";
+-  };
+-
+-  propagatedBuildInputs = with pythonPackages; [
+-    boto3
+-    click
+-    consul
+-    dnspython
+-    kazoo
+-    kubernetes
+-    prettytable
+-    psutil
+-    psycopg2
+-    pysyncobj
+-    python-dateutil
+-    python-etcd
+-    pyyaml
+-    tzlocal
+-    urllib3
+-    ydiff
+-  ];
+-
+-  nativeCheckInputs = with pythonPackages; [
+-    flake8
+-    mock
+-    pytestCheckHook
+-    pytest-cov
+-    requests
+-  ];
+-
+-  # Fix tests by preventing them from writing to /homeless-shelter.
+-  preCheck = "export HOME=$(mktemp -d)";
+-
+-  pythonImportsCheck = [ "patroni" ];
+-
+-  passthru.tests = {
+-    patroni = nixosTests.patroni;
+-  };
+-
+-  meta = with lib; {
+-    homepage = "https://patroni.readthedocs.io/en/latest/";
+-    description = "Template for PostgreSQL HA with ZooKeeper, etcd or Consul";
+-    license = licenses.mit;
+-    platforms = platforms.unix;
+-    maintainers = teams.deshaw.members;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 274e605967cb..5ce611d530dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24865,8 +24865,6 @@ with pkgs;
+ 
+   vmfs-tools = callPackage ../tools/filesystems/vmfs-tools { };
+ 
+-  patroni = callPackage ../servers/sql/patroni { pythonPackages = python3Packages; };
+-
+   pgbouncer = callPackage ../servers/sql/pgbouncer { };
+ 
+   pgcat = callPackage ../servers/sql/pgcat {};

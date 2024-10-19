@@ -1,15 +1,15 @@
-From: "peanutbother" <peanutbother@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ice-bar: 0.9.0 -> 0.11.10
-Date: Sat, 19 Oct 2024 15:48:27 +0000
-Message-ID: <348830.c2423992331@nixpkgs.nixlore.dev>
-In-Reply-To: <348830@nixpkgs.nixlore.dev>
-References: <348830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zziplib: 0.13.74 -> 0.13.78
+Date: Sat, 19 Oct 2024 17:07:29 +0000
+Message-ID: <348977.merged.1729357649@nixpkgs.nixlore.dev>
+In-Reply-To: <348977@nixpkgs.nixlore.dev>
+References: <348977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348830#issuecomment-2423992331
-X-GitHub-Login: peanutbother
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348977
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done - thanks for the heads up!
+Merged into master as 8ce18c05e870b1184b37038297b994e7f39de920.

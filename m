@@ -1,19 +1,15 @@
-From: "chiroptical" <chiroptical@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang-language-platform: init at 2024-07-16
-Date: Thu, 17 Oct 2024 18:03:31 +0000
-Message-ID: <332273.r2375922088@nixpkgs.nixlore.dev>
-In-Reply-To: <332273@nixpkgs.nixlore.dev>
-References: <332273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] packetry: init at 0.1.0
+Date: Sat, 19 Oct 2024 17:55:43 +0000
+Message-ID: <332070.c2424108551@nixpkgs.nixlore.dev>
+In-Reply-To: <332070@nixpkgs.nixlore.dev>
+References: <332070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332273#pullrequestreview-2375922088
-X-GitHub-Login: chiroptical
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332070#issuecomment-2424108551
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This looks right to me, but you may need to tag another reviewer. I added one question because I can't recall how ELP behaves if you are on OTP 25 or 27.
-
-Reviewed-by: chiroptical <chiroptical@users.noreply.github.com>
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/349828

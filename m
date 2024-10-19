@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.libcst: 1.4.0 -> 1.5.0
-Date: Sat, 19 Oct 2024 04:14:47 +0000
-Message-ID: <349690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.libcst: 1.4.0 -> 1.5.0
+Date: Sat, 19 Oct 2024 04:14:48 +0000
+Message-ID: <349690.patch.a5f9745ba500@nixpkgs.nixlore.dev>
+In-Reply-To: <349690@nixpkgs.nixlore.dev>
+References: <349690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349690/commits/a5f9745ba5008ac84a6951a1f574818cdfbdf4c9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,49 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Instagram/LibCST/compare/refs/tags/v1.4.0...v1.5.0
 
 Changelog: https://github.com/Instagram/LibCST/blob/dde88a2082fa99b9fb8c5d2544c3eadfb63815fc/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/libcst/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349690
-base-commit: 5c1a387a285cd1d8c5550fab20f1a7a85488dc9d
+diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
+index 3ccf4c8e12fb..01dab0b558c6 100644
+--- a/pkgs/development/python-modules/libcst/default.nix
++++ b/pkgs/development/python-modules/libcst/default.nix
+@@ -23,23 +23,23 @@
+ 
+ buildPythonPackage rec {
+   pname = "libcst";
+-  version = "1.4.0";
++  version = "1.5.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+-    owner = "instagram";
+-    repo = "libcst";
++    owner = "Instagram";
++    repo = "LibCST";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-H0YO8ILWOyhYdosNRWQQ9wziFk0syKSG3vF2zuYkL2k=";
++    hash = "sha256-0r2xQ8QVmA4I6eZHBWd/U1fQ8nK5rdblIoMACudOYPY=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     sourceRoot = "${src.name}/${cargoRoot}";
+     name = "${pname}-${version}";
+-    hash = "sha256-AcqHn3A7WCVyVnOBD96k4pxokhzgmCWOipK/DrIAQkU=";
++    hash = "sha256-mexXuOsL1+F/GL2wMf/pwK7bJLFRgPtPSYE4W3E0VQ0=";
+   };
+ 
+   cargoRoot = "native";
+@@ -92,7 +92,7 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "Concrete Syntax Tree (CST) parser and serializer library for Python";
+-    homepage = "https://github.com/Instagram/libcst";
++    homepage = "https://github.com/Instagram/LibCST";
+     changelog = "https://github.com/Instagram/LibCST/blob/v${version}/CHANGELOG.md";
+     license = with lib.licenses; [
+       mit

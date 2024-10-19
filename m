@@ -1,44 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitxray: 1.0.15-unstable-2024-09-20 -> 1.0.16
-Date: Sat, 19 Oct 2024 13:11:00 +0000
-Message-ID: <349773.patch.a70f40d09cc9@nixpkgs.nixlore.dev>
-In-Reply-To: <349773@nixpkgs.nixlore.dev>
-References: <349773@nixpkgs.nixlore.dev>
+Subject: Package request: nodePackages.vtsls
+Date: Sat, 19 Oct 2024 13:12:01 +0000
+Message-ID: <349774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349773/commits/a70f40d09cc9f8b78f4d47f2783fe9d69940815d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349774
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kulkansecurity/gitxray/compare/refs/tags/1.0.15-unstable-2024-09-20...1.0.16
+**Project description**
 
-Changelog: https://github.com/kulkansecurity/gitxray/blob/refs/tags/1.0.16/CHANGELOG.md
+LSP wrapper for typescript extension of vscode
+
+**Metadata**
+
+* homepage URL: 
+* source URL: https://github.com/yioneko/vtsls
+* license: mit
+* platforms: linux, darwin
+
 ---
- pkgs/by-name/gi/gitxray/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitxray/package.nix b/pkgs/by-name/gi/gitxray/package.nix
-index f72da4c0857c..dbdd5ce9dbfc 100644
---- a/pkgs/by-name/gi/gitxray/package.nix
-+++ b/pkgs/by-name/gi/gitxray/package.nix
-@@ -6,15 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "gitxray";
--  version = "1.0.15-unstable-2024-09-20";
-+  version = "1.0.16";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kulkansecurity";
-     repo = "gitxray";
--    # https://github.com/kulkansecurity/gitxray/issues/1
--    rev = "7e02f8c789f1c8bf3f4df6c1c301d1a666cedd1c";
--    hash = "sha256-ucXHfclvaAbSi2HtrhkR2iW0r7jWq9yHqROwRAowOhA=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-sBDKRHNhRG0SUd9G0+iiKOB+lqzISi92itbZIT+j4ME=";
-   };
- 
-   build-system = with python3.pkgs; [ setuptools ];
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/349774

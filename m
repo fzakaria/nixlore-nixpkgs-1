@@ -1,19 +1,18 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ydata-profiling: 4.10.0 -> 4.11.0
-Date: Sat, 19 Oct 2024 21:33:34 +0000
-Message-ID: <349766.r2379742472@nixpkgs.nixlore.dev>
-In-Reply-To: <349766@nixpkgs.nixlore.dev>
-References: <349766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytmdl: 2023.11.26 -> 2024.08.15.1
+Date: Sat, 19 Oct 2024 21:34:50 +0000
+Message-ID: <349860.c2424222648@nixpkgs.nixlore.dev>
+In-Reply-To: <349860@nixpkgs.nixlore.dev>
+References: <349860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349766#pullrequestreview-2379742472
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349860#issuecomment-2424222648
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please split your changes into "migrate to pkgs/by-name", "nixfmt-rfs-style reformat" and "update" commits:
+https://github.com/NixOS/nixpkgs/blob/86c19dd026cd371140b6a5b9f7e6188830ee2621/CONTRIBUTING.md?plain=1#L497
 
-Diff LGTM. The changelog link in meta is incorrect (missing `v` before the version) but I can fix that in a separate PR if necessary - the actual release contents seem fine (essentially bugfixes).
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Makes it easier to review too ;)

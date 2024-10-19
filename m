@@ -1,22 +1,21 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "husjon" <husjon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fabric: fix build, add pynacl to inputs
-Date: Sat, 19 Oct 2024 10:49:12 +0000
-Message-ID: <348552.rc1807286763@nixpkgs.nixlore.dev>
-In-Reply-To: <348552.rc1799787435@nixpkgs.nixlore.dev>
-References: <348552@nixpkgs.nixlore.dev> <348552.rc1799787435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tonelib-gfx: 4.7.8 -> 4.8.5
+Date: Sat, 19 Oct 2024 11:19:12 +0000
+Message-ID: <348359.c2423770528@nixpkgs.nixlore.dev>
+In-Reply-To: <348359@nixpkgs.nixlore.dev>
+References: <348359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348552#discussion_r1807286763
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348359#issuecomment-2423770528
+X-GitHub-Login: husjon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fabric/default.nix b/pkgs/development/python-modules/fabric/default.nix
-> @@ -32,6 +33,7 @@ buildPythonPackage rec {
->      paramiko
->      cryptography
->      decorator
-> +    pynacl
+> Not all maintainers are commits and can be review requested.
 
-@takeda staging-next needs to be build by [hydra](https://hydra.nixos.org/jobset/nixpkgs/staging-next) first (and problems need to be worked out), before it can be merged. Since these are mass rebuilds, they can take a while.
+Ahh, did't know that thanks for the heads up.
+
+> Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) when naming your commits.
+
+Thanks and will do.

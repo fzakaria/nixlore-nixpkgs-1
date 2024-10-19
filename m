@@ -1,27 +1,26 @@
-From: "michaelvanstraten" <michaelvanstraten@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/godns: init module
-Date: Sat, 19 Oct 2024 07:48:35 +0000
-Message-ID: <348290.rc1807231761@nixpkgs.nixlore.dev>
-In-Reply-To: <348290.rc1807086463@nixpkgs.nixlore.dev>
-References: <348290@nixpkgs.nixlore.dev> <348290.rc1807086463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] input-leap: unstable-2023-12-27 -> 3.0.2
+Date: Sat, 19 Oct 2024 08:04:07 +0000
+Message-ID: <348514.c2423678109@nixpkgs.nixlore.dev>
+In-Reply-To: <348514@nixpkgs.nixlore.dev>
+References: <348514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348290#discussion_r1807231761
-X-GitHub-Login: michaelvanstraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348514#issuecomment-2423678109
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/godns.nix b/nixos/modules/services/networking/godns.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +    package = mkPackageOption pkgs "godns" { };
-> +
-> +    configPath = mkOption {
-> +      type = types.path;
-> +      description = "Path to the configuration file for godns.";
-> +      example = "/etc/godns/config.json";
-> +    };
+## `nixpkgs-review` result
 
-Got it, I would for now prefer to have this untyped, so just a generic Attribute set holding the config. Is that okay?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 348514`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- input-leap

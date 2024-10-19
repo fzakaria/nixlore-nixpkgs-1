@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mavproxy: 1.80.70 -> 1.8.71
-Date: Sat, 19 Oct 2024 03:07:15 +0000
-Message-ID: <348020.merged.1729307235@nixpkgs.nixlore.dev>
-In-Reply-To: <348020@nixpkgs.nixlore.dev>
-References: <348020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jfrog-cli: 2.56.1 -> 2.70.0, update go version
+Date: Sat, 19 Oct 2024 03:15:22 +0000
+Message-ID: <347746.c2423540780@nixpkgs.nixlore.dev>
+In-Reply-To: <347746@nixpkgs.nixlore.dev>
+References: <347746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348020
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347746#issuecomment-2423540780
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0ff432b79763ec8b35373ea0995a6351727bc7f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 347746`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jfrog-cli

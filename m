@@ -1,15 +1,15 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] erlang: 25.3.2.13 -> 25.3.2.15, erlang_26: 26.2.5.1 -> 26.2.5.4, erlang_27: 27.0.1 -> 27.1.2
-Date: Sat, 19 Oct 2024 18:17:52 +0000
-Message-ID: <349428.c2424118715@nixpkgs.nixlore.dev>
-In-Reply-To: <349428@nixpkgs.nixlore.dev>
-References: <349428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mplhep-data: 0.0.3 -> 0.0.4
+Date: Sat, 19 Oct 2024 18:22:12 +0000
+Message-ID: <349458.merged.1729362132@nixpkgs.nixlore.dev>
+In-Reply-To: <349458@nixpkgs.nixlore.dev>
+References: <349458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349428#issuecomment-2424118715
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349458
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to add it, but also can make a pr. Whatever is easier for you. Just let me know
+Merged into master as 0065f778752685fca1be1df542ff13ddc42bd32e.

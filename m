@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simpleini: init at 4.22
-Date: Sat, 19 Oct 2024 07:39:59 +0000
-Message-ID: <346958.merged.1729323599@nixpkgs.nixlore.dev>
-In-Reply-To: <346958@nixpkgs.nixlore.dev>
-References: <346958@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_mmex_Version:_1.6.3_=E2=86=92_v1.8.0?=
+Date: Sat, 19 Oct 2024 09:51:48 +0000
+Message-ID: <346653.c2423729862@nixpkgs.nixlore.dev>
+In-Reply-To: <346653@nixpkgs.nixlore.dev>
+References: <346653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346958
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346653#issuecomment-2423729862
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01d275a41d56984c1f233e5a4a2faf97ff2b88d6.
+PR: #349736

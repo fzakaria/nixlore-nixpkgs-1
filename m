@@ -1,15 +1,29 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should we remove the setup hook included with `paxctl`?
-Date: Sat, 19 Oct 2024 07:22:21 +0000
-Message-ID: <341722.closed.1729322541@nixpkgs.nixlore.dev>
-In-Reply-To: <341722@nixpkgs.nixlore.dev>
-References: <341722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linkding: init at 1.36.0
+Date: Sat, 19 Oct 2024 08:19:57 +0000
+Message-ID: <341963.rc1807241502@nixpkgs.nixlore.dev>
+In-Reply-To: <341963.patch.548563bd0e12@nixpkgs.nixlore.dev>
+References: <341963@nixpkgs.nixlore.dev> <341963.patch.548563bd0e12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341722
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341963#discussion_r1807241502
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/li/linkding/package.nix b/pkgs/by-name/li/linkding/package.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +let
+> +  pname = "linkding";
+> +  version = "1.36.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "sissbruecker";
+> +    repo = "linkding";
+> +    rev = "v${version}";
+
+```suggestion
+    rev = "refs/tags/v${version}";
+```

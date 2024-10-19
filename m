@@ -1,27 +1,19 @@
-From: "philipmw" <philipmw@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustic: 0.9.1 -> 0.9.3
-Date: Sat, 19 Oct 2024 16:44:12 +0000
-Message-ID: <349716.rc1807419029@nixpkgs.nixlore.dev>
-In-Reply-To: <349716.rc1807244043@nixpkgs.nixlore.dev>
-References: <349716@nixpkgs.nixlore.dev> <349716.rc1807244043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: remove more unmaintained gtk2 packages
+Date: Sat, 19 Oct 2024 16:54:02 +0000
+Message-ID: <349744.rc1807421472@nixpkgs.nixlore.dev>
+In-Reply-To: <349744@nixpkgs.nixlore.dev>
+References: <349744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349716#discussion_r1807419029
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349744#discussion_r1807421472
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rustic/package.nix b/pkgs/by-name/ru/rustic/package.nix
-> @@ -44,11 +44,14 @@ rustPlatform.buildRustPackage rec {
-> [...]
->        lib.licenses.mit
->        lib.licenses.asl20
->      ];
-> -    maintainers = [ lib.maintainers.nobbz ];
-> +    maintainers = with lib.maintainers; [
-> +      nobbz
-> +      pmw
-> +    ];
+> diff --git a/pkgs/applications/graphics/viewnior/default.nix b/pkgs/applications/graphics/viewnior/default.nix
 
-Oh, I didn't know people dislike `with`. Ok, I will address this.
+I use viewnior. lots of others use it too https://github.com/search?q=lang%3Anix+NOT+is%3Afork+viewnior&type=code
+
+I'll make a PR switching it to https://github.com/hellosiyan/Viewnior/pull/108 gtk3

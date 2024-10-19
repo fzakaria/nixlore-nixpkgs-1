@@ -1,66 +1,36 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/37] perl: don't shadow common patches in perl-cross
-Date: Sat, 19 Oct 2024 11:19:24 +0000
-Message-ID: <349743.patch.f4c5eab672f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/37] perlPackages.AudioScan: 1.10 -> 1.11
+Date: Sat, 19 Oct 2024 11:19:25 +0000
+Message-ID: <349743.patch.b96c93906950@nixpkgs.nixlore.dev>
 In-Reply-To: <349743@nixpkgs.nixlore.dev>
 References: <349743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349743/commits/f4c5eab672f6f670f1b740521bacffd28ca2f4f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349743/commits/b96c93906950ed50acc4e4669f3d8e520c5cc1a8
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Alexander V. Nikolaev <avn@avnik.info>
 ---
- .../interpreters/perl/interpreter.nix         | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/perl/interpreter.nix b/pkgs/development/interpreters/perl/interpreter.nix
-index 9255a3d6d9fb..70368487e61b 100644
---- a/pkgs/development/interpreters/perl/interpreter.nix
-+++ b/pkgs/development/interpreters/perl/interpreter.nix
-@@ -33,6 +33,16 @@ assert (enableCrypt -> (libxcrypt != null));
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index deea295cd3b2..56e15a5514e5 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -1862,10 +1862,10 @@ with self;
  
- let
-   crossCompiling = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
-+  commonPatches = [
-+    ./no-sys-dirs.patch
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isSunOS ./ld-shared.patch
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    ./cpp-precomp.patch
-+    ./sw_vers.patch
-+  ]
-+  ++ lib.optional crossCompiling ./cross.patch;
-+
-   libc = if stdenv.cc.libc or null != null then stdenv.cc.libc else "/usr";
-   libcInc = lib.getDev libc;
-   libcLib = lib.getLib libc;
-@@ -71,15 +81,7 @@ stdenv.mkDerivation (
- 
-     disallowedReferences = [ stdenv.cc ];
- 
--    patches = [
--      ./no-sys-dirs.patch
--    ]
--    ++ lib.optional stdenv.hostPlatform.isSunOS ./ld-shared.patch
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      ./cpp-precomp.patch
--      ./sw_vers.patch
--    ]
--    ++ lib.optional crossCompiling ./cross.patch;
-+    patches = commonPatches;
- 
-     # This is not done for native builds because pwd may need to come from
-     # bootstrap tools when building bootstrap perl.
-@@ -322,7 +324,7 @@ stdenv.mkDerivation (
-       rev = crossVersion;
-       hash = "sha256-mG9ny+eXGBL4K/rXqEUPSbar+4Mq4IaQrGRFIHIyAAw=";
+   AudioScan = buildPerlPackage {
+     pname = "Audio-Scan";
+-    version = "1.10";
++    version = "1.11";
+     src = fetchurl {
+-      url = "https://github.com/Logitech/slimserver-vendor/raw/public/9.0/CPAN/Audio-Scan-1.10.tar.gz";
+-      hash = "sha256-Vqi/rnYKijmaWYwTFTyj88aMoDB2cCSHxHeR1bkfqSk=";
++      url = "https://github.com/Logitech/slimserver-vendor/raw/public/9.1/CPAN/Audio-Scan-1.11.tar.gz";
++      hash = "sha256-G+0qaqP2c1w/UKuOmRawq/qKZjsWvZUzTAl5C6H6bUI=";
      };
--    patches = [
-+    patches = commonPatches ++ [
-       # fixes build failure due to missing d_fdopendir/HAS_FDOPENDIR configure option
-       # https://github.com/arsv/perl-cross/pull/159
-       ./cross-fdopendir.patch
+     buildInputs = [
+       pkgs.zlib

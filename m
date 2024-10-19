@@ -1,15 +1,17 @@
-From: "thomaseizinger" <thomaseizinger@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reference to `elixir` is not substitued in `elixir-ls` launch script
-Date: Sat, 19 Oct 2024 22:22:03 +0000
-Message-ID: <349446.c2424246262@nixpkgs.nixlore.dev>
-In-Reply-To: <349446@nixpkgs.nixlore.dev>
-References: <349446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.unimpaired-nvim: init at 2024-10-17
+Date: Sat, 19 Oct 2024 22:30:13 +0000
+Message-ID: <349318.r2379763968@nixpkgs.nixlore.dev>
+In-Reply-To: <349318@nixpkgs.nixlore.dev>
+References: <349318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349446#issuecomment-2424246262
-X-GitHub-Login: thomaseizinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349318#pullrequestreview-2379763968
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess what we could do is match on the entire line including `echo "" | `?
+Approved.
+
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>

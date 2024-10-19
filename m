@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] unifi8: 8.4.62 -> 8.5.6
-Date: Sat, 19 Oct 2024 00:41:26 +0000
-Message-ID: <349668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unifi8: 8.4.62 -> 8.5.6
+Date: Sat, 19 Oct 2024 00:41:27 +0000
+Message-ID: <349668.patch.c117efc87c65@nixpkgs.nixlore.dev>
+In-Reply-To: <349668@nixpkgs.nixlore.dev>
+References: <349668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349668/commits/c117efc87c659db193d28d1d547248f0f69003ec
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #348139.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 8cb0425b5b7f059c30c43a35aa7ee524936c1dae)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/349668
-base-commit: 496999009d053ec663854deb9e28f8600c38de99
+ pkgs/servers/unifi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
+index 1c7684f273a9..f233d6242d94 100644
+--- a/pkgs/servers/unifi/default.nix
++++ b/pkgs/servers/unifi/default.nix
+@@ -54,8 +54,8 @@ in rec {
+   };
+ 
+   unifi8 = generic {
+-    version = "8.4.62";
+-    suffix = "-i3q2j125cz";
+-    sha256 = "sha256-7qEk6zpihJfgxCoVa8fVSMZN87sHG5XhWpuZoBvB5QU=";
++    version = "8.5.6";
++    suffix = "-1x29lm155t";
++    sha256 = "sha256-ZpCoE8OPb3FcKzf7Nurf9q+g2BpbjZcp1LvWOsV/tpA=";
+   };
+ }

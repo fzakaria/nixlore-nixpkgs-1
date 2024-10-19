@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: podman-desktop @0.12.0 on Darwin
-Date: Sat, 19 Oct 2024 03:05:41 +0000
-Message-ID: <343328.closed.1729307141@nixpkgs.nixlore.dev>
+Date: Sat, 19 Oct 2024 03:05:42 +0000
+Message-ID: <343328.closed.1729307142@nixpkgs.nixlore.dev>
 In-Reply-To: <343328@nixpkgs.nixlore.dev>
 References: <343328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>

@@ -1,32 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/swapspace: init module
-Date: Sat, 19 Oct 2024 15:50:42 +0000
-Message-ID: <348588.rc1807391348@nixpkgs.nixlore.dev>
-In-Reply-To: <348588.rc1800377347@nixpkgs.nixlore.dev>
-References: <348588@nixpkgs.nixlore.dev> <348588.rc1800377347@nixpkgs.nixlore.dev>
+Date: Sat, 19 Oct 2024 15:56:03 +0000
+Message-ID: <348588.c2424001492@nixpkgs.nixlore.dev>
+In-Reply-To: <348588@nixpkgs.nixlore.dev>
+References: <348588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348588#discussion_r1807391348
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348588#issuecomment-2424001492
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/swapspace.nix b/nixos/modules/services/system/swapspace.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +        "swap.target"
-> +      ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      documentation = [ "man:swapspace(8)" ];
-> +      description = "Swapspace, a dynamic swap space manager";
-> +      serviceConfig = {
-> +        ExecStart = "${lib.getExe cfg.package} -c ${configFile}";
-> +        StateDirectory = lib.mkIf (cfg.settings.swappath == "/var/lib/swapspace") "swapspace";
-
-```shell
-$ sudo ls -l /var/lib | rg swapspace
-drwx------  2 root            root            4096 Oct 15 12:04 swapspace
-$ ls -l /var/lib/swapspace
-"/var/lib/swapspace": Permission denied (os error 13)
+Your latest changes removed
 ```
+      after = [
+        "local-fs.target"
+        "swap.target"
+      ];
+      requires = [
+        "local-fs.target"
+        "swap.target"
+      ];
+      wantedBy = [ "multi-user.target" ];
+      documentation = [ "man:swapspace(8)" ];
+      description = "Swapspace, a dynamic swap space manager";
+```
+While it is true, that those changes are in the upstream unit config and thus will be readable by systemd, the same is not true for Nix itself. Nix can't read the upstream unit config during evaluation. Having information such as `description` available for Nix to read, could allow tools to provide useful information about NixOS modules without having to compile or download any software. If I remember correctly, `wantedBy = ...` is even required for the unit to be installed but I could be wrong on that. Feel free to test.
+As a rule of thumb, I remove everything from `systemd.services.myCoolService.serviceConfig`, which is already present in the upstream unit config, while leaving everything else in `systemd.services.myCoolService` as it is. Unfortunately I don't know how to check which values are actually used by other NixOS modules.

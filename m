@@ -1,15 +1,27 @@
-From: "bitscoper" <bitscoper@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sdrangel
-Date: Sat, 19 Oct 2024 15:46:37 +0000
-Message-ID: <349450.closed.1729352797@nixpkgs.nixlore.dev>
-In-Reply-To: <349450@nixpkgs.nixlore.dev>
-References: <349450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.torchbench: 0.0.31
+Date: Sat, 19 Oct 2024 15:47:48 +0000
+Message-ID: <349472.rc1807390842@nixpkgs.nixlore.dev>
+In-Reply-To: <349472.rc1807386373@nixpkgs.nixlore.dev>
+References: <349472@nixpkgs.nixlore.dev> <349472.rc1807386373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349450
-X-GitHub-Login: bitscoper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349472#discussion_r1807390842
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/sotabenchapi/default.nix b/pkgs/development/python-modules/sotabenchapi/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-thbVH4aLmEgi8K17PkmbUg4nHqGj+dEiXPDILjvQMzk=";
+> +  };
+> +
+> +  postPatch = ''
+> +    touch requirements.txt
+> +  '';
+
+Exactly...

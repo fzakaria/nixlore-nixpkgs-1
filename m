@@ -1,27 +1,15 @@
-From: "lonyelon" <lonyelon@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwlb: add option to set custom config.h
-Date: Sat, 19 Oct 2024 21:16:37 +0000
-Message-ID: <349363.rc1807479120@nixpkgs.nixlore.dev>
-In-Reply-To: <349363.rc1806008544@nixpkgs.nixlore.dev>
-References: <349363@nixpkgs.nixlore.dev> <349363.rc1806008544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jna: 5.14.0 -> 5.15.0
+Date: Sat, 19 Oct 2024 21:16:45 +0000
+Message-ID: <349264.merged.1729372605@nixpkgs.nixlore.dev>
+In-Reply-To: <349264@nixpkgs.nixlore.dev>
+References: <349264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349363#discussion_r1807479120
-X-GitHub-Login: lonyelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349264
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dw/dwlb/package.nix b/pkgs/by-name/dw/dwlb/package.nix
-> @@ -3,17 +3,22 @@
-> [...]
-> +  # Configurable options
-> +  configH ? null,
->  }:
->  
->  stdenv.mkDerivation {
->    pname = "dwlb";
-> -  version = "0-unstable-2024-05-16";
-> +  version = "1-unstable-2024-05-16";
-
-Ok, my bad, let me make the change.
+Merged into master as bd95a9ab27e843d42e6bc6b6bebf5587b460b6e8.

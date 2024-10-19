@@ -1,47 +1,77 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.cachier: 3.0.1 -> 3.1.0
-Date: Sat, 19 Oct 2024 01:48:24 +0000
-Message-ID: <349671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.cachier: 3.0.1 -> 3.1.0
+Date: Sat, 19 Oct 2024 01:48:25 +0000
+Message-ID: <349671.patch.8654f82ed69c@nixpkgs.nixlore.dev>
+In-Reply-To: <349671@nixpkgs.nixlore.dev>
+References: <349671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349671/commits/8654f82ed69c36a9b66bf275dd39297f7b83c83f
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/python-cachier/cachier/releases/tag/v3.1.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/cachier/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349671
-base-commit: 30cae82b985d4c387c34c7087beef526bbc44313
+diff --git a/pkgs/development/python-modules/cachier/default.nix b/pkgs/development/python-modules/cachier/default.nix
+index 93a0def9973c..313b36781170 100644
+--- a/pkgs/development/python-modules/cachier/default.nix
++++ b/pkgs/development/python-modules/cachier/default.nix
+@@ -4,6 +4,7 @@
+   pythonOlder,
+   fetchFromGitHub,
+   setuptools,
++  click,
+   watchdog,
+   portalocker,
+   pytestCheckHook,
+@@ -17,7 +18,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "cachier";
+-  version = "3.0.1";
++  version = "3.1.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -26,7 +27,7 @@ buildPythonPackage rec {
+     owner = "python-cachier";
+     repo = "cachier";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-VApP1DRs+mjx+SELpdDOm2Sa7zBYHDqD/htFF/eNLu0=";
++    hash = "sha256-LphmYL8Jmry8Jmd5Eps68wD113JMWwyBl18pqdtl+DQ=";
+   };
+ 
+   pythonRemoveDeps = [ "setuptools" ];
+@@ -38,6 +39,8 @@ buildPythonPackage rec {
+   dependencies = [
+     watchdog
+     portalocker
++    # not listed as dep, but needed to run main script entrypoint
++    click
+   ];
+ 
+   nativeCheckInputs = [
+@@ -63,6 +66,10 @@ buildPythonPackage rec {
+ 
+     # don't test formatting
+     "test_flake8"
++
++    # timing sensitive
++    "test_being_calc_next_time"
++    "test_pickle_being_calculated"
+   ];
+ 
+   preBuild = ''
+@@ -73,6 +80,7 @@ buildPythonPackage rec {
+ 
+   meta = {
+     homepage = "https://github.com/python-cachier/cachier";
++    changelog = "https://github.com/python-cachier/cachier/releases/tag/v${version}";
+     description = "Persistent, stale-free, local and cross-machine caching for functions";
+     mainProgram = "cachier";
+     maintainers = with lib.maintainers; [ pbsds ];

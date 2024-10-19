@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python312Packages.universal-silabs-flasher: 0.0.22 -> 0.0.23
-Date: Sat, 19 Oct 2024 00:09:24 +0000
-Message-ID: <349664.patch.5fec0b0b0edf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python312Packages.zha-quirks: 0.0.122 -> 0.0.123
+Date: Sat, 19 Oct 2024 00:09:25 +0000
+Message-ID: <349664.patch.d658af96217f@nixpkgs.nixlore.dev>
 In-Reply-To: <349664@nixpkgs.nixlore.dev>
 References: <349664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349664/commits/5fec0b0b0edf84b1456ac75c4e2a6a89b69891cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349664/commits/d658af96217f4738968f3b95d818b5bccee9c819
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NabuCasa/universal-silabs-flasher/releases/tag/v0.0.23
+https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.123
 ---
- .../python-modules/universal-silabs-flasher/default.nix       | 4 ++--
+ pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/universal-silabs-flasher/default.nix b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-index b09942f1beec..d6512ff108a4 100644
---- a/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-+++ b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-@@ -26,14 +26,14 @@
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+index 05040663a579..f0a11a23b6ea 100644
+--- a/pkgs/development/python-modules/zha-quirks/default.nix
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "universal-silabs-flasher";
--  version = "0.0.22";
-+  version = "0.0.23";
+   pname = "zha-quirks";
+-  version = "0.0.122";
++  version = "0.0.123";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "NabuCasa";
-     repo = "universal-silabs-flasher";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-fAz5dhHO5A0pSH6IYcVwNWPxqsNn3urXqnp8GudOrBA=";
-+    hash = "sha256-ZtzQ9FjErdy4HexF5WG5vQTuIeMBIwEday5i7xSRhS4=";
+   disabled = pythonOlder "3.12";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zha-device-handlers";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-/xxMcZPwIL76F+E3Rp0/VtzFOrk7e4i1knf/OIAf+48=";
++    hash = "sha256-J5oTm+3HaArt0ZHuL7H6LNlKLr6jUHrLTGXh2ZILKBA=";
    };
  
    postPatch = ''

@@ -1,99 +1,175 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] froide-govplan: init at 0-unstable-2025-01-27
-Date: Sat, 19 Oct 2024 11:41:34 +0000
-Message-ID: <349750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] froide-govplan: init at 0-unstable-2025-01-27
+Date: Sat, 19 Oct 2024 11:41:35 +0000
+Message-ID: <349750.patch.14153b31a8f1@nixpkgs.nixlore.dev>
+In-Reply-To: <349750@nixpkgs.nixlore.dev>
+References: <349750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349750/commits/14153b31a8f1e1b04e52cbe7457c54657b1b54d5
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Froide-Govplan](https://github.com/okfde/froide-govplan), a web application government planer. Used by the project [fragdenstaat.de/koalitionstracker](https://fragdenstaat.de/koalitionstracker)
-
-Enable froide-govplan by adding following snippet to your system configuration:
-```
-services.froide-govplan.enable = true;
-```
-Follow further setup instructions [here](https://github.com/okfde/froide-govplan).
-
-Depends on:
-
-- https://github.com/NixOS/nixpkgs/pull/350187
-- https://github.com/NixOS/nixpkgs/pull/350423
-- https://github.com/NixOS/nixpkgs/pull/350697
-- https://github.com/NixOS/nixpkgs/pull/350865
-- https://github.com/NixOS/nixpkgs/pull/351208
-- https://github.com/NixOS/nixpkgs/pull/351419
-- https://github.com/NixOS/nixpkgs/pull/351620
-- https://github.com/NixOS/nixpkgs/pull/351838
-- https://github.com/NixOS/nixpkgs/pull/352059
-- https://github.com/NixOS/nixpkgs/pull/352293
-- https://github.com/NixOS/nixpkgs/pull/352544
-- https://github.com/NixOS/nixpkgs/pull/352837
-- https://github.com/NixOS/nixpkgs/pull/353106
-- https://github.com/NixOS/nixpkgs/pull/353483
-- https://github.com/NixOS/nixpkgs/pull/354163
-- https://github.com/NixOS/nixpkgs/pull/355167
-- https://github.com/NixOS/nixpkgs/pull/355390
-- https://github.com/NixOS/nixpkgs/pull/355835
-- https://github.com/NixOS/nixpkgs/pull/358429
-- https://github.com/okfde/froide-govplan/pull/17
-- https://github.com/okfde/froide-govplan/issues/18
-- https://github.com/NixOS/nixpkgs/pull/361675
-- https://github.com/okfde/froide/issues/923 (froide)
-- https://github.com/okfde/froide-govplan/issues/20 (froide-govplan)
-- https://github.com/xi/django-mfa3/issues/24
-- https://github.com/NixOS/nixpkgs/pull/362045
-- https://github.com/NixOS/nixpkgs/pull/362537
-- https://github.com/okfde/froide/issues/893
-- https://github.com/NixOS/nixpkgs/pull/363883
-- https://github.com/okfde/froide-govplan/pull/21
-- https://github.com/okfde/froide-govplan/issues/22
-- https://github.com/okfde/froide-govplan/issues/23
-- https://github.com/okfde/froide-govplan/issues/24
-
-ToDo
-
-- [x] configure database url to use socket instead of tcp
-- [x] support defining secret_key
-- [x] STATIC_ROOT not working
-- [x] froide-govplan app needs to run as govplan user
-- [x] use latest froide version (no downgrade)
-- [x] after creating cms page, need to restart froide-govplan to circumvent namespace error
-- [x] Add test
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../froide-govplan/load_extra_settings.patch  |  15 +++
+ pkgs/by-name/fr/froide-govplan/package.nix    | 127 ++++++++++++++++++
+ 2 files changed, 142 insertions(+)
+ create mode 100644 pkgs/by-name/fr/froide-govplan/load_extra_settings.patch
+ create mode 100644 pkgs/by-name/fr/froide-govplan/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349750
-base-commit: 8428be90e278e708f4c025a8e56324586ec56ab2
+diff --git a/pkgs/by-name/fr/froide-govplan/load_extra_settings.patch b/pkgs/by-name/fr/froide-govplan/load_extra_settings.patch
+new file mode 100644
+index 000000000000..5f1defcdcd1a
+--- /dev/null
++++ b/pkgs/by-name/fr/froide-govplan/load_extra_settings.patch
+@@ -0,0 +1,15 @@
++diff --git a/project/settings.py b/project/settings.py
++index dd282ac..64ff265 100644
++--- a/project/settings.py
+++++ b/project/settings.py
++@@ -202,3 +202,10 @@ CMS_CONFIRM_VERSION4 = True
++ 
++ GOVPLAN_NAME = "GovPlan"
++ GOVPLAN_ENABLE_FOIREQUEST = False
+++
+++EXTRA_SETTINGS_PATH = os.path.join(PROJECT_DIR, 'extra_settings.py')
+++
+++if os.path.exists(EXTRA_SETTINGS_PATH):
+++    with open(EXTRA_SETTINGS_PATH) as f:
+++        code = compile(f.read(), EXTRA_SETTINGS_PATH, 'exec')
+++        exec(code)
+diff --git a/pkgs/by-name/fr/froide-govplan/package.nix b/pkgs/by-name/fr/froide-govplan/package.nix
+new file mode 100644
+index 000000000000..cd2f605c7ca9
+--- /dev/null
++++ b/pkgs/by-name/fr/froide-govplan/package.nix
+@@ -0,0 +1,127 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  makeBinaryWrapper,
++  froide,
++  gdal,
++  geos,
++  nixosTests,
++  fetchpatch,
++  froide-govplan,
++  gettext,
++}:
++let
++  python = python3Packages.python.override {
++    packageOverrides = self: super: {
++      django = super.django.override { withGdal = true; };
++    };
++  };
++in
++python.pkgs.buildPythonApplication rec {
++  pname = "froide-govplan";
++  version = "0-unstable-2025-01-27";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "okfde";
++    repo = "froide-govplan";
++    # No tagged release yet
++    # https://github.com/okfde/froide-govplan/issues/15
++    rev = "f1763807614b8c54a9214359a2a1e442ca58cb6d";
++    hash = "sha256-Y7/qjhu3y9E55ZDmDf5HUk9JVcUTvi9KnqavqwNixTM=";
++  };
++
++  patches = [
++    # Add missing oauth2_provider app
++    # https://github.com/okfde/froide-govplan/pull/17
++    (fetchpatch {
++      url = "https://github.com/okfde/froide-govplan/commit/bc388b693ebc7656fc7917511048a47b68e119fe.patch";
++      hash = "sha256-StIyN3gFKd/fld14s03fsV6fmWinSRWINUyRRBzqVco=";
++      name = "add_oauth2_provider_app.patch";
++    })
++    # Enable automatic image cropping for filer
++    # https://github.com/okfde/froide-govplan/pull/19
++    (fetchpatch {
++      url = "https://github.com/okfde/froide-govplan/commit/d5db02f3bbc501929a901e964147a0ed2f974f41.patch";
++      hash = "sha256-jf6e84fd2kQIPER2HGmZNkbtl067311xdNJRU+iFVXM=";
++      name = "filer_enable_automatic_cropping.patch";
++    })
++    # Add support for reading SECRET_KEY_FILE
++    # https://github.com/okfde/froide-govplan/pull/21
++    (fetchpatch {
++      url = "https://github.com/okfde/froide-govplan/commit/39dc381ed6c4afcbbaea616f0e8f44d5eeb96ec2.patch";
++      hash = "sha256-PxBtB6VupK4QJiWKKlTmub+7tfi6nAHWe29lxpNgoVk=";
++      name = "add_secret_key_file_support.patch";
++    })
++
++    # Patch settings.py to source additional settings from the NixOS module
++    ./load_extra_settings.patch
++  ];
++
++  build-system = [ python.pkgs.setuptools ];
++
++  nativeBuildInputs = [
++    gettext
++    makeBinaryWrapper
++  ];
++
++  build-inputs = [ gdal ];
++
++  dependencies = with python.pkgs; [
++    bleach
++    django-admin-sortable2
++    django-cms
++    django-filer
++    django-mfa3
++    django-mptt
++    django-oauth-toolkit
++    django-sekizai
++    django-tinymce
++    django-treebeard
++    djangocms-alias
++    # Downgrade to last working version
++    (toPythonModule (
++      froide.overridePythonAttrs (prev: {
++        nativeBuildInputs = [ makeBinaryWrapper ];
++        postBuild = "";
++        doCheck = false;
++        pnpmDeps = null;
++        src = prev.src.override {
++          rev = "a78a4054f9f37b0a5109a6d8cfbbda742f86a8ca";
++          hash = "sha256-gtOssbsVf3nG+pmLPgvh4685vHh2x+jlXiTjU+JhQa8=";
++        };
++      })
++    ))
++    psycopg
++  ];
++
++  preBuild = "${python.interpreter} -m django compilemessages";
++
++  postInstall = ''
++    cp manage.py $out/${python.sitePackages}/froide_govplan/
++    cp -r project $out/${python.sitePackages}/froide_govplan/
++    cp -r froide_govplan/locale $out/${python.sitePackages}/froide_govplan/
++    makeWrapper $out/${python.sitePackages}/froide_govplan/manage.py $out/bin/froide-govplan \
++      --prefix PYTHONPATH : "$PYTHONPATH" \
++      --set GDAL_LIBRARY_PATH "${gdal}/lib/libgdal.so" \
++      --set GEOS_LIBRARY_PATH "${geos}/lib/libgeos_c.so"
++  '';
++
++  passthru = {
++    tests = {
++      inherit (nixosTests) froide-govplan;
++    };
++    python = python;
++    pythonPath = "${python.pkgs.makePythonPath dependencies}:${froide-govplan}/${python.sitePackages}";
++  };
++
++  meta = {
++    description = "Government planner and basis of FragDenStaat.de Koalitionstracker";
++    homepage = "https://github.com/okfde/froide-govplan";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.onny ];
++    mainProgram = "froide-govplan";
++  };
++
++}

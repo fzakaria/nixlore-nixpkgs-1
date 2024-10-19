@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: init
-Date: Sat, 19 Oct 2024 15:10:51 +0000
-Message-ID: <349360.rc1807380559@nixpkgs.nixlore.dev>
-In-Reply-To: <349360.rc1807379388@nixpkgs.nixlore.dev>
-References: <349360@nixpkgs.nixlore.dev> <349360.rc1807379388@nixpkgs.nixlore.dev>
+Date: Sat, 19 Oct 2024 15:13:11 +0000
+Message-ID: <349360.rc1807380945@nixpkgs.nixlore.dev>
+In-Reply-To: <349360.patch.1911b1e39902@nixpkgs.nixlore.dev>
+References: <349360@nixpkgs.nixlore.dev> <349360.patch.1911b1e39902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#discussion_r1807380559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#discussion_r1807380945
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,29 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
 > @@ -0,0 +1,247 @@
 > [...]
-> +    metadata = get_manifest_metadata(manifest_path)
-> +    crate_manifest_path = next((pkg["manifest_path"] for pkg in metadata["packages"] if pkg["name"] == crate_name), None)
-> +    return crate_manifest_path
+> +    method = sys.argv[1]
 > +
-> +
-> +def find_crate_manifest_in_tree(tree: str, crate_name: str):
-> +    # in some cases Cargo.toml is not located at the top level, so we also look at subdirectories
-> +    manifest_paths = (os.path.join(tree, path) for path in glob.iglob("**/Cargo.toml", root_dir=tree, recursive=True))
+> +    if method == "create-vendor-staging":
+> +        create_vendor_staging(lockfile_path=sys.argv[2], out_dir=sys.argv[3])
+> +    elif method == "create-vendor":
+> +        create_vendor(vendor_staging_dir=sys.argv[2], out_dir=sys.argv[3])
+> +    else:
+> +        raise Exception(f"Unknown method: {method}")
 
-It adds some type safety and makes joining path a bit nicer and more portable.
+I would make create your own `Exception` at the start of the script:
+
+```
+class Error(Exception):
+    pass
+```
+
+and than catch this exception in the main method:
+
+```
+try:
+    ...
+exception Error as e:
+   eprint(e)
+```
+
+This won't show than error stacktraces for our own errors, which is a bit more user friendly (because users often don't find the relevant error from a stack trace).

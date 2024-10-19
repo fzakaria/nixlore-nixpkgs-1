@@ -1,30 +1,40 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nibe: 2.12.0 -> 2.13.0
-Date: Sat, 19 Oct 2024 19:57:41 +0000
-Message-ID: <349784.c2424179149@nixpkgs.nixlore.dev>
-In-Reply-To: <349784@nixpkgs.nixlore.dev>
-References: <349784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20241017 -> 1.0.2.20241019
+Date: Sat, 19 Oct 2024 19:57:43 +0000
+Message-ID: <349785.c2424179157@nixpkgs.nixlore.dev>
+In-Reply-To: <349785@nixpkgs.nixlore.dev>
+References: <349785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349784#issuecomment-2424179149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349785#issuecomment-2424179157
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Result of `nixpkgs-review pr 349785` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+  4 packages marked as broken and skipped:
 
-Command: `nixpkgs-review pr 349784`
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
 
----
-### `x86_64-linux`
+  15 packages built:
 
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.nibe_heatpump
-- python311Packages.nibe
-- python311Packages.nibe.dist
-- python312Packages.nibe
-- python312Packages.nibe.dist
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

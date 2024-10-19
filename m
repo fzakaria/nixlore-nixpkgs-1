@@ -1,47 +1,33 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "developomp" <developomp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wiki-js: unpack into `source`
-Date: Sat, 19 Oct 2024 06:02:37 +0000
-Message-ID: <349703.patch.e135afca607c@nixpkgs.nixlore.dev>
-In-Reply-To: <349703@nixpkgs.nixlore.dev>
-References: <349703@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_rustdesk_1.3.0_=E2=86=92_1.3.1?=
+Date: Sat, 19 Oct 2024 06:18:52 +0000
+Message-ID: <349704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349703/commits/e135afca607c9921525c06ec368855ab407fa912
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349704
+X-GitHub-Login: developomp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We effectively copy everything into `$out` (but this isn't using
-`buildCommand` to allow applying custom patches). However, this had the
-effect that `env-vars` was also copied into `$out` retaining a reference
-to the source tarball.
+- Package name: `rustdesk`
+- Latest released version: `1.3.1`
+- Current version on the unstable channel: `1.3.0`
+- Current version on the stable/release channel: `1.2.3`
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-Removing that reduces the closure size from 765.5M to 388.8M, i.e. by
-about 50.7%.
+**Notify maintainers**
 
-(cherry picked from commit 3dc2d959720359f2e61254d237dc1e8ede3d883f)
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
 ---
- pkgs/servers/web-apps/wiki-js/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
-index cc89e154ee8d..b31b8ea840c2 100644
---- a/pkgs/servers/web-apps/wiki-js/default.nix
-+++ b/pkgs/servers/web-apps/wiki-js/default.nix
-@@ -9,6 +9,15 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-beP9k1msJjg9IQbU/CmzTodjMvUnWrLYcw0EleR1OJk=";
-   };
- 
-+  # Unpack the tarball into a subdir. All the contents are copied into `$out`.
-+  # Unpacking into the parent directory would also copy `env-vars` into `$out`
-+  # in the `installPhase` which ultimately means that the package retains
-+  # references to build tools and the tarball.
-+  preUnpack = ''
-+    mkdir source
-+    cd source
-+  '';
-+
-   sourceRoot = ".";
- 
-   dontBuild = true;
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/349704

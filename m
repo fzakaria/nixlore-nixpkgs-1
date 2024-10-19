@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: init
-Date: Sat, 19 Oct 2024 15:04:31 +0000
-Message-ID: <349360.rc1807376580@nixpkgs.nixlore.dev>
+Date: Sat, 19 Oct 2024 15:04:54 +0000
+Message-ID: <349360.rc1807376617@nixpkgs.nixlore.dev>
 In-Reply-To: <349360.patch.1911b1e39902@nixpkgs.nixlore.dev>
 References: <349360@nixpkgs.nixlore.dev> <349360.patch.1911b1e39902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#discussion_r1807376580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#discussion_r1807376617
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
 > @@ -0,0 +1,247 @@
 > [...]
-> +    # Compute the final checksum
-> +    calculated_checksum = sha256_hash.hexdigest()
+> +    #       See: https://doc.rust-lang.org/cargo/reference/registry-index.html#index-configuration
+> +    if pkg["source"] != "registry+https://github.com/rust-lang/crates.io-index":
+> +        raise Exception("Only the default crates.io registry is supported.")
 > +
-> +    if calculated_checksum != expected_checksum:
-> +        raise Exception(f"Hash mismatch! File fetched from {url} had checksum {calculated_checksum}, expected {expected_checksum}.")
+> +    return f"https://crates.io/api/v1/crates/{pkg["name"]}/{pkg["version"]}/download"
 > +
 > +
-> +def get_download_url_for_tarball(pkg: dict):
+> +def download_tarball(pkg: dict, out_dir: str):
 
 ```suggestion
-def get_download_url_for_tarball(pkg: dict[str, Any]) -> str:
+def download_tarball(pkg: dict[str, Any], out_dir: str) -> None:
 ```

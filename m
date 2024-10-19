@@ -1,29 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: init
-Date: Sat, 19 Oct 2024 15:14:52 +0000
-Message-ID: <349360.rc1807381191@nixpkgs.nixlore.dev>
-In-Reply-To: <349360.patch.1911b1e39902@nixpkgs.nixlore.dev>
-References: <349360@nixpkgs.nixlore.dev> <349360.patch.1911b1e39902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: Remove forcing static build on Windows
+Date: Sat, 19 Oct 2024 15:15:52 +0000
+Message-ID: <349540.c2423946486@nixpkgs.nixlore.dev>
+In-Reply-To: <349540@nixpkgs.nixlore.dev>
+References: <349540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#discussion_r1807381191
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349540#issuecomment-2423946486
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-> @@ -0,0 +1,247 @@
-> [...]
-> +    method = sys.argv[1]
-> +
-> +    if method == "create-vendor-staging":
-> +        create_vendor_staging(lockfile_path=sys.argv[2], out_dir=sys.argv[3])
-> +    elif method == "create-vendor":
-> +        create_vendor(vendor_staging_dir=sys.argv[2], out_dir=sys.argv[3])
-> +    else:
-> +        raise Exception(f"Unknown method: {method}")
-
-```suggestion
-        raise Exception(f"Unknown subcommand: {method} must be one of: create-vendor-staging, create-vendor")
-```
+I doubt anyone will know anything about this, merging.

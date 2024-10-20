@@ -1,45 +1,117 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dbip-{asn,city}-lite: init at 2024-10
-Date: Sun, 20 Oct 2024 08:04:26 +0000
-Message-ID: <349963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dbip-country-lite: move to by-name
+Date: Sun, 20 Oct 2024 08:04:27 +0000
+Message-ID: <349963.patch.04a6c3b4567e@nixpkgs.nixlore.dev>
+In-Reply-To: <349963@nixpkgs.nixlore.dev>
+References: <349963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349963/commits/04a6c3b4567e14c29dfde43c4b1a6fc213478e09
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/db/dbip-country-lite/package.nix | 35 +++++++++++++++++++
+ pkgs/data/misc/dbip-country-lite/default.nix  | 35 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 35 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/by-name/db/dbip-country-lite/package.nix
+ delete mode 100644 pkgs/data/misc/dbip-country-lite/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349963
-base-commit: 0653083b486f897a5794d9d9cb888735b4ff4083
+diff --git a/pkgs/by-name/db/dbip-country-lite/package.nix b/pkgs/by-name/db/dbip-country-lite/package.nix
+new file mode 100644
+index 000000000000..74f9ce977067
+--- /dev/null
++++ b/pkgs/by-name/db/dbip-country-lite/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "dbip-country-lite";
++  version = "2024-10";
++
++  src = fetchurl {
++    url = "https://download.db-ip.com/free/dbip-country-lite-${finalAttrs.version}.mmdb.gz";
++    hash = "sha256-MeAhfDY2jdX2WDsNGNjvH/JeCo9C1hx3PWyk8am9Ut0=";
++  };
++
++  dontUnpack = true;
++
++  installPhase = ''
++    runHook preBuild
++
++    gzip -c -d "$src" > dbip-country-lite.mmdb
++    install -Dm444 dbip-country-lite.mmdb "$out/share/dbip/dbip-country-lite.mmdb"
++
++    runHook postBuild
++  '';
++
++  passthru.mmdb = "${finalAttrs.finalPackage}/share/dbip/dbip-country-lite.mmdb";
++
++  meta = {
++    description = "Free IP to Country Lite database by DB-IP";
++    homepage = "https://db-ip.com/db/download/ip-to-country-lite";
++    license = lib.licenses.cc-by-40;
++    maintainers = with lib.maintainers; [ nickcao ];
++    platforms = lib.platforms.all;
++  };
++})
+diff --git a/pkgs/data/misc/dbip-country-lite/default.nix b/pkgs/data/misc/dbip-country-lite/default.nix
+deleted file mode 100644
+index cda4a19d26c8..000000000000
+--- a/pkgs/data/misc/dbip-country-lite/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ lib
+-, stdenvNoCC
+-, fetchurl
+-}:
+-
+-stdenvNoCC.mkDerivation (finalAttrs: {
+-  pname = "dbip-country-lite";
+-  version = "2024-10";
+-
+-  src = fetchurl {
+-    url = "https://download.db-ip.com/free/dbip-country-lite-${finalAttrs.version}.mmdb.gz";
+-    hash = "sha256-MeAhfDY2jdX2WDsNGNjvH/JeCo9C1hx3PWyk8am9Ut0=";
+-  };
+-
+-  dontUnpack = true;
+-
+-  installPhase = ''
+-    runHook preBuild
+-
+-    gzip -c -d "$src" > dbip-country-lite.mmdb
+-    install -Dm444 dbip-country-lite.mmdb "$out/share/dbip/dbip-country-lite.mmdb"
+-
+-    runHook postBuild
+-  '';
+-
+-  passthru.mmdb = "${finalAttrs.finalPackage}/share/dbip/dbip-country-lite.mmdb";
+-
+-  meta = with lib; {
+-    description = "Free IP to Country Lite database by DB-IP";
+-    homepage = "https://db-ip.com/db/download/ip-to-country-lite";
+-    license = licenses.cc-by-40;
+-    maintainers = with maintainers; [ nickcao ];
+-    platforms = platforms.all;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 68d3c47aac5e..691d4554a222 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -528,8 +528,6 @@ with pkgs;
+ 
+   databricks-sql-cli = python3Packages.callPackage ../applications/misc/databricks-sql-cli { };
+ 
+-  dbip-country-lite = callPackage ../data/misc/dbip-country-lite { };
+-
+   dcgm = callPackage ../os-specific/linux/dcgm { };
+ 
+   deck = callPackage ../by-name/de/deck/package.nix {

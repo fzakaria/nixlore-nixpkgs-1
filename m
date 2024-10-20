@@ -1,15 +1,17 @@
-From: "nurdann" <nurdann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `haskellPackages.haskelldb`
-Date: Sat, 19 Oct 2024 17:24:12 +0000
-Message-ID: <328731.c2424099177@nixpkgs.nixlore.dev>
-In-Reply-To: <328731@nixpkgs.nixlore.dev>
-References: <328731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/espanso: fix wayland problems due to missing capabilities
+Date: Sun, 20 Oct 2024 05:55:16 +0000
+Message-ID: <328890.c2424618401@nixpkgs.nixlore.dev>
+In-Reply-To: <328890@nixpkgs.nixlore.dev>
+References: <328890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328731#issuecomment-2424099177
-X-GitHub-Login: nurdann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328890#issuecomment-2424618401
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I raised the issue on the package repo and I think it's fixed on its main branch, so they'd need to release it? https://github.com/m4dc4p/haskelldb/issues/34
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/home-managers-espanso-module-does-not-create-config-directory/51170/14

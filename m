@@ -1,47 +1,72 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs: change tests into attrset
-Date: Sun, 20 Oct 2024 11:09:53 +0000
-Message-ID: <349998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs: change tests into attrset
+Date: Sun, 20 Oct 2024 11:09:54 +0000
+Message-ID: <349998.patch.7b15fe7c6d9b@nixpkgs.nixlore.dev>
+In-Reply-To: <349998@nixpkgs.nixlore.dev>
+References: <349998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349998/commits/7b15fe7c6d9bef2f92775d56ecea6ba8a795d846
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make zfs use an attrset for tests instead of a list, as those are nicer to run with nix build and is already done by most other packages in nixpkgs see #290492.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/zfs/2_1.nix      | 6 +++---
+ pkgs/os-specific/linux/zfs/2_2.nix      | 7 +++----
+ pkgs/os-specific/linux/zfs/unstable.nix | 6 +++---
+ 3 files changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349998
-base-commit: 49f6d16849d5d30d2bd86d91a6690bddba3c0675
+diff --git a/pkgs/os-specific/linux/zfs/2_1.nix b/pkgs/os-specific/linux/zfs/2_1.nix
+index d950f5cac15d..885ebca73abb 100644
+--- a/pkgs/os-specific/linux/zfs/2_1.nix
++++ b/pkgs/os-specific/linux/zfs/2_1.nix
+@@ -22,9 +22,9 @@ callPackage ./generic.nix args {
+ 
+   hash = "sha256-zFO8fMbirEOrn5W57rAN7IWY6EIXG8jDXqhP7BWJyiY=";
+ 
+-  tests = [
+-    nixosTests.zfs.series_2_1
+-  ];
++  tests = {
++    inherit (nixosTests.zfs) series_2_1;
++  };
+ 
+   maintainers = [ lib.maintainers.raitobezarius ];
+ }
+diff --git a/pkgs/os-specific/linux/zfs/2_2.nix b/pkgs/os-specific/linux/zfs/2_2.nix
+index befb83b20569..9d8be86258d5 100644
+--- a/pkgs/os-specific/linux/zfs/2_2.nix
++++ b/pkgs/os-specific/linux/zfs/2_2.nix
+@@ -19,10 +19,9 @@ callPackage ./generic.nix args {
+   # this package should point to the latest release.
+   version = "2.2.6";
+ 
+-  tests = [
+-    nixosTests.zfs.installer
+-    nixosTests.zfs.series_2_2
+-  ];
++  tests = {
++    inherit (nixosTests.zfs) installer series_2_2;
++  };
+ 
+   maintainers = with lib.maintainers; [ adamcstephens amarshall ];
+ 
+diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
+index 3fb46077d886..4893c3e32152 100644
+--- a/pkgs/os-specific/linux/zfs/unstable.nix
++++ b/pkgs/os-specific/linux/zfs/unstable.nix
+@@ -23,9 +23,9 @@ callPackage ./generic.nix args {
+   version = "2.2.6";
+   # rev = "";
+ 
+-  tests = [
+-    nixosTests.zfs.unstable
+-  ];
++  tests = {
++    inherit (nixosTests.zfs) unstable;
++  };
+ 
+   hash = "sha256-wkgoYg6uQOHVq8a9sJXzO/QXJ6q28l7JXWkC+BFvOb0=";
+ }

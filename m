@@ -1,15 +1,24 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueprint-compiler: 0.12.0 -> 0.14.0
-Date: Sun, 20 Oct 2024 16:23:49 +0000
-Message-ID: <348481.merged.1729441429@nixpkgs.nixlore.dev>
-In-Reply-To: <348481@nixpkgs.nixlore.dev>
-References: <348481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjcat: 0.2.1 -> 0.2.2
+Date: Sun, 20 Oct 2024 23:55:37 +0000
+Message-ID: <348555.c2425300380@nixpkgs.nixlore.dev>
+In-Reply-To: <348555@nixpkgs.nixlore.dev>
+References: <348555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348481
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348555#issuecomment-2425300380
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 887f9c9a99f6642185b44f7150fcbd749bcdfee4.
+Result of `nixpkgs-review pr 348555` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- libjcat
+- libjcat.bin
+- libjcat.dev
+- libjcat.devdoc
+- libjcat.installedTests
+- libjcat.man

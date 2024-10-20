@@ -1,187 +1,49 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] ponyc: run through nixfmt
-Date: Sun, 20 Oct 2024 02:50:49 +0000
-Message-ID: <349902.patch.f59267c1ccbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pony-corral: run through nixfmt
+Date: Sun, 20 Oct 2024 02:50:50 +0000
+Message-ID: <349902.patch.356d7a26263f@nixpkgs.nixlore.dev>
 In-Reply-To: <349902@nixpkgs.nixlore.dev>
 References: <349902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349902/commits/f59267c1ccbdb8fa640371663a84c53b8fd61ef9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349902/commits/356d7a26263f2128787aa7adea8714deeba422b6
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ponyc/default.nix | 124 ++++++++++++-------
- 1 file changed, 79 insertions(+), 45 deletions(-)
+ pkgs/development/compilers/ponyc/pony-corral.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-index 3afd9e64cb93..db3690c7f6d8 100644
---- a/pkgs/development/compilers/ponyc/default.nix
-+++ b/pkgs/development/compilers/ponyc/default.nix
-@@ -1,22 +1,23 @@
+diff --git a/pkgs/development/compilers/ponyc/pony-corral.nix b/pkgs/development/compilers/ponyc/pony-corral.nix
+index da95d0fdb8bb..3f52fa1d33d4 100644
+--- a/pkgs/development/compilers/ponyc/pony-corral.nix
++++ b/pkgs/development/compilers/ponyc/pony-corral.nix
+@@ -1,8 +1,9 @@
 -{ lib
 -, stdenv
 -, fetchFromGitHub
--, cmake
--, coreutils
--, libxml2
--, lto ? true
--, makeWrapper
--, openssl
--, pcre2
--, pony-corral
--, python3
--# Not really used for anything real, just at build time.
--, git
--, substituteAll
--, which
--, z3
--, cctools
--, darwin
+-, ponyc
+-, nix-update-script
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  cmake,
-+  coreutils,
-+  libxml2,
-+  lto ? true,
-+  makeWrapper,
-+  openssl,
-+  pcre2,
-+  pony-corral,
-+  python3,
-+  # Not really used for anything real, just at build time.
-+  git,
-+  substituteAll,
-+  which,
-+  z3,
-+  cctools,
-+  darwin,
++  ponyc,
++  nix-update-script,
  }:
  
- stdenv.mkDerivation (rec {
-@@ -47,24 +48,35 @@ stdenv.mkDerivation (rec {
-     hash = "sha256-W+OxRTVtemt2esw4P7IyGWXOonUN5ZuscjvzqkYvZbM=";
-   };
+ stdenv.mkDerivation (finalAttrs: {
+@@ -20,7 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
  
--  nativeBuildInputs = [ cmake makeWrapper which python3 git ]
--    ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ cctools ];
--  buildInputs = [ libxml2 z3 ];
--
--  patches = [
--    # Sandbox disallows network access, so disabling problematic networking tests
--    ./disable-networking-tests.patch
--  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    (substituteAll {
--      src = ./fix-darwin-build.patch;
--      libSystem = darwin.Libsystem;
--    })
-+  nativeBuildInputs = [
-+    cmake
-+    makeWrapper
-+    which
-+    python3
-+    git
-+  ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ cctools ];
-+
-+  buildInputs = [
-+    libxml2
-+    z3
-   ];
+   nativeBuildInputs = [ ponyc ];
  
-+  patches =
-+    [
-+      # Sandbox disallows network access, so disabling problematic networking tests
-+      ./disable-networking-tests.patch
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      (substituteAll {
-+        src = ./fix-darwin-build.patch;
-+        libSystem = darwin.Libsystem;
-+      })
-+    ];
-+
-   postUnpack = ''
-     mkdir -p $NIX_BUILD_TOP/deps
--    tar -C "$benchmark" -cf $NIX_BUILD_TOP/deps/benchmark-${benchmarkRev}.tar .
--    tar -C "$googletest" -cf $NIX_BUILD_TOP/deps/googletest-${googletestRev}.tar .
-+    tar -C "$benchmark" -cf $NIX_BUILD_TOP/deps/benchmark-$benchmarkRev.tar .
-+    tar -C "$googletest" -cf $NIX_BUILD_TOP/deps/googletest-$googletestRev.tar .
-   '';
- 
-   dontConfigure = true;
-@@ -79,8 +91,8 @@ stdenv.mkDerivation (rec {
- 
-     # Replace downloads with local copies.
-     substituteInPlace lib/CMakeLists.txt \
--        --replace-fail "https://github.com/google/benchmark/archive/v${benchmarkRev}.tar.gz" "$NIX_BUILD_TOP/deps/benchmark-${benchmarkRev}.tar" \
--        --replace-fail "https://github.com/google/googletest/archive/release-${googletestRev}.tar.gz" "$NIX_BUILD_TOP/deps/googletest-${googletestRev}.tar"
-+        --replace-fail "https://github.com/google/benchmark/archive/v$benchmarkRev.tar.gz" "$NIX_BUILD_TOP/deps/benchmark-$benchmarkRev.tar" \
-+        --replace-fail "https://github.com/google/googletest/archive/release-$googletestRev.tar.gz" "$NIX_BUILD_TOP/deps/googletest-$googletestRev.tar"
-   '';
- 
-   preBuild = ''
-@@ -93,20 +105,33 @@ stdenv.mkDerivation (rec {
-     "prefix=${placeholder "out"}"
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin ([ "bits=64" ] ++ lib.optional (!lto) "lto=no");
- 
--  env.NIX_CFLAGS_COMPILE = toString [ "-Wno-error=redundant-move" "-Wno-error=implicit-fallthrough" ];
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    "-Wno-error=redundant-move"
-+    "-Wno-error=implicit-fallthrough"
+-  installFlags = [ "prefix=${placeholder "out"}" "install" ];
++  installFlags = [
++    "prefix=${placeholder "out"}"
++    "install"
 +  ];
  
-   # make: *** [Makefile:222: test-full-programs-release] Killed: 9
-   doCheck = !stdenv.hostPlatform.isDarwin;
+   passthru.updateScript = nix-update-script { };
  
-   installPhase = ''
--    make config=release prefix=$out ${
--      lib.optionalString stdenv.hostPlatform.isDarwin ("bits=64 " + (lib.optionalString (!lto) "lto=no "))
--    } install
-+    makeArgs=(config=release prefix=$out)
-+  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    makeArgs+=(bits=64)
-+  '' + lib.optionalString (stdenv.hostPlatform.isDarwin && !lto) ''
-+    makeArgs+=(lto=no)
-+  '' + ''
-+    make "''${makeArgs[@]}" install
-     wrapProgram $out/bin/ponyc \
--        --prefix PATH ":" "${stdenv.cc}/bin" \
--        --set-default CC "$CC" \
--        --prefix PONYPATH : "${lib.makeLibraryPath [ pcre2 openssl (placeholder "out") ]}"
--    '';
-+      --prefix PATH ":" "${stdenv.cc}/bin" \
-+      --set-default CC "$CC" \
-+      --prefix PONYPATH : "${
-+        lib.makeLibraryPath [
-+          pcre2
-+          openssl
-+          (placeholder "out")
-+        ]
-+      }"
-+  '';
- 
-   # Stripping breaks linking for ponyc
-   dontStrip = true;
-@@ -117,7 +142,16 @@ stdenv.mkDerivation (rec {
-     description = "Pony is an Object-oriented, actor-model, capabilities-secure, high performance programming language";
-     homepage = "https://www.ponylang.org";
-     license = licenses.bsd2;
--    maintainers = with maintainers; [ kamilchm patternspandemic redvers ];
--    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
-+    maintainers = with maintainers; [
-+      kamilchm
-+      patternspandemic
-+      redvers
-+    ];
-+    platforms = [
-+      "x86_64-linux"
-+      "x86_64-darwin"
-+      "aarch64-linux"
-+      "aarch64-darwin"
-+    ];
-   };
- })

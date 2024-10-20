@@ -1,29 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edopro: init
-Date: Sun, 20 Oct 2024 18:38:49 +0000
-Message-ID: <342365.rc1807919830@nixpkgs.nixlore.dev>
-In-Reply-To: <342365.patch.4c518a525d4d@nixpkgs.nixlore.dev>
-References: <342365@nixpkgs.nixlore.dev> <342365.patch.4c518a525d4d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git-branchless: 0.9.0 -> 0.10.0 & fix build
+Date: Sun, 20 Oct 2024 21:52:23 +0000
+Message-ID: <342278.r2380681065@nixpkgs.nixlore.dev>
+In-Reply-To: <342278@nixpkgs.nixlore.dev>
+References: <342278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342365#discussion_r1807919830
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342278#pullrequestreview-2380681065
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ed/edopro/package.nix b/pkgs/by-name/ed/edopro/package.nix
-> @@ -0,0 +1,299 @@
-> [...]
-> +
-> +  edopro = stdenv.mkDerivation rec {
-> +    pname = "edopro";
-> +    version = deps.edopro-version;
-> +
-> +    src = fetchFromGitHub {
-> +      owner = "edo9300";
-> +      repo = pname;
+Approved.
 
-```suggestion
-      repo = "edopro";
-```
+Reviewed-by: bb010g <bb010g@users.noreply.github.com>

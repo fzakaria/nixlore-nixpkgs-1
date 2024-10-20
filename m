@@ -1,35 +1,33 @@
 From: "andreaippo" <andreaippo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: SDDM crashes to tty after quick login
-Date: Sat, 19 Oct 2024 18:29:21 +0000
-Message-ID: <292980.c2424126254@nixpkgs.nixlore.dev>
+Date: Sun, 20 Oct 2024 09:48:17 +0000
+Message-ID: <292980.c2424792371@nixpkgs.nixlore.dev>
 In-Reply-To: <292980@nixpkgs.nixlore.dev>
 References: <292980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292980#issuecomment-2424126254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292980#issuecomment-2424792371
 X-GitHub-Login: andreaippo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> OMG can't believe I haven't found this issue earlier! I've been struggling with this for months now.
-> 
-> My setup is opensuse Tumbleweed + KDE + Wayland, though, but I guess it doesn't matter, as the issue appears to be caused by SDDM.
-> 
-> I have the same symptoms and I could also ascribe it to "quick login". I have an 8 char user password which I can type quite fast, so I have to actually make a pause while typing it now, just to make sure my session starts properly.
-> 
-> I also have some occurrences of "not dropped to TTY but back to login manager" (although user password is correct).
-> 
-> At this point I dunno how much of this is nix specific, and how much is GDM/SDDM
-> 
-> EDIT: here's the thread I opened back then on the opensuse forums:
-> 
-> https://forums.opensuse.org/t/black-screen-after-entering-password-in-sddm-with-logs/176982/4
-> 
-> There's definitely something strange going on, which could affect any distro at this point (I guess?)
+Seems like I celebrated too early.
 
-Hi folks, just wanted to report back after trying lightDM: I've only logged in once since installing it, but I typed in my password super fast and got catapulted into my DE, no crashes or anything. IMO it's 100% SDDM related.
+WIth lightDM the login might be fast, but there is some issue still, at this point I suspect not specific to the DM.
 
-Procedure I followed here:
+Some flatpak apps I tried to launch won't start anymore, e.g.
 
-https://en.opensuse.org/SDB:Change_Display_Manager
+```
+❯ /usr/bin/flatpak run --branch=stable --arch=x86_64 --command=Postman --file-forwarding com.getpostman.Postman @@u %U @@
+[8:1020/114551.880847:ERROR:bus.cc(407)] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+The disableGPU setting is set to undefined
+Not disabling GPU
+[8:1020/114552.093786:ERROR:ozone_platform_x11.cc(240)] Missing X server or $DISPLAY
+[8:1020/114552.093797:ERROR:env.cc(257)] The platform failed to initialize.  Exiting.
+[1020/114552.101884:ERROR:scoped_ptrace_attach.cc(27)] ptrace: Operation not permitted (1)
+```
+
+IIRC I was getting similar errors also from the rare successful SDDM logins, when I typed my password quickly.
+
+Seems like the display server isn't being initialized properly at times.

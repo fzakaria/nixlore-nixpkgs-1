@@ -1,19 +1,20 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clang: skip the `-nostdlibinc` patch on Darwin; ld64: search standard library locations
-Date: Sun, 20 Oct 2024 12:59:33 +0000
-Message-ID: <349555.c2424949698@nixpkgs.nixlore.dev>
-In-Reply-To: <349555@nixpkgs.nixlore.dev>
-References: <349555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: init
+Date: Sun, 20 Oct 2024 12:59:41 +0000
+Message-ID: <349360.c2424949815@nixpkgs.nixlore.dev>
+In-Reply-To: <349360@nixpkgs.nixlore.dev>
+References: <349360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349555#issuecomment-2424949698
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#issuecomment-2424949815
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the issue and PR that added the patch. It fixed a build failure on Linux. I tried looking through the history, but this behavior has been around for quite a while. I also assume it’s purity related, but I don’t know.
+I've thought of an interesting alternative to what's being done currently in this PR.
 
-https://github.com/NixOS/nixpkgs/issues/151879
+Instead of having two derivations, the FOD and the one constructed from the FOD, we would only have the FOD.
+The construction of the actual vendor dir would then be moved to be handled by `cargoSetupHook` (it would just call the util script with the `create-vendor` subcommand)
 
-https://github.com/NixOS/nixpkgs/pull/153963
+This might be a better solution, though I haven't decided on it yet.

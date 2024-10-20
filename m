@@ -1,52 +1,54 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "PapayaJackal" <PapayaJackal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] xorg.bdftopcf: 1.1.1 -> 1.1.2
-Date: Sun, 20 Oct 2024 02:39:32 +0000
-Message-ID: <349897.patch.2e85991f1ebf@nixpkgs.nixlore.dev>
-In-Reply-To: <349897@nixpkgs.nixlore.dev>
-References: <349897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obfs4: 0.1.0 -> 0.4.0
+Date: Sun, 20 Oct 2024 02:41:26 +0000
+Message-ID: <349898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349897/commits/2e85991f1ebf49ba27e1c874b273d92d77491864
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349898
+X-GitHub-Login: PapayaJackal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/xorg/util/bdftopcf/-/compare/bdftopcf-1.1.1...bdftopcf-1.1.2
----
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Bump lyrebird tor pluggable transport (fka obfs4proxy) from 0.1.0 to 0.4.0.
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index ca3f699b8d67..9f8dde4bddc1 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -28,11 +28,11 @@ self: with self; {
-   # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   bdftopcf = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, testers }: stdenv.mkDerivation (finalAttrs: {
-     pname = "bdftopcf";
--    version = "1.1.1";
-+    version = "1.1.2";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/util/bdftopcf-1.1.1.tar.xz";
--      sha256 = "026rzs92h9jsc7r0kvvyvwhm22q0805gp38rs14x6ghg7kam7j8i";
-+      url = "mirror://xorg/individual/util/bdftopcf-1.1.2.tar.xz";
-+      sha256 = "0fjjn1z0cbsmhxkms93w73j2jbzf9f3xgbnjvnisl3rk0icvwq5w";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     strictDeps = true;
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 6dda1223eb05..139e2456d834 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -211,7 +211,7 @@ mirror://xorg/individual/lib/xcb-util-cursor-0.1.5.tar.xz
- mirror://xorg/individual/lib/xtrans-1.5.0.tar.xz
- mirror://xorg/individual/proto/xcb-proto-1.17.0.tar.xz
- mirror://xorg/individual/proto/xorgproto-2024.1.tar.xz
--mirror://xorg/individual/util/bdftopcf-1.1.1.tar.xz
-+mirror://xorg/individual/util/bdftopcf-1.1.2.tar.xz
- mirror://xorg/individual/util/gccmakedep-1.0.4.tar.xz
- mirror://xorg/individual/util/imake-1.0.10.tar.xz
- mirror://xorg/individual/util/lndir-1.0.5.tar.xz
+Minor fixups to make the package build:
+
+- The build fails with `no non-test Go files in...` without `subPackages = [ "cmd/lyrebird" ];`
+- The man page got renamed to lyrebird.1 necessitating the swap of arguments to `ln -s`
+
+I think keeping the old package name (obfs4 vs lyrebird) is getting more confusing, as the package now also implements newer obfuscation protocols like meek and webtunnel. But this is out-of-scope of this pull request. I just want the newer version packaged, so folks can host webtunnel bridges without Docker.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349898
+base-commit: 188857732adf2545a3171d74fbe65dd477339e6a

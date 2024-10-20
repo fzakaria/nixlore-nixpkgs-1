@@ -1,52 +1,53 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.albumentations: don't check for updates
-Date: Sun, 20 Oct 2024 17:08:03 +0000
-Message-ID: <350060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.albumentations: don't check for updates
+Date: Sun, 20 Oct 2024 17:08:04 +0000
+Message-ID: <350060.patch.1efb386d68a5@nixpkgs.nixlore.dev>
+In-Reply-To: <350060@nixpkgs.nixlore.dev>
+References: <350060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350060/commits/1efb386d68a53cff7dddae20b3aaba69547dc422
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed
-```
-machine # [   23.764461] machine-learning[907]: /nix/store/1q61xym4hw8p1dmfcgddyh2pz3iifx8w-python3.12-albumentations-1.4.17/lib/python3.12/site-packages/albumentations/check_version.py:49: UserWarning: Error fetching version info <urlopen error [Errno -2] Name or service not known>
-machine # [   23.770153] machine-learning[907]:   data = fetch_version_info()
-```
-in the logs of `nixosTests.immich`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/albumentations/default.nix        |  4 ++++
+ .../albumentations/dont-check-for-updates.patch      | 12 ++++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/python-modules/albumentations/dont-check-for-updates.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350060
-base-commit: 930dee9882d3a3e89b9cdc76cb9c2ab3fb4b52fa
+diff --git a/pkgs/development/python-modules/albumentations/default.nix b/pkgs/development/python-modules/albumentations/default.nix
+index 65a26d13baa0..200b56ee89e1 100644
+--- a/pkgs/development/python-modules/albumentations/default.nix
++++ b/pkgs/development/python-modules/albumentations/default.nix
+@@ -42,6 +42,10 @@ buildPythonPackage rec {
+     hash = "sha256-4JOqaSpBXSrAR3qrOeab+PvhXPcoEnblO0n9TSqW0bY=";
+   };
+ 
++  patches = [
++    ./dont-check-for-updates.patch
++  ];
++
+   pythonRemoveDeps = [ "opencv-python" ];
+ 
+   build-system = [ setuptools ];
+diff --git a/pkgs/development/python-modules/albumentations/dont-check-for-updates.patch b/pkgs/development/python-modules/albumentations/dont-check-for-updates.patch
+new file mode 100644
+index 000000000000..617ce259ca2b
+--- /dev/null
++++ b/pkgs/development/python-modules/albumentations/dont-check-for-updates.patch
+@@ -0,0 +1,12 @@
++diff --git a/albumentations/__init__.py b/albumentations/__init__.py
++index 0b3b531..7c69c65 100644
++--- a/albumentations/__init__.py
+++++ b/albumentations/__init__.py
++@@ -7,7 +7,3 @@ from .augmentations import *
++ from .core.composition import *
++ from .core.serialization import *
++ from .core.transforms_interface import *
++-
++-# Perform the version check after all other initializations
++-if os.getenv("NO_ALBUMENTATIONS_UPDATE", "").lower() not in {"true", "1"}:
++-    check_for_updates()

@@ -1,32 +1,100 @@
-From: "Sergei Zimmerman" <145775305+xokdvium@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] janus-gateway: fix build
-Date: Sun, 20 Oct 2024 22:13:48 +0000
-Message-ID: <350103.patch.2af5e7026e89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] janus-gateway: reformat with nixfmt-rfc-style
+Date: Sun, 20 Oct 2024 22:13:49 +0000
+Message-ID: <350103.patch.e0fb47379594@nixpkgs.nixlore.dev>
 In-Reply-To: <350103@nixpkgs.nixlore.dev>
 References: <350103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350103/commits/2af5e7026e896cd11c515062f8810e285c2587e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350103/commits/e0fb473795943afa07358de90efaaeb6be5623e6
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/janus-gateway/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/servers/janus-gateway/default.nix | 58 ++++++++++++++++++++++----
+ 1 file changed, 50 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/servers/janus-gateway/default.nix b/pkgs/servers/janus-gateway/default.nix
-index 9a0ecad23dd4..3d44258dd70f 100644
+index 3d44258dd70f..f757429fbca1 100644
 --- a/pkgs/servers/janus-gateway/default.nix
 +++ b/pkgs/servers/janus-gateway/default.nix
-@@ -44,6 +44,9 @@ stdenv.mkDerivation rec {
+@@ -1,7 +1,26 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, gengetopt
+-, glib, libconfig, libnice, jansson, boringssl, zlib, srtp, libuv
+-, libmicrohttpd, curl, libwebsockets, sofia_sip, libogg, libopus
+-, usrsctp, ffmpeg
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  pkg-config,
++  gengetopt,
++  glib,
++  libconfig,
++  libnice,
++  jansson,
++  boringssl,
++  zlib,
++  srtp,
++  libuv,
++  libmicrohttpd,
++  curl,
++  libwebsockets,
++  sofia_sip,
++  libogg,
++  libopus,
++  usrsctp,
++  ffmpeg,
+ }:
  
-   makeFlags = [
-     "BORINGSSL_LIBS=-L${lib.getLib boringssl}/lib"
-+    # Linking with CXX because boringssl static libraries depend on C++ stdlib.
-+    # Upstream issue: https://www.github.com/meetecho/janus-gateway/issues/3456
-+    "CCLD=${stdenv.cc.targetPrefix}c++"
+ let
+@@ -24,11 +43,29 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-3o9XxxTlWppq1mFgIUjstUFz6bT44mvBJa4FBgcc4Pc=";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config gengetopt ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    gengetopt
++  ];
+ 
+   buildInputs = [
+-    glib libconfig libnice jansson boringssl zlib srtp libuv libmicrohttpd
+-    curl libwebsockets_janus sofia_sip libogg libopus usrsctp ffmpeg
++    glib
++    libconfig
++    libnice
++    jansson
++    boringssl
++    zlib
++    srtp
++    libuv
++    libmicrohttpd
++    curl
++    libwebsockets_janus
++    sofia_sip
++    libogg
++    libopus
++    usrsctp
++    ffmpeg
    ];
  
-   outputs = [ "out" "dev" "doc" "man" ];
+   enableParallelBuilding = true;
+@@ -49,7 +86,12 @@ stdenv.mkDerivation rec {
+     "CCLD=${stdenv.cc.targetPrefix}c++"
+   ];
+ 
+-  outputs = [ "out" "dev" "doc" "man" ];
++  outputs = [
++    "out"
++    "dev"
++    "doc"
++    "man"
++  ];
+ 
+   postInstall = ''
+     moveToOutput share/janus "$doc"

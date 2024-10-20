@@ -1,16 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] lisp-modules: mass updates - including new quicklisp dist
-Date: Sun, 20 Oct 2024 22:07:35 +0000
-Message-ID: <349892.c2425249190@nixpkgs.nixlore.dev>
-In-Reply-To: <349892@nixpkgs.nixlore.dev>
-References: <349892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aerospace: 0.14.2-Beta -> 0.15.2-Beta
+Date: Sun, 20 Oct 2024 22:19:17 +0000
+Message-ID: <349798.r2380685721@nixpkgs.nixlore.dev>
+In-Reply-To: <349798@nixpkgs.nixlore.dev>
+References: <349798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349892#issuecomment-2425249190
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349798#pullrequestreview-2380685721
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if this is related to this PR, but nixpkgs-review is now failing because of an infinite recursion in lisp-modules
-[Infinite recursion](https://github.com/user-attachments/assets/cfaf3c70-2dff-49fd-833f-005969febd72)
+Approved.
+
+Reviewed-by: alexandru0-dev <alexandru0-dev@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: 0.19 -> 0.22
-Date: Sun, 20 Oct 2024 20:26:00 +0000
-Message-ID: <350069.rc1807936673@nixpkgs.nixlore.dev>
-In-Reply-To: <350069@nixpkgs.nixlore.dev>
-References: <350069@nixpkgs.nixlore.dev>
+Date: Sun, 20 Oct 2024 20:35:16 +0000
+Message-ID: <350069.rc1807938105@nixpkgs.nixlore.dev>
+In-Reply-To: <350069.rc1807936673@nixpkgs.nixlore.dev>
+References: <350069@nixpkgs.nixlore.dev> <350069.rc1807936673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#discussion_r1807936673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#discussion_r1807938105
 X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-```suggestion
-
-        patches = [
-          (pkgs.fetchurl {
-            url = "https://github.com/WiVRn/WiVRn/commit/be95ec84b56794ca8d97bb8b21dec6443ba57bc4.diff";
-            sha256 = "1tNQ57XIki0bomNG5xg+/4YbgKanrM5LOQvvCmZQFhw=";
-          })
-        ];
-
-```
+This fixes the build for me :)

@@ -1,15 +1,47 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pnpm: 9.12.1 -> 9.12.2
-Date: Sun, 20 Oct 2024 18:27:38 +0000
-Message-ID: <349093.merged.1729448858@nixpkgs.nixlore.dev>
-In-Reply-To: <349093@nixpkgs.nixlore.dev>
-References: <349093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fnlfmt: 0.3.1 -> 0.3.2
+Date: Sun, 20 Oct 2024 19:18:35 +0000
+Message-ID: <349207.c2425184293@nixpkgs.nixlore.dev>
+In-Reply-To: <349207@nixpkgs.nixlore.dev>
+References: <349207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349093
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349207#issuecomment-2425184293
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as feb995ade05dbcdf3d068cecc778e18ee56bc6b9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349207`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- fnlfmt
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- fnlfmt
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- fnlfmt
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- fnlfmt

@@ -1,17 +1,15 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emscripten: 3.1.64 -> 3.1.73
-Date: Sat, 19 Oct 2024 21:11:41 +0000
-Message-ID: <343743.c2424212840@nixpkgs.nixlore.dev>
-In-Reply-To: <343743@nixpkgs.nixlore.dev>
-References: <343743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wooting-udev-rules: add rules for Wooting 80HE
+Date: Sun, 20 Oct 2024 04:39:20 +0000
+Message-ID: <344009.c2424574878@nixpkgs.nixlore.dev>
+In-Reply-To: <344009@nixpkgs.nixlore.dev>
+References: <344009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343743#issuecomment-2424212840
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344009#issuecomment-2424574878
+X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm also very interested in this, since the emscripten toolchain currently in nixpkgs has a version mismatch between emscripten and binaryen that i'm always running into (see here: [emscripten-core/emscripten#22249 (comment)](https://github.com/emscripten-core/emscripten/issues/22249#issuecomment-2327492966)). To be able to work I've locally bumped just binaryen and just disabled the the tests, which allowed me to keep working, but I'm looking forward to this being properly fixed, so I did some digging.
-
-Same here! Happy to test whatever on darwin to get this through :)
+@justinas I noticed that these changes did not seem to work for me. Have go the wootility to detect your wooting 80he. If so how did you get it to work. I have tried chromium and the wootility app which both have failed for me.

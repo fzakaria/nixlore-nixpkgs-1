@@ -1,28 +1,19 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "derekcollison" <derekcollison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.hunk-nvim: Add missing `nui-nvim` dependency
-Date: Sun, 20 Oct 2024 17:59:00 +0000
-Message-ID: <349817.r2380646872@nixpkgs.nixlore.dev>
-In-Reply-To: <349817@nixpkgs.nixlore.dev>
-References: <349817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats-server: 2.10.21 -> 2.10.22
+Date: Sun, 20 Oct 2024 18:03:14 +0000
+Message-ID: <349945.r2380647389@nixpkgs.nixlore.dev>
+In-Reply-To: <349945@nixpkgs.nixlore.dev>
+References: <349945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349817#pullrequestreview-2380646872
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349945#pullrequestreview-2380647389
+X-GitHub-Login: derekcollison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good, thanks!
+LGTM
 
----
-
-Result of `nixpkgs-review pr 349817` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- vimPlugins.hunk-nvim
-- vimPluginsUpdater
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+Reviewed-by: derekcollison <derekcollison@users.noreply.github.com>

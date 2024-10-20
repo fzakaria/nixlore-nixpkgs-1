@@ -1,38 +1,47 @@
-From: "Cal-Nine" <Cal-Nine@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Themes folder for LXQt is read only (can't add custom themes)
-Date: Sun, 20 Oct 2024 19:03:53 +0000
-Message-ID: <350084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/transmission: improvements
+Date: Sun, 20 Oct 2024 19:04:23 +0000
+Message-ID: <350085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350084
-X-GitHub-Login: Cal-Nine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350085
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Themes folder for LXQt is read only (/run/current-system/sw/share/lxqt/themes). Themes normally would be dragged into this folder to be accessed by the theme picker.
+As per [Transmission's documentation](https://github.com/transmission/transmission/blob/main/docs/Editing-Configuration-Files.md), the umask option should be a string.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Navigate to LXQt Themes in Appearance preferences
-2. Right click and select "Show Themes Folder"
-3. Drag theme folder in –> you can't because it is read only
+## Things done
 
-### Expected behavior
-Drag and drop themes into folder. I believe it is usually ~/.local/share/lxqt/themes/
-
-I would expect from NixOS an option something along the lines of `services.xserver.desktopManager.lxqt.extraThemes = [path to user-selected directory];`. The contents would be added to the themes folder at /run/current-system/sw/share/lxqt/themes along with the default themes.
-
-### Notify maintainers
-@romildo
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/350084
+GitHub: https://github.com/NixOS/nixpkgs/pull/350085
+base-commit: 7d851c08249be3fab81b52fe6a5de5fdccad3f26

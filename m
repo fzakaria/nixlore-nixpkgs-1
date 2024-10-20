@@ -1,15 +1,23 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-mirror: 0.16.5 -> 0.17.0
-Date: Sun, 20 Oct 2024 21:47:09 +0000
-Message-ID: <348900.c2425239278@nixpkgs.nixlore.dev>
-In-Reply-To: <348900@nixpkgs.nixlore.dev>
-References: <348900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handlr-regex: 0.11.2 -> 0.12.0
+Date: Sun, 20 Oct 2024 21:58:23 +0000
+Message-ID: <348860.rc1807951820@nixpkgs.nixlore.dev>
+In-Reply-To: <348860.patch.155589d54e55@nixpkgs.nixlore.dev>
+References: <348860@nixpkgs.nixlore.dev> <348860.patch.155589d54e55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348900#issuecomment-2425239278
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348860#discussion_r1807951820
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The release notes mention a new, optional, dependency: `libdecor`. This should be enabled or at least optionally added to the nixpkgs version.
+> diff --git a/pkgs/by-name/ha/handlr-regex/package.nix b/pkgs/by-name/ha/handlr-regex/package.nix
+> @@ -33,12 +33,12 @@ rustPlatform.buildRustPackage rec {
+>    '';
+>  
+>    postInstall = ''
+
+```suggestion
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+```

@@ -1,19 +1,27 @@
-From: "pimeys" <pimeys@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcache-tools: fix udev patch to use bash from explicit path
-Date: Sun, 20 Oct 2024 15:44:50 +0000
-Message-ID: <350030.c2425053348@nixpkgs.nixlore.dev>
-In-Reply-To: <350030@nixpkgs.nixlore.dev>
-References: <350030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] substituteAll: disallow invalid arguments, fix plasma-workspace
+Date: Sun, 20 Oct 2024 15:46:27 +0000
+Message-ID: <350039.rc1807876003@nixpkgs.nixlore.dev>
+In-Reply-To: <350039.rc1807874606@nixpkgs.nixlore.dev>
+References: <350039@nixpkgs.nixlore.dev> <350039.rc1807874606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350030#issuecomment-2425053348
-X-GitHub-Login: pimeys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350039#discussion_r1807876003
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error is thrown from here in the current main, you can't build a nixos configuration with the latest unstable and main:
+> diff --git a/pkgs/build-support/substitute/substitute-all.nix b/pkgs/build-support/substitute/substitute-all.nix
+> @@ -1,12 +1,20 @@
+> [...]
+> -  inherit (args) src;
+> -  preferLocalBuild = true;
+> -  allowSubstitutes = false;
+> -} // args)
+> +args:
+> +let
+> +  # keep this in sync with substituteAll
+> +  isInvalidArgName = x: builtins.match "^[a-z][a-zA-Z0-9_]*$" x == null;
 
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/hardware/udev.nix#L102
-
-But this change is pretty old, something more recent just got rid of `/bin/sh` from the point it checks these udev rules.
+Then we shouldn't write below that it must be a valid shell variable name.

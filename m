@@ -1,54 +1,46 @@
-From: "Abhishek Singh" <abhisheksingh0x558@proton.me>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.nvim-gomove: init at 2024-10-20
-Date: Sun, 20 Oct 2024 08:37:05 +0000
-Message-ID: <349972.patch.7cce8cc2a2a6@nixpkgs.nixlore.dev>
-In-Reply-To: <349972@nixpkgs.nixlore.dev>
-References: <349972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.basemap-data-hires: init at 1.4.1
+Date: Sun, 20 Oct 2024 08:42:11 +0000
+Message-ID: <349973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349972/commits/7cce8cc2a2a6f1cdf00dd45762beaf0d5b1c61ea
-X-GitHub-Login: abhisheksingh0x558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349973
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 00f779b019e9..6ee9c21fa82d 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -8718,6 +8718,18 @@ final: prev:
-     meta.homepage = "https://github.com/chrisgrieser/nvim-genghis/";
-   };
- 
-+  nvim-gomove = buildVimPlugin {
-+    pname = "nvim-gomove";
-+    version = "2024-10-20";
-+    src = fetchFromGitHub {
-+      owner = "booperlv";
-+      repo = "nvim-gomove";
-+      rev = "2b44ae7ac0804f4e3959228122f7c85bef1964e3";
-+      sha256 = "sha256-9YLJm/L13gTktb6VIkz2W/60cothFtF7feiKd26R5lo=";
-+    };
-+    meta.homepage = "https://github.com/booperlv/nvim-gomove/";
-+  };
-+
-   nvim-gps = buildVimPlugin {
-     pname = "nvim-gps";
-     version = "2022-07-05";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 62c215c67384..804c6d85ecef 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -732,6 +732,7 @@ https://github.com/vijaymarupudi/nvim-fzf/,,
- https://github.com/vijaymarupudi/nvim-fzf-commands/,,
- https://github.com/sakhnik/nvim-gdb/,,
- https://github.com/chrisgrieser/nvim-genghis/,HEAD,
-+https://github.com/booperlv/nvim-gomove/,HEAD,
- https://github.com/smiteshp/nvim-gps/,,
- https://github.com/brenoprata10/nvim-highlight-colors/,HEAD,
- https://github.com/Iron-E/nvim-highlite/,,
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349973
+base-commit: 1997e4aa514312c1af7e2bda7fad1644e778ff26

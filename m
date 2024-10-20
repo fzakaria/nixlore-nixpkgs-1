@@ -1,47 +1,29 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fnlfmt: 0.3.1 -> 0.3.2
-Date: Sun, 20 Oct 2024 16:42:12 +0000
-Message-ID: <349207.c2425109962@nixpkgs.nixlore.dev>
-In-Reply-To: <349207@nixpkgs.nixlore.dev>
-References: <349207@nixpkgs.nixlore.dev>
+Date: Sun, 20 Oct 2024 16:43:20 +0000
+Message-ID: <349207.rc1807888742@nixpkgs.nixlore.dev>
+In-Reply-To: <349207.patch.d977b90826b5@nixpkgs.nixlore.dev>
+References: <349207@nixpkgs.nixlore.dev> <349207.patch.d977b90826b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349207#issuecomment-2425109962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349207#discussion_r1807888742
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/tools/fnlfmt/default.nix b/pkgs/development/tools/fnlfmt/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+>    src = fetchFromSourcehut {
+>      owner = "~technomancy";
+> -    repo = pname;
+> -    rev = version;
+> -    sha256 = "sha256-rhbYG0TpqAZnbLaZOG739/pDA61Dwb4Y1HhBxWLtOus=";
+> +    repo = "fnlfmt";
+> +    rev = "refs/tags/${version}";
+> +    hash = "sha256-wbeWAv4xhxh7M6tRd9qpgBRtg1/fqg0AUPvh2M5f60Q=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 349207`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- fnlfmt
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- fnlfmt
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- fnlfmt
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- fnlfmt
+```suggestion
+    hash = "sha256-LYHhKC8iA4N8DdCH8GfSOkN/e+W3YjkFhVSDQraKoFk=";
+```

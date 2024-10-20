@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] altair: 7.3.6 -> 8.0.0
-Date: Sun, 20 Oct 2024 02:44:36 +0000
-Message-ID: <349901.patch.bd5149334f82@nixpkgs.nixlore.dev>
-In-Reply-To: <349901@nixpkgs.nixlore.dev>
-References: <349901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliases: keep the `utillinux` alias until `node2nix` is phased out
+Date: Sun, 20 Oct 2024 02:44:53 +0000
+Message-ID: <349783.c2424457261@nixpkgs.nixlore.dev>
+In-Reply-To: <349783@nixpkgs.nixlore.dev>
+References: <349783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349901/commits/bd5149334f8208b463f4070a94fbd60fe9c865cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349783#issuecomment-2424457261
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/altair-graphql-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pr might also be reverted by node2nix like what happened in https://github.com/NixOS/nixpkgs/pull/319134#discussion_r1807576553
 
-diff --git a/pkgs/development/tools/altair-graphql-client/default.nix b/pkgs/development/tools/altair-graphql-client/default.nix
-index c6f5739a35ab..ae2a7d30b9db 100644
---- a/pkgs/development/tools/altair-graphql-client/default.nix
-+++ b/pkgs/development/tools/altair-graphql-client/default.nix
-@@ -2,11 +2,11 @@
- 
- let
-   pname = "altair";
--  version = "7.3.6";
-+  version = "8.0.0";
- 
-   src = fetchurl {
-     url = "https://github.com/imolorhe/altair/releases/download/v${version}/altair_${version}_x86_64_linux.AppImage";
--    sha256 = "sha256-jXFEpcmv8bkm7Yyo2GUwoakMlAwArCoZ1jIDeyF87Ms=";
-+    sha256 = "sha256-q3AkqhE0hD6+cCv5UeZ4uyUi6Adrmxv4jMGYN7Keias=";
-   };
- 
-   appimageContents = appimageTools.extract { inherit pname version src; };
+https://github.com/orgs/nix-community/discussions/1523

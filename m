@@ -1,33 +1,19 @@
-From: "74k1" <74k1@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: nixos/anonaddy
-Date: Sun, 20 Oct 2024 20:01:27 +0000
-Message-ID: <350089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: 0.19 -> 0.22
+Date: Sun, 20 Oct 2024 20:05:51 +0000
+Message-ID: <350069.c2425198366@nixpkgs.nixlore.dev>
+In-Reply-To: <350069@nixpkgs.nixlore.dev>
+References: <350069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350089
-X-GitHub-Login: 74k1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#issuecomment-2425198366
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> Unfortunately, there's a build issue that literally just popped up even there were no changes upstream: [WiVRn/WiVRn#154](https://github.com/WiVRn/WiVRn/issues/154)
+> 
+> I am currently using v0.20 on my desktop and it works fine, so I believe some package change in nixpkgs results in this error.
 
-Anonymous email forwarding service.
-
-**Metadata**
-
-* homepage URL: https://addy.io/
-* source URL: https://github.com/anonaddy/anonaddy
-* selfhost guide URL: https://addy.io/self-hosting/
-* license: AGPL-3.0
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/350089
+Looks like it is related to: https://github.com/WiVRn/WiVRn/commit/be95ec84b56794ca8d97bb8b21dec6443ba57bc4

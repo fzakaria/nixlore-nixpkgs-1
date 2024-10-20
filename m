@@ -1,46 +1,78 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/ssh: disable `authorizedKeysInHomedir` by default (v2)
-Date: Sun, 20 Oct 2024 21:17:40 +0000
-Message-ID: <350097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/sshd: Disable `authorizedKeysInHomedir` if `stateVersion` >= 24.11
+Date: Sun, 20 Oct 2024 21:17:41 +0000
+Message-ID: <350097.patch.9cc0419c97f6@nixpkgs.nixlore.dev>
+In-Reply-To: <350097@nixpkgs.nixlore.dev>
+References: <350097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350097/commits/9cc0419c97f6ccdf17b42e56d4aa8ffc3406da3c
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed version of #309025, which was rolled back due to a bug (not caught by ofborg somehow?)
-
-See that PR for prior discussion.
-
-
-## Description of changes
-
-- [x] Default `services.openssh.authorizedKeysInHomedir` to `false` **on `stateVersion` 24.11 and later**
-  By request of maintainer, and would prevent future issues similar to #31611
-- [x] Warn when only pubkey authentication is configured, keys are only taken from declarative configuration, and no user has an SSH key configured.
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-- Tested, as applicable:
-  - [x] `nixosTests.openssh`
-  - [x] Manually tested the warning
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [x] (Module updates) Added a release notes entry if the change is significant
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Valentin Gagarin <valentin@gagarin.work>
 ---
+ nixos/doc/manual/release-notes/rl-2505.section.md |  3 +++
+ nixos/modules/services/networking/ssh/sshd.nix    |  3 ++-
+ nixos/tests/openssh.nix                           | 11 +++++++++--
+ 3 files changed, 14 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350097
-base-commit: 8bddb61b6582caef70a8bf6c252e6fa5364861f1
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 39849d5d64c2..a955a52a7e01 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -34,6 +34,9 @@
+ - `strawberry` has been updated to 1.2, which drops support for the VLC backend and Qt 5. The `strawberry-qt5` package
+   and `withGstreamer`/`withVlc` override options have been removed due to this.
+ 
++- The `sshd` module now doesn't include `%h/.ssh/authorized_keys` as `AuthorizedKeysFile` unless
++  `services.openssh.authorizedKeysInHomedir` is set to `true` (the default is `false` for `stateVersion` 24.11 onwards).
++
+ - `timescaledb` requires manual upgrade steps.
+     After you run ALTER EXTENSION, you must run [this SQL script](https://github.com/timescale/timescaledb-extras/blob/master/utils/2.15.X-fix_hypertable_foreign_keys.sql). For more details, see the following pull requests [#6797](https://github.com/timescale/timescaledb/pull/6797).
+     PostgreSQL 13 is no longer supported in TimescaleDB v2.16.
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index 26ca39f73d39..dbfbb2873155 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -302,7 +302,8 @@ in
+ 
+       authorizedKeysInHomedir = lib.mkOption {
+         type = lib.types.bool;
+-        default = true;
++        default = lib.versionOlder config.system.stateVersion "25.05";
++        defaultText = lib.literalMD "`false` unless [](#opt-system.stateVersion) is (strictly) less than 25.05";
+         description = ''
+           Enables the use of the `~/.ssh/authorized_keys` file.
+ 
+diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
+index d420c482ca7f..b4aacd60c81b 100644
+--- a/nixos/tests/openssh.nix
++++ b/nixos/tests/openssh.nix
+@@ -14,7 +14,10 @@ in {
+       { ... }:
+ 
+       {
+-        services.openssh.enable = true;
++        services.openssh = {
++          enable = true;
++          authorizedKeysInHomedir = true;
++        };
+         security.pam.services.sshd.limits =
+           [ { domain = "*"; item = "memlock"; type = "-"; value = 1024; } ];
+         users.users.root.openssh.authorizedKeys.keys = [
+@@ -39,7 +42,11 @@ in {
+       { ... }:
+ 
+       {
+-        services.openssh = { enable = true; startWhenNeeded = true; };
++        services.openssh = {
++          enable = true;
++          startWhenNeeded = true;
++          authorizedKeysInHomedir = true;
++        };
+         security.pam.services.sshd.limits =
+           [ { domain = "*"; item = "memlock"; type = "-"; value = 1024; } ];
+         users.users.root.openssh.authorizedKeys.keys = [

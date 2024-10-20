@@ -1,64 +1,59 @@
 From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <galkowskikasper@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] cl-liballegro-nuklear: remove override - use version from quicklisp
-Date: Sun, 20 Oct 2024 01:20:13 +0000
-Message-ID: <349892.patch.c13db8a892e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] magicl: remove old patch - issue is fixed in quicklisp version
+Date: Sun, 20 Oct 2024 01:20:14 +0000
+Message-ID: <349892.patch.2ba75d9b9495@nixpkgs.nixlore.dev>
 In-Reply-To: <349892@nixpkgs.nixlore.dev>
 References: <349892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349892/commits/c13db8a892e4731079d9707ea447e25a24fe14c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349892/commits/2ba75d9b949552dfe8982691344ad5ea80241b31
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream added the mising cl-liballegro dependency
 ---
- pkgs/development/lisp-modules/packages.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ pkgs/development/lisp-modules/packages.nix    |  1 -
+ .../magicl-dont-build-fortran-twice.patch     | 21 -------------------
+ 2 files changed, 22 deletions(-)
+ delete mode 100644 pkgs/development/lisp-modules/patches/magicl-dont-build-fortran-twice.patch
 
 diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index 84fe35dd149b..b9014abe9f04 100644
+index b9014abe9f04..7520de0be406 100644
 --- a/pkgs/development/lisp-modules/packages.nix
 +++ b/pkgs/development/lisp-modules/packages.nix
-@@ -9,6 +9,7 @@ let
-     setAttr
-     hasAttr
-     optionals
-+    isDerivation
-     hasSuffix
-     splitString
-     remove
-@@ -23,7 +24,8 @@ let
-   # E.g. cl-unicode creating .txt files during compilation
-   build-with-compile-into-pwd = args:
-     let
--      build = (build-asdf-system (args // { version = args.version + "-build"; }))
-+      args' = if isDerivation args then args.drvAttrs else args;
-+      build = (build-asdf-system (args' // { version = args'.version + "-build"; }))
-         .overrideAttrs(o: {
-           buildPhase = with builtins; ''
-             mkdir __fasls
-@@ -37,7 +39,7 @@ let
-             cp -r * $out
-           '';
-         });
--    in build-asdf-system (args // {
-+    in build-asdf-system (args' // {
-       # Patches are already applied in `build`
-       patches = [];
-       src = build;
-@@ -71,12 +73,7 @@ let
-     ];
+@@ -235,7 +235,6 @@ let
+     inherit (super.magicl) pname version src lispLibs;
+     nativeBuildInputs = [ pkgs.gfortran ];
+     nativeLibs = [ pkgs.openblas ];
+-    patches = [ ./patches/magicl-dont-build-fortran-twice.patch ];
    };
  
--  cl-liballegro-nuklear = build-with-compile-into-pwd {
--    inherit (super.cl-liballegro-nuklear) pname version src;
--    nativeBuildInputs = [ pkgs.allegro5 ];
--    nativeLibs = [ pkgs.allegro5 ];
--    lispLibs = super.cl-liballegro-nuklear.lispLibs ++ [ self.cl-liballegro ];
--  };
-+  cl-liballegro-nuklear = build-with-compile-into-pwd super.cl-liballegro-nuklear;
- 
-   lessp = build-asdf-system {
-     pname = "lessp";
+   cl-glib = build-asdf-system {
+diff --git a/pkgs/development/lisp-modules/patches/magicl-dont-build-fortran-twice.patch b/pkgs/development/lisp-modules/patches/magicl-dont-build-fortran-twice.patch
+deleted file mode 100644
+index f63b6949b1fd..000000000000
+--- a/pkgs/development/lisp-modules/patches/magicl-dont-build-fortran-twice.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+---- a/magicl.asd
+-+++ b/magicl.asd
+-@@ -143,6 +143,7 @@
+-            (shared-object (make-pathname :type #+darwin "dylib" #-darwin "so"
+-                                          :name "libexpokit"
+-                                          :defaults fortran-file)))
+-+      (unless (probe-file (nn shared-object))
+-       (uiop:run-program
+-        (list "gfortran" "-fPIC" "-std=legacy"
+-              "-c"
+-@@ -155,7 +156,7 @@
+-              (nn object-file)
+-              #+darwin "-lblas"
+-              #+darwin "-llapack"))
+--      (delete-file object-file))))
+-+      (delete-file object-file)))))
+- 
+- 
+- (asdf:defsystem #:magicl/ext-expokit
+-
+-Diff finished.  Mon Oct 10 22:03:54 2022

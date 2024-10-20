@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stp: 2.3.3 -> 2.3.4; fix tests; fix aarch64 compatibility; fix Python bindings; fix Darwin compatibility
-Date: Sun, 20 Oct 2024 08:46:45 +0000
-Message-ID: <348447.c2424739344@nixpkgs.nixlore.dev>
-In-Reply-To: <348447@nixpkgs.nixlore.dev>
-References: <348447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcm: 1.0.5 -> 1.1.2
+Date: Sun, 20 Oct 2024 09:22:25 +0000
+Message-ID: <348485.merged.1729416145@nixpkgs.nixlore.dev>
+In-Reply-To: <348485@nixpkgs.nixlore.dev>
+References: <348485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348447#issuecomment-2424739344
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348485
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like Darwin [timed out](https://github.com/NixOS/nixpkgs/pull/348447/checks?check_run_id=31780936089) but it did [here too](https://github.com/NixOS/nixpkgs/pull/349902/checks?check_run_id=31783151467)
+Merged into master as 0f1009f38d48c3c14208a41984d6f561a9ea041f.

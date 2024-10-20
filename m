@@ -1,19 +1,15 @@
-From: "derekcollison" <derekcollison@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.10.21 -> 2.10.22
-Date: Sun, 20 Oct 2024 18:03:14 +0000
-Message-ID: <349945.r2380647389@nixpkgs.nixlore.dev>
-In-Reply-To: <349945@nixpkgs.nixlore.dev>
-References: <349945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] substituteAll: disallow invalid arguments, fix plasma-workspace
+Date: Sun, 20 Oct 2024 18:05:09 +0000
+Message-ID: <350039.merged.1729447509@nixpkgs.nixlore.dev>
+In-Reply-To: <350039@nixpkgs.nixlore.dev>
+References: <350039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349945#pullrequestreview-2380647389
-X-GitHub-Login: derekcollison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350039
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: derekcollison <derekcollison@users.noreply.github.com>
+Merged into master as 2a95839037749bf59b4457699190eeffa491b2fb.

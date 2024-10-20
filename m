@@ -1,15 +1,35 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.triton-bin: 2.1.0 -> 3.1.0
-Date: Sun, 20 Oct 2024 02:20:47 +0000
-Message-ID: <329674.merged.1729390847@nixpkgs.nixlore.dev>
-In-Reply-To: <329674@nixpkgs.nixlore.dev>
-References: <329674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zed-editor: fix darwin
+Date: Sun, 20 Oct 2024 07:47:54 +0000
+Message-ID: <329653.c2424704462@nixpkgs.nixlore.dev>
+In-Reply-To: <329653@nixpkgs.nixlore.dev>
+References: <329653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329674
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329653#issuecomment-2424704462
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 188857732adf2545a3171d74fbe65dd477339e6a.
+> ## `nixpkgs-review` result
+> 
+> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> 
+> Command: `nixpkgs-review pr 329653`
+> ### `x86_64-linux`
+> ✅ 1 package built:
+> 
+> 
+> ### `aarch64-linux`
+> ✅ 1 package built:
+> 
+> 
+> ### `x86_64-darwin`
+> ❌ 1 package failed to build:
+> 
+> 
+> ### `aarch64-darwin`
+> ❌ 1 package failed to build:
+
+Could you provide any logs for the failing builds? As it builds fine on aarch64-darwin here. I'll try x86_64-darwin in a moment.

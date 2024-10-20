@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gramma: remove mkYarnPackage usage
-Date: Sun, 20 Oct 2024 16:59:28 +0000
-Message-ID: <342145.merged.1729443568@nixpkgs.nixlore.dev>
-In-Reply-To: <342145@nixpkgs.nixlore.dev>
-References: <342145@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant secretsFile changes wrt special characters
+Date: Sun, 20 Oct 2024 17:22:38 +0000
+Message-ID: <342140.c2425137493@nixpkgs.nixlore.dev>
+In-Reply-To: <342140@nixpkgs.nixlore.dev>
+References: <342140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342145
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342140#issuecomment-2425137493
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfae445b3a5ff0443be4bb39adef915c76a6c2de.
+@rnhmjoj the description of secretsFile is adequate, it's just that it didn't work for me back then because the patch hadn't gotten into nixos-unstable yet.

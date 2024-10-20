@@ -1,19 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dlib: use pytestCheckHook
-Date: Sun, 20 Oct 2024 23:29:00 +0000
-Message-ID: <348185.r2380700676@nixpkgs.nixlore.dev>
-In-Reply-To: <348185@nixpkgs.nixlore.dev>
-References: <348185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencpn: 5.8.4 -> 5.10.2
+Date: Sun, 20 Oct 2024 23:48:02 +0000
+Message-ID: <348148.merged.1729468082@nixpkgs.nixlore.dev>
+In-Reply-To: <348148@nixpkgs.nixlore.dev>
+References: <348148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348185#pullrequestreview-2380700676
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348148
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Lgtm, thank you!
-
-Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
+Merged into master as 94e1a2c6348cf52e4dd97d10b21d5b6550c4ac6f.

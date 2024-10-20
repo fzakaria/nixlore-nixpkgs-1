@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencpn: 5.8.4 -> 5.10.2
-Date: Sun, 20 Oct 2024 23:48:02 +0000
-Message-ID: <348148.merged.1729468082@nixpkgs.nixlore.dev>
-In-Reply-To: <348148@nixpkgs.nixlore.dev>
-References: <348148@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_xlockmore:_5.78_=E2=86=92_5.80?=
+Date: Sun, 20 Oct 2024 23:49:01 +0000
+Message-ID: <348248.merged.1729468141@nixpkgs.nixlore.dev>
+In-Reply-To: <348248@nixpkgs.nixlore.dev>
+References: <348248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348248
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94e1a2c6348cf52e4dd97d10b21d5b6550c4ac6f.
+Merged into master as 13bb3040aebb54bb116f2450eba78afa6ecaaffb.

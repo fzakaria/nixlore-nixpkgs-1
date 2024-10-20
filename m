@@ -1,15 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bear: 3.1.3 -> 3.1.5
-Date: Sun, 20 Oct 2024 16:22:35 +0000
-Message-ID: <349267.merged.1729441355@nixpkgs.nixlore.dev>
-In-Reply-To: <349267@nixpkgs.nixlore.dev>
-References: <349267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.torchbench: 0.0.31
+Date: Sun, 20 Oct 2024 17:27:48 +0000
+Message-ID: <349472.rc1807898287@nixpkgs.nixlore.dev>
+In-Reply-To: <349472.rc1807386373@nixpkgs.nixlore.dev>
+References: <349472@nixpkgs.nixlore.dev> <349472.rc1807386373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349267
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349472#discussion_r1807898287
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca833390c2e3108ac2ec298fd2de5d8dc1720a1b.
+> diff --git a/pkgs/development/python-modules/sotabenchapi/default.nix b/pkgs/development/python-modules/sotabenchapi/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-thbVH4aLmEgi8K17PkmbUg4nHqGj+dEiXPDILjvQMzk=";
+> +  };
+> +
+> +  postPatch = ''
+> +    touch requirements.txt
+> +  '';
+
+Maybe add a comment too. The reason for this patch is not obvious when you look at it.

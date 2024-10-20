@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: z3-4.8.5
-Date: Sun, 20 Oct 2024 01:17:05 +0000
-Message-ID: <326120.c2424374109@nixpkgs.nixlore.dev>
-In-Reply-To: <326120@nixpkgs.nixlore.dev>
-References: <326120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dut: init at 0-unstable-2024-07-31
+Date: Sun, 20 Oct 2024 11:26:38 +0000
+Message-ID: <326282.c2424863755@nixpkgs.nixlore.dev>
+In-Reply-To: <326282@nixpkgs.nixlore.dev>
+References: <326282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326120#issuecomment-2424374109
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326282#issuecomment-2424863755
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump for #327052 which will fix this and other problems.
+> `mkDerivation` does not set a default `meta.platforms` like most other builders.
+
+Ohh, that's really useful information, thank you. Added `meta.platforms` now.

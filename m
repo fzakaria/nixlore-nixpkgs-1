@@ -1,87 +1,35 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.fabric: modernize
-Date: Sun, 20 Oct 2024 17:07:21 +0000
-Message-ID: <350059.patch.9d8c0d2ea44d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.fabric: drop support for Python < 3.4
+Date: Sun, 20 Oct 2024 17:07:22 +0000
+Message-ID: <350059.patch.05a1fc032a38@nixpkgs.nixlore.dev>
 In-Reply-To: <350059@nixpkgs.nixlore.dev>
 References: <350059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350059/commits/9d8c0d2ea44d3346bb87e69312e833151e6f1111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350059/commits/05a1fc032a389bb72fa40d5a8ca7d6e270d6a609
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fabric/default.nix         | 30 ++++++++++++-------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/fabric/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/fabric/default.nix b/pkgs/development/python-modules/fabric/default.nix
-index 5a7530c12c7c..981fa196d0f5 100644
+index 981fa196d0f5..9ecbffaea457 100644
 --- a/pkgs/development/python-modules/fabric/default.nix
 +++ b/pkgs/development/python-modules/fabric/default.nix
-@@ -8,14 +8,16 @@
-   mock,
-   paramiko,
-   pynacl,
--  pytestCheckHook,
-+  pypaInstallHook,
-   pytest-relaxed,
-+  pytestCheckHook,
-+  setuptoolsBuildHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "fabric";
-   version = "3.2.2";
--  format = "setuptools";
-+  pyproject = false;
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -28,18 +30,23 @@ buildPythonPackage rec {
-         --replace ', "pathlib2"' ' '
-   '';
- 
--  propagatedBuildInputs = [
--    invoke
--    paramiko
-+  nativeBuildInputs = [
-+    pypaInstallHook
-+    setuptoolsBuildHook
-+  ];
-+
-+  dependencies = [
-     cryptography
-     decorator
-+    invoke
-+    paramiko
-     pynacl
-   ];
- 
-   nativeCheckInputs = [
--    pytestCheckHook
--    pytest-relaxed
-     mock
-+    pytest-relaxed
-+    pytestCheckHook
-   ];
- 
-   # ==================================== ERRORS ====================================
-@@ -50,11 +57,12 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "fabric" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Pythonic remote execution";
--    mainProgram = "fab";
--    homepage = "https://www.fabfile.org/";
--    license = licenses.bsd2;
-+    homepage = "http://fabfile.org/";
-+    changelog = "https://www.fabfile.org/changelog.html";
-+    license = lib.licenses.bsd2;
-     maintainers = [ ];
-+    mainProgram = "fab";
+@@ -24,12 +24,6 @@ buildPythonPackage rec {
+     hash = "sha256-h4PKQuOwB28IsmkBqsa52bHxnEEAdOesz6uQLBhP9KM=";
    };
- }
+ 
+-  # only relevant to python < 3.4
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-        --replace ', "pathlib2"' ' '
+-  '';
+-
+   nativeBuildInputs = [
+     pypaInstallHook
+     setuptoolsBuildHook

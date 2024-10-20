@@ -1,21 +1,15 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpclient refers to /usr/bin/gpservice
-Date: Sun, 20 Oct 2024 23:49:29 +0000
-Message-ID: <350111.c2425297411@nixpkgs.nixlore.dev>
-In-Reply-To: <350111@nixpkgs.nixlore.dev>
-References: <350111@nixpkgs.nixlore.dev>
+Subject: Re: [installer] "The installer adds a LaunchDaemon to mount your Nix volume: org.nixos.darwin-store Can I remove it? [y/n]" seems contradictory
+Date: Sun, 20 Oct 2024 23:56:34 +0000
+Message-ID: <350107.c2425300835@nixpkgs.nixlore.dev>
+In-Reply-To: <350107@nixpkgs.nixlore.dev>
+References: <350107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350111#issuecomment-2425297411
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350107#issuecomment-2425300835
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Never mind, I finally found in the release notes:
-
-> Legacy package globalprotect-openconnect 1.x and related module globalprotect-vpn were dropped. Two new packages gpauth and gpclient from the 2.x version of the GlobalProtect-openconnect project are added in its place. The GUI components related to the project are non-free and not packaged.
-
-I guess that might be why `services.globalprotect` was dropped. Is there any information here what happened? Did they recently change there license or something?
-
-I found the magical incarnation of the gpclient command line that appears to work.
+This is a nix issue. Could someone with the appropriate permissions transfer this to https://github.com/NixOS/nix and re-open?

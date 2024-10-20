@@ -1,51 +1,75 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.wandb: 0.16.0 -> 0.18.5
-Date: Sun, 20 Oct 2024 21:18:51 +0000
-Message-ID: <350098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.docker-pycreds: fix and clean
+Date: Sun, 20 Oct 2024 21:18:52 +0000
+Message-ID: <350098.patch.b75088e1c4a2@nixpkgs.nixlore.dev>
+In-Reply-To: <350098@nixpkgs.nixlore.dev>
+References: <350098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350098/commits/b75088e1c4a2a9c44b299e0925407d8b2f860779
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changelog: https://github.com/wandb/wandb/raw/v0.18.5/CHANGELOG.md
-
-cc @samuela
-
-fixes https://github.com/NixOS/nixpkgs/issues/349691
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/docker-pycreds/default.nix | 33 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350098
-base-commit: 402a8368f7a19b72fccfc45ec8d4cc5cbbcd0e38
+diff --git a/pkgs/development/python-modules/docker-pycreds/default.nix b/pkgs/development/python-modules/docker-pycreds/default.nix
+index 16b8a420f4a7..ef6c2a1fb58f 100644
+--- a/pkgs/development/python-modules/docker-pycreds/default.nix
++++ b/pkgs/development/python-modules/docker-pycreds/default.nix
+@@ -1,28 +1,43 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
++  setuptools,
+   six,
++  pythonAtLeast,
++  distutils,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "docker-pycreds";
+   version = "0.4.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "6ce3270bcaf404cc4c3e27e4b6c70d3521deae82fb508767870fdbf772d584d4";
++  src = fetchFromGitHub {
++    owner = "shin-";
++    repo = "dockerpy-creds";
++    rev = "refs/tags/${version}";
++    hash = "sha256-yYsMsRW6Bb8vmwT0mPjs0pRqBbznGtHnGb3JNHjLjys=";
+   };
+ 
++  build-system = [
++    setuptools
++  ];
++
++  dependencies =
++    [ six ]
++    ++ lib.optionals (pythonAtLeast "3.12") [
++      distutils
++    ];
++
++  pythonImportsCheck = [ "dockerpycreds" ];
++
+   # require docker-credential-helpers binaries
+   doCheck = false;
+ 
+-  propagatedBuildInputs = [ six ];
+-
+-  meta = with lib; {
++  meta = {
+     description = "Python bindings for the docker credentials store API";
+     homepage = "https://github.com/shin-/dockerpy-creds";
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+   };
+ }

@@ -1,63 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.insightface: clean up dependencies
-Date: Sun, 20 Oct 2024 08:30:03 +0000
-Message-ID: <349922.c2424733661@nixpkgs.nixlore.dev>
-In-Reply-To: <349922@nixpkgs.nixlore.dev>
-References: <349922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsinfo: init at 0.1.41
+Date: Sun, 20 Oct 2024 08:31:04 +0000
+Message-ID: <349951.rc1807728909@nixpkgs.nixlore.dev>
+In-Reply-To: <349951.patch.a7ad1c182b04@nixpkgs.nixlore.dev>
+References: <349951@nixpkgs.nixlore.dev> <349951.patch.a7ad1c182b04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349922#issuecomment-2424733661
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349951#discussion_r1807728909
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/tl/tlsinfo/package.nix b/pkgs/by-name/tl/tlsinfo/package.nix
+> @@ -0,0 +1,32 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +buildGoModule rec {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Nitpicking... 
 
-Command: `nixpkgs-review pr 349922`
+```suggestion
+}:
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- immich-machine-learning
-- immich-machine-learning.dist
-- python311Packages.insightface
-- python311Packages.insightface.dist
-- python312Packages.insightface
-- python312Packages.insightface.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- immich-machine-learning
-- immich-machine-learning.dist
-- python311Packages.insightface
-- python311Packages.insightface.dist
-- python312Packages.insightface
-- python312Packages.insightface.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.insightface
-- python311Packages.insightface.dist
-- python312Packages.insightface
-- python312Packages.insightface.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.insightface
-- python311Packages.insightface.dist
-- python312Packages.insightface
-- python312Packages.insightface.dist
+buildGoModule rec {
+```

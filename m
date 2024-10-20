@@ -1,40 +1,58 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python312Packages.hvplot: 0.10.0 -> 0.11.1
-Date: Sun, 20 Oct 2024 21:11:09 +0000
-Message-ID: <350096.patch.e0490b14aebb@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python312Packages.holoview: order inputs; no with lib; in meta
+Date: Sun, 20 Oct 2024 21:11:10 +0000
+Message-ID: <350096.patch.1cd19c7ac467@nixpkgs.nixlore.dev>
 In-Reply-To: <350096@nixpkgs.nixlore.dev>
 References: <350096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350096/commits/e0490b14aebb8cbd64dca91d291551269241f675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350096/commits/1cd19c7ac46711ba34c33a9417b8d536c093c792
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/holoviz/hvplot/releases/tag/v0.11.1
 ---
- pkgs/development/python-modules/hvplot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/holoviews/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hvplot/default.nix b/pkgs/development/python-modules/hvplot/default.nix
-index 7884f61cbcb6..e266c2d8f098 100644
---- a/pkgs/development/python-modules/hvplot/default.nix
-+++ b/pkgs/development/python-modules/hvplot/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/holoviews/default.nix b/pkgs/development/python-modules/holoviews/default.nix
+index eb17dd053400..51f7dbeedabd 100644
+--- a/pkgs/development/python-modules/holoviews/default.nix
++++ b/pkgs/development/python-modules/holoviews/default.nix
+@@ -1,15 +1,19 @@
+ {
+   lib,
+   buildPythonPackage,
+-  colorcet,
+   fetchPypi,
++  pythonOlder,
++
++  # build-system
+   hatch-vcs,
+   hatchling,
++
++  # dependencies
++  colorcet,
+   numpy,
+   pandas,
+   panel,
+   param,
+-  pythonOlder,
+   pyviz-comms,
+ }:
  
- buildPythonPackage rec {
-   pname = "hvplot";
--  version = "0.10.0";
-+  version = "0.11.1";
-   pyproject = true;
+@@ -44,11 +48,11 @@ buildPythonPackage rec {
  
-   disabled = pythonOlder "3.9";
+   pythonImportsCheck = [ "holoviews" ];
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-6HSGqVv+FRq1LvFjpek9nL0EOZLPC3Vcyt0r82/t03Y=";
-+    hash = "sha256-mJ7QOJGJrcR+3NJgHS6rGL82bnSwf14oc+AhMjxKFLs=";
+-  meta = with lib; {
++  meta = {
+     description = "Python data analysis and visualization seamless and simple";
+     mainProgram = "holoviews";
+     homepage = "https://www.holoviews.org/";
+-    license = licenses.bsd3;
++    license = lib.licenses.bsd3;
+     maintainers = [ ];
    };
- 
-   build-system = [ setuptools-scm ];
+ }

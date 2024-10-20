@@ -1,41 +1,21 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "switch-to-gitlab" <switch-to-gitlab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/niri: init module
-Date: Sun, 20 Oct 2024 00:23:33 +0000
-Message-ID: <348193.rc1807529284@nixpkgs.nixlore.dev>
-In-Reply-To: <348193.rc1807489223@nixpkgs.nixlore.dev>
-References: <348193@nixpkgs.nixlore.dev> <348193.rc1807489223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] @rescript/language-server: init at 1.58.0
+Date: Sun, 20 Oct 2024 02:35:53 +0000
+Message-ID: <348121.c2424448890@nixpkgs.nixlore.dev>
+In-Reply-To: <348121@nixpkgs.nixlore.dev>
+References: <348121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348193#discussion_r1807529284
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348121#issuecomment-2424448890
+X-GitHub-Login: switch-to-gitlab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/niri.nix b/nixos/modules/programs/wayland/niri.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +        };
-> +      }
-> +
-> +      (lib.mkIf cfg.polkitAgent.enable {
-> +        systemd = {
-> +          packages = [ pkgs.libsForQt5.polkit-kde-agent ];
-> +          user.services.plasma-polkit-agent = {
-> +            wantedBy = [ "niri.service" ];
+@Luflosi Hey I could use some guidance. This is my first PR here so I'm a little unfamiliar with the process. 
 
-> Does this work?
+Are your the only approval I need before this gets merged? 
 
-Seems to
+Because this change is thousands of lines of generated code I think this is going to be a big challenge to keep it out of a conflicted state. Should I just keep rebasing until it's ready? Is there a better way? 
 
-> Does this work if KDE plasma is disabled, and the target is missing?
-
-Yes
-
-> Does this work if KDE plasma is enabled, and the target is present but not started when you open a niri session?
-
-It should
-
-> Does this interfere with the polkit agent on a KDE plasma session, if this module is enabled as well? 
-
-No
+Your thoughts appreciated.

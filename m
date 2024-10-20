@@ -1,27 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] less: adopt and rewrite (staging)
-Date: Sun, 20 Oct 2024 22:11:51 +0000
-Message-ID: <347958.rc1807954095@nixpkgs.nixlore.dev>
-In-Reply-To: <347958.rc1797543376@nixpkgs.nixlore.dev>
-References: <347958@nixpkgs.nixlore.dev> <347958.rc1797543376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: 0.10.1 -> 0.11.1
+Date: Sun, 20 Oct 2024 22:13:59 +0000
+Message-ID: <347725.merged.1729462439@nixpkgs.nixlore.dev>
+In-Reply-To: <347725@nixpkgs.nixlore.dev>
+References: <347725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347958#discussion_r1807954095
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347725
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/less/package.nix b/pkgs/by-name/le/less/package.nix
-> @@ -22,21 +27,30 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    configureFlags = [
-> -    # Look for 'sysless' in /etc.
-> -    "--sysconfdir=/etc"
-> -    "--with-regex=pcre2"
-> -  ] ++ lib.optional withSecure "--with-secure";
-> +    "--sysconfdir=/etc" # Look for 'sysless' in /etc
-> +    (lib.withFeatureAs true "regex" "pcre2")
-> +    (lib.withFeature withSecure "secure")
-
-SGTM. I will test this.
+Merged into master as f475eae805c96e954789505bb128945c7613abe4.

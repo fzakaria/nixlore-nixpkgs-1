@@ -1,30 +1,15 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlc: adopt
-Date: Sun, 20 Oct 2024 20:50:45 +0000
-Message-ID: <349728.rc1807940637@nixpkgs.nixlore.dev>
-In-Reply-To: <349728.rc1807472882@nixpkgs.nixlore.dev>
-References: <349728@nixpkgs.nixlore.dev> <349728.rc1807472882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libportal: update to 0.8.1. Add libportal-qt6 variant
+Date: Sun, 20 Oct 2024 22:53:37 +0000
+Message-ID: <349754.merged.1729464817@nixpkgs.nixlore.dev>
+In-Reply-To: <349754@nixpkgs.nixlore.dev>
+References: <349754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349728#discussion_r1807940637
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349754
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sq/sqlc/package.nix b/pkgs/by-name/sq/sqlc/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +      --zsh <($out/bin/sqlc completion zsh)
-> +  '';
-> +
-> +  passthru.tests.version = testers.testVersion {
-> +    package = sqlc;
-> +    command = "sqlc version";
-> +    version = "v${version}";
-> +  };
-
-Actually that preference for `versionCheckHook` might become outdated soon:
-https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1807896827
-
-So keep `testers.testVersion` or both ;)
+Merged into master as d9028e84d29c46d24c973c7b0bb8dd0631e060ac.

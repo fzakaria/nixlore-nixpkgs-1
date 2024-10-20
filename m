@@ -1,17 +1,22 @@
 From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] janus-gateway: fix build, 1.2.3 -> 1.2.4
-Date: Sun, 20 Oct 2024 22:41:56 +0000
-Message-ID: <350103.c2425266822@nixpkgs.nixlore.dev>
-In-Reply-To: <350103@nixpkgs.nixlore.dev>
-References: <350103@nixpkgs.nixlore.dev>
+Date: Sun, 20 Oct 2024 22:43:29 +0000
+Message-ID: <350103.rc1807959823@nixpkgs.nixlore.dev>
+In-Reply-To: <350103.patch.ff111f8105bf@nixpkgs.nixlore.dev>
+References: <350103@nixpkgs.nixlore.dev> <350103.patch.ff111f8105bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350103#issuecomment-2425266822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350103#discussion_r1807959823
 X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really know how to test it sorry - it's depended upon by `ustreamer` (which I use), but I don't use the `janus-gateway` integration.
+> diff --git a/pkgs/servers/janus-gateway/default.nix b/pkgs/servers/janus-gateway/default.nix
+> @@ -44,6 +44,8 @@ stdenv.mkDerivation rec {
+>  
+>    makeFlags = [
+>      "BORINGSSL_LIBS=-L${lib.getLib boringssl}/lib"
+> +    # Linkding with CXX because boringssl static libraries depend on C++ stdlib.
 
-I did manage to get it to start  a web server with your changes using this sample configuration: https://github.com/meetecho/janus-gateway/blob/b092e3d342c997e45dd3918952ea7d638b921e1e/conf/janus.transport.http.jcfg.sample
+Is it worth linking to https://github.com/meetecho/janus-gateway/issues/3456 here? Hopefully it'll be fixed upstream and we can remove this then.

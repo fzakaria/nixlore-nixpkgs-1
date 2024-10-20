@@ -1,16 +1,25 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reference to `elixir` is not substitued in `elixir-ls` launch script
-Date: Sun, 20 Oct 2024 00:57:02 +0000
-Message-ID: <349446.c2424358942@nixpkgs.nixlore.dev>
-In-Reply-To: <349446@nixpkgs.nixlore.dev>
-References: <349446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calamares: improve unfree check box description
+Date: Sun, 20 Oct 2024 01:35:12 +0000
+Message-ID: <349447.rc1807557236@nixpkgs.nixlore.dev>
+In-Reply-To: <349447.rc1805946345@nixpkgs.nixlore.dev>
+References: <349447@nixpkgs.nixlore.dev> <349447.rc1805946345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349446#issuecomment-2424358942
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349447#discussion_r1807557236
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exactly matching on a larger part is indeed the easiest solution in this case.
-Let me know if you need anything else.
+> diff --git a/pkgs/tools/misc/calamares/0004-Adds-unfree-qml-to-packagechooserq.patch b/pkgs/tools/misc/calamares/0004-Adds-unfree-qml-to-packagechooserq.patch
+> @@ -78,7 +78,7 @@ index 000000000..5e36d77d9
+>  +                    width: 600
+>  +                    height: 150
+>  +                    anchors.centerIn: parent
+> -+                    text: qsTr("NixOS is fully open source, but it also provides software packages with unfree licenses. By default unfree packages are not allowed, but you can enable it here. If you check this box, software installed might have additional End User License Agreements (EULAs) attached. If not enabled, some hardware might not work fully when no suitable open source drivers are available.
+> ")
+> ++                    text: qsTr("NixOS is fully open source, but it also provides optional software packages that do not respect user freedom and are not open source. By default such unfree packages are not allowed, but you can enable it here. If you check this box, you agree that unfree software may be installed which might have additional End User License Agreements (EULAs) that you need to agree to. If not enabled, some hardware (particularly Nvidia GPUs and some WiFi chips) might not work or not work optimally.
+> ")
+
+I mean personally I'd rather remove the crazy broadcom exclusive treatment from nixos-generate-config, but even still the graphical installer actively removes the unfree package. So the current wording indicates a state this is not desirable and is also not accurate.

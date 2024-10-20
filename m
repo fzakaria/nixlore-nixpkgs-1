@@ -1,45 +1,98 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.albucore: 0.0.17 -> 0.0.19, python312Packages.albumentations: 1.4.18 -> 1.4.20
-Date: Sun, 20 Oct 2024 17:30:57 +0000
-Message-ID: <350066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.stringzilla: init at 3.10.5
+Date: Sun, 20 Oct 2024 17:30:58 +0000
+Message-ID: <350066.patch.fe638e6c1320@nixpkgs.nixlore.dev>
+In-Reply-To: <350066@nixpkgs.nixlore.dev>
+References: <350066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350066/commits/fe638e6c1320d9b56969a8acba865b4c664e1e4b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/stringzilla/default.nix    | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stringzilla/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350066
-base-commit: dfadd0b94a9d821b59ffcb48718b75078109a27a
+diff --git a/pkgs/development/python-modules/stringzilla/default.nix b/pkgs/development/python-modules/stringzilla/default.nix
+new file mode 100644
+index 000000000000..7fc432e3ea19
+--- /dev/null
++++ b/pkgs/development/python-modules/stringzilla/default.nix
+@@ -0,0 +1,59 @@
++{
++  buildPythonPackage,
++  cargo,
++  fetchFromGitHub,
++  lib,
++  numpy,
++  pytest-repeat,
++  pytestCheckHook,
++  rustPlatform,
++  rustc,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "stringzilla";
++  version = "3.10.5";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "ashvardanian";
++    repo = "stringzilla";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-E7w6s813OGCld/GRTHMbjVAReTGb37HlB687gP9N9FA=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-36LN9AoAWA//pldmQZtKMrck4EoGUW9G2vzdsRw08SA=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  nativeBuildInputs = [
++    cargo
++    rustPlatform.cargoSetupHook
++    rustc
++  ];
++
++  pythonImportsCheck = [ "stringzilla" ];
++
++  nativeCheckInputs = [
++    numpy
++    pytest-repeat
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [ "scripts/test.py" ];
++
++  meta = {
++    changelog = "https://github.com/ashvardanian/StringZilla/releases/tag/${lib.removePrefix "refs/tags/" src.rev}";
++    description = "SIMD-accelerated string search, sort, hashes, fingerprints, & edit distances";
++    homepage = "https://github.com/ashvardanian/stringzilla";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0e4926959ab1..04bb9d80393b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15135,6 +15135,8 @@ self: super: with self; {
+ 
+   stringparser = callPackage ../development/python-modules/stringparser { };
+ 
++  stringzilla = callPackage ../development/python-modules/stringzilla { };
++
+   stripe = callPackage ../development/python-modules/stripe { };
+ 
+   striprtf = callPackage ../development/python-modules/striprtf { };

@@ -1,48 +1,44 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "Julius Michaelis" <gitter@liftm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rdkafka: use finalAttrs pattern
-Date: Sun, 20 Oct 2024 04:02:51 +0000
-Message-ID: <349913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rdkafka: use finalAttrs pattern, ensure downloaded source is from a tag
+Date: Sun, 20 Oct 2024 04:02:52 +0000
+Message-ID: <349913.patch.0660912af86e@nixpkgs.nixlore.dev>
+In-Reply-To: <349913@nixpkgs.nixlore.dev>
+References: <349913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349913/commits/0660912af86ed7142124d82c74a287aa7b4ddb4e
 X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-See also: https://github.com/NixOS/nixpkgs/pull/349725#discussion_r1807244975
-Done test: This does not change rdkafka.drvPath.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/rdkafka/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349913
-base-commit: 88d3f02d308cb29a07942d24539f960721a20fe0
+diff --git a/pkgs/development/libraries/rdkafka/default.nix b/pkgs/development/libraries/rdkafka/default.nix
+index 0f9cf4466261..569752ceaa81 100644
+--- a/pkgs/development/libraries/rdkafka/default.nix
++++ b/pkgs/development/libraries/rdkafka/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv, fetchFromGitHub, zlib, zstd, pkg-config, python3, openssl, which, curl }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "rdkafka";
+   version = "2.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "confluentinc";
+     repo = "librdkafka";
+-    rev = "v${version}";
++    rev = "refs/tags/v${finalAttrs.version}";
+     sha256 = "sha256-2AURPvhpgdIm034KEMm7Tmf8Zx/XER76aT6SiINs6wg=";
+   };
+ 
+@@ -30,4 +30,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ commandodev ];
+   };
+-}
++})

@@ -1,15 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] keepassxc: 2.7.7 -> 2.7.8
-Date: Sun, 20 Oct 2024 18:23:58 +0000
-Message-ID: <350075.merged.1729448638@nixpkgs.nixlore.dev>
-In-Reply-To: <350075@nixpkgs.nixlore.dev>
-References: <350075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] keepassxc: 2.7.8 -> 2.7.9
+Date: Sun, 20 Oct 2024 18:26:15 +0000
+Message-ID: <350076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350075
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350076
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as b3bf838631786994f4368286c5672eb837061aa6.
+Bot-based backport to `release-24.05`, triggered by a label in #321178.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350076
+base-commit: b3bf838631786994f4368286c5672eb837061aa6

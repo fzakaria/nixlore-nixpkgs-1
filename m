@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] substituteAll: disallow invalid arguments, fix plasma-workspace
-Date: Sun, 20 Oct 2024 18:47:21 +0000
-Message-ID: <350039.c2425175544@nixpkgs.nixlore.dev>
-In-Reply-To: <350039@nixpkgs.nixlore.dev>
-References: <350039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copyq: 9.0.0 -> 9.1.0
+Date: Sun, 20 Oct 2024 18:48:13 +0000
+Message-ID: <350044.merged.1729450093@nixpkgs.nixlore.dev>
+In-Reply-To: <350044@nixpkgs.nixlore.dev>
+References: <350044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350039#issuecomment-2425175544
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350044
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/350081
+Merged into master as d71da38897a11af3937c269995a8abdc238f0c66.

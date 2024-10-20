@@ -1,26 +1,15 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mupen64plus: 2.5.9 -> 2.6.0
-Date: Sun, 20 Oct 2024 21:13:27 +0000
-Message-ID: <347487.c2425225892@nixpkgs.nixlore.dev>
+Date: Sun, 20 Oct 2024 21:18:41 +0000
+Message-ID: <347487.c2425228276@nixpkgs.nixlore.dev>
 In-Reply-To: <347487@nixpkgs.nixlore.dev>
 References: <347487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347487#issuecomment-2425225892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347487#issuecomment-2425228276
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 347487`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mupen64plus
+I was able to load up a game. Is this supposed to have no GUI apart from the emulator window itself? I am not too familiar with this package

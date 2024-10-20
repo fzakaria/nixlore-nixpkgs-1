@@ -1,75 +1,76 @@
 From: "PapayaJackal" <145766029+PapayaJackal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python312Packages.iosbackup: init at 0.9.925
-Date: Sun, 20 Oct 2024 18:37:04 +0000
-Message-ID: <350078.patch.8e442098b578@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] mvt: init at 2.5.4
+Date: Sun, 20 Oct 2024 18:37:05 +0000
+Message-ID: <350078.patch.8eb50527fcff@nixpkgs.nixlore.dev>
 In-Reply-To: <350078@nixpkgs.nixlore.dev>
 References: <350078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350078/commits/8e442098b578f94b10b7b82601783656f5b76300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350078/commits/8eb50527fcff13273a53428da2149e53b443dcc3
 X-GitHub-Login: PapayaJackal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/iosbackup/default.nix      | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/iosbackup/default.nix
+ pkgs/by-name/mv/mvt/package.nix | 51 +++++++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/mv/mvt/package.nix
 
-diff --git a/pkgs/development/python-modules/iosbackup/default.nix b/pkgs/development/python-modules/iosbackup/default.nix
+diff --git a/pkgs/by-name/mv/mvt/package.nix b/pkgs/by-name/mv/mvt/package.nix
 new file mode 100644
-index 000000000000..41904c36336c
+index 000000000000..21659483fa3c
 --- /dev/null
-+++ b/pkgs/development/python-modules/iosbackup/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/by-name/mv/mvt/package.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  nskeyedunarchiver,
-+  pycrypto,
++  python3,
++  fetchFromGitHub,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "iosbackup";
-+  version = "0.9.925";
++python3.pkgs.buildPythonApplication rec {
++  pname = "mvt";
 +  pyproject = true;
++  version = "2.5.4";
 +
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "iOSbackup";
-+    hash = "sha256-M1Rakknls/qq3x7ngv5r3823D64N77oazuM2pl+T0co=";
++  src = fetchFromGitHub {
++    owner = "mvt-project";
++    repo = "mvt";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-xDUjyvOsiweRqibTe7V8I/ABeaahCoR/d5w23qixp9A";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = with python3.pkgs; [ setuptools ];
 +
-+  dependencies = [
-+    pycrypto
-+    nskeyedunarchiver
++  dependencies = with python3.pkgs; [
++    adb-shell
++    appdirs
++    click
++    cryptography
++    libusb1
++    iosbackup
++    packaging
++    pyahocorasick
++    pyyaml
++    requests
++    rich
++    simplejson
++    tld
 +  ];
 +
-+  pythonImportsCheck = [ "iOSbackup" ];
++  nativeCheckInputs = with python3.pkgs; [
++    pytestCheckHook
++    pytest-mock
++    stix2
++  ];
 +
 +  meta = {
-+    description = "Reads and extracts files from password-encrypted iOS backups";
-+    homepage = "https://github.com/avibrazil/iOSbackup";
-+    license = lib.licenses.lgpl2Only;
++    description = "Tool to facilitate the consensual forensic analysis of Android and iOS devices";
++    homepage = "https://docs.mvt.re/en/latest/";
++    # https://github.com/mvt-project/mvt/blob/main/LICENSE
++    license = lib.licenses.unfree;
++    changelog = "https://github.com/mvt-project/mvt/releases/tag/v${version}";
 +    maintainers = with lib.maintainers; [ PapayaJackal ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cb586ac247a0..53f9f3a773ed 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6225,6 +6225,8 @@ self: super: with self; {
- 
-   iopath = callPackage ../development/python-modules/iopath { };
- 
-+  iosbackup = callPackage ../development/python-modules/iosbackup { };
-+
-   iotawattpy = callPackage ../development/python-modules/iotawattpy { };
- 
-   iottycloud = callPackage ../development/python-modules/iottycloud { };

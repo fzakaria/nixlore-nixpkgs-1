@@ -1,49 +1,44 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pony-corral: run through nixfmt
-Date: Sun, 20 Oct 2024 02:50:50 +0000
-Message-ID: <349902.patch.356d7a26263f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] {ponyc,pony-corral}: add numinit as maintainer
+Date: Sun, 20 Oct 2024 02:50:51 +0000
+Message-ID: <349902.patch.debd6458f7cc@nixpkgs.nixlore.dev>
 In-Reply-To: <349902@nixpkgs.nixlore.dev>
 References: <349902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349902/commits/356d7a26263f2128787aa7adea8714deeba422b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349902/commits/debd6458f7cc134c01b0fe612250068afb5b44f2
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ponyc/pony-corral.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/ponyc/default.nix     | 1 +
+ pkgs/development/compilers/ponyc/pony-corral.nix | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
+diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+index db3690c7f6d8..dd0d8f8c8e41 100644
+--- a/pkgs/development/compilers/ponyc/default.nix
++++ b/pkgs/development/compilers/ponyc/default.nix
+@@ -146,6 +146,7 @@ stdenv.mkDerivation (rec {
+       kamilchm
+       patternspandemic
+       redvers
++      numinit
+     ];
+     platforms = [
+       "x86_64-linux"
 diff --git a/pkgs/development/compilers/ponyc/pony-corral.nix b/pkgs/development/compilers/ponyc/pony-corral.nix
-index da95d0fdb8bb..3f52fa1d33d4 100644
+index 3f52fa1d33d4..87dca22898f1 100644
 --- a/pkgs/development/compilers/ponyc/pony-corral.nix
 +++ b/pkgs/development/compilers/ponyc/pony-corral.nix
-@@ -1,8 +1,9 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, ponyc
--, nix-update-script
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  ponyc,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -20,7 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ ponyc ];
- 
--  installFlags = [ "prefix=${placeholder "out"}" "install" ];
-+  installFlags = [
-+    "prefix=${placeholder "out"}"
-+    "install"
-+  ];
- 
-   passthru.updateScript = nix-update-script { };
- 
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://www.ponylang.io";
+     changelog = "https://github.com/ponylang/corral/blob/${finalAttrs.version}/CHANGELOG.md";
+     license = licenses.bsd2;
+-    maintainers = with maintainers; [ redvers ];
++    maintainers = with maintainers; [ redvers numinit ];
+     inherit (ponyc.meta) platforms;
+   };
+ })

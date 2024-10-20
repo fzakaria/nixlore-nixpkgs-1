@@ -1,27 +1,23 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] opentrack: 2022.3.0 -> 2023.3.0
-Date: Sun, 20 Oct 2024 09:07:24 +0000
-Message-ID: <349971.rc1807736694@nixpkgs.nixlore.dev>
-In-Reply-To: <349971.patch.77009d21ede7@nixpkgs.nixlore.dev>
-References: <349971@nixpkgs.nixlore.dev> <349971.patch.77009d21ede7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.hunk-nvim: Add missing `nui-nvim` dependency
+Date: Sun, 20 Oct 2024 09:07:33 +0000
+Message-ID: <349817.rc1807736703@nixpkgs.nixlore.dev>
+In-Reply-To: <349817.rc1807476329@nixpkgs.nixlore.dev>
+References: <349817@nixpkgs.nixlore.dev> <349817.rc1807476329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349971#discussion_r1807736694
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349817#discussion_r1807736703
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/opentrack/default.nix b/pkgs/applications/misc/opentrack/default.nix
-> @@ -36,18 +37,26 @@ in
-> [...]
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1112,6 +1112,10 @@ in
+>      };
+>    };
 >  
-> -    nativeBuildInputs = [cmake pkg-config ninja copyDesktopItems];
-> +    patches = [
-> +      # https://github.com/opentrack/opentrack/pull/1754
-> +      ./0001-fix-wine-no-wrapper.patch
-> +    ];
-> +
-> +    nativeBuildInputs = [cmake pkg-config ninja copyDesktopItems wine64];
+> +  hunk-nvim = super.hunk-nvim.overrideAttrs {
+> +    dependencies = with self; [ nui-nvim ];
 
-is it only x86_64 now ?
+Done

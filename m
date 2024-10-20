@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_temurin-bin-21_21.0.3_=E2=86=92_21.0.4?=
-Date: Sat, 19 Oct 2024 16:07:08 +0000
-Message-ID: <344217.closed.1729354028@nixpkgs.nixlore.dev>
-In-Reply-To: <344217@nixpkgs.nixlore.dev>
-References: <344217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pychess: init at 1.0.5
+Date: Sun, 20 Oct 2024 11:12:56 +0000
+Message-ID: <344387.c2424858242@nixpkgs.nixlore.dev>
+In-Reply-To: <344387@nixpkgs.nixlore.dev>
+References: <344387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344217
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344387#issuecomment-2424858242
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4716

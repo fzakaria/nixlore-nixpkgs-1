@@ -1,29 +1,30 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyexploitdb: 0.2.39 -> 0.2.40
-Date: Sun, 20 Oct 2024 08:20:30 +0000
-Message-ID: <349967.c2424729305@nixpkgs.nixlore.dev>
-In-Reply-To: <349967@nixpkgs.nixlore.dev>
-References: <349967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pydot: 2.0.0 -> 3.0.2
+Date: Sun, 20 Oct 2024 08:20:37 +0000
+Message-ID: <349805.rc1807726448@nixpkgs.nixlore.dev>
+In-Reply-To: <349805.patch.e872feae7623@nixpkgs.nixlore.dev>
+References: <349805@nixpkgs.nixlore.dev> <349805.patch.e872feae7623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349967#issuecomment-2424729305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349805#discussion_r1807726448
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/pydot/default.nix b/pkgs/development/python-modules/pydot/default.nix
+> @@ -36,29 +43,14 @@ buildPythonPackage rec {
+> [...]
+> +  pytestFlagsArray = [ "test/test_pydot.py" ];
+>  
+>    pythonImportsCheck = [ "pydot" ];
+>  
+> -  meta = with lib; {
+> +  meta = {
+>      description = "Allows to create both directed and non directed graphs from Python";
+>      homepage = "https://github.com/erocarrera/pydot";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 349967`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.pyexploitdb
-- python311Packages.pyexploitdb.dist
-- python312Packages.pyexploitdb
-- python312Packages.pyexploitdb.dist
+```suggestion
+    homepage = "https://github.com/erocarrera/pydot";
+    changelog = "https://github.com/pydot/pydot/blob/v${version}/ChangeLog";
+```

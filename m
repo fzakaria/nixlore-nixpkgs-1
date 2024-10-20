@@ -1,60 +1,330 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "PassiveLemon" <lemonl3mn@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wivrn: 0.19 -> 0.22
-Date: Sun, 20 Oct 2024 17:46:27 +0000
-Message-ID: <350069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wivrn: 0.19 -> 0.22
+Date: Sun, 20 Oct 2024 17:46:28 +0000
+Message-ID: <350069.patch.87ae7fe2470d@nixpkgs.nixlore.dev>
+In-Reply-To: <350069@nixpkgs.nixlore.dev>
+References: <350069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069/commits/87ae7fe2470d30542142aeebdfd66e10f7900066
 X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-take of https://github.com/NixOS/nixpkgs/pull/349910
-
-@Titaniumtown
-
-## Things done
-
-#### Package:
-Update WiVRn version/hash.
-Add dependencies (and optionals) for WiVRn, Monado, and the Qt dashboard.
-Added a desktop item for the dashboard.
-Added cmake flags.
-Added patch for Monado and change to use upstream patch script.
-
-#### Module:
-Add options for server flags.
-Refactor (it's a little easier to understand now).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../wi/wivrn/force-enable-steamvr_lh.patch    |  13 ++
+ pkgs/by-name/wi/wivrn/package.nix             | 201 +++++++++++++-----
+ 2 files changed, 160 insertions(+), 54 deletions(-)
+ create mode 100644 pkgs/by-name/wi/wivrn/force-enable-steamvr_lh.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350069
-base-commit: 70428ae6fcba4d08d94c64b1a52c20c29c422d3b
+diff --git a/pkgs/by-name/wi/wivrn/force-enable-steamvr_lh.patch b/pkgs/by-name/wi/wivrn/force-enable-steamvr_lh.patch
+new file mode 100644
+index 000000000000..7ea67c738506
+--- /dev/null
++++ b/pkgs/by-name/wi/wivrn/force-enable-steamvr_lh.patch
+@@ -0,0 +1,13 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 6c7956b4c..633fb6f72 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -205,6 +205,7 @@ option(BUILD_TESTING "Enable building of the test suite?" ON)
++ if(EXISTS "$ENV{HOME}/.steam/root")
++        set(XRT_HAVE_STEAM YES)
++ endif()
+++set(XRT_HAVE_STEAM YES)
++ 
++ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
++        set(XRT_HAVE_INTERNAL_HID ON)
++
+diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
+index f795ec72b348..452d14a3082a 100644
+--- a/pkgs/by-name/wi/wivrn/package.nix
++++ b/pkgs/by-name/wi/wivrn/package.nix
+@@ -1,4 +1,5 @@
+ {
++  # Commented packages are not currently in nixpkgs. They don't appear to cause a problem when not present.
+   config,
+   lib,
+   stdenv,
+@@ -7,49 +8,81 @@
+   applyPatches,
+   autoAddDriverRunpath,
+   avahi,
++  bluez,
+   boost,
++  cjson,
+   cli11,
+   cmake,
+   cudaPackages ? { },
+   cudaSupport ? config.cudaSupport,
++  dbus,
++  # depthai
++  doxygen,
+   eigen,
++  elfutils,
+   ffmpeg,
+   freetype,
+   git,
++  glib,
+   glm,
+   glslang,
++  gst_all_1,
+   harfbuzz,
+-  libdrm,
++  hidapi,
++  # leapsdk
++  # leapv2
+   libGL,
+-  libva,
+-  libpulseaudio,
+   libX11,
+   libXrandr,
++  libbsd,
++  libdrm,
++  libdwg,
++  libjpeg,
++  libmd,
++  libnotify,
++  libpulseaudio,
++  librealsense,
++  librsvg,
++  libsurvive,
++  libunwind,
++  libusb1,
++  libuvc,
++  libva,
++  makeDesktopItem,
+   nix-update-script,
+   nlohmann_json,
+   onnxruntime,
++  opencv4,
++  openhmd,
++  openvr,
+   openxr-loader,
++  orc,
++  # percetto
+   pipewire,
+   pkg-config,
+   python3,
++  qt6,
++  SDL2,
+   shaderc,
+   spdlog,
+   systemd,
+   udev,
+   vulkan-headers,
+   vulkan-loader,
+-  vulkan-tools,
++  wayland,
++  wayland-protocols,
++  wayland-scanner,
+   x264,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wivrn";
+-  version = "0.19";
++  version = "0.22";
+ 
+   src = fetchFromGitHub {
+     owner = "wivrn";
+     repo = "wivrn";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-DYV+JUWjjhLZLq+4Hv7jxOyxDqQut/mU1X0ZFMoNkDI=";
++    hash = "sha256-i/CG+zD64cwnu0z1BRkRn7Wm67KszE+wZ5geeAvrvMY=";
+   };
+ 
+   monado = applyPatches {
+@@ -57,18 +90,17 @@ stdenv.mkDerivation (finalAttrs: {
+       domain = "gitlab.freedesktop.org";
+       owner = "monado";
+       repo = "monado";
+-      rev = "bcbe19ddd795f182df42051e5495e9727db36c1c";
+-      hash = "sha256-sh5slHROcuC3Dgenu1+hm8U5lUOW48JUbiluYvc3NiQ=";
++      rev = "aa2b0f9f1d638becd6bb9ca3c357ac2561a36b07";
++      hash = "sha256-yfHtkMvX/gyVG0UgpSB6KjSDdCym6Reb9LRb3OortaI=";
+     };
+ 
+     patches = [
+-      "${finalAttrs.src}/patches/monado/0001-c-multi-disable-dropping-of-old-frames.patch"
+-      "${finalAttrs.src}/patches/monado/0002-ipc-server-Always-listen-to-stdin.patch"
+-      "${finalAttrs.src}/patches/monado/0003-c-multi-Don-t-log-frame-time-diff.patch"
+-      "${finalAttrs.src}/patches/monado/0005-distortion-images.patch"
+-      "${finalAttrs.src}/patches/monado/0008-Use-mipmaps-for-distortion-shader.patch"
+-      "${finalAttrs.src}/patches/monado/0009-convert-to-YCbCr-in-monado.patch"
++      ./force-enable-steamvr_lh.patch
+     ];
++
++    postPatch = ''
++      ${finalAttrs.src}/patches/apply.sh ${finalAttrs.src}/patches/monado/*
++    '';
+   };
+ 
+   strictDeps = true;
+@@ -85,65 +117,126 @@ stdenv.mkDerivation (finalAttrs: {
+     fi
+   '';
+ 
+-  nativeBuildInputs = [
+-    cmake
+-    git
+-    glslang
+-    pkg-config
+-    python3
+-  ] ++ lib.optionals cudaSupport [ autoAddDriverRunpath ];
++  nativeBuildInputs =
++    [
++      cmake
++      doxygen
++      git
++      glib
++      glslang
++      librsvg
++      pkg-config
++      python3
++      qt6.wrapQtAppsHook
++    ]
++    ++ lib.optionals cudaSupport [
++      autoAddDriverRunpath
++    ];
+ 
+-  buildInputs = [
+-    avahi
+-    boost
+-    cli11
+-    eigen
+-    ffmpeg
+-    freetype
+-    glm
+-    harfbuzz
+-    libdrm
+-    libGL
+-    libva
+-    libX11
+-    libXrandr
+-    libpulseaudio
+-    nlohmann_json
+-    onnxruntime
+-    openxr-loader
+-    pipewire
+-    shaderc
+-    spdlog
+-    systemd
+-    udev
+-    vulkan-headers
+-    vulkan-loader
+-    vulkan-tools
+-    x264
+-  ] ++ lib.optionals cudaSupport [ cudaPackages.cudatoolkit ];
++  buildInputs =
++    [
++      avahi
++      boost
++      bluez
++      cjson
++      cli11
++      dbus
++      eigen
++      elfutils
++      ffmpeg
++      freetype
++      glib
++      glm
++      gst_all_1.gst-plugins-base
++      gst_all_1.gstreamer
++      harfbuzz
++      hidapi
++      libbsd
++      libdrm
++      libdwg
++      libGL
++      libjpeg
++      libmd
++      libnotify
++      librealsense
++      libsurvive
++      libunwind
++      libusb1
++      libuvc
++      libva
++      libX11
++      libXrandr
++      libpulseaudio
++      nlohmann_json
++      opencv4
++      openhmd
++      openvr
++      openxr-loader
++      onnxruntime
++      orc
++      pipewire
++      qt6.qtbase
++      qt6.qttools
++      SDL2
++      shaderc
++      spdlog
++      systemd
++      udev
++      vulkan-headers
++      vulkan-loader
++      wayland
++      wayland-protocols
++      wayland-scanner
++      x264
++    ]
++    ++ lib.optionals cudaSupport [
++      cudaPackages.cudatoolkit
++    ];
+ 
+   cmakeFlags = [
++    (lib.cmakeBool "WIVRN_USE_NVENC" cudaSupport)
+     (lib.cmakeBool "WIVRN_USE_VAAPI" true)
++    (lib.cmakeBool "WIVRN_USE_VULKAN" true)
+     (lib.cmakeBool "WIVRN_USE_X264" true)
+-    (lib.cmakeBool "WIVRN_USE_NVENC" cudaSupport)
+-    (lib.cmakeBool "WIVRN_USE_SYSTEMD" true)
+     (lib.cmakeBool "WIVRN_USE_PIPEWIRE" true)
+     (lib.cmakeBool "WIVRN_USE_PULSEAUDIO" true)
++    (lib.cmakeBool "WIVRN_FEATURE_STEAMVR_LIGHTHOUSE" true)
+     (lib.cmakeBool "WIVRN_BUILD_CLIENT" false)
+-    (lib.cmakeBool "WIVRN_OPENXR_INSTALL_ABSOLUTE_RUNTIME_PATH" true)
++    (lib.cmakeBool "WIVRN_BUILD_DASHBOARD" true)
++    (lib.cmakeBool "WIVRN_CHECK_CAPSYSNICE" false)
+     (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
++    (lib.cmakeFeature "WIVRN_OPENXR_MANIFEST_TYPE" "absolute")
++    (lib.cmakeFeature "GIT_DESC" "${finalAttrs.version}")
+     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_MONADO" "${finalAttrs.monado}")
++    (lib.cmakeFeature "CUDA_TOOLKIT_ROOT_DIR" "${cudaPackages.cudatoolkit}")
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "WiVRn Server";
++      desktopName = "WiVRn Server";
++      genericName = "WiVRn Server";
++      comment = "Play your PC VR games on a standalone headset";
++      icon = "io.github.wivrn.wivrn";
++      exec = "wivrn-dashboard";
++      type = "Application";
++      categories = [
++        "Network"
++        "Game"
++      ];
++    })
+   ];
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = with lib; {
+     description = "An OpenXR streaming application to a standalone headset";
+-    homepage = "https://github.com/Meumeu/WiVRn/";
+-    changelog = "https://github.com/Meumeu/WiVRn/releases/";
++    homepage = "https://github.com/WiVRn/WiVRn/";
++    changelog = "https://github.com/WiVRn/WiVRn/releases/";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ passivelemon ];
+     platforms = platforms.linux;
+     mainProgram = "wivrn-server";
++    sourceProvenance = with sourceTypes; [ fromSource ];
+   };
+ })

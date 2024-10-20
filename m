@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mycli: disable checkPhase to fix build
-Date: Sun, 20 Oct 2024 04:06:17 +0000
-Message-ID: <349710.c2424546628@nixpkgs.nixlore.dev>
-In-Reply-To: <349710@nixpkgs.nixlore.dev>
-References: <349710@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: calibre
+Date: Sun, 20 Oct 2024 08:54:04 +0000
+Message-ID: <349755.closed.1729414444@nixpkgs.nixlore.dev>
+In-Reply-To: <349755@nixpkgs.nixlore.dev>
+References: <349755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349710#issuecomment-2424546628
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349755
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reverted in https://github.com/NixOS/nixpkgs/pull/349914 and fixed properly
+Closed.

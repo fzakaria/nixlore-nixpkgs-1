@@ -1,15 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustdesk: 1.3.0 -> 1.3.1
-Date: Sun, 20 Oct 2024 05:32:41 +0000
-Message-ID: <349891.c2424606562@nixpkgs.nixlore.dev>
-In-Reply-To: <349891@nixpkgs.nixlore.dev>
-References: <349891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdkafka: use finalAttrs pattern
+Date: Sun, 20 Oct 2024 05:48:57 +0000
+Message-ID: <349913.rc1807655789@nixpkgs.nixlore.dev>
+In-Reply-To: <349913.patch.0660912af86e@nixpkgs.nixlore.dev>
+References: <349913@nixpkgs.nixlore.dev> <349913.patch.0660912af86e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349891#issuecomment-2424606562
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349913#discussion_r1807655789
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was running into an issue with nixpkg review and `ln -sf` permission error, just changing it to use `cp` to do the overwrite.
+> diff --git a/pkgs/development/libraries/rdkafka/default.nix b/pkgs/development/libraries/rdkafka/default.nix
+> @@ -1,13 +1,13 @@
+> [...]
+>    pname = "rdkafka";
+>    version = "2.5.3";
+>  
+>    src = fetchFromGitHub {
+>      owner = "confluentinc";
+>      repo = "librdkafka";
+> -    rev = "v${version}";
+> +    rev = "v${finalAttrs.version}";
+
+```suggestion
+    rev = "refs/tags/v${finalAttrs.version}";
+```

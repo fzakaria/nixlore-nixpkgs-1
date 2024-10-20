@@ -1,94 +1,45 @@
-From: "aftix" <aftix@aftix.xyz>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nushellPlugins.dbus: init at 0.12.0
-Date: Sun, 20 Oct 2024 00:14:58 +0000
-Message-ID: <349887.patch.4522ebfc6a13@nixpkgs.nixlore.dev>
-In-Reply-To: <349887@nixpkgs.nixlore.dev>
-References: <349887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libvgm: 0-unstable-2024-06-08 -> 0-unstable-2024-10-17, modernise
+Date: Sun, 20 Oct 2024 00:22:04 +0000
+Message-ID: <349888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349887/commits/4522ebfc6a13e932cbc9a98414cfd563038625fe
-X-GitHub-Login: aftix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349888
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/plugins/dbus.nix    | 52 +++++++++++++++++++++++++
- pkgs/shells/nushell/plugins/default.nix |  3 +-
- 2 files changed, 54 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/shells/nushell/plugins/dbus.nix
+## Things done
 
-diff --git a/pkgs/shells/nushell/plugins/dbus.nix b/pkgs/shells/nushell/plugins/dbus.nix
-new file mode 100644
-index 000000000000..374f008548e7
---- /dev/null
-+++ b/pkgs/shells/nushell/plugins/dbus.nix
-@@ -0,0 +1,52 @@
-+{
-+  stdenv,
-+  runCommand,
-+  lib,
-+  rustPlatform,
-+  pkg-config,
-+  nix-update-script,
-+  fetchFromGitHub,
-+  dbus,
-+  nushell,
-+  nushell_plugin_dbus,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "nu_plugin_dbus";
-+  version = "0.12.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "devyn";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-I6FB2Hu/uyA6lBGRlC6Vwxad7jrl2OtlngpmiyhblKs=";
-+  };
-+
-+  cargoHash = "sha256-WwdeDiFVyk8ixxKS1v3P274E1wp+v70qCk+rNEpoce4=";
-+
-+  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
-+  buildInputs = [ dbus ];
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.check =
-+      let
-+        nu = lib.getExe nushell;
-+        plugin = lib.getExe nushell_plugin_dbus;
-+      in
-+      runCommand "${pname}-test" { } ''
-+        touch $out
-+        ${nu} -n -c "plugin add --plugin-config $out ${plugin}"
-+        ${nu} -n -c "plugin use --plugin-config $out dbus"
-+      '';
-+  };
-+
-+  meta = with lib; {
-+    description = "Nushell plugin for communicating with D-Bus";
-+    mainProgram = "nu_plugin_dbus";
-+    homepage = "https://github.com/devyn/nu_plugin_dbus";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ aftix ];
-+    platforms = with platforms; linux;
-+  };
-+}
-diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
-index 5cfa7c3ed3ff..7aa271e82e3b 100644
---- a/pkgs/shells/nushell/plugins/default.nix
-+++ b/pkgs/shells/nushell/plugins/default.nix
-@@ -1,4 +1,4 @@
--{ lib, newScope, IOKit, CoreFoundation, Foundation, Security }:
-+{ lib, newScope, dbus, IOKit, CoreFoundation, Foundation, Security }:
- 
- lib.makeScope newScope (self: with self; {
-   gstat = callPackage ./gstat.nix { inherit Security; };
-@@ -9,4 +9,5 @@ lib.makeScope newScope (self: with self; {
-   net = callPackage ./net.nix { inherit IOKit CoreFoundation; };
-   units = callPackage ./units.nix { };
-   highlight = callPackage ./highlight.nix { };
-+  dbus = callPackage ./dbus.nix { inherit dbus; nushell_plugin_dbus = self.dbus; };
- })
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/349888
+base-commit: 75d8eea61e93c46fed1919f9ec798b7911378b22

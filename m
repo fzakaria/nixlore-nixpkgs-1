@@ -1,15 +1,19 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quantlib: 1.35 -> 1.36
-Date: Sun, 20 Oct 2024 10:27:49 +0000
-Message-ID: <348337.c2424826546@nixpkgs.nixlore.dev>
-In-Reply-To: <348337@nixpkgs.nixlore.dev>
-References: <348337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vym: migrate to by-name
+Date: Sun, 20 Oct 2024 13:59:59 +0000
+Message-ID: <348278.r2380474022@nixpkgs.nixlore.dev>
+In-Reply-To: <348278@nixpkgs.nixlore.dev>
+References: <348278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348337#issuecomment-2424826546
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348278#pullrequestreview-2380474022
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to work, good to go for me.
+Approved.
+
+LGTM
+
+Reviewed-by: stv0g <stv0g@users.noreply.github.com>

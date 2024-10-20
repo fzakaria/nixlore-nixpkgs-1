@@ -1,25 +1,15 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openvpn3
-Date: Sun, 20 Oct 2024 08:09:44 +0000
-Message-ID: <349012.c2424719649@nixpkgs.nixlore.dev>
-In-Reply-To: <349012@nixpkgs.nixlore.dev>
-References: <349012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencomposite: use vendored OpenXR
+Date: Sun, 20 Oct 2024 10:23:43 +0000
+Message-ID: <348878.merged.1729419823@nixpkgs.nixlore.dev>
+In-Reply-To: <348878@nixpkgs.nixlore.dev>
+References: <348878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349012#issuecomment-2424719649
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348878
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@foolnotion Thanks for this! An overlay would do as well:
-
-```nix
-nixpkgs.overlays = [
-  (final: prev: {
-    openvpn3 = prev.openvpn3.overrideAttrs (old: {
-      patches = (old.patches or []) ++ [
-        ./fix-tests.patch # point to wherever you have this file, or use something like `fetchpatch`
-     });
-  });
-];
+Merged into master as 6e909456a79c23646676b34d1b3f666a46859b32.

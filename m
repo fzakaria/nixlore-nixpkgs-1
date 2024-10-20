@@ -1,15 +1,17 @@
-From: "skeuchel" <skeuchel@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mosh
-Date: Sun, 20 Oct 2024 14:14:02 +0000
-Message-ID: <349449.c2424993752@nixpkgs.nixlore.dev>
-In-Reply-To: <349449@nixpkgs.nixlore.dev>
-References: <349449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clang: skip the `-nostdlibinc` patch on Darwin; ld64: search standard library locations
+Date: Sun, 20 Oct 2024 14:35:23 +0000
+Message-ID: <349555.c2425016835@nixpkgs.nixlore.dev>
+In-Reply-To: <349555@nixpkgs.nixlore.dev>
+References: <349555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349449#issuecomment-2424993752
-X-GitHub-Login: skeuchel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349555#issuecomment-2425016835
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it turns out this is a regression of abseil-cpp 20240722 which was introduced in https://github.com/abseil/abseil-cpp/pull/1710 and fixed by https://github.com/abseil/abseil-cpp/pull/1738 which is not yet in an upstream release of abseil.
+~~The name of the patch seems confusing? It implies is adding a flag, which should be harmless? But then the comment says something else.~~
+
+Oh nevermind adding a flag to the actual command line, not support for a flag

@@ -1,40 +1,30 @@
-From: "skeuchel" <skeuchel@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mosh
-Date: Sun, 20 Oct 2024 13:31:59 +0000
-Message-ID: <349449.c2424962914@nixpkgs.nixlore.dev>
-In-Reply-To: <349449@nixpkgs.nixlore.dev>
-References: <349449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: init
+Date: Sun, 20 Oct 2024 13:46:06 +0000
+Message-ID: <349360.rc1807827556@nixpkgs.nixlore.dev>
+In-Reply-To: <349360.patch.1911b1e39902@nixpkgs.nixlore.dev>
+References: <349360@nixpkgs.nixlore.dev> <349360.patch.1911b1e39902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349449#issuecomment-2424962914
-X-GitHub-Login: skeuchel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#discussion_r1807827556
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A git bisect (with pinning tzdata) shows that indeed [7cdaa0b80c9da64b2acb6cc8e8f73d2f4489aaeb](https://github.com/NixOS/nixpkgs/commit/7cdaa0b80c9da64b2acb6cc8e8f73d2f4489aaeb) is the first bad commit. Digging a bit deeper shows that the protobuf_CFLAGS are a bit messed up on darwin.
+> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+> @@ -0,0 +1,278 @@
+> [...]
+> +
+> +def parse_git_source(source: str) -> GitSourceInfo:
+> +    match = GIT_SOURCE_REGEX.match(source)
+> +    if match is None:
+> +        raise Exception(f"Unable to process git source: {source}.")
+> +    # hack: make the type system accept that the function outputs GitSourceInfo
+> +    source_info: Any = match.groupdict(default=None)
+> +    return source_info
 
-The following
-```
-$ nix develop nixpkgs#mosh
-$ pkg-config --cflags protobuf
-```
-yields CFLAGS with a lot of repetition (which I reduced below) and the offending SHELL arguments
-```
--DPROTOBUF_USE_DLLS
--Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX
--Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX
-...
--Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX
--Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX
-SHELL:-Xarch_x86_64 -maes SHELL:-Xarch_x86_64 -msse4.1 SHELL:-Xarch_arm64 -march=armv8-a+crypto -Wno-unused-command-line-argument
--Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX
-SHELL:-Xarch_x86_64 -maes SHELL:-Xarch_x86_64 -msse4.1 SHELL:-Xarch_arm64 -march=armv8-a+crypto -Wno-unused-command-line-argument
--Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX
--Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX
-...
--Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX
--Wno-float-conversion -Wno-implicit-float-conversion -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -DNOMINMAX
--I/nix/store/6k6nd7v0giy0xg9vqgn7kzfirs1bw275-protobuf-28.2/include
--I/nix/store/rlwy1nw8svzvyfv6lqxxczqrgvzg19w1-abseil-cpp-20240722.0/include
+`typing.cast` allow you to explicitely perform the same hack, in a cleaner way
+```suggestion
+    return cast(GitSourceInfo, match.groupdict(default=None))
 ```

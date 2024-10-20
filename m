@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.smart-copy-paste-2: init at 0-unstable-2023-11-25
-Date: Sun, 20 Oct 2024 10:49:30 +0000
-Message-ID: <311388.r2380366446@nixpkgs.nixlore.dev>
-In-Reply-To: <311388@nixpkgs.nixlore.dev>
-References: <311388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] eduke32: migrate to pkgs/by-name, format with nixfmt-rfc-style, 0-unstable-2024-02-17 -> 0-unstable-2024-07-26, add ion fury and fix wrappers
+Date: Sun, 20 Oct 2024 22:32:49 +0000
+Message-ID: <311494.merged.1729463569@nixpkgs.nixlore.dev>
+In-Reply-To: <311494@nixpkgs.nixlore.dev>
+References: <311494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311388#pullrequestreview-2380366446
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311494
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Merged into master as 463b8ced2a0ff046b635d830a591962f5f8352ba.

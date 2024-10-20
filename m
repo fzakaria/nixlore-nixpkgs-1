@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "sbancuz" <sbancuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.30.0 -> 0.30.2
-Date: Sun, 20 Oct 2024 07:24:24 +0000
-Message-ID: <348133.merged.1729409064@nixpkgs.nixlore.dev>
-In-Reply-To: <348133@nixpkgs.nixlore.dev>
-References: <348133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wgpu-native: init at 22.1.0.5
+Date: Sun, 20 Oct 2024 09:53:28 +0000
+Message-ID: <348084.c2424794745@nixpkgs.nixlore.dev>
+In-Reply-To: <348084@nixpkgs.nixlore.dev>
+References: <348084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348133
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348084#issuecomment-2424794745
+X-GitHub-Login: sbancuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc080216d3108ee0f4bc66bdc0c148407eebcd87.
+Can this be merged?

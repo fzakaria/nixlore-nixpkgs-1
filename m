@@ -1,27 +1,16 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch-ocl: init at 0.2.0
-Date: Sat, 19 Oct 2024 23:58:24 +0000
-Message-ID: <349547.rc1807519866@nixpkgs.nixlore.dev>
-In-Reply-To: <349547.rc1806725317@nixpkgs.nixlore.dev>
-References: <349547@nixpkgs.nixlore.dev> <349547.rc1806725317@nixpkgs.nixlore.dev>
+Subject: Re: Reference to `elixir` is not substitued in `elixir-ls` launch script
+Date: Sun, 20 Oct 2024 00:57:02 +0000
+Message-ID: <349446.c2424358942@nixpkgs.nixlore.dev>
+In-Reply-To: <349446@nixpkgs.nixlore.dev>
+References: <349446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349547#discussion_r1807519866
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349446#issuecomment-2424358942
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytorch-ocl/default.nix b/pkgs/development/python-modules/pytorch-ocl/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  cmake,
-> +  torch,
-> +  ocl-icd,
-> +  opencl-clhpp,
-> +  sqlite,
-> +  python,
-> +}:
-> +buildPythonPackage rec {
-
-Thanks for trying it, I've learned something new as well now
+Exactly matching on a larger part is indeed the easiest solution in this case.
+Let me know if you need anything else.

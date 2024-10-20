@@ -1,17 +1,47 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] uhd: 4.6.0.0 -> 4.7.0.0
-Date: Sun, 20 Oct 2024 17:07:35 +0000
-Message-ID: <349079.c2425128553@nixpkgs.nixlore.dev>
-In-Reply-To: <349079@nixpkgs.nixlore.dev>
-References: <349079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fnlfmt: 0.3.1 -> 0.3.2
+Date: Sun, 20 Oct 2024 17:10:37 +0000
+Message-ID: <349207.c2425131846@nixpkgs.nixlore.dev>
+In-Reply-To: <349207@nixpkgs.nixlore.dev>
+References: <349207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349079#issuecomment-2425128553
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349207#issuecomment-2425131846
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> python312Packages.soapysdr-with-plugins is failing, but it's failing on master in the same way so nvm
+## `nixpkgs-review` result
 
-It looks to me that it doesn't fail here..
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349207`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- fnlfmt
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- fnlfmt
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- fnlfmt
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- fnlfmt

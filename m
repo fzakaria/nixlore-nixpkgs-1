@@ -1,42 +1,49 @@
-From: "Ben Millwood" <thebenmachine+git@gmail.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: re-enable ssl_session_tickets
-Date: Sun, 20 Oct 2024 12:48:36 +0000
-Message-ID: <350018.patch.b560d77a7b5f@nixpkgs.nixlore.dev>
-In-Reply-To: <350018@nixpkgs.nixlore.dev>
-References: <350018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nnn: add gnused dependency
+Date: Sun, 20 Oct 2024 12:49:40 +0000
+Message-ID: <350019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350018/commits/b560d77a7b5f6476a8b13c1dde3beb896ab147c9
-X-GitHub-Login: bmillwood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350019
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mozilla's [recommendations][1] no longer include this item. Per
-[mozilla/server-side-tls#135][2] and
-[mozilla/ssl-config-generator#252][3], it sounds like versions of nginx
-prior to 1.23.2 (released 2022-10-19) didn't make it easy to properly
-rotate the ticket encryption keys, but since that version it's now done
-automatically. Since nixos-24.05 is already on nginx-1.26.2, it seems
-safe to remove this option.
+Some runtime operations depend on `sed`. Requiring `gnused` explicitly prevents the use of the insufficient builtin `sed` on Darwin.
 
-[1]: https://ssl-config.mozilla.org/#server=nginx&config=intermediate
-[2]: https://github.com/mozilla/server-side-tls/issues/135
-[3]: https://github.com/mozilla/ssl-config-generator/pull/252
+Close #349539
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/web-servers/nginx/default.nix | 2 --
- 1 file changed, 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index cd4f404a58ee..9d1c4c1081af 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -209,8 +209,6 @@ let
- 
-               ssl_session_timeout 1d;
-               ssl_session_cache shared:SSL:10m;
--              # Breaks forward secrecy: https://github.com/mozilla/server-side-tls/issues/135
--              ssl_session_tickets off;
-               # We don't enable insecure ciphers by default, so this allows
-               # clients to pick the most performant, per https://github.com/mozilla/server-side-tls/issues/260
-               ssl_prefer_server_ciphers off;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350019
+base-commit: 84849472fbb047813527dcc483082e97bf16dd17

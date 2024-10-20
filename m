@@ -1,54 +1,35 @@
-From: "Abhishek Singh" <abhisheksingh0x558@proton.me>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.nvim-treesitter-sexp: init at 2024-10-20
-Date: Sun, 20 Oct 2024 09:59:02 +0000
-Message-ID: <349983.patch.9a6db543d326@nixpkgs.nixlore.dev>
-In-Reply-To: <349983@nixpkgs.nixlore.dev>
-References: <349983@nixpkgs.nixlore.dev>
+Subject: Re: Latest nixos unstable fails to build udev-rules
+Date: Sun, 20 Oct 2024 09:59:29 +0000
+Message-ID: <349975.c2424797716@nixpkgs.nixlore.dev>
+In-Reply-To: <349975@nixpkgs.nixlore.dev>
+References: <349975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349983/commits/9a6db543d326cdc5847a7c35fb455b8cd648c9a8
-X-GitHub-Login: abhisheksingh0x558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349975#issuecomment-2424797716
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+> I tried building this from the flake in your github profile but I couldn't reproduce it. I had to bump the nixpkgs input to unstable (it's on 20.09 in your flake??), and then I built `nixosConfigurations.naunau.config.environment.etc."udev/rules.d".source`, which succeeded.
+> 
+> Could you point me to a branch where you encounter this issue?
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 00f779b019e9..55b42ff95825 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -9389,6 +9389,18 @@ final: prev:
-     meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter-refactor/";
-   };
- 
-+  nvim-treesitter-sexp = buildVimPlugin {
-+    pname = "nvim-treesitter-sexp";
-+    version = "2024-10-20";
-+    src = fetchFromGitHub {
-+      owner = "PaterJason";
-+      repo = "nvim-treesitter-sexp";
-+      rev = "32509f4071f9c8ba5655bf2e1ccf1f1cd8447da0";
-+      sha256 = "sha256-ehpGvHnY28Ym55B7ituwcvZmGmLt1x92J5M+m8j1ytU=";
-+    };
-+    meta.homepage = "https://github.com/PaterJason/nvim-treesitter-sexp/";
-+  };
-+
-   nvim-treesitter-textobjects = buildVimPlugin {
-     pname = "nvim-treesitter-textobjects";
-     version = "2024-10-16";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 62c215c67384..551620cf478d 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -788,6 +788,7 @@ https://github.com/nvim-treesitter/nvim-treesitter-context/,,
- https://github.com/RRethy/nvim-treesitter-endwise/,HEAD,
- https://github.com/eddiebergman/nvim-treesitter-pyfold/,,
- https://github.com/nvim-treesitter/nvim-treesitter-refactor/,,
-+https://github.com/PaterJason/nvim-treesitter-sexp/,HEAD,
- https://github.com/nvim-treesitter/nvim-treesitter-textobjects/,,
- https://github.com/RRethy/nvim-treesitter-textsubjects/,HEAD,
- https://github.com/windwp/nvim-ts-autotag/,,
+It happens on main branch, in the latest commit. I encountered this problem when I updated my flakes with `nix flake update`. The previous commit works and doesn't trigger this error.
+
+I'm still a bit suspicious could this be my file system, which is bcachefs. I've had similar errors with earlier kernel versions, and I did the following steps before filing this issue:
+
+1. Reboot to bootloader
+2. Enter kernel parameter `boot.debug1devices`
+3. Mount bcachefs with `mount -t bcachefs -o fsck -o fix_errors /dev/nvme0n1p2:/dev/nvme1n1p2 /mnt`
+4. Unmount
+5. Restart to the system
+
+These all ran fine, fsck found no errors. The next step is to verify nix-store contents:
+
+`sudo nix-store --repair --verify --check-contents`
+
+Which ran fine, and found no errors.
+
+I wonder could this still be a corruption in the nix store, or something in the derivation that is broken for this exact machine.

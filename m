@@ -1,27 +1,29 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edopro: init
-Date: Sun, 20 Oct 2024 15:53:26 +0000
-Message-ID: <342365.rc1807877258@nixpkgs.nixlore.dev>
-In-Reply-To: <342365.rc1807770604@nixpkgs.nixlore.dev>
-References: <342365@nixpkgs.nixlore.dev> <342365.rc1807770604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ninjabrain-bot: init at 1.5.1
+Date: Sun, 20 Oct 2024 15:55:17 +0000
+Message-ID: <342187.rc1807877591@nixpkgs.nixlore.dev>
+In-Reply-To: <342187.patch.6dd1cec62bf1@nixpkgs.nixlore.dev>
+References: <342187@nixpkgs.nixlore.dev> <342187.patch.6dd1cec62bf1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342365#discussion_r1807877258
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342187#discussion_r1807877591
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ed/edopro/package.nix b/pkgs/by-name/ed/edopro/package.nix
-> @@ -0,0 +1,267 @@
+> diff --git a/pkgs/by-name/ni/ninjabrain-bot/package.nix b/pkgs/by-name/ni/ninjabrain-bot/package.nix
+> @@ -0,0 +1,65 @@
 > [...]
-> +        -resize 256x256 \
-> +        $out/share/icons/hicolor/256x256/apps/EDOPro.png
-> +  '';
+> +      exec = "ninjabrain-bot";
+> +      comment = "Accurate stronghold calculator for Minecraft speedrunning.";
+> +      desktopName = "Ninjabrain Bot";
+> +    })
+> +  ];
 > +
-> +  passthru.updateScript = ./update.py;
-> +
-> +  meta = with lib; {
-> +    description = "The bleeding-edge automatic duel simulator, a fork of the YGOPro client.";
+> +  meta = {
+> +    description = "Accurate stronghold calculator for Minecraft speedrunning.";
 
-Irrelevant where the text is from, please change it to conform to [our requirements](https://github.com/NixOS/nixpkgs/tree/4dc56d122ad55c4209f3c0108d12f12a9f9a56c0/pkgs#meta-attributes).
+```suggestion
+    description = "Accurate stronghold calculator for Minecraft speedrunning";
+```

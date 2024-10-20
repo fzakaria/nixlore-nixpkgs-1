@@ -1,23 +1,33 @@
-From: "RemcoSchrijver" <RemcoSchrijver@users.noreply.github.com>
+From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flutter can't detect built-in Android Studio JDK (JBR) and connected device
-Date: Mon, 14 Oct 2024 20:10:02 +0000
-Message-ID: <309467.c2412114573@nixpkgs.nixlore.dev>
-In-Reply-To: <309467@nixpkgs.nixlore.dev>
-References: <309467@nixpkgs.nixlore.dev>
+Subject: Re: plymouth 24.004.60 segmentation fault
+Date: Sun, 20 Oct 2024 13:12:27 +0000
+Message-ID: <309259.c2424954992@nixpkgs.nixlore.dev>
+In-Reply-To: <309259@nixpkgs.nixlore.dev>
+References: <309259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309467#issuecomment-2412114573
-X-GitHub-Login: RemcoSchrijver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309259#issuecomment-2424954992
+X-GitHub-Login: sofiedotcafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
-> 
-> 
-> 
-> > I use [nix-direnv](https://github.com/nix-community/nix-direnv) for activating my dev environments, and I use a flake to load flutter etc.
-> 
-> can you help me to setup flutter 
+> This usually happens when the password prompt times out and the kernel crashes because it has no kernel. Do you have such timeout configured?
 
-Hi if you have trouble setting up flutter I think it might be good for visibility if you open a new issue. Feel free to tag me there and I'll be happy to help :)
+Actually, yes!
+
+By default, on NixOS; the timeout for entering an LUKS password is set to `infinity`,
+However, when using LVM with LUKS, AFAIK this is not done automatically.
+
+You have to set the timeout back to `infinity` to avoid, for example your `plymouth` from crashing. You can do this with:
+```
+boot.initrd.systemd = {
+  enable = true;
+
+  units."dev-mapper-vg\\x2droot.device".text = ''
+    [Unit]
+    JobTimeoutSec=infinity
+  '';
+};
+```
+^ Remember to replace the volume name with the correct one.

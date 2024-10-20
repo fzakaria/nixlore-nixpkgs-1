@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.speechrecognition: 3.10.4 -> 3.11.0
-Date: Sun, 20 Oct 2024 15:59:57 +0000
-Message-ID: <350043.patch.4d0027d56d6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.speechrecognition: add optional-dependencies
+Date: Sun, 20 Oct 2024 15:59:58 +0000
+Message-ID: <350043.patch.d16747df5673@nixpkgs.nixlore.dev>
 In-Reply-To: <350043@nixpkgs.nixlore.dev>
 References: <350043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350043/commits/4d0027d56d6afe42d93c21ed19c90f57e73e3a08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350043/commits/d16747df5673863733788ee1fab2e1f2c06321e9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- update disabled
 ---
- pkgs/development/python-modules/speechrecognition/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/speechrecognition/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/speechrecognition/default.nix b/pkgs/development/python-modules/speechrecognition/default.nix
-index ee20791679c0..547ac9e02628 100644
+index 547ac9e02628..d53493b0a992 100644
 --- a/pkgs/development/python-modules/speechrecognition/default.nix
 +++ b/pkgs/development/python-modules/speechrecognition/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "speechrecognition";
--  version = "3.10.4";
-+  version = "3.11.0";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   version = "3.11.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "Uberi";
-     repo = "speech_recognition";
-     rev = "refs/tags/${version}";
--    hash = "sha256-icXZUg2lVLo8Z5t9ptDj67BjQLnEgrG8geYZ/lZeJt4=";
-+    hash = "sha256-5DZ5QhaYpVtd+AX5OSYD3cM+37Ez0+EL5a+zJ+X/uNg=";
-   };
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
  
-   postPatch = ''
+   src = fetchFromGitHub {
+     owner = "Uberi";
+@@ -47,6 +47,7 @@ buildPythonPackage rec {
+   ];
+ 
+   optional-dependencies = {
++    audio = [ pyaudio ];
+     whisper-api = [ openai ];
+     whisper-local = [
+       openai-whisper
+@@ -57,7 +58,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     pytestCheckHook
+     pocketsphinx
+-  ] ++ optional-dependencies.whisper-local ++ optional-dependencies.whisper-api;
++  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
+ 
+   pythonImportsCheck = [ "speech_recognition" ];
+ 

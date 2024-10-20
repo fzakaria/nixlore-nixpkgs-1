@@ -1,30 +1,17 @@
 From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: 0.19 -> 0.22
-Date: Sun, 20 Oct 2024 17:46:36 +0000
-Message-ID: <350069.c2425149552@nixpkgs.nixlore.dev>
+Date: Sun, 20 Oct 2024 17:47:25 +0000
+Message-ID: <350069.c2425149854@nixpkgs.nixlore.dev>
 In-Reply-To: <350069@nixpkgs.nixlore.dev>
 References: <350069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#issuecomment-2425149552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#issuecomment-2425149854
 X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Unfortunately, there's a build issue that literally just popped up even there were no changes upstream: https://github.com/WiVRn/WiVRn/issues/154
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :x: 1 package failed to build:
-
-- wivrn
+I am currently using v0.20 on my desktop and it works fine, so I believe some package change in nixpkgs results in this error.

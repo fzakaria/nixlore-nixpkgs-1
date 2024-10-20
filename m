@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.10.15.08.02.stable_02 -> 0.2024.10.15.08.02.stable_03
-Date: Sun, 20 Oct 2024 11:01:16 +0000
-Message-ID: <349964.c2424847076@nixpkgs.nixlore.dev>
-In-Reply-To: <349964@nixpkgs.nixlore.dev>
-References: <349964@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lunarvim
+Date: Sun, 20 Oct 2024 11:04:23 +0000
+Message-ID: <349782.closed.1729422263@nixpkgs.nixlore.dev>
+In-Reply-To: <349782@nixpkgs.nixlore.dev>
+References: <349782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349964#issuecomment-2424847076
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349782
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Closed.

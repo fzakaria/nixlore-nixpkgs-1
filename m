@@ -1,16 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] couchbase-shell: init at 1.0.0
-Date: Sun, 20 Oct 2024 10:14:22 +0000
-Message-ID: <347727.c2424809411@nixpkgs.nixlore.dev>
-In-Reply-To: <347727@nixpkgs.nixlore.dev>
-References: <347727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
+Date: Sun, 20 Oct 2024 15:34:04 +0000
+Message-ID: <348025.rc1807873768@nixpkgs.nixlore.dev>
+In-Reply-To: <348025.rc1807455683@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev> <348025.rc1807455683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347727#issuecomment-2424809411
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1807873768
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #349989
+> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+> @@ -169,13 +169,14 @@ The build will fail if `shellcheck` finds any issues.
+>  
+>  Checks that the output from running a command contains the specified version string in it as a whole word.
+>  
+> -NOTE: In most cases, [`versionCheckHook`](#versioncheckhook) should be preferred, but this function is provided and documented here anyway. The motivation for adding either tests would be:
+> +Although being very simple and naive, this test is useful:
+
+If the idea is to refer to the hook, the end of the whole paragraph is better, so it does not break the reading flow.
+I will make this a note at the end of this subchapter.

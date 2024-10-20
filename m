@@ -1,17 +1,19 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Sun, 20 Oct 2024 06:39:30 +0000
-Message-ID: <316975.c2424656006@nixpkgs.nixlore.dev>
+Date: Sun, 20 Oct 2024 06:42:55 +0000
+Message-ID: <316975.c2424658100@nixpkgs.nixlore.dev>
 In-Reply-To: <316975@nixpkgs.nixlore.dev>
 References: <316975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2424656006
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2424658100
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But you actually ditch SteamVR entirely with WiVRn. You launch the game from the desktop then put on the headset :p
+I can confirm it works with Beat Saber! It was the first game I tested.
 
-🤔 I wonder if that would work with Beat Saber and VRChat (in particular Beat Saber because it's a bit hectic to get running because of its recently added OpenXR dependency). Hopefully I can get the NVEC stuff working (is actually what's currently holding up the current nixpkgs PR for the latest version for ALVR).
+Compared to ALVR. I get way better visual fidelity on my Quest 2. ALVR always seemed a bit blurry and weird no matter how much i tweaked it.
+
+Only downside over WiVRn is that you don't get all of the Steam niceties like launching your games *from* VR, because that's all SteamVR stuff. I guess you could use [wlx-overlay-s](https://github.com/galister/wlx-overlay-s) and use Steam from there though haha.

@@ -1,28 +1,19 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] taterclient-ddnet: init at 8.6.0
-Date: Sun, 20 Oct 2024 18:23:19 +0000
-Message-ID: <346206.c2425168241@nixpkgs.nixlore.dev>
+Date: Sun, 20 Oct 2024 18:25:39 +0000
+Message-ID: <346206.r2380650647@nixpkgs.nixlore.dev>
 In-Reply-To: <346206@nixpkgs.nixlore.dev>
 References: <346206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346206#issuecomment-2425168241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346206#pullrequestreview-2380650647
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM. Thanks!
 
-Command: `nixpkgs-review pr 346206`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ddnet
-- ddnet-server
-- taterclient-ddnet
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

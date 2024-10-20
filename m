@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-mongodb-exporter: 0.41.1 -> 0.41.2
-Date: Sun, 20 Oct 2024 13:14:09 +0000
-Message-ID: <349958.merged.1729430049@nixpkgs.nixlore.dev>
-In-Reply-To: <349958@nixpkgs.nixlore.dev>
-References: <349958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] python3Packages.meshtastic: add missing dep, unbreak
+Date: Sun, 20 Oct 2024 13:14:13 +0000
+Message-ID: <350001.r2380451998@nixpkgs.nixlore.dev>
+In-Reply-To: <350001@nixpkgs.nixlore.dev>
+References: <350001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349958
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350001#pullrequestreview-2380451998
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93ea026b3d24221f439a7204d5716020b81aba63.
+Approved.
+
+Builds and runs.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

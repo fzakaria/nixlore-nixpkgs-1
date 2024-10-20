@@ -1,15 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgmodeler: add desktop file
-Date: Sun, 20 Oct 2024 08:47:11 +0000
-Message-ID: <349868.merged.1729414031@nixpkgs.nixlore.dev>
-In-Reply-To: <349868@nixpkgs.nixlore.dev>
-References: <349868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] calibre: 7.16.0 -> 7.20.0, migrate to by-name, format with nixfmt-rfc-style
+Date: Sun, 20 Oct 2024 08:49:27 +0000
+Message-ID: <349884.c2424740160@nixpkgs.nixlore.dev>
+In-Reply-To: <349884@nixpkgs.nixlore.dev>
+References: <349884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349868
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349884#issuecomment-2424740160
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cde17986d2f1b29666ea9c868a5272d06a7ee100.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+## `nixpkgs-review` result
+
+:white_check_mark: 2 packages built:
+
+- calibre
+- unbook

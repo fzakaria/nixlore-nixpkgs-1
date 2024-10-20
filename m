@@ -1,25 +1,16 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calamares: improve unfree check box description
-Date: Sun, 20 Oct 2024 01:35:12 +0000
-Message-ID: <349447.rc1807557236@nixpkgs.nixlore.dev>
-In-Reply-To: <349447.rc1805946345@nixpkgs.nixlore.dev>
-References: <349447@nixpkgs.nixlore.dev> <349447.rc1805946345@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.graphite-web
+Date: Sun, 20 Oct 2024 02:56:59 +0000
+Message-ID: <349435.c2424469810@nixpkgs.nixlore.dev>
+In-Reply-To: <349435@nixpkgs.nixlore.dev>
+References: <349435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349447#discussion_r1807557236
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349435#issuecomment-2424469810
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/calamares/0004-Adds-unfree-qml-to-packagechooserq.patch b/pkgs/tools/misc/calamares/0004-Adds-unfree-qml-to-packagechooserq.patch
-> @@ -78,7 +78,7 @@ index 000000000..5e36d77d9
->  +                    width: 600
->  +                    height: 150
->  +                    anchors.centerIn: parent
-> -+                    text: qsTr("NixOS is fully open source, but it also provides software packages with unfree licenses. By default unfree packages are not allowed, but you can enable it here. If you check this box, software installed might have additional End User License Agreements (EULAs) attached. If not enabled, some hardware might not work fully when no suitable open source drivers are available.
-> ")
-> ++                    text: qsTr("NixOS is fully open source, but it also provides optional software packages that do not respect user freedom and are not open source. By default such unfree packages are not allowed, but you can enable it here. If you check this box, you agree that unfree software may be installed which might have additional End User License Agreements (EULAs) that you need to agree to. If not enabled, some hardware (particularly Nvidia GPUs and some WiFi chips) might not work or not work optimally.
-> ")
-
-I mean personally I'd rather remove the crazy broadcom exclusive treatment from nixos-generate-config, but even still the graphical installer actively removes the unfree package. So the current wording indicates a state this is not desirable and is also not accurate.
+Upstream seems to have stopped using releases: https://graphite.readthedocs.io/en/stable/install-pip.html
+We should package an unstable version of the package.

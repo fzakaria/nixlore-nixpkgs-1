@@ -1,30 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fahrplan: init at 1.1.2
-Date: Sun, 20 Oct 2024 04:50:44 +0000
-Message-ID: <349904.rc1807640361@nixpkgs.nixlore.dev>
-In-Reply-To: <349904.patch.8a82b78f5872@nixpkgs.nixlore.dev>
-References: <349904@nixpkgs.nixlore.dev> <349904.patch.8a82b78f5872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wivrn: 0.19 -> 0.20
+Date: Sun, 20 Oct 2024 04:51:40 +0000
+Message-ID: <349910.c2424593166@nixpkgs.nixlore.dev>
+In-Reply-To: <349910@nixpkgs.nixlore.dev>
+References: <349910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349904#discussion_r1807640361
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349910#issuecomment-2424593166
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fahrplan/package.nix b/pkgs/by-name/fa/fahrplan/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  };
-> +
-> +  build-system = with python3.pkgs; [
-> +    setuptools
-> +  ];
-> +
-> +  dependencies = with python3.pkgs; [
-> +    dateutil
+I've done some testing and maybe avahi-daemon.service is not being properly started?
 
-```suggestion
-    python-dateutil
-```
-`dateutil` is an alias
+EDIT: Seems to be an issue w/o this PR, so disregard.
+
+Edit 2: was doubly wrong, I was testing it w/o the systemd service. Everything works as intended.

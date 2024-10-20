@@ -1,13 +1,13 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: 0.19 -> 0.22
-Date: Sun, 20 Oct 2024 20:43:14 +0000
-Message-ID: <350069.rc1807939510@nixpkgs.nixlore.dev>
+Date: Sun, 20 Oct 2024 20:46:03 +0000
+Message-ID: <350069.rc1807939898@nixpkgs.nixlore.dev>
 In-Reply-To: <350069.rc1807936673@nixpkgs.nixlore.dev>
 References: <350069@nixpkgs.nixlore.dev> <350069.rc1807936673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#discussion_r1807939510
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#discussion_r1807939898
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-I'm going to see if they publish a release with a patch before I do it myself
+Alrighty

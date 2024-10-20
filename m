@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "thomaseizinger" <thomaseizinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] river-bsp-layout: init at 2.1.0
-Date: Sun, 20 Oct 2024 03:11:25 +0000
-Message-ID: <349430.merged.1729393885@nixpkgs.nixlore.dev>
-In-Reply-To: <349430@nixpkgs.nixlore.dev>
-References: <349430@nixpkgs.nixlore.dev>
+Subject: Re: Reference to `elixir` is not substitued in `elixir-ls` launch script
+Date: Sun, 20 Oct 2024 03:32:20 +0000
+Message-ID: <349446.c2424506619@nixpkgs.nixlore.dev>
+In-Reply-To: <349446@nixpkgs.nixlore.dev>
+References: <349446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349430
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349446#issuecomment-2424506619
+X-GitHub-Login: thomaseizinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a2b062742e35994b49f75c49f80c7893acaf35a.
+How would I test this? This is the flake that I am using: https://github.com/firezone/firezone/blob/main/scripts/nix/flake.nix

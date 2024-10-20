@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roxterm: 3.14.3 -> 3.15.2
-Date: Thu, 17 Oct 2024 22:30:26 +0000
-Message-ID: <308256.c2420730485@nixpkgs.nixlore.dev>
-In-Reply-To: <308256@nixpkgs.nixlore.dev>
-References: <308256@nixpkgs.nixlore.dev>
+Subject: Re: Dolphin (Plasma 6) cannot compress files using context menu
+Date: Sun, 20 Oct 2024 06:01:34 +0000
+Message-ID: <308540.c2424622345@nixpkgs.nixlore.dev>
+In-Reply-To: <308540@nixpkgs.nixlore.dev>
+References: <308540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308256#issuecomment-2420730485
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308540#issuecomment-2424622345
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please someone undraft
+Seems this has been resolved. Just did a quick test on a recent unstable and the `ark` included in `optionalPackages` works just fine from within Dolphin.

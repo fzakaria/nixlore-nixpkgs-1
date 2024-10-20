@@ -1,16 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/41] [Backport release-24.05] Update open-webui to 0.3.12
-Date: Sun, 20 Oct 2024 03:48:26 +0000
-Message-ID: <332915.c2424527410@nixpkgs.nixlore.dev>
+Date: Sun, 20 Oct 2024 05:34:10 +0000
+Message-ID: <332915.c2424608820@nixpkgs.nixlore.dev>
 In-Reply-To: <332915@nixpkgs.nixlore.dev>
 References: <332915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332915#issuecomment-2424527410
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332915#issuecomment-2424608820
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After a careful analysis with the help of @Artturin and @emilazy all backports but the one to open-webui seem to be allowed under the backport guidelines. We weren't able to judge the open-webui bump.
-In the future please provide a rationale for why such backports are acceptable. Nixpkgs-review not showing any failures is not sufficient. See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases.
+> Started getting a [build failure](https://github.com/NixOS/nixpkgs/issues/349432) after this got merged.
+
+Are you sure? it seems to build fine on `release-24.05`
+
+```sh
+# On `x86_64-linux`
+❯ nix build github:nixos/nixpkgs/release-24.05#python3Packages.pyreqwest-impersonate --no-link --print-out-paths
+/nix/store/8a0xq27sg3x40xhkw6zsca7gfd63610i-python3.11-pyreqwest-impersonate-0.4.9
+```

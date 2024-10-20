@@ -1,47 +1,148 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "uncenter" <47499684+uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions: remove `uncenter` from maintaining extensions
-Date: Sun, 20 Oct 2024 12:59:45 +0000
-Message-ID: <350022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions: remove `uncenter` from maintaining extensions
+Date: Sun, 20 Oct 2024 12:59:46 +0000
+Message-ID: <350022.patch.1ff2ed566f43@nixpkgs.nixlore.dev>
+In-Reply-To: <350022@nixpkgs.nixlore.dev>
+References: <350022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350022/commits/1ff2ed566f43bf4d75a019c1a9bf0daed6bc9276
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm no longer using these extensions through Nixpkgs, this removes my entry from the maintainers list of all extensions I was previously maintaining.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vscode/extensions/default.nix     | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350022
-base-commit: 47fa630f13084ba727e1751916f3464cf908d7ab
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index f8fc458aef28..33bc3153b786 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -656,7 +656,7 @@ let
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=bierner.markdown-footnotes";
+           homepage = "https://github.com/mjbvz/vscode-markdown-footnotes";
+           license = lib.licenses.mit;
+-          maintainers = [ lib.maintainers.uncenter ];
++          maintainers = [ ];
+         };
+       };
+ 
+@@ -689,7 +689,7 @@ let
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=bierner.markdown-preview-github-styles";
+           homepage = "https://github.com/mjbvz/vscode-github-markdown-preview-style";
+           license = lib.licenses.mit;
+-          maintainers = [ lib.maintainers.uncenter ];
++          maintainers = [ ];
+         };
+       };
+ 
+@@ -710,7 +710,7 @@ let
+             # or
+             asl20
+           ];
+-          maintainers = [ lib.maintainers.uncenter ];
++          maintainers = [ ];
+         };
+       };
+ 
+@@ -727,7 +727,7 @@ let
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=bmalehorn.vscode-fish";
+           homepage = "https://github.com/bmalehorn/vscode-fish";
+           license = lib.licenses.mit;
+-          maintainers = [ lib.maintainers.uncenter ];
++          maintainers = [ ];
+         };
+       };
+ 
+@@ -1793,7 +1793,7 @@ let
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=fabiospampinato.vscode-open-in-github";
+           homepage = "https://github.com/fabiospampinato/vscode-open-in-github";
+           license = lib.licenses.mit;
+-          maintainers = [ lib.maintainers.uncenter ];
++          maintainers = [ ];
+         };
+       };
+ 
+@@ -1930,7 +1930,7 @@ let
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=fortran-lang.linter-gfortran";
+           homepage = "https://github.com/fortran-lang/vscode-fortran-support";
+           license = lib.licenses.mit;
+-          maintainers = [ lib.maintainers.uncenter ];
++          maintainers = [ ];
+         };
+       };
+ 
+@@ -2844,7 +2844,7 @@ let
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=Kravets.vscode-publint";
+           homepage = "https://github.com/kravetsone/vscode-publint";
+           license = lib.licenses.mit;
+-          maintainers = [ lib.maintainers.uncenter ];
++          maintainers = [ ];
+         };
+       };
+ 
+@@ -3069,7 +3069,7 @@ let
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=meganrogge.template-string-converter";
+           homepage = "https://github.com/meganrogge/template-string-converter";
+           license = lib.licenses.mit;
+-          maintainers = [ lib.maintainers.uncenter ];
++          maintainers = [ ];
+         };
+       };
+ 
+@@ -3605,7 +3605,7 @@ let
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl";
+           homepage = "https://code.visualstudio.com/docs/remote/wsl";
+           license = lib.licenses.unfree;
+-          maintainers = [ lib.maintainers.uncenter ];
++          maintainers = [ ];
+         };
+       };
+ 
+@@ -3716,7 +3716,7 @@ let
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=nefrob.vscode-just-syntax";
+           homepage = "https://github.com/nefrob/vscode-just";
+           license = lib.licenses.mit;
+-          maintainers = [ lib.maintainers.uncenter ];
++          maintainers = [ ];
+         };
+       };
+ 
+@@ -4455,7 +4455,7 @@ let
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=sswg.swift-lang";
+           homepage = "https://github.com/swiftlang/vscode-swift";
+           license = lib.licenses.asl20;
+-          maintainers = [ lib.maintainers.uncenter ];
++          maintainers = [ ];
+         };
+       };
+ 
+@@ -5076,7 +5076,7 @@ let
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=vitaliymaz.vscode-svg-previewer";
+           homepage = "https://github.com/vitaliymaz/vscode-svg-previewer";
+           license = lib.licenses.unfree;
+-          maintainers = [ lib.maintainers.uncenter ];
++          maintainers = [ ];
+         };
+       };
+ 
+@@ -5408,7 +5408,7 @@ let
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=yoavbls.pretty-ts-errors";
+           homepage = "https://github.com/yoavbls/pretty-ts-errors";
+           license = lib.licenses.mit;
+-          maintainers = [ lib.maintainers.uncenter ];
++          maintainers = [ ];
+         };
+       };
+ 
+@@ -5495,7 +5495,7 @@ let
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=zguolee.tabler-icons";
+           homepage = "https://github.com/zguolee/vscode-tabler-icons";
+           license = lib.licenses.mit;
+-          maintainers = [ lib.maintainers.uncenter ];
++          maintainers = [ ];
+         };
+       };
+ 

@@ -1,54 +1,27 @@
-From: "Steven Keuchel" <steven.keuchel@gmail.com>
+From: "lmeunier" <lmeunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abseil-cpp_202407: apply pkgconfig fix for darwin
-Date: Sun, 20 Oct 2024 14:58:43 +0000
-Message-ID: <350035.patch.51b89f240633@nixpkgs.nixlore.dev>
-In-Reply-To: <350035@nixpkgs.nixlore.dev>
-References: <350035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] opentrack: 2022.3.0 -> 2023.3.0
+Date: Sun, 20 Oct 2024 15:00:54 +0000
+Message-ID: <349971.rc1807866169@nixpkgs.nixlore.dev>
+In-Reply-To: <349971.rc1807736581@nixpkgs.nixlore.dev>
+References: <349971@nixpkgs.nixlore.dev> <349971.rc1807736581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350035/commits/51b89f240633af946daed1c8319e66557f0286b6
-X-GitHub-Login: skeuchel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349971#discussion_r1807866169
+X-GitHub-Login: lmeunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/abseil-cpp/202407.nix            | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+> diff --git a/pkgs/applications/misc/opentrack/default.nix b/pkgs/applications/misc/opentrack/default.nix
+> @@ -36,18 +37,26 @@ in
+> [...]
+> -      sha256 = "sha256-8gpNORTJclYUYp57Vw/0YO3XC9Idurt0a79fhqx0+mo=";
+> +      sha256 = "sha256-C0jLS55DcLJh/e5yM8kLG7fhhKvBNllv5HkfCWRIfc4=";
+>      };
+>  
+> -    nativeBuildInputs = [cmake pkg-config ninja copyDesktopItems];
+> +    patches = [
+> +      # https://github.com/opentrack/opentrack/pull/1754
+> +      ./0001-fix-wine-no-wrapper.patch
 
-diff --git a/pkgs/development/libraries/abseil-cpp/202407.nix b/pkgs/development/libraries/abseil-cpp/202407.nix
-index 49e18c271e64..51056ff86d9d 100644
---- a/pkgs/development/libraries/abseil-cpp/202407.nix
-+++ b/pkgs/development/libraries/abseil-cpp/202407.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , cmake
- , gtest
- , static ? stdenv.hostPlatform.isStatic
-@@ -18,6 +19,23 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-51jpDhdZ0n+KLmxh8KVaTz53pZAB0dHjmILFX+OLud4=";
-   };
- 
-+  patches = [
-+    # Don't match -Wnon-virtual-dtor in the "flags are needed to suppress
-+    # Needed to cleanly apply the #1738 fix below.
-+    # https://github.com/abseil/abseil-cpp/issues/1737
-+    (fetchpatch {
-+      url = "https://github.com/abseil/abseil-cpp/commit/9cb5e5d15c142e5cc43a2c1db87c8e4e5b6d38a5.patch";
-+      hash = "sha256-PTNmNJMk42Omwek0ackl4PjxifDP/+GaUitS60l+VB0=";
-+    })
-+
-+    # Fix shell option group handling in pkgconfig files
-+    # https://github.com/abseil/abseil-cpp/pull/1738
-+    (fetchpatch {
-+      url = "https://github.com/abseil/abseil-cpp/commit/bd0c9c58cac4463d96b574de3097422bb78215a8.patch";
-+      hash = "sha256-fB9pvkyNBXoDKLrVaNwliqrWEPTa2Y6OJMe2xgl5IBc=";
-+    })
-+  ];
-+
-   cmakeFlags = [
-     "-DABSL_BUILD_TEST_HELPERS=ON"
-     "-DABSL_USE_EXTERNAL_GOOGLETEST=ON"
+Done.

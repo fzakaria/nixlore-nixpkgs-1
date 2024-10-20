@@ -1,15 +1,27 @@
-From: "idleberg" <idleberg@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_nsis_3.06.1_=E2=86=92_3.10?=
-Date: Sun, 20 Oct 2024 22:03:26 +0000
-Message-ID: <347981.c2425246837@nixpkgs.nixlore.dev>
-In-Reply-To: <347981@nixpkgs.nixlore.dev>
-References: <347981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] less: adopt and rewrite (staging)
+Date: Sun, 20 Oct 2024 22:11:51 +0000
+Message-ID: <347958.rc1807954095@nixpkgs.nixlore.dev>
+In-Reply-To: <347958.rc1797543376@nixpkgs.nixlore.dev>
+References: <347958@nixpkgs.nixlore.dev> <347958.rc1797543376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347981#issuecomment-2425246837
-X-GitHub-Login: idleberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347958#discussion_r1807954095
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR open at https://github.com/NixOS/nixpkgs/pull/349866
+> diff --git a/pkgs/by-name/le/less/package.nix b/pkgs/by-name/le/less/package.nix
+> @@ -22,21 +27,30 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    configureFlags = [
+> -    # Look for 'sysless' in /etc.
+> -    "--sysconfdir=/etc"
+> -    "--with-regex=pcre2"
+> -  ] ++ lib.optional withSecure "--with-secure";
+> +    "--sysconfdir=/etc" # Look for 'sysless' in /etc
+> +    (lib.withFeatureAs true "regex" "pcre2")
+> +    (lib.withFeature withSecure "secure")
+
+SGTM. I will test this.

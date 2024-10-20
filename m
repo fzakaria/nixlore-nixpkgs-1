@@ -1,15 +1,17 @@
-From: "banger696" <banger696@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mission center fails to launch
-Date: Fri, 18 Oct 2024 17:25:57 +0000
-Message-ID: <303336.c2422926717@nixpkgs.nixlore.dev>
-In-Reply-To: <303336@nixpkgs.nixlore.dev>
-References: <303336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] crystal: 1.11 -> 1.14
+Date: Sun, 20 Oct 2024 17:01:01 +0000
+Message-ID: <303173.c2425122742@nixpkgs.nixlore.dev>
+In-Reply-To: <303173@nixpkgs.nixlore.dev>
+References: <303173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303336#issuecomment-2422926717
-X-GitHub-Login: banger696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303173#issuecomment-2425122742
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am seeing the same problem with the flathub on Solus 4.6
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/ysk-guide-on-getting-your-pr-merged/54513/2

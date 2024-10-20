@@ -1,29 +1,33 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/niri: init module
-Date: Sat, 19 Oct 2024 22:11:03 +0000
-Message-ID: <348193.rc1807489223@nixpkgs.nixlore.dev>
-In-Reply-To: <348193.patch.942b12cabae1@nixpkgs.nixlore.dev>
-References: <348193@nixpkgs.nixlore.dev> <348193.patch.942b12cabae1@nixpkgs.nixlore.dev>
+Date: Sun, 20 Oct 2024 00:22:12 +0000
+Message-ID: <348193.rc1807529039@nixpkgs.nixlore.dev>
+In-Reply-To: <348193.rc1807021012@nixpkgs.nixlore.dev>
+References: <348193@nixpkgs.nixlore.dev> <348193.rc1807021012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348193#discussion_r1807489223
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348193#discussion_r1807529039
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/programs/wayland/niri.nix b/nixos/modules/programs/wayland/niri.nix
-> @@ -0,0 +1,76 @@
+> @@ -0,0 +1,90 @@
 > [...]
-> +        };
-> +      }
+> +    };
 > +
-> +      (lib.mkIf cfg.polkitAgent.enable {
-> +        systemd = {
-> +          packages = [ pkgs.libsForQt5.polkit-kde-agent ];
-> +          user.services.plasma-polkit-agent = {
-> +            wantedBy = [ "niri.service" ];
+> +    # Recommended by upstream
+> +    # https://github.com/YaLTeR/niri/wiki/Important-Software#portals
+> +    portalPackage = lib.mkPackageOption pkgs "xdg-desktop-portal-gnome" {
+> +      # https://github.com/NixOS/nixpkgs/pull/348193#discussion_r1798515394
+> +      extraDescription = "Note: `xdg-desktop-portal-gnome` is required for screencast support";
+> +    };
 
-Does this work? As far as i can tell, this service definition is supposed to be `After=plasma-core.target`, but that won't exist unless KDE plasma is enabled. Does this work if KDE plasma is disabled, and the target is missing? Does this work if KDE plasma is enabled, and the target is present but not started when you open a niri session? Does this interfere with the polkit agent on a KDE plasma session, if this module is enabled as well? (the last one seems like obviously no because `wantedBy` shouldn't prevent it from being started in kde)
+> changing the portal in this option will just break screencast functionality
 
-This seems otherwise okay, if the answers to above questions are all "it works fine".
+Keep in mind that functionality can be disabled
+
+> they can always use an overlay to do so
+
+I don't think that should be the only option, for the same reasoning we have `programs.niri.package`

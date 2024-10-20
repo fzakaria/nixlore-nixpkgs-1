@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphpython: init at 1.0-unstable-2024-07-28
-Date: Sun, 20 Oct 2024 09:18:40 +0000
-Message-ID: <349974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphpython: init at 1.0-unstable-2024-07-28
+Date: Sun, 20 Oct 2024 09:18:41 +0000
+Message-ID: <349974.patch.e656ac409b8e@nixpkgs.nixlore.dev>
+In-Reply-To: <349974@nixpkgs.nixlore.dev>
+References: <349974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349974/commits/e656ac409b8e8ea58f27f5c009c0a1358c6bba86
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,59 @@ Content-Transfer-Encoding: 8bit
 Microsoft Graph API (Entra, o365, and Intune) enumeration and exploitation toolkit
 
 https://github.com/mlcsec/Graphpython
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gr/graphpython/package.nix | 45 +++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/gr/graphpython/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349974
-base-commit: af17512a43b9c88bf1dff423b9aa280d878abeba
+diff --git a/pkgs/by-name/gr/graphpython/package.nix b/pkgs/by-name/gr/graphpython/package.nix
+new file mode 100644
+index 000000000000..f9c583d48745
+--- /dev/null
++++ b/pkgs/by-name/gr/graphpython/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  fetchFromGitHub,
++  python3,
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "graphpython";
++  version = "1.0-unstable-2024-07-28";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "mlcsec";
++    repo = "Graphpython";
++    # https://github.com/mlcsec/Graphpython/issues/1
++    rev = "ee7dbda7fe881a9a207ca8661d42c505b8491ea3";
++    hash = "sha256-64M/Cc49mlceY5roBVuSsDIcbDx+lrX6oSjPAu9YDwA=";
++  };
++
++  build-system = with python3.pkgs; [ setuptools ];
++
++  dependencies = with python3.pkgs; [
++    beautifulsoup4
++    cryptography
++    dnspython
++    pyjwt
++    requests
++    tabulate
++    termcolor
++    tqdm
++  ];
++
++  pythonImportsCheck = [ "Graphpython" ];
++
++  # Project has no tests
++  doCheck = false;
++
++  meta = {
++    description = "Microsoft Graph API (Entra, o365, and Intune) enumeration and exploitation toolkit";
++    homepage = "https://github.com/mlcsec/Graphpython";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "graphpython";
++  };
++}

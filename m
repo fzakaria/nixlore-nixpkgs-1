@@ -1,54 +1,51 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] kdePackages.plasma-workspace: fix substituteAll usage
-Date: Sun, 20 Oct 2024 15:33:56 +0000
-Message-ID: <350039.patch.ed8c856ebfc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] isc-cron: fix substituteAll usage
+Date: Sun, 20 Oct 2024 15:33:57 +0000
+Message-ID: <350039.patch.8a9b8cd39e28@nixpkgs.nixlore.dev>
 In-Reply-To: <350039@nixpkgs.nixlore.dev>
 References: <350039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350039/commits/ed8c856ebfc87f211e60c1699e091c39540e93b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350039/commits/8a9b8cd39e28342b0f051ec139f96b3ab2df7233
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/kde/plasma/plasma-workspace/default.nix            | 4 ++--
- pkgs/kde/plasma/plasma-workspace/dependency-paths.patch | 4 ++--
+ pkgs/by-name/is/isc-cron/0000-nixpkgs-specific.diff | 4 ++--
+ pkgs/by-name/is/isc-cron/package.nix                | 4 ++--
  2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/kde/plasma/plasma-workspace/default.nix b/pkgs/kde/plasma/plasma-workspace/default.nix
-index 2dd596efffa5..6225f7c3b77c 100644
---- a/pkgs/kde/plasma/plasma-workspace/default.nix
-+++ b/pkgs/kde/plasma/plasma-workspace/default.nix
-@@ -24,8 +24,8 @@ mkKdeDerivation {
-   patches = [
+diff --git a/pkgs/by-name/is/isc-cron/0000-nixpkgs-specific.diff b/pkgs/by-name/is/isc-cron/0000-nixpkgs-specific.diff
+index 0bf0a9bd6177..9bf9f89ddee2 100644
+--- a/pkgs/by-name/is/isc-cron/0000-nixpkgs-specific.diff
++++ b/pkgs/by-name/is/isc-cron/0000-nixpkgs-specific.diff
+@@ -35,10 +35,10 @@ diff -Naur cron-old/pathnames.h cron-new/pathnames.h
+ +#define _PATH_SENDMAIL "@sendmailPath@"
+ +
+ +#undef _PATH_VI
+-+#define _PATH_VI "@VIPATH@"
+++#define _PATH_VI "@viPath@"
+ +
+ +#undef _PATH_DEFPATH
+-+#define _PATH_DEFPATH "@DEFPATH@"
+++#define _PATH_DEFPATH "@defPath@"
+ +
+ +/* Nixpkgs-specific patch end */
+ +
+diff --git a/pkgs/by-name/is/isc-cron/package.nix b/pkgs/by-name/is/isc-cron/package.nix
+index b52086fca473..61633c6c9c88 100644
+--- a/pkgs/by-name/is/isc-cron/package.nix
++++ b/pkgs/by-name/is/isc-cron/package.nix
+@@ -20,8 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
      (substituteAll {
-       src = ./dependency-paths.patch;
--      dbus-send = lib.getExe' dbus "dbus-send";
--      fc-match = lib.getExe' fontconfig "fc-match";
-+      dbusSend = lib.getExe' dbus "dbus-send";
-+      fcMatch = lib.getExe' fontconfig "fc-match";
-       lsof = lib.getExe lsof;
-       qdbus = lib.getExe' qttools "qdbus";
-       xmessage = lib.getExe xorg.xmessage;
-diff --git a/pkgs/kde/plasma/plasma-workspace/dependency-paths.patch b/pkgs/kde/plasma/plasma-workspace/dependency-paths.patch
-index d84e6dda7278..561655dde280 100644
---- a/pkgs/kde/plasma/plasma-workspace/dependency-paths.patch
-+++ b/pkgs/kde/plasma/plasma-workspace/dependency-paths.patch
-@@ -46,7 +46,7 @@ index f5034455c9..8ea57813a1 100644
-      connect(m_proc, &QProcess::readyReadStandardOutput, this, &CFcQuery::data);
-  
- -    m_proc->start(u"fc-match"_s, args);
--+    m_proc->start(u"@fc-match@"_s, args);
-++    m_proc->start(u"@fcMatch@"_s, args);
-  }
-  
-  void CFcQuery::procExited()
-@@ -143,5 +143,5 @@ index 1e903130a9..1d807a8526 100644
-  [Service]
-  Type=oneshot
- -ExecStart=dbus-send --session --reply-timeout=1 --type=method_call --dest=org.kde.KSplash /KSplash org.kde.KSplash.setStage string:ready
--+ExecStart=@dbus-send@ --session --reply-timeout=1 --type=method_call --dest=org.kde.KSplash /KSplash org.kde.KSplash.setStage string:ready
-++ExecStart=@dbusSend@ --session --reply-timeout=1 --type=method_call --dest=org.kde.KSplash /KSplash org.kde.KSplash.setStage string:ready
-  Slice=session.slice
+       src = ./0000-nixpkgs-specific.diff;
+       inherit sendmailPath;
+-      VIPATH = lib.getExe' vim "vim";
+-      DEFPATH = lib.concatStringsSep ":" [
++      viPath = lib.getExe' vim "vim";
++      defPath = lib.concatStringsSep ":" [
+         "/run/wrappers/bin"
+         "/nix/var/nix/profiles/default/bin"
+         "/run/current-system/sw/bin"

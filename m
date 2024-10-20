@@ -1,25 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr: expose configuration of data directory
-Date: Sat, 12 Oct 2024 21:54:12 +0000
-Message-ID: <302919.rc1797782217@nixpkgs.nixlore.dev>
-In-Reply-To: <302919.patch.1cf88e68bd10@nixpkgs.nixlore.dev>
-References: <302919@nixpkgs.nixlore.dev> <302919.patch.1cf88e68bd10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] ethercat: Kernel module, documentation, NixOS module and VM test
+Date: Sun, 20 Oct 2024 13:34:51 +0000
+Message-ID: <302959.c2424965035@nixpkgs.nixlore.dev>
+In-Reply-To: <302959@nixpkgs.nixlore.dev>
+References: <302959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302919#discussion_r1797782217
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302959#issuecomment-2424965035
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/prowlarr.nix b/nixos/modules/services/misc/prowlarr.nix
-> @@ -31,7 +37,7 @@ in
->          Type = "simple";
->          DynamicUser = true;
->          StateDirectory = "prowlarr";
-
-Systemd probaly doesn't need to create a state directory if the data dir is not the default.
-
-```suggestion
-        StateDirectory = lib.mkIf (cfg.dataDir == "/var/lib/prowlarr"") "prowlarr";
-```
+Sorry, my fault. Fixed in 5c3fa7f454ff7860ab26b6208a0f9f8ccc118293

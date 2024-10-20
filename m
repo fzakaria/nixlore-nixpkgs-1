@@ -1,88 +1,100 @@
-From: "happysalada" <raphael@megzari.com>
+From: "frankplow" <frankplow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflare-dydns: 4.1 -> 5.0
-Date: Sun, 20 Oct 2024 10:23:51 +0000
-Message-ID: <349990.patch.f90bad19d57e@nixpkgs.nixlore.dev>
-In-Reply-To: <349990@nixpkgs.nixlore.dev>
-References: <349990@nixpkgs.nixlore.dev>
+Subject: Build failure: python312Packages.mlx
+Date: Sun, 20 Oct 2024 10:25:26 +0000
+Message-ID: <349991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349990/commits/f90bad19d57e8f23647bb48c545946cfce4276e5
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349991
+X-GitHub-Login: frankplow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cloudflare-dyndns/default.nix  | 39 +++++++------------
- 1 file changed, 13 insertions(+), 26 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/networking/cloudflare-dyndns/default.nix b/pkgs/applications/networking/cloudflare-dyndns/default.nix
-index 087b3c66f00d..cf013c5d69ac 100644
---- a/pkgs/applications/networking/cloudflare-dyndns/default.nix
-+++ b/pkgs/applications/networking/cloudflare-dyndns/default.nix
-@@ -1,52 +1,39 @@
--{ lib
--, python3
--, fetchFromGitHub
--, fetchpatch
-+{
-+  lib,
-+  python3,
-+  fetchFromGitHub,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "cloudflare-dyndns";
--  version = "4.1";
--  format = "pyproject";
-+  version = "5.0";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kissgyorgy";
--    repo = pname;
-+    repo = "cloudflare-dyndns";
-     rev = "v${version}";
--    hash = "sha256-6Q5fpJ+HuQ+hc3xTtB5tR43pn9WZ0nZZR723iLAkpis=";
-+    hash = "sha256-tI6qdNxIMEuAR+BcqsRi2EBXTQnfdDLKW7Y+fbcmlao=";
-   };
- 
--  nativeBuildInputs = with python3.pkgs; [
-+  build-system = with python3.pkgs; [
-     poetry-core
-   ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3.pkgs; [
-     attrs
-     click
-     cloudflare
--    pydantic_1
-+    pydantic
-     requests
-+    httpx
-+    truststore
-   ];
- 
-   nativeCheckInputs = with python3.pkgs; [
-     pytestCheckHook
-   ];
- 
--  patches = [
--    # Switch to poetry-core, https://github.com/kissgyorgy/cloudflare-dyndns/pull/22
--    (fetchpatch {
--      name = "switch-to-poetry-core.patch";
--      url = "https://github.com/kissgyorgy/cloudflare-dyndns/commit/741ed1ccb3373071ce15683a3b8ddc78d64866f8.patch";
--      sha256 = "sha256-mjSah0DWptZB6cjhP6dJg10BpJylPSQ2K4TKda7VmHw=";
--    })
--  ];
--
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace 'click = "^7.0"' 'click = "*"' \
--      --replace 'attrs = "^21.1.0"' 'attrs = "*"'
--  '';
--
-   disabledTests = [
-     "test_get_ipv4"
-   ];
+Steps to reproduce the behavior:
+1. build *python312Packages.mlx*
+
+### Build log
+
+```
+building '/nix/store/3k44i7x4ankwdy9bmqwp3a7iai9fiqml-python3.12-mlx-0.15.1.drv'...
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing pypa-build-hook
+Using pypaBuildPhase
+Sourcing python-runtime-deps-check-hook
+Using pythonRuntimeDepsCheckHook
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Running phase: unpackPhase
+unpacking source archive /nix/store/bhqxxi8xbj6s0ihm9fkcmpj76an6jdxx-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/tests/vmap_tests.cpp
+Running phase: patchPhase
+applying patch /nix/store/ng4rhriprg9plh77cs1dljk422624xcf-disable-accelerate.patch
+patching file CMakeLists.txt
+Hunk #1 FAILED at 104.
+1 out of 1 hunk FAILED -- saving rejects to file CMakeLists.txt.rej
+error: builder for '/nix/store/3k44i7x4ankwdy9bmqwp3a7iai9fiqml-python3.12-mlx-0.15.1.drv' failed with exit code 1;
+       last 22 log lines:
+       > Sourcing python-remove-tests-dir-hook
+       > Sourcing python-catch-conflicts-hook.sh
+       > Sourcing python-remove-bin-bytecode-hook.sh
+       > Sourcing pypa-build-hook
+       > Using pypaBuildPhase
+       > Sourcing python-runtime-deps-check-hook
+       > Using pythonRuntimeDepsCheckHook
+       > Sourcing pypa-install-hook
+       > Using pypaInstallPhase
+       > Sourcing python-imports-check-hook.sh
+       > Using pythonImportsCheckPhase
+       > Sourcing python-namespaces-hook
+       > Sourcing python-catch-conflicts-hook.sh
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/bhqxxi8xbj6s0ihm9fkcmpj76an6jdxx-source
+       > source root is source
+       > setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/tests/vmap_tests.cpp
+       > Running phase: patchPhase
+       > applying patch /nix/store/ng4rhriprg9plh77cs1dljk422624xcf-disable-accelerate.patch
+       > patching file CMakeLists.txt
+       > Hunk #1 FAILED at 104.
+       > 1 out of 1 hunk FAILED -- saving rejects to file CMakeLists.txt.rej
+       For full logs, run 'nix-store -l /nix/store/3k44i7x4ankwdy9bmqwp3a7iai9fiqml-python3.12-mlx-0.15.1.drv'.
+error: 1 dependencies of derivation '/nix/store/bclii9bif2jcxwjlfsgzcfyzf7a4rlm7-python3-3.12.6-env.drv' failed to build
+```
+
+### Notify maintainers
+
+@viraptor 
+
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.6.0, macOS 14.6.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.24.9`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/349991

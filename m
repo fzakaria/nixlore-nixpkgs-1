@@ -1,103 +1,57 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cargo-tauri.hook: use finalPackage as cargo-tauri
-Date: Sun, 20 Oct 2024 11:18:56 +0000
-Message-ID: <350002.patch.b7d366366ba5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] surrealist: use simplify overriding logic for cargo-tauri_2.hook
+Date: Sun, 20 Oct 2024 11:18:57 +0000
+Message-ID: <350002.patch.0bf661a12910@nixpkgs.nixlore.dev>
 In-Reply-To: <350002@nixpkgs.nixlore.dev>
 References: <350002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350002/commits/b7d366366ba55975a9a8bf8340fe0fd3ebdc688f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350002/commits/0bf661a129107508a63d4e63f782c68e1d833305
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-tauri/package.nix | 107 +++++++++++++-----------
- 1 file changed, 57 insertions(+), 50 deletions(-)
+ pkgs/by-name/ca/cargo-tauri/package.nix | 31 +++++++++++++------------
+ pkgs/by-name/su/surrealist/package.nix  |  2 +-
+ 2 files changed, 17 insertions(+), 16 deletions(-)
 
 diff --git a/pkgs/by-name/ca/cargo-tauri/package.nix b/pkgs/by-name/ca/cargo-tauri/package.nix
-index 1746042b4287..0c04b94ca11a 100644
+index 0c04b94ca11a..c0f51dc6eab9 100644
 --- a/pkgs/by-name/ca/cargo-tauri/package.nix
 +++ b/pkgs/by-name/ca/cargo-tauri/package.nix
-@@ -12,63 +12,70 @@
-   webkitgtk_4_0,
- }:
+@@ -48,21 +48,6 @@ let
+         ]
+       );
  
--rustPlatform.buildRustPackage rec {
--  pname = "tauri";
--  version = "1.7.1-unstable-2024-08-16";
-+let
-+  cargo-tauri = rustPlatform.buildRustPackage rec {
-+    pname = "tauri";
-+    version = "1.7.1-unstable-2024-08-16";
+-    meta = {
+-      description = "Build smaller, faster, and more secure desktop applications with a web frontend";
+-      homepage = "https://tauri.app/";
+-      changelog = "https://github.com/tauri-apps/tauri/releases/tag/tauri-v${version}";
+-      license = with lib.licenses; [
+-        asl20 # or
+-        mit
+-      ];
+-      maintainers = with lib.maintainers; [
+-        dit7ya
+-        getchoo
+-        happysalada
+-      ];
+-      mainProgram = "cargo-tauri";
+-    };
+   };
+ in
  
--  src = fetchFromGitHub {
--    owner = "tauri-apps";
--    repo = "tauri";
--    rev = "2b61447dfc167ec11724f99671bf9e2de0bf6768";
--    hash = "sha256-gKG7olZuTCkW+SKI3FVZqgS6Pp5hFemRJshdma8rpyg=";
--  };
-+    src = fetchFromGitHub {
-+      owner = "tauri-apps";
-+      repo = "tauri";
-+      rev = "2b61447dfc167ec11724f99671bf9e2de0bf6768";
-+      hash = "sha256-gKG7olZuTCkW+SKI3FVZqgS6Pp5hFemRJshdma8rpyg=";
-+    };
- 
--  # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
--  # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
--  sourceRoot = "${src.name}/tooling/cli";
-+    # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
-+    # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
-+    sourceRoot = "${src.name}/tooling/cli";
- 
--  cargoHash = "sha256-VXg/dAhwPTSrLwJm8HNzAi/sVF9RqgpHIF3PZe1LjSA=";
-+    cargoHash = "sha256-VXg/dAhwPTSrLwJm8HNzAi/sVF9RqgpHIF3PZe1LjSA=";
- 
--  nativeBuildInputs = [ pkg-config ];
-+    nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs =
--    [ openssl ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      gtk3
--      libsoup
--      webkitgtk_4_0
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin (
--      with darwin.apple_sdk.frameworks;
--      [
--        CoreServices
--        Security
--        SystemConfiguration
-+    buildInputs =
-+      [ openssl ]
-+      ++ lib.optionals stdenv.hostPlatform.isLinux [
-+        gtk3
-+        libsoup
-+        webkitgtk_4_0
-       ]
--    );
--
--  passthru = {
--    # See ./doc/hooks/tauri.section.md
--    hook = callPackage ./hook.nix { };
-+      ++ lib.optionals stdenv.hostPlatform.isDarwin (
-+        with darwin.apple_sdk.frameworks;
-+        [
-+          CoreServices
-+          Security
-+          SystemConfiguration
-+        ]
-+      );
- 
--    tests = {
--      setupHooks = callPackage ./test-app.nix { };
+@@ -77,5 +62,21 @@ cargo-tauri.overrideAttrs (
+         setupHooks = callPackage ./test-app.nix { cargo-tauri = finalAttrs.finalPackage; };
+       };
+     };
++
 +    meta = {
 +      description = "Build smaller, faster, and more secure desktop applications with a web frontend";
 +      homepage = "https://tauri.app/";
-+      changelog = "https://github.com/tauri-apps/tauri/releases/tag/tauri-v${version}";
++      changelog = "https://github.com/tauri-apps/tauri/releases/tag/tauri-v${finalAttrs.version}";
 +      license = with lib.licenses; [
 +        asl20 # or
 +        mit
@@ -108,36 +62,19 @@ index 1746042b4287..0c04b94ca11a 100644
 +        happysalada
 +      ];
 +      mainProgram = "cargo-tauri";
-     };
-   };
-+in
- 
--  meta = {
--    description = "Build smaller, faster, and more secure desktop applications with a web frontend";
--    homepage = "https://tauri.app/";
--    changelog = "https://github.com/tauri-apps/tauri/releases/tag/tauri-v${version}";
--    license = with lib.licenses; [
--      asl20 # or
--      mit
--    ];
--    maintainers = with lib.maintainers; [
--      dit7ya
--      getchoo
--      happysalada
--    ];
--    mainProgram = "cargo-tauri";
--  };
--}
-+# We use overrideAttrs, since we can't directly use the finalAttrs pattern with buildRustPackage
-+cargo-tauri.overrideAttrs (
-+  finalAttrs: prevAttrs: {
-+    passthru = {
-+      # See ./doc/hooks/tauri.section.md
-+      hook = callPackage ./hook.nix { cargo-tauri = finalAttrs.finalPackage; };
-+
-+      tests = {
-+        setupHooks = callPackage ./test-app.nix { cargo-tauri = finalAttrs.finalPackage; };
-+      };
 +    };
-+  }
-+)
+   }
+ )
+diff --git a/pkgs/by-name/su/surrealist/package.nix b/pkgs/by-name/su/surrealist/package.nix
+index 82d872ea1f7b..62e3bd5b87e6 100644
+--- a/pkgs/by-name/su/surrealist/package.nix
++++ b/pkgs/by-name/su/surrealist/package.nix
+@@ -90,7 +90,7 @@ in stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     cargo
+-    (cargo-tauri.hook.override { cargo-tauri = cargo-tauri_2; })
++    cargo-tauri_2.hook
+     gobject-introspection
+     makeBinaryWrapper
+     nodejs

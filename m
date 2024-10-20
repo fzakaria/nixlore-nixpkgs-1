@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "9p4" <9p4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] uhd: 4.6.0.0 -> 4.7.0.0
-Date: Sun, 20 Oct 2024 00:19:24 +0000
-Message-ID: <349079.c2424324486@nixpkgs.nixlore.dev>
-In-Reply-To: <349079@nixpkgs.nixlore.dev>
-References: <349079@nixpkgs.nixlore.dev>
+Subject: Re: Yubikey not recognised by gpg
+Date: Sun, 20 Oct 2024 02:35:58 +0000
+Message-ID: <349249.c2424449010@nixpkgs.nixlore.dev>
+In-Reply-To: <349249@nixpkgs.nixlore.dev>
+References: <349249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349079#issuecomment-2424324486
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349249#issuecomment-2424449010
+X-GitHub-Login: 9p4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can be merged if there are no objections if you ask me.
+Downgrading CCID to 1.5.5 fixes the issue.

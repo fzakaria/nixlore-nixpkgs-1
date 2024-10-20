@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] substituteAll: disallow invalid arguments, fix plasma-workspace
-Date: Sun, 20 Oct 2024 15:38:50 +0000
-Message-ID: <350039.rc1807874606@nixpkgs.nixlore.dev>
-In-Reply-To: <350039.patch.05624e48e28d@nixpkgs.nixlore.dev>
-References: <350039@nixpkgs.nixlore.dev> <350039.patch.05624e48e28d@nixpkgs.nixlore.dev>
+Date: Sun, 20 Oct 2024 15:41:17 +0000
+Message-ID: <350039.rc1807875139@nixpkgs.nixlore.dev>
+In-Reply-To: <350039.rc1807874606@nixpkgs.nixlore.dev>
+References: <350039@nixpkgs.nixlore.dev> <350039.rc1807874606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350039#discussion_r1807874606
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350039#discussion_r1807875139
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # keep this in sync with substituteAll
 > +  isInvalidArgName = x: builtins.match "^[a-z][a-zA-Z0-9_]*$" x == null;
 
-At least in bash variable names can also start with underscores and can be one character long.
+That's the exact regex `substituteAll` uses.

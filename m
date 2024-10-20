@@ -1,19 +1,19 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencomposite: use vendored OpenXR
-Date: Sat, 19 Oct 2024 23:37:00 +0000
-Message-ID: <348878.r2379791895@nixpkgs.nixlore.dev>
-In-Reply-To: <348878@nixpkgs.nixlore.dev>
-References: <348878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] immich: 1.117.0 -> 1.118.1
+Date: Sun, 20 Oct 2024 04:23:40 +0000
+Message-ID: <348890.c2424569276@nixpkgs.nixlore.dev>
+In-Reply-To: <348890@nixpkgs.nixlore.dev>
+References: <348890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348878#pullrequestreview-2379791895
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348890#issuecomment-2424569276
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Why did people approve even though immich-machine-learning doesn't even build?
+> 
+> haha it never built for me with cuda, so I've it disabled.
 
-LGTM. thanks!
-
-Reviewed-by: Titaniumtown <Titaniumtown@users.noreply.github.com>
+Did you try overriding `onnxruntime` with `onnxruntime-gpu`?

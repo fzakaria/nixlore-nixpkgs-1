@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nnn: add gnused dependency
-Date: Sun, 20 Oct 2024 20:39:51 +0000
-Message-ID: <350019.merged.1729456791@nixpkgs.nixlore.dev>
-In-Reply-To: <350019@nixpkgs.nixlore.dev>
-References: <350019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windmill: 1.333.2 -> 1.410.3
+Date: Sun, 20 Oct 2024 21:06:49 +0000
+Message-ID: <350049.merged.1729458409@nixpkgs.nixlore.dev>
+In-Reply-To: <350049@nixpkgs.nixlore.dev>
+References: <350049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350019
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350049
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa898eb8cc17e2a60caa361f94d714e1714c9711.
+Merged into master as 17c2b8e1dca2129638f4c38a579ef869786e22ff.

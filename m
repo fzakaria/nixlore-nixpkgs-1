@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] msolve: 0.7.2 -> 0.7.3
-Date: Sun, 20 Oct 2024 11:21:38 +0000
-Message-ID: <349779.c2424862166@nixpkgs.nixlore.dev>
-In-Reply-To: <349779@nixpkgs.nixlore.dev>
-References: <349779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nushellPlugins.dbus: init at 0.12.0
+Date: Sun, 20 Oct 2024 11:23:34 +0000
+Message-ID: <349887.c2424862733@nixpkgs.nixlore.dev>
+In-Reply-To: <349887@nixpkgs.nixlore.dev>
+References: <349887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349779#issuecomment-2424862166
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349887#issuecomment-2424862733
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 349779`
+Command: `nixpkgs-review pr 349887`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- msolve
+- nushellPlugins.dbus

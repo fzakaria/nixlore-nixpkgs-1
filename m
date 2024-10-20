@@ -1,17 +1,15 @@
-From: "bmillwood" <bmillwood@users.noreply.github.com>
+From: "Jdogzz" <Jdogzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jaxlib: update cudaSupport hash
-Date: Sun, 20 Oct 2024 13:58:33 +0000
-Message-ID: <348883.c2424976644@nixpkgs.nixlore.dev>
-In-Reply-To: <348883@nixpkgs.nixlore.dev>
-References: <348883@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libsForQt5.k3b
+Date: Sun, 20 Oct 2024 14:35:28 +0000
+Message-ID: <348919.c2425016886@nixpkgs.nixlore.dev>
+In-Reply-To: <348919@nixpkgs.nixlore.dev>
+References: <348919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348883#issuecomment-2424976644
-X-GitHub-Login: bmillwood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348919#issuecomment-2425016886
+X-GitHub-Login: Jdogzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the CI is upset that this isn't targeting `master`.
-
-Also is it just https://github.com/NixOS/nixpkgs/issues/321920 again? (I'm not very familiar with this stuff, this is just from searching for issues and PRs)
+I just got a build failure for k3b that finished towards the end, here's my log: https://pastebin.com/hspqnMe4

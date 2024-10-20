@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustdesk: 1.3.0 -> 1.3.1
-Date: Sun, 20 Oct 2024 02:03:07 +0000
-Message-ID: <349891.c2424404718@nixpkgs.nixlore.dev>
-In-Reply-To: <349891@nixpkgs.nixlore.dev>
-References: <349891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliases: keep the `utillinux` alias until `node2nix` is phased out
+Date: Sun, 20 Oct 2024 02:33:54 +0000
+Message-ID: <349783.c2424439122@nixpkgs.nixlore.dev>
+In-Reply-To: <349783@nixpkgs.nixlore.dev>
+References: <349783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349891#issuecomment-2424404718
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349783#issuecomment-2424439122
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-update seems to have downgraded a bunch of versions in the cargo lock and reintroduced the duplicate dependency in the cargo.lock. Might be nice to have a proper update script in this derivation.
+The whole variable should be removed
+
+Should also be fixed upstream too @svanderburg https://github.com/svanderburg/node2nix/blob/master/nix/node-env.nix#L7

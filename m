@@ -1,45 +1,47 @@
-From: "ttrei" <ttrei@users.noreply.github.com>
+From: "Reinis Taukulis" <reinis.taukulis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.avante-nvim: 2024-09-30 -> 2024-10-18
-Date: Sun, 20 Oct 2024 18:39:37 +0000
-Message-ID: <350080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.avante-nvim: 2024-09-30 -> 2024-10-18
+Date: Sun, 20 Oct 2024 18:39:38 +0000
+Message-ID: <350080.patch.7e32c422e600@nixpkgs.nixlore.dev>
+In-Reply-To: <350080@nixpkgs.nixlore.dev>
+References: <350080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350080/commits/7e32c422e600b1f03bb9bad3f9d76872a35341eb
 X-GitHub-Login: ttrei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vim/plugins/avante-nvim/default.nix          | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350080
-base-commit: b080a9225501fb83ea28299f9cf65fe67bf9cdfd
+diff --git a/pkgs/applications/editors/vim/plugins/avante-nvim/default.nix b/pkgs/applications/editors/vim/plugins/avante-nvim/default.nix
+index 936d12af0434..d31ce3e661c8 100644
+--- a/pkgs/applications/editors/vim/plugins/avante-nvim/default.nix
++++ b/pkgs/applications/editors/vim/plugins/avante-nvim/default.nix
+@@ -10,13 +10,13 @@
+ }:
+ 
+ let
+-  version = "2024-09-30";
++  version = "2024-10-18";
+ 
+   src = fetchFromGitHub {
+     owner = "yetone";
+     repo = "avante.nvim";
+-    rev = "0705234991d03170a72582085dc508600a03a779";
+-    hash = "sha256-tAigYqS3ZAtZJp7RaarbXrDxrjiYu2wjNHq6GP/BMfk=";
++    rev = "36b23cef16c2c624c34bea213f01c06782d2ca40";
++    hash = "sha256-QUFcJMbfr5BAS04ig1IHLCMLACeQhFVH9ZCH/VD8i8Y=";
+   };
+ 
+   meta = with lib; {
+@@ -71,6 +71,5 @@ vimUtils.buildVimPlugin {
+     '';
+ 
+   doInstallCheck = true;
+-  # TODO: enable after https://github.com/NixOS/nixpkgs/pull/342240 merged
+-  # nvimRequireCheck = "avante";
++  nvimRequireCheck = "avante";
+ }

@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "prehonor" <prehonor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.eq3btsmart: 1.1.9 -> 1.2.0
-Date: Sun, 20 Oct 2024 03:21:43 +0000
-Message-ID: <349906.patch.e72ffb739e04@nixpkgs.nixlore.dev>
-In-Reply-To: <349906@nixpkgs.nixlore.dev>
-References: <349906@nixpkgs.nixlore.dev>
+Subject: update posgresql major failed followed by https://wiki.nixos.org/wiki/PostgreSQL
+Date: Sun, 20 Oct 2024 03:21:49 +0000
+Message-ID: <349907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349906/commits/e72ffb739e048120772314100169d3033626e555
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349907
+X-GitHub-Login: prehonor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/eq3btsmart/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+sudo -u postgres pg_upgrade -b "$(nix build --no-link --print-out-paths nixpkgs#postgresql_15.out)/bin" -B /run/current-system/sw/bin -d /data/psql -D /data/psql16
 
-diff --git a/pkgs/development/python-modules/eq3btsmart/default.nix b/pkgs/development/python-modules/eq3btsmart/default.nix
-index 5fc267fe2e21..908dc2ac979e 100644
---- a/pkgs/development/python-modules/eq3btsmart/default.nix
-+++ b/pkgs/development/python-modules/eq3btsmart/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "eq3btsmart";
--  version = "1.1.9";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "EuleMitKeule";
-     repo = "eq3btsmart";
-     rev = "refs/tags/${version}";
--    hash = "sha256-7kJqPygX2Oc7fz31qZWrS1ZA+kANZr8vxOwarUzgp/M=";
-+    hash = "sha256-Z3GfUTh3qp5ICJAYsCO6ufw/Jd5FDjOaQE9SaD3H0IU=";
-   };
- 
-   build-system = [ poetry-core ];
+You must have read and write access in the current directory.
+Failure, exiting
+
+ls -ls /data
+总计 16
+8 drwxr-xr-x 11 prehonor users    4096 10月20日 09:35 data_sina
+0 drwxr-x---  3 prehonor users      33 10月20日 10:40 pgsql16
+4 drwxr-x--- 19 postgres postgres 4096 10月20日 09:43 psql
+4 drwxr-x--- 20 postgres postgres 4096 10月20日 11:16 psql16
+0 -rw-r--r--  1 prehonor users       0 2023年 2月 7日 test.txt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/349907

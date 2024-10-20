@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 8.129.0.202 -> 8.130.0.205
-Date: Sun, 20 Oct 2024 22:04:29 +0000
-Message-ID: <349373.c2425247474@nixpkgs.nixlore.dev>
-In-Reply-To: <349373@nixpkgs.nixlore.dev>
-References: <349373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] outguess: nixfmt; enable strictDeps; modernize
+Date: Sun, 20 Oct 2024 22:04:46 +0000
+Message-ID: <349412.merged.1729461886@nixpkgs.nixlore.dev>
+In-Reply-To: <349412@nixpkgs.nixlore.dev>
+References: <349412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349373#issuecomment-2425247474
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349412
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #350102
+Merged into master as 1b678e53e56bef07ef7804e38168360eb3f04ae9.

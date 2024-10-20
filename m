@@ -1,49 +1,49 @@
-From: "Troels Henriksen" <athas@sigkill.dk>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ispc: 1.24.0 -> 1.25.0
-Date: Sun, 20 Oct 2024 20:07:23 +0000
-Message-ID: <350090.patch.7e38e7d4a903@nixpkgs.nixlore.dev>
-In-Reply-To: <350090@nixpkgs.nixlore.dev>
-References: <350090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.torch: enable vulkan support
+Date: Sun, 20 Oct 2024 20:19:47 +0000
+Message-ID: <350091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350090/commits/7e38e7d4a903077d9cec737655c8d26616a277b6
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350091
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ispc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Enables building with Vulkan support. For now, this can be used by installing `python3Packages.torchWithVulkan`.
 
-diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
-index 2aa173fdde24..e60038481505 100644
---- a/pkgs/development/compilers/ispc/default.nix
-+++ b/pkgs/development/compilers/ispc/default.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation rec {
-   pname   = "ispc";
--  version = "1.24.0";
-+  version = "1.25.0";
- 
-   dontFixCmake = true; # https://github.com/NixOS/nixpkgs/pull/232522#issuecomment-2133803566
- 
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-     owner  = pname;
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "sha256-1Ns8w34fXgYrSu3XE89uowjaVoW3MOgKYV1Jb/XRj1Q=";
-+    sha256 = "sha256-DT8YjyAOdtAaWnCUvKRQGhPOazUkuRWkajBVK279Qhk=";
-   };
- 
-   nativeBuildInputs = [ cmake which m4 bison flex python3 llvmPackages.libllvm.dev tbb ] ++ lib.lists.optionals stdenv.hostPlatform.isDarwin [ xcode ];
-@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
-       echo "================================"
-       echo
-       (cd ../
--       PATH=${llvmPackages.clang}/bin:$PATH python run_tests.py -t $target --non-interactive --verbose --file=test_output.log
-+       PATH=${llvmPackages.clang}/bin:$PATH python scripts/run_tests.py -t $target --non-interactive --verbose --file=test_output.log
-        fgrep -q "No new fails"  test_output.log || exit 1)
-     done
-   '';
+Fixes https://github.com/NixOS/nixpkgs/issues/226998
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350091
+base-commit: df10ec72acee598ce41b23842d6e69c83c8477b3

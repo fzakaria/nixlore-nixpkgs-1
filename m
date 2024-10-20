@@ -1,43 +1,69 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shfmt: 3.9.0 -> 3.10.0
-Date: Sun, 20 Oct 2024 22:56:04 +0000
-Message-ID: <350110.patch.4787d7347f49@nixpkgs.nixlore.dev>
-In-Reply-To: <350110@nixpkgs.nixlore.dev>
-References: <350110@nixpkgs.nixlore.dev>
+Subject: gpclient refers to /usr/bin/gpservice
+Date: Sun, 20 Oct 2024 23:09:27 +0000
+Message-ID: <350111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350110/commits/4787d7347f49debcc4444890fc03c14ce180148d
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350111
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mvdan/sh/compare/v3.9.0...v3.10.0
----
- pkgs/tools/text/shfmt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Error trying to launch GUI.
 
-diff --git a/pkgs/tools/text/shfmt/default.nix b/pkgs/tools/text/shfmt/default.nix
-index cceda4e15525..4cf05bd98a76 100644
---- a/pkgs/tools/text/shfmt/default.nix
-+++ b/pkgs/tools/text/shfmt/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "shfmt";
--  version = "3.9.0";
-+  version = "3.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "mvdan";
-     repo = "sh";
-     rev = "v${version}";
--    hash = "sha256-sYfMMKBqaYf3dfFcxE9awUMW+Hk7ps0/zpVFHul7GWM=";
-+    hash = "sha256-UI/f5EC5OOvwrxP1wfnNgEpY1DCwmekQohTILRvM2Gc=";
-   };
- 
--  vendorHash = "sha256-xm5qKSg7OU++mVtTeRwefL3J1Uf+a0nFdtlD7eulI8s=";
-+  vendorHash = "sha256-p52IIzkAkcnqbxXBqQ92crYBrD84wQb/uVsTWX8EsPE=";
- 
-   subPackages = [ "cmd/shfmt" ];
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `gpclient launch-gui`
+2. Observe failure
+
+### Expected behavior
+Should open GUI
+
+### Screenshots
+```
+# gpclient launch-gui
+[2024-10-20T23:01:11Z INFO  gpclient::cli] gpclient started: 2.3.7 (2024-10-12)
+[2024-10-20T23:01:11Z INFO  gpclient::launch_gui] Log file: /home/brian/.local/share/gpclient/gpclient.log
+[2024-10-20T23:01:11Z INFO  gpclient::launch_gui] Service exited with status: exit status: 127
+
+# cat /home/brian/.local/share/gpclient/gpclient.log
+Error accessing /usr/bin/gpservice: No such file or directory
+``
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+<!--
+Please @ people who are in the `meta.maintainers` list of the offending package or module.
+If in doubt, check `git blame` for whoever last touched something.
+-->
+
+@Binary-Eater 
+
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.57, NixOS, 24.11 (Vicuna), 24.11.20241018.4c2fcb0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/riqkpszjqk02bi1wppfg8ip5xvh102qd-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350111

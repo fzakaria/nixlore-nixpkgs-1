@@ -1,41 +1,33 @@
-From: "K900" <me@0upti.me>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.smartthinq-sensors: 0.40.1 -> 0.40.3
-Date: Sun, 20 Oct 2024 19:56:32 +0000
-Message-ID: <350088.patch.0b0cbe18c613@nixpkgs.nixlore.dev>
-In-Reply-To: <350088@nixpkgs.nixlore.dev>
-References: <350088@nixpkgs.nixlore.dev>
+Subject: Package request: nixos/anonaddy
+Date: Sun, 20 Oct 2024 20:01:27 +0000
+Message-ID: <350089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350088/commits/0b0cbe18c613ae96f0947eaad7166ea42f5a4e02
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350089
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ollo69/ha-smartthinq-sensors/compare/v0.40.1...v0.40.3
+**Project description**
 
-Changelog: https://github.com/ollo69/ha-smartthinq-sensors/releases/tag/v0.40.3
+Anonymous email forwarding service.
+
+**Metadata**
+
+* homepage URL: https://addy.io/
+* source URL: https://github.com/anonaddy/anonaddy
+* selfhost guide URL: https://addy.io/self-hosting/
+* license: AGPL-3.0
+* platforms: linux
+
 ---
- .../custom-components/smartthinq-sensors/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/smartthinq-sensors/default.nix b/pkgs/servers/home-assistant/custom-components/smartthinq-sensors/default.nix
-index 348b6aa7d288..e107d1dcd5e6 100644
---- a/pkgs/servers/home-assistant/custom-components/smartthinq-sensors/default.nix
-+++ b/pkgs/servers/home-assistant/custom-components/smartthinq-sensors/default.nix
-@@ -9,13 +9,13 @@
- buildHomeAssistantComponent rec {
-   owner = "ollo69";
-   domain = "smartthinq_sensors";
--  version = "0.40.1";
-+  version = "0.40.3";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "ha-smartthinq-sensors";
-     rev = "v${version}";
--    hash = "sha256-15s4xQKNsjrhae8Cp6U0Ay3s/o8L9BjLvc+1Tu+ss1s=";
-+    hash = "sha256-mcxXBnVGrlVxbSi+IwmGJiWqy5PlQmHQl+hgW6i7NFc=";
-   };
- 
-   propagatedBuildInputs = [
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350089

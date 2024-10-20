@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bump yoda and rivet to next major versions, switch to hepmc3
-Date: Sun, 20 Oct 2024 21:47:05 +0000
-Message-ID: <349825.merged.1729460825@nixpkgs.nixlore.dev>
-In-Reply-To: <349825@nixpkgs.nixlore.dev>
-References: <349825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 1.61.0 -> 1.64.0
+Date: Sun, 20 Oct 2024 21:56:01 +0000
+Message-ID: <350015.c2425243613@nixpkgs.nixlore.dev>
+In-Reply-To: <350015@nixpkgs.nixlore.dev>
+References: <350015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349825
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350015#issuecomment-2425243613
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 306aabb533e1c4942133ccd46a07eae50de49104.
+Superseded by https://github.com/NixOS/nixpkgs/pull/350101

@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] antares: 0.7.28 -> 0.7.29
-Date: Sun, 20 Oct 2024 18:46:36 +0000
-Message-ID: <349806.merged.1729449996@nixpkgs.nixlore.dev>
-In-Reply-To: <349806@nixpkgs.nixlore.dev>
-References: <349806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] substituteAll: disallow invalid arguments, fix plasma-workspace
+Date: Sun, 20 Oct 2024 18:47:21 +0000
+Message-ID: <350039.c2425175544@nixpkgs.nixlore.dev>
+In-Reply-To: <350039@nixpkgs.nixlore.dev>
+References: <350039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349806
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350039#issuecomment-2425175544
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 758c5b51de027b382068ee900328f8dbb6339754.
+https://github.com/NixOS/nixpkgs/pull/350081

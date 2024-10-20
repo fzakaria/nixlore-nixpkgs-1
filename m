@@ -1,15 +1,47 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: optionally hide buy button
-Date: Sun, 20 Oct 2024 16:11:19 +0000
-Message-ID: <349147.closed.1729440679@nixpkgs.nixlore.dev>
-In-Reply-To: <349147@nixpkgs.nixlore.dev>
-References: <349147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fnlfmt: 0.3.1 -> 0.3.2
+Date: Sun, 20 Oct 2024 16:42:12 +0000
+Message-ID: <349207.c2425109962@nixpkgs.nixlore.dev>
+In-Reply-To: <349207@nixpkgs.nixlore.dev>
+References: <349207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349147
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349207#issuecomment-2425109962
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349207`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- fnlfmt
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- fnlfmt
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- fnlfmt
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- fnlfmt

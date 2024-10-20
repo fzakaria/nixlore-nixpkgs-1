@@ -1,13 +1,13 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] edopro: init
-Date: Sun, 20 Oct 2024 16:10:25 +0000
-Message-ID: <342365.rc1807881810@nixpkgs.nixlore.dev>
-In-Reply-To: <342365.rc1807771933@nixpkgs.nixlore.dev>
-References: <342365@nixpkgs.nixlore.dev> <342365.rc1807771933@nixpkgs.nixlore.dev>
+Date: Sun, 20 Oct 2024 16:20:10 +0000
+Message-ID: <342365.rc1807883872@nixpkgs.nixlore.dev>
+In-Reply-To: <342365.rc1807772220@nixpkgs.nixlore.dev>
+References: <342365@nixpkgs.nixlore.dev> <342365.rc1807772220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342365#discussion_r1807881810
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342365#discussion_r1807883872
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,24 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ed/edopro/package.nix b/pkgs/by-name/ed/edopro/package.nix
 > @@ -0,0 +1,267 @@
 > [...]
-> +      openal
-> +      SDL2
-> +      sqlite
-> +    ];
+> +      EDOPRO_DIR="''${XDG_DATA_HOME:-$HOME/.local/share}/edopro"
 > +
-> +    # nixpkgs' gcc stack currently appears to not support LTO
-> +    postPatch = ''
-> +      sed -i '/LinkTimeOptimization/d' ./premake5.lua
+> +      if [ ! -d $EDOPRO_DIR ]; then
+> +          mkdir -p $EDOPRO_DIR
+> +          cp -r ${assets.src}/{${assetsToCopy}} $EDOPRO_DIR
+> +
+> +          find $EDOPRO_DIR -type d -exec chmod u=rwx,go-rwx {} +
+> +          find $EDOPRO_DIR -type f -exec chmod u=rw,go-rwx {} +
 
-> Where
-
-Exactly here. I.e.
-
-```suggestion
-      substituteInPlace premake5.lua \
-        --replace-fail 'flags "LinkTimeOptimization"' 'removeflags "LinkTimeOptimization"'
-```
-
-> I didn't write this so I'm not familiar with that.
-
-Please do familiarise yourself with this if you want to submit & maintain the package. If anything here ever breaks, then *someone* will need to fix it.
+After testing it does work.

@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "snaar" <snaar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jibri in nixos 23.11 is broken
-Date: Fri, 18 Oct 2024 11:20:48 +0000
-Message-ID: <279811.closed.1729250448@nixpkgs.nixlore.dev>
-In-Reply-To: <279811@nixpkgs.nixlore.dev>
-References: <279811@nixpkgs.nixlore.dev>
+Subject: Re: steam, xivlauncher: Time in game for FFXIV (XIVLauncher) and FFXI (steam) is incorrectly reported
+Date: Sun, 20 Oct 2024 20:36:05 +0000
+Message-ID: <279893.c2425210104@nixpkgs.nixlore.dev>
+In-Reply-To: <279893@nixpkgs.nixlore.dev>
+References: <279893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279811
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279893#issuecomment-2425210104
+X-GitHub-Login: snaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Confirming this impacts every game for me in steam. Setting launch options to `env -u TZ %command%` works.

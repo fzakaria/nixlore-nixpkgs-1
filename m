@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "DavSanchez" <DavSanchez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustdesk: 1.3.0 -> 1.3.1
-Date: Sun, 20 Oct 2024 19:29:35 +0000
-Message-ID: <349891.c2425187807@nixpkgs.nixlore.dev>
-In-Reply-To: <349891@nixpkgs.nixlore.dev>
-References: <349891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aerospace: 0.14.2-Beta -> 0.15.2-Beta
+Date: Sun, 20 Oct 2024 19:34:12 +0000
+Message-ID: <349798.rc1807928191@nixpkgs.nixlore.dev>
+In-Reply-To: <349798.rc1807444168@nixpkgs.nixlore.dev>
+References: <349798@nixpkgs.nixlore.dev> <349798.rc1807444168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349891#issuecomment-2425187807
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349798#discussion_r1807928191
+X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did try building current on darwin and see the original errors I ran into during the update. So it does look like this only works on x86 linux atm. Going to mark darwin badPlatforms for this update and handle darwin support separately.
+> diff --git a/pkgs/by-name/ae/aerospace/package.nix b/pkgs/by-name/ae/aerospace/package.nix
+
+Oops! Thanks for the heads up, I didn’t notice it either. Fixed! :)

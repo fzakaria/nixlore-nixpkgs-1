@@ -1,12 +1,12 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] immersed: Fix runtime error with libgpg-error
-Date: Sun, 20 Oct 2024 17:50:31 +0000
-Message-ID: <349880.rc1807910496@nixpkgs.nixlore.dev>
+Date: Sun, 20 Oct 2024 17:50:45 +0000
+Message-ID: <349880.rc1807910589@nixpkgs.nixlore.dev>
 In-Reply-To: <349880.patch.cfac9c18427c@nixpkgs.nixlore.dev>
 References: <349880@nixpkgs.nixlore.dev> <349880.patch.cfac9c18427c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349880#discussion_r1807910496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349880#discussion_r1807910589
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/im/immersed/linux.nix b/pkgs/by-name/im/immersed/linux.nix
 > @@ -2,8 +2,63 @@
 > [...]
-> +, fribidi
-> +, harfbuzz
-> +, freetype
-> +, libthai
-> +, e2fsprogs
-> +, zlib
-> +, libp11
-> +, xorg
+> +  };
+> +in
+> +
+> +appimageTools.wrapAppImage rec {
+> +  inherit pname version meta;
+> +  src = src';
+> +
+> +  extraPkgs = pkgs: ([
 
 ```suggestion
-, appimageTools
+  extraPkgs = pkgs: with pkgs; ([
 ```

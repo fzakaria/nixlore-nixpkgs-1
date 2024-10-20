@@ -1,39 +1,128 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.bitarray: 2.9.2 -> 3.0.0
-Date: Sun, 20 Oct 2024 03:32:17 +0000
-Message-ID: <349911.patch.d643de11d373@nixpkgs.nixlore.dev>
-In-Reply-To: <349911@nixpkgs.nixlore.dev>
-References: <349911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] xorg.*: update
+Date: Sun, 20 Oct 2024 03:39:24 +0000
+Message-ID: <349897.c2424518044@nixpkgs.nixlore.dev>
+In-Reply-To: <349897@nixpkgs.nixlore.dev>
+References: <349897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349911/commits/d643de11d3739872a0abd92a77fed2ae55591ad3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349897#issuecomment-2424518044
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bitarray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+All upstream changes reviewed, nothing packaging related. `xkeyboard-config`, `xtrans` and `libXi` are intentionally left out to reduce rebuilds.
 
-diff --git a/pkgs/development/python-modules/bitarray/default.nix b/pkgs/development/python-modules/bitarray/default.nix
-index 426fa3f6874b..3890c2b57da8 100644
---- a/pkgs/development/python-modules/bitarray/default.nix
-+++ b/pkgs/development/python-modules/bitarray/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "bitarray";
--  version = "2.9.2";
-+  version = "3.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-qPKGpRoyMjcV13dV7ZWflL7xOXLpov5xtgnkDm0nlX4=";
-+    hash = "sha256-ogg9wg8Ngop833oWsg2uVqqw9D3E80ejswOfZXeZKwM=";
-   };
- 
-   checkPhase = ''
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349897`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 101 packages built:
+
+- cdesktopenv
+- cherry
+- clearlyU
+- creep
+- dina-font
+- dina-font.bdf
+- efont-unicode
+- efont-unicode.bdf
+- envypn-font
+- gohufont
+- grub2 (grub2_light)
+- grub2.debug (grub2_light.debug)
+- grub2_efi
+- grub2_efi.debug
+- grub2_pvgrub_image
+- grub2_xen
+- kdePackages.kdeplasma-addons
+- kdePackages.kdeplasma-addons.debug
+- kdePackages.kdeplasma-addons.dev
+- kdePackages.kdeplasma-addons.devtools
+- kdePackages.plasma-desktop
+- kdePackages.plasma-desktop.debug
+- kdePackages.plasma-desktop.dev
+- kdePackages.plasma-desktop.devtools
+- latte-dock
+- libsForQt5.plasma-desktop
+- lxqt.lxqt-config
+- nethack-qt
+- nethack-x11
+- os-prober
+- pa_applet
+- perl538Packages.OpenGL
+- perl538Packages.OpenGL.devdoc
+- perl538Packages.PDL
+- perl538Packages.PDL.devdoc
+- perl540Packages.OpenGL
+- perl540Packages.OpenGL.devdoc
+- perl540Packages.PDL
+- perl540Packages.PDL.devdoc
+- plasma-panel-colorizer
+- siji
+- siji.bdf
+- slic3r
+- terminus_font
+- tewi-font
+- timeshift
+- ucs-fonts
+- ucs-fonts.bdf
+- uni-vga
+- uni-vga.bdf
+- unifont
+- unscii
+- unscii.extra
+- uw-ttyp0
+- whitesur-kde
+- woeusb
+- woeusb-ng
+- woeusb-ng.dist
+- x3270
+- xdummy
+- xfce.xfce4-settings
+- xfce.xfce4-settings.dev
+- xorg.bdftopcf
+- xorg.fontadobe100dpi
+- xorg.fontadobe75dpi
+- xorg.fontadobeutopia100dpi
+- xorg.fontadobeutopia75dpi
+- xorg.fontarabicmisc
+- xorg.fontbh100dpi
+- xorg.fontbh75dpi
+- xorg.fontbhlucidatypewriter100dpi
+- xorg.fontbhlucidatypewriter75dpi
+- xorg.fontbitstream100dpi
+- xorg.fontbitstream75dpi
+- xorg.fontcronyxcyrillic
+- xorg.fontcursormisc
+- xorg.fontdaewoomisc
+- xorg.fontdecmisc
+- xorg.fontisasmisc
+- xorg.fontjismisc
+- xorg.fontmicromisc
+- xorg.fontmisccyrillic
+- xorg.fontmiscmisc
+- xorg.fontmuttmisc
+- xorg.fontschumachermisc
+- xorg.fontscreencyrillic
+- xorg.fontsonymisc
+- xorg.fontsunmisc
+- xorg.fonttosfnt
+- xorg.fontwinitzkicyrillic
+- xorg.xcmsdb
+- xorg.xf86inputevdev
+- xorg.xf86inputevdev.dev
+- xorg.xf86inputlibinput
+- xorg.xf86inputlibinput.dev
+- xorg.xf86videomga
+- xorg.xf86videor128
+- xorg.xkbprint
+- xorg.xmag
+- xorg.xwud
+- zutty

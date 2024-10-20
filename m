@@ -1,30 +1,18 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libjodycode: set meta.platforms
-Date: Sun, 20 Oct 2024 16:53:43 +0000
-Message-ID: <350054.patch.bbc84b1f56e2@nixpkgs.nixlore.dev>
-In-Reply-To: <350054@nixpkgs.nixlore.dev>
-References: <350054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manga-ocr: 0.1.12 -> 0.1.13
+Date: Sun, 20 Oct 2024 16:53:55 +0000
+Message-ID: <350050.rc1807890800@nixpkgs.nixlore.dev>
+In-Reply-To: <350050.patch.10e12eef3bc4@nixpkgs.nixlore.dev>
+References: <350050@nixpkgs.nixlore.dev> <350050.patch.10e12eef3bc4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350054/commits/bbc84b1f56e21b383db415ae03b7581ab3a971cf
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350050#discussion_r1807890800
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libjodycode/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/ma/manga-ocr/package.nix b/pkgs/by-name/ma/manga-ocr/package.nix
+> @@ -8,15 +8,15 @@ with python3Packages;
 
-diff --git a/pkgs/development/libraries/libjodycode/default.nix b/pkgs/development/libraries/libjodycode/default.nix
-index 28a564c9bc91..acac78266f88 100644
---- a/pkgs/development/libraries/libjodycode/default.nix
-+++ b/pkgs/development/libraries/libjodycode/default.nix
-@@ -37,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://codeberg.org/jbruchon/libjodycode";
-     changelog = "https://codeberg.org/jbruchon/libjodycode/src/branch/master/CHANGES.txt";
-     license = lib.licenses.mit;
-+    platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ pbsds ];
-   };
- })
+with python3Packages is also deprecated. See https://github.com/NixOS/nixpkgs/issues/208242

@@ -1,47 +1,54 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] substituteAll: disallow invalid arguments, fix plasma-workspace
-Date: Sun, 20 Oct 2024 15:33:55 +0000
-Message-ID: <350039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] kdePackages.plasma-workspace: fix substituteAll usage
+Date: Sun, 20 Oct 2024 15:33:56 +0000
+Message-ID: <350039.patch.ed8c856ebfc8@nixpkgs.nixlore.dev>
+In-Reply-To: <350039@nixpkgs.nixlore.dev>
+References: <350039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350039/commits/ed8c856ebfc87f211e60c1699e091c39540e93b1
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #350037, running a full eval to see if there's more.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/kde/plasma/plasma-workspace/default.nix            | 4 ++--
+ pkgs/kde/plasma/plasma-workspace/dependency-paths.patch | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350039
-base-commit: d26289ac86184ffc6a17d02c5a3eb5d980890f40
+diff --git a/pkgs/kde/plasma/plasma-workspace/default.nix b/pkgs/kde/plasma/plasma-workspace/default.nix
+index 2dd596efffa5..6225f7c3b77c 100644
+--- a/pkgs/kde/plasma/plasma-workspace/default.nix
++++ b/pkgs/kde/plasma/plasma-workspace/default.nix
+@@ -24,8 +24,8 @@ mkKdeDerivation {
+   patches = [
+     (substituteAll {
+       src = ./dependency-paths.patch;
+-      dbus-send = lib.getExe' dbus "dbus-send";
+-      fc-match = lib.getExe' fontconfig "fc-match";
++      dbusSend = lib.getExe' dbus "dbus-send";
++      fcMatch = lib.getExe' fontconfig "fc-match";
+       lsof = lib.getExe lsof;
+       qdbus = lib.getExe' qttools "qdbus";
+       xmessage = lib.getExe xorg.xmessage;
+diff --git a/pkgs/kde/plasma/plasma-workspace/dependency-paths.patch b/pkgs/kde/plasma/plasma-workspace/dependency-paths.patch
+index d84e6dda7278..561655dde280 100644
+--- a/pkgs/kde/plasma/plasma-workspace/dependency-paths.patch
++++ b/pkgs/kde/plasma/plasma-workspace/dependency-paths.patch
+@@ -46,7 +46,7 @@ index f5034455c9..8ea57813a1 100644
+      connect(m_proc, &QProcess::readyReadStandardOutput, this, &CFcQuery::data);
+  
+ -    m_proc->start(u"fc-match"_s, args);
+-+    m_proc->start(u"@fc-match@"_s, args);
+++    m_proc->start(u"@fcMatch@"_s, args);
+  }
+  
+  void CFcQuery::procExited()
+@@ -143,5 +143,5 @@ index 1e903130a9..1d807a8526 100644
+  [Service]
+  Type=oneshot
+ -ExecStart=dbus-send --session --reply-timeout=1 --type=method_call --dest=org.kde.KSplash /KSplash org.kde.KSplash.setStage string:ready
+-+ExecStart=@dbus-send@ --session --reply-timeout=1 --type=method_call --dest=org.kde.KSplash /KSplash org.kde.KSplash.setStage string:ready
+++ExecStart=@dbusSend@ --session --reply-timeout=1 --type=method_call --dest=org.kde.KSplash /KSplash org.kde.KSplash.setStage string:ready
+  Slice=session.slice

@@ -1,15 +1,16 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliases: keep the `utillinux` alias until `node2nix` is phased out
-Date: Sun, 20 Oct 2024 09:56:27 +0000
-Message-ID: <349783.merged.1729418187@nixpkgs.nixlore.dev>
-In-Reply-To: <349783@nixpkgs.nixlore.dev>
-References: <349783@nixpkgs.nixlore.dev>
+Subject: Re: Latest nixos unstable fails to build udev-rules
+Date: Sun, 20 Oct 2024 09:58:54 +0000
+Message-ID: <349975.c2424797561@nixpkgs.nixlore.dev>
+In-Reply-To: <349975@nixpkgs.nixlore.dev>
+References: <349975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349783
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349975#issuecomment-2424797561
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60b972f0082d623cfacce44ef94016d558d85fbe.
+What does it point to? (/bin/sh is usually a symlink)
+Does the target exist?

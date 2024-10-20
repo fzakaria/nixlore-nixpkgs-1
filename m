@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.survey: 5.4.0 -> 5.4.1
-Date: Sun, 20 Oct 2024 16:06:18 +0000
-Message-ID: <350046.patch.f7c1c3582ba8@nixpkgs.nixlore.dev>
-In-Reply-To: <350046@nixpkgs.nixlore.dev>
-References: <350046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcache-tools: fix udev patch to use bash from explicit path
+Date: Sun, 20 Oct 2024 16:06:22 +0000
+Message-ID: <350030.c2425084755@nixpkgs.nixlore.dev>
+In-Reply-To: <350030@nixpkgs.nixlore.dev>
+References: <350030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350046/commits/f7c1c3582ba8d1b7d0a76b034113ab7286d2e037
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350030#issuecomment-2425084755
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/survey/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > > `git bisect` should tell you which commit broke your setup.
+> > 
+> > 
+> > But wouldn't this then be to try to build the whole system somehow with a different revision of nixpkgs?
+> 
+> Yes.
+> 
+> > And what package this even is which breaks? It's somewhere in building `etc` or `udev-rules`, but how to test this directly from nixpkgs so I can utilize git-bisect?
+> 
+> It depends on how you build/deploy your system(s), but here's one way to do it: `nixos-rebuild build -I nixpkgs=/path/to/local/nixpkgs`
 
-diff --git a/pkgs/development/python-modules/survey/default.nix b/pkgs/development/python-modules/survey/default.nix
-index f0ff72b8b785..155c04b03221 100644
---- a/pkgs/development/python-modules/survey/default.nix
-+++ b/pkgs/development/python-modules/survey/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "survey";
--  version = "5.4.0";
-+  version = "5.4.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-JT0tcNBReNdfbZrwSgv0OFcBz9Hp1N5JF4nP9oXfTJs=";
-+    hash = "sha256-i6l1elywi37J+RZR9kv2JFsty/g1N0iiE9ZUOdKuqKY=";
-   };
- 
-   build-system = [
+Interestingly this issue _does not happen_ anymore when I was once able to build it with my patch. Like, there is some state somewhere which is not getting built anymore, and I can again build my system against nixos-unstable bcache-tools.
+
+What seems to be the common agreement in NixOS matrix channel is that the udev rules should always point to the binaries they need explicitly, but nobody still knows how this regression happened with bcache-tools.

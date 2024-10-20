@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencomposite: use vendored OpenXR
-Date: Sun, 20 Oct 2024 10:23:43 +0000
-Message-ID: <348878.merged.1729419823@nixpkgs.nixlore.dev>
-In-Reply-To: <348878@nixpkgs.nixlore.dev>
-References: <348878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-what: 1.26 -> 1.27
+Date: Sun, 20 Oct 2024 11:09:54 +0000
+Message-ID: <348760.r2380381190@nixpkgs.nixlore.dev>
+In-Reply-To: <348760@nixpkgs.nixlore.dev>
+References: <348760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348878
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348760#pullrequestreview-2380381190
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e909456a79c23646676b34d1b3f666a46859b32.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

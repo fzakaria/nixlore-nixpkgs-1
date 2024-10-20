@@ -1,54 +1,88 @@
-From: "lmeunier" <lmeunier@users.noreply.github.com>
+From: "Francesco Zanini" <francesco@zanini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] opentrack: 2022.3.0 -> 2023.3.0
-Date: Sun, 20 Oct 2024 08:32:13 +0000
-Message-ID: <349971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] opentrack: 2022.3.0 -> 2023.3.0
+Date: Sun, 20 Oct 2024 08:32:14 +0000
+Message-ID: <349971.patch.97b142821aee@nixpkgs.nixlore.dev>
+In-Reply-To: <349971@nixpkgs.nixlore.dev>
+References: <349971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349971/commits/97b142821aee9766794f6abd20c2edb02b9e761c
 X-GitHub-Login: lmeunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-* Update to [2023.3.0](https://github.com/opentrack/opentrack/releases/tag/opentrack-2023.3.0)
-* Add patch for a specific configuration, tracked by upstream PR: [Fix build for wine without wrapper opentrack/opentrack#1754](https://github.com/opentrack/opentrack/pull/1754), as it's not NixOS specific.
-* Update X-Plane SDK URL
-* Add wine output support
-
-Fixes #251257
-Update of existing PR #267171
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../opentrack/0001-fix-wine-no-wrapper.patch  | 24 +++++++++++++++++++
+ pkgs/applications/misc/opentrack/default.nix  | 13 ++++++----
+ 2 files changed, 33 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/applications/misc/opentrack/0001-fix-wine-no-wrapper.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/349971
-base-commit: d084336c705fb55a6c0daa247adb2d99d091810c
+diff --git a/pkgs/applications/misc/opentrack/0001-fix-wine-no-wrapper.patch b/pkgs/applications/misc/opentrack/0001-fix-wine-no-wrapper.patch
+new file mode 100644
+index 000000000000..2f4dcdf7ec68
+--- /dev/null
++++ b/pkgs/applications/misc/opentrack/0001-fix-wine-no-wrapper.patch
+@@ -0,0 +1,24 @@
++From d501d7e0b237ed0c305525788b423d842ffa356d Mon Sep 17 00:00:00 2001
++From: Francesco Zanini <francesco@zanini.me>
++Date: Mon, 13 Nov 2023 08:59:42 +0100
++Subject: [PATCH] Fix build for wine without wrapper
++
++`connected_game` is only declared in a specific configuration.
++---
++ proto-wine/ftnoir_protocol_wine.cpp | 2 ++
++ 1 file changed, 2 insertions(+)
++
++diff --git a/proto-wine/ftnoir_protocol_wine.cpp b/proto-wine/ftnoir_protocol_wine.cpp
++index 75526c54a..c44cfc43b 100644
++--- a/proto-wine/ftnoir_protocol_wine.cpp
+++++ b/proto-wine/ftnoir_protocol_wine.cpp
++@@ -137,7 +137,9 @@ module_status wine::initialize()
++         qDebug() << "proto/wine: shm success";
++ 
++         // display "waiting for game message" (overwritten once a game is detected)
+++#ifndef OTR_WINE_NO_WRAPPER
++         connected_game = "waiting for game...";
+++#endif
++     }
++     else {
++         qDebug() << "proto/wine: shm no success";
+diff --git a/pkgs/applications/misc/opentrack/default.nix b/pkgs/applications/misc/opentrack/default.nix
+index d28a9e52a902..0f08afcafe8d 100644
+--- a/pkgs/applications/misc/opentrack/default.nix
++++ b/pkgs/applications/misc/opentrack/default.nix
+@@ -18,14 +18,14 @@
+   makeDesktopItem,
+   fetchurl,
+ }: let
+-  version = "2022.3.0";
++  version = "2023.3.0";
+ 
+   aruco = callPackage ./aruco.nix {};
+ 
+   # license.txt inside the zip file is MIT
+   xplaneSdk = fetchzip {
+-    url = "https://developer.x-plane.com/wp-content/plugins/code-sample-generation/sample_templates/XPSDK303.zip";
+-    sha256 = "11wqjsr996c5qhiv2djsd55gc373a9qcq30dvc6rhzm0fys42zba";
++    url = "https://developer.x-plane.com/wp-content/plugins/code-sample-generation/sample_templates/XPSDK401.zip";
++    hash = "sha256-tUT9yV1949QVr5VebU/7esg7wwWkyak2TSA/kQSrbeo=";
+   };
+ in
+   mkDerivation {
+@@ -36,9 +36,14 @@ in
+       owner = "opentrack";
+       repo = "opentrack";
+       rev = "opentrack-${version}";
+-      sha256 = "sha256-8gpNORTJclYUYp57Vw/0YO3XC9Idurt0a79fhqx0+mo=";
++      sha256 = "sha256-C0jLS55DcLJh/e5yM8kLG7fhhKvBNllv5HkfCWRIfc4=";
+     };
+ 
++    patches = [
++      # https://github.com/opentrack/opentrack/pull/1754
++      ./0001-fix-wine-no-wrapper.patch
++    ];
++
+     nativeBuildInputs = [cmake pkg-config ninja copyDesktopItems];
+     buildInputs = [qtbase qttools opencv4 procps eigen libXdmcp libevdev aruco];
+ 

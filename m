@@ -1,33 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdkafka: use finalAttrs pattern
-Date: Sun, 20 Oct 2024 06:53:20 +0000
-Message-ID: <349913.rc1807673142@nixpkgs.nixlore.dev>
-In-Reply-To: <349913.rc1807655789@nixpkgs.nixlore.dev>
-References: <349913@nixpkgs.nixlore.dev> <349913.rc1807655789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] journalist: 1.0.0-unstable-2024-06-15 -> 1.0.1
+Date: Sun, 20 Oct 2024 06:53:38 +0000
+Message-ID: <349921.rc1807673570@nixpkgs.nixlore.dev>
+In-Reply-To: <349921.patch.c687c5fe4c5d@nixpkgs.nixlore.dev>
+References: <349921@nixpkgs.nixlore.dev> <349921.patch.c687c5fe4c5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349913#discussion_r1807673142
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349921#discussion_r1807673570
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rdkafka/default.nix b/pkgs/development/libraries/rdkafka/default.nix
-> @@ -1,13 +1,13 @@
+> diff --git a/pkgs/by-name/jo/journalist/package.nix b/pkgs/by-name/jo/journalist/package.nix
+> @@ -7,28 +7,16 @@
 > [...]
->    pname = "rdkafka";
->    version = "2.5.3";
+> +    hash = "sha256-3MnkndG2c4P3oprIRbzj26oAutEmAgsUx8mjlaDLrkI=";
+>    };
 >  
->    src = fetchFromGitHub {
->      owner = "confluentinc";
->      repo = "librdkafka";
-> -    rev = "v${version}";
-> +    rev = "v${finalAttrs.version}";
+> -  overrideModAttrs = _oldAttrs: {
+> -    patches = [
+> -      # fix go.sum by adding missing module
+> -      # see https://github.com/mrusme/journalist/pull/18
+> -      (fetchpatch {
 
-I fully agree with you and I can't wait this to arrive... but AFAIK, I haven't seen yet such an initiative. The reason why I do it manually when I have the opportunity.
-
-I added this non-blocking comment just to inform the contributor, it was not mandatory, but also because that specific line was modified. Anyway, I'm glad you made it.
-
-Going to merge this PR as soon as CI is green.
-
-Thank you!
+Remove from inputs.

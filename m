@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: whois on nixpkgs-23.11-darwin
-Date: Fri, 18 Oct 2024 07:15:58 +0000
-Message-ID: <290701.closed.1729235758@nixpkgs.nixlore.dev>
-In-Reply-To: <290701@nixpkgs.nixlore.dev>
-References: <290701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] pnpm.fetchDeps: init
+Date: Sun, 20 Oct 2024 02:53:17 +0000
+Message-ID: <290715.c2424468704@nixpkgs.nixlore.dev>
+In-Reply-To: <290715@nixpkgs.nixlore.dev>
+References: <290715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290701
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#issuecomment-2424468704
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This has to be applied to node2nix otherwise it wont stick
+
+https://github.com/orgs/nix-community/discussions/1523

@@ -1,30 +1,33 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] aliases: manual cleanup of openconnect_head that depended on openconnect_unstable which was already a throw
-Date: Mon, 21 Oct 2024 17:34:01 +0000
-Message-ID: <350291.patch.bf6aebdab821@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] aliases: manual cleanup of php80{Packages,Extensions} that depended on php80 which was already a throw
+Date: Mon, 21 Oct 2024 17:34:02 +0000
+Message-ID: <350291.patch.585642fda14c@nixpkgs.nixlore.dev>
 In-Reply-To: <350291@nixpkgs.nixlore.dev>
 References: <350291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350291/commits/bf6aebdab821e5eb0aedb7d6689859bc49f8cdd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350291/commits/585642fda14c94c6c901aa7334548268a8299763
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/aliases.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/top-level/aliases.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ebe0a7ff23c4..3adb6d4e07f7 100644
+index 3adb6d4e07f7..9630bb0f78ec 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -832,7 +832,6 @@ mapAliases {
-   openafs_1_8 = openafs; # Added 2022-08-22
-   opencl-info = throw "opencl-info has been removed, as the upstream is unmaintained; consider using 'clinfo' instead"; # Added 2024-06-12
-   opencomposite-helper = throw "opencomposite-helper has been removed from nixpkgs as it causes issues with some applications. See https://wiki.nixos.org/wiki/VR#OpenComposite for the recommended setup"; # Added 2024-09-07
--  openconnect_head = openconnect_unstable; # Added 2022-03-29
-   openconnect_gnutls = openconnect; # Added 2022-03-29
-   opendylan = throw "opendylan has been removed from nixpkgs as it was broken"; # Added 2024-07-15
-   opendylan_bin = throw "opendylan_bin has been removed from nixpkgs as it was broken"; # Added 2024-07-15
+@@ -892,10 +892,6 @@ mapAliases {
+   picom-next = picom; # Added 2024-02-13
+   pict-rs_0_3 = throw "pict-rs_0_3 has been removed, as it was an outdated version and no longer compiled"; # Added 2024-08-20
+ 
+-  # Obsolete PHP version aliases
+-  php80Packages = php80; # Added 2023-06-21
+-  php80Extensions = php80; # Added 2023-06-21
+-
+   pipewire_0_2 = throw "pipewire_0_2 has been removed as it is outdated and no longer used"; # Added 2024-07-28
+   pipewire-media-session = throw "pipewire-media-session is no longer maintained and has been removed. Please use Wireplumber instead.";
+   playwright = lib.warn "'playwright' will reference playwright-driver in 25.05. Reference 'python3Packages.playwright' for the python test launcher" python3Packages.toPythonApplication python3Packages.playwright; # Added 2024-10-04

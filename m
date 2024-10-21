@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doomsday-engine: init at 2.3.1, doomsday-engine_3: init at 3.0-unstable-2024-01-23
-Date: Sat, 19 Oct 2024 17:08:46 +0000
-Message-ID: <318552.c2424094278@nixpkgs.nixlore.dev>
-In-Reply-To: <318552@nixpkgs.nixlore.dev>
-References: <318552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomboy-ng: init at 0.40
+Date: Mon, 21 Oct 2024 15:30:05 +0000
+Message-ID: <318263.rc1809046164@nixpkgs.nixlore.dev>
+In-Reply-To: <318263.patch.187dff008976@nixpkgs.nixlore.dev>
+References: <318263@nixpkgs.nixlore.dev> <318263.patch.187dff008976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318552#issuecomment-2424094278
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318263#discussion_r1809046164
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/to/tomboy-ng/package.nix b/pkgs/by-name/to/tomboy-ng/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "tomboy-notes";
+> +    repo = "tomboy-ng";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-2zU61/ulFJa1337SqbUQFi/Hv5s+wM3h3t/nIR/3XvM=";
+> +  };
+> +  kcontrols = fetchFromGitHub {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4714
+Please move this into a let in

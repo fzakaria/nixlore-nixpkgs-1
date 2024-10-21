@@ -1,15 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buck2: crashes on aarch64 with a 16k page size
-Date: Mon, 21 Oct 2024 00:13:42 +0000
-Message-ID: <348698.closed.1729469622@nixpkgs.nixlore.dev>
-In-Reply-To: <348698@nixpkgs.nixlore.dev>
-References: <348698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.nord: 0.3.0 -> 0.3.0-unstable-2023-03-03
+Date: Mon, 21 Oct 2024 07:36:54 +0000
+Message-ID: <348656.r2381182208@nixpkgs.nixlore.dev>
+In-Reply-To: <348656@nixpkgs.nixlore.dev>
+References: <348656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348698
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348656#pullrequestreview-2381182208
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

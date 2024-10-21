@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] norisk-client: init at 0.5.10
-Date: Mon, 21 Oct 2024 12:27:18 +0000
-Message-ID: <349304.rc1808699009@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2024 12:28:57 +0000
+Message-ID: <349304.rc1808701965@nixpkgs.nixlore.dev>
 In-Reply-To: <349304@nixpkgs.nixlore.dev>
 References: <349304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349304#discussion_r1808699009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349304#discussion_r1808701965
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/no/noriskclient-launcher/package.nix b/pkgs/by-name/no/noriskclient-launcher/package.nix
 > @@ -0,0 +1,81 @@
 > [...]
+> +    webkitgtk_4_0
+> +    glib-networking
+> +  ];
+> +
 > +  meta = {
 > +    description = "A minecraft client application made using svelte + tauri";
 > +    homepage = "https://norisk.gg";
 > +    changelog = "https://github.com/NoRiskClient/noriskclient-launcher";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [ genga898 ];
-> +    mainProgram = "noriskclient-launcher";
-> +    platforms = lib.platforms.all;
 
 ```suggestion
 ```
+
+Not a changelog

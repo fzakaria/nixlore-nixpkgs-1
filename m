@@ -1,49 +1,237 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] tabby: 0.11.1 -> 0.18.0
-Date: Mon, 21 Oct 2024 19:50:49 +0000
-Message-ID: <350323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] tabby: format
+Date: Mon, 21 Oct 2024 19:50:50 +0000
+Message-ID: <350323.patch.5ff6d66f1596@nixpkgs.nixlore.dev>
+In-Reply-To: <350323@nixpkgs.nixlore.dev>
+References: <350323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350323/commits/5ff6d66f1596e3806f3ebbf6452068f919da4f20
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating to latest tabby release.
-
-They moved from generating cpp bindings to just building the llama-server beside tabby. Since we already have a derivation that builds llama-server, we can link its output to the generated location tabby looks.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ta/tabby/package.nix | 168 ++++++++++++++++++------------
+ 1 file changed, 100 insertions(+), 68 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350323
-base-commit: cfc1bc807488c39a9bf6710ca5f9e032a89e3287
+diff --git a/pkgs/by-name/ta/tabby/package.nix b/pkgs/by-name/ta/tabby/package.nix
+index df01b5c4940a..0140bb927add 100644
+--- a/pkgs/by-name/ta/tabby/package.nix
++++ b/pkgs/by-name/ta/tabby/package.nix
+@@ -1,28 +1,29 @@
+-{ config
+-, lib
+-, rustPlatform
+-, fetchFromGitHub
+-, nix-update-script
+-, stdenv
++{
++  config,
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++  stdenv,
+ 
+-, git
+-, openssl
+-, pkg-config
+-, protobuf
++  git,
++  openssl,
++  pkg-config,
++  protobuf,
+ 
+-, llama-cpp
++  llama-cpp,
+ 
+-, autoAddDriverRunpath
+-, cudaSupport ? config.cudaSupport
+-, cudaPackages ? { }
++  autoAddDriverRunpath,
++  cudaSupport ? config.cudaSupport,
++  cudaPackages ? { },
+ 
+-, rocmSupport ? config.rocmSupport
++  rocmSupport ? config.rocmSupport,
+ 
+-, darwin
+-, metalSupport ? stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64
++  darwin,
++  metalSupport ? stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64,
+ 
+   # one of [ null "cpu" "rocm" "cuda" "metal" ];
+-, acceleration ? null
++  acceleration ? null,
+ }:
+ 
+ let
+@@ -34,39 +35,55 @@ let
+   pname = "tabby";
+   version = "0.11.1";
+ 
+-
+   availableAccelerations = flatten [
+     (optional cudaSupport "cuda")
+     (optional rocmSupport "rocm")
+     (optional metalSupport "metal")
+   ];
+ 
+-  warnIfMultipleAccelerationMethods = configured: (let
+-    len = builtins.length configured;
+-    result = if len == 0 then "cpu" else (builtins.head configured);
+-  in
+-    lib.warnIf (len > 1) ''
+-      building tabby with multiple acceleration methods enabled is not
+-      supported; falling back to `${result}`
+-    ''
+-    result
+-  );
++  warnIfMultipleAccelerationMethods =
++    configured:
++    (
++      let
++        len = builtins.length configured;
++        result = if len == 0 then "cpu" else (builtins.head configured);
++      in
++      lib.warnIf (len > 1) ''
++        building tabby with multiple acceleration methods enabled is not
++        supported; falling back to `${result}`
++      '' result
++    );
+ 
+   # If user did not not override the acceleration attribute, then try to use one of
+   # - nixpkgs.config.cudaSupport
+   # - nixpkgs.config.rocmSupport
+   # - metal if (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)
+   # !! warn if multiple acceleration methods are enabled and default to the first one in the list
+-  featureDevice = if (builtins.isNull acceleration) then (warnIfMultipleAccelerationMethods availableAccelerations) else acceleration;
+-
+-  warnIfNotLinux = api: (lib.warnIfNot stdenv.hostPlatform.isLinux
+-    "building tabby with `${api}` is only supported on linux; falling back to cpu"
+-    stdenv.hostPlatform.isLinux);
+-  warnIfNotDarwinAarch64 = api: (lib.warnIfNot (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)
+-    "building tabby with `${api}` is only supported on Darwin-aarch64; falling back to cpu"
+-    (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64));
+-
+-  validAccel = lib.assertOneOf "tabby.featureDevice" featureDevice [ "cpu" "rocm" "cuda" "metal" ];
++  featureDevice =
++    if (builtins.isNull acceleration) then
++      (warnIfMultipleAccelerationMethods availableAccelerations)
++    else
++      acceleration;
++
++  warnIfNotLinux =
++    api:
++    (lib.warnIfNot stdenv.hostPlatform.isLinux
++      "building tabby with `${api}` is only supported on linux; falling back to cpu"
++      stdenv.hostPlatform.isLinux
++    );
++  warnIfNotDarwinAarch64 =
++    api:
++    (lib.warnIfNot (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)
++      "building tabby with `${api}` is only supported on Darwin-aarch64; falling back to cpu"
++      (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)
++    );
++
++  validAccel = lib.assertOneOf "tabby.featureDevice" featureDevice [
++    "cpu"
++    "rocm"
++    "cuda"
++    "metal"
++  ];
+ 
+   # TODO(ghthor): there is a bug here where featureDevice could be cuda, but enableCuda is false
+   #  The would result in a startup failure of the service module.
+@@ -87,14 +104,21 @@ let
+   };
+ 
+   # TODO(ghthor): some of this can be removed
+-  darwinBuildInputs = [ llamaccpPackage ]
+-  ++ optionals stdenv.hostPlatform.isDarwin (with darwin.apple_sdk.frameworks; [
+-    Foundation
+-    Accelerate
+-    CoreVideo
+-    CoreGraphics
+-  ]
+-  ++ optionals enableMetal [ Metal MetalKit ]);
++  darwinBuildInputs =
++    [ llamaccpPackage ]
++    ++ optionals stdenv.hostPlatform.isDarwin (
++      with darwin.apple_sdk.frameworks;
++      [
++        Foundation
++        Accelerate
++        CoreVideo
++        CoreGraphics
++      ]
++      ++ optionals enableMetal [
++        Metal
++        MetalKit
++      ]
++    );
+ 
+   cudaBuildInputs = [ llamaccpPackage ];
+   rocmBuildInputs = [ llamaccpPackage ];
+@@ -123,30 +147,38 @@ rustPlatform.buildRustPackage {
+   };
+ 
+   # https://github.com/TabbyML/tabby/blob/v0.7.0/.github/workflows/release.yml#L39
+-  cargoBuildFlags = [
+-    "--release"
+-    "--package" "tabby"
+-  ] ++ optionals enableRocm [
+-    "--features" "rocm"
+-  ] ++ optionals enableCuda [
+-    "--features" "cuda"
+-  ];
++  cargoBuildFlags =
++    [
++      "--release"
++      "--package"
++      "tabby"
++    ]
++    ++ optionals enableRocm [
++      "--features"
++      "rocm"
++    ]
++    ++ optionals enableCuda [
++      "--features"
++      "cuda"
++    ];
+ 
+   OPENSSL_NO_VENDOR = 1;
+ 
+-  nativeBuildInputs = [
+-    pkg-config
+-    protobuf
+-    git
+-  ] ++ optionals enableCuda [
+-    autoAddDriverRunpath
+-  ];
+-
+-  buildInputs = [ openssl ]
+-  ++ optionals stdenv.hostPlatform.isDarwin darwinBuildInputs
+-  ++ optionals enableCuda cudaBuildInputs
+-  ++ optionals enableRocm rocmBuildInputs
+-  ;
++  nativeBuildInputs =
++    [
++      pkg-config
++      protobuf
++      git
++    ]
++    ++ optionals enableCuda [
++      autoAddDriverRunpath
++    ];
++
++  buildInputs =
++    [ openssl ]
++    ++ optionals stdenv.hostPlatform.isDarwin darwinBuildInputs
++    ++ optionals enableCuda cudaBuildInputs
++    ++ optionals enableRocm rocmBuildInputs;
+ 
+   env.LLAMA_CPP_LIB = "${lib.getLib llamaccpPackage}/lib";
+   patches = [ ./0001-nix-build-use-nix-native-llama-cpp-package.patch ];

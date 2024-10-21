@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] splice.nix: improve performance with early cut-off
-Date: Mon, 21 Oct 2024 18:03:16 +0000
-Message-ID: <350295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] splice.nix: improve performance with early cut-off
+Date: Mon, 21 Oct 2024 18:03:17 +0000
+Message-ID: <350295.patch.ea7c2e29be65@nixpkgs.nixlore.dev>
+In-Reply-To: <350295@nixpkgs.nixlore.dev>
+References: <350295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350295/commits/ea7c2e29be654c26107ff618d42ecd331fe6dbd6
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -45,7 +47,46 @@ are already in pkgs, so they don't have to be added on top again when there's no
 
 The table was formatted manually from stats copied from ofborg(I forgot how to do it properly), so it may
 look a bit wonky
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/350295
-base-commit: f1981c55d129fd71d0e24f3898eb6ff4757d76c1
+ pkgs/top-level/splice.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+index c477d797795a..f14b30f0da5a 100644
+--- a/pkgs/top-level/splice.nix
++++ b/pkgs/top-level/splice.nix
+@@ -129,6 +129,15 @@ let
+     "packages"
+   ];
+ 
++  packagesWithXorg = pkgs // builtins.removeAttrs pkgs.xorg [
++    "callPackage"
++    "newScope"
++    "overrideScope"
++    "packages"
++  ];
++
++  pkgsForCall = if actuallySplice then splicedPackagesWithXorg else packagesWithXorg;
++
+ in
+ 
+ {
+@@ -139,9 +148,9 @@ in
+   # `newScope' for sets of packages in `pkgs' (see e.g. `gnome' below).
+   callPackage = pkgs.newScope { };
+ 
+-  callPackages = lib.callPackagesWith splicedPackagesWithXorg;
++  callPackages = lib.callPackagesWith pkgsForCall;
+ 
+-  newScope = extra: lib.callPackageWith (splicedPackagesWithXorg // extra);
++  newScope = extra: lib.callPackageWith (pkgsForCall // extra);
+ 
+   # prefill 2 fields of the function for convenience
+   makeScopeWithSplicing = lib.makeScopeWithSplicing splicePackages pkgs.newScope;
+@@ -170,5 +179,5 @@ in
+ 
+   # Haskell package sets need this because they reimplement their own
+   # `newScope`.
+-  __splicedPackages = splicedPackages // { recurseForDerivations = false; };
++  __splicedPackages = if actuallySplice then splicedPackages // { recurseForDerivations = false; } else pkgs;
+ }

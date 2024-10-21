@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.3.0 -> 4.3.1
-Date: Mon, 21 Oct 2024 13:14:30 +0000
-Message-ID: <350221.c2426650706@nixpkgs.nixlore.dev>
-In-Reply-To: <350221@nixpkgs.nixlore.dev>
-References: <350221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-public-api: 0.38.0 -> 0.40.0
+Date: Mon, 21 Oct 2024 13:14:57 +0000
+Message-ID: <350155.r2382076295@nixpkgs.nixlore.dev>
+In-Reply-To: <350155@nixpkgs.nixlore.dev>
+References: <350155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350221#issuecomment-2426650706
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350155#pullrequestreview-2382076295
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/350198
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

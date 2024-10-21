@@ -1,45 +1,88 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "Dennis" <dennish@wuitz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.torch-tb-profiler: 0.3.1 -> 0.4.0
-Date: Mon, 21 Oct 2024 15:09:50 +0000
-Message-ID: <350261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.torch-tb-profiler: 0.3.1 -> 0.4.0
+Date: Mon, 21 Oct 2024 15:09:51 +0000
+Message-ID: <350261.patch.74561ffeac40@nixpkgs.nixlore.dev>
+In-Reply-To: <350261@nixpkgs.nixlore.dev>
+References: <350261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350261/commits/74561ffeac40631621af34a6d469c6571a8cdf23
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../torch-tb-profiler/default.nix             | 30 +++++++++++--------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350261
-base-commit: a86d06940e17a4c236d9ea3cefdd323cad362679
+diff --git a/pkgs/development/python-modules/torch-tb-profiler/default.nix b/pkgs/development/python-modules/torch-tb-profiler/default.nix
+index 005c9f375455..766baff5d3cc 100644
+--- a/pkgs/development/python-modules/torch-tb-profiler/default.nix
++++ b/pkgs/development/python-modules/torch-tb-profiler/default.nix
+@@ -1,32 +1,34 @@
+ {
++  lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  lib,
+   pandas,
+   pytestCheckHook,
+-  torch,
++  setuptools,
+   tensorboard,
++  torch,
+   torchvision,
+ }:
+-
+ let
+-  version = "0.3.1";
++  version = "0.4.0";
+   repo = fetchFromGitHub {
+     owner = "pytorch";
+     repo = "kineto";
+-    rev = "v${version}";
+-    hash = "sha256-Yg001XzOPDmz9wEP2b7Ggz/uU6x5PFzaaBeUBwWKFS0=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-nAtqGCv8q3Tati3NOGWWLb+gXdvO3qmECeC1WG2Mt3M=";
+   };
+ in
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "torch_tb_profiler";
+   inherit version;
+-  format = "setuptools";
++  pyproject = true;
+ 
+   # See https://discourse.nixos.org/t/extracting-sub-directory-from-fetchgit-or-fetchurl-or-any-derivation/8830.
+   src = "${repo}/tb_plugin";
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     pandas
+     tensorboard
+   ];
+@@ -43,14 +45,18 @@ buildPythonPackage rec {
+     "test_tensorboard_end2end"
+     "test_tensorboard_with_path_prefix"
+     "test_tensorboard_with_symlinks"
++    "test_autograd_api"
++    "test_profiler_api_with_record_shapes_memory_stack"
++    "test_profiler_api_without_record_shapes_memory_stack"
++    "test_profiler_api_without_step"
+   ];
+ 
+   pythonImportsCheck = [ "torch_tb_profiler" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "PyTorch Profiler TensorBoard Plugin";
+     homepage = "https://github.com/pytorch/kineto";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ samuela ];
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ samuela ];
+   };
+ }

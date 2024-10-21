@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] norisk-client: init at 0.5.10
-Date: Mon, 21 Oct 2024 12:57:04 +0000
-Message-ID: <349304.rc1808762820@nixpkgs.nixlore.dev>
-In-Reply-To: <349304@nixpkgs.nixlore.dev>
-References: <349304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/configuration/wayland: add link to wiki page about Sway
+Date: Mon, 21 Oct 2024 13:02:16 +0000
+Message-ID: <349344.r2382035843@nixpkgs.nixlore.dev>
+In-Reply-To: <349344@nixpkgs.nixlore.dev>
+References: <349344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349304#discussion_r1808762820
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349344#pullrequestreview-2382035843
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noriskclient-launcher/package.nix b/pkgs/by-name/no/noriskclient-launcher/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +  };
-> +
-> +  forceGitDeps = true;
-> +
-> +  makeCacheWritable = true;
-> +
-> +  cargoLock = {
-> +    lockFile = "${src}/${cargoRoot}/Cargo.lock";
+Please adjust your commit messages to follow the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) where you prefix the commit message with the name of the component you changed followed by a column.
 
-This triggers IFD, please copy the lockfile to nixpkgs.
+e.g. `component: change x about it in order to y` or `package: 0.1.0 -> 0.2.0`
+
+Reword your commits using an interactive rebase and then force-push them to your branch.

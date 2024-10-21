@@ -1,35 +1,31 @@
 From: "Charlie Root" <charlie@charlieroot.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add bloxx12
-Date: Mon, 21 Oct 2024 21:26:48 +0000
-Message-ID: <350349.patch.084f73e7289a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] imagemagick: add bloxx12 to maintainers
+Date: Mon, 21 Oct 2024 21:26:49 +0000
+Message-ID: <350349.patch.26cc7c67b259@nixpkgs.nixlore.dev>
 In-Reply-To: <350349@nixpkgs.nixlore.dev>
 References: <350349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350349/commits/084f73e7289a6c6293483844248dc7d954e8757c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350349/commits/26cc7c67b259d281df88321451427f49018f99f8
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/graphics/ImageMagick/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5ad8fdbbbacb..0de040b23d07 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2915,6 +2915,12 @@
-     githubId = 535135;
-     name = "Brennon Loveless";
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 8f96fa252fc0..fd45ff16d257 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -149,7 +149,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Software suite to create, edit, compose, or convert bitmap images";
+     pkgConfigModules = [ "ImageMagick" "MagickWand" ];
+     platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ dotlambda rhendric ];
++    maintainers = with maintainers; [ dotlambda rhendric bloxx12 ];
+     license = licenses.asl20;
+     mainProgram = "magick";
    };
-+  bloxx12 = {
-+    email = "charlie@charlieroot.dev";
-+    github = "bloxx12";
-+    githubId = 75451918;
-+    name = "Charlie Root";
-+  };
-   bluescreen303 = {
-     email = "mathijs@bluescreen303.nl";
-     github = "bluescreen303";

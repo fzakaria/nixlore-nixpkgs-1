@@ -1,18 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python312Packages.triton` build failure on x86_64-linux as of `13bb3040`
-Date: Mon, 21 Oct 2024 14:52:32 +0000
-Message-ID: <350117.c2426918848@nixpkgs.nixlore.dev>
-In-Reply-To: <350117@nixpkgs.nixlore.dev>
-References: <350117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pymumble: 1.6.1 -> unstable-2024-10-2
+Date: Mon, 21 Oct 2024 14:53:13 +0000
+Message-ID: <350131.rc1808983158@nixpkgs.nixlore.dev>
+In-Reply-To: <350131.rc1808276673@nixpkgs.nixlore.dev>
+References: <350131@nixpkgs.nixlore.dev> <350131.rc1808276673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350117#issuecomment-2426918848
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350131#discussion_r1808983158
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> yeah this error is the cause of it. @SomeoneSerge do you know how we can fix it? I think this error is very weired.
+> diff --git a/pkgs/development/python-modules/pymumble/default.nix b/pkgs/development/python-modules/pymumble/default.nix
+> @@ -9,26 +9,20 @@
+> [...]
+>  }:
+>  
+> -buildPythonPackage rec {
+> +buildPythonPackage {
+>    pname = "pymumble";
+> -  version = "1.6.1"; # Don't upgrade to 1.7, version was yanked
+> +  version = "unstable-2024-10-20";
+>    format = "setuptools";
 
-Did you manage to reproduce it?
-Patching the executable search paths hard-coded upstream was part of the work we've done in the PR, this shouldn't have been an issue on master, nor did I manage to reproduce on master. I haven't tried the referenced commit id though
+Done, thank you! I switched to `pyproject = true` since it falls back to setuptools.

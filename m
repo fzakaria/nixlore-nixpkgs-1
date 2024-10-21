@@ -1,46 +1,23 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-container-toolkit: assert nvidia driver is present
-Date: Mon, 21 Oct 2024 20:34:57 +0000
-Message-ID: <350339.patch.3f119f80a5e8@nixpkgs.nixlore.dev>
-In-Reply-To: <350339@nixpkgs.nixlore.dev>
-References: <350339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-texttospeech: 2.17.2 -> 2.18.0
+Date: Mon, 21 Oct 2024 20:36:28 +0000
+Message-ID: <350337.c2427669602@nixpkgs.nixlore.dev>
+In-Reply-To: <350337@nixpkgs.nixlore.dev>
+References: <350337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350339/commits/3f119f80a5e8d9467a3f6bb947a94538af0be3b6
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350337#issuecomment-2427669602
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, do not add the `nvidia` driver to `videoDrivers` automatically;
-assert it is present (or the datacenter one) instead.
----
- .../hardware/nvidia-container-toolkit/default.nix         | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 350337` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-index 450651e8b601..3538e52bda3b 100644
---- a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-+++ b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-@@ -78,6 +78,11 @@
-   };
- 
-   config = lib.mkIf config.hardware.nvidia-container-toolkit.enable {
-+    assertions = [
-+      { assertion = config.hardware.nvidia.datacenter.enable || lib.elem "nvidia" config.services.xserver.videoDrivers;
-+        message = ''`nvidia-container-toolkit` requires nvidia datacenter or desktop drivers: set `hardware.nvidia.datacenter.enable` or add "nvidia" to `services.xserver.videoDrivers`'';
-+      }];
-+
-     virtualisation.docker = {
-       daemon.settings = lib.mkIf
-         (lib.versionAtLeast config.virtualisation.docker.package.version "25") {
-@@ -130,9 +135,6 @@
-       ]);
-     };
- 
--    services.xserver.videoDrivers = lib.mkIf
--      (!config.hardware.nvidia.datacenter.enable) [ "nvidia" ];
--
-     systemd.services.nvidia-container-toolkit-cdi-generator = {
-       description = "Container Device Interface (CDI) for Nvidia generator";
-       wantedBy = [ "multi-user.target" ];
+  5 packages built:
+
+- home-assistant-component-tests.google_cloud
+- python311Packages.google-cloud-texttospeech
+- python311Packages.google-cloud-texttospeech.dist
+- python312Packages.google-cloud-texttospeech
+- python312Packages.google-cloud-texttospeech.dist

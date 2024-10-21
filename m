@@ -1,18 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.nvim-gomove: init at 2024-10-20
-Date: Mon, 21 Oct 2024 07:35:06 +0000
-Message-ID: <349972.c2425856360@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2024 07:35:29 +0000
+Message-ID: <349972.r2381179226@nixpkgs.nixlore.dev>
 In-Reply-To: <349972@nixpkgs.nixlore.dev>
 References: <349972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349972#issuecomment-2425856360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349972#pullrequestreview-2381179226
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you please help me with the command to run nixpkgs-review on all systems as I can run it for the PRs before getting your reviews
+Approved.
 
-You need to have access to a capable builder for each platform you want to evaluate on.
-If you do not have remote builders configured for darwin and/or aarch64-linux, you should simply use `nixpkgs-review`'s default and not provide the `--systems` option.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

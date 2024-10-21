@@ -1,52 +1,54 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka-comfy: 2.0.0 -> 2.1.0
-Date: Mon, 21 Oct 2024 10:08:48 +0000
-Message-ID: <350202.patch.e3acda6ad2a4@nixpkgs.nixlore.dev>
-In-Reply-To: <350202@nixpkgs.nixlore.dev>
-References: <350202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qgis: don't build with grass by default
+Date: Mon, 21 Oct 2024 10:10:45 +0000
+Message-ID: <350203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350202/commits/e3acda6ad2a499a0b678140fd1956bc0401925d4
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350203
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/iosevka/comfy.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/data/fonts/iosevka/comfy.nix b/pkgs/data/fonts/iosevka/comfy.nix
-index 65d44c25e9d0..c920a5c677d6 100644
---- a/pkgs/data/fonts/iosevka/comfy.nix
-+++ b/pkgs/data/fonts/iosevka/comfy.nix
-@@ -20,12 +20,12 @@ let
-     "comfy-wide-motion-fixed" # Slab   | Wide    | Monospaced | No        |
-     "comfy-wide-motion-duo" # | Slab   | Wide    | Duospaced  | Yes       |
-   ];
--  version = "2.0.0";
-+  version = "2.1.0";
-   src = fetchFromGitHub {
-     owner = "protesilaos";
-     repo = "iosevka-comfy";
-     rev = version;
--    sha256 = "sha256-wDcBaNXIzOQ3/LBuW3YUnx/fjtJMeI+jsxLRBlsd1M0=";
-+    sha256 = "sha256-z9OlxeD88HuPJF88CsAy3vd1SFpJF1qh5c/0AIeMA7o=";
-   };
-   privateBuildPlan = src.outPath + "/private-build-plans.toml";
-   makeIosevkaFont = set:
-@@ -40,11 +40,11 @@ let
-           src = fetchFromGitHub {
-             owner = "be5invis";
-             repo = "iosevka";
--            rev = "v31.3.0";
--            hash = "sha256-WrRxVrBJeyUwv0/DYTIHLi52+k2PilC7ay0tc5yq3Pw=";
-+            rev = "v31.9.1";
-+            hash = "sha256-eAC4afBfHfiteYCzBNGFG2U/oCA7C5CdUlQVSO9Dg6E=";
-           };
- 
--          npmDepsHash = "sha256-xw0GA1aIA/J5hfLQBSE+GJzXfbfWQI2k2pYdenlM9NY=";
-+          npmDepsHash = "sha256-xwGR21+CpZRFdZYz8SQrSf1tkp3fjGudoMmP5TGgEe8=";
- 
-           meta = with lib; {
-             inherit (src.meta) homepage;
+Since #349247 , we are able to easily override some high level build
+configuration parameters including GRASS support (`withGrass`). This PR is
+disabling GRASS support by default for QGIS and QGIS LTR to make QGIS closure
+smaller.
+
+GRASS support can be enabled using `qgis.override` as following
+```bash
+  nix-build -E "with import ./. {}; qgis.override { withGrass = true; }"
+```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350203
+base-commit: 656bee2cbec8f2d7cd01d9d072486db140edbad5

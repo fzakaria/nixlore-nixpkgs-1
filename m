@@ -1,29 +1,24 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/nginx: add strictTransportSecurity options
-Date: Mon, 21 Oct 2024 21:02:27 +0000
-Message-ID: <350302.rc1809531221@nixpkgs.nixlore.dev>
-In-Reply-To: <350302.rc1809357691@nixpkgs.nixlore.dev>
-References: <350302@nixpkgs.nixlore.dev> <350302.rc1809357691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-container-toolkit: nvidia driver: don't enable, assert enabled
+Date: Mon, 21 Oct 2024 21:03:47 +0000
+Message-ID: <350339.rc1809532996@nixpkgs.nixlore.dev>
+In-Reply-To: <350339.rc1809525669@nixpkgs.nixlore.dev>
+References: <350339@nixpkgs.nixlore.dev> <350339.rc1809525669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350302#discussion_r1809531221
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350339#discussion_r1809532996
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-> @@ -212,6 +212,86 @@ with lib;
-> [...]
-> +          existing site you may want to ramp up the value gradually, or set it to
-> +          0 to tell clients to drop their HSTS config for this domain.
-> +        '';
-> +      };
-> +
-> +      includeSubdomains = mkOption {
-> +        type = types.bool;
-> +        default = true;
+> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
+> @@ -78,6 +78,11 @@
+>    };
+>  
+>    config = lib.mkIf config.hardware.nvidia-container-toolkit.enable {
+> +    assertions = [
+> +      { assertion = !config.hardware.nvidia.open;
+> +        message = "nvidia-container-toolkit requires the unfree Nvidia driver (set hardware.nvidia.open = false)";
 
-Yeah, the problem is that it‘s easy if you have one single NixOS machine serving your entire domain hierarchy, and it‘s easy if you have a trillion machines that are all behind consistent HTTPS frontend stuff proxying everything to your highly‐structured web scale enterprise backends, but there‘s a wide range of setups between those where you just don‘t have complete visibility and control into everything going on under `*.mycorp.com`. Intranet, legacy SaaS, a random appliance you can‘t update, … there’s a big gap between “this web server on this domain can reliably do HTTPS” and “absolutely nothing under this hierarchy exists that cannot reliably do HTTPS in every single context”, and with HSTS it’s easy to screw up painfully. Of course people should set it if they can.
-
-Will try to take a more detailed look at this PR in the next few days if nobody beats me to it, feel free to ping if I forget.
+Yes, this is a better solution. Let me update the PR.

@@ -1,55 +1,81 @@
-From: "charlie-collard" <charlie-collard@users.noreply.github.com>
+From: "Charlie Collard" <charliecollard0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/services.factorio: add whitelist support
-Date: Mon, 21 Oct 2024 08:46:14 +0000
-Message-ID: <350188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/services.factorio: add whitelist support
+Date: Mon, 21 Oct 2024 08:46:15 +0000
+Message-ID: <350188.patch.7e7aa40829c3@nixpkgs.nixlore.dev>
+In-Reply-To: <350188@nixpkgs.nixlore.dev>
+References: <350188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350188/commits/7e7aa40829c38f9681fdcfdd3115aaec11b754d6
 X-GitHub-Login: charlie-collard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a new option `services.factorio.whitelist` to configure players allowed to connect to the server.
+Add a new option `whitelist` to the `services.factorio` module to configure players allowed to connect to the server.
+
 ```
-> factorio --help
+factorio --help
 
 ...
  Server options:
+      --port N                  network port to use
+      --bind ADDRESS[:PORT]     IP address (and optionally port) to bind to
+      --rcon-port N             Port to use for RCON
+      --rcon-bind ADDRESS:PORT  IP address and port to use for RCON
+      --rcon-password PASSWORD  Password for RCON
+      --server-settings FILE    Path to file with server settings. See
+                                data/server-settings.example.json
       --use-server-whitelist    If the whitelist should be used.
+      --use-authserver-bans     Verify that connecting players are not banned
+                                from multiplayer and inform Factorio.com
+                                about ban/unban commands.
       --server-whitelist FILE   Path to file with server whitelist.
-...
+      --server-banlist FILE     Path to file with server banlist.
+      --server-adminlist FILE   Path to file with server adminlist.
+      --console-log FILE        Path to file where a copy of the server's log
+                                will be stored
+      --server-id FILE          Path where server ID will be stored or read
+                                from
 ```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/games/factorio.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350188
-base-commit: f6bdbd1605b17cfbd8af51ba68db779e130d54b3
+diff --git a/nixos/modules/services/games/factorio.nix b/nixos/modules/services/games/factorio.nix
+index a9a4f386e060..1ccef1be1e59 100644
+--- a/nixos/modules/services/games/factorio.nix
++++ b/nixos/modules/services/games/factorio.nix
+@@ -37,6 +37,7 @@ let
+   serverSettingsString = builtins.toJSON (lib.filterAttrsRecursive (n: v: v != null) serverSettings);
+   serverSettingsFile = pkgs.writeText "server-settings.json" serverSettingsString;
+   serverAdminsFile = pkgs.writeText "server-adminlist.json" (builtins.toJSON cfg.admins);
++  serverWhitelistFile = pkgs.writeText "server-whitelist.json" (builtins.toJSON cfg.whitelist);
+   modDir = pkgs.factorio-utils.mkModDirDrv cfg.mods cfg.mods-dat;
+ in
+ {
+@@ -68,6 +69,15 @@ in
+         '';
+       };
+ 
++      whitelist = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
++        default = [];
++        example = [ "username" ];
++        description = ''
++          List of players who will be allowed to access the server. Leave empty to allow access to everyone.
++        '';
++      };
++
+       openFirewall = lib.mkOption {
+         type = lib.types.bool;
+         default = false;
+@@ -299,6 +309,8 @@ in
+           (lib.optionalString cfg.loadLatestSave "--start-server-load-latest")
+           (lib.optionalString (cfg.mods != []) "--mod-directory=${modDir}")
+           (lib.optionalString (cfg.admins != []) "--server-adminlist=${serverAdminsFile}")
++          (lib.optionalString (cfg.whitelist != []) "--use-server-whitelist")
++          (lib.optionalString (cfg.whitelist != []) "--server-whitelist=${serverWhitelistFile}")
+         ];
+ 
+         # Sandboxing

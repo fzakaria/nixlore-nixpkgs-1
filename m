@@ -1,15 +1,25 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.scretch-nvim: init at 2024-10-20
-Date: Mon, 21 Oct 2024 21:05:57 +0000
-Message-ID: <349977.merged.1729544757@nixpkgs.nixlore.dev>
-In-Reply-To: <349977@nixpkgs.nixlore.dev>
-References: <349977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs/vim.section.md: Add note about nvimRequireCheck
+Date: Mon, 21 Oct 2024 21:07:38 +0000
+Message-ID: <349864.rc1809537990@nixpkgs.nixlore.dev>
+In-Reply-To: <349864.patch.5eb7e62f9b03@nixpkgs.nixlore.dev>
+References: <349864@nixpkgs.nixlore.dev> <349864.patch.5eb7e62f9b03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349864#discussion_r1809537990
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83429e7cc9f3e0a5b4eb212e813044cc7af10024.
+> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+> @@ -232,6 +232,19 @@ To add a new plugin, run `nix-shell -p vimPluginsUpdater --run 'vim-plugins-upda
+>  
+>  Finally, there are some plugins that are also packaged in nodePackages because they have Javascript-related build steps, such as running webpack. Those plugins are not listed in `vim-plugin-names` or managed by `vimPluginsUpdater` at all, and are included separately in `overrides.nix`. Currently, all these plugins are related to the `coc.nvim` ecosystem of the Language Server Protocol integration with Vim/Neovim.
+>  
+> +### Testing plugins {#testing-vim-plugins}
+
+```suggestion
+### Testing Neovim plugins {#testing-neovim-plugins}
+```
+since it's only valid for neovim.

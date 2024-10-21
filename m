@@ -1,17 +1,27 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {equicord, equibop}: init
-Date: Mon, 21 Oct 2024 07:16:41 +0000
-Message-ID: <349863.r2381137439@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2024 07:18:13 +0000
+Message-ID: <349863.c2425821566@nixpkgs.nixlore.dev>
 In-Reply-To: <349863@nixpkgs.nixlore.dev>
 References: <349863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349863#pullrequestreview-2381137439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349863#issuecomment-2425821566
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349863`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- equibop
+- equicord

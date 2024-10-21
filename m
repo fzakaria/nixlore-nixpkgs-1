@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pan: 0.158 -> 0.161
-Date: Mon, 21 Oct 2024 16:48:28 +0000
-Message-ID: <350245.c2427214359@nixpkgs.nixlore.dev>
-In-Reply-To: <350245@nixpkgs.nixlore.dev>
-References: <350245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 1.5.2 -> 1.6.0
+Date: Mon, 21 Oct 2024 16:49:55 +0000
+Message-ID: <350256.c2427224402@nixpkgs.nixlore.dev>
+In-Reply-To: <350256@nixpkgs.nixlore.dev>
+References: <350256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350245#issuecomment-2427214359
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350256#issuecomment-2427224402
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I saw you maintaining sabnzbd. There aren't a lot of Usenet users out there, and I'm not one of them, so I can't test it.
+Yes, that's why I removed it.

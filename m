@@ -1,17 +1,19 @@
-From: "spdegabrielle" <spdegabrielle@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Racket compiler unable to build executables because it is misclassified as interpreter?
-Date: Mon, 21 Oct 2024 12:53:21 +0000
-Message-ID: <350232.c2426589486@nixpkgs.nixlore.dev>
-In-Reply-To: <350232@nixpkgs.nixlore.dev>
-References: <350232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING.md: extend section on getting your PR merged
+Date: Mon, 21 Oct 2024 12:53:53 +0000
+Message-ID: <350227.r2381973999@nixpkgs.nixlore.dev>
+In-Reply-To: <350227@nixpkgs.nixlore.dev>
+References: <350227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350232#issuecomment-2426589486
-X-GitHub-Login: spdegabrielle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350227#pullrequestreview-2381973999
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Chez - with which racket shares the underlying compiler is classified as a compiler
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/compilers/chez/default.nix
+Changes all LGTM apart from one
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: prevent propagating inputs
-Date: Mon, 21 Oct 2024 10:10:21 +0000
-Message-ID: <300186.c2426230005@nixpkgs.nixlore.dev>
-In-Reply-To: <300186@nixpkgs.nixlore.dev>
-References: <300186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sportstracker: init at 8.0.1
+Date: Mon, 21 Oct 2024 12:55:36 +0000
+Message-ID: <300075.c2426595785@nixpkgs.nixlore.dev>
+In-Reply-To: <300075@nixpkgs.nixlore.dev>
+References: <300075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300186#issuecomment-2426230005
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300075#issuecomment-2426595785
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NilsIrl can you fix merge conflict ?
+Is it ok now?

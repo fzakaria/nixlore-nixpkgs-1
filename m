@@ -1,33 +1,18 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] mutmut: Add l0b0 as maintainer
-Date: Mon, 21 Oct 2024 00:57:04 +0000
-Message-ID: <350120.patch.97927bc69d81@nixpkgs.nixlore.dev>
-In-Reply-To: <350120@nixpkgs.nixlore.dev>
-References: <350120@nixpkgs.nixlore.dev>
+Subject: Re: `python312Packages.triton` build failure on x86_64-linux as of `13bb3040`
+Date: Mon, 21 Oct 2024 01:09:24 +0000
+Message-ID: <350117.c2425356245@nixpkgs.nixlore.dev>
+In-Reply-To: <350117@nixpkgs.nixlore.dev>
+References: <350117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350120/commits/97927bc69d81bf1e87dacd8aa6000c5668ddcb50
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350117#issuecomment-2425356245
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/mutmut/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/mu/mutmut/package.nix b/pkgs/by-name/mu/mutmut/package.nix
-index f17d129bf3cb..70e131e53485 100644
---- a/pkgs/by-name/mu/mutmut/package.nix
-+++ b/pkgs/by-name/mu/mutmut/package.nix
-@@ -37,6 +37,9 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://github.com/boxed/mutmut";
-     changelog = "https://github.com/boxed/mutmut/blob/${version}/HISTORY.rst";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ synthetica ];
-+    maintainers = with maintainers; [
-+      l0b0
-+      synthetica
-+    ];
-   };
- }
+```
+❯ nom build -f "<nixpkgs>" -I "nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz" --arg config "{ config.cudaSupport = true; config.allowUnfree = true; }" --print-out-paths python3Packages.triton
+/nix/store/m68xm8gyf282m79hf1phl6z4n6bz4xgd-python3.12-triton-3.1.0
+```

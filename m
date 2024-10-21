@@ -1,30 +1,27 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.xdis: support new python minor versions
-Date: Mon, 21 Oct 2024 07:50:46 +0000
-Message-ID: <350138.rc1808273538@nixpkgs.nixlore.dev>
-In-Reply-To: <350138.patch.394a7326067c@nixpkgs.nixlore.dev>
-References: <350138@nixpkgs.nixlore.dev> <350138.patch.394a7326067c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvmm: init at 0-unstable-2024-10-19
+Date: Mon, 21 Oct 2024 07:51:26 +0000
+Message-ID: <350104.rc1808274436@nixpkgs.nixlore.dev>
+In-Reply-To: <350104.patch.c6b1e1cf52bb@nixpkgs.nixlore.dev>
+References: <350104@nixpkgs.nixlore.dev> <350104.patch.c6b1e1cf52bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350138#discussion_r1808273538
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350104#discussion_r1808274436
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
-> @@ -34,6 +33,18 @@ buildPythonPackage rec {
+> diff --git a/pkgs/by-name/op/openvmm/package.nix b/pkgs/by-name/op/openvmm/package.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> +    })
-> +    (fetchpatch {
-> +      url = "https://github.com/rocky/python-xdis/commit/b412c878d0bc1b516bd01612d46d8830c36a14ad.patch";
-> +      hash = "sha256-W1JuIXYLO6iyjWiSnzCoXzFsedZjesq31gEPgrtjxas=";
-> +    })
->    ];
->  
->    propagatedBuildInputs = [
+> +      "bitvec-1.1.0" = "sha256-uXOTbrGCSnl/F6IJPZuViZKXg4BEMG4+lVcLxK5KIwc=";
+> +      "ms-tpm-20-ref-0.1.0" = "sha256-eB3MWRlOPtxG55sLH7HIWzSjVEY05IIBZOltTpsGpnE=";
+> +      "mshv-bindings-0.1.1" = "sha256-CZEhFb9qDR260OFA/mlTldEMFlF8bhawVAxXFWqPIcU=";
+> +      "pbjson-build-0.5.1" = "sha256-itmY3c35O7j0Otb1qyr2IDUw1MBWOCB3WwyU60ajBO4=";
+> +    };
+> +  };
+> +
+> +  separateDebugInfo = true;
 
-deprecated, please use dependencies
-```suggestion
-  dependencies = [
-```
+Usually IME this goes after src, but if you like it here then I don't mind :)

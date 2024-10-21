@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ckbcomp: 1.230 -> 1.231
-Date: Mon, 21 Oct 2024 16:31:16 +0000
-Message-ID: <350278.patch.61a119413bdd@nixpkgs.nixlore.dev>
-In-Reply-To: <350278@nixpkgs.nixlore.dev>
-References: <350278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinyxxd: 1.3.5 -> 1.3.6
+Date: Mon, 21 Oct 2024 16:33:45 +0000
+Message-ID: <350279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350278/commits/61a119413bddf673347878fc4fcf72ded4f5bac8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350279
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/ckbcomp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/xyproto/tinyxxd/compare/v1.3.5...v1.3.6
+Release: https://github.com/xyproto/tinyxxd/releases/tag/v1.3.6
 
-diff --git a/pkgs/tools/X11/ckbcomp/default.nix b/pkgs/tools/X11/ckbcomp/default.nix
-index ea83e6ac3f68..69388ebf72a7 100644
---- a/pkgs/tools/X11/ckbcomp/default.nix
-+++ b/pkgs/tools/X11/ckbcomp/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ckbcomp";
--  version = "1.230";
-+  version = "1.231";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "installer-team";
-     repo = "console-setup";
-     rev = version;
--    sha256 = "sha256-Akt8c9yg/Q1Dxo5xZtLOdJ8yBlU9E1uMAwp388uQFVk=";
-+    sha256 = "sha256-3GoQL3ydbghSjBin05oxE8J84uwDVQU75UGrvg280es=";
-   };
- 
-   buildInputs = [ perl ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350279
+base-commit: 3576b958e4397bcfbf8d664286fca8f418c906be

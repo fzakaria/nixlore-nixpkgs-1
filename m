@@ -1,15 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xournalpp: 1.2.3 -> 1.2.4
-Date: Mon, 21 Oct 2024 16:08:01 +0000
-Message-ID: <350094.merged.1729526881@nixpkgs.nixlore.dev>
-In-Reply-To: <350094@nixpkgs.nixlore.dev>
-References: <350094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] florist: init at 24.2
+Date: Mon, 21 Oct 2024 16:17:29 +0000
+Message-ID: <350193.rc1809117585@nixpkgs.nixlore.dev>
+In-Reply-To: <350193.patch.bdef0396f569@nixpkgs.nixlore.dev>
+References: <350193@nixpkgs.nixlore.dev> <350193.patch.bdef0396f569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350094
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350193#discussion_r1809117585
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 394fbdae02bdd42040715203423d0e0bac78e8a4.
+> diff --git a/pkgs/by-name/fl/florist/package.nix b/pkgs/by-name/fl/florist/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "florist";
+> +  version = "24.2";
+> +  src = fetchFromGitHub {
+> +    owner = "adacore";
+> +    repo = "florist";
+> +    rev = "refs/heads/${version}";
+
+```suggestion
+    rev = "refs/tags/${version}";
+```

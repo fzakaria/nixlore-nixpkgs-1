@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: remove rejectSSL assertion
-Date: Mon, 21 Oct 2024 14:58:14 +0000
-Message-ID: <350224.merged.1729522694@nixpkgs.nixlore.dev>
-In-Reply-To: <350224@nixpkgs.nixlore.dev>
-References: <350224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lineax: 0.0.6 -> 0.0.7
+Date: Mon, 21 Oct 2024 15:13:16 +0000
+Message-ID: <350209.merged.1729523596@nixpkgs.nixlore.dev>
+In-Reply-To: <350209@nixpkgs.nixlore.dev>
+References: <350209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350224
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350209
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26a699af7baeee309442f37f0a8dcdd5377f788d.
+Merged into master as 204a1a733f1eaee1eeaf7f37aaeacf8120af566c.

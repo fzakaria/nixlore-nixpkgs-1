@@ -1,67 +1,53 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mysql84: 8.4.2 -> 8.4.3
-Date: Mon, 21 Oct 2024 16:39:16 +0000
-Message-ID: <350281.patch.2d69ebbc4ec9@nixpkgs.nixlore.dev>
-In-Reply-To: <350281@nixpkgs.nixlore.dev>
-References: <350281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.tensordict: 0.6.2 -> 0.7.0; python312Packages.torchrl: 0.6.0 -> 0.7.0
+Date: Mon, 21 Oct 2024 16:40:50 +0000
+Message-ID: <350282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350281/commits/2d69ebbc4ec95f0b5b2cd4fca76cb20ff7e15996
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350282
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes:
-* CVE-2024-21230
-* CVE-2024-7264
-* CVE-2024-21196
-* CVE-2024-21238
-* CVE-2024-21194
-* CVE-2024-21199
-* CVE-2024-21218
-* CVE-2024-21236
-* CVE-2024-21239
-* CVE-2024-21198
-* CVE-2024-21219
-* CVE-2024-21203
-* CVE-2024-21197
-* CVE-2024-21201
-* CVE-2024-21241
-* CVE-2024-21193
-* CVE-2024-21212
-* CVE-2024-21213
-* CVE-2024-21247
-* CVE-2024-21231
-* CVE-2024-21237
-* CVE-2024-21232
-* CVE-2024-21243
-* CVE-2024-21244
-* CVE-2024-21209
+## Things done
 
-https://www.oracle.com/security-alerts/cpuoct2024.html#AppendixMSQL
+Currently `torchrl` is not compatible with `gymnasium>=1.0`.
+Hence, I'll hold this back until compatibility has been achieved upstream.
 
-Changes:
-https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-3.html
+- **python312Packages.tensordict: 0.6.2 -> 0.7.0**
+  Changelog: https://github.com/pytorch/tensordict/releases/tag/v0.7.0
+- **python312Packages.torchrl: 0.6.0 -> 0.7.0**
+  Changelog: https://github.com/pytorch/rl/releases/tag/v0.7.0
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/my/mysql84/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/my/mysql84/package.nix b/pkgs/by-name/my/mysql84/package.nix
-index 1c4d655efd4b..4e2128a3ef1b 100644
---- a/pkgs/by-name/my/mysql84/package.nix
-+++ b/pkgs/by-name/my/mysql84/package.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mysql";
--  version = "8.4.2";
-+  version = "8.4.3";
- 
-   src = fetchurl {
-     url = "https://dev.mysql.com/get/Downloads/MySQL-${lib.versions.majorMinor finalAttrs.version}/mysql-${finalAttrs.version}.tar.gz";
--    hash = "sha256-Vlenjchr8L8iJ+CwX43losRHqBahEv+ib6cAg7y+mBQ=";
-+    hash = "sha256-eslWTEeAIvcwBf+Ju7QPZ7OB/AbVUYQWvf/sdeYluBg=";
-   };
- 
-   nativeBuildInputs = [ bison cmake pkg-config ]
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350282
+base-commit: 7fd3a72d52b512aa8515c4d384a185bac5e06d6c

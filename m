@@ -1,16 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simplex-chat-desktop: 6.0.5 -> 6.1.0
-Date: Mon, 21 Oct 2024 19:23:16 +0000
-Message-ID: <350314.c2427535952@nixpkgs.nixlore.dev>
-In-Reply-To: <350314@nixpkgs.nixlore.dev>
-References: <350314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apkleaks: 2.6.2 -> 2.6.3
+Date: Mon, 21 Oct 2024 19:24:25 +0000
+Message-ID: <350311.c2427538024@nixpkgs.nixlore.dev>
+In-Reply-To: <350311@nixpkgs.nixlore.dev>
+References: <350311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350314#issuecomment-2427535952
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350311#issuecomment-2427538024
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TerryGarcia merge not permitted (#305350): 
-pr author is not in restricted authors list, in the list are: r-ryantm
+Result of `nixpkgs-review pr 350311` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- apkleaks
+- apkleaks.dist

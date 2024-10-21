@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fwupd: 1.9.25 -> 1.9.26
-Date: Mon, 21 Oct 2024 10:50:13 +0000
-Message-ID: <348780.c2426316715@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2024 10:51:29 +0000
+Message-ID: <348780.c2426319409@nixpkgs.nixlore.dev>
 In-Reply-To: <348780@nixpkgs.nixlore.dev>
 References: <348780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348780#issuecomment-2426316715
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348780#issuecomment-2426319409
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -25,4 +25,4 @@ Content-Transfer-Encoding: 8bit
 > compilation terminated due to -Wfatal-errors.
 > ```
 
-I bisected it to this change: https://github.com/fwupd/fwupd/pull/7797/files
+Ah, I had the same error on 2.0.0. It's a missing `#ifdef`, they fixed it in 2.0.1. IIRC, a workaround without patching is to add git to nativeBuildInputs.

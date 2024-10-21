@@ -1,13 +1,13 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/miniflux: vendor & use upstream systemd service
-Date: Sat, 19 Oct 2024 19:53:07 +0000
-Message-ID: <325037.rc1807467624@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2024 14:30:11 +0000
+Message-ID: <325037.rc1808939855@nixpkgs.nixlore.dev>
 In-Reply-To: <325037.rc1807456583@nixpkgs.nixlore.dev>
 References: <325037@nixpkgs.nixlore.dev> <325037.rc1807456583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325037#discussion_r1807467624
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325037#discussion_r1808939855
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # Upstream vendors a Systemd service.
 
-How is it the wrong term?
+I would like to know that myself. Upstream *does vendor* stuff - this change is not necessary.

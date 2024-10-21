@@ -1,21 +1,27 @@
-From: "gkapfham" <gkapfham@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `quarto` cannot `render`
-Date: Mon, 21 Oct 2024 22:28:30 +0000
-Message-ID: <349444.c2427854394@nixpkgs.nixlore.dev>
-In-Reply-To: <349444@nixpkgs.nixlore.dev>
-References: <349444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] epic: 2.0.1 -> 3.0
+Date: Mon, 21 Oct 2024 23:29:20 +0000
+Message-ID: <349535.rc1809655909@nixpkgs.nixlore.dev>
+In-Reply-To: <349535.rc1807876960@nixpkgs.nixlore.dev>
+References: <349535@nixpkgs.nixlore.dev> <349535.rc1807876960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349444#issuecomment-2427854394
-X-GitHub-Login: gkapfham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349535#discussion_r1809655909
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @carschandler and @Atemu and @detroyejr, I also use Quarto on NixOS and I can confirm that I see exactly this error when I used the newest version of Quarto from Nix unstable. What I am temporarily doing to solve the problem is to revert the version of Quarto from Nix stable.
+> diff --git a/pkgs/by-name/ep/epic5/package.nix b/pkgs/by-name/ep/epic5/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  ruby,
+> +  fetchurl,
+> +  openssl,
+> +  ncurses,
+> +  libiconv,
+> +  tcl,
+> +  coreutils,
+> +  fetchpatch,
 
-Although I am not a NixOS expert, I would be glad to help by testing possible solutions to this problem. Do you have a specific plan forward in terms of reviving Deno 1 or finding a way to ensure that Quarto works with Deno 2?
-
-I did a quick search of the issue tracker and discussion forum for `quarto_cli` and I did not see an mention of this specific problem. Although I saw some issues that might be tangentially connected, I could not find any discussion of this specific rendering error or details about Quarto's upgrade path to Deno 2.
-
-I'm sure that you are all super-busy --- but when you have time, please let me know what are your plans for resolving this issue and if there is any way in which I can help. Thanks in advance!
+@r-vdp Done.

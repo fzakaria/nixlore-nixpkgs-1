@@ -1,104 +1,53 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pycrdt: 0.10.3 -> 0.10.4
-Date: Mon, 21 Oct 2024 11:11:13 +0000
-Message-ID: <350215.patch.30b289cac193@nixpkgs.nixlore.dev>
-In-Reply-To: <350215@nixpkgs.nixlore.dev>
-References: <350215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv/setup: make substituteInPlace require actual files
+Date: Mon, 21 Oct 2024 11:14:51 +0000
+Message-ID: <350216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350215/commits/30b289cac193eb3560f3d1eebe2d2c99f4c17c6d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350216
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jupyter-server/pycrdt/compare/v0.10.3...0.10.4
+I've often run into substituteInPlace doing nothing when I invoked it wrong, like:
 
-Changelog: https://github.com/jupyter-server/pycrdt/releases/tag/0.10.4
+substituteInPlace --replace-fail from to file.txt
+
+The substitute function would pass file.txt on to substituteStream, which complain about the extraneous argument. However, if no files are passed, substitute is never called and substituteInPlace silently does nothing.
+
+It would be more annoying to make substituteInPlace accept file arguments anywhere (since it would need to understand the arguments to substituteStream), so let's error on this incorrect usage instead.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (built GNU hello)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/pycrdt/Cargo.lock           | 18 +++++++++---------
- .../python-modules/pycrdt/default.nix          |  6 +++---
- 2 files changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycrdt/Cargo.lock b/pkgs/development/python-modules/pycrdt/Cargo.lock
-index 64065cc4cdb0..8acdc7ca2112 100644
---- a/pkgs/development/python-modules/pycrdt/Cargo.lock
-+++ b/pkgs/development/python-modules/pycrdt/Cargo.lock
-@@ -161,9 +161,9 @@ dependencies = [
- 
- [[package]]
- name = "libc"
--version = "0.2.159"
-+version = "0.2.161"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "561d97a539a36e26a9a5fad1ea11a3039a67714694aaa379433e580854bc3dc5"
-+checksum = "8e9489c2807c139ffd9c1794f4af0ebe86a828db53ecdc7fea2111d0fed085d1"
- 
- [[package]]
- name = "lock_api"
-@@ -235,16 +235,16 @@ checksum = "cc9c68a3f6da06753e9335d63e27f6b9754dd1920d941135b7ea8224f141adb2"
- 
- [[package]]
- name = "proc-macro2"
--version = "1.0.87"
-+version = "1.0.88"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b3e4daa0dcf6feba26f985457cdf104d4b4256fc5a09547140f3631bb076b19a"
-+checksum = "7c3a7fc5db1e57d5a779a352c8cdb57b29aa4c40cc69c3a68a7fedc815fbf2f9"
- dependencies = [
-  "unicode-ident",
- ]
- 
- [[package]]
- name = "pycrdt"
--version = "0.10.3"
-+version = "0.10.4"
- dependencies = [
-  "pyo3",
-  "yrs",
-@@ -365,9 +365,9 @@ dependencies = [
- 
- [[package]]
- name = "serde_json"
--version = "1.0.128"
-+version = "1.0.132"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6ff5456707a1de34e7e37f2a6fd3d3f808c318259cbd01ab6377795054b483d8"
-+checksum = "d726bfaff4b320266d395898905d0eba0345aae23b54aee3a737e260fd46db03"
- dependencies = [
-  "itoa",
-  "memchr",
-@@ -392,9 +392,9 @@ checksum = "3c5e1a9a646d36c3599cd173a41282daf47c44583ad367b8e6837255952e5c67"
- 
- [[package]]
- name = "syn"
--version = "2.0.79"
-+version = "2.0.82"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "89132cd0bf050864e1d38dc3bbc07a0eb8e7530af26344d3d2bbbef83499f590"
-+checksum = "83540f837a8afc019423a8edb95b52a8effe46957ee402287f4292fae35be021"
- dependencies = [
-  "proc-macro2",
-  "quote",
-diff --git a/pkgs/development/python-modules/pycrdt/default.nix b/pkgs/development/python-modules/pycrdt/default.nix
-index cfaae0cc4cd7..37730c78fb84 100644
---- a/pkgs/development/python-modules/pycrdt/default.nix
-+++ b/pkgs/development/python-modules/pycrdt/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "pycrdt";
--  version = "0.10.3";
-+  version = "0.10.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jupyter-server";
-     repo = "pycrdt";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-Z7u0ix9IjXaq0OKgH3Yvt5cAmAYSCyHT/ZcPLANuVzU=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-nKjXEXvEIGtwbSoabz7UBsx4nfsCgUXm+JdSL5Z/b38=";
-   };
- 
-   postPatch = ''
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350216
+base-commit: cc6f98de91523b5e39976eb7467f40ac497a870d

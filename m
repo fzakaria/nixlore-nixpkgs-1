@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_xlockmore:_5.78_=E2=86=92_5.80?=
-Date: Sun, 20 Oct 2024 23:49:01 +0000
-Message-ID: <348248.merged.1729468141@nixpkgs.nixlore.dev>
-In-Reply-To: <348248@nixpkgs.nixlore.dev>
-References: <348248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dlib: use pytestCheckHook
+Date: Mon, 21 Oct 2024 01:13:42 +0000
+Message-ID: <348185.c2425360164@nixpkgs.nixlore.dev>
+In-Reply-To: <348185@nixpkgs.nixlore.dev>
+References: <348185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348248
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348185#issuecomment-2425360164
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13bb3040aebb54bb116f2450eba78afa6ecaaffb.
+Unable to request a review from @christopherpoole. I'll go ahead and merge this, it appears to work fine according to Ofborg.

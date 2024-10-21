@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zef: 0.22.2 -> 0.22.4
-Date: Mon, 21 Oct 2024 13:59:50 +0000
-Message-ID: <349926.merged.1729519190@nixpkgs.nixlore.dev>
-In-Reply-To: <349926@nixpkgs.nixlore.dev>
-References: <349926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnatcoll-python3: upgrade from Python 3.9 to Python 3.12
+Date: Mon, 21 Oct 2024 14:00:28 +0000
+Message-ID: <350003.rc1808885985@nixpkgs.nixlore.dev>
+In-Reply-To: <350003.patch.6f1e7c6f158d@nixpkgs.nixlore.dev>
+References: <350003@nixpkgs.nixlore.dev> <350003.patch.6f1e7c6f158d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349926
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350003#discussion_r1808885985
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38b6581d34829483b6a6432bc61bb9b80788bef7.
+> diff --git a/pkgs/development/ada-modules/gnatcoll/bindings.nix b/pkgs/development/ada-modules/gnatcoll/bindings.nix
+> @@ -42,6 +43,24 @@ stdenv.mkDerivation rec {
+>      sha256 = "00aakpmr67r72l1h3jpkaw83p1a2mjjvfk635yy5c1nss3ji1qjm";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+
+`fetchpatch2` is the new and improved version (`fetchpatch` is there for compatibility).

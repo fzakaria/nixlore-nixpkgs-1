@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.lineax: 0.0.6 -> 0.0.7
-Date: Mon, 21 Oct 2024 15:13:16 +0000
-Message-ID: <350209.merged.1729523596@nixpkgs.nixlore.dev>
-In-Reply-To: <350209@nixpkgs.nixlore.dev>
-References: <350209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-comfy: 2.0.0 -> 2.1.0
+Date: Mon, 21 Oct 2024 15:16:49 +0000
+Message-ID: <350202.merged.1729523809@nixpkgs.nixlore.dev>
+In-Reply-To: <350202@nixpkgs.nixlore.dev>
+References: <350202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350209
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350202
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 204a1a733f1eaee1eeaf7f37aaeacf8120af566c.
+Merged into master as 80da651aa104bb5a204ad9e974fba27d99cf502b.

@@ -1,15 +1,47 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] garble: fix build
-Date: Mon, 21 Oct 2024 12:56:47 +0000
-Message-ID: <345252.c2426599358@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2024 13:19:44 +0000
+Message-ID: <345252.c2426664208@nixpkgs.nixlore.dev>
 In-Reply-To: <345252@nixpkgs.nixlore.dev>
 References: <345252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345252#issuecomment-2426599358
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345252#issuecomment-2426664208
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build garble
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 345252`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- garble
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- garble
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- garble
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- garble

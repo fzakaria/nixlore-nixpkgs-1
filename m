@@ -1,31 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] zerotierone: use stdenv.buildPlatform.canExecute
-Date: Mon, 21 Oct 2024 09:41:31 +0000
-Message-ID: <350195.patch.66c524ac4015@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] bencodetools: use stdenv.buildPlatform.canExecute
+Date: Mon, 21 Oct 2024 09:41:32 +0000
+Message-ID: <350195.patch.191df7805ef7@nixpkgs.nixlore.dev>
 In-Reply-To: <350195@nixpkgs.nixlore.dev>
 References: <350195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350195/commits/66c524ac401505651b180c5ab82ab0bb2bf5f60e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350195/commits/191df7805ef768162ad63e42509a6339ce3ad6c8
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ze/zerotierone/package.nix | 2 +-
+ pkgs/development/libraries/bencodetools/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ze/zerotierone/package.nix b/pkgs/by-name/ze/zerotierone/package.nix
-index 728ec4ee3c37..3252cce49d60 100644
---- a/pkgs/by-name/ze/zerotierone/package.nix
-+++ b/pkgs/by-name/ze/zerotierone/package.nix
-@@ -115,7 +115,7 @@ in stdenv.mkDerivation {
+diff --git a/pkgs/development/libraries/bencodetools/default.nix b/pkgs/development/libraries/bencodetools/default.nix
+index 7a826efa7ef7..b6a9ab68dda0 100644
+--- a/pkgs/development/libraries/bencodetools/default.nix
++++ b/pkgs/development/libraries/bencodetools/default.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation {
+   ];
  
-   buildFlags = [ "all" "selftest" ];
+   # installCheck instead of check due to -install_name'd library on Darwin
+-  doInstallCheck = stdenv.buildPlatform == stdenv.hostPlatform;
++  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+   installCheckTarget = "check";
  
--  doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-   checkPhase = ''
-     runHook preCheck
-     ./zerotier-selftest
+   meta = with lib; {

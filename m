@@ -1,47 +1,81 @@
-From: "thtrf" <thtrf@users.noreply.github.com>
+From: "ReecerTV" <r3769.tv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] addwater: init at 1.1.6
-Date: Mon, 21 Oct 2024 14:28:46 +0000
-Message-ID: <350254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] addwater: init at 1.1.6
+Date: Mon, 21 Oct 2024 14:28:47 +0000
+Message-ID: <350254.patch.a78684df8483@nixpkgs.nixlore.dev>
+In-Reply-To: <350254@nixpkgs.nixlore.dev>
+References: <350254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350254/commits/a78684df84839baa5081aa803fe90dd61ab28296
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"Add Water" is a utility app for easy installation and updates of the GNOME for Firefox Theme, enhancing customization within the GNOME ecosystem.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ad/addwater/package.nix | 56 ++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/ad/addwater/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350254
-base-commit: a25e476c6a35d5fbc5c85754bba5eeba0ee3074e
+diff --git a/pkgs/by-name/ad/addwater/package.nix b/pkgs/by-name/ad/addwater/package.nix
+new file mode 100644
+index 000000000000..90e6173d5e58
+--- /dev/null
++++ b/pkgs/by-name/ad/addwater/package.nix
+@@ -0,0 +1,56 @@
++{
++  blueprint-compiler,
++  desktop-file-utils,
++  fetchFromGitHub,
++  lib,
++  libadwaita,
++  libportal-gtk4,
++  meson,
++  ninja,
++  python3Packages,
++  wrapGAppsHook4,
++  appstream,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "addwater";
++  version = "1.1.6";
++  # built with meson, not a python format
++  pyproject = false;
++
++  src = fetchFromGitHub {
++    owner = "largestgithubuseronearth";
++    repo = "addwater";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-5iuSRA18TWj6naw5MraGZ1Y9OUWEVg2oKqQtkC8rMWw=";
++  };
++
++  buildInputs = [
++    libadwaita
++    libportal-gtk4
++  ];
++
++  nativeBuildInputs = [
++    blueprint-compiler
++    desktop-file-utils
++    meson
++    ninja
++    wrapGAppsHook4
++    appstream
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    packaging
++    pygobject3
++    requests
++  ];
++
++  meta = {
++    description = "Installer for the fantastic GNOME for Firefox theme";
++    homepage = "https://github.com/largestgithubuseronearth/addwater";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ thtrf ];
++    mainProgram = "addwater";
++    platforms = lib.platforms.linux;
++  };
++}

@@ -1,40 +1,52 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.mousepad: 0.6.2 -> 0.6.3
-Date: Mon, 21 Oct 2024 12:41:38 +0000
-Message-ID: <350229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.mousepad: 0.6.2 -> 0.6.3
+Date: Mon, 21 Oct 2024 12:41:39 +0000
+Message-ID: <350229.patch.cdaedcb0ddd6@nixpkgs.nixlore.dev>
+In-Reply-To: <350229@nixpkgs.nixlore.dev>
+References: <350229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350229/commits/cdaedcb0ddd6c0fc00bb7c14d0257015fdb84ef9
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.xfce.org/apps/mousepad/-/compare/mousepad-0.6.2...mousepad-0.6.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/350229
-base-commit: 100330689f72eaebdc8f9596f380e4fa6224e298
+ .../xfce/applications/mousepad/default.nix         | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/applications/mousepad/default.nix b/pkgs/desktops/xfce/applications/mousepad/default.nix
+index a312c0040e99..3bb9389c1e25 100644
+--- a/pkgs/desktops/xfce/applications/mousepad/default.nix
++++ b/pkgs/desktops/xfce/applications/mousepad/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , mkXfceDerivation
+-, fetchpatch2
+ , gobject-introspection
+ , glib
+ , gtk3
+@@ -15,19 +14,10 @@
+ mkXfceDerivation {
+   category = "apps";
+   pname = "mousepad";
+-  version = "0.6.2";
++  version = "0.6.3";
+   odd-unstable = false;
+ 
+-  sha256 = "sha256-A4siNxbTf9ObJJg8inPuH7Lo4dckLbFljV6aPFQxRto=";
+-
+-  patches = [
+-    # shortcuts-plugin: Fix shortcuts-editor include
+-    # https://gitlab.xfce.org/apps/mousepad/-/merge_requests/131
+-    (fetchpatch2 {
+-      url = "https://gitlab.xfce.org/apps/mousepad/-/commit/d2eb43ae4d692cc4753647111eb3deebfa26abbb.patch";
+-      hash = "sha256-Ldn0ZVmCzqG8lOkeaazkodEMip3lTm/lJEhfsL8TyT8=";
+-    })
+-  ];
++  sha256 = "sha256-L1txMS86lOEE9tOPTIOr1Gh4lwH7krnAeq4f3yS5kN0=";
+ 
+   nativeBuildInputs = [ gobject-introspection ];
+ 

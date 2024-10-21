@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] python3Packages.dbf: fix build on Darwin
-Date: Mon, 21 Oct 2024 12:19:24 +0000
-Message-ID: <348204.merged.1729513164@nixpkgs.nixlore.dev>
-In-Reply-To: <348204@nixpkgs.nixlore.dev>
-References: <348204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.home-assistant-chip-*: build from source
+Date: Mon, 21 Oct 2024 14:41:59 +0000
+Message-ID: <348149.rc1808962766@nixpkgs.nixlore.dev>
+In-Reply-To: <348149.rc1799096678@nixpkgs.nixlore.dev>
+References: <348149@nixpkgs.nixlore.dev> <348149.rc1799096678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348204
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348149#discussion_r1808962766
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 8ac9b61d43d2e64f1cb570cf49de865bed2cb25c.
+> diff --git a/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix b/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
+> @@ -0,0 +1,267 @@
+> [...]
+> +    click
+> +    jinja2
+> +    lark
+> +    setuptools
+> +    stringcase
+> +    build
+> +    pip-tools
+> +    black
+
+Lets move this to the future when a black update breaks thing again or so

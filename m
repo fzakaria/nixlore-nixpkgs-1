@@ -1,54 +1,15 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "bmillwood" <bmillwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lrcget: 0.4.0 -> 0.5.0
-Date: Mon, 21 Oct 2024 21:14:07 +0000
-Message-ID: <350347.patch.3935bf699c22@nixpkgs.nixlore.dev>
-In-Reply-To: <350347@nixpkgs.nixlore.dev>
-References: <350347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/nginx: add strictTransportSecurity options
+Date: Mon, 21 Oct 2024 21:17:57 +0000
+Message-ID: <350302.c2427737112@nixpkgs.nixlore.dev>
+In-Reply-To: <350302@nixpkgs.nixlore.dev>
+References: <350302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350347/commits/3935bf699c22eb92a1428c7228db61513b0c73dd
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350302#issuecomment-2427737112
+X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/lr/lrcget/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/lr/lrcget/package.nix b/pkgs/by-name/lr/lrcget/package.nix
-index 8ec4bfc21e21..8b293a59ddc5 100644
---- a/pkgs/by-name/lr/lrcget/package.nix
-+++ b/pkgs/by-name/lr/lrcget/package.nix
-@@ -17,18 +17,18 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "lrcget";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "tranxuanthang";
-     repo = "lrcget";
-     rev = "${version}";
--    hash = "sha256-OrmSaRKhGCl5sTirzICx8PBsQm23pYUBBtb07+P1ZbY=";
-+    hash = "sha256-phsiVscbgQwMVWwVizb1n/6OlftQYWvkJ5+As5ITFrQ=";
-   };
- 
-   sourceRoot = "${src.name}/src-tauri";
- 
--  cargoHash = "sha256-V9+/sfCxeZJ39nOuMBv2YlkzewoS+N3kFyBGdIqkw/A=";
-+  cargoHash = "sha256-mHti3KLjKe25qPLFf0ofzcM2wU4nvhiusIC4bpUdtiY=";
- 
-   frontend = buildNpmPackage {
-     inherit version src;
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
-     # To fix `npm ERR! Your cache folder contains root-owned files`
-     makeCacheWritable = true;
- 
--    npmDepsHash = "sha256-qQ5UMO3UuD6IvUveTRF35qTlGq5PMbxp1Q4UroDqVtk=";
-+    npmDepsHash = "sha256-vjDj3b7GVZvM9ioVBp5JpRbWUa33EK6qFTDVgCZkGRA=";
- 
-     postBuild = ''
-       cp -r dist/ $out
+whoever reviews this: is it OK to just tag a random apache-httpd reviewer (or reviewers) to ask if they want the same to be added there? (which also prompts the question: should we be sharing code between the two / plus maybe caddy / others as well? my guess is that code sharing usually isn't helpful and it doesn't make sense to bother doing it for those few cases where it would work, but idk the idea of having all webserver configs look ~ the same is cool)

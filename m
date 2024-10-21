@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.118.1 -> 1.118.2
-Date: Mon, 21 Oct 2024 19:48:53 +0000
-Message-ID: <350052.merged.1729540133@nixpkgs.nixlore.dev>
-In-Reply-To: <350052@nixpkgs.nixlore.dev>
-References: <350052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsinfo: init at 0.1.41
+Date: Mon, 21 Oct 2024 20:49:01 +0000
+Message-ID: <349951.c2427690317@nixpkgs.nixlore.dev>
+In-Reply-To: <349951@nixpkgs.nixlore.dev>
+References: <349951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350052
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349951#issuecomment-2427690317
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bdef915db69c83bcefed550ac82852f7026f3bd.
+Result of `nixpkgs-review pr 349951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tlsinfo

@@ -1,49 +1,216 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binutils-unwrapped: remove broken iOS patch
-Date: Mon, 21 Oct 2024 13:27:59 +0000
-Message-ID: <350240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binutils-unwrapped: remove broken iOS patch
+Date: Mon, 21 Oct 2024 13:28:00 +0000
+Message-ID: <350240.patch.045c2d219ddb@nixpkgs.nixlore.dev>
+In-Reply-To: <350240@nixpkgs.nixlore.dev>
+References: <350240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350240/commits/045c2d219ddbfde49420900ade5cf7cfffaad3db
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This hasn't applied since e1ef521cffc2 ("binutils: 2.39 -> 2.40"), almost two years ago.  It's therefore safe to say that nobody depends on this continuing to work in recent Nixpkgs, and all these targetPlatform conditionals are making new development (like adding cross binutils packages), so let's just remove it.
+This hasn't applied since e1ef521cffc2 ("binutils: 2.39 -> 2.40"),
+almost two years ago.  It's therefore safe to say that nobody depends
+on this continuing to work in recent Nixpkgs, and all these
+targetPlatform conditionals are making new development (like adding
+cross binutils packages), so let's just remove it.
 
-It can be brought back if somebody wants to make it work in future, but since it seems to just be trying to make iOS behave identically to macOS, a better solution would probably be to just pass the darwin triple when building for iOS.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It can be brought back if somebody wants to make it work in future,
+but since it seems to just be trying to make iOS behave identically to
+macOS, a better solution would probably be to just pass the darwin
+triple when building for iOS.
 ---
+ .../tools/misc/binutils/default.nix           |   1 -
+ .../tools/misc/binutils/support-ios.patch     | 168 ------------------
+ 2 files changed, 169 deletions(-)
+ delete mode 100644 pkgs/development/tools/misc/binutils/support-ios.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350240
-base-commit: 692b12ceeacab7f81b3e1d698d9f2181acf44a46
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 984afa184a22..9e52960f8737 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -90,7 +90,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # version detection in `libtool.m4` fails to detect the Darwin version correctly.
+     ./0001-libtool.m4-update-macos-version-detection-block.patch
+   ]
+-  ++ lib.optional targetPlatform.isiOS ./support-ios.patch
+   # Adds AVR-specific options to "size" for compatibility with Atmel's downstream distribution
+   # Patch from arch-community
+   # https://github.com/archlinux/svntogit-community/blob/c8d53dd1734df7ab15931f7fad0c9acb8386904c/trunk/avr-size.patch
+diff --git a/pkgs/development/tools/misc/binutils/support-ios.patch b/pkgs/development/tools/misc/binutils/support-ios.patch
+deleted file mode 100644
+index 74e56d130ed5..000000000000
+--- a/pkgs/development/tools/misc/binutils/support-ios.patch
++++ /dev/null
+@@ -1,168 +0,0 @@
+-diff --git a/bfd/config.bfd b/bfd/config.bfd
+-index f04a993f06..1e24a9d030 100644
+---- a/bfd/config.bfd
+-+++ b/bfd/config.bfd
+-@@ -238,7 +238,7 @@ case "${targ}" in
+- 
+- # START OF targmatch.h
+- #ifdef BFD64
+--  aarch64-*-darwin*)
+-+  aarch64-*-darwin* | aarch64-*-ios*)
+-     targ_defvec=aarch64_mach_o_vec
+-     targ_selvecs="arm_mach_o_vec mach_o_le_vec mach_o_be_vec mach_o_fat_vec"
+-     targ_archs="$targ_archs bfd_i386_arch bfd_powerpc_arch bfd_rs6000_arch"
+-@@ -358,7 +358,7 @@ case "${targ}" in
+-     targ_selvecs=arc_elf32_be_vec
+-     ;;
+- 
+--  arm-*-darwin*)
+-+  arm-*-darwin* | arm-*-ios*)
+-     targ_defvec=arm_mach_o_vec
+-     targ_selvecs="mach_o_le_vec mach_o_be_vec mach_o_fat_vec"
+-     targ_archs="$targ_archs bfd_i386_arch bfd_powerpc_arch bfd_rs6000_arch"
+-@@ -678,7 +678,7 @@ case "${targ}" in
+-   i[3-7]86-*-aix*)
+-     targ_defvec=i386_coff_vec
+-     ;;
+--  i[3-7]86-*-darwin* | i[3-7]86-*-macos10* | i[3-7]86-*-rhapsody*)
+-+  i[3-7]86-*-darwin* | i[3-7]86-*-ios* | i[3-7]86-*-macos10* | i[3-7]86-*-rhapsody*)
+-     targ_defvec=i386_mach_o_vec
+-     targ_selvecs="mach_o_le_vec mach_o_be_vec mach_o_fat_vec pef_vec pef_xlib_vec sym_vec"
+-     targ64_selvecs=x86_64_mach_o_vec
+-@@ -762,7 +762,7 @@ case "${targ}" in
+-     targ_defvec=x86_64_elf64_cloudabi_vec
+-     want64=true
+-     ;;
+--  x86_64-*-darwin*)
+-+  x86_64-*-darwin* | x86_64-*-ios*)
+-     targ_defvec=x86_64_mach_o_vec
+-     targ_selvecs="i386_mach_o_vec mach_o_le_vec mach_o_be_vec mach_o_fat_vec pef_vec pef_xlib_vec sym_vec"
+-     targ_archs="$targ_archs bfd_powerpc_arch bfd_rs6000_arch"
+-@@ -1402,7 +1402,7 @@ case "${targ}" in
+-     targ_selvecs="powerpc_elf32_le_vec powerpc_boot_vec"
+-     targ64_selvecs="powerpc_elf64_vec powerpc_elf64_le_vec"
+-     ;;
+--  powerpc-*-darwin* | powerpc-*-macos10* | powerpc-*-rhapsody*)
+-+  powerpc-*-darwin* | powerpc-*-ios* | powerpc-*-macos10* | powerpc-*-rhapsody*)
+-     targ_defvec=mach_o_be_vec
+-     targ_selvecs="mach_o_be_vec mach_o_le_vec mach_o_fat_vec pef_vec pef_xlib_vec sym_vec"
+-     targ_archs="$targ_archs bfd_i386_arch"
+-diff --git a/configure.ac b/configure.ac
+-index aae94501e4..2cceb4dad4 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -510,7 +510,7 @@ if test x$enable_libgomp = x ; then
+- 	;;
+-     *-*-solaris2* | *-*-hpux11*)
+- 	;;
+--    *-*-darwin* | *-*-aix*)
+-+    *-*-darwin* | *-*-ios* | *-*-aix*)
+- 	;;
+-     nvptx*-*-*)
+- 	;;
+-@@ -700,13 +700,13 @@ esac
+- 
+- # Disable libffi for some systems.
+- case "${target}" in
+--  powerpc-*-darwin*)
+-+  powerpc-*-darwin* | powerpc-*-ios*)
+-     ;;
+--  i[[3456789]]86-*-darwin*)
+-+  i[[3456789]]86-*-darwin* | i[[3456789]]86-*-ios*)
+-     ;;
+--  x86_64-*-darwin[[912]]*)
+-+  x86_64-*-darwin[[912]]* | x86_64-*-ios[[912]]*)
+-     ;;
+--  *-*-darwin*)
+-+  *-*-darwin* | *-*-ios*)
+-     noconfigdirs="$noconfigdirs target-libffi"
+-     ;;
+-   *-*-netware*)
+-@@ -788,7 +788,7 @@ esac
+- # Disable the go frontend on systems where it is known to not work. Please keep
+- # this in sync with contrib/config-list.mk.
+- case "${target}" in
+--*-*-darwin* | *-*-cygwin* | *-*-mingw*)
+-+*-*-darwin* | *-*-ios* | *-*-cygwin* | *-*-mingw*)
+-     unsupported_languages="$unsupported_languages go"
+-     ;;
+- esac
+-@@ -797,7 +797,7 @@ esac
+- # For testing, you can easily override this with --enable-libgo.
+- if test x$enable_libgo = x; then
+-     case "${target}" in
+--    *-*-darwin*)
+-+    *-*-darwin* | *-*-ios*)
+- 	# PR 46986
+- 	noconfigdirs="$noconfigdirs target-libgo"
+- 	;;
+-@@ -916,27 +916,27 @@ esac
+- case "${target}" in
+-   *-*-chorusos)
+-     ;;
+--  aarch64-*-darwin*)
+-+  aarch64-*-darwin* | aarch64-*-ios*)
+-     noconfigdirs="$noconfigdirs ld gas gdb gprof"
+-     noconfigdirs="$noconfigdirs sim target-rda"
+-     ;;
+--  arm-*-darwin*)
+-+  arm-*-darwin* | arm-*-ios*)
+-     noconfigdirs="$noconfigdirs ld gas gdb gprof"
+-     noconfigdirs="$noconfigdirs sim target-rda"
+-     ;;
+--  powerpc-*-darwin*)
+-+  powerpc-*-darwin* | powerpc-*-ios*)
+-     noconfigdirs="$noconfigdirs ld gas gdb gprof"
+-     noconfigdirs="$noconfigdirs sim target-rda"
+-     ;;
+--  i[[3456789]]86-*-darwin*)
+-+  i[[3456789]]86-*-darwin* | i[[3456789]]86-*-ios*)
+-     noconfigdirs="$noconfigdirs ld gprof"
+-     noconfigdirs="$noconfigdirs sim target-rda"
+-     ;;
+--  x86_64-*-darwin[[912]]*)
+-+  x86_64-*-darwin[[912]]* | x86_64-*-ios[[912]]*)
+-     noconfigdirs="$noconfigdirs ld gas gprof"
+-     noconfigdirs="$noconfigdirs sim target-rda"
+-     ;;
+--  *-*-darwin*)
+-+  *-*-darwin* | *-*-ios*)
+-     noconfigdirs="$noconfigdirs ld gas gdb gprof"
+-     noconfigdirs="$noconfigdirs sim target-rda"
+-     ;;
+-@@ -1226,7 +1226,7 @@ case "${host}" in
+-   hppa*-*)	
+-     host_makefile_frag="config/mh-pa"
+-     ;;
+--  *-*-darwin*)
+-+  *-*-darwin* | *-*-ios*)
+-     host_makefile_frag="config/mh-darwin"
+-     ;;
+-   powerpc-*-aix*)
+-@@ -1697,7 +1697,7 @@ ACX_ELF_TARGET_IFELSE([# ELF platforms build the lto-plugin always.
+-   build_lto_plugin=yes
+- ],[if test x"$default_enable_lto" = x"yes" ; then
+-     case $target in
+--      *-apple-darwin[[912]]* | *-cygwin* | *-mingw* | *djgpp*) ;;
+-+      *-apple-darwin[[912]]* | *-apple-ios[[912]]* | *-cygwin* | *-mingw* | *djgpp*) ;;
+-       # On other non-ELF platforms, LTO has yet to be validated.
+-       *) enable_lto=no ;;
+-     esac
+-@@ -1708,7 +1708,7 @@ ACX_ELF_TARGET_IFELSE([# ELF platforms build the lto-plugin always.
+-   # warn during gcc/ subconfigure; unless you're bootstrapping with
+-   # -flto it won't be needed until after installation anyway.
+-     case $target in
+--      *-cygwin* | *-mingw* | *-apple-darwin* | *djgpp*) ;;
+-+      *-cygwin* | *-mingw* | *-apple-darwin* | *-apple-ios* | *djgpp*) ;;
+-       *) if test x"$enable_lto" = x"yes"; then
+- 	AC_MSG_ERROR([LTO support is not enabled for this target.])
+-         fi
+-@@ -2590,7 +2590,7 @@ rm -f conftest*
+- # Decide which environment variable is used to find dynamic libraries.
+- case "${host}" in
+-   *-*-hpux*) RPATH_ENVVAR=SHLIB_PATH ;;
+--  *-*-darwin*) RPATH_ENVVAR=DYLD_LIBRARY_PATH ;;
+-+  *-*-darwin* | *-*-ios* ) RPATH_ENVVAR=DYLD_LIBRARY_PATH ;;
+-   *-*-mingw* | *-*-cygwin ) RPATH_ENVVAR=PATH ;;
+-   *) RPATH_ENVVAR=LD_LIBRARY_PATH ;;
+- esac

@@ -1,47 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tabby: 0.11.1 -> 0.18.0
-Date: Mon, 21 Oct 2024 22:41:30 +0000
-Message-ID: <350323.c2427868887@nixpkgs.nixlore.dev>
-In-Reply-To: <350323@nixpkgs.nixlore.dev>
-References: <350323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] aliases: cleanup old throw aliases
+Date: Mon, 21 Oct 2024 22:41:55 +0000
+Message-ID: <350291.c2427869357@nixpkgs.nixlore.dev>
+In-Reply-To: <350291@nixpkgs.nixlore.dev>
+References: <350291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350323#issuecomment-2427868887
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350291#issuecomment-2427869357
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 350323`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tabby
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tabby
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- tabby
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- tabby
+ofborg eval seems ded, sending another one

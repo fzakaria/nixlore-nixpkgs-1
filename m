@@ -1,15 +1,27 @@
-From: "okwilkins" <okwilkins@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-sessionx: init at 0-unstable-2024-09-22
-Date: Mon, 21 Oct 2024 09:37:28 +0000
-Message-ID: <343755.c2426138579@nixpkgs.nixlore.dev>
-In-Reply-To: <343755@nixpkgs.nixlore.dev>
-References: <343755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] amazon-image: Support UEFI boot on x86
+Date: Mon, 21 Oct 2024 12:05:25 +0000
+Message-ID: <343939.rc1808666361@nixpkgs.nixlore.dev>
+In-Reply-To: <343939.rc1807875460@nixpkgs.nixlore.dev>
+References: <343939@nixpkgs.nixlore.dev> <343939.rc1807875460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343755#issuecomment-2426138579
-X-GitHub-Login: okwilkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343939#discussion_r1808666361
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgive my ignorance, not sure on the process here? Is anyone else available to review or merge this?
+> diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
+> @@ -13,18 +13,20 @@ in {
+> [...]
+>  
+>    options.amazonImage = {
+>      name = mkOption {
+>        type = types.str;
+>        description = "The name of the generated derivation";
+> -      default = "nixos-amazon-image-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}";
+> +      default =
+> +        "nixos-amazon-image-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}";
+
+Done! Thanks for noticing.

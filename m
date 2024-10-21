@@ -1,28 +1,26 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Plasma Ksplash stuck
-Date: Mon, 21 Oct 2024 08:55:36 +0000
-Message-ID: <350182.c2426037060@nixpkgs.nixlore.dev>
-In-Reply-To: <350182@nixpkgs.nixlore.dev>
-References: <350182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kara: 0.7.1 -> 0.7.3
+Date: Mon, 21 Oct 2024 08:57:07 +0000
+Message-ID: <350163.c2426040852@nixpkgs.nixlore.dev>
+In-Reply-To: <350163@nixpkgs.nixlore.dev>
+References: <350163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350182#issuecomment-2426037060
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350163#issuecomment-2426040852
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ksplash service is broken
+## `nixpkgs-review` result
 
-```# /run/current-system/sw/share/systemd/user/plasma-ksplash-ready.service
-[Unit]
-Description=KSplash "ready" Stage
-Wants=plasma-core.target
-After=plasma-core.target
-PartOf=graphical-session.target
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-[Service]
-Type=oneshot
-ExecStart= --session --reply-timeout=1 --type=method_call --dest=org.kde.KSplash /KSplash org.kde.KSplash.setStage string:ready
-Slice=session.slice
-```
+Command: `nixpkgs-review pr 350163`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kara

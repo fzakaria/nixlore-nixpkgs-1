@@ -1,45 +1,46 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia-container-toolkit: nvidia driver: don't enable, assert enabled
-Date: Mon, 21 Oct 2024 20:34:56 +0000
-Message-ID: <350339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia-container-toolkit: assert nvidia driver is present
+Date: Mon, 21 Oct 2024 20:34:57 +0000
+Message-ID: <350339.patch.3f119f80a5e8@nixpkgs.nixlore.dev>
+In-Reply-To: <350339@nixpkgs.nixlore.dev>
+References: <350339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350339/commits/3f119f80a5e8d9467a3f6bb947a94538af0be3b6
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also, do not add the `nvidia` driver to `videoDrivers` automatically;
+assert it is present (or the datacenter one) instead.
 ---
+ .../hardware/nvidia-container-toolkit/default.nix         | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350339
-base-commit: b09d2fa0d9811ce31fd01391574e1cdc7bf00be2
+diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
+index 450651e8b601..3538e52bda3b 100644
+--- a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
++++ b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
+@@ -78,6 +78,11 @@
+   };
+ 
+   config = lib.mkIf config.hardware.nvidia-container-toolkit.enable {
++    assertions = [
++      { assertion = config.hardware.nvidia.datacenter.enable || lib.elem "nvidia" config.services.xserver.videoDrivers;
++        message = ''`nvidia-container-toolkit` requires nvidia datacenter or desktop drivers: set `hardware.nvidia.datacenter.enable` or add "nvidia" to `services.xserver.videoDrivers`'';
++      }];
++
+     virtualisation.docker = {
+       daemon.settings = lib.mkIf
+         (lib.versionAtLeast config.virtualisation.docker.package.version "25") {
+@@ -130,9 +135,6 @@
+       ]);
+     };
+ 
+-    services.xserver.videoDrivers = lib.mkIf
+-      (!config.hardware.nvidia.datacenter.enable) [ "nvidia" ];
+-
+     systemd.services.nvidia-container-toolkit-cdi-generator = {
+       description = "Container Device Interface (CDI) for Nvidia generator";
+       wantedBy = [ "multi-user.target" ];

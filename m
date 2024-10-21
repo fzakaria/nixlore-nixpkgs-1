@@ -1,15 +1,22 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pycrdt: 0.10.3 -> 0.10.4
-Date: Mon, 21 Oct 2024 19:13:08 +0000
-Message-ID: <350215.c2427515356@nixpkgs.nixlore.dev>
-In-Reply-To: <350215@nixpkgs.nixlore.dev>
-References: <350215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] janus-gateway: fix build, 1.2.3 -> 1.2.4
+Date: Mon, 21 Oct 2024 19:18:43 +0000
+Message-ID: <350103.rc1809381246@nixpkgs.nixlore.dev>
+In-Reply-To: <350103.rc1807959823@nixpkgs.nixlore.dev>
+References: <350103@nixpkgs.nixlore.dev> <350103.rc1807959823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350215#issuecomment-2427515356
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350103#discussion_r1809381246
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/servers/janus-gateway/default.nix b/pkgs/servers/janus-gateway/default.nix
+> @@ -44,6 +44,8 @@ stdenv.mkDerivation rec {
+>  
+>    makeFlags = [
+>      "BORINGSSL_LIBS=-L${lib.getLib boringssl}/lib"
+> +    # Linkding with CXX because boringssl static libraries depend on C++ stdlib.
+
+Done

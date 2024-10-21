@@ -1,15 +1,26 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ProtonMail Bridge 3.14 fails to start on Nixos unstable with Qt 6.8
-Date: Mon, 21 Oct 2024 18:19:27 +0000
-Message-ID: <350165.c2427412571@nixpkgs.nixlore.dev>
-In-Reply-To: <350165@nixpkgs.nixlore.dev>
-References: <350165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/apple-touchbar: init module
+Date: Mon, 21 Oct 2024 18:36:56 +0000
+Message-ID: <350219.rc1809313679@nixpkgs.nixlore.dev>
+In-Reply-To: <350219.rc1808838535@nixpkgs.nixlore.dev>
+References: <350219@nixpkgs.nixlore.dev> <350219.rc1808838535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350165#issuecomment-2427412571
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350219#discussion_r1809313679
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@michelealbrigo may be easier to use https://search.nixos.org/options?channel=unstable&query=services.protonmail-bridge
+> diff --git a/nixos/modules/hardware/apple-touchbar.nix b/nixos/modules/hardware/apple-touchbar.nix
+> @@ -0,0 +1,48 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +
+> +with lib;
+
+Fixed

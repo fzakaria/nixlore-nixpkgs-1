@@ -1,46 +1,50 @@
 From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] acceleration/opengl format
-Date: Mon, 21 Oct 2024 06:59:02 +0000
-Message-ID: <350161.patch.99ec25232ca0@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] [wip] new types
+Date: Mon, 21 Oct 2024 06:59:03 +0000
+Message-ID: <350161.patch.5b33e28a4c9e@nixpkgs.nixlore.dev>
 In-Reply-To: <350161@nixpkgs.nixlore.dev>
 References: <350161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350161/commits/99ec25232ca0f3918472fe80caeb0e253891dedd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350161/commits/5b33e28a4c9e9291022eae7d1a040657f459f1e2
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/acceleration/opengl.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ lib/types.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/nixos/modules/hardware/acceleration/opengl.nix b/nixos/modules/hardware/acceleration/opengl.nix
-index df164b604eab..0f4e22b96aeb 100644
---- a/nixos/modules/hardware/acceleration/opengl.nix
-+++ b/nixos/modules/hardware/acceleration/opengl.nix
-@@ -1,7 +1,13 @@
- { lib, config, ... }:
- 
- let
--  inherit (lib) mkEnableOption mkOption mkIf attrValues filterAttrs;
-+  inherit (lib)
-+    mkEnableOption
-+    mkOption
-+    mkIf
-+    attrValues
-+    filterAttrs
-+    ;
-   inherit (lib.types) attrsOf nullOr packageSelector;
- 
-   this = config.hardware.acceleration.api.opengl;
-@@ -17,7 +23,7 @@ in
- 
-     drivers = mkOption {
-       default = { };
--      type = attrsOf (nullOr (packageSelector));
-+      type = attrsOf (nullOr packageSelector);
+diff --git a/lib/types.nix b/lib/types.nix
+index 6c4a66c4e3c0..0cfe7bf0cb95 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -510,6 +510,27 @@ rec {
+           else res;
      };
-   };
  
++    driverPackage = package // rec {
++      check = (x:
++        isDerivation x
++        # Must have an APIs attribute
++        && x.passthru.APIs or [ ] != [ ]
++        # If it has a lower bitness package, check it aswell
++        && (
++          if x.stdenv.is64bit && x.passthru ? lowerBitnessPackage
++          then check x.passthru.lowerBitnessPackage
++          else true
++        )
++      );
++    };
++
++    packageSelector = mkOptionType {
++      name = "packageSelector";
++      descriptionClass = "noun";
++      check = x: isFunction x; # TODO check whether the package selects a drv
++      merge = mergeEqualOption;
++    };
++
+     shellPackage = package // {
+       check = x: isDerivation x && hasAttr "shellPath" x;
+     };

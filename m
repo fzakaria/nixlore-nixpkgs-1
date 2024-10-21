@@ -1,10 +1,12 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu C." <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim: fix withNodeJs regression
-Date: Mon, 21 Oct 2024 20:59:28 +0000
-Message-ID: <350345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim: fix regression about nodeJs / withRuby
+Date: Mon, 21 Oct 2024 20:59:29 +0000
+Message-ID: <350345.patch.1d5eff9612b1@nixpkgs.nixlore.dev>
+In-Reply-To: <350345@nixpkgs.nixlore.dev>
+References: <350345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350345/commits/1d5eff9612b10795a7c06178b63f0e796537b7de
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,40 +16,40 @@ in the last neovim refactor, there was a regression regarding
 withNodeJs / withRuby handling, particulary not adding nodejs anymore to
 the PATH
 fix https://github.com/NixOS/nixpkgs/issues/349496
-
-As mentioned in the ticket, the traditional nixpkgs behavior might not be best but there is no point in breaking it,
-language providers are probably going to disappear from neovim in a year or so. If we are going to change the behavior, we can do it probably later, not a fight I am ready to have right now.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/neovim/wrapper.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350345
-base-commit: ddde37c3f8ddf6ff67b28017a91608a098b464aa
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index 60049e184ade..0913fa0a330f 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -107,7 +107,10 @@ let
+ 
+     wrapperArgsStr = if lib.isString wrapperArgs then wrapperArgs else lib.escapeShellArgs wrapperArgs;
+ 
+-    generatedWrapperArgs =
++    generatedWrapperArgs = let
++      binPath = lib.makeBinPath (lib.optional finalAttrs.withRuby rubyEnv ++ lib.optional finalAttrs.withNodeJs nodejs);
++    in
++
+       # vim accepts a limited number of commands so we join them all
+           [
+             "--add-flags" ''--cmd "lua ${providerLuaRc}"''
+@@ -116,10 +119,15 @@ let
+             "--add-flags" ''--cmd "set packpath^=${finalPackdir}"''
+             "--add-flags" ''--cmd "set rtp^=${finalPackdir}"''
+           ]
++          ++ lib.optionals finalAttrs.withRuby [
++            "--set" "GEM_HOME" "${rubyEnv}/${rubyEnv.ruby.gemPath}"
++          ] ++ lib.optionals (binPath != "") [
++            "--suffix" "PATH" ":" binPath
++          ]
+           ;
+ 
+     providerLuaRc = neovimUtils.generateProviderRc {
+-      inherit withPython3 withNodeJs withPerl;
++      inherit (finalAttrs) withPython3 withNodeJs withPerl;
+       withRuby = rubyEnv != null;
+     };
+ 

@@ -1,13 +1,13 @@
-From: "akho" <akho@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc/immich: init
-Date: Mon, 21 Oct 2024 13:23:45 +0000
-Message-ID: <344300.rc1808818734@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2024 13:23:49 +0000
+Message-ID: <344300.rc1808818851@nixpkgs.nixlore.dev>
 In-Reply-To: <344300.rc1808806725@nixpkgs.nixlore.dev>
 References: <344300@nixpkgs.nixlore.dev> <344300.rc1808806725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344300#discussion_r1808818734
-X-GitHub-Login: akho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344300#discussion_r1808818851
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +```console
 > +# sudo -u postgres psql immich < ./immich-final.sql
 
-This is also the `migrations` issue people encounter in the other comments. Setting `OWNER` is better.
+Hmm, interesting. I don't think this was needed in my case. But I guess it wouldn't hurt doing this just in case.

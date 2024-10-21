@@ -1,15 +1,17 @@
-From: "abhisheksingh0x558" <abhisheksingh0x558@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: update grammars
-Date: Mon, 21 Oct 2024 07:43:50 +0000
-Message-ID: <349987.c2425874430@nixpkgs.nixlore.dev>
-In-Reply-To: <349987@nixpkgs.nixlore.dev>
-References: <349987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.focus-nvim: init at 2024-10-20
+Date: Mon, 21 Oct 2024 07:48:55 +0000
+Message-ID: <349981.r2381208519@nixpkgs.nixlore.dev>
+In-Reply-To: <349981@nixpkgs.nixlore.dev>
+References: <349981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349987#issuecomment-2425874430
-X-GitHub-Login: abhisheksingh0x558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349981#pullrequestreview-2381208519
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage please review
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

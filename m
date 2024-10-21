@@ -1,25 +1,19 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sunshine: 0.23.0 -> 0.23.1
-Date: Sat, 19 Oct 2024 01:10:42 +0000
-Message-ID: <306655.c2423422353@nixpkgs.nixlore.dev>
-In-Reply-To: <306655@nixpkgs.nixlore.dev>
-References: <306655@nixpkgs.nixlore.dev>
+Subject: Re: addAttrsToDerivation seems broken
+Date: Mon, 21 Oct 2024 21:43:24 +0000
+Message-ID: <306953.c2427794069@nixpkgs.nixlore.dev>
+In-Reply-To: <306953@nixpkgs.nixlore.dev>
+References: <306953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306655#issuecomment-2423422353
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306953#issuecomment-2427794069
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version always coredump for me:
-![image](https://github.com/user-attachments/assets/41715a21-d9dd-4af5-a372-c57f155d1860)
+@allsey87 if we expose `extendMkDerivationArgs` the solution would be something like
 
-My config:
-
-```nix
-    services.sunshine.enable = true;
-    services.sunshine.openFirewall = true;
-    services.sunshine.autoStart = true;
-    services.sunshine.package = (pkgs.sunshine.override { cudaSupport = true; });
+```
+extendMkDerivationArgs (args: { env = args.env or { } // { NIX_COMPILE_CFLAGS = args.env.NIX_COMPILE_CFLAGS or "" + "..."; }; }) stdenv
 ```

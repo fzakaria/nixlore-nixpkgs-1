@@ -1,113 +1,96 @@
-From: "Sarah Brofeldt" <sarah@qtr.dk>
+From: "din14970" <din14970@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: 17.2.8 -> 17.2.9
-Date: Mon, 21 Oct 2024 11:06:39 +0000
-Message-ID: <350212.patch.deb4dbacfc85@nixpkgs.nixlore.dev>
-In-Reply-To: <350212@nixpkgs.nixlore.dev>
-References: <350212@nixpkgs.nixlore.dev>
+Subject: Build failure: Calibre
+Date: Mon, 21 Oct 2024 11:09:50 +0000
+Message-ID: <350213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350212/commits/deb4dbacfc8510157aef8f321dd9bb10a7892a28
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350213
+X-GitHub-Login: din14970
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-9164
-Fixes CVE-2024-8970
-Fixes CVE-2024-8977
-Fixes CVE-2024-9631
-Fixes CVE-2024-6530
-Fixes CVE-2024-9623
-Fixes CVE-2024-5005
-Fixes CVE-2024-9596
+### Steps To Reproduce
 
-(cherry picked from commit 05819f55dad295eaa0ebc6efb3c95a8c48ef3c51)
+Steps to reproduce the behavior:
+
+I have calibre defined in `users.users.<my_user>.packages`, in my `configuration.nix`. I'm also using flakes and have updated to the latest commit (4c2fcb090b1f3e5b47eaa7bd33913b574a11e0a0) on `nixos-unstable`. To trigger, I use `nixos-rebuild`.
+
+### Build log
+
+Output of the command:
+```
+building the system configuration...
+error: builder for '/nix/store/pnbs60kxzjql345dg97ckvk8wjcb16sq-calibre-7.16.0.drv' failed with exit code 139;
+       last 10 log lines:
+       > test_http_response (calibre.srv.tests.http.TestHTTP.test_http_response)
+       > Test HTTP protocol responses ... ok [0.1 s]
+       > test_range_parsing (calibre.srv.tests.http.TestHTTP.test_range_parsing)
+       > Test parsing of Range header ... ok [0.0 s]
+       > test_static_generation (calibre.srv.tests.http.TestHTTP.test_static_generation)
+       > Test static generation ... ok [0.0 s]
+       > Fontconfig error: Cannot load default config file: No such file: (null)
+       > test_char_count (calibre.srv.tests.content.ContentTest.test_char_count) ... ok [0.2 s]
+       > test_get (calibre.srv.tests.content.ContentTest.test_get)
+       > Test /get ... /nix/store/ncv68hjnidcd2bm5abkhklrijhn0cgn6-stdenv-linux/setup: line 1721: 20766 Segmentation fault      (core dumped) python setup.py test ${EXCLUDED_FLAGS[@]}
+       For full logs, run 'nix log /nix/store/pnbs60kxzjql345dg97ckvk8wjcb16sq-calibre-7.16.0.drv'.
+error: 1 dependencies of derivation '/nix/store/sa41sjp7szwfcm01gbww2855fcj9h8zz-user-environment.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/54lfj6xhi4kn8ybkfbkmskrc8cb0ryf5-etc.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/1kx0qrsvjsdvgakbq0jr1cl1k8fvrzjy-nixos-system-colormonsternix-24.11.20241018.4c2fcb0.drv' failed to build
+```
+The end of `nix log /nix/store/pnbs60kxzjql345dg97ckvk8wjcb16sq-calibre-7.16.0.drv`:
+```
+...
+Test removal of books ... ok [1.5 s]
+test_remove_formats (calibre.db.tests.add_remove.AddRemoveTest.test_remove_formats)
+Test removal of formats from book records ... ok [0.3 s]
+test_notes (calibre.db.tests.notes.NotesTest.test_notes) ... ok [1.2 s]
+test_thumbnail_cache (calibre.db.tests.utils.UtilsTest.test_thumbnail_cache)
+Test the operation of the thumbnail cache ... ok [0.0 s]
+test_accept_encoding (calibre.srv.tests.http.TestHTTP.test_accept_encoding)
+Test parsing of Accept-Encoding ... ok [0.0 s]
+test_accept_language (calibre.srv.tests.http.TestHTTP.test_accept_language)
+Test parsing of Accept-Language ... ok [0.1 s]
+test_header_parsing (calibre.srv.tests.http.TestHTTP.test_header_parsing)
+Test parsing of HTTP headers ... ok [0.0 s]
+test_http_basic (calibre.srv.tests.http.TestHTTP.test_http_basic)
+Test basic HTTP protocol conformance ... ok [0.2 s]
+test_http_response (calibre.srv.tests.http.TestHTTP.test_http_response)
+Test HTTP protocol responses ... ok [0.1 s]
+test_range_parsing (calibre.srv.tests.http.TestHTTP.test_range_parsing)
+Test parsing of Range header ... ok [0.0 s]
+test_static_generation (calibre.srv.tests.http.TestHTTP.test_static_generation)
+Test static generation ... ok [0.0 s]
+Fontconfig error: Cannot load default config file: No such file: (null)
+test_char_count (calibre.srv.tests.content.ContentTest.test_char_count) ... ok [0.2 s]
+test_get (calibre.srv.tests.content.ContentTest.test_get)
+Test /get ... /nix/store/ncv68hjnidcd2bm5abkhklrijhn0cgn6-stdenv-linux/setup: line 1721: 20766 Segmentation fault      (core dumped) python setup.py test ${EXCLUDED_FLAGS[@]}
+```
+### Additional context
+
+* I've noticed https://github.com/NixOS/nixpkgs/pull/349884 which could potentially fix the issue (?) but it has not hit `nixos-unstable`.
+* I was able to rebuild the system using an overlay specifically for calibre from `nixos-24.05`.
+* I've noticed some other issues related to calibre and qt6, not sure if this is related or separate.
+
+### Notify maintainers
+
+@pSub
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.44, NixOS, 24.11 (Vicuna), 24.11.20241018.4c2fcb0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - nixpkgs: `/nix/store/riqkpszjqk02bi1wppfg8ip5xvh102qd-source`
+
 ---
- .../applications/version-management/gitlab/data.json | 12 ++++++------
- .../version-management/gitlab/gitaly/default.nix     |  4 ++--
- .../gitlab/gitlab-pages/default.nix                  |  4 ++--
- .../gitlab/gitlab-workhorse/default.nix              |  2 +-
- 4 files changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index 9b4b7f2ae019..033870a4e421 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,15 +1,15 @@
- {
--  "version": "17.2.8",
--  "repo_hash": "172ba8vlaqphyhi6d5r9j3km7krxcis81dzlr5xch4i0apd0yyag",
-+  "version": "17.2.9",
-+  "repo_hash": "060d5rzbcnhr1fsvbaiirgjm5rjr5c5r6yi601lxvksffyn5hmxw",
-   "yarn_hash": "10y540bxwaz355p9r4q34199aibadrd5p4d9ck2y3n6735k0hm74",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
--  "rev": "v17.2.8-ee",
-+  "rev": "v17.2.9-ee",
-   "passthru": {
--    "GITALY_SERVER_VERSION": "17.2.8",
--    "GITLAB_PAGES_VERSION": "17.2.8",
-+    "GITALY_SERVER_VERSION": "17.2.9",
-+    "GITLAB_PAGES_VERSION": "17.2.9",
-     "GITLAB_SHELL_VERSION": "14.37.0",
-     "GITLAB_ELASTICSEARCH_INDEXER_VERSION": "5.2.0",
--    "GITLAB_WORKHORSE_VERSION": "17.2.8"
-+    "GITLAB_WORKHORSE_VERSION": "17.2.9"
-   }
- }
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index 51bf12b80c68..715408b52234 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -7,7 +7,7 @@
- }:
- 
- let
--  version = "17.2.8";
-+  version = "17.2.9";
-   package_version = "v${lib.versions.major version}";
-   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
- 
-@@ -21,7 +21,7 @@ let
-       owner = "gitlab-org";
-       repo = "gitaly";
-       rev = "v${version}";
--      hash = "sha256-3LaBETnwWmiIi7r68NB8LeJ7fo6oP28fS3TbU5JanOE=";
-+      hash = "sha256-UgNQtM3NdAUJVP+vvTHtZWSjCmVzsHlEtXQroxKorIY=";
-     };
- 
-     vendorHash = "sha256-FqnGVRldhevJgBBvJcvGXzRaYWqSHzZiXIQmCNzJv+4=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-index e30dcebfd697..7fb674689237 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "gitlab-pages";
--  version = "17.2.8";
-+  version = "17.2.9";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-pages";
-     rev = "v${version}";
--    hash = "sha256-NaLRCLmgDI4ArJyntkmYICVEpwZtAU6XVTmXAh4kOSc=";
-+    hash = "sha256-ggfPZ/PMjgfRzzPZdVCVydd/4mdCfh2xh7QWGjp5U/0=";
-   };
- 
-   vendorHash = "sha256-yNHeM8MExcLwv2Ga4vtBmPFBt/Rj7Gd4QQYDlnAIo+c=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index ef6709b94540..235ddbf54aed 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -5,7 +5,7 @@ in
- buildGoModule rec {
-   pname = "gitlab-workhorse";
- 
--  version = "17.2.8";
-+  version = "17.2.9";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitLab {
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350213

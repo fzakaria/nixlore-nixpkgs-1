@@ -1,15 +1,19 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.1.29 -> 1.1.30
-Date: Mon, 21 Oct 2024 22:58:37 +0000
-Message-ID: <348638.closed.1729551517@nixpkgs.nixlore.dev>
-In-Reply-To: <348638@nixpkgs.nixlore.dev>
-References: <348638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] risor: 1.6.0 -> 1.7.0
+Date: Mon, 21 Oct 2024 23:24:23 +0000
+Message-ID: <348569.c2427914349@nixpkgs.nixlore.dev>
+In-Reply-To: <348569@nixpkgs.nixlore.dev>
+References: <348569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348638
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348569#issuecomment-2427914349
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 348569` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- risor

@@ -1,19 +1,15 @@
-From: "clebs" <clebs@users.noreply.github.com>
+From: "ctron" <ctron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] libtatsu: init, libimobiledevice-drvs: update all with minor rebuilds
-Date: Mon, 21 Oct 2024 05:52:08 +0000
-Message-ID: <349567.r2380980387@nixpkgs.nixlore.dev>
-In-Reply-To: <349567@nixpkgs.nixlore.dev>
-References: <349567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trunk: 0.20.3 -> 0.21.1
+Date: Mon, 21 Oct 2024 06:20:17 +0000
+Message-ID: <349663.c2425688279@nixpkgs.nixlore.dev>
+In-Reply-To: <349663@nixpkgs.nixlore.dev>
+References: <349663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349567#pullrequestreview-2380980387
-X-GitHub-Login: clebs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349663#issuecomment-2425688279
+X-GitHub-Login: ctron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM on `libdeviceactivation`
-
-Reviewed-by: clebs <clebs@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "RincewindsHat" <RincewindsHat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop-beta: 7.30.0-beta.1 -> 7.30.0-beta.2
-Date: Mon, 21 Oct 2024 14:33:55 +0000
-Message-ID: <349675.c2426866333@nixpkgs.nixlore.dev>
-In-Reply-To: <349675@nixpkgs.nixlore.dev>
-References: <349675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nagiosPlugins.check_interfaces: init at 1.4.4
+Date: Mon, 21 Oct 2024 14:38:52 +0000
+Message-ID: <349568.c2426880935@nixpkgs.nixlore.dev>
+In-Reply-To: <349568@nixpkgs.nixlore.dev>
+References: <349568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349675#issuecomment-2426866333
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349568#issuecomment-2426880935
+X-GitHub-Login: RincewindsHat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, should we backport this too? (Why do we even carry these betas when the releases happen so fast?)
+@jwillikers done. it's part of the release assets on github now.

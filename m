@@ -1,54 +1,43 @@
 From: "chn" <chn@chn.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] git-lfs-transfer: init at unstable-2024-10-07
-Date: Mon, 21 Oct 2024 03:57:12 +0000
-Message-ID: <350130.patch.539e4e2733a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/git: add lsf.enablePureSSHTransfer
+Date: Mon, 21 Oct 2024 03:57:13 +0000
+Message-ID: <350130.patch.2d3658130b95@nixpkgs.nixlore.dev>
 In-Reply-To: <350130@nixpkgs.nixlore.dev>
 References: <350130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350130/commits/539e4e2733a8dcf43fb7c38eded1f79800dd9fce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350130/commits/2d3658130b95416ed9bc5d4c106e3c1dbe9cd750
 X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Loïc Reynier <88983487+loicreynier@users.noreply.github.com>
-Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 ---
- pkgs/by-name/gi/git-lfs-transfer/package.nix | 26 ++++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/gi/git-lfs-transfer/package.nix
+ nixos/modules/programs/git.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gi/git-lfs-transfer/package.nix b/pkgs/by-name/gi/git-lfs-transfer/package.nix
-new file mode 100644
-index 000000000000..576a2b81f459
---- /dev/null
-+++ b/pkgs/by-name/gi/git-lfs-transfer/package.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+buildGoModule {
-+  pname = "git-lfs-transfer";
-+  version = "0.1.0-unstable-2024-10-07";
+diff --git a/nixos/modules/programs/git.nix b/nixos/modules/programs/git.nix
+index e4f6ce937f04..574cde7e2553 100644
+--- a/nixos/modules/programs/git.nix
++++ b/nixos/modules/programs/git.nix
+@@ -60,6 +60,8 @@ in
+         enable = lib.mkEnableOption "git-lfs (Large File Storage)";
+ 
+         package = lib.mkPackageOption pkgs "git-lfs" { };
 +
-+  src = fetchFromGitHub {
-+    owner = "charmbracelet";
-+    repo = "git-lfs-transfer";
-+    rev = "422d24414fe4b803849b3f6fe7c4d8ab1b40803b";
-+    hash = "sha256-YsplPW3i4W1RfkWQI1eGXFXb3JofQwKe+9LbjxeL1cM=";
-+  };
-+
-+  vendorHash = "sha256-1cGlhLdnU6yTqzcB3J1cq3gawncbtdgkb3LFh2ZmXbM=";
-+
-+  meta = {
-+    description = "Server-side implementation of the Git LFS pure-SSH protocol";
-+    mainProgram = "git-lfs-transfer";
-+    homepage = "https://github.com/charmbracelet/git-lfs-transfer";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ chn ];
-+  };
-+}
++        enablePureSSHTransfer = lib.mkEnableOption "Enable pure SSH transfer in server side by adding git-lfs-transfer to environment.systemPackages";
+       };
+     };
+   };
+@@ -72,7 +74,10 @@ in
+       };
+     })
+     (lib.mkIf (cfg.enable && cfg.lfs.enable) {
+-      environment.systemPackages = [ cfg.lfs.package ];
++      environment.systemPackages = lib.mkMerge [
++        [ cfg.lfs.package ]
++        (lib.mkIf cfg.lfs.enablePureSSHTransfer [ pkgs.git-lfs-transfer ])
++      ];
+       programs.git.config = {
+         filter.lfs = {
+           clean = "git-lfs clean -- %f";

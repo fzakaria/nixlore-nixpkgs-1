@@ -1,15 +1,15 @@
-From: "jcowgar" <jcowgar@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] erlang: 25.3.2.13 -> 25.3.2.15, erlang_26: 26.2.5.1 -> 26.2.5.4, erlang_27: 27.0.1 -> 27.1.2
-Date: Mon, 21 Oct 2024 17:34:50 +0000
-Message-ID: <349428.c2427328725@nixpkgs.nixlore.dev>
-In-Reply-To: <349428@nixpkgs.nixlore.dev>
-References: <349428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/configuration/wayland: add link to wiki page about Sway
+Date: Mon, 21 Oct 2024 18:26:14 +0000
+Message-ID: <349344.merged.1729535174@nixpkgs.nixlore.dev>
+In-Reply-To: <349344@nixpkgs.nixlore.dev>
+References: <349344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349428#issuecomment-2427328725
-X-GitHub-Login: jcowgar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349344
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out of curiosity, now that this is merged, how long until it typically shows up in unstable?
+Merged into master as 1f1ad7e0fea3396d06b9704987c0d4d797a90116.

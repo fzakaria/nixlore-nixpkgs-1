@@ -1,141 +1,49 @@
-From: "Federico Beffa" <beffa@fbengineering.ch>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xschem: move to name based directory
-Date: Mon, 21 Oct 2024 12:03:43 +0000
-Message-ID: <350226.patch.cfd8f6613bf9@nixpkgs.nixlore.dev>
-In-Reply-To: <350226@nixpkgs.nixlore.dev>
-References: <350226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] CONTRIBUTING.md: extend section on getting your PR merged
+Date: Mon, 21 Oct 2024 12:04:58 +0000
+Message-ID: <350227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350226/commits/cfd8f6613bf9c8cc5a8d833ac3f02afc0f6fc48e
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350227
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/xschem/default.nix    | 47 -------------------
- pkgs/by-name/xs/xschem/package.nix            | 47 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 47 insertions(+), 49 deletions(-)
- delete mode 100644 pkgs/applications/science/electronics/xschem/default.nix
- create mode 100644 pkgs/by-name/xs/xschem/package.nix
+I was late to https://github.com/NixOS/nixpkgs/pull/345033, but chance has it that I half a year ago wrote up a draft much like it. @Atemu's text is already excellent, but here I extend it with some of my points. The text is already quite wordy, so i aimed to boil down my changes to the bare minimum
 
-diff --git a/pkgs/applications/science/electronics/xschem/default.nix b/pkgs/applications/science/electronics/xschem/default.nix
-deleted file mode 100644
-index c5146b61011a..000000000000
---- a/pkgs/applications/science/electronics/xschem/default.nix
-+++ /dev/null
-@@ -1,47 +0,0 @@
--{ stdenv
--, fetchFromGitHub
--, lib
--, bison
--, cairo
--, flex
--, libX11
--, libXpm
--, pkg-config
--, tcl
--, tk
--}:
--
--stdenv.mkDerivation rec {
--  pname = "xschem";
--  version = "3.4.5";
--
--  src = fetchFromGitHub {
--    owner = "StefanSchippers";
--    repo = "xschem";
--    rev = version;
--    hash = "sha256-+ygwHkQOXmkoNgcuofwuaZcpYTAV6sOmvO4xeE+8DXE=";
--  };
--
--  nativeBuildInputs = [ bison flex pkg-config ];
--
--  buildInputs = [ cairo libX11 libXpm tcl tk ];
--
--  hardeningDisable = [ "format" ];
--
--  meta = with lib; {
--    broken = stdenv.hostPlatform.isDarwin;
--    description = "Schematic capture and netlisting EDA tool";
--    longDescription = ''
--      Xschem is a schematic capture program, it allows creation of
--      hierarchical representation of circuits with a top down approach.
--      By focusing on interfaces, hierarchy and instance properties a
--      complex system can be described in terms of simpler building
--      blocks. A VHDL or Verilog or Spice netlist can be generated from
--      the drawn schematic, allowing the simulation of the circuit.
--    '';
--    homepage = "https://xschem.sourceforge.io/stefan/";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ fbeffa ];
--    platforms = platforms.all;
--  };
--}
-diff --git a/pkgs/by-name/xs/xschem/package.nix b/pkgs/by-name/xs/xschem/package.nix
-new file mode 100644
-index 000000000000..c5146b61011a
---- /dev/null
-+++ b/pkgs/by-name/xs/xschem/package.nix
-@@ -0,0 +1,47 @@
-+{ stdenv
-+, fetchFromGitHub
-+, lib
-+, bison
-+, cairo
-+, flex
-+, libX11
-+, libXpm
-+, pkg-config
-+, tcl
-+, tk
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "xschem";
-+  version = "3.4.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "StefanSchippers";
-+    repo = "xschem";
-+    rev = version;
-+    hash = "sha256-+ygwHkQOXmkoNgcuofwuaZcpYTAV6sOmvO4xeE+8DXE=";
-+  };
-+
-+  nativeBuildInputs = [ bison flex pkg-config ];
-+
-+  buildInputs = [ cairo libX11 libXpm tcl tk ];
-+
-+  hardeningDisable = [ "format" ];
-+
-+  meta = with lib; {
-+    broken = stdenv.hostPlatform.isDarwin;
-+    description = "Schematic capture and netlisting EDA tool";
-+    longDescription = ''
-+      Xschem is a schematic capture program, it allows creation of
-+      hierarchical representation of circuits with a top down approach.
-+      By focusing on interfaces, hierarchy and instance properties a
-+      complex system can be described in terms of simpler building
-+      blocks. A VHDL or Verilog or Spice netlist can be generated from
-+      the drawn schematic, allowing the simulation of the circuit.
-+    '';
-+    homepage = "https://xschem.sourceforge.io/stefan/";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ fbeffa ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f3a9536c70ec..075f070d8c3b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36564,8 +36564,6 @@ with pkgs;
- 
-   xoscope = callPackage ../applications/science/electronics/xoscope { };
- 
--  xschem = callPackage ../applications/science/electronics/xschem { };
--
-   xyce = callPackage ../applications/science/electronics/xyce { };
- 
-   xyce-parallel = callPackage ../applications/science/electronics/xyce {
+_(btw yes, you can search for `"- [x] Tested, as applicable:"` and `"- [x] Tested basic functionality of all binary files"` ;) )_
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350227
+base-commit: 68fd3cdd636c7fc5b55fdb6cd8a043147cc677b1

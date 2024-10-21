@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-wd: 0.9.0 -> 0.9.1
-Date: Mon, 21 Oct 2024 13:54:10 +0000
-Message-ID: <349935.merged.1729518850@nixpkgs.nixlore.dev>
-In-Reply-To: <349935@nixpkgs.nixlore.dev>
-References: <349935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halo: 2.19.3 -> 2.20.5
+Date: Mon, 21 Oct 2024 13:54:33 +0000
+Message-ID: <349934.r2382194805@nixpkgs.nixlore.dev>
+In-Reply-To: <349934@nixpkgs.nixlore.dev>
+References: <349934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349934#pullrequestreview-2382194805
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f16970b899fa409bd4e2504031cb16288470ed42.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

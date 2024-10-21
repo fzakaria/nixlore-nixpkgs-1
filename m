@@ -1,57 +1,31 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.sqlite-lua: fix postPatch
-Date: Mon, 21 Oct 2024 21:52:13 +0000
-Message-ID: <350354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.sqlite-lua: fix postPatch
+Date: Mon, 21 Oct 2024 21:52:14 +0000
+Message-ID: <350354.patch.5aa28794e768@nixpkgs.nixlore.dev>
+In-Reply-To: <350354@nixpkgs.nixlore.dev>
+References: <350354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350354/commits/5aa28794e768299f2896e0d6aa6cc27e5621f096
 X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the output lua code in `defs.lua` looks like this:
-```lua
-  10   │   if vim then
-  11   │     if vim.g.sql_clib_path then
-  12   │       error [[ sqlite.lua: vim.g.sql_clib_path is deprecated. Use vim.g.sqlite_clib_path instead. ]]
-  13   │     end
-  14   │     path = vim.g.sqlite_clib_path or /nix/store/220jcypl4rj05ffv1c074lf244av622g-sqlite-3.46.1/lib/libsqlite3.so
-  15   │   end
-```
-Which errors on L14 with `invalid syntax near /`.
-We fix this by ensuring the sqlite so path is quoted.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/overrides.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350354
-base-commit: 5a95c26209c2e136ef7da309824f562253b5fd7a
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index d977d0ac9df1..517f8d1f9216 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -2003,7 +2003,7 @@ in
+       in
+       ''
+         substituteInPlace lua/sqlite/defs.lua \
+-          --replace "path = vim.g.sqlite_clib_path" "path = vim.g.sqlite_clib_path or ${lib.escapeShellArg libsqlite}"
++          --replace-warn "path = vim.g.sqlite_clib_path" "path = vim.g.sqlite_clib_path or '${libsqlite}'"
+       '';
+ 
+     passthru = oa.passthru // {

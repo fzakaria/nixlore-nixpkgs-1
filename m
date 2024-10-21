@@ -1,113 +1,51 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.tensordict: 0.6.2 -> 0.7.0
-Date: Mon, 21 Oct 2024 16:40:51 +0000
-Message-ID: <350282.patch.db5ba327e1a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.torchrl: 0.6.0 -> 0.7.0; mark as broken
+Date: Mon, 21 Oct 2024 16:40:52 +0000
+Message-ID: <350282.patch.aa82fd9491a5@nixpkgs.nixlore.dev>
 In-Reply-To: <350282@nixpkgs.nixlore.dev>
 References: <350282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350282/commits/db5ba327e1a49b98ae2e347246b23b8a8452dfda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350282/commits/aa82fd9491a5ae509c9cc0224e5ac0ec26ce3e58
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/pytorch/tensordict/compare/refs/tags/v0.6.2...v0.7.0
+Diff: https://github.com/pytorch/rl/compare/refs/tags/v0.6.0...v0.7.0
 
-Changelog: https://github.com/pytorch/tensordict/releases/tag/v0.7.0
+Changelog: https://github.com/pytorch/rl/releases/tag/v0.7.0
 ---
- .../python-modules/tensordict/default.nix     | 32 ++++++++++---------
- 1 file changed, 17 insertions(+), 15 deletions(-)
+ pkgs/development/python-modules/torchrl/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
-index 2f68c637ede6..391142bc00f5 100644
---- a/pkgs/development/python-modules/tensordict/default.nix
-+++ b/pkgs/development/python-modules/tensordict/default.nix
-@@ -1,18 +1,17 @@
- {
-   lib,
-   buildPythonPackage,
--  pythonOlder,
-   fetchFromGitHub,
- 
-   # build-system
-   setuptools,
-   torch,
--  which,
- 
-   # dependencies
-   cloudpickle,
-   numpy,
-   orjson,
-+  packaging,
- 
-   # checks
-   h5py,
-@@ -23,28 +22,26 @@
+diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
+index d06fa6db8884..1e249d4d255d 100644
+--- a/pkgs/development/python-modules/torchrl/default.nix
++++ b/pkgs/development/python-modules/torchrl/default.nix
+@@ -48,14 +48,14 @@
  
  buildPythonPackage rec {
-   pname = "tensordict";
--  version = "0.6.2";
+   pname = "torchrl";
+-  version = "0.6.0";
 +  version = "0.7.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
--
    src = fetchFromGitHub {
      owner = "pytorch";
-     repo = "tensordict";
+     repo = "rl";
      tag = "v${version}";
--    hash = "sha256-dsbpk0O5Gs5WUfi3ENqHdpy4rWoBjm1i44+ycp0jDJ0=";
-+    hash = "sha256-KbCNBFewMx4kaWMoV+zREj6XTZiwmR4/I3zpf55wuOQ=";
+-    hash = "sha256-2jxvxhhKZQVy1aU0G9PE8nPlg8yp+/+EUACkLNLRpMQ=";
++    hash = "sha256-SMVm1XfHHqSkWTDVSqqO3kIxMBgV9A+XrEpJ56AyaBE=";
    };
  
    build-system = [
-     setuptools
-     torch
--    which
-   ];
- 
-   dependencies = [
-     cloudpickle
-     numpy
-     orjson
-+    packaging
-     torch
-   ];
- 
-@@ -62,6 +59,10 @@ buildPythonPackage rec {
- 
-   disabledTests =
-     [
-+      # FileNotFoundError: [Errno 2] No such file or directory: '/build/source/tensordict/tensorclass.pyi
-+      "test_tensorclass_instance_methods"
-+      "test_tensorclass_stub_methods"
-+
-       # Hangs forever
-       "test_copy_onto"
- 
-@@ -86,14 +87,15 @@ buildPythonPackage rec {
-       "test_isend"
-     ];
- 
--  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
--    # torch._dynamo.exc.BackendCompilerFailed: backend='inductor' raised:
--    # OpenMP support not found.
--    "test/test_compile.py"
--
--    # ModuleNotFoundError: No module named 'torch._C._distributed_c10d'; 'torch._C' is not a package
--    "test/test_distributed.py"
--  ];
-+  disabledTestPaths =
-+    [
-+      # torch._dynamo.exc.Unsupported: Graph break due to unsupported builtin None.ReferenceType.__new__.
-+      "test/test_compile.py"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # ModuleNotFoundError: No module named 'torch._C._distributed_c10d'; 'torch._C' is not a package
-+      "test/test_distributed.py"
-+    ];
- 
-   meta = {
-     description = "Pytorch dedicated tensor container";
+@@ -186,5 +186,8 @@ buildPythonPackage rec {
+     changelog = "https://github.com/pytorch/rl/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
++    # torhcrl is not compatible with our current version of gymnasium (>=1.0)
++    # https://github.com/pytorch/rl/pull/2473
++    broken = true;
+   };
+ }

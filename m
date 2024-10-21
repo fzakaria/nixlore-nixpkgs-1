@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.ccid lacks proper files for pcscd usage
-Date: Mon, 21 Oct 2024 06:17:11 +0000
-Message-ID: <350129.c2425683993@nixpkgs.nixlore.dev>
-In-Reply-To: <350129@nixpkgs.nixlore.dev>
-References: <350129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions: fix importing clutter
+Date: Mon, 21 Oct 2024 06:18:17 +0000
+Message-ID: <350152.c2425685385@nixpkgs.nixlore.dev>
+In-Reply-To: <350152@nixpkgs.nixlore.dev>
+References: <350152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350129#issuecomment-2425683993
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350152#issuecomment-2425685385
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR: #350153
+The clutter package doesn't seem to ship CoglPango, but the libmutter does. https://github.com/NixOS/nixpkgs/issues/325497#issuecomment-2276042094
+
+I'm not sure if I did correctly

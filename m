@@ -1,17 +1,17 @@
-From: "errnoh" <errnoh@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ZLUDA
-Date: Tue, 15 Oct 2024 11:13:27 +0000
-Message-ID: <288392.c2413597946@nixpkgs.nixlore.dev>
-In-Reply-To: <288392@nixpkgs.nixlore.dev>
-References: <288392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] broadcast-box: init at 0-unstable-2025-06-04
+Date: Mon, 21 Oct 2024 20:58:07 +0000
+Message-ID: <288443.c2427704890@nixpkgs.nixlore.dev>
+In-Reply-To: <288443@nixpkgs.nixlore.dev>
+References: <288443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288392#issuecomment-2413597946
-X-GitHub-Login: errnoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288443#issuecomment-2427704890
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't been following ZLUDA recently (apart from there being no releases since v3), but decided to take a look. Seems like there was a blog post couple weeks ago: https://vosen.github.io/ZLUDA/blog/zludas-third-life/ 
+> I've replaced the `HTTP_ADDRESS` variable with `address` and `port` options so that should make it a bit easier to run behind a reverse proxy.
 
-Seems like quite major changes but likely towards more stable future. Regarding the above questions it seems that at least regarding future versions one of the mentions over there is that `Pre-rollback ZLUDA stayed on ROCm 5 mainly because I did not want to re-test all the version-specific workarounds. Since we are starting with a clean slate, AMD backend will target ROCm 6.1+.`
+Oh I probably wasn't quite clear. What I meant specifically was having an option that would determine if the HTTP port should be opened in the firewall. I think having the environment variable as before was totally fine, though I also don't mind `address` and `port` ^^

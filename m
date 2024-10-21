@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/swapspace: init module
-Date: Mon, 21 Oct 2024 17:21:54 +0000
-Message-ID: <348588.c2427304718@nixpkgs.nixlore.dev>
-In-Reply-To: <348588@nixpkgs.nixlore.dev>
-References: <348588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] openssh: Limit capabilities of the sshd service
+Date: Mon, 21 Oct 2024 19:26:33 +0000
+Message-ID: <348701.c2427541772@nixpkgs.nixlore.dev>
+In-Reply-To: <348701@nixpkgs.nixlore.dev>
+References: <348701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348588#issuecomment-2427304718
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348701#issuecomment-2427541772
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> (Sorry in advance if you're not keen on feedback yet, I'm just trying to save time/effort.)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2053
+No, this is really useful, as it might prevent lots of extra work.
+
+> However, I might be missing something, but I think systemd hardening of sshd.service will apply to both sshd-itself, and to sshd sessions (i.e. administrators doing a remote login).
+
+Yes, that is an issue. I was expecting to get lots of valid pushback, and expected to have to put the changes behind a hardening flag or the like. This sounds like an excellent reason to do that, which might make the changes useful to people who want specific limitations in place.
+
+In this case, maybe a separate flag for individual/groups of commits would be useful, as in `services.openssh.hardening.allow*` flags (all default `true`). (Using "allow" would avoid the double negative.)

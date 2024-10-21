@@ -1,129 +1,73 @@
 From: "SomeoneSerge" <else+aalto@someonex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] stdenvAdapters.extendMkDerivationArgs: init
-Date: Mon, 21 Oct 2024 21:28:30 +0000
-Message-ID: <350350.patch.bd66e5a56bfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] stdenvAdapters: rewrite in terms of extendMkDerivationArgs
+Date: Mon, 21 Oct 2024 21:28:31 +0000
+Message-ID: <350350.patch.3a78ad640d18@nixpkgs.nixlore.dev>
 In-Reply-To: <350350@nixpkgs.nixlore.dev>
 References: <350350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350350/commits/bd66e5a56bfa5e09c7980cd9b513295c467aba86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350350/commits/3a78ad640d188f4622ad6d1f47e99bc3f7319293
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Expose the previously internal extendMkDerivationArgs as a stdenv
-adapter for out-of-tree use
 ---
- pkgs/stdenv/adapters.nix | 32 ++++++++++++++++++++++----------
- 1 file changed, 22 insertions(+), 10 deletions(-)
+ pkgs/stdenv/adapters.nix | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index 4289bcaeb991..d2ea566db285 100644
+index d2ea566db285..46bf6f979a3e 100644
 --- a/pkgs/stdenv/adapters.nix
 +++ b/pkgs/stdenv/adapters.nix
-@@ -20,7 +20,7 @@ let
-     k stdenvSelf mkDerivationSuper;
+@@ -120,9 +120,7 @@ rec {
  
-   # Wrap the original `mkDerivation` providing extra args to it.
--  extendMkDerivationArgs = old: f: withOldMkDerivation old (_: mkDerivationSuper: args:
-+  extendMkDerivationArgs' = old: f: withOldMkDerivation old (_: mkDerivationSuper: args:
-     (mkDerivationSuper args).overrideAttrs f);
- 
-   # Wrap the original `mkDerivation` transforming the result.
-@@ -122,7 +122,7 @@ rec {
+   # Return a modified stdenv that builds static libraries instead of
    # shared libraries.
-   makeStaticLibraries = stdenv:
-     stdenv.override (old: {
--      mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
-+      mkDerivationFromStdenv = extendMkDerivationArgs' old (args: {
+-  makeStaticLibraries = stdenv:
+-    stdenv.override (old: {
+-      mkDerivationFromStdenv = extendMkDerivationArgs' old (args: {
++  makeStaticLibraries = extendMkDerivationArgs (args: {
          dontDisableStatic = true;
        } // lib.optionalAttrs (!(args.dontAddStaticConfigureFlags or false)) {
          configureFlags = (args.configureFlags or []) ++ [
-@@ -173,10 +173,21 @@ rec {
+@@ -132,7 +130,6 @@ rec {
+         cmakeFlags = (args.cmakeFlags or []) ++ [ "-DBUILD_SHARED_LIBS:BOOL=OFF" ];
+         mesonFlags = (args.mesonFlags or []) ++ [ "-Ddefault_library=static" ];
+       });
+-    });
+ 
+   # Best effort static binaries. Will still be linked to libSystem,
+   # but more portable than Nix store binaries.
+@@ -171,12 +168,11 @@ rec {
+   /* Modify a stdenv so that all buildInputs are implicitly propagated to
+      consuming derivations
    */
-   propagateBuildInputs = stdenv:
-     stdenv.override (old: {
--      mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
-+      mkDerivationFromStdenv = extendMkDerivationArgs' old (args: {
+-  propagateBuildInputs = stdenv:
+-    stdenv.override (old: {
+-      mkDerivationFromStdenv = extendMkDerivationArgs' old (args: {
++  propagateBuildInputs = extendMkDerivationArgs (args: {
          propagatedBuildInputs = (args.propagatedBuildInputs or []) ++ (args.buildInputs or []);
          buildInputs = [];
-       });
-+  /* Modify a stdenv so as to extend `mkDerivation`'s arguments.
-+     A stronger version of `addAttrsToDerivation`.
+-      });
++  });
 +
-+     Example:
-+      requestCcache = extendMkDerivationArgs
-+        (oldAttrs: { requiredSysteFeatures = oldAttrs.requiredSysteFeatures or [ ] ++ [ "ccache" ]; });
-+  */
-+  extendMkDerivationArgs =
-+    extension: stdenv:
-+    stdenv.override (old: {
-+      mkDerivationFromStdenv = extendMkDerivationArgs' old extension;
-     });
+   /* Modify a stdenv so as to extend `mkDerivation`'s arguments.
+      A stronger version of `addAttrsToDerivation`.
  
- 
-@@ -190,7 +201,7 @@ rec {
+@@ -200,13 +196,11 @@ rec {
+            { env.NIX_CFLAGS_COMPILE = "-O0"; }
             stdenv;
    */
-   addAttrsToDerivation = extraAttrs: stdenv: stdenv.override (old: {
--    mkDerivationFromStdenv = extendMkDerivationArgs old (_: extraAttrs);
-+    mkDerivationFromStdenv = extendMkDerivationArgs' old (_: extraAttrs);
-   });
+-  addAttrsToDerivation = extraAttrs: stdenv: stdenv.override (old: {
+-    mkDerivationFromStdenv = extendMkDerivationArgs' old (_: extraAttrs);
+-  });
++  addAttrsToDerivation = extraAttrs: extendMkDerivationArgs (_: extraAttrs);
  
  
-@@ -218,7 +229,7 @@ rec {
-      disabled. */
-   keepDebugInfo = stdenv:
-     stdenv.override (old: {
--      mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
-+      mkDerivationFromStdenv = extendMkDerivationArgs' old (args: {
-         dontStrip = true;
-         env = (args.env or {}) // { NIX_CFLAGS_COMPILE = toString (args.env.NIX_CFLAGS_COMPILE or "") + " -ggdb -Og"; };
-       });
-@@ -228,7 +239,7 @@ rec {
-   /* Modify a stdenv so that it uses the Gold linker. */
-   useGoldLinker = stdenv:
-     stdenv.override (old: {
--      mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
-+      mkDerivationFromStdenv = extendMkDerivationArgs' old (args: {
-         NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "") + " -fuse-ld=gold";
-       });
-     });
-@@ -278,7 +289,7 @@ rec {
-       # the wrap ld above in bintools supports gcc <12.1.0 and shouldn't harm >12.1.0
-       # https://github.com/rui314/mold#how-to-use
-       } // lib.optionalAttrs (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12")) {
--        mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
-+        mkDerivationFromStdenv = extendMkDerivationArgs' old (args: {
-           NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "") + " -fuse-ld=mold";
-         });
-       });
-@@ -289,7 +300,7 @@ rec {
-      WARNING: this breaks purity! */
-   impureUseNativeOptimizations = stdenv:
-     stdenv.override (old: {
--      mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
-+      mkDerivationFromStdenv = extendMkDerivationArgs' old (args: {
-         env = (args.env or {}) // { NIX_CFLAGS_COMPILE = toString (args.env.NIX_CFLAGS_COMPILE or "") + " -march=native"; };
- 
-         NIX_ENFORCE_NO_NATIVE = false;
-@@ -315,7 +326,7 @@ rec {
+   /* Use the trace output to report all processed derivations with their
+-     license name.
++     licen:se name.
    */
-   withCFlags = compilerFlags: stdenv:
+   traceDrvLicenses = stdenv:
      stdenv.override (old: {
--      mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
-+      mkDerivationFromStdenv = extendMkDerivationArgs' old (args: {
-         env = (args.env or {}) // { NIX_CFLAGS_COMPILE = toString (args.env.NIX_CFLAGS_COMPILE or "") + " ${toString compilerFlags}"; };
-       });
-     });
-@@ -328,7 +339,8 @@ rec {
-   # * A version string indicating the requested SDK version; or
-   # * An attrset consisting of either or both of the following fields: darwinSdkVersion and darwinMinVersion.
-   overrideSDK = import ./darwin/override-sdk.nix {
--    inherit lib extendMkDerivationArgs;
-+    extendMkDerivationArgs = extendMkDerivationArgs';
-+    inherit lib;
-     inherit (pkgs)
-       stdenvNoCC
-       pkgsBuildBuild

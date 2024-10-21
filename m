@@ -1,15 +1,30 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmake: substitute --replace with --replace-fail
-Date: Mon, 21 Oct 2024 15:13:48 +0000
-Message-ID: <337283.c2426976551@nixpkgs.nixlore.dev>
-In-Reply-To: <337283@nixpkgs.nixlore.dev>
-References: <337283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-music: init at 5.13.2
+Date: Mon, 21 Oct 2024 15:47:41 +0000
+Message-ID: <337425.rc1809075494@nixpkgs.nixlore.dev>
+In-Reply-To: <337425.patch.549d87cb63a7@nixpkgs.nixlore.dev>
+References: <337425@nixpkgs.nixlore.dev> <337425.patch.549d87cb63a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337283#issuecomment-2426976551
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337425#discussion_r1809075494
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg eval
+> diff --git a/pkgs/by-name/ya/yandex-music/package.nix b/pkgs/by-name/ya/yandex-music/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +
+> +    install -Dm644 "$src/templates/desktop" "$out/share/applications/yandex-music.desktop"
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Yandex Music - Personal recommendations, selections for any occasion and new music";
+
+```suggestion
+    description = "Personal recommendations, selections for any occasion and new music";
+```
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes

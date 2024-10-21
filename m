@@ -1,30 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "PapayaJackal" <PapayaJackal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shfmt: 3.9.0 -> 3.10.0
-Date: Mon, 21 Oct 2024 03:19:12 +0000
-Message-ID: <350110.rc1808050863@nixpkgs.nixlore.dev>
-In-Reply-To: <350110.patch.4787d7347f49@nixpkgs.nixlore.dev>
-References: <350110@nixpkgs.nixlore.dev> <350110.patch.4787d7347f49@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] coyim: fix build on aarch64
+Date: Mon, 21 Oct 2024 03:20:14 +0000
+Message-ID: <350062.rc1808051457@nixpkgs.nixlore.dev>
+In-Reply-To: <350062.rc1808049048@nixpkgs.nixlore.dev>
+References: <350062@nixpkgs.nixlore.dev> <350062.rc1808049048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350110#discussion_r1808050863
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350062#discussion_r1808051457
+X-GitHub-Login: PapayaJackal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/shfmt/default.nix b/pkgs/tools/text/shfmt/default.nix
-> @@ -2,16 +2,16 @@
+> diff --git a/pkgs/by-name/co/coyim/package.nix b/pkgs/by-name/co/coyim/package.nix
+> @@ -24,16 +25,30 @@ buildGoModule {
 > [...]
->    pname = "shfmt";
-> -  version = "3.9.0";
-> +  version = "3.10.0";
->  
->    src = fetchFromGitHub {
->      owner = "mvdan";
->      repo = "sh";
->      rev = "v${version}";
+> +    glib
+> +    cairo
+> +    gdk-pixbuf
+> +    gtk3
+> +    adwaita-icon-theme
+> +  ];
+> +
+> +  patchPhase = ''
 
-```suggestion
-    rev = "refs/tags/v${version}";
-```
-While we're manually updating.
+Done. Thank you. 😸

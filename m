@@ -1,15 +1,17 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.world-bank-data: init at 0.1.4
-Date: Sun, 20 Oct 2024 22:47:10 +0000
-Message-ID: <347774.r2380690944@nixpkgs.nixlore.dev>
-In-Reply-To: <347774@nixpkgs.nixlore.dev>
-References: <347774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cvs: adopt and modernize
+Date: Mon, 21 Oct 2024 01:11:44 +0000
+Message-ID: <347762.c2425358318@nixpkgs.nixlore.dev>
+In-Reply-To: <347762@nixpkgs.nixlore.dev>
+References: <347762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347774#pullrequestreview-2380690944
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347762#issuecomment-2425358318
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this is getting close but I see a few lingering opportunities to clean up or address previous comments.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2051

@@ -1,27 +1,75 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pycrdt: 0.10.3 -> 0.10.4
-Date: Mon, 21 Oct 2024 14:14:49 +0000
-Message-ID: <350215.rc1808912169@nixpkgs.nixlore.dev>
-In-Reply-To: <350215.patch.30b289cac193@nixpkgs.nixlore.dev>
-References: <350215@nixpkgs.nixlore.dev> <350215.patch.30b289cac193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lineax: 0.0.6 -> 0.0.7
+Date: Mon, 21 Oct 2024 14:14:55 +0000
+Message-ID: <350209.c2426813304@nixpkgs.nixlore.dev>
+In-Reply-To: <350209@nixpkgs.nixlore.dev>
+References: <350209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350215#discussion_r1808912169
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350209#issuecomment-2426813304
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycrdt/default.nix b/pkgs/development/python-modules/pycrdt/default.nix
-> @@ -23,14 +23,14 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "jupyter-server";
->      repo = "pycrdt";
-> -    rev = "refs/tags/v${version}";
-> -    hash = "sha256-Z7u0ix9IjXaq0OKgH3Yvt5cAmAYSCyHT/ZcPLANuVzU=";
-> +    hash = "sha256-nKjXEXvEIGtwbSoabz7UBsx4nfsCgUXm+JdSL5Z/b38=";
-> +    rev = "refs/tags/${version}";
+## `nixpkgs-review` result
 
-Why change the order of these two?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 350209`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.lineax
+- python311Packages.lineax.dist
+- python311Packages.optimistix
+- python311Packages.optimistix.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.lineax
+- python311Packages.lineax.dist
+- python311Packages.optimistix
+- python311Packages.optimistix.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 8 packages marked as broken and skipped:
+
+- python311Packages.lineax
+- python311Packages.lineax.dist
+- python311Packages.optimistix
+- python311Packages.optimistix.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.lineax
+- python311Packages.lineax.dist
+- python311Packages.optimistix
+- python311Packages.optimistix.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
+- python312Packages.optimistix
+- python312Packages.optimistix.dist

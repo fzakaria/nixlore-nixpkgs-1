@@ -1,47 +1,27 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/wrappers: add enable switch
-Date: Mon, 21 Oct 2024 12:51:42 +0000
-Message-ID: <350233.patch.7fad2c2e3957@nixpkgs.nixlore.dev>
-In-Reply-To: <350233@nixpkgs.nixlore.dev>
-References: <350233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING.md: extend section on getting your PR merged
+Date: Mon, 21 Oct 2024 12:53:13 +0000
+Message-ID: <350227.rc1808741530@nixpkgs.nixlore.dev>
+In-Reply-To: <350227.patch.ec3c0f58bcd3@nixpkgs.nixlore.dev>
+References: <350227@nixpkgs.nixlore.dev> <350227.patch.ec3c0f58bcd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350233/commits/7fad2c2e395784739c2ced5f9e3836583bb17f30
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350227#discussion_r1808741530
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add enable switch to make it possible to disable all wrappers but then
-also re-enable all at once by forcing the option to be true.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -768,9 +779,10 @@ If someone left an approving review on your PR and didn't merge a few days later
+> [...]
+>  Please see it as your responsibility to actively remind reviewers of your open PRs.
+>  
+> -The easiest way to do so is to simply cause them a Github notification.
+> -Github notifies people involved in the PR when you add a comment to your PR, push your PR or re-request their review.
+> +The easiest way to do so is to cause them a Github notification.
+> +Github notifies people involved in the PR whenever you add a comment to your PR, push your PR or re-request their review.
+>  Doing any of that will get you people's attention again.
+> +Everyone deserves proper attention, and yes that includes you!
 
-By default the wrappers are enabled and thus the default behaviour
-doesn't change.
----
- nixos/modules/security/wrappers/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
-index b5dae96d79c6..86e86585e405 100644
---- a/nixos/modules/security/wrappers/default.nix
-+++ b/nixos/modules/security/wrappers/default.nix
-@@ -165,6 +165,10 @@ in
-   ###### interface
- 
-   options = {
-+    security.enableWrappers = lib.mkEnableOption "SUID/SGID wrappers" // {
-+      default = true;
-+    };
-+
-     security.wrappers = lib.mkOption {
-       type = lib.types.attrsOf wrapperType;
-       default = {};
-@@ -227,7 +231,7 @@ in
-   };
- 
-   ###### implementation
--  config = {
-+  config = lib.mkIf config.security.enableWrappers {
- 
-     assertions = lib.mapAttrsToList
-       (name: opts:
+Hm, not sure how I feel about this piece of advice. I really do want to get across that committer attention isn't infinite or can in any way be *expected*.

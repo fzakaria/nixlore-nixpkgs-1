@@ -1,17 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] granian: 1.6.0 -> 1.6.1
-Date: Mon, 21 Oct 2024 08:55:12 +0000
-Message-ID: <348813.r2381372128@nixpkgs.nixlore.dev>
-In-Reply-To: <348813@nixpkgs.nixlore.dev>
-References: <348813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] GNOME Minor Updates
+Date: Mon, 21 Oct 2024 09:01:25 +0000
+Message-ID: <348874.merged.1729501285@nixpkgs.nixlore.dev>
+In-Reply-To: <348874@nixpkgs.nixlore.dev>
+References: <348874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348813#pullrequestreview-2381372128
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348874
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+Merged into staging-next as d3cf614649605cc230da1dcd059888b1008bb959.

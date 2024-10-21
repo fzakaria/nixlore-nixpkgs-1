@@ -1,27 +1,15 @@
-From: "gruve-p" <gruve-p@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groestlcoin: 27.0 -> 28.0
-Date: Mon, 21 Oct 2024 16:10:19 +0000
-Message-ID: <347905.rc1809107710@nixpkgs.nixlore.dev>
-In-Reply-To: <347905.rc1808975797@nixpkgs.nixlore.dev>
-References: <347905@nixpkgs.nixlore.dev> <347905.rc1808975797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libnvidia-container: 1.9.0 -> 1.16.2
+Date: Mon, 21 Oct 2024 16:19:03 +0000
+Message-ID: <347867.c2427136679@nixpkgs.nixlore.dev>
+In-Reply-To: <347867@nixpkgs.nixlore.dev>
+References: <347867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347905#discussion_r1809107710
-X-GitHub-Login: gruve-p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347867#issuecomment-2427136679
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/groestlcoin/default.nix b/pkgs/applications/blockchains/groestlcoin/default.nix
-> @@ -33,31 +34,23 @@ let
-> [...]
->      rev = "v${version}";
-> -    sha256 = "0f6vi2k5xvjrhiazfjcd4aj246dfcg51xsnqb9wdjl41cg0ckwmf";
-> +    sha256 = "0kl7nq62362clgzxwwd5c256xnaar4ilxcvbralazxg47zv95r11";
->    };
->  
-> -  patches = [
-> -    # upnp: add compatibility for miniupnpc 2.2.8
-> -    (fetchpatch2 {
-
-Done
+@ofborg eval

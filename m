@@ -1,47 +1,36 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Revert "aliases: cleanup old throw aliases"
-Date: Mon, 21 Oct 2024 17:43:06 +0000
-Message-ID: <350292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "aliases: manual cleanup of nodejs-{14,16} variants that were left by previous script"
+Date: Mon, 21 Oct 2024 17:43:07 +0000
+Message-ID: <350292.patch.390b4514b662@nixpkgs.nixlore.dev>
+In-Reply-To: <350292@nixpkgs.nixlore.dev>
+References: <350292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350292/commits/390b4514b66260bf6ee8f71c4b432c1208569b30
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/350289 broke eval
+The removals broke evaluation.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit ffa3d12fc360535c74c8284d99c5779f5ec1ae17.
 ---
+ pkgs/top-level/aliases.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350292
-base-commit: 49cdf14c561f31da8717c300466d6c952b0d3dc7
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c57dd6b6a557..5c6c10b9c23b 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -819,6 +819,10 @@ mapAliases {
+ 
+   nixosTest = testers.nixosTest; # Added 2022-05-05
+   nmap-unfree = throw "'nmap-unfree' has been renamed to/replaced by 'nmap'"; # Converted to throw 2024-10-17
++  nodejs-14_x = nodejs_14; # Added 2022-11-06
++  nodejs-slim-14_x = nodejs-slim_14; # Added 2022-11-06
++  nodejs-16_x = nodejs_16; # Added 2022-11-06
++  nodejs-slim-16_x = nodejs-slim_16; # Added 2022-11-06
+   nodejs-18_x = nodejs_18; # Added 2022-11-06
+   nodejs-slim-18_x = nodejs-slim_18; # Added 2022-11-06
+   noto-fonts-cjk = throw "'noto-fonts-cjk' has been renamed to/replaced by 'noto-fonts-cjk-sans'"; # Converted to throw 2024-10-17

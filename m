@@ -1,12 +1,12 @@
 From: "abhisheksingh0x558" <abhisheksingh0x558@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.scretch-nvim: init at 2024-10-20
-Date: Mon, 21 Oct 2024 07:37:50 +0000
-Message-ID: <349977.c2425862369@nixpkgs.nixlore.dev>
-In-Reply-To: <349977@nixpkgs.nixlore.dev>
-References: <349977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.focus-nvim: init at 2024-10-20
+Date: Mon, 21 Oct 2024 07:42:55 +0000
+Message-ID: <349981.c2425872679@nixpkgs.nixlore.dev>
+In-Reply-To: <349981@nixpkgs.nixlore.dev>
+References: <349981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349977#issuecomment-2425862369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349981#issuecomment-2425872679
 X-GitHub-Login: abhisheksingh0x558
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

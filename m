@@ -1,17 +1,17 @@
-From: "bb010g" <bb010g@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git-branchless: 0.9.0 -> 0.10.0 & fix build
-Date: Sun, 20 Oct 2024 21:52:23 +0000
-Message-ID: <342278.r2380681065@nixpkgs.nixlore.dev>
-In-Reply-To: <342278@nixpkgs.nixlore.dev>
-References: <342278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] asciinema: adopt and "update"
+Date: Mon, 21 Oct 2024 01:38:40 +0000
+Message-ID: <342425.c2425382393@nixpkgs.nixlore.dev>
+In-Reply-To: <342425@nixpkgs.nixlore.dev>
+References: <342425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342278#pullrequestreview-2380681065
-X-GitHub-Login: bb010g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342425#issuecomment-2425382393
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: bb010g <bb010g@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4718

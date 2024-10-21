@@ -1,19 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xournalpp: 1.2.3 -> 1.2.4
-Date: Mon, 21 Oct 2024 15:32:52 +0000
-Message-ID: <350094.c2427026569@nixpkgs.nixlore.dev>
-In-Reply-To: <350094@nixpkgs.nixlore.dev>
-References: <350094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions: fix importing clutter
+Date: Mon, 21 Oct 2024 15:35:58 +0000
+Message-ID: <350152.r2382499190@nixpkgs.nixlore.dev>
+In-Reply-To: <350152@nixpkgs.nixlore.dev>
+References: <350152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350094#issuecomment-2427026569
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350152#pullrequestreview-2382499190
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 350094` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Tested todo.txt and the fix works for me.
 
-- xournalpp
+Reviewed-by: SamLukeYes <SamLukeYes@users.noreply.github.com>

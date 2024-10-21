@@ -1,48 +1,46 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "Winston R. Milling" <Winston@Milli.ng>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] legcord: 1.0.1 -> 1.0.2
-Date: Mon, 21 Oct 2024 01:23:40 +0000
-Message-ID: <350121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] legcord: 1.0.1 -> 1.0.2 https://github.com/Legcord/Legcord/releases/tag/v1.0.2
+Date: Mon, 21 Oct 2024 01:23:41 +0000
+Message-ID: <350121.patch.65d98a731911@nixpkgs.nixlore.dev>
+In-Reply-To: <350121@nixpkgs.nixlore.dev>
+References: <350121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350121/commits/65d98a731911414a69d52319aca74b2fb2b14d1d
 X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated legcord to v1.0.2: https://github.com/Legcord/Legcord/releases/tag/v1.0.2
-Added `updateScript` to allow `r-ryantm` to submit update PRs for this package.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/le/legcord/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350121
-base-commit: 51eecb37478da39fccfef2fc898be4f827fffb06
+diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
+index b980a418cbe0..2d578d085f9e 100644
+--- a/pkgs/by-name/le/legcord/package.nix
++++ b/pkgs/by-name/le/legcord/package.nix
+@@ -10,20 +10,20 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "legcord";
+-  version = "1.0.1";
++  version = "1.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Legcord";
+     repo = "Legcord";
+     rev = "v${version}";
+-    hash = "sha256-R2mtE3L2cJgmbWT0aMoDbnM5tiyPk+dnPBedq8ro1lY=";
++    hash = "sha256-YmNRkNN7lWHMbUiGOxPa9b+TaLybj1XE7AonCnB88KY=";
+   };
+ 
+   nativeBuildInputs = [ pnpm.configHook nodejs makeWrapper copyDesktopItems ];
+ 
+   pnpmDeps = pnpm.fetchDeps {
+     inherit pname version src;
+-    hash = "sha256-73v8xkidY9IBUFz/M0BYEVGnoVsr3uh3jP0p6T8QBbA=";
++    hash = "sha256-ZPTp6l7qtvgsYPY6FZvhuYxD8TdkBkaQO2SG1fQzU7s=";
+   };
+ 
+   ELECTRON_SKIP_BINARY_DOWNLOAD = "1";

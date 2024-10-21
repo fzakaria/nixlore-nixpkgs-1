@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "purrpurrn" <purrpurrn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] protonvpn-gui: 4.4.4 -> 4.6.0
-Date: Mon, 21 Oct 2024 16:03:35 +0000
-Message-ID: <343204.merged.1729526615@nixpkgs.nixlore.dev>
-In-Reply-To: <343204@nixpkgs.nixlore.dev>
-References: <343204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayfreeze: 0-unstable-2024-05-23 -> 0-unstable-2024-09-20
+Date: Mon, 21 Oct 2024 18:47:28 +0000
+Message-ID: <343515.rc1809330256@nixpkgs.nixlore.dev>
+In-Reply-To: <343515.rc1808362283@nixpkgs.nixlore.dev>
+References: <343515@nixpkgs.nixlore.dev> <343515.rc1808362283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343204
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343515#discussion_r1809330256
+X-GitHub-Login: purrpurrn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26619c1a00c20f5eeb645fb4fc703bc73be595ed.
+> diff --git a/pkgs/by-name/wa/wayfreeze/package.nix b/pkgs/by-name/wa/wayfreeze/package.nix
+> @@ -2,20 +2,23 @@
+> [...]
+>      repo = "wayfreeze";
+> -    rev = "069dea0b832bd5b7a7872a57bd53f51cd377f206";
+> -    hash = "sha256-3btFzZbkHT6kBBA3M7OwFsD710VpMiHSXIpHmvCD/es=";
+> +    rev = "dcbe2690ce41a286ef1eed54747bac47cee6dc2c";
+> +    hash = "sha256-XlZSVN/kTSA5X/kTpD/Hr5YBXdfh8gJPq5Da4tL0Gpk=";
+>    };
+>  
+> +  passthru.updateScript = unstableGitUpdater { };
+
+What is `--version=branch`? Do I need to define the master branch?

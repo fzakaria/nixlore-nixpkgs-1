@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kara: 0.7.1 -> 0.7.3
-Date: Mon, 21 Oct 2024 08:58:43 +0000
-Message-ID: <350163.c2426044651@nixpkgs.nixlore.dev>
-In-Reply-To: <350163@nixpkgs.nixlore.dev>
-References: <350163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccid: properly build with new meson build files
+Date: Mon, 21 Oct 2024 09:01:15 +0000
+Message-ID: <350153.rc1808375764@nixpkgs.nixlore.dev>
+In-Reply-To: <350153.patch.853015057fa0@nixpkgs.nixlore.dev>
+References: <350153@nixpkgs.nixlore.dev> <350153.patch.853015057fa0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350163#issuecomment-2426044651
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350153#discussion_r1808375764
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/cc/ccid/package.nix b/pkgs/by-name/cc/ccid/package.nix
+> @@ -23,13 +25,13 @@ stdenv.mkDerivation rec {
+> [...]
+> +      "'$out/pcsc/drivers'"
+>    '';
+>  
+> -  configureFlags = [
+> -    "--enable-twinserial"
+> -    "--enable-serialconfdir=${placeholder "out"}/etc/reader.conf.d"
+> -    "--enable-ccidtwindir=${placeholder "out"}/pcsc/drivers/serial"
+> -    "--enable-usbdropdir=${placeholder "out"}/pcsc/drivers"
+
+Do we know that these don’t matter any more? I see that the `usbdropdir` is handled, but what about the others?

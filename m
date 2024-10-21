@@ -1,53 +1,113 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.tensordict: 0.6.2 -> 0.7.0; python312Packages.torchrl: 0.6.0 -> 0.7.0
-Date: Mon, 21 Oct 2024 16:40:50 +0000
-Message-ID: <350282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.tensordict: 0.6.2 -> 0.7.0
+Date: Mon, 21 Oct 2024 16:40:51 +0000
+Message-ID: <350282.patch.db5ba327e1a4@nixpkgs.nixlore.dev>
+In-Reply-To: <350282@nixpkgs.nixlore.dev>
+References: <350282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350282/commits/db5ba327e1a49b98ae2e347246b23b8a8452dfda
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff:
+https://github.com/pytorch/tensordict/compare/refs/tags/v0.6.2...v0.7.0
 
-Currently `torchrl` is not compatible with `gymnasium>=1.0`.
-Hence, I'll hold this back until compatibility has been achieved upstream.
-
-- **python312Packages.tensordict: 0.6.2 -> 0.7.0**
-  Changelog: https://github.com/pytorch/tensordict/releases/tag/v0.7.0
-- **python312Packages.torchrl: 0.6.0 -> 0.7.0**
-  Changelog: https://github.com/pytorch/rl/releases/tag/v0.7.0
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/pytorch/tensordict/releases/tag/v0.7.0
 ---
+ .../python-modules/tensordict/default.nix     | 32 ++++++++++---------
+ 1 file changed, 17 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350282
-base-commit: 7fd3a72d52b512aa8515c4d384a185bac5e06d6c
+diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
+index 2f68c637ede6..391142bc00f5 100644
+--- a/pkgs/development/python-modules/tensordict/default.nix
++++ b/pkgs/development/python-modules/tensordict/default.nix
+@@ -1,18 +1,17 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchFromGitHub,
+ 
+   # build-system
+   setuptools,
+   torch,
+-  which,
+ 
+   # dependencies
+   cloudpickle,
+   numpy,
+   orjson,
++  packaging,
+ 
+   # checks
+   h5py,
+@@ -23,28 +22,26 @@
+ 
+ buildPythonPackage rec {
+   pname = "tensordict";
+-  version = "0.6.2";
++  version = "0.7.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "pytorch";
+     repo = "tensordict";
+     tag = "v${version}";
+-    hash = "sha256-dsbpk0O5Gs5WUfi3ENqHdpy4rWoBjm1i44+ycp0jDJ0=";
++    hash = "sha256-KbCNBFewMx4kaWMoV+zREj6XTZiwmR4/I3zpf55wuOQ=";
+   };
+ 
+   build-system = [
+     setuptools
+     torch
+-    which
+   ];
+ 
+   dependencies = [
+     cloudpickle
+     numpy
+     orjson
++    packaging
+     torch
+   ];
+ 
+@@ -62,6 +59,10 @@ buildPythonPackage rec {
+ 
+   disabledTests =
+     [
++      # FileNotFoundError: [Errno 2] No such file or directory: '/build/source/tensordict/tensorclass.pyi
++      "test_tensorclass_instance_methods"
++      "test_tensorclass_stub_methods"
++
+       # Hangs forever
+       "test_copy_onto"
+ 
+@@ -86,14 +87,15 @@ buildPythonPackage rec {
+       "test_isend"
+     ];
+ 
+-  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
+-    # torch._dynamo.exc.BackendCompilerFailed: backend='inductor' raised:
+-    # OpenMP support not found.
+-    "test/test_compile.py"
+-
+-    # ModuleNotFoundError: No module named 'torch._C._distributed_c10d'; 'torch._C' is not a package
+-    "test/test_distributed.py"
+-  ];
++  disabledTestPaths =
++    [
++      # torch._dynamo.exc.Unsupported: Graph break due to unsupported builtin None.ReferenceType.__new__.
++      "test/test_compile.py"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # ModuleNotFoundError: No module named 'torch._C._distributed_c10d'; 'torch._C' is not a package
++      "test/test_distributed.py"
++    ];
+ 
+   meta = {
+     description = "Pytorch dedicated tensor container";

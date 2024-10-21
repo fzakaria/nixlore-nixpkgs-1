@@ -1,53 +1,48 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv/setup: make substituteInPlace require actual files
-Date: Mon, 21 Oct 2024 11:14:51 +0000
-Message-ID: <350216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv/setup: make substituteInPlace require actual files
+Date: Mon, 21 Oct 2024 11:14:52 +0000
+Message-ID: <350216.patch.9767bb9bf1e6@nixpkgs.nixlore.dev>
+In-Reply-To: <350216@nixpkgs.nixlore.dev>
+References: <350216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350216/commits/9767bb9bf1e6beaf4169e55963d7f44c637d4d22
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've often run into substituteInPlace doing nothing when I invoked it wrong, like:
+I've often run into substituteInPlace doing nothing when I invoked it
+wrong, like:
 
 substituteInPlace --replace-fail from to file.txt
 
-The substitute function would pass file.txt on to substituteStream, which complain about the extraneous argument. However, if no files are passed, substitute is never called and substituteInPlace silently does nothing.
+The substitute function would pass file.txt on to substituteStream,
+which complain about the extraneous argument. However, if no files are
+passed, substitute is never called and substituteInPlace silently does
+nothing.
 
-It would be more annoying to make substituteInPlace accept file arguments anywhere (since it would need to understand the arguments to substituteStream), so let's error on this incorrect usage instead.
+It would be more annoying to make substituteInPlace accept file
+arguments anywhere (since it would need to understand the arguments to
+substituteStream), so let's error on this incorrect usage instead.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (built GNU hello)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Change-Id: Ib2daad6f49bbe516a273a35d7f2a31fc42fd053c
 ---
+ pkgs/stdenv/generic/setup.sh | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350216
-base-commit: cc6f98de91523b5e39976eb7467f40ac497a870d
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 0287b3a90a2a..67dfb1d2f3b8 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -1073,6 +1073,10 @@ substituteInPlace() {
+         fileNames+=("$arg")
+         shift
+     done
++    if ! [[ "${#fileNames[@]}" -gt 0 ]]; then
++        echo >&2 "substituteInPlace called without any files to operate on (files must come before options!)"
++        return 1
++    fi
+ 
+     for file in "${fileNames[@]}"; do
+         substitute "$file" "$file" "$@"

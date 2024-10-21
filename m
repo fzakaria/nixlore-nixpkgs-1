@@ -1,15 +1,17 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: pstoedit 3.78 -> 4.01
-Date: Mon, 21 Oct 2024 14:29:00 +0000
-Message-ID: <350253.c2426851721@nixpkgs.nixlore.dev>
-In-Reply-To: <350253@nixpkgs.nixlore.dev>
-References: <350253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils-unwrapped: remove broken vc4 sources
+Date: Mon, 21 Oct 2024 14:30:11 +0000
+Message-ID: <350247.r2382303579@nixpkgs.nixlore.dev>
+In-Reply-To: <350247@nixpkgs.nixlore.dev>
+References: <350247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350253#issuecomment-2426851721
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350247#pullrequestreview-2382303579
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-implemented in https://github.com/NixOS/nixpkgs/pull/341040
+Approved.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

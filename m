@@ -1,15 +1,22 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system76-io-dkms: 1.0.2 -> 1.0.4
-Date: Mon, 21 Oct 2024 15:31:37 +0000
-Message-ID: <349436.c2427023359@nixpkgs.nixlore.dev>
-In-Reply-To: <349436@nixpkgs.nixlore.dev>
-References: <349436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] youtrack_2022_3: drop
+Date: Mon, 21 Oct 2024 15:36:52 +0000
+Message-ID: <349356.rc1809057749@nixpkgs.nixlore.dev>
+In-Reply-To: <349356.rc1808603481@nixpkgs.nixlore.dev>
+References: <349356@nixpkgs.nixlore.dev> <349356.rc1808603481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349436#issuecomment-2427023359
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349356#discussion_r1809057749
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed now.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1775,6 +1775,7 @@ mapAliases {
+>    yafaray-core = libyafaray; # Added 2022-09-23
+>    yarn2nix-moretea-openssl_1_1 = throw "'yarn2nix-moretea-openssl_1_1' has been removed."; # Added 2023-02-04
+>    yi = throw "'yi' has been removed, as it was broken and unmaintained"; # added 2024-05-09
+> +  youtrack_2022_3 = throw "'youtrack_2022_3' has been removed as it was deprecated. Please update to youtrack."; # Added 2024-10-17
+
+Thanks. I changed it a bit to be clearer.

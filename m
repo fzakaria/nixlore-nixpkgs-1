@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python312Packages.pythonqwt: init at 0.12.7
-Date: Sun, 20 Oct 2024 17:56:10 +0000
-Message-ID: <327446.c2425153388@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2024 01:54:32 +0000
+Message-ID: <327446.r2380762123@nixpkgs.nixlore.dev>
 In-Reply-To: <327446@nixpkgs.nixlore.dev>
 References: <327446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327446#issuecomment-2425153388
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327446#pullrequestreview-2380762123
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Friendly ping @dotlambda .
+Approved.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>

@@ -1,44 +1,63 @@
-From: "nyarly" <nyarly@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Documentation: yarn2nix
-Date: Mon, 21 Oct 2024 20:43:18 +0000
-Message-ID: <350341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-logging: 3.11.2 -> 3.11.3
+Date: Mon, 21 Oct 2024 20:44:40 +0000
+Message-ID: <350334.c2427683338@nixpkgs.nixlore.dev>
+In-Reply-To: <350334@nixpkgs.nixlore.dev>
+References: <350334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350341
-X-GitHub-Login: nyarly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350334#issuecomment-2427683338
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+## `nixpkgs-review` result
 
-The docs in the javascript section of the nixpkgs manual mention yarn2nix and mkYarnPackage etc, but other than tips about working around isssues, there's no documentation about how to use them. Coming from outside, this makes packaging a yarn based system daunting.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Proposal
-
-nix-community/yarn2nix had a README with the beginnings of documentation. Pull that into the nixpkgs tree under yarn2nix-moretea and link to it from the manual.
-
-From there, expand the documentation to describe how to package an existing yarn project.
-
-## Checklist
-
-- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
-- [x] checked [open documentation issues] for possible duplicates
-- [x] checked [open documentation pull requests] for possible solutions
-
-[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
-[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
-[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
-[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
-[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
-[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+Command: `nixpkgs-review pr 350334`
 
 ---
+### `x86_64-linux`
 
-Add a :+1: [reaction] to [issues you find important].
+  :fast_forward: 8 packages marked as broken and skipped:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- python311Packages.distrax
+- python311Packages.distrax.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.rlax
+- python311Packages.rlax.dist
+- python311Packages.treex
+- python311Packages.treex.dist
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/350341
+  :x: 6 packages failed to build:
+
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.google-cloud-error-reporting
+- python311Packages.google-cloud-error-reporting.dist
+- python312Packages.google-cloud-error-reporting
+- python312Packages.google-cloud-error-reporting.dist
+
+  :white_check_mark: 18 packages built:
+
+- python311Packages.dm-haiku
+- python311Packages.dm-haiku.dist
+- python311Packages.evosax
+- python311Packages.evosax.dist
+- python311Packages.flax
+- python311Packages.flax.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python311Packages.google-cloud-logging
+- python311Packages.google-cloud-logging.dist
+- python311Packages.orbax-checkpoint
+- python311Packages.orbax-checkpoint.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- python312Packages.google-cloud-logging
+- python312Packages.google-cloud-logging.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist

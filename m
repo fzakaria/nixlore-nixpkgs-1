@@ -1,21 +1,15 @@
-From: "jdvgh" <jdvgh@users.noreply.github.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python311Packages.pyqt6
-Date: Mon, 21 Oct 2024 04:59:25 +0000
-Message-ID: <349903.c2425589692@nixpkgs.nixlore.dev>
-In-Reply-To: <349903@nixpkgs.nixlore.dev>
-References: <349903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] narsil: 1.3.0-234-g228c4f0cb -> 1.3.0-353-g7a242f456
+Date: Mon, 21 Oct 2024 05:11:46 +0000
+Message-ID: <349999.c2425603314@nixpkgs.nixlore.dev>
+In-Reply-To: <349999@nixpkgs.nixlore.dev>
+References: <349999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349903#issuecomment-2425589692
-X-GitHub-Login: jdvgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349999#issuecomment-2425603314
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is probably related to:
-https://github.com/NixOS/nixpkgs/pull/348697
-and 
-https://discourse.nixos.org/t/build-failure-python312packages-pyqt6-calibre-dependency/54405
-I also stepped into the exact same error. For me, pyqt6 was a dependency to Anki, which now fails to build.
-
-When building from the latest `nixos-unstable` it works for me. So maybe it is fixed already?
+While the build completes, the game seems to panic on the use of a forge, which appears to be an upstream bug. I've reported it to upstream here: https://github.com/NickMcConnell/NarSil/issues/728

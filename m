@@ -1,17 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Anifyuli" <Anifyuli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.*: make use of lib.packagesFromDirectoryRecursive
-Date: Mon, 21 Oct 2024 21:49:19 +0000
-Message-ID: <350207.c2427806308@nixpkgs.nixlore.dev>
-In-Reply-To: <350207@nixpkgs.nixlore.dev>
-References: <350207@nixpkgs.nixlore.dev>
+Subject: Re: Orange Data Mining getting permission problem in Add-on installation
+Date: Mon, 21 Oct 2024 21:58:03 +0000
+Message-ID: <350125.c2427817822@nixpkgs.nixlore.dev>
+In-Reply-To: <350125@nixpkgs.nixlore.dev>
+References: <350125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350207#issuecomment-2427806308
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350125#issuecomment-2427817822
+X-GitHub-Login: Anifyuli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, I had no idea we had a reusable function for that.
-
-Does need a rebase unfortunately.
+![image](https://github.com/user-attachments/assets/d260c096-70b4-4230-bf4d-f57154eeb9ea)
+I still get same problem

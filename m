@@ -1,63 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fnune" <fnune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-logging: 3.11.2 -> 3.11.3
-Date: Mon, 21 Oct 2024 20:44:40 +0000
-Message-ID: <350334.c2427683338@nixpkgs.nixlore.dev>
-In-Reply-To: <350334@nixpkgs.nixlore.dev>
-References: <350334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxPlugins.yank: unstable-2021-06-20 -> unstable-2023-07-19
+Date: Mon, 21 Oct 2024 20:47:07 +0000
+Message-ID: <350342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350334#issuecomment-2427683338
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350342
+X-GitHub-Login: fnune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Only change is https://github.com/tmux-plugins/tmux-yank/commit/67526eff8289085fb0cd7d4584f2e207499f2b21
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 350334`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 8 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
-- python311Packages.treex
-- python311Packages.treex.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 6 packages failed to build:
-
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.google-cloud-error-reporting
-- python311Packages.google-cloud-error-reporting.dist
-- python312Packages.google-cloud-error-reporting
-- python312Packages.google-cloud-error-reporting.dist
-
-  :white_check_mark: 18 packages built:
-
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
-- python311Packages.evosax
-- python311Packages.evosax.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.flowmc
-- python311Packages.flowmc.dist
-- python311Packages.google-cloud-logging
-- python311Packages.google-cloud-logging.dist
-- python311Packages.orbax-checkpoint
-- python311Packages.orbax-checkpoint.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-- python312Packages.google-cloud-logging
-- python312Packages.google-cloud-logging.dist
-- python312Packages.orbax-checkpoint
-- python312Packages.orbax-checkpoint.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350342
+base-commit: a90028c435a2d6443b61f19d0b0fa67bb2d95a95

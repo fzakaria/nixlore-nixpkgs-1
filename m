@@ -1,13 +1,13 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/miniflux: vendor & use upstream systemd service
-Date: Mon, 21 Oct 2024 16:44:14 +0000
-Message-ID: <325037.rc1809154695@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2024 17:01:36 +0000
+Message-ID: <325037.rc1809183563@nixpkgs.nixlore.dev>
 In-Reply-To: <325037.rc1807456583@nixpkgs.nixlore.dev>
 References: <325037@nixpkgs.nixlore.dev> <325037.rc1807456583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325037#discussion_r1809154695
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325037#discussion_r1809183563
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # Upstream vendors a Systemd service.
 
-Vendoring usually means taking something from external and moving it into the repo/bundle. In this case, there is no upstream external repository and they've written this unit file from scratch for their service.
+Pushed some changes, I believe now it's correct. `miniflux: vendor upstream systemd service` makes sense because we're taking something from external, and moving it into the package. Do let me know if there are any more changes to apply. 
+
+*Hoping this PR doesn't sit idle for months because of a blocking review followed by months of silence*

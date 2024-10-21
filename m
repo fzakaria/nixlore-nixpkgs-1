@@ -1,52 +1,57 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] CONTRIBUTING.md: wording nits
-Date: Mon, 21 Oct 2024 12:05:00 +0000
-Message-ID: <350227.patch.ec3c0f58bcd3@nixpkgs.nixlore.dev>
-In-Reply-To: <350227@nixpkgs.nixlore.dev>
-References: <350227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] narsil: update and nix-update-script args
+Date: Mon, 21 Oct 2024 12:10:50 +0000
+Message-ID: <350228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350227/commits/ec3c0f58bcd32a7c7edaf7ef69282d4ae7562519
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350228
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I prefer to avoid the phrase "simply" whenever possible
----
- CONTRIBUTING.md | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+- ensure nix-update-script uses the main branch instead of the latest commit on any branch (this fixes things like https://github.com/NixOS/nixpkgs/pull/349999)
+ - update narsil to latest on main branch (based on upstream's stated latest usable in https://github.com/NickMcConnell/NarSil/issues/728#issuecomment-2426261202)
 
-diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-index 9293dc11e7e6..63abef54a76a 100644
---- a/CONTRIBUTING.md
-+++ b/CONTRIBUTING.md
-@@ -714,7 +714,7 @@ Don't worry about it.
- If there is a build failure however and it happened due to a package related to your change, you need to investigate it of course.
- If ofBorg reveals the build to be broken on some platform and you don't have access to that platform, you should set your package's `meta.broken` accordingly.
- 
--When in any doubt, please simply ask via a comment in your PR or through one of the help channels.
-+When in any doubt, please ask via a comment in your PR or through one of the help channels.
- 
- ## I received a review on my PR, how do I get it over the finish line?
- 
-@@ -753,7 +753,7 @@ It is convention to mark review comments that are not critical to the PR as nitp
- As the PR author, you should still take a look at these as they will often reveal best practices and unwritten rules that usually have good reasons behind them and you may want to incorporate them into your modus operandi.
- 
- Please keep in mind that reviewers almost always mean well here.
--Their intent is not to denounce your code, they simply want your code to be as good as it can be.
-+Their intent is not to denounce your code, they want your code to be as good as it can be.
- Through their experience, they may also take notice of a seemingly insignificant issues that have caused significant burden before.
- 
- Sometimes however, they can also get a bit carried away and become too perfectionistic.
-@@ -779,8 +779,8 @@ If someone left an approving review on your PR and didn't merge a few days later
- 
- Please see it as your responsibility to actively remind reviewers of your open PRs.
- 
--The easiest way to do so is to simply cause them a Github notification.
--Github notifies people involved in the PR when you add a comment to your PR, push your PR or re-request their review.
-+The easiest way to do so is to cause them a Github notification.
-+Github notifies people involved in the PR whenever you add a comment to your PR, push your PR or re-request their review.
- Doing any of that will get you people's attention again.
- Everyone deserves proper attention, and yes that includes you!
- However please be mindful that committers can sadly not always give everyone the attention they deserve.
+## Things done
+```
+review-shell> Running phase: buildPhase
+┏━ Dependency Graph:
+┃ ✔ review-shell
+┣━━━ Builds
+┗━ ∑ ⏵ 0 │ ✔ 1 │ ⏸ 0 │ Finished at 14:05:59 after 1s
+--------- Report for 'x86_64-linux' ---------
+1 package built:
+narsil
+```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350228
+base-commit: 968e5b2ab2d1b95d57688adf1d862a77c5df5cd0

@@ -1,21 +1,25 @@
-From: "mrgiles" <mrgiles@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] lisp-modules: mass updates - including new quicklisp dist
-Date: Mon, 21 Oct 2024 00:55:56 +0000
-Message-ID: <349892.c2425345181@nixpkgs.nixlore.dev>
-In-Reply-To: <349892@nixpkgs.nixlore.dev>
-References: <349892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bluespec: 2024.01 -> 2024.07
+Date: Mon, 21 Oct 2024 01:01:26 +0000
+Message-ID: <349833.rc1807991596@nixpkgs.nixlore.dev>
+In-Reply-To: <349833.rc1807937248@nixpkgs.nixlore.dev>
+References: <349833@nixpkgs.nixlore.dev> <349833.rc1807937248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349892#issuecomment-2425345181
-X-GitHub-Login: mrgiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349833#discussion_r1807991596
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know if this is related to this PR, but nixpkgs-review is now failing because of an infinite recursion in lisp-modules [Infinite recursion](https://github.com/user-attachments/assets/cfaf3c70-2dff-49fd-833f-005969febd72)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14319,7 +14319,7 @@ with pkgs;
+>      inherit (python3Packages) filecheck;
+>    };
+>  
+> -  bluespec = callPackage ../development/compilers/bluespec {
+> +  bluespec = callPackage ../by-name/bl/bluespec/package.nix {
+>      gmp-static = gmp.override { withStatic = true; };
+>    };
 
-Getting the same `error: infinite recursion encountered` while running `nixpkgs-review`. 
-
-Glad to know it's not just me. It was driving me nuts, almost reinstalled the whole system!
-
-Thanks for checking, guys!
+I don't know either and I also don't have the time to dig into it. Could we make this a separate pr?

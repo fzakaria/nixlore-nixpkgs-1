@@ -1,47 +1,54 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.mpi4py: 3.1.6-unstable-2024-07-08 -> 4.0.1
-Date: Mon, 21 Oct 2024 12:42:43 +0000
-Message-ID: <350230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.mpi4py: 3.1.6-unstable-2024-07-08 -> 4.0.1
+Date: Mon, 21 Oct 2024 12:42:44 +0000
+Message-ID: <350230.patch.bc6ca21020cb@nixpkgs.nixlore.dev>
+In-Reply-To: <350230@nixpkgs.nixlore.dev>
+References: <350230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350230/commits/bc6ca21020cb222bd7467f8b09649751edf0eea3
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/mpi4py/mpi4py/releases
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/mpi4py/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350230
-base-commit: 100330689f72eaebdc8f9596f380e4fa6224e298
+diff --git a/pkgs/development/python-modules/mpi4py/default.nix b/pkgs/development/python-modules/mpi4py/default.nix
+index 1aba82440888..dd6781fbfa2c 100644
+--- a/pkgs/development/python-modules/mpi4py/default.nix
++++ b/pkgs/development/python-modules/mpi4py/default.nix
+@@ -12,16 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mpi4py";
+-  # See https://github.com/mpi4py/mpi4py/issues/386 . Part of the changes since
+-  # the last release include Python 3.12 fixes.
+-  version = "3.1.6-unstable-2024-07-08";
++  version = "4.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     repo = "mpi4py";
+     owner = "mpi4py";
+-    rev = "e9a59719bbce1b9c351e1e30ecd3be3b459e97cd";
+-    hash = "sha256-C/nidWGr8xsLV73u7HRtnXoQgYmoRJkD45DFrdXXTPI=";
++    rev = version;
++    hash = "sha256-pH4z+hyoFOSAUlXv9EKO54/SM5HyLxv7B+18xBidH2Q=";
+   };
+ 
+   build-system = [
+@@ -40,10 +38,7 @@ buildPythonPackage rec {
+     openssh
+     mpiCheckPhaseHook
+   ];
+-  # Most tests pass, (besides `test_spawn.py`), but when reaching ~80% tests
+-  # progress, an orted process hangs and the tests don't finish. This issue is
+-  # probably due to the sandbox.
+-  doCheck = false;
++  doCheck = true;
+   disabledTestPaths = [
+     # Almost all tests in this file fail (TODO: Report about this upstream..)
+     "test/test_spawn.py"

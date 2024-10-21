@@ -1,17 +1,30 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-09-30 -> 2024-10-18
-Date: Mon, 21 Oct 2024 03:17:05 +0000
-Message-ID: <350080.r2380817436@nixpkgs.nixlore.dev>
-In-Reply-To: <350080@nixpkgs.nixlore.dev>
-References: <350080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shfmt: 3.9.0 -> 3.10.0
+Date: Mon, 21 Oct 2024 03:19:12 +0000
+Message-ID: <350110.rc1808050863@nixpkgs.nixlore.dev>
+In-Reply-To: <350110.patch.4787d7347f49@nixpkgs.nixlore.dev>
+References: <350110@nixpkgs.nixlore.dev> <350110.patch.4787d7347f49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350080#pullrequestreview-2380817436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350110#discussion_r1808050863
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can enable the nvimRequireCheck in here now.
+> diff --git a/pkgs/tools/text/shfmt/default.nix b/pkgs/tools/text/shfmt/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+>    pname = "shfmt";
+> -  version = "3.9.0";
+> +  version = "3.10.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "mvdan";
+>      repo = "sh";
+>      rev = "v${version}";
 
-https://github.com/NixOS/nixpkgs/blob/d67e391f2d05a87cdea237220e560ae8756bf77e/pkgs/applications/editors/vim/plugins/avante-nvim/default.nix#L74-L75
+```suggestion
+    rev = "refs/tags/v${version}";
+```
+While we're manually updating.

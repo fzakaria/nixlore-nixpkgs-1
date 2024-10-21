@@ -1,41 +1,30 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] aliases: manual cleanup of gnuradio-with-packages that depended on gnuradio3_7 which was already a throw
-Date: Mon, 21 Oct 2024 17:33:59 +0000
-Message-ID: <350291.patch.9d1796f1506d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] aliases: manual cleanup of nixopsUnstable that depended on nixops_unstable which was already a throw
+Date: Mon, 21 Oct 2024 17:34:00 +0000
+Message-ID: <350291.patch.6d7b5fc78cf2@nixpkgs.nixlore.dev>
 In-Reply-To: <350291@nixpkgs.nixlore.dev>
 References: <350291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350291/commits/9d1796f1506dbb1d40de1a28c7530351cb332563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350291/commits/6d7b5fc78cf20ce4de18437502d96e561ad14522
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/aliases.nix | 12 ------------
- 1 file changed, 12 deletions(-)
+ pkgs/top-level/aliases.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c57dd6b6a557..e6f70c531b1c 100644
+index e6f70c531b1c..ebe0a7ff23c4 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -448,18 +448,6 @@ mapAliases {
-   gnome_mplayer = throw "'gnome_mplayer' has been removed due to lack of maintenance upstream. Consider using 'celluloid' instead"; # Added 2024-09-14
-   gnome-resources = resources; # added 2023-12-10
+@@ -801,7 +801,6 @@ mapAliases {
+   nixUnstable = throw "nixUnstable has been removed. For bleeding edge (Nix master, roughly weekly updated) use nixVersions.git, otherwise use nixVersions.latest."; # Converted to throw 2024-04-22
+   nix_2_3 = nixVersions.nix_2_3;
+   nixfmt = lib.warn "nixfmt was renamed to nixfmt-classic. The nixfmt attribute may be used for the new RFC 166-style formatter in the future, which is currently available as nixfmt-rfc-style" nixfmt-classic; # Added 2024-03-31
+-  nixopsUnstable = nixops_unstable; # Added 2022-03-03
  
--  gnuradio-with-packages = gnuradio3_7.override {
--    extraPackages = lib.attrVals [
--      "osmosdr"
--      "ais"
--      "gsm"
--      "nacl"
--      "rds"
--      "limesdr"
--    ]
--      gnuradio3_7Packages;
--  }; # Added 2020-10-16
--
-   gmock = throw "'gmock' has been renamed to/replaced by 'gtest'"; # Converted to throw 2024-10-17
+   # When the nixops_unstable alias is removed, nixops_unstable_minimal can be renamed to nixops_unstable.
  
-   gnome3 = throw "'gnome3' has been renamed to/replaced by 'gnome'"; # Converted to throw 2024-10-17

@@ -1,99 +1,49 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] factorio-space-age: init at 2.0.7
-Date: Mon, 21 Oct 2024 11:10:32 +0000
-Message-ID: <350214.patch.5579fe359c69@nixpkgs.nixlore.dev>
-In-Reply-To: <350214@nixpkgs.nixlore.dev>
-References: <350214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pycrdt: 0.10.3 -> 0.10.4
+Date: Mon, 21 Oct 2024 11:11:12 +0000
+Message-ID: <350215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350214/commits/5579fe359c6969b6587d68a66f2c42dab46d5f20
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350215
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/factorio/default.nix   |  4 +++-
- pkgs/games/factorio/update.py     |  1 +
- pkgs/games/factorio/versions.json | 18 ++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  4 ++++
- 4 files changed, 26 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
-index aff5d11b3021..4775ba5b1635 100644
---- a/pkgs/games/factorio/default.nix
-+++ b/pkgs/games/factorio/default.nix
-@@ -29,7 +29,8 @@
- 
- assert releaseType == "alpha"
-   || releaseType == "headless"
--  || releaseType == "demo";
-+  || releaseType == "demo"
-+  || releaseType == "expansion";
- 
- let
- 
-@@ -272,6 +273,7 @@ let
-         cp -a doc-html $out/share/factorio
-       '';
-     };
-+    expansion = alpha;
-   };
- 
- in
-diff --git a/pkgs/games/factorio/update.py b/pkgs/games/factorio/update.py
-index c234b36264e8..6da1d9dfee7d 100755
---- a/pkgs/games/factorio/update.py
-+++ b/pkgs/games/factorio/update.py
-@@ -55,6 +55,7 @@ SYSTEMS = [
- 
- RELEASE_TYPES = [
-     ReleaseType("alpha", needs_auth=True),
-+    ReleaseType("expansion", needs_auth=True),
-     ReleaseType("demo"),
-     ReleaseType("headless"),
- ]
-diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
-index 5d7f07777274..3c4139657b68 100644
---- a/pkgs/games/factorio/versions.json
-+++ b/pkgs/games/factorio/versions.json
-@@ -36,6 +36,24 @@
-         "version": "1.1.110"
-       }
-     },
-+    "expansion": {
-+      "experimental": {
-+        "name": "factorio_expansion_x64-2.0.7.tar.xz",
-+        "needsAuth": true,
-+        "sha256": "1zvk1skkm37kyikq4l1q285l8zhxc6lqvs1x2y2ccxwd4cdm6r96",
-+        "tarDirectory": "x64",
-+        "url": "https://factorio.com/get-download/2.0.7/expansion/linux64",
-+        "version": "2.0.7"
-+      },
-+      "stable": {
-+        "name": "factorio_expansion_x64-2.0.7.tar.xz",
-+        "needsAuth": true,
-+        "sha256": "1zvk1skkm37kyikq4l1q285l8zhxc6lqvs1x2y2ccxwd4cdm6r96",
-+        "tarDirectory": "x64",
-+        "url": "https://factorio.com/get-download/2.0.7/expansion/linux64",
-+        "version": "2.0.7"
-+      }
-+    },
-     "headless": {
-       "experimental": {
-         "name": "factorio_headless_x64-2.0.7.tar.xz",
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 400f04bdbb59..d8e7bce73d22 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34543,6 +34543,10 @@ with pkgs;
- 
-   factorio-demo = factorio.override { releaseType = "demo"; };
- 
-+  factorio-space-age = factorio.override { releaseType = "expansion"; };
-+
-+  factorio-space-age-experimental = factorio.override { releaseType = "expansion"; experimental = true; };
-+
-   factorio-mods = callPackage ../games/factorio/mods.nix { };
- 
-   factorio-utils = callPackage ../games/factorio/utils.nix { };
+Changelog: https://github.com/jupyter-server/pycrdt/releases/tag/0.10.4
+
+cc @Nixos/jupyter
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350215
+base-commit: ddf67bbac5b98199febe7ab1b01937f401c1450d

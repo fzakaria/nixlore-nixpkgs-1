@@ -1,126 +1,53 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] electron-source.electron_32: 32.1.2 -> 32.2.1
-Date: Mon, 21 Oct 2024 01:33:52 +0000
-Message-ID: <350122.patch.690065084780@nixpkgs.nixlore.dev>
-In-Reply-To: <350122@nixpkgs.nixlore.dev>
-References: <350122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] legcord: 1.0.1 -> 1.0.2
+Date: Mon, 21 Oct 2024 01:35:44 +0000
+Message-ID: <350123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350122/commits/6900650847809fe479d6f4518fb83b1072e92878
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350123
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/electron/info.json | 38 +++++++++++------------
- 1 file changed, 19 insertions(+), 19 deletions(-)
+https://github.com/Legcord/Legcord/releases/tag/v1.0.2
 
-diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 3999b50e9888..2cd3361e03b2 100644
---- a/pkgs/development/tools/electron/info.json
-+++ b/pkgs/development/tools/electron/info.json
-@@ -1858,7 +1858,7 @@
-         "version": "31.6.0"
-     },
-     "32": {
--        "chrome": "128.0.6613.162",
-+        "chrome": "128.0.6613.186",
-         "chromium": {
-             "deps": {
-                 "gn": {
-@@ -1868,15 +1868,15 @@
-                     "version": "2024-06-11"
-                 }
-             },
--            "version": "128.0.6613.162"
-+            "version": "128.0.6613.186"
-         },
-         "chromium_npm_hash": "sha256-OBUYgjfoEZly8JLTtprfU+hlKNFSnHLheaVWhrirGJk=",
-         "deps": {
-             "src": {
-                 "fetcher": "fetchFromGitiles",
--                "hash": "sha256-52pb9e5XYaiIpUlazoXbmEJ/3l4uPWt9sVmF0+cVBKQ=",
-+                "hash": "sha256-6Rtd3eu9z7yvzmMaSGjvTCXt29f9cAXFc1IVT0otQ2I=",
-                 "postFetch": "rm -r $out/third_party/blink/web_tests; rm -r $out/third_party/hunspell/tests; rm -r $out/content/test/data; rm -r $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
--                "rev": "128.0.6613.162",
-+                "rev": "128.0.6613.186",
-                 "url": "https://chromium.googlesource.com/chromium/src.git"
-             },
-             "src/chrome/test/data/perf/canvas_bench": {
-@@ -1905,10 +1905,10 @@
-             },
-             "src/electron": {
-                 "fetcher": "fetchFromGitHub",
--                "hash": "sha256-RkSdNjEmXO4xsCRzp5y5suG8svNT5LSI/eVbAUDbi5c=",
-+                "hash": "sha256-6Yt3fz2XqFoSh+V/tI9ygFdHf76p2vGOR7+6FgTnfWg=",
-                 "owner": "electron",
-                 "repo": "electron",
--                "rev": "v32.1.2"
-+                "rev": "v32.2.1"
-             },
-             "src/media/cdm/api": {
-                 "fetcher": "fetchFromGitiles",
-@@ -2080,14 +2080,14 @@
-             },
-             "src/third_party/dawn": {
-                 "fetcher": "fetchFromGitiles",
--                "hash": "sha256-6ljZh99QPH8/9JAV1tVm6BVAYsJWqkJjzlM2AG2m01g=",
--                "rev": "5f86f5a316f4e082b2419d8b954ebb79c2be590d",
-+                "hash": "sha256-UTtU0GIlkOtXA3vJy0MA99wLARHl7WMM7IBNmXxE6d4=",
-+                "rev": "a79093138c06b0ca942f99ddc39b225dafa4776d",
-                 "url": "https://dawn.googlesource.com/dawn.git"
-             },
-             "src/third_party/dawn/third_party/dxc": {
-                 "fetcher": "fetchFromGitiles",
--                "hash": "sha256-oIByfTUMy1EY3J0/m0iOqJbHd+DzpVAmZbaIdllcF04=",
--                "rev": "3ea0e7f6b5f464814d6b896eaf69cbd5ebe7fac4",
-+                "hash": "sha256-p4DZNVQ8C4YB52BfBKEFXCqenQk0ONkzkctM9vyz4aw=",
-+                "rev": "ee5422d3f33c0bfd8643ce7782eb3a216cf15dea",
-                 "url": "https://chromium.googlesource.com/external/github.com/microsoft/DirectXShaderCompiler"
-             },
-             "src/third_party/dawn/third_party/dxheaders": {
-@@ -2152,10 +2152,10 @@
-             },
-             "src/third_party/electron_node": {
-                 "fetcher": "fetchFromGitHub",
--                "hash": "sha256-fYx771gbZTsgEmHQf4mj3qSqmFHs8YVg4sVyUnfsmqI=",
-+                "hash": "sha256-gm0mJNq6RVWfSsy7vxz44zz0OKjoH50APKOkOnI+Is8=",
-                 "owner": "nodejs",
-                 "repo": "node",
--                "rev": "v20.17.0"
-+                "rev": "v20.18.0"
-             },
-             "src/third_party/emoji-segmenter/src": {
-                 "fetcher": "fetchFromGitiles",
-@@ -2569,8 +2569,8 @@
-             },
-             "src/third_party/skia": {
-                 "fetcher": "fetchFromGitiles",
--                "hash": "sha256-B5zb35NkwR3yT58344iAOM1Kywn8Yr/TuNBSJcrxwh4=",
--                "rev": "938144dd79c6e3664a3c0bbd019daedddf655ffa",
-+                "hash": "sha256-vclLETDkiiBinfvse++0CF9/1+qZeG5vcukTTmqPYiU=",
-+                "rev": "cd98397d0c2c3eb1d5a8d76aade3c87c2e0d28ac",
-                 "url": "https://skia.googlesource.com/skia.git"
-             },
-             "src/third_party/smhasher/src": {
-@@ -2788,14 +2788,14 @@
-             },
-             "src/v8": {
-                 "fetcher": "fetchFromGitiles",
--                "hash": "sha256-weN8PR9qaRcws9T5PhWyJntrJJ4sKoLwP3gTSLHU574=",
--                "rev": "485b9d9f88ef1c4787b183b8ccc6cdcfbc07ab1a",
-+                "hash": "sha256-VwRVnondH9YM8pYRQo0l0jM0Zb531kpQTo6ngvEPOBg=",
-+                "rev": "d213b3bbc0ecf17ccd2849fdef3bccb1946b01b3",
-                 "url": "https://chromium.googlesource.com/v8/v8.git"
-             }
-         },
--        "electron_yarn_hash": "0jb1rs1in1bp71syim7a7p0n669kbc6as90y3zi6nd0q340cwgqa",
-+        "electron_yarn_hash": "19iw16qs4h6b1bcmkkqxhhcgxnl2r6qf57w7dr76vbl0zhmhlyf9",
-         "modules": "128",
--        "node": "20.17.0",
--        "version": "32.1.2"
-+        "node": "20.18.0",
-+        "version": "32.2.1"
-     }
- }
+Result of `nixpkgs-review pr 350123` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- legcord
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350123
+base-commit: bf0e24f19d3c08f0e9ccd25ab7f9e93bfd5a336e

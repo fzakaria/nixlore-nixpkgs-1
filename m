@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aliases: cleanup old throw aliases
-Date: Mon, 21 Oct 2024 17:38:28 +0000
-Message-ID: <350289.rc1809232936@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2024 17:38:57 +0000
+Message-ID: <350289.rc1809233560@nixpkgs.nixlore.dev>
 In-Reply-To: <350289.rc1809228814@nixpkgs.nixlore.dev>
 References: <350289@nixpkgs.nixlore.dev> <350289.rc1809228814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350289#discussion_r1809232936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350289#discussion_r1809233560
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    gnuradio-with-packages = gnuradio3_7.override {
 
-Yeah, sorry, jumped the gun because I trusted our tooling and wasn’t sure how to exhaustively test `aliases.nix` eval locally (and forgot that `nixpkgs-vet` catches eval errors fast these days). My bad. It’s being fixed in https://github.com/NixOS/nixpkgs/pull/350291.
+We should probably figure out a way to stop aliases pointing to other aliases since it seems like a footgun.

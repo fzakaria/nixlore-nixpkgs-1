@@ -1,93 +1,55 @@
-From: "Shaw Vrana" <shaw@vranix.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphite-web: 1.1.10 -> 1.1.100-unstable-2024-10-21
-Date: Mon, 21 Oct 2024 16:18:12 +0000
-Message-ID: <350275.patch.e0a7ce68966e@nixpkgs.nixlore.dev>
-In-Reply-To: <350275@nixpkgs.nixlore.dev>
-References: <350275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.openai: 1.51.0 -> 1.52.1
+Date: Mon, 21 Oct 2024 16:21:56 +0000
+Message-ID: <350276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350275/commits/e0a7ce68966e74dc696f56b7d047fc159e88c519
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350276
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #349435
----
- .../python-modules/graphite-web/default.nix   | 35 ++++++-------------
- 1 file changed, 10 insertions(+), 25 deletions(-)
+Update to latest version. No changes that effect build.
 
-diff --git a/pkgs/development/python-modules/graphite-web/default.nix b/pkgs/development/python-modules/graphite-web/default.nix
-index cda30828836d..12b0b17eba52 100644
---- a/pkgs/development/python-modules/graphite-web/default.nix
-+++ b/pkgs/development/python-modules/graphite-web/default.nix
-@@ -6,7 +6,6 @@
-   django,
-   django-tagging,
-   fetchFromGitHub,
--  fetchpatch,
-   gunicorn,
-   mock,
-   pyparsing,
-@@ -22,32 +21,19 @@
- 
- buildPythonPackage rec {
-   pname = "graphite-web";
--  version = "1.1.10";
--  format = "setuptools";
-+  version = "1.1.10-unstable-2024-10-21";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "graphite-project";
-     repo = pname;
--    rev = version;
--    hash = "sha256-2HgCBKwLfxJLKMopoIdsEW5k/j3kNAiifWDnJ98a7Qo=";
-+    rev = "55adbb6fd80a3dcd089a2c4458c71af01f191c9b";
-+    hash = "sha256-f2EmYtaUCehyQ0HdxceT/DonwsrIJMCWToGcUcdsEyI=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "CVE-2022-4730.CVE-2022-4729.CVE-2022-4728.part-1.patch";
--      url = "https://github.com/graphite-project/graphite-web/commit/9c626006eea36a9fd785e8f811359aebc9774970.patch";
--      hash = "sha256-JMmdhLqsaRhUG2FsH+yPNl+cR7O2YLfKFliL2GU0aAk=";
--    })
--    (fetchpatch {
--      name = "CVE-2022-4730.CVE-2022-4729.CVE-2022-4728.part-2.patch";
--      url = "https://github.com/graphite-project/graphite-web/commit/2f178f490e10efc03cd1d27c72f64ecab224eb23.patch";
--      hash = "sha256-NL7K5uekf3NlLa58aFFRPJT9ktjqBeNlWC4Htd0fRQ0=";
--    })
--  ];
--
--  propagatedBuildInputs = [
-+  dependencies = [
-     cairocffi
-     django
-     django-tagging
-@@ -62,10 +48,9 @@ buildPythonPackage rec {
-   ];
- 
-   postPatch = ''
--    substituteInPlace setup.py \
--      --replace "Django>=1.8,<3.1" "Django" \
--      --replace "django-tagging==0.4.3" "django-tagging"
--  '';
-+     substituteInPlace setup.py \
-+       --replace-fail "Django>=3.2,<4" "Django"
-+   '';
- 
-   # Carbon-s default installation is /opt/graphite. This env variable ensures
-   # carbon is installed as a regular Python module.
-@@ -85,7 +70,7 @@ buildPythonPackage rec {
-     rm -r graphite
-     # redis not practical in test environment
-     substituteInPlace tests/test_tags.py \
--      --replace test_redis_tagdb _dont_test_redis_tagdb
-+      --replace-fail test_redis_tagdb _dont_test_redis_tagdb
- 
-     DJANGO_SETTINGS_MODULE=tests.settings ${python.interpreter} manage.py test
-     popd
+Diff: https://github.com/openai/openai-python/compare/refs/tags/v1.51.0...v1.52.1
+
+Changelogs:
+* [v1.52.1](https://github.com/openai/openai-python/releases/tag/v1.52.1)
+* [v1.52.0](https://github.com/openai/openai-python/releases/tag/v1.52.0)
+* [v1.51.2](https://github.com/openai/openai-python/releases/tag/v1.51.2)
+* [v1.51.1](https://github.com/openai/openai-python/releases/tag/v1.51.1)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350276
+base-commit: 1c9fee8711a88d5b09e2072caf331efaec6501d3

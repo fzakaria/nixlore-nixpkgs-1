@@ -1,34 +1,66 @@
 From: "Ben Millwood" <thebenmachine+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/nginx: cautionary note about HSTS includeSubdomains
-Date: Mon, 21 Oct 2024 18:30:16 +0000
-Message-ID: <350302.patch.843aa8a01ff9@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] treefmt
+Date: Mon, 21 Oct 2024 18:30:17 +0000
+Message-ID: <350302.patch.81e0733157aa@nixpkgs.nixlore.dev>
 In-Reply-To: <350302@nixpkgs.nixlore.dev>
 References: <350302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350302/commits/843aa8a01ff9c4da228c5594f255ef3fb4864d1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350302/commits/81e0733157aa444b80fdd8e9b170acbdb8655d36
 X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-servers/nginx/vhost-options.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../services/web-servers/nginx/default.nix    | 30 +++++++++----------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-index ab2a87796919..a5f6f7edc785 100644
---- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-@@ -282,6 +282,11 @@ with lib;
-           that e.g. if the virtual host is `https://www.example.com` it also
-           sets the HSTS policy for `https://sub.www.example.com`.
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 3ea06e9fbba6..1daa5f13af6b 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -209,15 +209,16 @@ let
+               # https://ssl-config.mozilla.org/#server=nginx&config=intermediate that
+               # isn't already handled by some other option.
+               ''
+-              ssl_ecdh_curve X25519:prime256v1:secp384r1;
+-              ssl_session_timeout 1d;
+-              ssl_session_cache shared:SSL:10m;
+-              # Breaks forward secrecy: https://github.com/mozilla/server-side-tls/issues/135
+-              ssl_session_tickets off;
+-              # We don't enable insecure ciphers by default, so this allows
+-              # clients to pick the most performant, per https://github.com/mozilla/server-side-tls/issues/260
+-              ssl_prefer_server_ciphers off;
+-            ''}
++                ssl_ecdh_curve X25519:prime256v1:secp384r1;
++                ssl_session_timeout 1d;
++                ssl_session_cache shared:SSL:10m;
++                # Breaks forward secrecy: https://github.com/mozilla/server-side-tls/issues/135
++                ssl_session_tickets off;
++                # We don't enable insecure ciphers by default, so this allows
++                # clients to pick the most performant, per https://github.com/mozilla/server-side-tls/issues/260
++                ssl_prefer_server_ciphers off;
++              ''
++            }
  
-+          This can be especially helpful if you have rarely-visited subdomains
-+          of a frequently-visited parent domain, but it can also be hazardous
-+          since it can enable HSTS for a subdomain which doesn't actually
-+          support HTTPS, which would make it fully inaccessible.
-+
-           ::: {.note}
-           "Sibling" domains like https://mail.example.com are not affected.
-           :::
+             ${optionalString cfg.recommendedBrotliSettings ''
+               brotli on;
+@@ -449,12 +450,11 @@ let
+               ''}
+             '';
+ 
+-        hstsValue =
+-          concatStringsSep "; " (
+-            [ "max-age=${toString vhost.strictTransportSecurity.seconds}" ]
+-            ++ optional vhost.strictTransportSecurity.includeSubdomains "includeSubdomains"
+-            ++ optional vhost.strictTransportSecurity.preload "preload"
+-          );
++        hstsValue = concatStringsSep "; " (
++          [ "max-age=${toString vhost.strictTransportSecurity.seconds}" ]
++          ++ optional vhost.strictTransportSecurity.includeSubdomains "includeSubdomains"
++          ++ optional vhost.strictTransportSecurity.preload "preload"
++        );
+       in
+       ''
+         ${optionalString vhost.forceSSL ''

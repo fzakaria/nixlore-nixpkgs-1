@@ -1,27 +1,19 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] norisk-client: init at 0.5.10
-Date: Mon, 21 Oct 2024 15:12:10 +0000
-Message-ID: <349304.rc1809017814@nixpkgs.nixlore.dev>
-In-Reply-To: <349304.rc1808699009@nixpkgs.nixlore.dev>
-References: <349304@nixpkgs.nixlore.dev> <349304.rc1808699009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] angular-language-server: init at 18.2.0
+Date: Mon, 21 Oct 2024 15:16:28 +0000
+Message-ID: <349521.c2426983421@nixpkgs.nixlore.dev>
+In-Reply-To: <349521@nixpkgs.nixlore.dev>
+References: <349521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349304#discussion_r1809017814
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349521#issuecomment-2426983421
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noriskclient-launcher/package.nix b/pkgs/by-name/no/noriskclient-launcher/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +  meta = {
-> +    description = "A minecraft client application made using svelte + tauri";
-> +    homepage = "https://norisk.gg";
-> +    changelog = "https://github.com/NoRiskClient/noriskclient-launcher";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [ genga898 ];
-> +    mainProgram = "noriskclient-launcher";
-> +    platforms = lib.platforms.all;
+@SuperSandro2000 @lelgenio @NotAShelf I gave up on packaging this from source and tried to document the encountered challenges  here https://github.com/NixOS/nixpkgs/pull/349521#issue-2597323661 for others who might start the same journey in the future.
 
-Done
+In the meantime, I opened another pull request which packages it as a binary so that it is still availabe in nixpkgs over here: https://github.com/NixOS/nixpkgs/pull/350257.
+
+What do you think?

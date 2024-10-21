@@ -1,17 +1,28 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: haskellPackages.postgrest on `aarch64-darwin`
-Date: Mon, 21 Oct 2024 08:27:49 +0000
-Message-ID: <347885.c2425970872@nixpkgs.nixlore.dev>
-In-Reply-To: <347885@nixpkgs.nixlore.dev>
-References: <347885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] microsoft-edge: Mirror google-chrome derivation
+Date: Mon, 21 Oct 2024 08:45:16 +0000
+Message-ID: <347836.rc1808351795@nixpkgs.nixlore.dev>
+In-Reply-To: <347836.rc1807076041@nixpkgs.nixlore.dev>
+References: <347836@nixpkgs.nixlore.dev> <347836.rc1807076041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347885#issuecomment-2425970872
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347836#discussion_r1808351795
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think when https://github.com/PostgREST/postgrest/commit/c045b261c4f7d2c2514e858120950be6b3ddfba8 lands in release this should be fixed?
+> diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
+> @@ -0,0 +1,289 @@
+> [...]
+> +  icu,
+> +  libopus,
+> +  libpng,
+> +  snappy,
+> +  speechd-minimal,
+> +  ## Gentoo
+> +  bzip2,
+> +  libcap,
 
-I checked that the above commit is not part of the latest release (`12.2.3`), but it is in the `devel` release tag. I am hoping it will land in the next release.
+I in principle agree with this.  In this case these comments come directly from https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/go/google-chrome/package.nix
+and the deps are the bit I'm keen to keep as insyncish as possible.

@@ -1,45 +1,154 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssh-import-id: refactor and move to pkgs/by-name
-Date: Mon, 21 Oct 2024 19:48:58 +0000
-Message-ID: <350322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sh-import-id: modernize
+Date: Mon, 21 Oct 2024 19:48:59 +0000
+Message-ID: <350322.patch.b471cb403776@nixpkgs.nixlore.dev>
+In-Reply-To: <350322@nixpkgs.nixlore.dev>
+References: <350322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350322/commits/b471cb403776844f5a07eef46b7b93f1b90c837a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ss/ssh-import-id/package.nix  | 63 ++++++++++++++++++++++
+ pkgs/tools/admin/ssh-import-id/default.nix | 44 ---------------
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 63 insertions(+), 46 deletions(-)
+ create mode 100644 pkgs/by-name/ss/ssh-import-id/package.nix
+ delete mode 100644 pkgs/tools/admin/ssh-import-id/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350322
-base-commit: 2768c7d042a37de65bb1b5b3268fc987e534c49d
+diff --git a/pkgs/by-name/ss/ssh-import-id/package.nix b/pkgs/by-name/ss/ssh-import-id/package.nix
+new file mode 100644
+index 000000000000..5f2c2531774d
+--- /dev/null
++++ b/pkgs/by-name/ss/ssh-import-id/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  extraHandlers ? [ ],
++  fetchgit,
++  installShellFiles,
++  makeWrapper,
++  python3Packages,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "ssh-import-id";
++  version = "5.11";
++  pyproject = true;
++
++  src = fetchgit {
++    url = "https://git.launchpad.net/ssh-import-id";
++    rev = "refs/tags/${version}";
++    hash = "sha256-tYbaJGH59qyvjp4kwo3ZFVs0EaE0Lsd2CQ6iraFkAdI=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "long_description_content_type='markdown'" "long_description_content_type='text/markdown'"
++  '';
++
++  build-system = with python3Packages; [ setuptools ];
++
++  nativeBuildInputs = [
++    makeWrapper
++    installShellFiles
++  ];
++
++  dependencies =
++    with python3Packages;
++    [
++      requests
++      distro
++    ]
++    ++ extraHandlers;
++
++  postInstall = ''
++    installManPage $src/usr/share/man/man1/ssh-import-id.1
++  '';
++
++  # Handlers require main bin, main bin requires handlers
++  makeWrapperArgs = [
++    "--prefix"
++    ":"
++    "$out/bin"
++  ];
++
++  meta = with lib; {
++    description = "Retrieves an SSH public key and installs it locally";
++    homepage = "https://launchpad.net/ssh-import-id";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [
++      mkg20001
++      viraptor
++    ];
++    mainProgram = "ssh-import-id";
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/tools/admin/ssh-import-id/default.nix b/pkgs/tools/admin/ssh-import-id/default.nix
+deleted file mode 100644
+index e4202033b99c..000000000000
+--- a/pkgs/tools/admin/ssh-import-id/default.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{ buildPythonPackage
+-, lib
+-, fetchgit
+-, requests
+-, distro
+-, makeWrapper
+-, installShellFiles
+-, extraHandlers ? []
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "ssh-import-id";
+-  version = "5.11";
+-
+-  src = fetchgit {
+-    url = "https://git.launchpad.net/ssh-import-id";
+-    rev = version;
+-    sha256 = "sha256-tYbaJGH59qyvjp4kwo3ZFVs0EaE0Lsd2CQ6iraFkAdI=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    requests
+-    distro
+-  ] ++ extraHandlers;
+-
+-  nativeBuildInputs = [
+-    makeWrapper
+-    installShellFiles
+-  ];
+-
+-  postInstall = ''
+-    installManPage $src/usr/share/man/man1/ssh-import-id.1
+-  '';
+-
+-  # handlers require main bin, main bin requires handlers
+-  makeWrapperArgs = [ "--prefix" ":" "$out/bin" ];
+-
+-  meta = with lib; {
+-    description = "Retrieves an SSH public key and installs it locally";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ mkg20001 viraptor ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 68d3c47aac5e..5c3586cf7f75 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3836,8 +3836,6 @@ with pkgs;
+ 
+   ssh-agents = callPackage ../tools/networking/ssh-agents { };
+ 
+-  ssh-import-id = python3Packages.callPackage ../tools/admin/ssh-import-id { };
+-
+   ssh-key-confirmer = callPackage ../tools/networking/ssh-key-confirmer { };
+ 
+   ssh-mitm = callPackage ../tools/security/ssh-mitm { };

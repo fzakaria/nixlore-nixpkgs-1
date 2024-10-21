@@ -1,23 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnatcoll-python3: upgrade from Python 3.9 to Python 3.12
-Date: Mon, 21 Oct 2024 14:00:28 +0000
-Message-ID: <350003.rc1808885985@nixpkgs.nixlore.dev>
-In-Reply-To: <350003.patch.6f1e7c6f158d@nixpkgs.nixlore.dev>
-References: <350003@nixpkgs.nixlore.dev> <350003.patch.6f1e7c6f158d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-nest-sdm: 5.0.1 -> 6.1.0
+Date: Mon, 21 Oct 2024 14:00:40 +0000
+Message-ID: <349916.r2382213962@nixpkgs.nixlore.dev>
+In-Reply-To: <349916@nixpkgs.nixlore.dev>
+References: <349916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350003#discussion_r1808885985
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349916#pullrequestreview-2382213962
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ada-modules/gnatcoll/bindings.nix b/pkgs/development/ada-modules/gnatcoll/bindings.nix
-> @@ -42,6 +43,24 @@ stdenv.mkDerivation rec {
->      sha256 = "00aakpmr67r72l1h3jpkaw83p1a2mjjvfk635yy5c1nss3ji1qjm";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
+Approved.
 
-`fetchpatch2` is the new and improved version (`fetchpatch` is there for compatibility).
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

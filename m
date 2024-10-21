@@ -1,19 +1,15 @@
-From: "mi-ael" <mi-ael@users.noreply.github.com>
+From: "jcowgar" <jcowgar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openvas-smb on Darwin
-Date: Mon, 21 Oct 2024 17:27:33 +0000
-Message-ID: <349285.c2427314782@nixpkgs.nixlore.dev>
-In-Reply-To: <349285@nixpkgs.nixlore.dev>
-References: <349285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] erlang: 25.3.2.13 -> 25.3.2.15, erlang_26: 26.2.5.1 -> 26.2.5.4, erlang_27: 27.0.1 -> 27.1.2
+Date: Mon, 21 Oct 2024 17:34:50 +0000
+Message-ID: <349428.c2427328725@nixpkgs.nixlore.dev>
+In-Reply-To: <349428@nixpkgs.nixlore.dev>
+References: <349428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349285#issuecomment-2427314782
-X-GitHub-Login: mi-ael
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349428#issuecomment-2427328725
+X-GitHub-Login: jcowgar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-i agree with your assessment that this seems to be a upstream issue. From reading the docs (https://greenbone.github.io/docs/latest/22.4/source-build/index.html#openvas-smb) it seems that openvas-smb currently does not even build on all officially supported systems.
-
-I don't have the necessary hardware to develop a patch for this package to build on darwin.
+Out of curiosity, now that this is merged, how long until it typically shows up in unstable?

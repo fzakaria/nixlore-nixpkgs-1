@@ -1,19 +1,36 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvmm: init at 0-unstable-2024-10-19
-Date: Mon, 21 Oct 2024 14:25:43 +0000
-Message-ID: <350104.r2382289106@nixpkgs.nixlore.dev>
-In-Reply-To: <350104@nixpkgs.nixlore.dev>
-References: <350104@nixpkgs.nixlore.dev>
+Subject: Update request: pstoedit 3.78 -> 4.01
+Date: Mon, 21 Oct 2024 14:28:33 +0000
+Message-ID: <350253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350104#pullrequestreview-2382289106
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350253
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: pstoedit
+- Latest released version: 4.01
 
-Commit message should use the right version (with the "0-" prefix), but that can be fixed with "Squash and Merge" by whoever merges this.
+- Current version on the unstable channel: 3.78
+- Current version on the stable/release channel: 3.78
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@MarcWeber
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350253

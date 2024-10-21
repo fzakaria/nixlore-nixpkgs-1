@@ -1,27 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bmillwood" <bmillwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-dns: 8.1.0 -> 8.2.0
-Date: Mon, 21 Oct 2024 20:47:45 +0000
-Message-ID: <350330.c2427688288@nixpkgs.nixlore.dev>
-In-Reply-To: <350330@nixpkgs.nixlore.dev>
-References: <350330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/nginx: add strictTransportSecurity options
+Date: Mon, 21 Oct 2024 20:48:23 +0000
+Message-ID: <350302.rc1809511339@nixpkgs.nixlore.dev>
+In-Reply-To: <350302.rc1809357691@nixpkgs.nixlore.dev>
+References: <350302@nixpkgs.nixlore.dev> <350302.rc1809357691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350330#issuecomment-2427688288
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350302#discussion_r1809511339
+X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 350330` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+> @@ -212,6 +212,86 @@ with lib;
+> [...]
+> +          existing site you may want to ramp up the value gradually, or set it to
+> +          0 to tell clients to drop their HSTS config for this domain.
+> +        '';
+> +      };
+> +
+> +      includeSubdomains = mkOption {
+> +        type = types.bool;
+> +        default = true;
 
-  2 packages failed to build:
+sure, done :)
 
-- azure-cli
-- azure-cli.dist
-
-  4 packages built:
-
-- python311Packages.azure-mgmt-dns
-- python311Packages.azure-mgmt-dns.dist
-- python312Packages.azure-mgmt-dns
-- python312Packages.azure-mgmt-dns.dist
+tbh my attitude was "enableACME is so easy these days" but yeah I guess non-public uses have the potential to be trickier

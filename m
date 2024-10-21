@@ -1,47 +1,78 @@
-From: "fccapria" <fccapria@users.noreply.github.com>
+From: "Francesco Carmelo Capria" <francesco@capria.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wired: init at 0.10.6
-Date: Mon, 21 Oct 2024 15:52:19 +0000
-Message-ID: <350270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wired: init at 0.10.6
+Date: Mon, 21 Oct 2024 15:52:20 +0000
+Message-ID: <350270.patch.776970bb7d71@nixpkgs.nixlore.dev>
+In-Reply-To: <350270@nixpkgs.nixlore.dev>
+References: <350270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350270/commits/776970bb7d71c1567ff90b8de81b8c3d271a10bf
 X-GitHub-Login: fccapria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #350144.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wi/wired/package.nix | 53 +++++++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/wi/wired/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350270
-base-commit: 4a51b569d72621edd3d021595e02b2426e0a3cfe
+diff --git a/pkgs/by-name/wi/wired/package.nix b/pkgs/by-name/wi/wired/package.nix
+new file mode 100644
+index 000000000000..c18c4462b16a
+--- /dev/null
++++ b/pkgs/by-name/wi/wired/package.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  pkg-config,
++  dbus,
++  pango,
++  cairo,
++  xorg,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "wired";
++  version = "0.10.6";
++
++  src = fetchFromGitHub {
++    owner = "Toqozz";
++    repo = "wired-notify";
++    rev = "refs/tags/${version}";
++    hash = "sha256-AWIV/+vVwDZECZ4lFMSFyuyUKJc/gb72PiBJv6lbhnc=";
++  };
++
++  cargoHash = "sha256-gIDMD1jT6Wj5FCgbPURF0aayFBOq2mrZE1GZWQ3iYAA=";
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [
++    dbus
++    pango
++    cairo
++    xorg.libXScrnSaver
++    xorg.libXcursor
++    xorg.libXrandr
++    xorg.libX11
++    xorg.libXi
++  ];
++
++  postInstall = ''
++    mkdir -p $out/usr/lib/systemd/system
++    substitute ./wired.service $out/usr/lib/systemd/system/wired.service --replace /usr/bin/wired $out/bin/wired
++    install -Dm444 -t $out/etc/wired wired.ron wired_multilayout.ron
++  '';
++
++  meta = {
++    description = "Lightweight notification daemon written in Rust";
++    homepage = "https://github.com/Toqozz/wired-notify";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fccapria ];
++    badPlatforms = lib.platforms.darwin;
++    mainProgram = "wired";
++  };
++}

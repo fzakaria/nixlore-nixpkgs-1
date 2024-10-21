@@ -1,15 +1,15 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.qtile: 0.28.1 -> 0.29.0
-Date: Mon, 21 Oct 2024 08:39:17 +0000
-Message-ID: <349818.closed.1729499957@nixpkgs.nixlore.dev>
-In-Reply-To: <349818@nixpkgs.nixlore.dev>
-References: <349818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp_202407: apply pkgconfig fix for darwin
+Date: Mon, 21 Oct 2024 09:04:47 +0000
+Message-ID: <350035.merged.1729501487@nixpkgs.nixlore.dev>
+In-Reply-To: <350035@nixpkgs.nixlore.dev>
+References: <350035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349818
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350035
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging-next as 5dcdb3ba24cbe6fd1bed0843d2257b75f05c0ef2.

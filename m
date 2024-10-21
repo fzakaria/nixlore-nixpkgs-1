@@ -1,26 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] n8n: 1.61.0 -> 1.64.0, drop maintainer freezeboy
-Date: Mon, 21 Oct 2024 16:47:35 +0000
-Message-ID: <350101.c2427204895@nixpkgs.nixlore.dev>
-In-Reply-To: <350101@nixpkgs.nixlore.dev>
-References: <350101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pan: 0.158 -> 0.161
+Date: Mon, 21 Oct 2024 16:48:28 +0000
+Message-ID: <350245.c2427214359@nixpkgs.nixlore.dev>
+In-Reply-To: <350245@nixpkgs.nixlore.dev>
+References: <350245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350101#issuecomment-2427204895
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350245#issuecomment-2427214359
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 350101`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- n8n
+Sorry, I saw you maintaining sabnzbd. There aren't a lot of Usenet users out there, and I'm not one of them, so I can't test it.

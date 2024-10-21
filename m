@@ -1,23 +1,19 @@
-From: "hexlic" <hexlic@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jaxlib: update cudaSupport hash
-Date: Mon, 21 Oct 2024 09:45:47 +0000
-Message-ID: <348883.c2426169707@nixpkgs.nixlore.dev>
-In-Reply-To: <348883@nixpkgs.nixlore.dev>
-References: <348883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 1.9.25 -> 1.9.26
+Date: Mon, 21 Oct 2024 10:07:14 +0000
+Message-ID: <348780.c2426222311@nixpkgs.nixlore.dev>
+In-Reply-To: <348780@nixpkgs.nixlore.dev>
+References: <348780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348883#issuecomment-2426169707
-X-GitHub-Login: hexlic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348780#issuecomment-2426222311
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the "cause of repruducibility" issue and this PR are targeting the same problem.
+@GaetanLepage is there a reason to have this as draft?
 
-I do not know the cause of this nor do I have the time to research this :(.
-All I know that is that it was reported in https://github.com/NixOS/nixpkgs/issues/347928 and https://github.com/NixOS/nixpkgs/issues/346686.
-I saw no action taken by the maintainer so I have decided to update the hash myself.
+I'm working on the 2.0.1 bump, I've got it to compile, but there's still some work left to get the tests to work. So it would probably be good to get this in in the meantime.
 
-I really need this for my system to work. That's why I have decided to just update the hash.
-
-Also, what should I target?
+Thanks for your help in keeping this package up to date!

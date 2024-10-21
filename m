@@ -1,27 +1,15 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "RincewindsHat" <RincewindsHat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inspector: init at 0.2.0
-Date: Mon, 21 Oct 2024 10:29:54 +0000
-Message-ID: <349656.rc1808508435@nixpkgs.nixlore.dev>
-In-Reply-To: <349656.rc1808407426@nixpkgs.nixlore.dev>
-References: <349656@nixpkgs.nixlore.dev> <349656.rc1808407426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nagiosPlugins.check_interfaces: init at 1.4.4
+Date: Mon, 21 Oct 2024 12:22:19 +0000
+Message-ID: <349568.c2426519879@nixpkgs.nixlore.dev>
+In-Reply-To: <349568@nixpkgs.nixlore.dev>
+References: <349568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349656#discussion_r1808508435
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349568#issuecomment-2426519879
+X-GitHub-Login: RincewindsHat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inspector/package.nix b/pkgs/by-name/in/inspector/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  meta = with lib; {
-> +    homepage = "https://github.com/Nokse22/inspector";
-> +    description = "A Gtk4 Libadwaita wrapper for various system info cli commands";
-> +    license = licenses.gpl3Plus;
-> +    platforms = platforms.linux;
-> +    mainProgram = "inspector";
-> +    maintainers = with maintainers; [ mksafavi ];
-> +  };
-
-I keep forgetting about this :)
+Beginning with version 1.4.3 `check_interfaces` has a `--version` flag to solely print the version.

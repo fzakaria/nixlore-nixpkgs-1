@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vivictpp: 1.0.0 -> 1.1.0
-Date: Sun, 20 Oct 2024 23:43:42 +0000
-Message-ID: <344523.merged.1729467822@nixpkgs.nixlore.dev>
-In-Reply-To: <344523@nixpkgs.nixlore.dev>
-References: <344523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xhtml1: adopt and fixup
+Date: Mon, 21 Oct 2024 07:28:21 +0000
+Message-ID: <344554.rc1808243901@nixpkgs.nixlore.dev>
+In-Reply-To: <344554.patch.d6f925d5e736@nixpkgs.nixlore.dev>
+References: <344554@nixpkgs.nixlore.dev> <344554.patch.d6f925d5e736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344523
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344554#discussion_r1808243901
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f266c5285b16a1d4d7e0ac81e2aafe85a9f15f8.
+> diff --git a/pkgs/by-name/xh/xhtml1/package.nix b/pkgs/by-name/xh/xhtml1/package.nix
+> @@ -1,33 +1,54 @@
+> [...]
+> +    # Generate XML catalog
+> +    ''
+> +      catalog=$out/xml/dtd/xhtml1/catalog.xml
+> +      xmlcatalog --noout --create $catalog
+>        grep PUBLIC DTD/*.soc | while read x; do
+> -          eval a=($x)
+> -          xmlcatalog --noout --add public "''${a[1]}" "''${a[2]}" $cat
+> +        eval a=($x)
+
+Nit: isn't shell indent 4 chars in nixpkgs?

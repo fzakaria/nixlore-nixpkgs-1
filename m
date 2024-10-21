@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] coyim: fix build on aarch64
-Date: Mon, 21 Oct 2024 03:16:47 +0000
-Message-ID: <350062.rc1808049653@nixpkgs.nixlore.dev>
-In-Reply-To: <350062.rc1808049048@nixpkgs.nixlore.dev>
-References: <350062@nixpkgs.nixlore.dev> <350062.rc1808049048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-09-30 -> 2024-10-18
+Date: Mon, 21 Oct 2024 03:17:05 +0000
+Message-ID: <350080.r2380817436@nixpkgs.nixlore.dev>
+In-Reply-To: <350080@nixpkgs.nixlore.dev>
+References: <350080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350062#discussion_r1808049653
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350080#pullrequestreview-2380817436
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/coyim/package.nix b/pkgs/by-name/co/coyim/package.nix
-> @@ -24,16 +25,30 @@ buildGoModule {
-> [...]
-> +    glib
-> +    cairo
-> +    gdk-pixbuf
-> +    gtk3
-> +    adwaita-icon-theme
-> +  ];
-> +
-> +  patchPhase = ''
+I think we can enable the nvimRequireCheck in here now.
 
-Overriding `patchPhase` will ignore `patches`. Also you should add `runHook prePatch` and `runHook postPatch`.
+https://github.com/NixOS/nixpkgs/blob/d67e391f2d05a87cdea237220e560ae8756bf77e/pkgs/applications/editors/vim/plugins/avante-nvim/default.nix#L74-L75

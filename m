@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-sexp: init at 2024-10-20
-Date: Mon, 21 Oct 2024 14:38:49 +0000
-Message-ID: <349983.closed.1729521529@nixpkgs.nixlore.dev>
-In-Reply-To: <349983@nixpkgs.nixlore.dev>
-References: <349983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-extras: 7.2.0 -> 7.3.0
+Date: Mon, 21 Oct 2024 14:41:08 +0000
+Message-ID: <350038.merged.1729521668@nixpkgs.nixlore.dev>
+In-Reply-To: <350038@nixpkgs.nixlore.dev>
+References: <350038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349983
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350038
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d9d2bfd583e2e5c4e10437c55ab159455b4f7ce1.

@@ -1,45 +1,40 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "Cyril Cohen" <cohen@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.vscoq-language-server: 2.1.7 -> 2.2.1
-Date: Mon, 21 Oct 2024 17:00:12 +0000
-Message-ID: <350287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.vscoq-language-server: 2.1.7 -> 2.2.1
+Date: Mon, 21 Oct 2024 17:00:13 +0000
+Message-ID: <350287.patch.f52a17ea1414@nixpkgs.nixlore.dev>
+In-Reply-To: <350287@nixpkgs.nixlore.dev>
+References: <350287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350287/commits/f52a17ea14146de31d711b47891296a34c59283b
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/coq-modules/vscoq-language-server/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350287
-base-commit: 04ffa382ab4e81cc142ef3d2137a15d2dd92cae8
+diff --git a/pkgs/development/coq-modules/vscoq-language-server/default.nix b/pkgs/development/coq-modules/vscoq-language-server/default.nix
+index 35bccb08c015..c71d96bef3c7 100644
+--- a/pkgs/development/coq-modules/vscoq-language-server/default.nix
++++ b/pkgs/development/coq-modules/vscoq-language-server/default.nix
+@@ -3,7 +3,7 @@
+ 
+ let ocamlPackages = coq.ocamlPackages;
+     defaultVersion = with lib.versions; lib.switch coq.coq-version [
+-      { case = range "8.18" "8.20"; out = "2.1.7"; }
++      { case = range "8.18" "8.20"; out = "2.2.1"; }
+       { case = range "8.18" "8.19"; out = "2.1.2"; }
+       { case = isEq "8.18"; out = "2.0.3+coq8.18"; }
+     ] null;
+@@ -17,6 +17,8 @@ let ocamlPackages = coq.ocamlPackages;
+       release."2.1.4".sha256 = "sha256-Vwve1sCg5OsGmhDLlOyGCwP6A8g618IzD79vLPw/JtQ=";
+       release."2.1.7".rev = "v2.1.7";
+       release."2.1.7".sha256 = "sha256-HsLv2ziPIUK6Q5/xz8ZvaGWggUCK1AKv47U5M7SCcKU=";
++      release."2.2.1".rev = "v2.2.1";
++      release."2.2.1".sha256 = "sha256-miIVAv/8jlP1pXnoK1MWz4O6nlmb309a8UjcCivbiB4=";
+       inherit location; });
+     fetched = fetch (if version != null then version else defaultVersion);
+ in

@@ -1,53 +1,40 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "Arjan Schrijver" <github@anymore.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.qtile: 0.28.1 -> 0.29.0, python3Packages.qtile-extras: 0.28.1 -> 0.29.0
-Date: Mon, 21 Oct 2024 07:57:59 +0000
-Message-ID: <350175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.qtile: 0.28.1 -> 0.29.0
+Date: Mon, 21 Oct 2024 07:58:00 +0000
+Message-ID: <350175.patch.04185d60a4dd@nixpkgs.nixlore.dev>
+In-Reply-To: <350175@nixpkgs.nixlore.dev>
+References: <350175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350175/commits/04185d60a4dd4746786b8dee3da87c287830132a
 X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/qtile/qtile/blob/master/CHANGELOG
-https://github.com/qtile/qtile/releases/tag/v0.29.0
-https://github.com/elParaguayo/qtile-extras/releases/tag/v0.29.0
-
-These packages need to be updated in tandem.
-
-This PR obsoletes https://github.com/NixOS/nixpkgs/pull/349818 and https://github.com/NixOS/nixpkgs/pull/349261
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/qtile/qtile/compare/refs/tags/v0.28.1...v0.29.0
 ---
+ pkgs/development/python-modules/qtile/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350175
-base-commit: 5fb052a8219767b4ca7770506b3b654eb85d8558
+diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
+index 6baaa6c47da2..dc437906d953 100644
+--- a/pkgs/development/python-modules/qtile/default.nix
++++ b/pkgs/development/python-modules/qtile/default.nix
+@@ -35,14 +35,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "qtile";
+-  version = "0.28.1";
++  version = "0.29.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "qtile";
+     repo = "qtile";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-r8cAht40r1/6rG1xrfx34YEPuPeyBCuSvX7MarLTTCc=";
++    hash = "sha256-EqrvBXigMjevPERTcz3EXSRaZP2xSEsOxjuiJ/5QOz0=";
+   };
+ 
+   patches = [

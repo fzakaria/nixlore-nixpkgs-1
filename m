@@ -1,15 +1,28 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka-comfy: 2.0.0 -> 2.1.0
-Date: Mon, 21 Oct 2024 15:16:49 +0000
-Message-ID: <350202.merged.1729523809@nixpkgs.nixlore.dev>
-In-Reply-To: <350202@nixpkgs.nixlore.dev>
-References: <350202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xournalpp: 1.2.3 -> 1.2.4
+Date: Mon, 21 Oct 2024 15:27:17 +0000
+Message-ID: <350094.c2427010995@nixpkgs.nixlore.dev>
+In-Reply-To: <350094@nixpkgs.nixlore.dev>
+References: <350094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350202
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350094#issuecomment-2427010995
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80da651aa104bb5a204ad9e974fba27d99cf502b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 350094`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- xournalpp
+
+https://github.com/NixOS/nixpkgs/issues/163107#issuecomment-2415360991

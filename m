@@ -1,31 +1,15 @@
-From: "Sk7Str1p3" <Sk7Str1p3@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: legacylauncher / TL legacy
-Date: Mon, 21 Oct 2024 19:57:36 +0000
-Message-ID: <350327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Fix indentation in strings
+Date: Mon, 21 Oct 2024 19:58:06 +0000
+Message-ID: <350296.c2427601045@nixpkgs.nixlore.dev>
+In-Reply-To: <350296@nixpkgs.nixlore.dev>
+References: <350296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350327
-X-GitHub-Login: Sk7Str1p3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350296#issuecomment-2427601045
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-minimal minecraft launcher
-**Metadata**
-
-* homepage URL: https://llaun.ch/ru
-* source URL: https://llaun.ch/source
-* license: ??? mit ???
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/350327
+I took out some big packages, but this still has 36000 rebuilds. I've taken out some obvious candidates but I'm a bit at a loss now, so I'd appreciate any hints as to what may be causing these rebuilds.

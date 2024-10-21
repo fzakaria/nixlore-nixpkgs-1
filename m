@@ -1,13 +1,13 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wayfreeze: 0-unstable-2024-05-23 -> 0-unstable-2024-09-20
-Date: Mon, 21 Oct 2024 18:53:23 +0000
-Message-ID: <343515.rc1809339256@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2024 20:22:05 +0000
+Message-ID: <343515.rc1809473351@nixpkgs.nixlore.dev>
 In-Reply-To: <343515.rc1808362283@nixpkgs.nixlore.dev>
 References: <343515@nixpkgs.nixlore.dev> <343515.rc1808362283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343515#discussion_r1809339256
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343515#discussion_r1809473351
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  passthru.updateScript = unstableGitUpdater { };
 
-grepping through nixpkgs, I can find several occurrences of `nix-update-script { extraArgs = [ "--version=branch" ]; };`, so I don't think you should specify a branch name
+If you don't define a branch, `nix-update` will default to `HEAD`. This basically forces nix-update to do unstable updates.

@@ -1,134 +1,49 @@
-From: "aleksana" <me@aleksana.moe>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lazpaint: 7.2.2-unstable-2024-01-20 -> 7.2.2-unstable-2024-01-23; switch to qt5
-Date: Mon, 21 Oct 2024 10:22:23 +0000
-Message-ID: <350204.patch.3d8ab12ae1e6@nixpkgs.nixlore.dev>
-In-Reply-To: <350204@nixpkgs.nixlore.dev>
-References: <350204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.survey: 5.4.0 -> 5.4.2
+Date: Mon, 21 Oct 2024 10:24:51 +0000
+Message-ID: <350205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350204/commits/3d8ab12ae1e6035c61ec86185fa205ae5399a607
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350205
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lazpaint/package.nix | 64 ++++++++++++++--------------
- 1 file changed, 31 insertions(+), 33 deletions(-)
+https://github.com/Exahilosys/survey/compare/v5.4.0...v5.4.2
 
-diff --git a/pkgs/by-name/la/lazpaint/package.nix b/pkgs/by-name/la/lazpaint/package.nix
-index ad65c005905b..6c9d1149a159 100644
---- a/pkgs/by-name/la/lazpaint/package.nix
-+++ b/pkgs/by-name/la/lazpaint/package.nix
-@@ -2,17 +2,13 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  lazarus,
-+  lazarus-qt,
-   fpc,
--  pango,
--  cairo,
--  glib,
--  atk,
--  gtk2,
--  libX11,
--  gdk-pixbuf,
-+  autoPatchelfHook,
-+  libsForQt5,
-+  libqt5pas,
-+  xorg,
-   python3,
--  makeWrapper,
- }:
- 
- let
-@@ -31,62 +27,64 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "lazpaint";
--  version = "7.2.2-unstable-2024-01-20";
-+  version = "7.2.2-unstable-2024-01-23";
- 
-   src = fetchFromGitHub {
-     owner = "bgrabitmap";
-     repo = "lazpaint";
--    rev = "fe54c2e2561c51218a5a2755842ce3fc2e0ebb35";
--    hash = "sha256-LaOTJiS+COJUlyJiN9H2kEKwv5lbJqOHsUXOnb+IQFA=";
-+    rev = "45a7a471d531d6adb5ee557ff917a99af76e92f1";
-+    hash = "sha256-KgCxSK72Ow29T58mlcYCJiS4D0Ov2/p37c1FSNgKZew=";
-   };
- 
-   nativeBuildInputs = [
--    lazarus
-+    lazarus-qt
-     fpc
--    makeWrapper
-+    libsForQt5.wrapQtAppsHook
-+    autoPatchelfHook
-   ];
- 
-   buildInputs = [
--    pango
--    cairo
--    glib
--    atk
--    gtk2
--    libX11
--    gdk-pixbuf
-+    libsForQt5.qtbase
-+    libqt5pas
-   ];
- 
--  NIX_LDFLAGS = "--as-needed -rpath ${lib.makeLibraryPath buildInputs}";
-+  runtimeDependencies = [
-+    xorg.libX11
-+  ];
- 
-   preConfigure = ''
--    patchShebangs configure
-+    patchShebangs --build configure
-   '';
- 
-   buildPhase = ''
-+    runHook preBuild
-+
-+    export HOME=$(mktemp -d)
-     cp -r --no-preserve=mode ${bgrabitmap} bgrabitmap
-     cp -r --no-preserve=mode ${bgracontrols} bgracontrols
- 
--    lazbuild --lazarusdir=${lazarus}/share/lazarus \
--      --build-mode=Release \
-+    lazbuild --lazarusdir=${lazarus-qt}/share/lazarus \
-+      --build-mode=ReleaseQt5 \
-       bgrabitmap/bgrabitmap/bgrabitmappack.lpk \
-       bgracontrols/bgracontrols.lpk \
-       lazpaintcontrols/lazpaintcontrols.lpk \
-       lazpaint/lazpaint.lpi
-+
-+    runHook postBuild
-   '';
- 
--  postBuild = ''
--    # Python is needed for scripts
--    wrapProgram $out/bin/lazpaint \
--      --prefix PATH : ${lib.makeBinPath [ python3 ]}
-+  # Python is needed for scripts
-+  preFixup = ''
-+    qtWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ python3 ]})
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Image editor like PaintBrush or Paint.Net";
-     homepage = "https://lazpaint.github.io";
-     downloadPage = "https://github.com/bgrabitmap/lazpaint/";
--    license = licenses.gpl3;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ aleksana ];
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ aleksana ];
-     mainProgram = "lazpaint";
-   };
- }
+Supersedes https://github.com/NixOS/nixpkgs/pull/350046
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350205
+base-commit: 2339cf95488ce3bff7d300291431df55016ffe10

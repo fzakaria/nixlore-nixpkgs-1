@@ -1,15 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openvas-smb on Darwin
-Date: Mon, 21 Oct 2024 19:08:29 +0000
-Message-ID: <349285.c2427506659@nixpkgs.nixlore.dev>
-In-Reply-To: <349285@nixpkgs.nixlore.dev>
-References: <349285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astro-language-server: 2.15.0 -> 2.15.3
+Date: Mon, 21 Oct 2024 19:24:05 +0000
+Message-ID: <349343.c2427537432@nixpkgs.nixlore.dev>
+In-Reply-To: <349343@nixpkgs.nixlore.dev>
+References: <349343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349285#issuecomment-2427506659
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349343#issuecomment-2427537432
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe the package should be marked as not supported for Darwin; then at least build automation won't try to build it over and over.
+> This needs to be rebased atop of #349093.
+
+Done

@@ -1,47 +1,65 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binutils: remove autoreconfHook on iOS
-Date: Mon, 21 Oct 2024 14:24:07 +0000
-Message-ID: <350251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binutils: remove autoreconfHook on iOS
+Date: Mon, 21 Oct 2024 14:24:08 +0000
+Message-ID: <350251.patch.99d0e4996d3a@nixpkgs.nixlore.dev>
+In-Reply-To: <350251@nixpkgs.nixlore.dev>
+References: <350251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350251/commits/99d0e4996d3a7a247df0546775a48506c84220b7
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was added in ebc224377853 ("binutils: Add iOS as a supported platform"), at the same time as a patch.  That patch was removed in 045c2d219ddb ("binutils-unwrapped: remove broken iOS patch"), and I'm not sure what other reason there would be for autoreconfHook to be required specifically for iOS, so I think we can remove it.  It's not possible to test since iOS cross has been broken for months, and keeping this around is making other refactors (like adding cross binutils packages) harder.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This was added in ebc224377853 ("binutils: Add iOS as a supported
+platform"), at the same time as a patch.  That patch was removed in
+045c2d219ddb ("binutils-unwrapped: remove broken iOS patch"), and I'm
+not sure what other reason there would be for autoreconfHook to be
+required specifically for iOS, so I think we can remove it.  It's not
+possible to test since iOS cross has been broken for months, and
+keeping this around is making other refactors (like adding cross
+binutils packages) harder.
 ---
+ pkgs/development/tools/misc/binutils/default.nix | 2 --
+ pkgs/top-level/all-packages.nix                  | 2 --
+ 2 files changed, 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350251
-base-commit: 2903620ee366c7a60f9aab9e5a57d19cbb4dce58
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 9e52960f8737..6ad81d11fc54 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -3,7 +3,6 @@ let
+ in
+ 
+ { stdenv
+-, autoreconfHook
+ , autoconf269, automake, libtool
+ , bison
+ , buildPackages
+@@ -116,7 +115,6 @@ stdenv.mkDerivation (finalAttrs: {
+     bison
+     perl
+   ]
+-  ++ lib.optionals targetPlatform.isiOS [ autoreconfHook ]
+   ++ lib.optionals buildPlatform.isDarwin [ autoconf269 automake gettext libtool ]
+   ++ lib.optionals targetPlatform.isVc4 [ flex ]
+   ;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb0c7edb8f34..60e843c0abd6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17022,13 +17022,11 @@ with pkgs;
+   bingrep = callPackage ../development/tools/analysis/bingrep { };
+ 
+   binutils-unwrapped = callPackage ../development/tools/misc/binutils {
+-    autoreconfHook = autoreconfHook269;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+     # FHS sys dirs presumably only have stuff for the build platform
+     noSysDirs = (stdenv.targetPlatform != stdenv.hostPlatform) || noSysDirs;
+   };
+   binutils-unwrapped-all-targets = callPackage ../development/tools/misc/binutils {
+-    autoreconfHook = if targetPlatform.isiOS then autoreconfHook269 else autoreconfHook;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+     # FHS sys dirs presumably only have stuff for the build platform
+     noSysDirs = (stdenv.targetPlatform != stdenv.hostPlatform) || noSysDirs;

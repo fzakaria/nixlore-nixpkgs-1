@@ -1,29 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ehamberg" <ehamberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] xrootd: 5.6.6 -> 5.7.1
-Date: Mon, 21 Oct 2024 08:49:39 +0000
-Message-ID: <345954.c2426022892@nixpkgs.nixlore.dev>
-In-Reply-To: <345954@nixpkgs.nixlore.dev>
-References: <345954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang-ls: 0.52.0 -> 1.1.0
+Date: Mon, 21 Oct 2024 09:29:15 +0000
+Message-ID: <345876.rc1808418439@nixpkgs.nixlore.dev>
+In-Reply-To: <345876.rc1805240144@nixpkgs.nixlore.dev>
+References: <345876@nixpkgs.nixlore.dev> <345876.rc1805240144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345954#issuecomment-2426022892
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345876#discussion_r1808418439
+X-GitHub-Login: ehamberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How about not injecting `isa-l` to `buildInputs` on `aarch64-darwin`?
+> diff --git a/pkgs/development/beam-modules/erlang-ls/default.nix b/pkgs/development/beam-modules/erlang-ls/default.nix
+> @@ -16,6 +16,12 @@ let
+>            substituteInPlace rebar.config --replace ", warnings_as_errors" ""
+>            '';
+>        });
+> +      json_polyfill = super.json_polyfill.overrideAttrs (_: {
+> +        # don't attempt to remove beam file during build, as it won't exist for erlang >= 27
 
-Unfortunately, no.
-```
-CMake Error at /nix/store/a7v65i1rs0jbdjq578pk9h689fif32sd-cmake-3.29.6/share/cmake-3.29/Modules/FindPackageHandleStandardArgs.cmake:230 (message):
-  Could NOT find isal (missing: ISAL_LIBRARY ISAL_INCLUDE_DIR)
-Call Stack (most recent call first):
-  /nix/store/a7v65i1rs0jbdjq578pk9h689fif32sd-cmake-3.29.6/share/cmake-3.29/Modules/FindPackageHandleStandardArgs.cmake:600 (_FPHSA_FAILURE_MESSAGE)
-  cmake/Findisal.cmake:46 (find_package_handle_standard_args)
-  cmake/XRootDFindLibs.cmake:132 (find_package)
-  CMakeLists.txt:28 (include)
+@chiroptical I investigated and found out that the `beam` files aren't placed in `$REBAR_DEPS_DIR/json_polyfill/ebin` during `nix build`, but in `ebin/`, so I adjusted the path so the `rm` succeeds instead of removing the `rm` call.
 
-
--- Configuring incomplete, errors occurred!
-```
+Updated the comment and `substituteInPlace`.

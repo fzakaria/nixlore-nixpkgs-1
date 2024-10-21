@@ -1,15 +1,17 @@
-From: "mcdviii" <mcdviii@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: uvtools
-Date: Fri, 04 Oct 2024 02:15:18 +0000
-Message-ID: <295517.c2392657561@nixpkgs.nixlore.dev>
-In-Reply-To: <295517@nixpkgs.nixlore.dev>
-References: <295517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basalt-monado: init at 0-unstable-2024-06-21
+Date: Mon, 21 Oct 2024 20:52:06 +0000
+Message-ID: <295107.r2383286449@nixpkgs.nixlore.dev>
+In-Reply-To: <295107@nixpkgs.nixlore.dev>
+References: <295107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295517#issuecomment-2392657561
-X-GitHub-Login: mcdviii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295107#pullrequestreview-2383286449
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to reinforce this requst.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

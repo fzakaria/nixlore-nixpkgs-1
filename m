@@ -1,59 +1,62 @@
 From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] perlPackages.NetRemctl: init at 3.18
-Date: Mon, 21 Oct 2024 10:31:21 +0000
-Message-ID: <350206.patch.b34590bec59d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.remctl: init at 3.18
+Date: Mon, 21 Oct 2024 10:31:22 +0000
+Message-ID: <350206.patch.100bad6ad374@nixpkgs.nixlore.dev>
 In-Reply-To: <350206@nixpkgs.nixlore.dev>
 References: <350206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350206/commits/b34590bec59d39e3bb4421dfbdca7addde290988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350206/commits/100bad6ad37495d85c69b2b1e8cba48a8a16d16e
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../perl-modules/NetRemctl/default.nix        | 20 +++++++++++++++++++
- pkgs/top-level/perl-packages.nix              |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/perl-modules/NetRemctl/default.nix
+ .../python-modules/remctl/default.nix         | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/remctl/default.nix
 
-diff --git a/pkgs/development/perl-modules/NetRemctl/default.nix b/pkgs/development/perl-modules/NetRemctl/default.nix
+diff --git a/pkgs/development/python-modules/remctl/default.nix b/pkgs/development/python-modules/remctl/default.nix
 new file mode 100644
-index 000000000000..78ee5dfdffcb
+index 000000000000..3e672e9e56d2
 --- /dev/null
-+++ b/pkgs/development/perl-modules/NetRemctl/default.nix
-@@ -0,0 +1,20 @@
++++ b/pkgs/development/python-modules/remctl/default.nix
+@@ -0,0 +1,21 @@
 +{
-+  buildPerlModule,
-+  remctl,
-+  TestPod,
++  lib,
++  buildPythonPackage,
++  pythonOlder,
++  remctl-c, # remctl from pkgs, not from pythonPackages
++  typing,
 +}:
 +
-+buildPerlModule {
-+  pname = "NetRemctl";
++buildPythonPackage {
++  inherit (remctl-c)
++    meta
++    pname
++    src
++    version
++    ;
++  setSourceRoot = "sourceRoot=$(echo */python)";
 +
-+  inherit (remctl) meta src version;
++  buildInputs = [ remctl-c ];
 +
-+  postPatch = ''
-+    cp -R tests/tap/perl/Test perl/t/lib
-+    cd perl
-+  '';
-+
-+  buildInputs = [ remctl ];
-+
-+  checkInputs = [ TestPod ];
++  propagatedBuildInputs = lib.optionals (pythonOlder "3.5") [ typing ];
 +}
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f1d40ccc835b..8235d8fca93c 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -19100,6 +19100,8 @@ with self; {
-     };
-   };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e947b31d60cd..7df6e6e7a9eb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13552,6 +13552,10 @@ self: super: with self; {
  
-+  NetRemctl = callPackage ../development/perl-modules/NetRemctl { };
+   remarshal = callPackage ../development/python-modules/remarshal { };
+ 
++  remctl = callPackage ../development/python-modules/remctl {
++    remctl-c = pkgs.remctl;
++  };
 +
-   NetServer = buildPerlPackage {
-     pname = "Net-Server";
-     version = "2.014";
+   remi = callPackage ../development/python-modules/remi { };
+ 
+   remote-pdb = callPackage ../development/python-modules/remote-pdb { };

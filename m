@@ -1,19 +1,17 @@
-From: "chiroptical" <chiroptical@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang-ls: 0.52.0 -> 1.1.0
-Date: Mon, 21 Oct 2024 10:34:32 +0000
-Message-ID: <345876.r2381613032@nixpkgs.nixlore.dev>
-In-Reply-To: <345876@nixpkgs.nixlore.dev>
-References: <345876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snowflake-cli: init at 3.1.0
+Date: Mon, 21 Oct 2024 15:37:48 +0000
+Message-ID: <345810.c2427038772@nixpkgs.nixlore.dev>
+In-Reply-To: <345810@nixpkgs.nixlore.dev>
+References: <345810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345876#pullrequestreview-2381613032
-X-GitHub-Login: chiroptical
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345810#issuecomment-2427038772
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks for leaving the extra context.
-
-Reviewed-by: chiroptical <chiroptical@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4723

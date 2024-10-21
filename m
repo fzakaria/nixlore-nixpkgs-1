@@ -1,36 +1,32 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] splice.nix: remove toplevel {build,host,target}Platform in `__splicedPackages`
+Subject: Bump binwalk to v3
 Date: Mon, 21 Oct 2024 18:17:03 +0000
-Message-ID: <350299.patch.b14916e83cac@nixpkgs.nixlore.dev>
-In-Reply-To: <350299@nixpkgs.nixlore.dev>
-References: <350299@nixpkgs.nixlore.dev>
+Message-ID: <350300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350299/commits/b14916e83cac08606200930c3d2479a680d177fe
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350300
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These should have been removed in ecab3ede but were not discovered.
+**Project description**
 
-Since these were only in `__splicedPackages` they were only available in
-`callPackage`, now that they are removed the entries in aliases.nix will take over.
+The firmware analysis tool has been rewritten in rust, according to https://github.com/ReFirmLabs/binwalk/issues/691 the first release will be created in the next days.
 
-https://www.github.com/NixOS/nixpkgs/blob/e056730f13ab6ed6d8325d4343752f7f9b9bf60b/pkgs/top-level/aliases.nix#L1817
+**Metadata**
+
+* homepage URL: https://github.com/ReFirmLabs/binwalk
+* source URL: https://github.com/ReFirmLabs/binwalk
+* license: mit
+* platforms: unix, linux, darwin, ...
+
 ---
- pkgs/top-level/splice.nix | 1 -
- 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
-index c477d797795a..66e624985dc4 100644
---- a/pkgs/top-level/splice.nix
-+++ b/pkgs/top-level/splice.nix
-@@ -119,7 +119,6 @@ let
-       pkgsTargetTarget
-       buildPackages pkgs targetPackages
-       ;
--    inherit (pkgs.stdenv) buildPlatform targetPlatform hostPlatform;
-   };
- 
-   splicedPackagesWithXorg = splicedPackages // builtins.removeAttrs splicedPackages.xorg [
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350300

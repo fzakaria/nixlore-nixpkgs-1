@@ -1,15 +1,24 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lowdown: 1.1.0 -> 1.1.2
-Date: Mon, 21 Oct 2024 21:14:31 +0000
-Message-ID: <344532.merged.1729545271@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2024 21:14:59 +0000
+Message-ID: <344532.c2427732551@nixpkgs.nixlore.dev>
 In-Reply-To: <344532@nixpkgs.nixlore.dev>
 References: <344532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344532
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344532#issuecomment-2427732551
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ff8c07994eb5a7156c3f48c5e090d41f40a4530.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-344532-to-release-24.05 origin/release-24.05
+cd .worktree/backport-344532-to-release-24.05
+git switch --create backport-344532-to-release-24.05
+git cherry-pick -x 750afb7250756e56deddc15fff3754ba3642f3a8
+```

@@ -1,13 +1,13 @@
-From: "mrene" <mrene@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] openthread-border-router: init at unstable-2024-10-18
-Date: Sun, 20 Oct 2024 21:57:32 +0000
-Message-ID: <332296.rc1807951709@nixpkgs.nixlore.dev>
-In-Reply-To: <332296.rc1807886710@nixpkgs.nixlore.dev>
-References: <332296@nixpkgs.nixlore.dev> <332296.rc1807886710@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2024 00:31:11 +0000
+Message-ID: <332296.rc1807982871@nixpkgs.nixlore.dev>
+In-Reply-To: <332296.patch.54885418ae59@nixpkgs.nixlore.dev>
+References: <332296@nixpkgs.nixlore.dev> <332296.patch.54885418ae59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#discussion_r1807951709
-X-GitHub-Login: mrene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#discussion_r1807982871
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/op/openthread-border-router/package.nix b/pkgs/by-name/op/openthread-border-router/package.nix
 > @@ -0,0 +1,129 @@
 > [...]
-> +  meta = with lib; {
-> +    description = "A Thread border router for POSIX-based platforms";
-> +    homepage = "https://github.com/openthread/ot-br-posix";
-> +    license = licenses.bsd3;
-> +    maintainers = with maintainers; [ mrene ];
-> +    mainProgram = "ot-ctl";
-> +    platforms = platforms.linux;
-> +  };
+> +  libnetfilter_queue,
+> +  libnfnetlink,
+> +  nodejs,
+> +  buildNpmPackage,
+> +}:
+> +let
+> +  pname = "ot-br-posix";
+> +  version = "unstable-2024-10-18";
 
-I couldn't get it to compile on darwin (some bad linker flag error but I didn't investigate further). I have no idea about BSDs, all the examples in the repository are linux-based distributions.
+```suggestion
+  version = "0-unstable-2024-10-18";
+```

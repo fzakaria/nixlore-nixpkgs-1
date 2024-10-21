@@ -1,36 +1,45 @@
-From: "Honnip" <me@honnip.page>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnomeExtensions.todotxt: fix importing clutter
-Date: Mon, 21 Oct 2024 06:08:35 +0000
-Message-ID: <350152.patch.baa64fd7e3ae@nixpkgs.nixlore.dev>
-In-Reply-To: <350152@nixpkgs.nixlore.dev>
-References: <350152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ccid: properly build with new meson build files
+Date: Mon, 21 Oct 2024 06:17:01 +0000
+Message-ID: <350153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350152/commits/baa64fd7e3ae5e04e4a05cd1d1476201578c7e84
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350153
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/extensions/extensionOverrides.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Fixes #350129
+Fixes #349249 (probably)
 
-diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-index 5da26969bf3e..10040ca9d216 100644
---- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-+++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-@@ -168,4 +168,13 @@ super: lib.trivial.pipe super [
-         --replace "GLib.build_filenamev([GLib.DIR_SEPARATOR_S, 'usr', 'share', 'touchegg', 'touchegg.conf'])" "'${touchegg}/share/touchegg/touchegg.conf'"
-     '';
-   }))
-+
-+  (patchExtension "todo.txt@bart.libert.gmail.com" (old: {
-+    postPatch = ''
-+      for js in libs/*.js; do
-+        substituteInPlace $js \
-+          --replace-quiet "import Clutter from 'gi://Clutter'" "imports.gi.GIRepository.Repository.prepend_search_path('${mutter.passthru.libdir}'); const Clutter = (await import('gi://Clutter')).default"
-+      done
-+    '';
-+  }))
- ]
+Now builds all required files:
+```
+/nix/store/pqrl1al573qcpaspfbkbdrxlpgpd5qpk-ccid-1.6.1
+├── etc
+│   └── reader.conf.d
+│       └── libccidtwin
+├── lib
+│   └── udev
+│       └── rules.d
+│           └── 92_pcscd_ccid.rules
+└── pcsc
+    └── drivers
+        ├── ifd-ccid.bundle
+        │   └── Contents
+        │       ├── Info.plist
+        │       └── Linux
+        │           └── libccid.so
+        └── serial
+            └── libccidtwin.so
+```
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350153
+base-commit: 2339cf95488ce3bff7d300291431df55016ffe10

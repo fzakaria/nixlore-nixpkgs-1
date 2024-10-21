@@ -1,73 +1,62 @@
-From: "Francesco Carmelo Capria" <francesco@capria.eu>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wired-notify: init at 0.10.6
-Date: Mon, 21 Oct 2024 15:28:28 +0000
-Message-ID: <350265.patch.2c405e82ad0e@nixpkgs.nixlore.dev>
-In-Reply-To: <350265@nixpkgs.nixlore.dev>
-References: <350265@nixpkgs.nixlore.dev>
+Subject: ladybird: Browser doesn't work
+Date: Mon, 21 Oct 2024 15:28:34 +0000
+Message-ID: <350266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350265/commits/2c405e82ad0e2a74464ebd143edf085b3f5cfaab
-X-GitHub-Login: fccapria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350266
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wired-notify/package.nix | 48 ++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/wi/wired-notify/package.nix
+### Describe the bug
 
-diff --git a/pkgs/by-name/wi/wired-notify/package.nix b/pkgs/by-name/wi/wired-notify/package.nix
-new file mode 100644
-index 000000000000..2738429e0d5c
---- /dev/null
-+++ b/pkgs/by-name/wi/wired-notify/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  pkg-config,
-+  dbus,
-+  pango,
-+  cairo,
-+  xorg,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "wired-notify";
-+  version = "0.10.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "Toqozz";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-AWIV/+vVwDZECZ4lFMSFyuyUKJc/gb72PiBJv6lbhnc=";
-+  };
-+
-+  cargoHash = "sha256-zTTXVjXRQ6zgm1+nLkRitm2WlvJZDDd9WF1dAAGseYo=";
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [
-+    dbus
-+    pango
-+    cairo
-+    xorg.libXScrnSaver
-+    xorg.libXcursor
-+    xorg.libXrandr
-+    xorg.libX11
-+    xorg.libXi
-+  ];
-+
-+  meta = with lib; {
-+    description = "Lightweight notification daemon written in Rust";
-+    homepage = "https://github.com/Toqozz/wired-notify";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fccapria ];
-+    platforms = platforms.all;
-+    badPlatforms = platforms.darwin;
-+    mainProgram = "wired";
-+  };
-+}
+When I try to load a webpage, it doesn't appear a webpage loading attempt is even made.
+
+[ladybird.log](https://github.com/user-attachments/files/17463262/ladybird.log)
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+1. `nix run nixpkgs#ladybird
+2. Try to load any webpage (e.g. `https://example.com`)
+3. It doesn't load
+
+### Expected behavior
+
+I expected to see https://example.com
+
+### Screenshots
+
+N.A.
+
+### Additional context
+
+N.A.
+
+### Notify maintainers
+
+@fgaz
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+~ took 40s
+❯ nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.3, NixOS, 24.11 (Vicuna), 24.11.19700101.dirty`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.8`
+ - nixpkgs: `/nix/store/y5k9hx0ch578qsizi9p4d310f6b4vhfc-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350266

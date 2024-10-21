@@ -1,48 +1,103 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-commander: init at 1.18.1-unstable-2024-10-18
-Date: Mon, 21 Oct 2024 12:43:15 +0000
-Message-ID: <350231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-commander: init at 1.18.1-unstable-2024-10-18
+Date: Mon, 21 Oct 2024 12:43:16 +0000
+Message-ID: <350231.patch.f32ef08b48bf@nixpkgs.nixlore.dev>
+In-Reply-To: <350231@nixpkgs.nixlore.dev>
+References: <350231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350231/commits/f32ef08b48bf3faf504c57d1588139cf9fbf7ded
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-![image](https://github.com/user-attachments/assets/5f849c5e-488e-4081-a325-da8cd6e27151)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gn/gnome-commander/package.nix | 78 +++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 pkgs/by-name/gn/gnome-commander/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350231
-base-commit: 100330689f72eaebdc8f9596f380e4fa6224e298
+diff --git a/pkgs/by-name/gn/gnome-commander/package.nix b/pkgs/by-name/gn/gnome-commander/package.nix
+new file mode 100644
+index 000000000000..4de7e5f1e051
+--- /dev/null
++++ b/pkgs/by-name/gn/gnome-commander/package.nix
+@@ -0,0 +1,78 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  meson,
++  ninja,
++  pkg-config,
++  flex,
++  itstool,
++  rustPlatform,
++  rustc,
++  cargo,
++  wrapGAppsHook4,
++  desktop-file-utils,
++  exiv2,
++  libgsf,
++  taglib,
++  poppler,
++  samba,
++  gtest,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gnome-commander";
++  version = "1.18.1-unstable-2024-10-18";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "GNOME";
++    repo = "gnome-commander";
++    rev = "28dadb1ef9342bb1a5f9a65b1a5bf3bd80e3d30a";
++    hash = "sha256-DxsZJht+PD3vY5vc1vzpRD8FHBPKcjK4qfke5nhvHS0=";
++  };
++
++  # hard-coded schema paths
++  postPatch = ''
++    substituteInPlace src/gnome-cmd-data.cc plugins/fileroller/file-roller-plugin.cc \
++      --replace-fail \
++        '/share/glib-2.0/schemas' \
++        '/share/gsettings-schemas/${finalAttrs.finalPackage.name}/glib-2.0/schemas'
++  '';
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-Nx/e2H9NxCTj62xVDlKTpPdjlxAx2YAcQJh1kHByrd4=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    flex
++    itstool
++    rustPlatform.cargoSetupHook
++    rustc
++    cargo
++    wrapGAppsHook4
++    desktop-file-utils
++  ];
++
++  buildInputs = [
++    exiv2
++    libgsf
++    taglib
++    poppler
++    samba
++    gtest
++  ];
++
++  meta = {
++    description = "Fast and powerful twin-panel file manager for the Linux desktop";
++    homepage = "https://gcmd.github.io";
++    license = lib.licenses.gpl2Plus;
++    mainProgram = "gnome-commander";
++    maintainers = with lib.maintainers; [ aleksana ];
++    platforms = lib.platforms.linux;
++  };
++})

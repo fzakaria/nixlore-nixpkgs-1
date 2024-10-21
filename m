@@ -1,26 +1,52 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "michelealbrigo" <michelealbrigo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-commander: init at 1.18.1-unstable-2024-10-18
-Date: Mon, 21 Oct 2024 17:23:48 +0000
-Message-ID: <350231.c2427307991@nixpkgs.nixlore.dev>
-In-Reply-To: <350231@nixpkgs.nixlore.dev>
-References: <350231@nixpkgs.nixlore.dev>
+Subject: Re: ProtonMail Bridge 3.14 fails to start on Nixos unstable with Qt 6.8
+Date: Mon, 21 Oct 2024 17:41:44 +0000
+Message-ID: <350165.c2427341365@nixpkgs.nixlore.dev>
+In-Reply-To: <350165@nixpkgs.nixlore.dev>
+References: <350165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350231#issuecomment-2427307991
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350165#issuecomment-2427341365
+X-GitHub-Login: michelealbrigo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+CLI-based workaround completed while https://github.com/NixOS/nixpkgs/pull/350283 gets merged:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+1. Ensure you have gnome-keyring working, and install the CLI tools to access it, along with the CLI version of bridge:
+```
+home-manager.users.youruser = { lib, ... }: {
+  services.gnome-keyring.enable = true;
+};
+services.gnome.gnome-keyring.enable = true;
+environment.system-packages = with pkgs; {
+  libsecret
+  protonmail-bridge
+};
+```
+2. Start the interactive session with `protonmail-bridge --cli`, login and let it sync. Grab the mail client passwords (IMAP/SMTP) for your account, then exit the interactive session.
+Before starting the non-interactive session, use this command:
 
-Command: `nixpkgs-review pr 350231`
+`secret-tool store --label='protonmail/bridge-v3/users/bridge-vault-key' label 'Proton Mail Bridge Credentials' server 'protonmail/bridge-v3/users/bridge-vault-key' username 'bridge-vault-key'`
 
----
-### `x86_64-linux`
+...and provide as password the same value you get in the entry you can already find in Seahorse (Gnome Keyring tool). You'll end up with two different entries with the same vault key.
 
-  :white_check_mark: 1 package built:
+Now you can run the non-interactive session without having your account wiped because it can't find a vault key.
 
-- gnome-commander
+3. In case you want to run it as a service, on user login:
+```
+systemd.user.services = {
+  protonmail-bridge = {
+    after = [ "network.target" ];
+    description = "ProtonMail Bridge";
+    enable = true;
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = ''${pkgs.protonmail-bridge}/bin/protonmail-bridge --noninteractive'';
+    };
+    unitConfig.ConditionUser = "youruser";
+      wantedBy = [ "default.target" ];
+    };
+};
+```

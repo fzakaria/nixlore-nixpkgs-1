@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] xrootd: 5.6.6 -> 5.7.1
-Date: Mon, 21 Oct 2024 03:32:43 +0000
-Message-ID: <345954.c2425495833@nixpkgs.nixlore.dev>
-In-Reply-To: <345954@nixpkgs.nixlore.dev>
-References: <345954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] icu76: init at 76.1rc
+Date: Mon, 21 Oct 2024 05:05:48 +0000
+Message-ID: <345784.c2425596767@nixpkgs.nixlore.dev>
+In-Reply-To: <345784@nixpkgs.nixlore.dev>
+References: <345784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345954#issuecomment-2425495833
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345784#issuecomment-2425596767
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage, Do you know what happened to all the marked-broken packages on aarch64-darwin? If this change caused it, it would be a blocker, as we cannot make CERN ROOT unavailable just to update XRootD.
+Is the current state consistent? If the `rc`-removing code is needed for the testing to work, it should not be commented out while also adding an RC?

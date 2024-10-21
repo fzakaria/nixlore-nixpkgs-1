@@ -1,30 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] norisk-client: init at 0.5.10
-Date: Mon, 21 Oct 2024 12:28:57 +0000
-Message-ID: <349304.rc1808701965@nixpkgs.nixlore.dev>
-In-Reply-To: <349304@nixpkgs.nixlore.dev>
-References: <349304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-panel: 1.28.2 -> 1.28.4
+Date: Mon, 21 Oct 2024 12:29:59 +0000
+Message-ID: <349526.merged.1729513799@nixpkgs.nixlore.dev>
+In-Reply-To: <349526@nixpkgs.nixlore.dev>
+References: <349526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349304#discussion_r1808701965
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349526
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noriskclient-launcher/package.nix b/pkgs/by-name/no/noriskclient-launcher/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    webkitgtk_4_0
-> +    glib-networking
-> +  ];
-> +
-> +  meta = {
-> +    description = "A minecraft client application made using svelte + tauri";
-> +    homepage = "https://norisk.gg";
-> +    changelog = "https://github.com/NoRiskClient/noriskclient-launcher";
-
-```suggestion
-```
-
-Not a changelog
+Merged into master as fc8d64dd4cfa88e6d2e1f03117c62c03bd8f0651.

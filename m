@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nats-server: 2.10.21 -> 2.10.22
-Date: Mon, 21 Oct 2024 13:49:50 +0000
-Message-ID: <349945.r2382179881@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2024 13:49:55 +0000
+Message-ID: <349945.merged.1729518595@nixpkgs.nixlore.dev>
 In-Reply-To: <349945@nixpkgs.nixlore.dev>
 References: <349945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349945#pullrequestreview-2382179881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349945
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as c0a7afaa1751cca3dc9eabfd76085d82153b51d0.

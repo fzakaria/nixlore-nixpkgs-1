@@ -1,49 +1,83 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binutils-unwrapped: remove broken vc4 sources
-Date: Mon, 21 Oct 2024 14:13:38 +0000
-Message-ID: <350247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binutils-unwrapped: remove broken vc4 sources
+Date: Mon, 21 Oct 2024 14:13:39 +0000
+Message-ID: <350247.patch.4955cb9a09db@nixpkgs.nixlore.dev>
+In-Reply-To: <350247@nixpkgs.nixlore.dev>
+References: <350247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350247/commits/4955cb9a09db723b52cda7f641244be62366c335
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This hasn't made it past patchPhase since dde943e5356b ("Revert "Revert "Merge pull request #86954 from lovesegfault/binutils-2.34"""), more than four ago.  It's therefore safe to say that nobody depends on this continuing to work in recent Nixpkgs, and all these targetPlatform conditionals are making new development (like adding cross binutils packages), so let's just remove it.
+This hasn't made it past patchPhase since dde943e5356b ("Revert
+"Revert "Merge pull request #86954 from
+lovesegfault/binutils-2.34"""), more than four ago.  It's therefore
+safe to say that nobody depends on this continuing to work in recent
+Nixpkgs, and all these targetPlatform conditionals are making new
+development (like adding cross binutils packages), so let's just
+remove it.
 
-It can be brought back if somebody wants to make it work in future, but given that upstream binutils will continue to diverge from the stagnant vc4 fork, a better way of doing this would be to upstream vc4 support to binutils, or at the very least use a different expression for vc4 binutils.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It can be brought back if somebody wants to make it work in future,
+but given that upstream binutils will continue to diverge from the
+stagnant vc4 fork, a better way of doing this would be to upstream vc4
+support to binutils, or at the very least use a different expression
+for vc4 binutils.
 ---
+ .../tools/misc/binutils/default.nix           | 20 ++++---------------
+ 1 file changed, 4 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350247
-base-commit: 716018160df2a1f698698af0b763aa99455c80c7
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 9e52960f8737..d91b6f33bd39 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -9,7 +9,6 @@ in
+ , buildPackages
+ , fetchFromGitHub
+ , fetchurl
+-, flex
+ , gettext
+ , lib
+ , noSysDirs
+@@ -35,19 +34,6 @@ let
+ 
+   version = "2.43.1";
+ 
+-  srcs = {
+-    normal = fetchurl {
+-      url = "mirror://gnu/binutils/binutils-${version}.tar.bz2";
+-      hash = "sha256-vsqsXSleA3WHtjpC+tV/49nXuD9HjrJLZ/nuxdDxhy8=";
+-    };
+-    vc4-none = fetchFromGitHub {
+-      owner = "itszor";
+-      repo = "binutils-vc4";
+-      rev = "708acc851880dbeda1dd18aca4fd0a95b2573b36";
+-      sha256 = "1kdrz6fki55lm15rwwamn74fnqpy0zlafsida2zymk76n3656c63";
+-    };
+-  };
+-
+   #INFO: The targetPrefix prepended to binary names to allow multiple binuntils
+   # on the PATH to both be usable.
+   targetPrefix = lib.optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-";
+@@ -57,7 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = targetPrefix + "binutils";
+   inherit version;
+ 
+-  src = srcs.${targetPlatform.system} or srcs.normal;
++  src = fetchurl {
++    url = "mirror://gnu/binutils/binutils-${version}.tar.bz2";
++    hash = "sha256-vsqsXSleA3WHtjpC+tV/49nXuD9HjrJLZ/nuxdDxhy8=";
++  };
+ 
+   # WARN: this package is used for bootstrapping fetchurl, and thus cannot use
+   # fetchpatch! All mutable patches (generated by GitHub or cgit) that are
+@@ -118,7 +107,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals targetPlatform.isiOS [ autoreconfHook ]
+   ++ lib.optionals buildPlatform.isDarwin [ autoconf269 automake gettext libtool ]
+-  ++ lib.optionals targetPlatform.isVc4 [ flex ]
+   ;
+ 
+   buildInputs = [ zlib gettext ] ++ lib.optionals hostPlatform.isDarwin [ CoreServices ];

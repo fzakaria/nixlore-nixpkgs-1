@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliases: keep the `utillinux` alias until `node2nix` is phased out
-Date: Mon, 21 Oct 2024 11:45:06 +0000
-Message-ID: <349783.c2426440726@nixpkgs.nixlore.dev>
-In-Reply-To: <349783@nixpkgs.nixlore.dev>
-References: <349783@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lychee:_0.15.1_=E2=86=92_0.16.1?=
+Date: Mon, 21 Oct 2024 11:59:11 +0000
+Message-ID: <350028.c2426469572@nixpkgs.nixlore.dev>
+In-Reply-To: <350028@nixpkgs.nixlore.dev>
+References: <350028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349783#issuecomment-2426440726
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350028#issuecomment-2426469572
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps it would be better to simply eliminate the remaining few in‐tree uses, since my experience the last time we had to test a patch was that it was very hard to even package anything modern with it at this point.
+> Technically I think it's supposed to be `->` not the `→` character in the commit message as per https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions 😅
+
+And thanks for the heads up @uncenter, this README has since been updated to explicitly allow "→"

@@ -1,27 +1,27 @@
-From: "PapayaJackal" <PapayaJackal@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] coyim: fix build on aarch64
-Date: Mon, 21 Oct 2024 03:20:14 +0000
-Message-ID: <350062.rc1808051457@nixpkgs.nixlore.dev>
-In-Reply-To: <350062.rc1808049048@nixpkgs.nixlore.dev>
-References: <350062@nixpkgs.nixlore.dev> <350062.rc1808049048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shfmt: 3.9.0 -> 3.10.0
+Date: Mon, 21 Oct 2024 03:22:43 +0000
+Message-ID: <350110.rc1808052766@nixpkgs.nixlore.dev>
+In-Reply-To: <350110.rc1808050863@nixpkgs.nixlore.dev>
+References: <350110@nixpkgs.nixlore.dev> <350110.rc1808050863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350062#discussion_r1808051457
-X-GitHub-Login: PapayaJackal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350110#discussion_r1808052766
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/coyim/package.nix b/pkgs/by-name/co/coyim/package.nix
-> @@ -24,16 +25,30 @@ buildGoModule {
+> diff --git a/pkgs/tools/text/shfmt/default.nix b/pkgs/tools/text/shfmt/default.nix
+> @@ -2,16 +2,16 @@
 > [...]
-> +    glib
-> +    cairo
-> +    gdk-pixbuf
-> +    gtk3
-> +    adwaita-icon-theme
-> +  ];
-> +
-> +  patchPhase = ''
+>    pname = "shfmt";
+> -  version = "3.9.0";
+> +  version = "3.10.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "mvdan";
+>      repo = "sh";
+>      rev = "v${version}";
 
-Done. Thank you. 😸
+No nitpicks, thanks.

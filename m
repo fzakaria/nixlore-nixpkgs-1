@@ -1,15 +1,15 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-web: 1.1.10 -> 1.1.100-unstable-2024-10-21
-Date: Tue, 22 Oct 2024 17:50:25 +0000
-Message-ID: <350275.c2429898012@nixpkgs.nixlore.dev>
-In-Reply-To: <350275@nixpkgs.nixlore.dev>
-References: <350275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] factorio: give advice on how to retain source tarball
+Date: Tue, 22 Oct 2024 17:51:36 +0000
+Message-ID: <350475.c2429900044@nixpkgs.nixlore.dev>
+In-Reply-To: <350475@nixpkgs.nixlore.dev>
+References: <350475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350275#issuecomment-2429898012
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350475#issuecomment-2429900044
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like django stopped using pytz and started using python's zoneinfo, but graphite-web is still testing against a 3.x version of django so tests passing upstream.
+You could just do `system.extraDependencies [ factorio.src ];`

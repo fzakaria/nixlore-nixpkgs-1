@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] CONTRIBUTING.md: extend section on getting your PR merged
-Date: Tue, 22 Oct 2024 13:48:59 +0000
-Message-ID: <350227.rc1810768324@nixpkgs.nixlore.dev>
+Date: Tue, 22 Oct 2024 13:58:05 +0000
+Message-ID: <350227.rc1810785518@nixpkgs.nixlore.dev>
 In-Reply-To: <350227.rc1808741530@nixpkgs.nixlore.dev>
 References: <350227@nixpkgs.nixlore.dev> <350227.rc1808741530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350227#discussion_r1810768324
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350227#discussion_r1810785518
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  Doing any of that will get you people's attention again.
 > +Everyone deserves proper attention, and yes that includes you!
 
-this is also why i prefer to avoid terms like "simply", since it is not that simple for many. Excessive use of the phrase may come across as dismissive
+I can certainly feel where you're coming from here. Perhaps there's a wording that captures both realities.

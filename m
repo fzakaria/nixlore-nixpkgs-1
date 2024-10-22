@@ -1,41 +1,51 @@
-From: "jdev082" <jdev082@jdev.eu.org>
+From: "LazyStability" <LazyStability@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] junest: fix --version flag
-Date: Tue, 22 Oct 2024 22:26:42 +0000
-Message-ID: <350561.patch.0f4ede258d2b@nixpkgs.nixlore.dev>
-In-Reply-To: <350561@nixpkgs.nixlore.dev>
-References: <350561@nixpkgs.nixlore.dev>
+Subject: steamPackages.steam-runtime not correctly deprecated
+Date: Tue, 22 Oct 2024 22:36:33 +0000
+Message-ID: <350562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350561/commits/0f4ede258d2bd5bd7944d1113ae4cc49ac4f41a9
-X-GitHub-Login: jdev082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350562
+X-GitHub-Login: LazyStability
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: jdev082 <jdev082@jdev.eu.org>
----
- pkgs/by-name/ju/junest/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Issue description
+Building a configuration with steamPackages.steam-runtime on the unstable branch results in
+`error: attribute 'steam-runtime' missing`, instead of a deprecation warning or deprecation error.
+Like either steamPackages.steamcmd or steamPackages.steamArch
 
-diff --git a/pkgs/by-name/ju/junest/package.nix b/pkgs/by-name/ju/junest/package.nix
-index 10f59b82adf6..4f2d89f9f6a0 100644
---- a/pkgs/by-name/ju/junest/package.nix
-+++ b/pkgs/by-name/ju/junest/package.nix
-@@ -14,11 +14,17 @@ stdenvNoCC.mkDerivation rec {
-   dontBuild = true;
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p $out/bin
-     mkdir -p $out/lib
-     cp -r $src/bin/ $out/
-     cp -r $src/lib/ $out/
-+    # cp -r $src/VERSION $out/
-+    substituteInPlace $out/bin/junest --replace-fail '$(cat "$JUNEST_BASE"/VERSION)' ${version}
-     substituteInPlace $out/lib/core/common.sh --replace-fail "wget" ${lib.getExe wget}
-+
-+    runHook postInstall
-   '';
- 
-   meta = {
+
+### Steps to reproduce
+run 
+`nix-shell -p steamPackages.steam-runtime`
+
+
+## Technical details
+output of `nix-shell -p nix-info --run "nix-info -m"`
+of the not working version:
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.54, NixOS, 24.11 (Vicuna), 24.11.20241020.1997e4a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - nixpkgs: `/nix/store/dyzl40h25l04565n90psbhzgnc5vp2xr-source`
+```
+
+With these versions it does not create the error.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.54, NixOS, 24.11 (Vicuna), 24.11.20241006.c31898a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - nixpkgs: `/nix/store/rs4fjbnw4qx7ns2hzzrz2iz52va7vs5z-source`
+```
+
+I'd assume this is the relevant pull request
+https://github.com/NixOS/nixpkgs/pull/349109
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350562

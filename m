@@ -1,83 +1,86 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] nixos: Update s-t-c and apply help text
-Date: Tue, 22 Oct 2024 00:12:49 +0000
-Message-ID: <350376.patch.cec287e29885@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python312Packages.monai: 1.3.2 -> 1.4.0
+Date: Tue, 22 Oct 2024 00:12:50 +0000
+Message-ID: <350376.patch.de8e22d838d4@nixpkgs.nixlore.dev>
 In-Reply-To: <350376@nixpkgs.nixlore.dev>
 References: <350376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/cec287e298851bcfd2c619ad664cf2b7feffbb6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/de8e22d838d4769e2d5dcb7aa97fddbe1e445841
 X-GitHub-Login: keatonhasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/activation/apply/apply.sh  | 17 +++++++++++++++++
- .../activation/switch-to-configuration.pl       |  7 ++-----
- .../switch-to-configuration-ng/src/src/main.rs  |  5 +----
- 3 files changed, 20 insertions(+), 9 deletions(-)
+ .../python-modules/monai/default.nix          | 29 +++++++++----------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/modules/system/activation/apply/apply.sh b/nixos/modules/system/activation/apply/apply.sh
-index f3dd9a658b2e..c494b76b7c29 100644
---- a/nixos/modules/system/activation/apply/apply.sh
-+++ b/nixos/modules/system/activation/apply/apply.sh
-@@ -28,6 +28,23 @@ die() {
-     exit 1
- }
+diff --git a/pkgs/development/python-modules/monai/default.nix b/pkgs/development/python-modules/monai/default.nix
+index d190facc17e7..1119f0b7993c 100644
+--- a/pkgs/development/python-modules/monai/default.nix
++++ b/pkgs/development/python-modules/monai/default.nix
+@@ -5,8 +5,8 @@
+   fetchpatch,
+   pythonOlder,
+   ninja,
+-  ignite,
+   numpy,
++  packaging,
+   pybind11,
+   torch,
+   which,
+@@ -14,41 +14,38 @@
  
-+usage() {
-+    log "NixOS apply invocation error: $*"
-+cat >&2 <<EOF
-+Usage: apply [switch|boot|test|dry-activate] [OPTIONS]
-+Subcommands:
-+    switch        make the configuration the boot default and activate it
-+    boot          make the configuration the boot default
-+    test          activate the configuration, but don\'t make it the boot default
-+    dry-activate  show what would be done if this configuration were activated
-+Options:
-+    --install-bootloader    install the bootloader
-+    --profile PROFILE       use PROFILE as the target profile (if applicable)
-+    --specialisation NAME   use the specialisation NAME
-+EOF
-+}
+ buildPythonPackage rec {
+   pname = "monai";
+-  version = "1.3.2";
++  version = "1.4.0";
+   pyproject = true;
+-  disabled = pythonOlder "3.8";
 +
-+
- parse_args() {
-     while [[ $# -gt 0 ]]; do
-         case "$1" in
-diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-index 4beca4f0a42a..622e25bc10e4 100755
---- a/nixos/modules/system/activation/switch-to-configuration.pl
-+++ b/nixos/modules/system/activation/switch-to-configuration.pl
-@@ -80,12 +80,9 @@ if ("@localeArchive@" ne "") {
++  disabled = pythonOlder "3.9";
  
- if (!defined($action) || ($action ne "switch" && $action ne "boot" && $action ne "test" && $action ne "dry-activate")) {
-     print STDERR <<"EOF";
-+error: Unknown action $action
- Usage: $0 [switch|boot|test|dry-activate]
+   src = fetchFromGitHub {
+     owner = "Project-MONAI";
+     repo = "MONAI";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-wm4n3FuIXbE99RRLsGnZDeHtR/Tmj6C0s29pvflZg+o=";
++    hash = "sha256-PovYyRLgoYwxqGeCBpWxX/kdClYtYK1bgy8yRa9eue8=";
++    # note: upstream consistently seems to modify the tag shortly after release,
++    # so best to wait a few days before updating
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "remove-distutils";
+-      url = "https://github.com/Project-MONAI/MONAI/commit/87862f0d5730d42d282e779fc1450f18b4869863.patch";
+-      hash = "sha256-wApYfugDPWcuxwmd91peNqc0+l+SoMlT8hhx99oI2Co=";
+-    })
+-  ];
 -
--switch:       make the configuration the boot default and activate now
--boot:         make the configuration the boot default
--test:         activate the configuration, but don\'t make it the boot default
--dry-activate: show what would be done if this configuration were activated
-+Consider calling `apply` instead of `switch-to-configuration`.
- EOF
-     exit(1);
- }
-diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-index 61932cb55591..7996d1454a65 100644
---- a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-+++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-@@ -940,10 +940,7 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
- fn usage(argv0: &str) -> ! {
-     eprintln!(
-         r#"Usage: {} [switch|boot|test|dry-activate]
--switch:       make the configuration the boot default and activate now
--boot:         make the configuration the boot default
--test:         activate the configuration, but don't make it the boot default
--dry-activate: show what would be done if this configuration were activated
-+Consider calling `apply` instead of `switch-to-configuration`.
- "#,
-         argv0
-     );
+   preBuild = ''
+     export MAX_JOBS=$NIX_BUILD_CORES;
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     ninja
+     which
+   ];
++
+   buildInputs = [ pybind11 ];
+-  propagatedBuildInputs = [
++
++  dependencies = [
+     numpy
++    packaging
+     torch
+-    ignite
+   ];
+ 
+-  BUILD_MONAI = 1;
++  env.BUILD_MONAI = 1;
+ 
+   doCheck = false; # takes too long; tries to download data
+ 

@@ -1,17 +1,24 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] isa-l: 2.31.0 -> 2.31.0-unstable-2024-04-25 to fix compilation on aarch64-darwin
-Date: Tue, 22 Oct 2024 17:29:32 +0000
-Message-ID: <350167.c2429859426@nixpkgs.nixlore.dev>
-In-Reply-To: <350167@nixpkgs.nixlore.dev>
-References: <350167@nixpkgs.nixlore.dev>
+Subject: Re: KDE Plasma Ksplash stuck
+Date: Tue, 22 Oct 2024 17:42:55 +0000
+Message-ID: <350182.c2429884391@nixpkgs.nixlore.dev>
+In-Reply-To: <350182@nixpkgs.nixlore.dev>
+References: <350182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350167#issuecomment-2429859426
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350182#issuecomment-2429884391
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The OfBorg job to build `isa-l` on `aarch64-darwin` has been queuing for more than 24 hours. It is currently the only way for me to access the `aarch64-darwin` build platform.
-
-@GaetanLepage, could you help build `isa-l` on `aarch64-darwin` with changes in this PR applied?
+Hacky workaround for home-manager: (assuming `dbus-send` is in `/etc/profiles/per-user/user/bin/dbus-send`)
+```
+ home.file."/home/user/.config/systemd/user/plasma-ksplash-ready.service.d/override.conf" = {
+    # fix bug where splash screen doesn't disappear
+    text = ''
+      [Service]
+      ExecStart=/etc/profiles/per-user/user/bin/dbus-send --session --reply-timeout=1 --type=method_call --dest=org.kde.KSplash /KSplash org.kde.KSplash.setStage string:ready
+    '';
+  };
+```

@@ -1,27 +1,23 @@
-From: "ein-shved" <ein-shved@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yandex-music: 5.18.2 -> 5.23.2
-Date: Tue, 22 Oct 2024 05:40:26 +0000
-Message-ID: <350288.rc1809980417@nixpkgs.nixlore.dev>
-In-Reply-To: <350288.rc1809488180@nixpkgs.nixlore.dev>
-References: <350288@nixpkgs.nixlore.dev> <350288.rc1809488180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.05] factorio_2 + factorio-space-age: init at 2.0.8
+Date: Tue, 22 Oct 2024 05:43:21 +0000
+Message-ID: <350379.c2428307920@nixpkgs.nixlore.dev>
+In-Reply-To: <350379@nixpkgs.nixlore.dev>
+References: <350379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350288#discussion_r1809980417
-X-GitHub-Login: ein-shved
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350379#issuecomment-2428307920
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yandex-music/ym_info.json b/pkgs/by-name/ya/yandex-music/ym_info.json
-> @@ -1,14 +1,14 @@
-> [...]
-> -    "exe_link": "https://music-desktop-application.s3.yandex.net/stable/Yandex_Music_x64_5.18.2.exe",
-> -    "exe_sha256": "a513eb6aa4bd05bae8503f5578a8e91d778794ffe4eb3a450040903570106941"
-> +    "version": "5.23.2",
-> +    "exe_name": "Yandex_Music_x64_5.23.2.exe",
-> +    "exe_link": "https://music-desktop-application.s3.yandex.net/stable/Yandex_Music_x64_5.23.2.exe",
-> +    "exe_sha256": "3e15e650657dfbdcdf459b9fc37155be93c6a952c0079d65af3eca268be6f82f"
->    },
->    "electron": {
+> > 👀 #350377
+> 
+> 
+> 
+> yeah, I just saw that. Inclined to keep this as-is and just backport that as well when it's done, for the sake of simplicity, but can do the additional cherry-picks if someone thinks that's better
 
-Yes, this file downloaded from original repository as is by updater script. I've modified  script to drop this section.
+As much as I appreciate the effort to backport, please allow me to raise the question if it's worth it at this point. 
+Wube is famous for pumping out fixes almost by the hour, after such big releases. So for the next week or two we might barely be able to keep up with that pace on `master`, let alone hydra delayed merges on the "public" branches.
+And maintainers of factorio servers based on NixOS 24.05 will be forced to put in some manual effort anyways, to be up to date with Wube's infamous tight fixing pace after such big releases.

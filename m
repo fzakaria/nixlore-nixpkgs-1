@@ -1,34 +1,42 @@
-From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] fantomas: 6.3.15 -> 6.3.16
-Date: Tue, 22 Oct 2024 00:11:57 +0000
-Message-ID: <350376.patch.e5d38edfab9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] kwok: 0.6.0 -> 0.6.1
+Date: Tue, 22 Oct 2024 00:11:58 +0000
+Message-ID: <350376.patch.b639dc787a93@nixpkgs.nixlore.dev>
 In-Reply-To: <350376@nixpkgs.nixlore.dev>
 References: <350376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/e5d38edfab9eeabc6f52df554085484173b058db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/b639dc787a9361493ba9b0ac314fdf7d0528ff64
 X-GitHub-Login: keatonhasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/fantomas/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/kw/kwok/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fa/fantomas/package.nix b/pkgs/by-name/fa/fantomas/package.nix
-index 49536d8e39ae..050330f49fac 100644
---- a/pkgs/by-name/fa/fantomas/package.nix
-+++ b/pkgs/by-name/fa/fantomas/package.nix
-@@ -2,9 +2,9 @@
+diff --git a/pkgs/by-name/kw/kwok/package.nix b/pkgs/by-name/kw/kwok/package.nix
+index cf11b9dadb0e..140dd1d60f12 100644
+--- a/pkgs/by-name/kw/kwok/package.nix
++++ b/pkgs/by-name/kw/kwok/package.nix
+@@ -6,16 +6,16 @@
  
- buildDotnetGlobalTool {
-   pname = "fantomas";
--  version = "6.3.15";
-+  version = "6.3.16";
+ buildGoModule rec {
+   pname = "kwok";
+-  version = "0.6.0";
++  version = "0.6.1";
  
--  nugetHash = "sha256-Gjw7MxjUNckMWSfnOye4UTe5fZWnor6RHCls3PNsuG8=";
-+  nugetHash = "sha256-4tRdYf+/Q1iedx+DDuIKVGlIWQdr6erM51VdKzZkhCs=";
+   src = fetchFromGitHub {
+     owner = "kubernetes-sigs";
+     repo = "kwok";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-3g8enPxxh2SaxiDgDwJpAfSjv/iRoBRmTnXwDtuMdFA=";
++    hash = "sha256-RVyXGPT30Fz+K1VdMneYldXvzHyimuCX406DMKOtUq4=";
+   };
  
-   meta = with lib; {
-     description = "F# source code formatter";
+-  vendorHash = "sha256-YVGXYN7PgGgBzxhx6piP3NHRAsR1/pCj97UWB21WNMg=";
++  vendorHash = "sha256-xzFbcsL6pz91GFwjkriTMKlX2fgm2NMO9+H3lqH/C2c=";
+ 
+   doCheck = false; # docker is need for test
+ 

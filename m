@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustywind: 0.22.0 -> 0.23.1
-Date: Tue, 22 Oct 2024 19:36:50 +0000
-Message-ID: <350418.merged.1729625810@nixpkgs.nixlore.dev>
-In-Reply-To: <350418@nixpkgs.nixlore.dev>
-References: <350418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] askalono: 0.4.6 -> 0.5.0
+Date: Tue, 22 Oct 2024 19:37:55 +0000
+Message-ID: <350403.r2386125609@nixpkgs.nixlore.dev>
+In-Reply-To: <350403@nixpkgs.nixlore.dev>
+References: <350403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350403#pullrequestreview-2386125609
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdf3c67c3ccde0b9a1a597b8c2f0a6466d862ec7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

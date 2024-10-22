@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stp: 2.3.3 -> 2.3.4; fix tests; fix aarch64 compatibility; fix Python bindings; fix Darwin compatibility
-Date: Tue, 22 Oct 2024 18:47:31 +0000
-Message-ID: <348447.c2430002052@nixpkgs.nixlore.dev>
-In-Reply-To: <348447@nixpkgs.nixlore.dev>
-References: <348447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] webdav: 5.3.0 -> 5.4.2
+Date: Tue, 22 Oct 2024 20:57:16 +0000
+Message-ID: <348380.c2430257610@nixpkgs.nixlore.dev>
+In-Reply-To: <348380@nixpkgs.nixlore.dev>
+References: <348380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348447#issuecomment-2430002052
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348380#issuecomment-2430257610
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build stp
+Please bump to [5.4.2](https://github.com/hacdias/webdav/releases/tag/v5.4.2) as it contains a security fix, otherwise lgtm.

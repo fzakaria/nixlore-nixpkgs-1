@@ -1,15 +1,88 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zf: format, update
-Date: Tue, 22 Oct 2024 15:50:29 +0000
-Message-ID: <349644.c2429653764@nixpkgs.nixlore.dev>
-In-Reply-To: <349644@nixpkgs.nixlore.dev>
-References: <349644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.gradio: 4.44.1 -> 5.1.0
+Date: Tue, 22 Oct 2024 17:32:44 +0000
+Message-ID: <349625.c2429865421@nixpkgs.nixlore.dev>
+In-Reply-To: <349625@nixpkgs.nixlore.dev>
+References: <349625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349644#issuecomment-2429653764
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349625#issuecomment-2429865421
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tomodachi94 thanks, those are good calls will update.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349625`
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+
+  :white_check_mark: 12 packages built:
+
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+
+  :white_check_mark: 12 packages built:
+
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+
+  :white_check_mark: 12 packages built:
+
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist

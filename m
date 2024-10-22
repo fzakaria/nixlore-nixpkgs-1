@@ -1,15 +1,15 @@
-From: "bonds" <bonds@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/vudials: add module
-Date: Tue, 22 Oct 2024 18:36:04 +0000
-Message-ID: <348325.c2429982160@nixpkgs.nixlore.dev>
-In-Reply-To: <348325@nixpkgs.nixlore.dev>
-References: <348325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stp: 2.3.3 -> 2.3.4; fix tests; fix aarch64 compatibility; fix Python bindings; fix Darwin compatibility
+Date: Tue, 22 Oct 2024 18:46:05 +0000
+Message-ID: <348447.c2429999590@nixpkgs.nixlore.dev>
+In-Reply-To: <348447@nixpkgs.nixlore.dev>
+References: <348447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348325#issuecomment-2429982160
-X-GitHub-Login: bonds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348447#issuecomment-2429999590
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related package request: https://github.com/NixOS/nixpkgs/issues/330540
+Looks like the tests time out on aarch64-linux...

@@ -1,49 +1,111 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ineffassign: fix build
-Date: Tue, 22 Oct 2024 03:54:58 +0000
-Message-ID: <350398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ineffassign: move to by-name
+Date: Tue, 22 Oct 2024 03:54:59 +0000
+Message-ID: <350398.patch.1f39a95faf28@nixpkgs.nixlore.dev>
+In-Reply-To: <350398@nixpkgs.nixlore.dev>
+References: <350398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350398/commits/1f39a95faf285680bfcf9b8f08c641d16639b303
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/274965901
-
-run `go get -u`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/in/ineffassign/package.nix       | 32 +++++++++++++++++++
+ .../development/tools/ineffassign/default.nix | 32 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 32 insertions(+), 34 deletions(-)
+ create mode 100644 pkgs/by-name/in/ineffassign/package.nix
+ delete mode 100644 pkgs/development/tools/ineffassign/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350398
-base-commit: ee96528a72f9c15188a6df7d87c52aa2eb0eb5c1
+diff --git a/pkgs/by-name/in/ineffassign/package.nix b/pkgs/by-name/in/ineffassign/package.nix
+new file mode 100644
+index 000000000000..0febc4db51e7
+--- /dev/null
++++ b/pkgs/by-name/in/ineffassign/package.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, go
++}:
++
++buildGoModule rec {
++  pname = "ineffassign";
++  version = "unstable-2021-09-04";
++  rev = "4cc7213b9bc8b868b2990c372f6fa057fa88b91c";
++
++  src = fetchFromGitHub {
++    owner = "gordonklaus";
++    repo = "ineffassign";
++    inherit rev;
++    sha256 = "sha256-XLXANN9TOmrNOixWtlqnIC27u+0TW2P3s9MyeyVUcAQ=";
++  };
++
++  vendorHash = "sha256-QTgWicN2m2ughtLsEBMaQWfpDbmbL0nS5qaIKF3mTJM=";
++
++  allowGoReference = true;
++
++  nativeCheckInputs = [ go ];
++
++  meta = with lib; {
++    description = "Detect ineffectual assignments in Go code";
++    mainProgram = "ineffassign";
++    homepage = "https://github.com/gordonklaus/ineffassign";
++    license = licenses.mit;
++    maintainers = with maintainers; [ kalbasit ];
++  };
++}
+diff --git a/pkgs/development/tools/ineffassign/default.nix b/pkgs/development/tools/ineffassign/default.nix
+deleted file mode 100644
+index 0febc4db51e7..000000000000
+--- a/pkgs/development/tools/ineffassign/default.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, go
+-}:
+-
+-buildGoModule rec {
+-  pname = "ineffassign";
+-  version = "unstable-2021-09-04";
+-  rev = "4cc7213b9bc8b868b2990c372f6fa057fa88b91c";
+-
+-  src = fetchFromGitHub {
+-    owner = "gordonklaus";
+-    repo = "ineffassign";
+-    inherit rev;
+-    sha256 = "sha256-XLXANN9TOmrNOixWtlqnIC27u+0TW2P3s9MyeyVUcAQ=";
+-  };
+-
+-  vendorHash = "sha256-QTgWicN2m2ughtLsEBMaQWfpDbmbL0nS5qaIKF3mTJM=";
+-
+-  allowGoReference = true;
+-
+-  nativeCheckInputs = [ go ];
+-
+-  meta = with lib; {
+-    description = "Detect ineffectual assignments in Go code";
+-    mainProgram = "ineffassign";
+-    homepage = "https://github.com/gordonklaus/ineffassign";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ kalbasit ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0557a51ad6cf..ee4ac7f854cb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20270,8 +20270,6 @@ with pkgs;
+ 
+   impy = callPackage ../development/libraries/impy { };
+ 
+-  ineffassign = callPackage ../development/tools/ineffassign { };
+-
+   ijs = callPackage ../development/libraries/ijs { };
+ 
+   itktcl  = callPackage ../development/libraries/itktcl { };

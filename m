@@ -1,17 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msedgedriver: init at 130.0.2849.1
-Date: Tue, 22 Oct 2024 11:04:12 +0000
-Message-ID: <348821.r2384848003@nixpkgs.nixlore.dev>
-In-Reply-To: <348821@nixpkgs.nixlore.dev>
-References: <348821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] objfw: init at 1.1.7
+Date: Tue, 22 Oct 2024 11:18:22 +0000
+Message-ID: <348756.rc1810530496@nixpkgs.nixlore.dev>
+In-Reply-To: <348756.rc1810336920@nixpkgs.nixlore.dev>
+References: <348756@nixpkgs.nixlore.dev> <348756.rc1810336920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348821#pullrequestreview-2384848003
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348756#discussion_r1810530496
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We really should have an update script for this.
+> diff --git a/pkgs/by-name/ob/objfw/package.nix b/pkgs/by-name/ob/objfw/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "objfw";
+> +  version = "1.1.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ObjFW";
+> +    repo = "ObjFW";
+> +    rev = "1.1.7-release";
 
-Perhaps you can take inspiration from https://github.com/NixOS/nixpkgs/blob/98b70abd0b12662a2ff64ddc2beec9b6f924d6a4/pkgs/by-name/wa/waveterm/update.sh and https://github.com/aucub/nixpkgs/blob/98b70abd0b12662a2ff64ddc2beec9b6f924d6a4/pkgs/by-name/wa/waveterm/package.nix#L38-L60 which implements a similar multi arch update system.
+Thanks, done!

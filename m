@@ -1,27 +1,31 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "MatthieuBarthel" <MatthieuBarthel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch-tb-profiler: 0.3.1 -> 0.4.0
-Date: Tue, 22 Oct 2024 11:56:26 +0000
-Message-ID: <350261.rc1810585149@nixpkgs.nixlore.dev>
-In-Reply-To: <350261.rc1809842274@nixpkgs.nixlore.dev>
-References: <350261@nixpkgs.nixlore.dev> <350261.rc1809842274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: Add gitlab-rails and gitlab-rake to packages
+Date: Tue, 22 Oct 2024 11:56:41 +0000
+Message-ID: <350433.c2429080896@nixpkgs.nixlore.dev>
+In-Reply-To: <350433@nixpkgs.nixlore.dev>
+References: <350433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350261#discussion_r1810585149
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350433#issuecomment-2429080896
+X-GitHub-Login: MatthieuBarthel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch-tb-profiler/default.nix b/pkgs/development/python-modules/torch-tb-profiler/default.nix
-> @@ -43,14 +42,16 @@ buildPythonPackage rec {
-> [...]
->      "test_tensorboard_with_symlinks"
-> +    "test_autograd_api"
-> +    "test_profiler_api_with_record_shapes_memory_stack"
-> +    "test_profiler_api_without_record_shapes_memory_stack"
-> +    "test_profiler_api_without_step"
->    ];
->  
-> -  pythonImportsCheck = [ "torch_tb_profiler" ];
+I got it working by not assigning the defaults value in the options declaration:
 
-currently this package is broken, I just want to use it.
+```nix
+packages.gitlab-rake = mkPackageOption pkgs "gitlab-rake" { };
+packages.gitlab-rails = mkPackageOption pkgs "gitlab-rails" { };
+```
+
+and doing the assignment in the config block:
+```nix
+services.gitlab.packages.gitlab-rake = mkDefault gitlab-rake;
+services.gitlab.packages.gitlab-rails = mkDefault gitlab-rails;
+
+# systemPackages should probably also be updated:
+environment.systemPackages = [ cfg.packages.gitlab-rake cfg.packages.gitlab-rails cfg.packages.gitlab-shell ];
+```
+
+I can then use `"${config.services.gitlab.packages.gitlab-rails}/bin/gitlab-rails` to get the nix store path like attended. Not sure how clean is this solution however.

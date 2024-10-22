@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.05] github-runner: 2.319.1 -> 2.320.0
-Date: Tue, 22 Oct 2024 22:25:37 +0000
-Message-ID: <350537.merged.1729635937@nixpkgs.nixlore.dev>
-In-Reply-To: <350537@nixpkgs.nixlore.dev>
-References: <350537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/immich: use 'immich' as syslog identifier
+Date: Tue, 22 Oct 2024 22:27:03 +0000
+Message-ID: <350551.c2430431855@nixpkgs.nixlore.dev>
+In-Reply-To: <350551@nixpkgs.nixlore.dev>
+References: <350551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350537
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350551#issuecomment-2430431855
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 96f4aa4192fba3079a1cd75910efc1cd28d52a3d.
+Just tested on my server: `journalctl -b0 -r -u immich-server` now shows "immich" instead of "server".

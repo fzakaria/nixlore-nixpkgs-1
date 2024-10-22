@@ -1,15 +1,16 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/immich: use 'immich' as syslog identifier
-Date: Tue, 22 Oct 2024 22:52:09 +0000
-Message-ID: <350551.c2430460108@nixpkgs.nixlore.dev>
-In-Reply-To: <350551@nixpkgs.nixlore.dev>
-References: <350551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pdm-backend: 2.3.3 -> 2.4.2
+Date: Tue, 22 Oct 2024 22:55:49 +0000
+Message-ID: <350546.r2386542520@nixpkgs.nixlore.dev>
+In-Reply-To: <350546@nixpkgs.nixlore.dev>
+References: <350546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350551#issuecomment-2430460108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350546#pullrequestreview-2386542520
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out of curiosity, where does the current identifier `server` come from? Why isn't it `immich-server`?
+Commit message is missing prefix.
+Should target staging.

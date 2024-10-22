@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Faster whisper update
-Date: Mon, 21 Oct 2024 23:27:18 +0000
-Message-ID: <350083.merged.1729553238@nixpkgs.nixlore.dev>
-In-Reply-To: <350083@nixpkgs.nixlore.dev>
-References: <350083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-prole: 0.1.1 -> 0.5.1
+Date: Tue, 22 Oct 2024 00:23:10 +0000
+Message-ID: <350145.c2427971760@nixpkgs.nixlore.dev>
+In-Reply-To: <350145@nixpkgs.nixlore.dev>
+References: <350145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350083
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350145#issuecomment-2427971760
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65b41d1ae890d5c8157038325b08b8a8e2a8061d.
+Looks like ofborg is working again.

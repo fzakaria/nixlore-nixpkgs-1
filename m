@@ -1,45 +1,98 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grimripper: init at 3.0.2
-Date: Tue, 22 Oct 2024 10:34:55 +0000
-Message-ID: <350452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grimripper: init at 3.0.2
+Date: Tue, 22 Oct 2024 10:34:56 +0000
+Message-ID: <350452.patch.7bed071f472a@nixpkgs.nixlore.dev>
+In-Reply-To: <350452@nixpkgs.nixlore.dev>
+References: <350452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350452/commits/7bed071f472a0c9d640f033ae26c41c3fc5bb23f
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gr/grimripper/package.nix | 73 ++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/gr/grimripper/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350452
-base-commit: c0662957d3962e3e0cfce32ad31380b3681e898b
+diff --git a/pkgs/by-name/gr/grimripper/package.nix b/pkgs/by-name/gr/grimripper/package.nix
+new file mode 100644
+index 000000000000..5ecc704eeedb
+--- /dev/null
++++ b/pkgs/by-name/gr/grimripper/package.nix
+@@ -0,0 +1,73 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  meson,
++  ninja,
++  pkg-config,
++  wrapGAppsHook3,
++  libcddb,
++  cdparanoia,
++  vorbis-tools,
++  fdk-aac-encoder,
++  lame,
++  flac,
++  wavpack,
++  opusTools,
++  enableUnfree ? false,
++  monkeysAudio,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "grimripper";
++  version = "3.0.2";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "Salamandar";
++    repo = "GrimRipper";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-FMnEvHMMjk0DPmHwkCOHgO53YMKpYa3czpJ+RlhWn3c=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    libcddb
++  ];
++
++  runtimeDeps =
++    [
++      cdparanoia
++      vorbis-tools
++      fdk-aac-encoder
++      lame
++      flac
++      wavpack
++      opusTools
++    ]
++    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++      vorbis-tools
++    ]
++    ++ lib.optionals enableUnfree [
++      monkeysAudio
++    ];
++
++  preFixup = ''
++    gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath finalAttrs.runtimeDeps})
++  '';
++
++  meta = {
++    description = "Graphical Audio CD ripper and encoder (fork of Asunder)";
++    homepage = "https://gitlab.gnome.org/Salamandar/GrimRipper";
++    license = lib.licenses.gpl2Only;
++    mainProgram = "grimripper";
++    maintainers = with lib.maintainers; [ aleksana ];
++    platforms = lib.platforms.unix;
++  };
++})

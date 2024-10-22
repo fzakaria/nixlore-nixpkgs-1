@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pesq: init at 0.0.4
-Date: Tue, 22 Oct 2024 17:18:20 +0000
-Message-ID: <350489.r2385843961@nixpkgs.nixlore.dev>
-In-Reply-To: <350489@nixpkgs.nixlore.dev>
-References: <350489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] yt-dlp: 2024.10.7 -> 2024.10.22
+Date: Tue, 22 Oct 2024 17:19:35 +0000
+Message-ID: <350486.r2385846419@nixpkgs.nixlore.dev>
+In-Reply-To: <350486@nixpkgs.nixlore.dev>
+References: <350486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350489#pullrequestreview-2385843961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350486#pullrequestreview-2385846419
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,47 +1,116 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pesq: init at 0.0.4
-Date: Tue, 22 Oct 2024 13:48:02 +0000
-Message-ID: <350489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pesq: init at 0.0.4
+Date: Tue, 22 Oct 2024 13:48:03 +0000
+Message-ID: <350489.patch.dbf7e266c9ee@nixpkgs.nixlore.dev>
+In-Reply-To: <350489@nixpkgs.nixlore.dev>
+References: <350489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350489/commits/dbf7e266c9ee5099c52bfc8d0e9dba9879f944bb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [pesq](https://github.com/ludlows/PESQ), a python package to compute the PESQ metric.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pesq/default.nix           | 77 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pesq/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350489
-base-commit: b5ce3d74d2021774b00fb125231ef086e346d4e8
+diff --git a/pkgs/development/python-modules/pesq/default.nix b/pkgs/development/python-modules/pesq/default.nix
+new file mode 100644
+index 000000000000..d8111f3a4531
+--- /dev/null
++++ b/pkgs/development/python-modules/pesq/default.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  cython,
++  numpy,
++  setuptools,
++
++  # tests
++  pytestCheckHook,
++  scipy,
++}:
++
++buildPythonPackage rec {
++  pname = "pesq";
++  version = "0.0.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "ludlows";
++    repo = "PESQ";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-JuwZ+trFKGMetS3cC3pEQsV+wbj6+klFnC3THOd8bPE=";
++  };
++
++  postPatch =
++    # pythonRemoveDeps does not work for removing pytest-runner
++    ''
++      substituteInPlace setup.py \
++        --replace-fail ", 'pytest-runner'" ""
++    ''
++    # Flaky tests: numerical equality is not satisfied on ARM platforms
++    + ''
++      substituteInPlace tests/test_pesq.py \
++        --replace-fail \
++          "assert score == 1.6072081327438354" \
++          "assert abs(score - 1.6072081327438354) < 1e-5" \
++        --replace-fail \
++          "assert score == [1.6072081327438354]" \
++          "assert np.allclose(np.array(score), np.array([1.6072081327438354]))"
++    '';
++
++  build-system = [
++    cython
++    setuptools
++    numpy
++  ];
++
++  dependencies = [
++    numpy
++  ];
++
++  pythonImportsCheck = [
++    "pesq"
++    "pesq.cypesq"
++  ];
++
++  # Prevents importing the `pesq` module from the source files (which lack the cypesq extension)
++  preCheck = ''
++    rm -rf pesq
++  '';
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    scipy
++  ];
++
++  meta = {
++    description = "PESQ (Perceptual Evaluation of Speech Quality) Wrapper for Python Users";
++    homepage = "https://github.com/ludlows/PESQ";
++    changelog = "https://github.com/ludlows/PESQ/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 61fd9424c546..5b40377a1784 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9890,6 +9890,8 @@ self: super: with self; {
+ 
+   pescea = callPackage ../development/python-modules/pescea { };
+ 
++  pesq = callPackage ../development/python-modules/pesq { };
++
+   pex = callPackage ../development/python-modules/pex { };
+ 
+   pexif = callPackage ../development/python-modules/pexif { };

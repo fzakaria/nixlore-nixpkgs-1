@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ponyc: 0.54.0 -> 0.58.6; pony-corral: 0.8.0 -> 0.8.1
-Date: Tue, 22 Oct 2024 18:46:59 +0000
-Message-ID: <349902.c2430001166@nixpkgs.nixlore.dev>
-In-Reply-To: <349902@nixpkgs.nixlore.dev>
-References: <349902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cryptg: 0.4 -> 0.5
+Date: Tue, 22 Oct 2024 21:08:10 +0000
+Message-ID: <349876.merged.1729631290@nixpkgs.nixlore.dev>
+In-Reply-To: <349876@nixpkgs.nixlore.dev>
+References: <349876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349902#issuecomment-2430001166
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349876
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ponyc
+Merged into master as 1f9d2cf67508efd9b5e81cdf7af556bbbfe02377.

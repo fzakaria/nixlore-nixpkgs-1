@@ -1,53 +1,74 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "Robert James Hernandez" <rob@sarcasticadmin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/auto-cpufreq: init vm test
-Date: Tue, 22 Oct 2024 16:11:02 +0000
-Message-ID: <350507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/auto-cpufreq: init vm test
+Date: Tue, 22 Oct 2024 16:11:03 +0000
+Message-ID: <350507.patch.c258e18f67a5@nixpkgs.nixlore.dev>
+In-Reply-To: <350507@nixpkgs.nixlore.dev>
+References: <350507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350507/commits/c258e18f67a5d39d4d2902f84201af4b6dac40b8
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Include a vm test for the [auto-cpufreq nixos module](https://github.com/NixOS/nixpkgs/blob/2e8caf6ac6fcca24d61f4d30ac507215b64e7c8d/nixos/modules/services/hardware/auto-cpufreq.nix)
-
 Even though cpufreq cannot be adjusted within qemu this test is still
 useful to ensure that the service is running and the auto-cpufreq cli is
 able to interact with the auto-cpufreq service.
-
-This helped me troubleshoot the existing errors raised in: https://github.com/NixOS/nixpkgs/issues/347804
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix    |  1 +
+ nixos/tests/auto-cpufreq.nix | 33 +++++++++++++++++++++++++++++++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 nixos/tests/auto-cpufreq.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350507
-base-commit: ec7caabec9679b1a9008e0cbcfa4b14a2b600774
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 8b674bfb7342..c9cab8bb41af 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -141,6 +141,7 @@ in {
+   audiobookshelf = handleTest ./audiobookshelf.nix {};
+   auth-mysql = handleTest ./auth-mysql.nix {};
+   authelia = handleTest ./authelia.nix {};
++  auto-cpufreq = handleTest ./auto-cpufreq.nix {};
+   avahi = handleTest ./avahi.nix {};
+   avahi-with-resolved = handleTest ./avahi.nix { networkd = true; };
+   ayatana-indicators = runTest ./ayatana-indicators.nix;
+diff --git a/nixos/tests/auto-cpufreq.nix b/nixos/tests/auto-cpufreq.nix
+new file mode 100644
+index 000000000000..79129cf1ffaf
+--- /dev/null
++++ b/nixos/tests/auto-cpufreq.nix
+@@ -0,0 +1,33 @@
++import ./make-test-python.nix (
++  { pkgs, ... }:
++
++  {
++    name = "auto-cpufreq-server";
++
++    nodes = {
++      machine =
++        { pkgs, ... }:
++        {
++          # service will still start but since vm inside qemu cpufreq adjustments
++          # cannot be made. This will resource in the following error but the service
++          # remains up:
++          #   ERROR:
++          #   Couldn't find any of the necessary scaling governors.
++          services.auto-cpufreq = {
++            enable = true;
++            settings = {
++              charger = {
++                turbo = "auto";
++              };
++            };
++          };
++        };
++    };
++
++    testScript = ''
++      machine.start()
++      machine.wait_for_unit("auto-cpufreq.service")
++      machine.succeed("auto-cpufreq --force reset")
++    '';
++  }
++)

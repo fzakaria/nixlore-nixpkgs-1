@@ -1,63 +1,41 @@
-From: "jdev082" <jdev082@users.noreply.github.com>
+From: "jdev082" <jdev082@jdev.eu.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] junest: fix --version flag
-Date: Tue, 22 Oct 2024 22:26:41 +0000
-Message-ID: <350561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] junest: fix --version flag
+Date: Tue, 22 Oct 2024 22:26:42 +0000
+Message-ID: <350561.patch.0f4ede258d2b@nixpkgs.nixlore.dev>
+In-Reply-To: <350561@nixpkgs.nixlore.dev>
+References: <350561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350561/commits/0f4ede258d2bd5bd7944d1113ae4cc49ac4f41a9
 X-GitHub-Login: jdev082
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request adds the file `VERSION` from the source code to the package so that the `$ junest --version` works properly.
-
-Before this fix:
-```
-$ junest --version
-
-cat: /nix/store/4gxxgvh6w7kvzmf75jfdxhaj9lpvg4vr-junest-7.4.9/VERSION: No such file or directory
-JuNest 
-```
-
-After this fix
-
-```
-$ junest --version
-
-JuNest 7.4.10
-```
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: jdev082 <jdev082@jdev.eu.org>
 ---
+ pkgs/by-name/ju/junest/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350561
-base-commit: 1a1b7c2a488297ca669cd10d2611ebae15787074
+diff --git a/pkgs/by-name/ju/junest/package.nix b/pkgs/by-name/ju/junest/package.nix
+index 10f59b82adf6..4f2d89f9f6a0 100644
+--- a/pkgs/by-name/ju/junest/package.nix
++++ b/pkgs/by-name/ju/junest/package.nix
+@@ -14,11 +14,17 @@ stdenvNoCC.mkDerivation rec {
+   dontBuild = true;
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/bin
+     mkdir -p $out/lib
+     cp -r $src/bin/ $out/
+     cp -r $src/lib/ $out/
++    # cp -r $src/VERSION $out/
++    substituteInPlace $out/bin/junest --replace-fail '$(cat "$JUNEST_BASE"/VERSION)' ${version}
+     substituteInPlace $out/lib/core/common.sh --replace-fail "wget" ${lib.getExe wget}
++
++    runHook postInstall
+   '';
+ 
+   meta = {

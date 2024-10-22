@@ -1,42 +1,27 @@
-From: "William G Underwood" <42812654+WGUNDERWOOD@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tex-fmt: 0.4.4 -> 0.4.6
-Date: Tue, 22 Oct 2024 11:47:33 +0000
-Message-ID: <350468.patch.3035fa37064d@nixpkgs.nixlore.dev>
-In-Reply-To: <350468@nixpkgs.nixlore.dev>
-References: <350468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch-tb-profiler: 0.3.1 -> 0.4.0
+Date: Tue, 22 Oct 2024 11:49:30 +0000
+Message-ID: <350261.rc1810574337@nixpkgs.nixlore.dev>
+In-Reply-To: <350261.rc1809842274@nixpkgs.nixlore.dev>
+References: <350261@nixpkgs.nixlore.dev> <350261.rc1809842274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350468/commits/3035fa37064da029bc4c007dc93bb516cde7b8f8
-X-GitHub-Login: WGUNDERWOOD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350261#discussion_r1810574337
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tex-fmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/torch-tb-profiler/default.nix b/pkgs/development/python-modules/torch-tb-profiler/default.nix
+> @@ -43,14 +42,16 @@ buildPythonPackage rec {
+> [...]
+>      "test_tensorboard_with_symlinks"
+> +    "test_autograd_api"
+> +    "test_profiler_api_with_record_shapes_memory_stack"
+> +    "test_profiler_api_without_record_shapes_memory_stack"
+> +    "test_profiler_api_without_step"
+>    ];
+>  
+> -  pythonImportsCheck = [ "torch_tb_profiler" ];
 
-diff --git a/pkgs/by-name/te/tex-fmt/package.nix b/pkgs/by-name/te/tex-fmt/package.nix
-index 2a13821d7297..cad53fe14515 100644
---- a/pkgs/by-name/te/tex-fmt/package.nix
-+++ b/pkgs/by-name/te/tex-fmt/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tex-fmt";
--  version = "0.4.4";
-+  version = "0.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "WGUNDERWOOD";
-     repo = "tex-fmt";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-o8TlD0qxz/0sS45tnBNXYNDzp+VAhH3Ym1odSleD/uw=";
-+    hash = "sha256-Ii/z9ZmsWCHxxqUbkcu7HRBuN2LiLCxzUvqRexwQ/Co=";
-   };
- 
--  cargoHash = "sha256-N3kCeBisjeOAG45QPQhplGRAvj5kebEX4U9pisM/GUQ=";
-+  cargoHash = "sha256-2vPxsXKInH18h/AoOWfl0VteUBmxWDzZa6AtpKfY5Hs=";
- 
-   meta = {
-     description = "LaTeX formatter written in Rust";
+well then test it with it, they removed the module smh, I would be glad if you can build it with this line, I wasn't able to.

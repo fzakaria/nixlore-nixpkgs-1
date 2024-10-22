@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wireguard-go
-Date: Tue, 22 Oct 2024 13:22:06 +0000
-Message-ID: <350363.closed.1729603326@nixpkgs.nixlore.dev>
-In-Reply-To: <350363@nixpkgs.nixlore.dev>
-References: <350363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprlock: 0.4.1 -> 0.5.0; sdbus-cpp_2: init at 2.0.0
+Date: Tue, 22 Oct 2024 13:22:47 +0000
+Message-ID: <350391.rc1810721243@nixpkgs.nixlore.dev>
+In-Reply-To: <350391.patch.7b01b810a65d@nixpkgs.nixlore.dev>
+References: <350391@nixpkgs.nixlore.dev> <350391.patch.7b01b810a65d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350391#discussion_r1810721243
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/libraries/sdbus-cpp/default.nix b/pkgs/development/libraries/sdbus-cpp/default.nix
+> @@ -1,53 +1,73 @@
+> [...]
+> +        mainProgram = "sdbus-c++-xml2cpp";
+> +      };
+> +    };
+> +in
+> +{
+> +  sdbus-cpp = generic {
+> +    version = "1.5.0";
+> +    rev = "v1.5.0";
+
+We can infer the rev from version

@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "clerie" <clerie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING.md: extend section on getting your PR merged
-Date: Tue, 22 Oct 2024 13:58:05 +0000
-Message-ID: <350227.rc1810785518@nixpkgs.nixlore.dev>
-In-Reply-To: <350227.rc1808741530@nixpkgs.nixlore.dev>
-References: <350227@nixpkgs.nixlore.dev> <350227.rc1808741530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccid: properly build with new meson build files
+Date: Tue, 22 Oct 2024 15:21:10 +0000
+Message-ID: <350153.c2429581211@nixpkgs.nixlore.dev>
+In-Reply-To: <350153@nixpkgs.nixlore.dev>
+References: <350153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350227#discussion_r1810785518
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350153#issuecomment-2429581211
+X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -768,9 +779,10 @@ If someone left an approving review on your PR and didn't merge a few days later
-> [...]
->  Please see it as your responsibility to actively remind reviewers of your open PRs.
->  
-> -The easiest way to do so is to simply cause them a Github notification.
-> -Github notifies people involved in the PR when you add a comment to your PR, push your PR or re-request their review.
-> +The easiest way to do so is to cause them a Github notification.
-> +Github notifies people involved in the PR whenever you add a comment to your PR, push your PR or re-request their review.
->  Doing any of that will get you people's attention again.
-> +Everyone deserves proper attention, and yes that includes you!
-
-I can certainly feel where you're coming from here. Perhaps there's a wording that captures both realities.
+I tried the change and can confirm that this fixes the issue with gpg smart cards not getting recognized.

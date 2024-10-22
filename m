@@ -1,15 +1,18 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer, bambu-studio, prusa-slicer: fix segfault on start
-Date: Sun, 20 Oct 2024 17:04:10 +0000
-Message-ID: <331624.c2425126157@nixpkgs.nixlore.dev>
-In-Reply-To: <331624@nixpkgs.nixlore.dev>
-References: <331624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] netbox: 3.7.8 -> 4.1.3
+Date: Tue, 22 Oct 2024 07:29:51 +0000
+Message-ID: <331750.c2428474548@nixpkgs.nixlore.dev>
+In-Reply-To: <331750@nixpkgs.nixlore.dev>
+References: <331750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331624#issuecomment-2425126157
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331750#issuecomment-2428474548
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll convert this to draft since it seems that you're not sure yet that this is the right solution. Feel free to undraft when you feel that this is ready to be merged.
+I was not able to run `nixpkgs-review` most likely due to merge conflicts : 
+```
+...failed to build: Failed to merge aedaa6680aea36a36c3a45d04d0a20704ad11d2c into .../.cache/nixpkgs-review/pr-331750/nixpkgs. git merge failed with exit code 1
+```

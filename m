@@ -1,31 +1,29 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] netbox: 3.7.8 -> 4.1.3
-Date: Tue, 22 Oct 2024 11:46:05 +0000
-Message-ID: <331750.c2429059440@nixpkgs.nixlore.dev>
+Date: Tue, 22 Oct 2024 12:22:12 +0000
+Message-ID: <331750.c2429135486@nixpkgs.nixlore.dev>
 In-Reply-To: <331750@nixpkgs.nixlore.dev>
 References: <331750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331750#issuecomment-2429059440
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331750#issuecomment-2429135486
+X-GitHub-Login: Mastermindaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331750` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 331750` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package blacklisted:
+  4 packages marked as broken and skipped:
 
-- nixos-install-tools
+- baserow
+- baserow.dist
+- netbox_3_7
+- netbox_4_0
 
-  1 package failed to build:
+  37 packages built:
 
-- authentik
-
-  38 packages built:
-
-- netbox
-- peering-manager
+- netbox (netbox_4_1)
 - python311Packages.django-choices-field
 - python311Packages.django-choices-field.dist
 - python311Packages.django-htmx

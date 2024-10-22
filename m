@@ -1,37 +1,27 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update request: pdm-backend 2.4.1 -> 2.4.3
-Date: Tue, 22 Oct 2024 18:01:14 +0000
-Message-ID: <350523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Fix indentation in strings
+Date: Tue, 22 Oct 2024 18:02:24 +0000
+Message-ID: <350296.rc1811165173@nixpkgs.nixlore.dev>
+In-Reply-To: <350296.patch.68927918d0ff@nixpkgs.nixlore.dev>
+References: <350296@nixpkgs.nixlore.dev> <350296.patch.68927918d0ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350523
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350296#discussion_r1811165173
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: pdm-backend
-- Latest released version: 2.4.3
+> diff --git a/pkgs/development/compilers/bigloo/default.nix b/pkgs/development/compilers/bigloo/default.nix
+> @@ -24,9 +24,10 @@ stdenv.mkDerivation rec {
+>      # For libuv on darwin
+>      lib.optionalString stdenv.hostPlatform.isDarwin ''
+>        export LIBTOOLIZE=libtoolize
+> -    '' +
+> +    ''
+>      # Help libgc's configure.
 
-- Current version on the unstable channel: 2.3.3
-- Current version on the stable/release channel: 2.3.0
+While at it, might be better to place it closer to the thing it refers to inside the string, so that it does not get lost.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-@mweinelt
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/350523
+```suggestion
+```

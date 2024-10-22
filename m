@@ -1,23 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ein-shved" <ein-shved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/ddclient: race condition (in systemd?)
-Date: Tue, 22 Oct 2024 05:40:14 +0000
-Message-ID: <350408.c2428304470@nixpkgs.nixlore.dev>
-In-Reply-To: <350408@nixpkgs.nixlore.dev>
-References: <350408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yandex-music: 5.18.2 -> 5.23.2
+Date: Tue, 22 Oct 2024 05:40:26 +0000
+Message-ID: <350288.rc1809980417@nixpkgs.nixlore.dev>
+In-Reply-To: <350288.rc1809488180@nixpkgs.nixlore.dev>
+References: <350288@nixpkgs.nixlore.dev> <350288.rc1809488180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350408#issuecomment-2428304470
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350288#discussion_r1809980417
+X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ddclient.service uses systemd DynamicUser, and it seems the user isn't set up at the time ExecPreStart runs.
+> diff --git a/pkgs/by-name/ya/yandex-music/ym_info.json b/pkgs/by-name/ya/yandex-music/ym_info.json
+> @@ -1,14 +1,14 @@
+> [...]
+> -    "exe_link": "https://music-desktop-application.s3.yandex.net/stable/Yandex_Music_x64_5.18.2.exe",
+> -    "exe_sha256": "a513eb6aa4bd05bae8503f5578a8e91d778794ffe4eb3a450040903570106941"
+> +    "version": "5.23.2",
+> +    "exe_name": "Yandex_Music_x64_5.23.2.exe",
+> +    "exe_link": "https://music-desktop-application.s3.yandex.net/stable/Yandex_Music_x64_5.23.2.exe",
+> +    "exe_sha256": "3e15e650657dfbdcdf459b9fc37155be93c6a952c0079d65af3eca268be6f82f"
+>    },
+>    "electron": {
 
-The systemd version in NixOS 24.05:
- 
-```
-$ systemctl --version
-systemd 255 (255.9)
-+PAM +AUDIT -SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -XKBCOMMON +UTMP -SYSVINIT default-hierarchy=unified
-```
+Yes, this file downloaded from original repository as is by updater script. I've modified  script to drop this section.

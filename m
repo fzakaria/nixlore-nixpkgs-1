@@ -1,42 +1,40 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python312Packages.license-expression: update homepage
-Date: Tue, 22 Oct 2024 00:12:55 +0000
-Message-ID: <350376.patch.6a67106f7bd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python312Packages.mail-parser: 3.15.0 -> 4.0.0
+Date: Tue, 22 Oct 2024 00:12:56 +0000
+Message-ID: <350376.patch.cec71e495807@nixpkgs.nixlore.dev>
 In-Reply-To: <350376@nixpkgs.nixlore.dev>
 References: <350376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/6a67106f7bd873dc4b8167402cc3cc2cff58cc9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/cec71e4958071aad948a0ebcd7343091f4249529
 X-GitHub-Login: keatonhasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/license-expression/default.nix           | 6 +++---
+ pkgs/development/python-modules/mail-parser/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/license-expression/default.nix b/pkgs/development/python-modules/license-expression/default.nix
-index 004bc8dad50e..c94dbe57e0fa 100644
---- a/pkgs/development/python-modules/license-expression/default.nix
-+++ b/pkgs/development/python-modules/license-expression/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   disabled = pythonOlder "3.9";
+diff --git a/pkgs/development/python-modules/mail-parser/default.nix b/pkgs/development/python-modules/mail-parser/default.nix
+index 5a3084ae84cf..fbac89a71b2e 100644
+--- a/pkgs/development/python-modules/mail-parser/default.nix
++++ b/pkgs/development/python-modules/mail-parser/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mail-parser";
+-  version = "3.15.0";
++  version = "4.0.0";
+   format = "setuptools";
  
    src = fetchFromGitHub {
--    owner = "nexB";
-+    owner = "aboutcode-org";
-     repo = "license-expression";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-RAgGg0Xekcw5H13YHmkgfL7eybK+4tA8EAvVTuWFRck=";
-@@ -34,8 +34,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Utility library to parse, normalize and compare License expressions";
--    homepage = "https://github.com/nexB/license-expression";
--    changelog = "https://github.com/nexB/license-expression/blob/v${version}/CHANGELOG.rst";
-+    homepage = "https://github.com/aboutcode-org/license-expression";
-+    changelog = "https://github.com/aboutcode-org/license-expression/blob/v${version}/CHANGELOG.rst";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
+     owner = "SpamScope";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0da2qr4p8jnjw6jdhbagm6slfcjnjyyjkszwfcfqvcywh1zm1sdw";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-WpV1WJFwzAquPXimew86YpEp++dnkIiBe5E4lMBDl7w=";
    };
+ 
+   LC_ALL = "en_US.utf-8";

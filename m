@@ -1,43 +1,37 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] guestfs-tools: add updateScript
-Date: Tue, 22 Oct 2024 08:57:58 +0000
-Message-ID: <350431.patch.ad3f44d15cca@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] guestfs-tools: 1.52.0 -> 1.52.2
+Date: Tue, 22 Oct 2024 08:57:59 +0000
+Message-ID: <350431.patch.1d1707456a0f@nixpkgs.nixlore.dev>
 In-Reply-To: <350431@nixpkgs.nixlore.dev>
 References: <350431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350431/commits/ad3f44d15ccab7eabd2b12e3d3e6b2438440d1f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350431/commits/1d1707456a0fd8608db730ebbdf564dc60121dda
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/libguestfs/guestfs-tools/compare/refs/tags/v1.52.0...refs/tags/v1.52.2
 ---
- pkgs/tools/virtualization/guestfs-tools/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/tools/virtualization/guestfs-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/virtualization/guestfs-tools/default.nix b/pkgs/tools/virtualization/guestfs-tools/default.nix
-index d4dc23b93340..ad39b4ec8414 100644
+index ad39b4ec8414..fddaa22a2dbf 100644
 --- a/pkgs/tools/virtualization/guestfs-tools/default.nix
 +++ b/pkgs/tools/virtualization/guestfs-tools/default.nix
-@@ -25,6 +25,7 @@
- , pkg-config
- , qemu
- , xz
-+, gitUpdater
- }:
+@@ -30,11 +30,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -105,6 +106,12 @@ stdenv.mkDerivation (finalAttrs: {
-       --prefix PERL5LIB : ${with perlPackages; makeFullPerlPath [ hivex libintl-perl libguestfs-with-appliance ]}
-   '';
+   pname = "guestfs-tools";
+-  version = "1.52.0";
++  version = "1.52.2";
  
-+  passthru.updateScript = gitUpdater {
-+    url = "https://github.com/libguestfs/guestfs-tools";
-+    rev-prefix = "v";
-+    odd-unstable = true;
-+  };
-+
-   meta = {
-     description = "Extra tools for accessing and modifying virtual machine disk images";
-     license = with lib.licenses; [ gpl2Plus lgpl21Plus ];
+   src = fetchurl {
+     url = "https://download.libguestfs.org/guestfs-tools/${lib.versions.majorMinor finalAttrs.version}-stable/guestfs-tools-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-Iv0TIpcEX5CmdAbw/w7uDyoBBqXxyNz8XDlqYl/3g3Y=";
++    hash = "sha256-02khDS2NLG1QOSqswtDoqBX2Mg6sE/OiUoP9JFs4vTU=";
+   };
+ 
+   nativeBuildInputs = [

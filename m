@@ -1,27 +1,20 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "scraptux" <scraptux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-import-id: refactor and move to pkgs/by-name
-Date: Tue, 22 Oct 2024 12:30:16 +0000
-Message-ID: <350322.rc1810635342@nixpkgs.nixlore.dev>
-In-Reply-To: <350322.patch.b471cb403776@nixpkgs.nixlore.dev>
-References: <350322@nixpkgs.nixlore.dev> <350322.patch.b471cb403776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] grpc: 1.62.1 -> 1.67.0
+Date: Tue, 22 Oct 2024 12:30:47 +0000
+Message-ID: <350432.c2429153551@nixpkgs.nixlore.dev>
+In-Reply-To: <350432@nixpkgs.nixlore.dev>
+References: <350432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350322#discussion_r1810635342
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350432#issuecomment-2429153551
+X-GitHub-Login: scraptux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/ssh-import-id/package.nix b/pkgs/by-name/ss/ssh-import-id/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    makeWrapper
-> +    installShellFiles
-> +  ];
-> +
-> +  dependencies =
-> +    with python3.pkgs;
+> could/should this include the additional changes to `python312Packages.grpcio` proposed in #349727 ?
 
-Neither should this use python3.pkgs
+I was not aware of additional changes other than updating the version.
+I force-pushed the other changes.
+
+Thanks for noticing!

@@ -1,15 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] reco: init at 5.0.2, live-chart: init at 1.10.0, ryokucha: init at 0.3.1
-Date: Mon, 21 Oct 2024 10:37:44 +0000
-Message-ID: <335307.merged.1729507064@nixpkgs.nixlore.dev>
-In-Reply-To: <335307@nixpkgs.nixlore.dev>
-References: <335307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.marqo: init at 3.11.0
+Date: Tue, 22 Oct 2024 19:08:30 +0000
+Message-ID: <335519.rc1811249776@nixpkgs.nixlore.dev>
+In-Reply-To: <335519.patch.887a02ef6907@nixpkgs.nixlore.dev>
+References: <335519@nixpkgs.nixlore.dev> <335519.patch.887a02ef6907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335307
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335519#discussion_r1811249776
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54c217ddcbcc465f7fac02b6ef57a82850a1abbc.
+> diff --git a/pkgs/development/python-modules/marqo/default.nix b/pkgs/development/python-modules/marqo/default.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +      dataclasses-json
+> +    ];
+> +  };
+> +
+> +  pythonImportsCheck = [ "marqo" ];
+> +
+> +  meta = with lib; {
+> +    description = "Unified embedding generation and search engine.";
+
+```suggestion
+    description = "Unified embedding generation and search engine";
+```

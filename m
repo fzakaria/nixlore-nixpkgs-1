@@ -1,45 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Erothas" <Erothas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.trimesh: 4.5.0 -> 4.5.1
-Date: Tue, 22 Oct 2024 19:55:14 +0000
-Message-ID: <350508.r2386159076@nixpkgs.nixlore.dev>
-In-Reply-To: <350508@nixpkgs.nixlore.dev>
-References: <350508@nixpkgs.nixlore.dev>
+Subject: Re: qt6ct not detecting installed qt styles
+Date: Tue, 22 Oct 2024 20:00:57 +0000
+Message-ID: <350514.c2430142741@nixpkgs.nixlore.dev>
+In-Reply-To: <350514@nixpkgs.nixlore.dev>
+References: <350514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350508#pullrequestreview-2386159076
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350514#issuecomment-2430142741
+X-GitHub-Login: Erothas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I have been scratching the heck out of my head with this exact issue for days by now. I have recently switched from Hyprland to KDE. I did not experience any issues whatsoever until I went through with that migration, and consequently believed KDE (and NixOS) to be the culprit behind it all. Apparently it's not, and that there is a planned fix already on the way, judging from @DarkKronicle's links.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 350508`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- cura
-
-  :white_check_mark: 12 packages built:
-
-- python311Packages.manifold3d
-- python311Packages.manifold3d.dist
-- python311Packages.pyrender
-- python311Packages.pyrender.dist
-- python311Packages.trimesh
-- python311Packages.trimesh.dist
-- python312Packages.manifold3d
-- python312Packages.manifold3d.dist
-- python312Packages.pyrender
-- python312Packages.pyrender.dist
-- python312Packages.trimesh
-- python312Packages.trimesh.dist
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Good to know. Thank you for the heads up!

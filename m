@@ -1,45 +1,131 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mpvScripts.webtorrent-mpv-hook: 1.4.1 -> 1.4.4
-Date: Tue, 22 Oct 2024 11:18:17 +0000
-Message-ID: <350461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mpvScripts.webtorrent-mpv-hook: 1.4.1 -> 1.4.4
+Date: Tue, 22 Oct 2024 11:18:18 +0000
+Message-ID: <350461.patch.fc480f9ba40a@nixpkgs.nixlore.dev>
+In-Reply-To: <350461@nixpkgs.nixlore.dev>
+References: <350461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350461/commits/fc480f9ba40ab84aa3b8a77db50f3ff365afec8a
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/mpv/scripts/webtorrent-mpv-hook.nix | 82 ++++++++++++++++---
+ 1 file changed, 72 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350461
-base-commit: d73069e8dbced248ed13da67a91fdd45e294fa97
+diff --git a/pkgs/applications/video/mpv/scripts/webtorrent-mpv-hook.nix b/pkgs/applications/video/mpv/scripts/webtorrent-mpv-hook.nix
+index f03af39cc0ce..2ec154823a9d 100644
+--- a/pkgs/applications/video/mpv/scripts/webtorrent-mpv-hook.nix
++++ b/pkgs/applications/video/mpv/scripts/webtorrent-mpv-hook.nix
+@@ -3,36 +3,98 @@
+   buildNpmPackage,
+   fetchFromGitHub,
+   gitUpdater,
+-  nodejs_20,
+-  python3,
++  nodejs,
++  cmake,
++  pkg-config,
++  openssl,
++  libdatachannel,
++  plog,
+ }:
+ 
++let
++  # Modified from pkgs/by-name/ht/httptoolkit-server/package.nix
++  nodeDatachannel = buildNpmPackage {
++    pname = "node-datachannel";
++    version = "0.10.1";
++
++    src = fetchFromGitHub {
++      owner = "murat-dogan";
++      repo = "node-datachannel";
++      rev = "refs/tags/v${nodeDatachannel.version}";
++      hash = "sha256-r5tBg645ikIWm+RU7Muw/JYyd7AMpkImD0Xygtm1MUk=";
++    };
++
++    npmFlags = [ "--ignore-scripts" ];
++
++    makeCacheWritable = true;
++
++    npmDepsHash = "sha256-1ZJd0Y45B3CT2YPXDYfCuFMBo5uggWRuDH11eCobyyY=";
++
++    nativeBuildInputs = [
++      cmake
++      pkg-config
++    ];
++
++    buildInputs = [
++      openssl
++      libdatachannel
++      plog
++    ];
++
++    dontUseCmakeConfigure = true;
++
++    env.NIX_CFLAGS_COMPILE = "-I${nodejs}/include/node";
++
++    preBuild = ''
++      # don't use static libs and don't use FetchContent
++      substituteInPlace CMakeLists.txt \
++          --replace-fail 'OPENSSL_USE_STATIC_LIBS TRUE' 'OPENSSL_USE_STATIC_LIBS FALSE' \
++          --replace-fail 'if(NOT libdatachannel)' 'if(false)' \
++          --replace-fail 'datachannel-static' 'datachannel'
++      sed -i '2ifind_package(plog)' CMakeLists.txt
++
++      # don't fetch node headers
++      substituteInPlace node_modules/cmake-js/lib/dist.js \
++          --replace-fail '!this.downloaded' 'false'
++
++      npm rebuild --verbose
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      install -Dm755 build/Release/*.node -t $out/build/Release
++      runHook postInstall
++    '';
++  };
++in
++
+ buildNpmPackage rec {
+   pname = "webtorrent-mpv-hook";
+-  version = "1.4.1";
++  version = "1.4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "mrxdst";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-/dMtXcIyfAs++Zgz2CxRW0tkzn5QjS+WVGChlCyrU0U=";
++    hash = "sha256-qFeQBVPZZFKkxz1fhK3+ah3TPDovklhhQwtv09TiSqo=";
+   };
+   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+ 
+   postPatch = ''
+-    substituteInPlace src/webtorrent.ts --replace-fail "node_path: 'node'" "node_path: '${lib.getExe nodejs_20}'"
++    substituteInPlace src/webtorrent.ts --replace-fail "node_path: 'node'" "node_path: '${lib.getExe nodejs}'"
+     # This executable is just for telling non-Nix users how to install
+     substituteInPlace package.json --replace-fail '"bin": "build/bin.mjs",' ""
+     rm -rf src/bin.ts
+   '';
+ 
+-  npmDepsHash = "sha256-EqHPBoYyBuW9elxQH/XVTZoPkKHC6+7aksYo60t7WA4=";
++  npmDepsHash = "sha256-fKzXdbtxC2+63/GZdvPOxvBpQ5rzgvfseigOgpP1n5I=";
+   makeCacheWritable = true;
++  npmFlags = [ "--ignore-scripts" ];
+ 
+-  nativeBuildInputs = [
+-    python3 # Fixes node-gyp on aarch64-linux
+-  ];
+-
++  postConfigure = ''
++    # manually place our prebuilt `node-datachannel` binary into its place, since we used '--ignore-scripts'
++    ln -s ${nodeDatachannel}/build node_modules/node-datachannel/build
++  '';
+   postInstall = ''
+     mkdir -p $out/share/mpv/scripts/
+     ln -s $out/lib/node_modules/webtorrent-mpv-hook/build/webtorrent.js $out/share/mpv/scripts/

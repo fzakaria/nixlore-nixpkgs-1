@@ -1,20 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "LazyStability" <LazyStability@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coq-tactical: init at unstable-2022-02-15
-Date: Tue, 22 Oct 2024 21:29:52 +0000
-Message-ID: <349179.c2430346748@nixpkgs.nixlore.dev>
-In-Reply-To: <349179@nixpkgs.nixlore.dev>
-References: <349179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam (and friends): migrate to by-name, small cleanups all over
+Date: Tue, 22 Oct 2024 22:09:54 +0000
+Message-ID: <349109.c2430408014@nixpkgs.nixlore.dev>
+In-Reply-To: <349109@nixpkgs.nixlore.dev>
+References: <349109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349179#issuecomment-2430346748
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349109#issuecomment-2430408014
+X-GitHub-Login: LazyStability
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wow `unstable-2022-02-15` that's pretty old, are you sure we want this?
+Not sure if this is the correct place, but steamPackages.steam-runtime, does not have a warning and causes the evaluation to fail, with a missing error, instead of deprication error.
 
-It's a research grade software so I guess being this old is not too surprising 😂? As for my reasons adding this to nixpkgs
-- [Perennial](https://github.com/mit-pdos/perennial) (a well known concurrent system verification tool/library) depends on this #349328
-- Tactics are meant to be reused, even though they are old
-- Folks using Nix to manage Coq dependencies might appreciate more Coq modules being packaged upstream so they can use them directly
+I dont know however if it should get the same treatment as steamArch or just a warning

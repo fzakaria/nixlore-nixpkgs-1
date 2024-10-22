@@ -1,28 +1,31 @@
-From: "amalgame21" <amalgame21@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module request: Clamav real-time protection OnAccessScan
-Date: Tue, 22 Oct 2024 09:34:15 +0000
-Message-ID: <350437@nixpkgs.nixlore.dev>
+Subject: Re: ladybird: Browser doesn't work
+Date: Tue, 22 Oct 2024 09:37:55 +0000
+Message-ID: <350266.c2428787124@nixpkgs.nixlore.dev>
+In-Reply-To: <350266@nixpkgs.nixlore.dev>
+References: <350266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350437
-X-GitHub-Login: amalgame21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350266#issuecomment-2428787124
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://wiki.archlinux.org/title/ClamAV#Enabling_real-time_protection_OnAccessScan
+> No.
 
-On-access scanning is the real-time protection daemon which will scan the file while reading, writing or executing it. It can be configured to either notify on detection or prevent/block on detection.
+...can you try it? Does it fix the issue?
 
-The binary `clamonacc` is already in package `clamav` but the module to enable real-time protection OnAccessScan is missing
+In general, if a package does not work on its own and there is an option with the same name, it's likely necessary and you should try enabling it.
 
+> Is there a reason that ladybird needs a system configuration option?
 
----
+Yes, it's because ladybird looks for fonts in standard locations under `$XDG_DATA_DIRS`, and by default NixOS does not put fonts under that location. `programs.ladybird.enable` is almost an alias for `fonts.fontDir.enable`:
 
-Add a :+1: [reaction] to [issues you find important].
+https://github.com/NixOS/nixpkgs/blob/a9b86fc2290b69375c5542b622088eb6eca2a7c3/nixos/modules/programs/ladybird.nix#L12 
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+This will no longer be necessary if/when upstream switches to fontconfig (looks like they are [working on it](https://github.com/LadybirdBrowser/ladybird/pull/1736)).
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/350437
+> Couldn't the necessary fonts be included in the derivation?
+
+No. The fonts you are going to install in your system are not known at package build time. However, we could include a fallback font. I'm reluctant to do that myself because ladybird is a fast-moving target and the package is already pretty complex, but I would probably accept a pr.

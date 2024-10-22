@@ -1,41 +1,41 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "PaulDance" <PaulDance@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprlock: 0.4.1 -> 0.5.0; sdbus-cpp_2: init at 2.0.0
-Date: Tue, 22 Oct 2024 11:11:08 +0000
-Message-ID: <350391.c2428991658@nixpkgs.nixlore.dev>
-In-Reply-To: <350391@nixpkgs.nixlore.dev>
-References: <350391@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_slint-lsp_1.5.1_=E2=86=92_1.8.0?=
+Date: Tue, 22 Oct 2024 11:11:30 +0000
+Message-ID: <350459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350391#issuecomment-2428991658
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350459
+X-GitHub-Login: PaulDance
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- Package name: `slint-lsp`
+- Latest released version: 1.8.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Current version on the unstable channel: 1.5.1
+- Current version on the stable/release channel: 1.5.1
 
-Command: `nixpkgs-review pr 350391`
+- [x] Checked the [nixpkgs pull requests for `slint-lsp`](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+slint-lsp+is%3Aopen)
 
----
-### `x86_64-linux`
+The build maintenance seems to have fallen out of date with the upstream version. Indeed, from the [latest build logs](https://nixpkgs-update-logs.nix-community.org/slint-lsp/2024-10-14.log), it seems the package is attempted to be built with testing code while dev-dependencies are not included somehow. It might be related to a change in features or other compilation options.
 
-  :white_check_mark: 2 packages built:
+It seems [their build process](https://github.com/slint-ui/slint/blob/master/.github/workflows/slint_tool_binary.yaml) is not as simple as `cargo build`, so should be worth comparing to the current Nix side. Also, as the upstream project provides [official builds](https://github.com/slint-ui/slint/releases) for all supported platforms, it might be easier to simply download and extract the adequate `slint-lsp-*` archive rather than recompiling the whole program.
 
-- hyprlock
-- sdbus-cpp_2
+**Notify maintainers**
 
----
-### `aarch64-linux`
+@xgroleau
 
-  :white_check_mark: 2 packages built:
+-----
 
-- hyprlock
-- sdbus-cpp_2
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-### `x86_64-darwin`
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
+GitHub: https://github.com/NixOS/nixpkgs/issues/350459

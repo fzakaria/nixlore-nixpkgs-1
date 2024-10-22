@@ -1,10 +1,12 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hypridle: 0.1.2 -> 0.1.3
-Date: Tue, 22 Oct 2024 02:07:52 +0000
-Message-ID: <350388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hypridle: 0.1.2 -> 0.1.3
+Date: Tue, 22 Oct 2024 02:07:53 +0000
+Message-ID: <350388.patch.08378ef15a4a@nixpkgs.nixlore.dev>
+In-Reply-To: <350388@nixpkgs.nixlore.dev>
+References: <350388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350388/commits/08378ef15a4ab182701f96c0fee614b6f93189c6
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,71 @@ Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/hyprwm/hypridle/compare/v0.1.2...v0.1.3
 Changelog: https://github.com/hyprwm/hypridle/releases/tag/v0.1.3
-
-## Things done
-
-Added hyprutils dependency.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/hy/hypridle/package.nix | 34 ++++++++++++++++------------
+ 1 file changed, 20 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350388
-base-commit: 50db3b6fbb23087df9984f380a83bd0fed13146b
+diff --git a/pkgs/by-name/hy/hypridle/package.nix b/pkgs/by-name/hy/hypridle/package.nix
+index 9eea79c6b46a..9c7799fa9dc7 100644
+--- a/pkgs/by-name/hy/hypridle/package.nix
++++ b/pkgs/by-name/hy/hypridle/package.nix
+@@ -1,25 +1,27 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, pkg-config
+-, cmake
+-, wayland
+-, wayland-protocols
+-, wayland-scanner
+-, hyprlang
+-, sdbus-cpp
+-, systemd
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  cmake,
++  hyprutils,
++  wayland,
++  wayland-protocols,
++  wayland-scanner,
++  hyprlang,
++  sdbus-cpp,
++  systemd,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hypridle";
+-  version = "0.1.2";
++  version = "0.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = "hypridle";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-7Ft5WZTMIjXOGgRCf31DZBwK6RK8xkeKlD5vFXz3gII=";
++    hash = "sha256-4EgQyprji92cmhGaQQsw6eN6cmEkQKs0+MeD7YLgHlg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -30,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     hyprlang
++    hyprutils
+     sdbus-cpp
+     systemd
+     wayland
+@@ -42,6 +45,9 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ iogamaster ];
+     mainProgram = "hypridle";
+-    platforms = [ "aarch64-linux" "x86_64-linux" ];
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
+   };
+ })

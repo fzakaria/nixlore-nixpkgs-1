@@ -1,43 +1,85 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Johannes_J=C3=B6ns?= <34899572+jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python312Packages.mkdocstrings-python: 1.12.0 -> 1.12.2
-Date: Tue, 22 Oct 2024 00:13:24 +0000
-Message-ID: <350376.patch.8aca9126b7c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] discord: various updates (#352190)
+Date: Tue, 22 Oct 2024 00:13:25 +0000
+Message-ID: <350376.patch.9dd6cee54533@nixpkgs.nixlore.dev>
 In-Reply-To: <350376@nixpkgs.nixlore.dev>
 References: <350376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/8aca9126b7c97942e6648e9090cceb422512029a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/9dd6cee54533c8eb163efb0a7ec5afcda1e9c8e4
 X-GitHub-Login: keatonhasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mkdocstrings/python/compare/refs/tags/1.12.0...1.12.2
+* discord-canary: 0.0.508 -> 0.0.509
 
-Changelog: https://github.com/mkdocstrings/python/blob/1.12.2/CHANGELOG.md
+* discord-ptb: 0.0.112 -> 0.0.113
+
+* discord-development: 0.0.32 -> 0.0.33
+
+* pkgsCross.aarch64-darwin.discord-canary: 0.0.617 -> 0.0.618
+
+* pkgsCross.aarch64-darwin.discord-ptb: 0.0.142 -> 0.0.143
 ---
- .../python-modules/mkdocstrings-python/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../instant-messengers/discord/default.nix    | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mkdocstrings-python/default.nix b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-index 47b9e1bf4e67..efb5e612e0a7 100644
---- a/pkgs/development/python-modules/mkdocstrings-python/default.nix
-+++ b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "mkdocstrings-python";
--  version = "1.12.0";
-+  version = "1.12.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "mkdocstrings";
-     repo = "python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Dwh1MQuOjN/quxKlOMIadZ5MR8BrS/s6l4mwSBTfXQE=";
-+    hash = "sha256-dc9RXbrwZS/7eAF0BrGS2kJxG62rB5RLxf3yNZ6+g4Q=";
-   };
- 
-   build-system = [ pdm-backend ];
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index ac97f0d52ffc..7641013f4de6 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -10,15 +10,15 @@ let
+     if stdenv.hostPlatform.isLinux then
+       {
+         stable = "0.0.72";
+-        ptb = "0.0.112";
+-        canary = "0.0.508";
+-        development = "0.0.32";
++        ptb = "0.0.113";
++        canary = "0.0.509";
++        development = "0.0.33";
+       }
+     else
+       {
+         stable = "0.0.323";
+-        ptb = "0.0.142";
+-        canary = "0.0.617";
++        ptb = "0.0.143";
++        canary = "0.0.618";
+         development = "0.0.55";
+       };
+   version = versions.${branch};
+@@ -30,15 +30,15 @@ let
+       };
+       ptb = fetchurl {
+         url = "https://ptb.dl2.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+-        hash = "sha256-wJIVKrP+F6IKeE7rT8vAmWRTtvWj9h3vKJDsPu8x2kQ=";
++        hash = "sha256-1Rhn6pH6KvuhGNTymBK01tA78it7JXekG48XvRZQOiA=";
+       };
+       canary = fetchurl {
+         url = "https://canary.dl2.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+-        hash = "sha256-zvjIVXZtYl9GdDCvKyuU+9+rNhRX4fGLpw9jPKEpFCs=";
++        hash = "sha256-jLAeix6IQ6rqOM8NKNryEeswB5VSzc1lIEI7X7Nrc68=";
+       };
+       development = fetchurl {
+         url = "https://development.dl2.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
+-        hash = "sha256-Ec2kdoVA5NImT4afXi4GZ9GQF8NjT+h7qM7K3w3qrjU=";
++        hash = "sha256-A87sVmaYRjRi0Q9IrXuQBr+yC+FtGgZA2L/9V4WuYbU=";
+       };
+     };
+     x86_64-darwin = {
+@@ -48,11 +48,11 @@ let
+       };
+       ptb = fetchurl {
+         url = "https://ptb.dl2.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
+-        hash = "sha256-69ioQKRoQ1RTO39BdVppOuwQb/6ylnSy1luMAX5TCeQ=";
++        hash = "sha256-ZbHz0OR7p873U7YpwsHxa3Uuf3uPsmVOQF9exARQzdI=";
+       };
+       canary = fetchurl {
+         url = "https://canary.dl2.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
+-        hash = "sha256-L/nnwHNPni93axBvXS4MH/NuoQbl7Ugva2sozVg6GEk=";
++        hash = "sha256-UsJRw7gforZ1OAA6GNtXuTe/y95mIr7R6MRa+qe44tk=";
+       };
+       development = fetchurl {
+         url = "https://development.dl2.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";

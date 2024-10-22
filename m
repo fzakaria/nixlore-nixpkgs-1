@@ -1,27 +1,17 @@
-From: "xinyangli" <xinyangli@users.noreply.github.com>
+From: "faye2go" <faye2go@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocis: init at 5.0.9
-Date: Mon, 21 Oct 2024 07:23:01 +0000
-Message-ID: <340706.rc1808236511@nixpkgs.nixlore.dev>
-In-Reply-To: <340706.rc1807918905@nixpkgs.nixlore.dev>
-References: <340706@nixpkgs.nixlore.dev> <340706.rc1807918905@nixpkgs.nixlore.dev>
+Subject: Re: swaync cannot download album art
+Date: Tue, 22 Oct 2024 01:50:35 +0000
+Message-ID: <340623.c2428046884@nixpkgs.nixlore.dev>
+In-Reply-To: <340623@nixpkgs.nixlore.dev>
+References: <340623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340706#discussion_r1808236511
-X-GitHub-Login: xinyangli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340623#issuecomment-2428046884
+X-GitHub-Login: faye2go
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oc/ocis/package.nix b/pkgs/by-name/oc/ocis/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    nodejs
-> +    pnpm.configHook
-> +  ];
-> +
-> +  pnpmDeps = pnpm.fetchDeps {
-> +    inherit pname version src;
-> +    sourceRoot = "${src.name}/services/idp";
-> +    hash = "sha256-ojrgoyl+xBsgEsx3d3gv5Wf6ziabHoFkEpAoDZcYavo=";
+stumbled onto the same problem. 
 
-@Scrumplex Done! Thanks for the update.
+putting `services.gvfs.enable = true;` in my configuration.nix fixed it

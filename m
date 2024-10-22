@@ -1,60 +1,23 @@
-From: "George Huebner" <george@feyor.sh>
+From: "bmillwood" <bmillwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtkwave: use desktopToDarwinBundle
-Date: Tue, 22 Oct 2024 14:15:56 +0000
-Message-ID: <350494.patch.8e10a518ef76@nixpkgs.nixlore.dev>
-In-Reply-To: <350494@nixpkgs.nixlore.dev>
-References: <350494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.05] factorio_2 + factorio-space-age: init at 2.0.8
+Date: Tue, 22 Oct 2024 14:16:08 +0000
+Message-ID: <350379.c2429415277@nixpkgs.nixlore.dev>
+In-Reply-To: <350379@nixpkgs.nixlore.dev>
+References: <350379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350494/commits/8e10a518ef7614779a6db04e6cd6c2a4ce4a88d7
-X-GitHub-Login: Feyorsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350379#issuecomment-2429415277
+X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has the primary benefit of preventing the name of the wrapper
-from leaking into the UI and process info (see #60260 for more info).
----
- .../science/electronics/gtkwave/default.nix       | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+> So we want to backport a major update which is explicitly breaking and recommend to start a new map to stable?
 
-diff --git a/pkgs/applications/science/electronics/gtkwave/default.nix b/pkgs/applications/science/electronics/gtkwave/default.nix
-index 5649b6bb5a77..1c4a27a2e83c 100644
---- a/pkgs/applications/science/electronics/gtkwave/default.nix
-+++ b/pkgs/applications/science/electronics/gtkwave/default.nix
-@@ -12,6 +12,7 @@
- , tk
- , wrapGAppsHook3
- , xz
-+, desktopToDarwinBundle
- }:
- 
- stdenv.mkDerivation rec {
-@@ -23,7 +24,11 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-XalIY/suXYjMAZ4r/cZ2AiOYETiUtYXYZOEcqDQbJNg=";
-   };
- 
--  nativeBuildInputs = [ pkg-config wrapGAppsHook3 ];
-+  nativeBuildInputs = [
-+    pkg-config wrapGAppsHook3
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    desktopToDarwinBundle
-+  ];
-   buildInputs = [ bzip2 glib gperf gtk3 judy tcl tk xz ]
-     ++ lib.optional stdenv.hostPlatform.isDarwin gtk-mac-integration;
- 
-@@ -42,6 +47,14 @@ stdenv.mkDerivation rec {
-     "--enable-gtk3"
-   ];
- 
-+  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    mv $out/bin/.gtkwave-wrapped $out/Applications/GTKWave.app/Contents/MacOS/.gtkwave-wrapped
-+    makeWrapper $out/Applications/GTKWave.app/Contents/MacOS/.gtkwave-wrapped $out/Applications/GTKWave.app/Contents/MacOS/GTKWave \
-+      --inherit-argv0 \
-+      "''${gappsWrapperArgs[@]}"
-+    ln -sf $out/Applications/GTKWave.app/Contents/MacOS/GTKWave $out/bin/gtkwave
-+  '';
-+
-   meta = {
-     description = "VCD/Waveform viewer for Unix and Win32";
-     homepage = "https://gtkwave.sourceforge.net";
+The pop-up that recommends that you start a new game when you're loading a save is only there if you switch from base Factorio to space age, which also means switching which package you're installing, so I think it's reasonable to at least backport the new package. (I just checked and disabling the three mods that Space Age adds is sufficient to disable the warning.)
+
+The upgrade of base factorio from 1.1.107 to 2.0.7 is certainly bigger and more fraught than the average Factorio upgrade, but I'm not sure it's of a fundamentally different kind. A bunch of recipes and entities get replaced, some technologies get changed, and there are some balance changes, but it is at least intended that people are able to upgrade their saves.
+
+*shrug* My guess is that this is what people will want (it's certainly what I will want), but I can see the argument the other way. Let me know if you want any of:
+- a separate backport of base from 1.1.107 to 1.1.110
+- a backport that attempts to just add the space-age package while leaving the base package on the 1.x series

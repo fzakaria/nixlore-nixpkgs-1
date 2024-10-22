@@ -1,39 +1,54 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gummy: 0.6.0 -> 0.6.1
-Date: Tue, 22 Oct 2024 11:41:58 +0000
-Message-ID: <350466.patch.2bbb02137226@nixpkgs.nixlore.dev>
-In-Reply-To: <350466@nixpkgs.nixlore.dev>
-References: <350466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lib/types: make pattern of strMatching accessible
+Date: Tue, 22 Oct 2024 11:42:03 +0000
+Message-ID: <350467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350466/commits/2bbb02137226b75e81658c584513993f17f88e1c
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350467
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gu/gummy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Makes `pattern` of `strMatching` accessible in the option tree.
 
-diff --git a/pkgs/by-name/gu/gummy/package.nix b/pkgs/by-name/gu/gummy/package.nix
-index 7761ece19897..2b34d02d5b0a 100644
---- a/pkgs/by-name/gu/gummy/package.nix
-+++ b/pkgs/by-name/gu/gummy/package.nix
-@@ -19,14 +19,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gummy";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "fusco";
-     repo = "gummy";
-     rev = finalAttrs.version;
--    hash = "sha256-kATieFf+dEpcYgSEPoETacP7R+u2dOrg7rOhIkNQ1uE=";
-+    hash = "sha256-ic+kTBoirMX6g79NdNoeFbNNo1LYg/z+nlt/GAB6UyQ=";
-   };
- 
-   nativeBuildInputs = [
+Thus this allows to generate for example json-schema validation
+https://json-schema.org/understanding-json-schema/reference/regular_expressions
+
+Context: I am building a Frontend that is partially derived from those options. Exposing the pattern is very helpfull in that case.
+Otherwise my users get evalModules eval stacktraces. Which is after the field was submitted / sent to the server.
+If i knew the pattern upfront then i can display feedback as the user types.
+
+## Things  done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350467
+base-commit: b61c03c641bdb05993e2a0edc00f3bfa60759915

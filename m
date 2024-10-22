@@ -1,47 +1,95 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.djangorestframework-jsonp: init at 1.0.2
-Date: Tue, 22 Oct 2024 08:21:28 +0000
-Message-ID: <350423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.djangorestframework-jsonp: init at 1.0.2
+Date: Tue, 22 Oct 2024 08:21:29 +0000
+Message-ID: <350423.patch.d56e52fd4634@nixpkgs.nixlore.dev>
+In-Reply-To: <350423@nixpkgs.nixlore.dev>
+References: <350423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350423/commits/d56e52fd4634e10678333a34d7b37960dde8c832
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding Python module [djangorestframework-jsonp](https://github.com/jpadilla/django-rest-framework-jsonp), "JSONP support for Django REST Framework".
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../djangorestframework-jsonp/default.nix     | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/djangorestframework-jsonp/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350423
-base-commit: da466ad6602f7eff6c4ecfa78b3a1e5fb89886e9
+diff --git a/pkgs/development/python-modules/djangorestframework-jsonp/default.nix b/pkgs/development/python-modules/djangorestframework-jsonp/default.nix
+new file mode 100644
+index 000000000000..af0b28037d7f
+--- /dev/null
++++ b/pkgs/development/python-modules/djangorestframework-jsonp/default.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  django,
++  python,
++  pytest-django,
++  pytestCheckHook,
++  djangorestframework,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "djangorestframework-jsonp";
++  version = "1.0.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jpadilla";
++    repo = "django-rest-framework-jsonp";
++    rev = "refs/tags/${version}";
++    hash = "sha256-4mIO69GhtvbQBtztHVQYIDDDSZpKg0g7BFNHEupiYTs=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    django
++    djangorestframework
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    pytest-django
++  ];
++
++  # Test fail with Django >=4
++  # https://github.com/jpadilla/django-rest-framework-jsonp/issues/14
++  doCheck = false;
++
++  checkPhase = ''
++    runHook preCheck
++    rm tests/test_renderers.py
++    ${python.interpreter} runtests.py
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [ "rest_framework_jsonp" ];
++
++  meta = {
++    description = "JSONP support for Django REST Framework";
++    homepage = "https://jpadilla.github.io/django-rest-framework-jsonp/";
++    license = lib.licenses.bsd3;
++    maintainers = [ lib.maintainers.onny ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index edde228999dd..37cf738aeaf4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3522,6 +3522,8 @@ self: super: with self; {
+ 
+   djangorestframework-guardian2 = callPackage ../development/python-modules/djangorestframework-guardian2 { };
+ 
++  djangorestframework-jsonp = callPackage ../development/python-modules/djangorestframework-jsonp { };
++
+   djangorestframework-recursive = callPackage ../development/python-modules/djangorestframework-recursive { };
+ 
+   djangorestframework-simplejwt = callPackage ../development/python-modules/djangorestframework-simplejwt { };

@@ -1,28 +1,28 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] hasl: init at 0.4.0
-Date: Tue, 22 Oct 2024 06:04:49 +0000
-Message-ID: <350411.patch.fb009943e68c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] ibis: init at 0.14.0
+Date: Tue, 22 Oct 2024 06:04:50 +0000
+Message-ID: <350411.patch.8c13d45fcb7f@nixpkgs.nixlore.dev>
 In-Reply-To: <350411@nixpkgs.nixlore.dev>
 References: <350411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350411/commits/fb009943e68c90aa1c9fc3899d8aa7f1c3d0c162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350411/commits/8c13d45fcb7fd5ef0349931f9f576d450e141b37
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/hasl/package.nix | 56 ++++++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/ha/hasl/package.nix
+ pkgs/by-name/ib/ibis/package.nix | 60 ++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/ib/ibis/package.nix
 
-diff --git a/pkgs/by-name/ha/hasl/package.nix b/pkgs/by-name/ha/hasl/package.nix
+diff --git a/pkgs/by-name/ib/ibis/package.nix b/pkgs/by-name/ib/ibis/package.nix
 new file mode 100644
-index 000000000000..70d7fcdbc2f2
+index 000000000000..fc4f019c29b4
 --- /dev/null
-+++ b/pkgs/by-name/ha/hasl/package.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/by-name/ib/ibis/package.nix
+@@ -0,0 +1,60 @@
 +{
 +  lib,
 +  stdenv,
@@ -33,12 +33,14 @@ index 000000000000..70d7fcdbc2f2
 +  gobject-introspection,
 +  glib,
 +  gi-docgen,
-+  libidn,
++  birb,
++  hasl,
++  pango,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "hasl";
-+  version = "0.4.0";
++  pname = "ibis";
++  version = "0.14.0";
 +
 +  outputs = [
 +    "out"
@@ -47,9 +49,9 @@ index 000000000000..70d7fcdbc2f2
 +  ];
 +
 +  src = fetchhg {
-+    url = "https://keep.imfreedom.org/hasl/hasl";
++    url = "https://keep.imfreedom.org/ibis/ibis";
 +    rev = "v${finalAttrs.version}";
-+    hash = "sha256-BYgVTtPn7GSGsC4eH0eDGnrGE4+rA8K0P9JiML9JcC4=";
++    hash = "sha256-DtRn3+HyahMdpxhkg66NtaXLDgdX8VKPUaEKKe4iO0A=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -64,7 +66,9 @@ index 000000000000..70d7fcdbc2f2
 +  buildInputs = [
 +    glib
 +    gi-docgen
-+    libidn
++    birb
++    hasl
++    pango
 +  ];
 +
 +  strictDeps = true;
@@ -72,8 +76,8 @@ index 000000000000..70d7fcdbc2f2
 +  doCheck = true;
 +
 +  meta = {
-+    description = "Hassle-free Authentication and Security Layer client library";
-+    homepage = "https://keep.imfreedom.org/hasl/hasl";
++    description = "GObject based IRCv3 library";
++    homepage = "https://keep.imfreedom.org/ibis/ibis";
 +    license = lib.licenses.lgpl21Plus;
 +    maintainers = with lib.maintainers; [ aleksana ];
 +    platforms = lib.platforms.unix;

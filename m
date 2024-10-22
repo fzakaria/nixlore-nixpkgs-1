@@ -1,68 +1,55 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] scx.full: init
-Date: Tue, 22 Oct 2024 00:13:11 +0000
-Message-ID: <350376.patch.74a0f32e9adf@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] multitail: 7.1.3 -> 7.1.5
+Date: Tue, 22 Oct 2024 00:13:12 +0000
+Message-ID: <350376.patch.e419a401299f@nixpkgs.nixlore.dev>
 In-Reply-To: <350376@nixpkgs.nixlore.dev>
 References: <350376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/74a0f32e9adfb313279610e35664ad2b70dc9233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/e419a401299f409dc8909113a51e805f00e85125
 X-GitHub-Login: keatonhasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package combines the Rust and C based schedulers.
-This is likely to be the default in the upcoming nixos module.
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 ---
- pkgs/os-specific/linux/scx/default.nix  |  1 +
- pkgs/os-specific/linux/scx/scx_full.nix | 28 +++++++++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/os-specific/linux/scx/scx_full.nix
+ pkgs/tools/misc/multitail/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/scx/default.nix b/pkgs/os-specific/linux/scx/default.nix
-index 807216ba1799..e064e45c50cb 100644
---- a/pkgs/os-specific/linux/scx/default.nix
-+++ b/pkgs/os-specific/linux/scx/default.nix
-@@ -70,6 +70,7 @@ let
-     { rustland = import ./scx_rustland; }
-     { rusty = import ./scx_rusty; }
-     { csheds = import ./scx_csheds.nix; }
-+    { full = import ./scx_full.nix; }
-   ];
- in
- (lib.mapAttrs (name: scheduler: callPackage scheduler { inherit mkScxScheduler; }) schedulers)
-diff --git a/pkgs/os-specific/linux/scx/scx_full.nix b/pkgs/os-specific/linux/scx/scx_full.nix
-new file mode 100644
-index 000000000000..48254ee4c2c8
---- /dev/null
-+++ b/pkgs/os-specific/linux/scx/scx_full.nix
-@@ -0,0 +1,28 @@
-+{
-+  stdenv,
-+  lib,
-+  scx,
-+  mkScxScheduler,
-+}:
-+scx.csheds.overrideAttrs (oldAttrs: {
-+  pname = "scx_full";
-+  postInstall =
-+    (oldAttrs.postInstall or "")
-+    + ''
-+      cp ${lib.getExe scx.bpfland} $out/bin/
-+      cp ${lib.getExe scx.lavd} $out/bin/
-+      cp ${lib.getExe scx.layered} $out/bin/
-+      cp ${lib.getExe scx.rlfifo} $out/bin/
-+      cp ${lib.getExe scx.rustland} $out/bin/
-+      cp ${lib.getExe scx.rusty} $out/bin/
-+    '';
+diff --git a/pkgs/tools/misc/multitail/default.nix b/pkgs/tools/misc/multitail/default.nix
+index 80875dec8f71..5a89b997512e 100644
+--- a/pkgs/tools/misc/multitail/default.nix
++++ b/pkgs/tools/misc/multitail/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub, ncurses, pkg-config, cmake }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "7.1.3";
++  version = "7.1.5";
+   pname = "multitail";
+ 
+   src = fetchFromGitHub {
+     owner = "folkertvanheusden";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-4iAFxDAS3gthYPECzyFj0AKzIGwZ9hTJ96fCnQGLbXU=";
++    hash = "sha256-c9NlQLgHngNBbADZ6/legWFaKHJAQR/LZIfh8bJoc4Y=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config cmake ];
+@@ -16,8 +16,11 @@ stdenv.mkDerivation rec {
+   buildInputs = [ ncurses ];
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp bin/multitail $out/bin
++    runHook preInstall
 +
-+  meta = oldAttrs.meta // {
-+    description = "Sched-ext C and Rust userspace schedulers";
-+    longDescription = ''
-+      This includes C based schedulers such as scx_central, scx_flatcg,
-+      scx_pair, scx_qmap, scx_simple, scx_userland and Rust based schedulers
-+      like scx_rustland, scx_bpfland, scx_lavd, scx_layered, scx_rlfifo.
-+    '';
-+  };
-+})
++    install -Dm755 multitail -t $out/bin/
++
++    runHook postInstall
+   '';
+ 
+   hardeningDisable = [ "format" ];

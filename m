@@ -1,35 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "JakeHillion" <JakeHillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustdesk: 1.3.0 -> 1.3.1
-Date: Tue, 22 Oct 2024 17:13:04 +0000
-Message-ID: <349891.c2429828426@nixpkgs.nixlore.dev>
-In-Reply-To: <349891@nixpkgs.nixlore.dev>
-References: <349891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/resilio: set rslsync gid
+Date: Tue, 22 Oct 2024 17:20:08 +0000
+Message-ID: <350055.c2429841799@nixpkgs.nixlore.dev>
+In-Reply-To: <350055@nixpkgs.nixlore.dev>
+References: <350055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349891#issuecomment-2429828426
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350055#issuecomment-2429841799
+X-GitHub-Login: JakeHillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 349891`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rustdesk
-
----
-### `aarch64-linux`
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+There are no maintainers listed for the nixos module, I am willing to add myself but not sure what the etiquette is there. Will tag the maintainers for the Nix package in a week or so if this doesn't get approval as it's a tiny bug fix.

@@ -1,800 +1,702 @@
-From: "ben9986" <38633150+Ben9986@users.noreply.github.com>
+From: "emacsen" <emacsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krohnkite: 0.9.8.2 -> 0.9.8.3
-Date: Tue, 22 Oct 2024 22:08:53 +0000
-Message-ID: <350558.patch.16fadbbc8b3d@nixpkgs.nixlore.dev>
-In-Reply-To: <350558@nixpkgs.nixlore.dev>
-References: <350558@nixpkgs.nixlore.dev>
+Subject: Build failure: pyinfra
+Date: Tue, 22 Oct 2024 22:22:20 +0000
+Message-ID: <350559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350558/commits/16fadbbc8b3d9830ade8fb5cfacd33bf289f8300
-X-GitHub-Login: Ben9986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350559
+X-GitHub-Login: emacsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/third-party/krohnkite/default.nix    |   6 +-
- .../third-party/krohnkite/package-lock.json   | 240 ++++++------------
- 2 files changed, 84 insertions(+), 162 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/kde/third-party/krohnkite/default.nix b/pkgs/kde/third-party/krohnkite/default.nix
-index d9c85dd224cb..b4a2d2b64940 100644
---- a/pkgs/kde/third-party/krohnkite/default.nix
-+++ b/pkgs/kde/third-party/krohnkite/default.nix
-@@ -9,16 +9,16 @@
- }:
- buildNpmPackage rec {
-   pname = "krohnkite";
--  version = "0.9.8.2";
-+  version = "0.9.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "anametologin";
-     repo = "krohnkite";
-     rev = "refs/tags/${version}";
--    hash = "sha256-chADfJ1zaufnwi4jHbEN1Oec3XFNw0YsZxLFhnY3T9w=";
-+    hash = "sha256-PiGpYOKvBpwkPfDWHlOhq7dwyBYzfzfJVURiEC1a78g=";
-   };
- 
--  npmDepsHash = "sha256-3yE2gyyVkLn/dPDG9zDdkHAEb4/hqTJdyMXE5Y6Z5pM=";
-+  npmDepsHash = "sha256-IUGRxDCn/aEebCgDPElEPKOxfoYmLoFHVROkTJpNISY=";
- 
-   dontWrapQtApps = true;
- 
-diff --git a/pkgs/kde/third-party/krohnkite/package-lock.json b/pkgs/kde/third-party/krohnkite/package-lock.json
-index 91884ce5f4c6..936c0ffedd64 100644
---- a/pkgs/kde/third-party/krohnkite/package-lock.json
-+++ b/pkgs/kde/third-party/krohnkite/package-lock.json
-@@ -1,12 +1,12 @@
- {
-   "name": "krohnkite",
--  "version": "0.9.7",
-+  "version": "0.9.8.3",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "krohnkite",
--      "version": "0.9.7",
-+      "version": "0.9.8.3",
-       "license": "MIT",
-       "devDependencies": {
-         "mocha": "^10.4.0",
-@@ -14,11 +14,10 @@
-       }
-     },
-     "node_modules/ansi-colors": {
--      "version": "4.1.3",
--      "resolved": "https://registry.npmjs.org/ansi-colors/-/ansi-colors-4.1.3.tgz",
--      "integrity": "sha512-/6w/C21Pm1A7aZitlI5Ni/2J6FFQN8i1Cvz3kHABAAbw93v/NlvKdVOqz7CCWz/3iv/JplRSEEZ83XION15ovw==",
-+      "version": "4.1.1",
-+      "resolved": "https://registry.npmjs.org/ansi-colors/-/ansi-colors-4.1.1.tgz",
-+      "integrity": "sha512-JoX0apGbHaUJBNl6yF+p6JAFYZ666/hhCGKN5t9QFjbJQKUU/g8MNbFDbvfrgKXvI1QpZplPOnwIo99lX/AAmA==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=6"
-       }
-@@ -28,7 +27,6 @@
-       "resolved": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz",
-       "integrity": "sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=8"
-       }
-@@ -38,7 +36,6 @@
-       "resolved": "https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz",
-       "integrity": "sha512-zbB9rCJAT1rbjiVDb2hqKFHNYLxgtk8NURxZ3IZwD3F6NtxbXZQCnnSi1Lkx+IDohdPlFp222wVALIheZJQSEg==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "color-convert": "^2.0.1"
-       },
-@@ -54,7 +51,6 @@
-       "resolved": "https://registry.npmjs.org/anymatch/-/anymatch-3.1.3.tgz",
-       "integrity": "sha512-KMReFUr0B4t+D+OBkjR3KYqvocp2XaSzO55UcB6mgQMd3KbcE+mWTyvVV7D/zsdEbNnV6acZUutkiHQXvTr1Rw==",
-       "dev": true,
--      "license": "ISC",
-       "dependencies": {
-         "normalize-path": "^3.0.0",
-         "picomatch": "^2.0.4"
-@@ -67,22 +63,19 @@
-       "version": "2.0.1",
-       "resolved": "https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz",
-       "integrity": "sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==",
--      "dev": true,
--      "license": "Python-2.0"
-+      "dev": true
-     },
-     "node_modules/balanced-match": {
-       "version": "1.0.2",
-       "resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
-       "integrity": "sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==",
--      "dev": true,
--      "license": "MIT"
-+      "dev": true
-     },
-     "node_modules/binary-extensions": {
-       "version": "2.3.0",
-       "resolved": "https://registry.npmjs.org/binary-extensions/-/binary-extensions-2.3.0.tgz",
-       "integrity": "sha512-Ceh+7ox5qe7LJuLHoY0feh3pHuUDHAcRUeyL2VYghZwfpkNIy/+8Ocg0a3UuSoYzavmylwuLWQOf3hl0jjMMIw==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=8"
-       },
-@@ -95,7 +88,6 @@
-       "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.0.1.tgz",
-       "integrity": "sha512-XnAIvQ8eM+kC6aULx6wuQiwVsnzsi9d3WxzV3FpWTGA19F621kwdbsAcFKXgKUHZWsy+mY6iL1sHTxWEFCytDA==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "balanced-match": "^1.0.0"
-       }
-@@ -105,7 +97,6 @@
-       "resolved": "https://registry.npmjs.org/braces/-/braces-3.0.3.tgz",
-       "integrity": "sha512-yQbXgO/OSZVD2IsiLlro+7Hf6Q18EJrKSEsdoMzKePKXct3gvD8oLcOQdIzGupr5Fj+EDe8gO/lxc1BzfMpxvA==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "fill-range": "^7.1.1"
-       },
-@@ -117,15 +108,13 @@
-       "version": "1.3.1",
-       "resolved": "https://registry.npmjs.org/browser-stdout/-/browser-stdout-1.3.1.tgz",
-       "integrity": "sha512-qhAVI1+Av2X7qelOfAIYwXONood6XlZE/fXaBSmW/T5SzLAmCgzi+eiWE7fUvbHaeNBQH13UftjpXxsfLkMpgw==",
--      "dev": true,
--      "license": "ISC"
-+      "dev": true
-     },
-     "node_modules/camelcase": {
-       "version": "6.3.0",
-       "resolved": "https://registry.npmjs.org/camelcase/-/camelcase-6.3.0.tgz",
-       "integrity": "sha512-Gmy6FhYlCY7uOElZUSbxo2UCDH8owEk996gkbrpsgGtrJLM3J7jGxl9Ic7Qwwj4ivOE5AWZWRMecDdF7hqGjFA==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=10"
-       },
-@@ -138,7 +127,6 @@
-       "resolved": "https://registry.npmjs.org/chalk/-/chalk-4.1.2.tgz",
-       "integrity": "sha512-oKnbhFyRIXpUuez8iBMmyEa4nbj4IOQyuhc/wy9kY7/WVPcwIO9VA668Pu8RkO7+0G76SLROeyw9CpQ061i4mA==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "ansi-styles": "^4.1.0",
-         "supports-color": "^7.1.0"
-@@ -155,7 +143,6 @@
-       "resolved": "https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz",
-       "integrity": "sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "has-flag": "^4.0.0"
-       },
-@@ -164,11 +151,16 @@
-       }
-     },
-     "node_modules/chokidar": {
--      "version": "3.6.0",
--      "resolved": "https://registry.npmjs.org/chokidar/-/chokidar-3.6.0.tgz",
--      "integrity": "sha512-7VT13fmjotKpGipCW9JEQAusEPE+Ei8nl6/g4FBAmIm0GOOLMua9NDDo/DWp0ZAxCr3cPq5ZpBqmPAQgDda2Pw==",
-+      "version": "3.5.3",
-+      "resolved": "https://registry.npmjs.org/chokidar/-/chokidar-3.5.3.tgz",
-+      "integrity": "sha512-Dr3sfKRP6oTcjf2JmUmFJfeVMvXBdegxB0iVQ5eb2V10uFJUCAS8OByZdVAyVb8xXNz3GjjTgj9kLWsZTqE6kw==",
-       "dev": true,
--      "license": "MIT",
-+      "funding": [
-+        {
-+          "type": "individual",
-+          "url": "https://paulmillr.com/funding/"
-+        }
-+      ],
-       "dependencies": {
-         "anymatch": "~3.1.2",
-         "braces": "~3.0.2",
-@@ -181,9 +173,6 @@
-       "engines": {
-         "node": ">= 8.10.0"
-       },
--      "funding": {
--        "url": "https://paulmillr.com/funding/"
--      },
-       "optionalDependencies": {
-         "fsevents": "~2.3.2"
-       }
-@@ -193,7 +182,6 @@
-       "resolved": "https://registry.npmjs.org/cliui/-/cliui-7.0.4.tgz",
-       "integrity": "sha512-OcRE68cOsVMXp1Yvonl/fzkQOyjLSu/8bhPDfQt0e0/Eb283TKP20Fs2MqoPsr9SwA595rRCA+QMzYc9nBP+JQ==",
-       "dev": true,
--      "license": "ISC",
-       "dependencies": {
-         "string-width": "^4.2.0",
-         "strip-ansi": "^6.0.0",
-@@ -205,7 +193,6 @@
-       "resolved": "https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz",
-       "integrity": "sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "color-name": "~1.1.4"
-       },
-@@ -217,17 +204,15 @@
-       "version": "1.1.4",
-       "resolved": "https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz",
-       "integrity": "sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA==",
--      "dev": true,
--      "license": "MIT"
-+      "dev": true
-     },
-     "node_modules/debug": {
--      "version": "4.3.7",
--      "resolved": "https://registry.npmjs.org/debug/-/debug-4.3.7.tgz",
--      "integrity": "sha512-Er2nc/H7RrMXZBFCEim6TCmMk02Z8vLC2Rbi1KEBggpo0fS6l0S1nnapwmIi3yW/+GOJap1Krg4w0Hg80oCqgQ==",
-+      "version": "4.3.4",
-+      "resolved": "https://registry.npmjs.org/debug/-/debug-4.3.4.tgz",
-+      "integrity": "sha512-PRWFHuSU3eDtQJPvnNY7Jcket1j0t5OuOsFzPPzsekD52Zl8qUfFIPEiswXqIvHWGVHOgX+7G/vCNNhehwxfkQ==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
--        "ms": "^2.1.3"
-+        "ms": "2.1.2"
-       },
-       "engines": {
-         "node": ">=6.0"
-@@ -238,12 +223,17 @@
-         }
-       }
-     },
-+    "node_modules/debug/node_modules/ms": {
-+      "version": "2.1.2",
-+      "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.2.tgz",
-+      "integrity": "sha512-sGkPx+VjMtmA6MX27oA4FBFELFCZZ4S4XqeGOXCv68tT+jb3vk/RyaKWP0PTKyWtmLSM0b+adUTEvbs1PEaH2w==",
-+      "dev": true
-+    },
-     "node_modules/decamelize": {
-       "version": "4.0.0",
-       "resolved": "https://registry.npmjs.org/decamelize/-/decamelize-4.0.0.tgz",
-       "integrity": "sha512-9iE1PgSik9HeIIw2JO94IidnE3eBoQrFJ3w7sFuzSX4DpmZ3v5sZpUiV5Swcf6mQEF+Y0ru8Neo+p+nyh2J+hQ==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=10"
-       },
-@@ -252,11 +242,10 @@
-       }
-     },
-     "node_modules/diff": {
--      "version": "5.2.0",
--      "resolved": "https://registry.npmjs.org/diff/-/diff-5.2.0.tgz",
--      "integrity": "sha512-uIFDxqpRZGZ6ThOk84hEfqWoHx2devRFvpTZcTHur85vImfaxUbTW9Ryh4CpCuDnToOP1CEtXKIgytHBPVff5A==",
-+      "version": "5.0.0",
-+      "resolved": "https://registry.npmjs.org/diff/-/diff-5.0.0.tgz",
-+      "integrity": "sha512-/VTCrvm5Z0JGty/BWHljh+BAiw3IK+2j87NGMu8Nwc/f48WoDAC395uomO9ZD117ZOBaHmkX1oyLvkVM/aIT3w==",
-       "dev": true,
--      "license": "BSD-3-Clause",
-       "engines": {
-         "node": ">=0.3.1"
-       }
-@@ -265,15 +254,13 @@
-       "version": "8.0.0",
-       "resolved": "https://registry.npmjs.org/emoji-regex/-/emoji-regex-8.0.0.tgz",
-       "integrity": "sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==",
--      "dev": true,
--      "license": "MIT"
-+      "dev": true
-     },
-     "node_modules/escalade": {
--      "version": "3.2.0",
--      "resolved": "https://registry.npmjs.org/escalade/-/escalade-3.2.0.tgz",
--      "integrity": "sha512-WUj2qlxaQtO4g6Pq5c29GTcWGDyd8itL8zTlipgECz3JesAiiOKotd8JU6otB3PACgG6xkJUyVhboMS+bje/jA==",
-+      "version": "3.1.2",
-+      "resolved": "https://registry.npmjs.org/escalade/-/escalade-3.1.2.tgz",
-+      "integrity": "sha512-ErCHMCae19vR8vQGe50xIsVomy19rg6gFu3+r3jkEO46suLMWBksvVyoGgQV+jOfl84ZSOSlmv6Gxa89PmTGmA==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=6"
-       }
-@@ -283,7 +270,6 @@
-       "resolved": "https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-4.0.0.tgz",
-       "integrity": "sha512-TtpcNJ3XAzx3Gq8sWRzJaVajRs0uVxA2YAkdb1jm2YkPz4G6egUFAyA3n5vtEIZefPk5Wa4UXbKuS5fKkJWdgA==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=10"
-       },
-@@ -296,7 +282,6 @@
-       "resolved": "https://registry.npmjs.org/fill-range/-/fill-range-7.1.1.tgz",
-       "integrity": "sha512-YsGpe3WHLK8ZYi4tWDg2Jy3ebRz2rXowDxnld4bkQB00cc/1Zw9AWnC0i9ztDJitivtQvaI9KaLyKrc+hBW0yg==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "to-regex-range": "^5.0.1"
-       },
-@@ -309,7 +294,6 @@
-       "resolved": "https://registry.npmjs.org/find-up/-/find-up-5.0.0.tgz",
-       "integrity": "sha512-78/PXT1wlLLDgTzDs7sjq9hzz0vXD+zn+7wypEe4fXQxCmdmqfGsEPQxmiCSQI3ajFV91bVSsvNtrJRiW6nGng==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "locate-path": "^6.0.0",
-         "path-exists": "^4.0.0"
-@@ -326,7 +310,6 @@
-       "resolved": "https://registry.npmjs.org/flat/-/flat-5.0.2.tgz",
-       "integrity": "sha512-b6suED+5/3rTpUBdG1gupIl8MPFCAMA0QXwmljLhvCUKcUvdE4gWky9zpuGCcXHOsz4J9wPGNWq6OKpmIzz3hQ==",
-       "dev": true,
--      "license": "BSD-3-Clause",
-       "bin": {
-         "flat": "cli.js"
-       }
-@@ -335,30 +318,13 @@
-       "version": "1.0.0",
-       "resolved": "https://registry.npmjs.org/fs.realpath/-/fs.realpath-1.0.0.tgz",
-       "integrity": "sha512-OO0pH2lK6a0hZnAdau5ItzHPI6pUlvI7jMVnxUQRtw4owF2wk8lOSabtGDCTP4Ggrg2MbGnWO9X8K1t4+fGMDw==",
--      "dev": true,
--      "license": "ISC"
--    },
--    "node_modules/fsevents": {
--      "version": "2.3.3",
--      "resolved": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz",
--      "integrity": "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==",
--      "dev": true,
--      "hasInstallScript": true,
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "darwin"
--      ],
--      "engines": {
--        "node": "^8.16.0 || ^10.6.0 || >=11.0.0"
--      }
-+      "dev": true
-     },
-     "node_modules/get-caller-file": {
-       "version": "2.0.5",
-       "resolved": "https://registry.npmjs.org/get-caller-file/-/get-caller-file-2.0.5.tgz",
-       "integrity": "sha512-DyFP3BM/3YHTQOCUL/w0OZHR0lpKeGrxotcHWcqNEdnltqFwXVfhEBQ94eIo34AfQpo0rGki4cyIiftY06h2Fg==",
-       "dev": true,
--      "license": "ISC",
-       "engines": {
-         "node": "6.* || 8.* || >= 10.*"
-       }
-@@ -369,7 +335,6 @@
-       "integrity": "sha512-r8hpEjiQEYlF2QU0df3dS+nxxSIreXQS1qRhMJM0Q5NDdR386C7jb7Hwwod8Fgiuex+k0GFjgft18yvxm5XoCQ==",
-       "deprecated": "Glob versions prior to v9 are no longer supported",
-       "dev": true,
--      "license": "ISC",
-       "dependencies": {
-         "fs.realpath": "^1.0.0",
-         "inflight": "^1.0.4",
-@@ -389,7 +354,6 @@
-       "resolved": "https://registry.npmjs.org/glob-parent/-/glob-parent-5.1.2.tgz",
-       "integrity": "sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==",
-       "dev": true,
--      "license": "ISC",
-       "dependencies": {
-         "is-glob": "^4.0.1"
-       },
-@@ -402,7 +366,6 @@
-       "resolved": "https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz",
-       "integrity": "sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=8"
-       }
-@@ -412,7 +375,6 @@
-       "resolved": "https://registry.npmjs.org/he/-/he-1.2.0.tgz",
-       "integrity": "sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==",
-       "dev": true,
--      "license": "MIT",
-       "bin": {
-         "he": "bin/he"
-       }
-@@ -423,7 +385,6 @@
-       "integrity": "sha512-k92I/b08q4wvFscXCLvqfsHCrjrF7yiXsQuIVvVE7N82W3+aqpzuUdBbfhWcy/FZR3/4IgflMgKLOsvPDrGCJA==",
-       "deprecated": "This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.",
-       "dev": true,
--      "license": "ISC",
-       "dependencies": {
-         "once": "^1.3.0",
-         "wrappy": "1"
-@@ -433,15 +394,13 @@
-       "version": "2.0.4",
-       "resolved": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz",
-       "integrity": "sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==",
--      "dev": true,
--      "license": "ISC"
-+      "dev": true
-     },
-     "node_modules/is-binary-path": {
-       "version": "2.1.0",
-       "resolved": "https://registry.npmjs.org/is-binary-path/-/is-binary-path-2.1.0.tgz",
-       "integrity": "sha512-ZMERYes6pDydyuGidse7OsHxtbI7WVeUEozgR/g7rd0xUimYNlvZRE/K2MgZTjWy725IfelLeVcEM97mmtRGXw==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "binary-extensions": "^2.0.0"
-       },
-@@ -454,7 +413,6 @@
-       "resolved": "https://registry.npmjs.org/is-extglob/-/is-extglob-2.1.1.tgz",
-       "integrity": "sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=0.10.0"
-       }
-@@ -464,7 +422,6 @@
-       "resolved": "https://registry.npmjs.org/is-fullwidth-code-point/-/is-fullwidth-code-point-3.0.0.tgz",
-       "integrity": "sha512-zymm5+u+sCsSWyD9qNaejV3DFvhCKclKdizYaJUuHA83RLjb7nSuGnddCHGv0hk+KY7BMAlsWeK4Ueg6EV6XQg==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=8"
-       }
-@@ -474,7 +431,6 @@
-       "resolved": "https://registry.npmjs.org/is-glob/-/is-glob-4.0.3.tgz",
-       "integrity": "sha512-xelSayHH36ZgE7ZWhli7pW34hNbNl8Ojv5KVmkJD4hBdD3th8Tfk9vYasLM+mXWOZhFkgZfxhLSnrwRr4elSSg==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "is-extglob": "^2.1.1"
-       },
-@@ -487,7 +443,6 @@
-       "resolved": "https://registry.npmjs.org/is-number/-/is-number-7.0.0.tgz",
-       "integrity": "sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=0.12.0"
-       }
-@@ -497,7 +452,6 @@
-       "resolved": "https://registry.npmjs.org/is-plain-obj/-/is-plain-obj-2.1.0.tgz",
-       "integrity": "sha512-YWnfyRwxL/+SsrWYfOpUtz5b3YD+nyfkHvjbcanzk8zgyO4ASD67uVMRt8k5bM4lLMDnXfriRhOpemw+NfT1eA==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=8"
-       }
-@@ -507,7 +461,6 @@
-       "resolved": "https://registry.npmjs.org/is-unicode-supported/-/is-unicode-supported-0.1.0.tgz",
-       "integrity": "sha512-knxG2q4UC3u8stRGyAVJCOdxFmv5DZiRcdlIaAQXAbSfJya+OhopNotLQrstBhququ4ZpuKbDc/8S6mgXgPFPw==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=10"
-       },
-@@ -520,7 +473,6 @@
-       "resolved": "https://registry.npmjs.org/js-yaml/-/js-yaml-4.1.0.tgz",
-       "integrity": "sha512-wpxZs9NoxZaJESJGIZTyDEaYpl0FKSA+FB9aJiyemKhMwkxQg63h4T1KJgUGHpTqPDNRcmmYLugrRjJlBtWvRA==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "argparse": "^2.0.1"
-       },
-@@ -533,7 +485,6 @@
-       "resolved": "https://registry.npmjs.org/locate-path/-/locate-path-6.0.0.tgz",
-       "integrity": "sha512-iPZK6eYjbxRu3uB4/WZ3EsEIMJFMqAoopl3R+zuq0UjcAm/MO6KCweDgPfP3elTztoKP3KtnVHxTn2NHBSDVUw==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "p-locate": "^5.0.0"
-       },
-@@ -549,7 +500,6 @@
-       "resolved": "https://registry.npmjs.org/log-symbols/-/log-symbols-4.1.0.tgz",
-       "integrity": "sha512-8XPvpAA8uyhfteu8pIvQxpJZ7SYYdpUivZpGy6sFsBuKRY/7rQGavedeB8aK+Zkyq6upMFVL/9AW6vOYzfRyLg==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "chalk": "^4.1.0",
-         "is-unicode-supported": "^0.1.0"
-@@ -562,11 +512,10 @@
-       }
-     },
-     "node_modules/minimatch": {
--      "version": "5.1.6",
--      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-5.1.6.tgz",
--      "integrity": "sha512-lKwV/1brpG6mBUFHtb7NUmtABCb2WZZmm2wNiOA5hAb8VdCS4B3dtMWyvcoViccwAW/COERjXLt0zP1zXUN26g==",
-+      "version": "5.0.1",
-+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-5.0.1.tgz",
-+      "integrity": "sha512-nLDxIFRyhDblz3qMuq+SoRZED4+miJ/G+tdDrjkkkRnjAsBexeGpgjLEQ0blJy7rHhR2b93rhQY4SvyWu9v03g==",
-       "dev": true,
--      "license": "ISC",
-       "dependencies": {
-         "brace-expansion": "^2.0.1"
-       },
-@@ -575,32 +524,31 @@
-       }
-     },
-     "node_modules/mocha": {
--      "version": "10.7.3",
--      "resolved": "https://registry.npmjs.org/mocha/-/mocha-10.7.3.tgz",
--      "integrity": "sha512-uQWxAu44wwiACGqjbPYmjo7Lg8sFrS3dQe7PP2FQI+woptP4vZXSMcfMyFL/e1yFEeEpV4RtyTpZROOKmxis+A==",
--      "dev": true,
--      "license": "MIT",
--      "dependencies": {
--        "ansi-colors": "^4.1.3",
--        "browser-stdout": "^1.3.1",
--        "chokidar": "^3.5.3",
--        "debug": "^4.3.5",
--        "diff": "^5.2.0",
--        "escape-string-regexp": "^4.0.0",
--        "find-up": "^5.0.0",
--        "glob": "^8.1.0",
--        "he": "^1.2.0",
--        "js-yaml": "^4.1.0",
--        "log-symbols": "^4.1.0",
--        "minimatch": "^5.1.6",
--        "ms": "^2.1.3",
--        "serialize-javascript": "^6.0.2",
--        "strip-json-comments": "^3.1.1",
--        "supports-color": "^8.1.1",
--        "workerpool": "^6.5.1",
--        "yargs": "^16.2.0",
--        "yargs-parser": "^20.2.9",
--        "yargs-unparser": "^2.0.0"
-+      "version": "10.4.0",
-+      "resolved": "https://registry.npmjs.org/mocha/-/mocha-10.4.0.tgz",
-+      "integrity": "sha512-eqhGB8JKapEYcC4ytX/xrzKforgEc3j1pGlAXVy3eRwrtAy5/nIfT1SvgGzfN0XZZxeLq0aQWkOUAmqIJiv+bA==",
-+      "dev": true,
-+      "dependencies": {
-+        "ansi-colors": "4.1.1",
-+        "browser-stdout": "1.3.1",
-+        "chokidar": "3.5.3",
-+        "debug": "4.3.4",
-+        "diff": "5.0.0",
-+        "escape-string-regexp": "4.0.0",
-+        "find-up": "5.0.0",
-+        "glob": "8.1.0",
-+        "he": "1.2.0",
-+        "js-yaml": "4.1.0",
-+        "log-symbols": "4.1.0",
-+        "minimatch": "5.0.1",
-+        "ms": "2.1.3",
-+        "serialize-javascript": "6.0.0",
-+        "strip-json-comments": "3.1.1",
-+        "supports-color": "8.1.1",
-+        "workerpool": "6.2.1",
-+        "yargs": "16.2.0",
-+        "yargs-parser": "20.2.4",
-+        "yargs-unparser": "2.0.0"
-       },
-       "bin": {
-         "_mocha": "bin/_mocha",
-@@ -614,15 +562,13 @@
-       "version": "2.1.3",
-       "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
-       "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
--      "dev": true,
--      "license": "MIT"
-+      "dev": true
-     },
-     "node_modules/normalize-path": {
-       "version": "3.0.0",
-       "resolved": "https://registry.npmjs.org/normalize-path/-/normalize-path-3.0.0.tgz",
-       "integrity": "sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=0.10.0"
-       }
-@@ -632,7 +578,6 @@
-       "resolved": "https://registry.npmjs.org/once/-/once-1.4.0.tgz",
-       "integrity": "sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==",
-       "dev": true,
--      "license": "ISC",
-       "dependencies": {
-         "wrappy": "1"
-       }
-@@ -642,7 +587,6 @@
-       "resolved": "https://registry.npmjs.org/p-limit/-/p-limit-3.1.0.tgz",
-       "integrity": "sha512-TYOanM3wGwNGsZN2cVTYPArw454xnXj5qmWF1bEoAc4+cU/ol7GVh7odevjp1FNHduHc3KZMcFduxU5Xc6uJRQ==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "yocto-queue": "^0.1.0"
-       },
-@@ -658,7 +602,6 @@
-       "resolved": "https://registry.npmjs.org/p-locate/-/p-locate-5.0.0.tgz",
-       "integrity": "sha512-LaNjtRWUBY++zB5nE/NwcaoMylSPk+S+ZHNB1TzdbMJMny6dynpAGt7X/tl/QYq3TIeE6nxHppbo2LGymrG5Pw==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "p-limit": "^3.0.2"
-       },
-@@ -674,7 +617,6 @@
-       "resolved": "https://registry.npmjs.org/path-exists/-/path-exists-4.0.0.tgz",
-       "integrity": "sha512-ak9Qy5Q7jYb2Wwcey5Fpvg2KoAc/ZIhLSLOSBmRmygPsGwkVVt0fZa0qrtMz+m6tJTAHfZQ8FnmB4MG4LWy7/w==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=8"
-       }
-@@ -684,7 +626,6 @@
-       "resolved": "https://registry.npmjs.org/picomatch/-/picomatch-2.3.1.tgz",
-       "integrity": "sha512-JU3teHTNjmE2VCGFzuY8EXzCDVwEqB2a8fsIvwaStHhAWJEeVd1o1QD80CU6+ZdEXXSLbSsuLwJjkCBWqRQUVA==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=8.6"
-       },
-@@ -697,7 +638,6 @@
-       "resolved": "https://registry.npmjs.org/randombytes/-/randombytes-2.1.0.tgz",
-       "integrity": "sha512-vYl3iOX+4CKUWuxGi9Ukhie6fsqXqS9FE2Zaic4tNFD2N2QQaXOMFbuKK4QmDHC0JO6B1Zp41J0LpT0oR68amQ==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "safe-buffer": "^5.1.0"
-       }
-@@ -707,7 +647,6 @@
-       "resolved": "https://registry.npmjs.org/readdirp/-/readdirp-3.6.0.tgz",
-       "integrity": "sha512-hOS089on8RduqdbhvQ5Z37A0ESjsqz6qnRcffsMU3495FuTdqSm+7bhJ29JvIOsBDEEnan5DPu9t3To9VRlMzA==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "picomatch": "^2.2.1"
-       },
-@@ -720,7 +659,6 @@
-       "resolved": "https://registry.npmjs.org/require-directory/-/require-directory-2.1.1.tgz",
-       "integrity": "sha512-fGxEI7+wsG9xrvdjsrlmL22OMTTiHRwAMroiEeMgq8gzoLC/PQr7RsRDSTLUg/bZAZtF+TVIkHc6/4RIKrui+Q==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=0.10.0"
-       }
-@@ -743,15 +681,13 @@
-           "type": "consulting",
-           "url": "https://feross.org/support"
-         }
--      ],
--      "license": "MIT"
-+      ]
-     },
-     "node_modules/serialize-javascript": {
--      "version": "6.0.2",
--      "resolved": "https://registry.npmjs.org/serialize-javascript/-/serialize-javascript-6.0.2.tgz",
--      "integrity": "sha512-Saa1xPByTTq2gdeFZYLLo+RFE35NHZkAbqZeWNd3BpzppeVisAqpDjcp8dyf6uIvEqJRd46jemmyA4iFIeVk8g==",
-+      "version": "6.0.0",
-+      "resolved": "https://registry.npmjs.org/serialize-javascript/-/serialize-javascript-6.0.0.tgz",
-+      "integrity": "sha512-Qr3TosvguFt8ePWqsvRfrKyQXIiW+nGbYpy8XK24NQHE83caxWt+mIymTT19DGFbNWNLfEwsrkSmN64lVWB9ag==",
-       "dev": true,
--      "license": "BSD-3-Clause",
-       "dependencies": {
-         "randombytes": "^2.1.0"
-       }
-@@ -761,7 +697,6 @@
-       "resolved": "https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz",
-       "integrity": "sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "emoji-regex": "^8.0.0",
-         "is-fullwidth-code-point": "^3.0.0",
-@@ -776,7 +711,6 @@
-       "resolved": "https://registry.npmjs.org/strip-ansi/-/strip-ansi-6.0.1.tgz",
-       "integrity": "sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "ansi-regex": "^5.0.1"
-       },
-@@ -789,7 +723,6 @@
-       "resolved": "https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-3.1.1.tgz",
-       "integrity": "sha512-6fPc+R4ihwqP6N/aIv2f1gMH8lOVtWQHoqC4yK6oSDVVocumAsfCqjkXnqiYMhmMwS/mEHLp7Vehlt3ql6lEig==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=8"
-       },
-@@ -802,7 +735,6 @@
-       "resolved": "https://registry.npmjs.org/supports-color/-/supports-color-8.1.1.tgz",
-       "integrity": "sha512-MpUEN2OodtUzxvKQl72cUF7RQ5EiHsGvSsVG0ia9c5RbWGL2CI4C7EpPS8UTBIplnlzZiNuV56w+FuNxy3ty2Q==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "has-flag": "^4.0.0"
-       },
-@@ -818,7 +750,6 @@
-       "resolved": "https://registry.npmjs.org/to-regex-range/-/to-regex-range-5.0.1.tgz",
-       "integrity": "sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "is-number": "^7.0.0"
-       },
-@@ -827,11 +758,10 @@
-       }
-     },
-     "node_modules/typescript": {
--      "version": "5.6.3",
--      "resolved": "https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz",
--      "integrity": "sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==",
-+      "version": "5.4.5",
-+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-5.4.5.tgz",
-+      "integrity": "sha512-vcI4UpRgg81oIRUFwR0WSIHKt11nJ7SAVlYNIu+QpqeyXP+gpQJy/Z4+F0aGxSE4MqwjyXvW/TzgkLAx2AGHwQ==",
-       "dev": true,
--      "license": "Apache-2.0",
-       "bin": {
-         "tsc": "bin/tsc",
-         "tsserver": "bin/tsserver"
-@@ -841,18 +771,16 @@
-       }
-     },
-     "node_modules/workerpool": {
--      "version": "6.5.1",
--      "resolved": "https://registry.npmjs.org/workerpool/-/workerpool-6.5.1.tgz",
--      "integrity": "sha512-Fs4dNYcsdpYSAfVxhnl1L5zTksjvOJxtC5hzMNl+1t9B8hTJTdKDyZ5ju7ztgPy+ft9tBFXoOlDNiOT9WUXZlA==",
--      "dev": true,
--      "license": "Apache-2.0"
-+      "version": "6.2.1",
-+      "resolved": "https://registry.npmjs.org/workerpool/-/workerpool-6.2.1.tgz",
-+      "integrity": "sha512-ILEIE97kDZvF9Wb9f6h5aXK4swSlKGUcOEGiIYb2OOu/IrDU9iwj0fD//SsA6E5ibwJxpEvhullJY4Sl4GcpAw==",
-+      "dev": true
-     },
-     "node_modules/wrap-ansi": {
-       "version": "7.0.0",
-       "resolved": "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz",
-       "integrity": "sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "ansi-styles": "^4.0.0",
-         "string-width": "^4.1.0",
-@@ -869,15 +797,13 @@
-       "version": "1.0.2",
-       "resolved": "https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz",
-       "integrity": "sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==",
--      "dev": true,
--      "license": "ISC"
-+      "dev": true
-     },
-     "node_modules/y18n": {
-       "version": "5.0.8",
-       "resolved": "https://registry.npmjs.org/y18n/-/y18n-5.0.8.tgz",
-       "integrity": "sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==",
-       "dev": true,
--      "license": "ISC",
-       "engines": {
-         "node": ">=10"
-       }
-@@ -887,7 +813,6 @@
-       "resolved": "https://registry.npmjs.org/yargs/-/yargs-16.2.0.tgz",
-       "integrity": "sha512-D1mvvtDG0L5ft/jGWkLpG1+m0eQxOfaBvTNELraWj22wSVUMWxZUvYgJYcKh6jGGIkJFhH4IZPQhR4TKpc8mBw==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "cliui": "^7.0.2",
-         "escalade": "^3.1.1",
-@@ -902,11 +827,10 @@
-       }
-     },
-     "node_modules/yargs-parser": {
--      "version": "20.2.9",
--      "resolved": "https://registry.npmjs.org/yargs-parser/-/yargs-parser-20.2.9.tgz",
--      "integrity": "sha512-y11nGElTIV+CT3Zv9t7VKl+Q3hTQoT9a1Qzezhhl6Rp21gJ/IVTW7Z3y9EWXhuUBC2Shnf+DX0antecpAwSP8w==",
-+      "version": "20.2.4",
-+      "resolved": "https://registry.npmjs.org/yargs-parser/-/yargs-parser-20.2.4.tgz",
-+      "integrity": "sha512-WOkpgNhPTlE73h4VFAFsOnomJVaovO8VqLDzy5saChRBFQFBoMYirowyW+Q9HB4HFF4Z7VZTiG3iSzJJA29yRA==",
-       "dev": true,
--      "license": "ISC",
-       "engines": {
-         "node": ">=10"
-       }
-@@ -916,7 +840,6 @@
-       "resolved": "https://registry.npmjs.org/yargs-unparser/-/yargs-unparser-2.0.0.tgz",
-       "integrity": "sha512-7pRTIA9Qc1caZ0bZ6RYRGbHJthJWuakf+WmHK0rVeLkNrrGhfoabBNdue6kdINI6r4if7ocq9aD/n7xwKOdzOA==",
-       "dev": true,
--      "license": "MIT",
-       "dependencies": {
-         "camelcase": "^6.0.0",
-         "decamelize": "^4.0.0",
-@@ -932,7 +855,6 @@
-       "resolved": "https://registry.npmjs.org/yocto-queue/-/yocto-queue-0.1.0.tgz",
-       "integrity": "sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==",
-       "dev": true,
--      "license": "MIT",
-       "engines": {
-         "node": ">=10"
-       },
+Steps to reproduce the behavior:
+1. build *pyinfra*
+2. See nacl isn't included
+3. Feel sad
+
+### Build log
+
+building '/nix/store/pvj0v4bn18j9xbm7xk1pj6987q1wlcxk-python3.12-pyinfra-3.1.1.drv'...
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing pypa-build-hook
+Using pypaBuildPhase
+Sourcing python-runtime-deps-check-hook
+Using pythonRuntimeDepsCheckHook
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing pytest-check-hook
+Using pytestCheckPhase
+Running phase: unpackPhase
+unpacking source archive /nix/store/0avksh00p165d1d0n05qmmvygccmvifd-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/tests/words.txt
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+Executing pypaBuildPhase
+Creating a wheel...
+* Getting build dependencies for wheel...
+running egg_info
+creating pyinfra.egg-info
+writing pyinfra.egg-info/PKG-INFO
+writing dependency_links to pyinfra.egg-info/dependency_links.txt
+writing entry points to pyinfra.egg-info/entry_points.txt
+writing requirements to pyinfra.egg-info/requires.txt
+writing top-level names to pyinfra.egg-info/top_level.txt
+writing manifest file 'pyinfra.egg-info/SOURCES.txt'
+reading manifest file 'pyinfra.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE.md'
+writing manifest file 'pyinfra.egg-info/SOURCES.txt'
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build
+creating build/lib
+creating build/lib/pyinfra
+copying pyinfra/context.py -> build/lib/pyinfra
+copying pyinfra/version.py -> build/lib/pyinfra
+copying pyinfra/progress.py -> build/lib/pyinfra
+copying pyinfra/local.py -> build/lib/pyinfra
+copying pyinfra/__main__.py -> build/lib/pyinfra
+copying pyinfra/__init__.py -> build/lib/pyinfra
+creating build/lib/pyinfra_cli
+copying pyinfra_cli/util.py -> build/lib/pyinfra_cli
+copying pyinfra_cli/prints.py -> build/lib/pyinfra_cli
+copying pyinfra_cli/log.py -> build/lib/pyinfra_cli
+copying pyinfra_cli/virtualenv.py -> build/lib/pyinfra_cli
+copying pyinfra_cli/main.py -> build/lib/pyinfra_cli
+copying pyinfra_cli/__main__.py -> build/lib/pyinfra_cli
+copying pyinfra_cli/__init__.py -> build/lib/pyinfra_cli
+copying pyinfra_cli/exceptions.py -> build/lib/pyinfra_cli
+copying pyinfra_cli/inventory.py -> build/lib/pyinfra_cli
+copying pyinfra_cli/commands.py -> build/lib/pyinfra_cli
+creating build/lib/pyinfra/connectors
+copying pyinfra/connectors/util.py -> build/lib/pyinfra/connectors
+copying pyinfra/connectors/local.py -> build/lib/pyinfra/connectors
+copying pyinfra/connectors/__init__.py -> build/lib/pyinfra/connectors
+copying pyinfra/connectors/base.py -> build/lib/pyinfra/connectors
+copying pyinfra/connectors/chroot.py -> build/lib/pyinfra/connectors
+copying pyinfra/connectors/ssh_util.py -> build/lib/pyinfra/connectors
+copying pyinfra/connectors/ssh.py -> build/lib/pyinfra/connectors
+copying pyinfra/connectors/dockerssh.py -> build/lib/pyinfra/connectors
+copying pyinfra/connectors/terraform.py -> build/lib/pyinfra/connectors
+copying pyinfra/connectors/docker.py -> build/lib/pyinfra/connectors
+copying pyinfra/connectors/vagrant.py -> build/lib/pyinfra/connectors
+creating build/lib/pyinfra/operations
+copying pyinfra/operations/pkg.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/zypper.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/runit.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/launchd.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/pacman.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/xbps.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/pkgin.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/vzctl.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/server.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/brew.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/iptables.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/python.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/selinux.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/postgres.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/upstart.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/pip.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/__init__.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/yum.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/git.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/files.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/snap.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/puppet.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/gem.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/choco.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/openrc.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/dnf.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/zfs.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/ssh.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/lxd.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/cargo.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/apk.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/postgresql.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/docker.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/mysql.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/npm.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/sysvinit.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/apt.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/bsdinit.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/systemd.py -> build/lib/pyinfra/operations
+copying pyinfra/operations/flatpak.py -> build/lib/pyinfra/operations
+creating build/lib/pyinfra/facts
+copying pyinfra/facts/pkg.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/zypper.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/runit.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/launchd.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/gpg.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/rpm.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/pacman.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/xbps.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/pkgin.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/vzctl.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/server.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/brew.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/iptables.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/selinux.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/postgres.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/upstart.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/pip.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/__init__.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/yum.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/git.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/files.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/snap.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/gem.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/choco.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/openrc.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/dnf.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/zfs.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/hardware.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/lxd.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/cargo.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/apk.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/deb.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/postgresql.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/docker.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/mysql.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/npm.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/sysvinit.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/apt.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/bsdinit.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/systemd.py -> build/lib/pyinfra/facts
+copying pyinfra/facts/flatpak.py -> build/lib/pyinfra/facts
+creating build/lib/pyinfra/api
+copying pyinfra/api/operation.py -> build/lib/pyinfra/api
+copying pyinfra/api/state.py -> build/lib/pyinfra/api
+copying pyinfra/api/util.py -> build/lib/pyinfra/api
+copying pyinfra/api/deploy.py -> build/lib/pyinfra/api
+copying pyinfra/api/connect.py -> build/lib/pyinfra/api
+copying pyinfra/api/host.py -> build/lib/pyinfra/api
+copying pyinfra/api/operations.py -> build/lib/pyinfra/api
+copying pyinfra/api/__init__.py -> build/lib/pyinfra/api
+copying pyinfra/api/arguments.py -> build/lib/pyinfra/api
+copying pyinfra/api/exceptions.py -> build/lib/pyinfra/api
+copying pyinfra/api/inventory.py -> build/lib/pyinfra/api
+copying pyinfra/api/connectors.py -> build/lib/pyinfra/api
+copying pyinfra/api/command.py -> build/lib/pyinfra/api
+copying pyinfra/api/facts.py -> build/lib/pyinfra/api
+copying pyinfra/api/arguments_typed.py -> build/lib/pyinfra/api
+copying pyinfra/api/config.py -> build/lib/pyinfra/api
+creating build/lib/pyinfra/connectors/sshuserclient
+copying pyinfra/connectors/sshuserclient/client.py -> build/lib/pyinfra/connectors/sshuserclient
+copying pyinfra/connectors/sshuserclient/__init__.py -> build/lib/pyinfra/connectors/sshuserclient
+copying pyinfra/connectors/sshuserclient/config.py -> build/lib/pyinfra/connectors/sshuserclient
+creating build/lib/pyinfra/operations/util
+copying pyinfra/operations/util/packaging.py -> build/lib/pyinfra/operations/util
+copying pyinfra/operations/util/__init__.py -> build/lib/pyinfra/operations/util
+copying pyinfra/operations/util/files.py -> build/lib/pyinfra/operations/util
+copying pyinfra/operations/util/docker.py -> build/lib/pyinfra/operations/util
+copying pyinfra/operations/util/service.py -> build/lib/pyinfra/operations/util
+creating build/lib/pyinfra/facts/util
+copying pyinfra/facts/util/packaging.py -> build/lib/pyinfra/facts/util
+copying pyinfra/facts/util/databases.py -> build/lib/pyinfra/facts/util
+copying pyinfra/facts/util/__init__.py -> build/lib/pyinfra/facts/util
+copying pyinfra/facts/util/win_files.py -> build/lib/pyinfra/facts/util
+creating build/lib/tests
+creating build/lib/tests/test_api
+copying tests/test_api/test_api_inventory.py -> build/lib/tests/test_api
+copying tests/test_api/test_api_host.py -> build/lib/tests/test_api
+copying tests/test_api/test_api_command.py -> build/lib/tests/test_api
+copying tests/test_api/test_api_arguments.py -> build/lib/tests/test_api
+copying tests/test_api/test_api_facts.py -> build/lib/tests/test_api
+copying tests/test_api/__init__.py -> build/lib/tests/test_api
+copying tests/test_api/test_api_util.py -> build/lib/tests/test_api
+copying tests/test_api/test_api_operations.py -> build/lib/tests/test_api
+copying tests/test_api/test_api_config.py -> build/lib/tests/test_api
+copying tests/test_api/test_api_deploys.py -> build/lib/tests/test_api
+copying tests/test_api/test_api.py -> build/lib/tests/test_api
+creating build/lib/tests/test_cli
+copying tests/test_cli/test_cli_deploy.py -> build/lib/tests/test_cli
+copying tests/test_cli/test_context_objects.py -> build/lib/tests/test_cli
+copying tests/test_cli/util.py -> build/lib/tests/test_cli
+copying tests/test_cli/__init__.py -> build/lib/tests/test_cli
+copying tests/test_cli/test_cli_exceptions.py -> build/lib/tests/test_cli
+copying tests/test_cli/test_cli_util.py -> build/lib/tests/test_cli
+copying tests/test_cli/test_cli_inventory.py -> build/lib/tests/test_cli
+copying tests/test_cli/test_cli.py -> build/lib/tests/test_cli
+creating build/lib/tests/test_connectors
+copying tests/test_connectors/test_chroot.py -> build/lib/tests/test_connectors
+copying tests/test_connectors/test_vagrant.py -> build/lib/tests/test_connectors
+copying tests/test_connectors/test_docker.py -> build/lib/tests/test_connectors
+copying tests/test_connectors/test_util.py -> build/lib/tests/test_connectors
+copying tests/test_connectors/test_local.py -> build/lib/tests/test_connectors
+copying tests/test_connectors/test_ssh.py -> build/lib/tests/test_connectors
+copying tests/test_connectors/__init__.py -> build/lib/tests/test_connectors
+copying tests/test_connectors/test_terraform.py -> build/lib/tests/test_connectors
+copying tests/test_connectors/test_dockerssh.py -> build/lib/tests/test_connectors
+copying tests/test_connectors/test_sshuserclient.py -> build/lib/tests/test_connectors
+running egg_info
+writing pyinfra.egg-info/PKG-INFO
+writing dependency_links to pyinfra.egg-info/dependency_links.txt
+writing entry points to pyinfra.egg-info/entry_points.txt
+writing requirements to pyinfra.egg-info/requires.txt
+writing top-level names to pyinfra.egg-info/top_level.txt
+reading manifest file 'pyinfra.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE.md'
+writing manifest file 'pyinfra.egg-info/SOURCES.txt'
+copying pyinfra/py.typed -> build/lib/pyinfra
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/pyinfra
+creating build/bdist.linux-x86_64/wheel/pyinfra/connectors
+copying build/lib/pyinfra/connectors/util.py -> build/bdist.linux-x86_64/wheel/pyinfra/connectors
+creating build/bdist.linux-x86_64/wheel/pyinfra/connectors/sshuserclient
+copying build/lib/pyinfra/connectors/sshuserclient/client.py -> build/bdist.linux-x86_64/wheel/pyinfra/connectors/sshuserclient
+copying build/lib/pyinfra/connectors/sshuserclient/__init__.py -> build/bdist.linux-x86_64/wheel/pyinfra/connectors/sshuserclient
+copying build/lib/pyinfra/connectors/sshuserclient/config.py -> build/bdist.linux-x86_64/wheel/pyinfra/connectors/sshuserclient
+copying build/lib/pyinfra/connectors/local.py -> build/bdist.linux-x86_64/wheel/pyinfra/connectors
+copying build/lib/pyinfra/connectors/__init__.py -> build/bdist.linux-x86_64/wheel/pyinfra/connectors
+copying build/lib/pyinfra/connectors/base.py -> build/bdist.linux-x86_64/wheel/pyinfra/connectors
+copying build/lib/pyinfra/connectors/chroot.py -> build/bdist.linux-x86_64/wheel/pyinfra/connectors
+copying build/lib/pyinfra/connectors/ssh_util.py -> build/bdist.linux-x86_64/wheel/pyinfra/connectors
+copying build/lib/pyinfra/connectors/ssh.py -> build/bdist.linux-x86_64/wheel/pyinfra/connectors
+copying build/lib/pyinfra/connectors/dockerssh.py -> build/bdist.linux-x86_64/wheel/pyinfra/connectors
+copying build/lib/pyinfra/connectors/terraform.py -> build/bdist.linux-x86_64/wheel/pyinfra/connectors
+copying build/lib/pyinfra/connectors/docker.py -> build/bdist.linux-x86_64/wheel/pyinfra/connectors
+copying build/lib/pyinfra/connectors/vagrant.py -> build/bdist.linux-x86_64/wheel/pyinfra/connectors
+creating build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/pkg.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/zypper.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/runit.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/launchd.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/pacman.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/xbps.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/pkgin.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/vzctl.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/server.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/brew.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/iptables.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/python.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/selinux.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/postgres.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/upstart.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/pip.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+creating build/bdist.linux-x86_64/wheel/pyinfra/operations/util
+copying build/lib/pyinfra/operations/util/packaging.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations/util
+copying build/lib/pyinfra/operations/util/__init__.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations/util
+copying build/lib/pyinfra/operations/util/files.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations/util
+copying build/lib/pyinfra/operations/util/docker.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations/util
+copying build/lib/pyinfra/operations/util/service.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations/util
+copying build/lib/pyinfra/operations/__init__.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/yum.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/git.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/files.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/snap.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/puppet.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/gem.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/choco.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/openrc.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/dnf.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/zfs.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/ssh.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/lxd.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/cargo.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/apk.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/postgresql.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/docker.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/mysql.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/npm.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/sysvinit.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/apt.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/bsdinit.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/systemd.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/operations/flatpak.py -> build/bdist.linux-x86_64/wheel/pyinfra/operations
+copying build/lib/pyinfra/context.py -> build/bdist.linux-x86_64/wheel/pyinfra
+copying build/lib/pyinfra/py.typed -> build/bdist.linux-x86_64/wheel/pyinfra
+copying build/lib/pyinfra/version.py -> build/bdist.linux-x86_64/wheel/pyinfra
+creating build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/pkg.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/zypper.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/runit.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/launchd.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/gpg.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/rpm.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/pacman.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/xbps.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/pkgin.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/vzctl.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/server.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/brew.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/iptables.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/selinux.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/postgres.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/upstart.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/pip.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+creating build/bdist.linux-x86_64/wheel/pyinfra/facts/util
+copying build/lib/pyinfra/facts/util/packaging.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts/util
+copying build/lib/pyinfra/facts/util/databases.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts/util
+copying build/lib/pyinfra/facts/util/__init__.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts/util
+copying build/lib/pyinfra/facts/util/win_files.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts/util
+copying build/lib/pyinfra/facts/__init__.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/yum.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/git.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/files.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/snap.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/gem.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/choco.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/openrc.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/dnf.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/zfs.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/hardware.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/lxd.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/cargo.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/apk.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/deb.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/postgresql.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/docker.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/mysql.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/npm.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/sysvinit.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/apt.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/bsdinit.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/systemd.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/facts/flatpak.py -> build/bdist.linux-x86_64/wheel/pyinfra/facts
+copying build/lib/pyinfra/progress.py -> build/bdist.linux-x86_64/wheel/pyinfra
+copying build/lib/pyinfra/local.py -> build/bdist.linux-x86_64/wheel/pyinfra
+copying build/lib/pyinfra/__main__.py -> build/bdist.linux-x86_64/wheel/pyinfra
+copying build/lib/pyinfra/__init__.py -> build/bdist.linux-x86_64/wheel/pyinfra
+creating build/bdist.linux-x86_64/wheel/pyinfra/api
+copying build/lib/pyinfra/api/operation.py -> build/bdist.linux-x86_64/wheel/pyinfra/api
+copying build/lib/pyinfra/api/state.py -> build/bdist.linux-x86_64/wheel/pyinfra/api
+copying build/lib/pyinfra/api/util.py -> build/bdist.linux-x86_64/wheel/pyinfra/api
+copying build/lib/pyinfra/api/deploy.py -> build/bdist.linux-x86_64/wheel/pyinfra/api
+copying build/lib/pyinfra/api/connect.py -> build/bdist.linux-x86_64/wheel/pyinfra/api
+copying build/lib/pyinfra/api/host.py -> build/bdist.linux-x86_64/wheel/pyinfra/api
+copying build/lib/pyinfra/api/operations.py -> build/bdist.linux-x86_64/wheel/pyinfra/api
+copying build/lib/pyinfra/api/__init__.py -> build/bdist.linux-x86_64/wheel/pyinfra/api
+copying build/lib/pyinfra/api/arguments.py -> build/bdist.linux-x86_64/wheel/pyinfra/api
+copying build/lib/pyinfra/api/exceptions.py -> build/bdist.linux-x86_64/wheel/pyinfra/api
+copying build/lib/pyinfra/api/inventory.py -> build/bdist.linux-x86_64/wheel/pyinfra/api
+copying build/lib/pyinfra/api/connectors.py -> build/bdist.linux-x86_64/wheel/pyinfra/api
+copying build/lib/pyinfra/api/command.py -> build/bdist.linux-x86_64/wheel/pyinfra/api
+copying build/lib/pyinfra/api/facts.py -> build/bdist.linux-x86_64/wheel/pyinfra/api
+copying build/lib/pyinfra/api/arguments_typed.py -> build/bdist.linux-x86_64/wheel/pyinfra/api
+copying build/lib/pyinfra/api/config.py -> build/bdist.linux-x86_64/wheel/pyinfra/api
+creating build/bdist.linux-x86_64/wheel/pyinfra_cli
+copying build/lib/pyinfra_cli/util.py -> build/bdist.linux-x86_64/wheel/pyinfra_cli
+copying build/lib/pyinfra_cli/prints.py -> build/bdist.linux-x86_64/wheel/pyinfra_cli
+copying build/lib/pyinfra_cli/log.py -> build/bdist.linux-x86_64/wheel/pyinfra_cli
+copying build/lib/pyinfra_cli/virtualenv.py -> build/bdist.linux-x86_64/wheel/pyinfra_cli
+copying build/lib/pyinfra_cli/main.py -> build/bdist.linux-x86_64/wheel/pyinfra_cli
+copying build/lib/pyinfra_cli/__main__.py -> build/bdist.linux-x86_64/wheel/pyinfra_cli
+copying build/lib/pyinfra_cli/__init__.py -> build/bdist.linux-x86_64/wheel/pyinfra_cli
+copying build/lib/pyinfra_cli/exceptions.py -> build/bdist.linux-x86_64/wheel/pyinfra_cli
+copying build/lib/pyinfra_cli/inventory.py -> build/bdist.linux-x86_64/wheel/pyinfra_cli
+copying build/lib/pyinfra_cli/commands.py -> build/bdist.linux-x86_64/wheel/pyinfra_cli
+creating build/bdist.linux-x86_64/wheel/tests
+creating build/bdist.linux-x86_64/wheel/tests/test_api
+copying build/lib/tests/test_api/test_api_inventory.py -> build/bdist.linux-x86_64/wheel/tests/test_api
+copying build/lib/tests/test_api/test_api_host.py -> build/bdist.linux-x86_64/wheel/tests/test_api
+copying build/lib/tests/test_api/test_api_command.py -> build/bdist.linux-x86_64/wheel/tests/test_api
+copying build/lib/tests/test_api/test_api_arguments.py -> build/bdist.linux-x86_64/wheel/tests/test_api
+copying build/lib/tests/test_api/test_api_facts.py -> build/bdist.linux-x86_64/wheel/tests/test_api
+copying build/lib/tests/test_api/__init__.py -> build/bdist.linux-x86_64/wheel/tests/test_api
+copying build/lib/tests/test_api/test_api_util.py -> build/bdist.linux-x86_64/wheel/tests/test_api
+copying build/lib/tests/test_api/test_api_operations.py -> build/bdist.linux-x86_64/wheel/tests/test_api
+copying build/lib/tests/test_api/test_api_config.py -> build/bdist.linux-x86_64/wheel/tests/test_api
+copying build/lib/tests/test_api/test_api_deploys.py -> build/bdist.linux-x86_64/wheel/tests/test_api
+copying build/lib/tests/test_api/test_api.py -> build/bdist.linux-x86_64/wheel/tests/test_api
+creating build/bdist.linux-x86_64/wheel/tests/test_cli
+copying build/lib/tests/test_cli/test_cli_deploy.py -> build/bdist.linux-x86_64/wheel/tests/test_cli
+copying build/lib/tests/test_cli/test_context_objects.py -> build/bdist.linux-x86_64/wheel/tests/test_cli
+copying build/lib/tests/test_cli/util.py -> build/bdist.linux-x86_64/wheel/tests/test_cli
+copying build/lib/tests/test_cli/__init__.py -> build/bdist.linux-x86_64/wheel/tests/test_cli
+copying build/lib/tests/test_cli/test_cli_exceptions.py -> build/bdist.linux-x86_64/wheel/tests/test_cli
+copying build/lib/tests/test_cli/test_cli_util.py -> build/bdist.linux-x86_64/wheel/tests/test_cli
+copying build/lib/tests/test_cli/test_cli_inventory.py -> build/bdist.linux-x86_64/wheel/tests/test_cli
+copying build/lib/tests/test_cli/test_cli.py -> build/bdist.linux-x86_64/wheel/tests/test_cli
+creating build/bdist.linux-x86_64/wheel/tests/test_connectors
+copying build/lib/tests/test_connectors/test_chroot.py -> build/bdist.linux-x86_64/wheel/tests/test_connectors
+copying build/lib/tests/test_connectors/test_vagrant.py -> build/bdist.linux-x86_64/wheel/tests/test_connectors
+copying build/lib/tests/test_connectors/test_docker.py -> build/bdist.linux-x86_64/wheel/tests/test_connectors
+copying build/lib/tests/test_connectors/test_util.py -> build/bdist.linux-x86_64/wheel/tests/test_connectors
+copying build/lib/tests/test_connectors/test_local.py -> build/bdist.linux-x86_64/wheel/tests/test_connectors
+copying build/lib/tests/test_connectors/test_ssh.py -> build/bdist.linux-x86_64/wheel/tests/test_connectors
+copying build/lib/tests/test_connectors/__init__.py -> build/bdist.linux-x86_64/wheel/tests/test_connectors
+copying build/lib/tests/test_connectors/test_terraform.py -> build/bdist.linux-x86_64/wheel/tests/test_connectors
+copying build/lib/tests/test_connectors/test_dockerssh.py -> build/bdist.linux-x86_64/wheel/tests/test_connectors
+copying build/lib/tests/test_connectors/test_sshuserclient.py -> build/bdist.linux-x86_64/wheel/tests/test_connectors
+running install_egg_info
+Copying pyinfra.egg-info to build/bdist.linux-x86_64/wheel/pyinfra-3.1.1-py3.12.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/pyinfra-3.1.1.dist-info/WHEEL
+creating '/build/source/dist/.tmp-kr3u8hm_/pyinfra-3.1.1-py2.py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'pyinfra/__init__.py'
+adding 'pyinfra/__main__.py'
+adding 'pyinfra/context.py'
+adding 'pyinfra/local.py'
+adding 'pyinfra/progress.py'
+adding 'pyinfra/py.typed'
+adding 'pyinfra/version.py'
+adding 'pyinfra/api/__init__.py'
+adding 'pyinfra/api/arguments.py'
+adding 'pyinfra/api/arguments_typed.py'
+adding 'pyinfra/api/command.py'
+adding 'pyinfra/api/config.py'
+adding 'pyinfra/api/connect.py'
+adding 'pyinfra/api/connectors.py'
+adding 'pyinfra/api/deploy.py'
+adding 'pyinfra/api/exceptions.py'
+adding 'pyinfra/api/facts.py'
+adding 'pyinfra/api/host.py'
+adding 'pyinfra/api/inventory.py'
+adding 'pyinfra/api/operation.py'
+adding 'pyinfra/api/operations.py'
+adding 'pyinfra/api/state.py'
+adding 'pyinfra/api/util.py'
+adding 'pyinfra/connectors/__init__.py'
+adding 'pyinfra/connectors/base.py'
+adding 'pyinfra/connectors/chroot.py'
+adding 'pyinfra/connectors/docker.py'
+adding 'pyinfra/connectors/dockerssh.py'
+adding 'pyinfra/connectors/local.py'
+adding 'pyinfra/connectors/ssh.py'
+adding 'pyinfra/connectors/ssh_util.py'
+adding 'pyinfra/connectors/terraform.py'
+adding 'pyinfra/connectors/util.py'
+adding 'pyinfra/connectors/vagrant.py'
+adding 'pyinfra/connectors/sshuserclient/__init__.py'
+adding 'pyinfra/connectors/sshuserclient/client.py'
+adding 'pyinfra/connectors/sshuserclient/config.py'
+adding 'pyinfra/facts/__init__.py'
+adding 'pyinfra/facts/apk.py'
+adding 'pyinfra/facts/apt.py'
+adding 'pyinfra/facts/brew.py'
+adding 'pyinfra/facts/bsdinit.py'
+adding 'pyinfra/facts/cargo.py'
+adding 'pyinfra/facts/choco.py'
+adding 'pyinfra/facts/deb.py'
+adding 'pyinfra/facts/dnf.py'
+adding 'pyinfra/facts/docker.py'
+adding 'pyinfra/facts/files.py'
+adding 'pyinfra/facts/flatpak.py'
+adding 'pyinfra/facts/gem.py'
+adding 'pyinfra/facts/git.py'
+adding 'pyinfra/facts/gpg.py'
+adding 'pyinfra/facts/hardware.py'
+adding 'pyinfra/facts/iptables.py'
+adding 'pyinfra/facts/launchd.py'
+adding 'pyinfra/facts/lxd.py'
+adding 'pyinfra/facts/mysql.py'
+adding 'pyinfra/facts/npm.py'
+adding 'pyinfra/facts/openrc.py'
+adding 'pyinfra/facts/pacman.py'
+adding 'pyinfra/facts/pip.py'
+adding 'pyinfra/facts/pkg.py'
+adding 'pyinfra/facts/pkgin.py'
+adding 'pyinfra/facts/postgres.py'
+adding 'pyinfra/facts/postgresql.py'
+adding 'pyinfra/facts/rpm.py'
+adding 'pyinfra/facts/runit.py'
+adding 'pyinfra/facts/selinux.py'
+adding 'pyinfra/facts/server.py'
+adding 'pyinfra/facts/snap.py'
+adding 'pyinfra/facts/systemd.py'
+adding 'pyinfra/facts/sysvinit.py'
+adding 'pyinfra/facts/upstart.py'
+adding 'pyinfra/facts/vzctl.py'
+adding 'pyinfra/facts/xbps.py'
+adding 'pyinfra/facts/yum.py'
+adding 'pyinfra/facts/zfs.py'
+adding 'pyinfra/facts/zypper.py'
+adding 'pyinfra/facts/util/__init__.py'
+adding 'pyinfra/facts/util/databases.py'
+adding 'pyinfra/facts/util/packaging.py'
+adding 'pyinfra/facts/util/win_files.py'
+adding 'pyinfra/operations/__init__.py'
+adding 'pyinfra/operations/apk.py'
+adding 'pyinfra/operations/apt.py'
+adding 'pyinfra/operations/brew.py'
+adding 'pyinfra/operations/bsdinit.py'
+adding 'pyinfra/operations/cargo.py'
+adding 'pyinfra/operations/choco.py'
+adding 'pyinfra/operations/dnf.py'
+adding 'pyinfra/operations/docker.py'
+adding 'pyinfra/operations/files.py'
+adding 'pyinfra/operations/flatpak.py'
+adding 'pyinfra/operations/gem.py'
+adding 'pyinfra/operations/git.py'
+adding 'pyinfra/operations/iptables.py'
+adding 'pyinfra/operations/launchd.py'
+adding 'pyinfra/operations/lxd.py'
+adding 'pyinfra/operations/mysql.py'
+adding 'pyinfra/operations/npm.py'
+adding 'pyinfra/operations/openrc.py'
+adding 'pyinfra/operations/pacman.py'
+adding 'pyinfra/operations/pip.py'
+adding 'pyinfra/operations/pkg.py'
+adding 'pyinfra/operations/pkgin.py'
+adding 'pyinfra/operations/postgres.py'
+adding 'pyinfra/operations/postgresql.py'
+adding 'pyinfra/operations/puppet.py'
+adding 'pyinfra/operations/python.py'
+adding 'pyinfra/operations/runit.py'
+adding 'pyinfra/operations/selinux.py'
+adding 'pyinfra/operations/server.py'
+adding 'pyinfra/operations/snap.py'
+adding 'pyinfra/operations/ssh.py'
+adding 'pyinfra/operations/systemd.py'
+adding 'pyinfra/operations/sysvinit.py'
+adding 'pyinfra/operations/upstart.py'
+adding 'pyinfra/operations/vzctl.py'
+adding 'pyinfra/operations/xbps.py'
+adding 'pyinfra/operations/yum.py'
+adding 'pyinfra/operations/zfs.py'
+adding 'pyinfra/operations/zypper.py'
+adding 'pyinfra/operations/util/__init__.py'
+adding 'pyinfra/operations/util/docker.py'
+adding 'pyinfra/operations/util/files.py'
+adding 'pyinfra/operations/util/packaging.py'
+adding 'pyinfra/operations/util/service.py'
+adding 'pyinfra_cli/__init__.py'
+adding 'pyinfra_cli/__main__.py'
+adding 'pyinfra_cli/commands.py'
+adding 'pyinfra_cli/exceptions.py'
+adding 'pyinfra_cli/inventory.py'
+adding 'pyinfra_cli/log.py'
+adding 'pyinfra_cli/main.py'
+adding 'pyinfra_cli/prints.py'
+adding 'pyinfra_cli/util.py'
+adding 'pyinfra_cli/virtualenv.py'
+adding 'tests/test_api/__init__.py'
+adding 'tests/test_api/test_api.py'
+adding 'tests/test_api/test_api_arguments.py'
+adding 'tests/test_api/test_api_command.py'
+adding 'tests/test_api/test_api_config.py'
+adding 'tests/test_api/test_api_deploys.py'
+adding 'tests/test_api/test_api_facts.py'
+adding 'tests/test_api/test_api_host.py'
+adding 'tests/test_api/test_api_inventory.py'
+adding 'tests/test_api/test_api_operations.py'
+adding 'tests/test_api/test_api_util.py'
+adding 'tests/test_cli/__init__.py'
+adding 'tests/test_cli/test_cli.py'
+adding 'tests/test_cli/test_cli_deploy.py'
+adding 'tests/test_cli/test_cli_exceptions.py'
+adding 'tests/test_cli/test_cli_inventory.py'
+adding 'tests/test_cli/test_cli_util.py'
+adding 'tests/test_cli/test_context_objects.py'
+adding 'tests/test_cli/util.py'
+adding 'tests/test_connectors/__init__.py'
+adding 'tests/test_connectors/test_chroot.py'
+adding 'tests/test_connectors/test_docker.py'
+adding 'tests/test_connectors/test_dockerssh.py'
+adding 'tests/test_connectors/test_local.py'
+adding 'tests/test_connectors/test_ssh.py'
+adding 'tests/test_connectors/test_sshuserclient.py'
+adding 'tests/test_connectors/test_terraform.py'
+adding 'tests/test_connectors/test_util.py'
+adding 'tests/test_connectors/test_vagrant.py'
+adding 'pyinfra-3.1.1.dist-info/LICENSE.md'
+adding 'pyinfra-3.1.1.dist-info/METADATA'
+adding 'pyinfra-3.1.1.dist-info/WHEEL'
+adding 'pyinfra-3.1.1.dist-info/entry_points.txt'
+adding 'pyinfra-3.1.1.dist-info/top_level.txt'
+adding 'pyinfra-3.1.1.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built pyinfra-3.1.1-py2.py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for pyinfra-3.1.1-py2.py3-none-any.whl
+Finished executing pythonRuntimeDepsCheck
+Running phase: installPhase
+Executing pypaInstallPhase
+Successfully installed pyinfra-3.1.1-py2.py3-none-any.whl
+Finished executing pypaInstallPhase
+Running phase: pythonOutputDistPhase
+Executing pythonOutputDistPhase
+Finished executing pythonOutputDistPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/icxp47cp2c2qlr0lgwjgn2zm5wrqdasx-python3.12-pyinfra-3.1.1
+checking for references to /build/ in /nix/store/icxp47cp2c2qlr0lgwjgn2zm5wrqdasx-python3.12-pyinfra-3.1.1...
+patching script interpreter paths in /nix/store/icxp47cp2c2qlr0lgwjgn2zm5wrqdasx-python3.12-pyinfra-3.1.1
+stripping (with command strip and flags -S -p) in  /nix/store/icxp47cp2c2qlr0lgwjgn2zm5wrqdasx-python3.12-pyinfra-3.1.1/lib /nix/store/icxp47cp2c2qlr0lgwjgn2zm5wrqdasx-python3.12-pyinfra-3.1.1/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/dpc7nmm2hv8k83p4m59zlbcr1w3xz2jr-python3.12-pyinfra-3.1.1-dist
+checking for references to /build/ in /nix/store/dpc7nmm2hv8k83p4m59zlbcr1w3xz2jr-python3.12-pyinfra-3.1.1-dist...
+patching script interpreter paths in /nix/store/dpc7nmm2hv8k83p4m59zlbcr1w3xz2jr-python3.12-pyinfra-3.1.1-dist
+Rewriting #!/nix/store/wfbjq35kxs6x83c3ncpfxdyl5gbhdx4h-python3-3.12.6/bin/python3.12 to #!/nix/store/wfbjq35kxs6x83c3ncpfxdyl5gbhdx4h-python3-3.12.6
+wrapping `/nix/store/icxp47cp2c2qlr0lgwjgn2zm5wrqdasx-python3.12-pyinfra-3.1.1/bin/pyinfra'...
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+Running phase: pythonRemoveBinBytecodePhase
+Running phase: pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: pyinfra
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<string>", line 1, in <lambda>
+  File "/nix/store/wfbjq35kxs6x83c3ncpfxdyl5gbhdx4h-python3-3.12.6/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/nix/store/icxp47cp2c2qlr0lgwjgn2zm5wrqdasx-python3.12-pyinfra-3.1.1/lib/python3.12/site-packages/pyinfra/__init__.py", line 21, in <module>
+    init_base_classes()
+  File "/nix/store/icxp47cp2c2qlr0lgwjgn2zm5wrqdasx-python3.12-pyinfra-3.1.1/lib/python3.12/site-packages/pyinfra/context.py", line 124, in init_base_classes
+    from pyinfra.api import Config, Host, Inventory, State
+  File "/nix/store/icxp47cp2c2qlr0lgwjgn2zm5wrqdasx-python3.12-pyinfra-3.1.1/lib/python3.12/site-packages/pyinfra/api/__init__.py", line 1, in <module>
+    from .command import FileDownloadCommand  # noqa: F401 # pragma: no cover
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/icxp47cp2c2qlr0lgwjgn2zm5wrqdasx-python3.12-pyinfra-3.1.1/lib/python3.12/site-packages/pyinfra/api/command.py", line 13, in <module>
+    from .arguments import ConnectorArguments
+  File "/nix/store/icxp47cp2c2qlr0lgwjgn2zm5wrqdasx-python3.12-pyinfra-3.1.1/lib/python3.12/site-packages/pyinfra/api/arguments.py", line 23, in <module>
+    from pyinfra.api.state import State
+  File "/nix/store/icxp47cp2c2qlr0lgwjgn2zm5wrqdasx-python3.12-pyinfra-3.1.1/lib/python3.12/site-packages/pyinfra/api/state.py", line 11, in <module>
+    from paramiko import PKey
+  File "/nix/store/hdsahpv8zxkcgl16gmkkxnks1f0dv8xw-python3.12-paramiko-3.5.0/lib/python3.12/site-packages/paramiko/__init__.py", line 22, in <module>
+    from paramiko.transport import (
+  File "/nix/store/hdsahpv8zxkcgl16gmkkxnks1f0dv8xw-python3.12-paramiko-3.5.0/lib/python3.12/site-packages/paramiko/transport.py", line 99, in <module>
+    from paramiko.ed25519key import Ed25519Key
+  File "/nix/store/hdsahpv8zxkcgl16gmkkxnks1f0dv8xw-python3.12-paramiko-3.5.0/lib/python3.12/site-packages/paramiko/ed25519key.py", line 22, in <module>
+    import nacl.signing
+ModuleNotFoundError: No module named 'nacl'
+
+### Notify maintainers
+
+@totoroot
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.0-26-amd64, Debian GNU/Linux, 12 (bookworm), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/home/serge/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350559

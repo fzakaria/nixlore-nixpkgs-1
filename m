@@ -1,15 +1,16 @@
-From: "bvngee" <bvngee@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: fix system authentication
-Date: Tue, 22 Oct 2024 00:34:46 +0000
-Message-ID: <339384.c2427982716@nixpkgs.nixlore.dev>
-In-Reply-To: <339384@nixpkgs.nixlore.dev>
-References: <339384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-auth: init at 4.0.2
+Date: Tue, 22 Oct 2024 06:22:31 +0000
+Message-ID: <339059.c2428356943@nixpkgs.nixlore.dev>
+In-Reply-To: <339059@nixpkgs.nixlore.dev>
+References: <339059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339384#issuecomment-2427982716
-X-GitHub-Login: bvngee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339059#issuecomment-2428356943
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amarshall Sorry to be annoying about this - any chance this could be merged soon? Thanks.
+Successfully created backport PR for `release-24.05`:
+- #350413

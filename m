@@ -1,27 +1,15 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angular-language-server: init at 18.2.0
-Date: Tue, 22 Oct 2024 08:22:34 +0000
-Message-ID: <350257.rc1810212535@nixpkgs.nixlore.dev>
-In-Reply-To: <350257.rc1809334045@nixpkgs.nixlore.dev>
-References: <350257@nixpkgs.nixlore.dev> <350257.rc1809334045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpx: 1.6.8 -> 1.6.9
+Date: Tue, 22 Oct 2024 08:22:49 +0000
+Message-ID: <350306.merged.1729585369@nixpkgs.nixlore.dev>
+In-Reply-To: <350306@nixpkgs.nixlore.dev>
+References: <350306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350257#discussion_r1810212535
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350306
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/angular-language-server-bin/package.nix b/pkgs/by-name/an/angular-language-server-bin/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +  curl,
-> +  common-updater-scripts,
-> +  jq,
-> +  unzip,
-> +}:
-> +
-> +let
-> +  owner = "angular";
-
-You are right that they probably never change but I think it does not hurt either so I keep them in if that is ok.
+Merged into master as 0b2c4d29b8bf0a2df3c64c6d22794fd1307c43e7.

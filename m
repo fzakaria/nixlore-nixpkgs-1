@@ -1,47 +1,206 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cantor: fix build
-Date: Tue, 22 Oct 2024 12:01:17 +0000
-Message-ID: <350470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cantor: nixfmt
+Date: Tue, 22 Oct 2024 12:01:18 +0000
+Message-ID: <350470.patch.ac156c8a50d5@nixpkgs.nixlore.dev>
+In-Reply-To: <350470@nixpkgs.nixlore.dev>
+References: <350470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350470/commits/ac156c8a50d57b103ab4f9c3ad32767fe6d23a4d
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/275968822/nixlog/1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/kde/cantor.nix | 157 +++++++++++++++++--------------
+ 1 file changed, 86 insertions(+), 71 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350470
-base-commit: 8344fc9c5b25f982f9ac5f20e6bd5486098a4bba
+diff --git a/pkgs/applications/kde/cantor.nix b/pkgs/applications/kde/cantor.nix
+index 1805ed8a5234..d98b4e8d6181 100644
+--- a/pkgs/applications/kde/cantor.nix
++++ b/pkgs/applications/kde/cantor.nix
+@@ -1,46 +1,55 @@
+-{ lib
+-, mkDerivation
++{
++  lib,
++  mkDerivation,
+ 
+-, cmake
+-, extra-cmake-modules
+-, makeWrapper
+-, shared-mime-info
++  cmake,
++  extra-cmake-modules,
++  makeWrapper,
++  shared-mime-info,
+ 
+-, qtbase
+-, qtsvg
+-, qttools
+-, qtwebengine
+-, qtxmlpatterns
++  qtbase,
++  qtsvg,
++  qttools,
++  qtwebengine,
++  qtxmlpatterns,
+ 
+-, poppler
++  poppler,
+ 
+-, karchive
+-, kcompletion
+-, kconfig
+-, kcoreaddons
+-, kcrash
+-, kdoctools
+-, ki18n
+-, kiconthemes
+-, kio
+-, knewstuff
+-, kparts
+-, kpty
+-, ktexteditor
+-, ktextwidgets
+-, kxmlgui
+-, syntax-highlighting
++  karchive,
++  kcompletion,
++  kconfig,
++  kcoreaddons,
++  kcrash,
++  kdoctools,
++  ki18n,
++  kiconthemes,
++  kio,
++  knewstuff,
++  kparts,
++  kpty,
++  ktexteditor,
++  ktextwidgets,
++  kxmlgui,
++  syntax-highlighting,
+ 
+-, libspectre
++  libspectre,
+ 
+-# Backends. Set to null if you want to omit from the build
+-, withAnalitza ? true, analitza
+-, wtihJulia ? true, julia
+-, withQalculate ? true, libqalculate
+-, withLua ? true, luajit
+-, withPython ? true, python3
+-, withR ? true, R
+-, withSage ? true, sage, sage-with-env ? sage.with-env
++  # Backends. Set to null if you want to omit from the build
++  withAnalitza ? true,
++  analitza,
++  wtihJulia ? true,
++  julia,
++  withQalculate ? true,
++  libqalculate,
++  withLua ? true,
++  luajit,
++  withPython ? true,
++  python3,
++  withR ? true,
++  R,
++  withSage ? true,
++  sage,
++  sage-with-env ? sage.with-env,
+ }:
+ 
+ mkDerivation {
+@@ -54,42 +63,42 @@ mkDerivation {
+     qttools
+   ];
+ 
+-  buildInputs = [
+-    qtbase
+-    qtsvg
+-    qtwebengine
+-    qtxmlpatterns
++  buildInputs =
++    [
++      qtbase
++      qtsvg
++      qtwebengine
++      qtxmlpatterns
+ 
+-    poppler
++      poppler
+ 
+-    karchive
+-    kcompletion
+-    kconfig
+-    kcoreaddons
+-    kcrash
+-    kdoctools
+-    ki18n
+-    kiconthemes
+-    kio
+-    knewstuff
+-    kparts
+-    kpty
+-    ktexteditor
+-    ktextwidgets
+-    kxmlgui
+-    syntax-highlighting
++      karchive
++      kcompletion
++      kconfig
++      kcoreaddons
++      kcrash
++      kdoctools
++      ki18n
++      kiconthemes
++      kio
++      knewstuff
++      kparts
++      kpty
++      ktexteditor
++      ktextwidgets
++      kxmlgui
++      syntax-highlighting
+ 
+-    libspectre
+-  ]
+-  # backends
+-  ++ lib.optional withAnalitza analitza
+-  ++ lib.optional wtihJulia julia
+-  ++ lib.optional withQalculate libqalculate
+-  ++ lib.optional withLua luajit
+-  ++ lib.optional withPython python3
+-  ++ lib.optional withR R
+-  ++ lib.optional withSage sage-with-env
+-  ;
++      libspectre
++    ]
++    # backends
++    ++ lib.optional withAnalitza analitza
++    ++ lib.optional wtihJulia julia
++    ++ lib.optional withQalculate libqalculate
++    ++ lib.optional withLua luajit
++    ++ lib.optional withPython python3
++    ++ lib.optional withR R
++    ++ lib.optional withSage sage-with-env;
+ 
+   qtWrapperArgs = [
+     "--prefix PATH : ${placeholder "out"}/bin"
+@@ -101,7 +110,13 @@ mkDerivation {
+   meta = with lib; {
+     description = "Front end to powerful mathematics and statistics packages";
+     homepage = "https://cantor.kde.org/";
+-    license = with licenses; [ bsd3 cc0 gpl2Only gpl2Plus gpl3Only ];
++    license = with licenses; [
++      bsd3
++      cc0
++      gpl2Only
++      gpl2Plus
++      gpl3Only
++    ];
+     maintainers = with maintainers; [ hqurve ];
+   };
+ }

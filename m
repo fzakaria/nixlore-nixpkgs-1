@@ -1,23 +1,65 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "dustypomerleau" <dustypomerleau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-24.05] factorio_2 + factorio-space-age: init at 2.0.8
-Date: Tue, 22 Oct 2024 05:43:21 +0000
-Message-ID: <350379.c2428307920@nixpkgs.nixlore.dev>
-In-Reply-To: <350379@nixpkgs.nixlore.dev>
-References: <350379@nixpkgs.nixlore.dev>
+Subject: Build failure: nodejs_22 on darwin
+Date: Tue, 22 Oct 2024 06:03:03 +0000
+Message-ID: <350410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350379#issuecomment-2428307920
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350410
+X-GitHub-Login: dustypomerleau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > 👀 #350377
-> 
-> 
-> 
-> yeah, I just saw that. Inclined to keep this as-is and just backport that as well when it's done, for the sake of simplicity, but can do the additional cherry-picks if someone thinks that's better
+### Steps To Reproduce
 
-As much as I appreciate the effort to backport, please allow me to raise the question if it's worth it at this point. 
-Wube is famous for pumping out fixes almost by the hour, after such big releases. So for the next week or two we might barely be able to keep up with that pace on `master`, let alone hydra delayed merges on the "public" branches.
-And maintainers of factorio servers based on NixOS 24.05 will be forced to put in some manual effort anyways, to be up to date with Wube's infamous tight fixing pace after such big releases.
+Steps to reproduce the behavior:
+1. build nodejs_22 (currently 22.9.0)
+
+### Build log
+
+Compilation succeeds, but the build fails on tests, ending with:
+```
+Failed tests:
+out/Release/node /private/tmp/nix-build-nodejs-22.9.0.drv-0/node-v22.9.0/test/parallel/test-inspector-ip-detection.js
+make: *** [Makefile:560: test-ci-js] Error 1
+```
+
+Full log in [this gist](https://gist.github.com/dustypomerleau/baf7d6d759ab05c1273f9fb3bf0c4f66).
+
+### Additional context
+
+
+### Notify maintainers
+
+@aduh95 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 24.0.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Lix, like Nix) 2.91.1
+System type: x86_64-darwin
+Additional system types:
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /Users/dustinpomerleau/.config/nix/nix.conf:/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/cqvrm2h1501ambaw9l2509dq5c9ch0b1-lix-2.91.1/share`
+ - nixpkgs: `/nix/store/69bhrhj8imx84l6zvdz0zmh3qc8ykwvd-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350410

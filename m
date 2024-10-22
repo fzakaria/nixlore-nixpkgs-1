@@ -1,15 +1,25 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nothingmuch" <nothingmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coq-tactical: init at unstable-2022-02-15
-Date: Tue, 22 Oct 2024 12:32:00 +0000
-Message-ID: <349179.c2429156170@nixpkgs.nixlore.dev>
-In-Reply-To: <349179@nixpkgs.nixlore.dev>
-References: <349179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system76-dkms: 1.0.13 -> 1.0.16
+Date: Tue, 22 Oct 2024 15:21:22 +0000
+Message-ID: <349177.c2429581683@nixpkgs.nixlore.dev>
+In-Reply-To: <349177@nixpkgs.nixlore.dev>
+References: <349177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349179#issuecomment-2429156170
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349177#issuecomment-2429581683
+X-GitHub-Login: nothingmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NickCao
+
+
+> I think you could set flake.nix's `inputs.nixpkgs.url` to your local nixpkgs path then
+
+To avoid changing a flake based config you can also use `--override-input`, in this example for the branch directly but of course this could also be a local working tree with a cherry picked commit:
+
+```sh
+nix build /etc/nixos#nixosConfigurations.$(hostname -s).config.system.build.toplevel --no-write-lock-file --override-input nixpkgs github:NixOS/nixpkgs/pull/349177/head
+```
+
+FWIW this built for me with `hardware.system76.enableAll = true`, whereas if nixpkgs is master or unstable as of yesterday it does not, but I haven't yet tested activating or booting the built profile

@@ -1,135 +1,47 @@
-From: "Zitrone" <general@dev.quantenzitrone.eu>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dirsearch: init at 0.4.3
-Date: Tue, 22 Oct 2024 21:51:10 +0000
-Message-ID: <350550.patch.2367be910aab@nixpkgs.nixlore.dev>
-In-Reply-To: <350550@nixpkgs.nixlore.dev>
-References: <350550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/immich: use 'immich' as syslog identifier
+Date: Tue, 22 Oct 2024 21:55:56 +0000
+Message-ID: <350551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350550/commits/2367be910aabbf30490ebcbbd98748702ff9607f
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350551
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #191097
----
- .../python-modules/dirsearch/default.nix      | 95 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 97 insertions(+)
- create mode 100644 pkgs/development/python-modules/dirsearch/default.nix
+seeing 'immich' instead of the generic 'server' in journalctl is more understandable
 
-diff --git a/pkgs/development/python-modules/dirsearch/default.nix b/pkgs/development/python-modules/dirsearch/default.nix
-new file mode 100644
-index 000000000000..4eebafa6397a
---- /dev/null
-+++ b/pkgs/development/python-modules/dirsearch/default.nix
-@@ -0,0 +1,95 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildPythonPackage,
-+  python,
-+  # deps
-+  /*
-+    ntlm-auth is in the requirements.txt, however nixpkgs tells me
-+    > ntlm-auth has been removed, because it relies on the md4 implementation provided by openssl. Use pyspnego instead.
-+    Not sure if pyspnego is a drop in replacement.
-+    The simple functionality dirsearch seems not to depend on this package.
-+  */
-+  #ntlm-auth,
-+  #pyspnego,
-+  beautifulsoup4,
-+  certifi,
-+  cffi,
-+  chardet,
-+  charset-normalizer,
-+  colorama,
-+  cryptography,
-+  defusedxml,
-+  idna,
-+  jinja2,
-+  markupsafe,
-+  pyopenssl,
-+  pyparsing,
-+  pysocks,
-+  requests,
-+  requests-ntlm,
-+  setuptools,
-+  urllib3,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "dirsearch";
-+  version = "0.4.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "maurosoria";
-+    repo = "dirsearch";
-+    rev = "v${version}";
-+    hash = "sha256-eXB103qUB3m7V/9hlq2xv3Y3bIz89/pGJsbPZQ+AZXs=";
-+  };
-+
-+  # setup.py does some weird stuff with mktemp
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail 'os.chdir(env_dir)' "" \
-+      --replace-fail 'shutil.copytree(os.path.abspath(os.getcwd()), os.path.join(env_dir, "dirsearch"))' ""
-+  '';
-+
-+  dependencies = [
-+    # maybe needed, see above
-+    #pyspnego
-+    #ntlm-auth
-+    beautifulsoup4
-+    certifi
-+    cffi
-+    chardet
-+    charset-normalizer
-+    colorama
-+    cryptography
-+    defusedxml
-+    idna
-+    jinja2
-+    markupsafe
-+    pyopenssl
-+    pyparsing
-+    pysocks
-+    requests
-+    requests-ntlm
-+    setuptools
-+    urllib3
-+  ];
-+
-+  # the library files get installed in the wrong location
-+  # and dirsearch.py, __init__.py and db/ are missing
-+  postInstall = ''
-+    dirsearchpath=$out/lib/python${lib.versions.majorMinor python.version}/site-packages/
-+    mkdir -p $dirsearchpath/dirsearch
-+    mv $dirsearchpath/{lib,dirsearch}
-+    cp $src/{dirsearch,__init__}.py $dirsearchpath/dirsearch
-+    cp -r $src/db $dirsearchpath/dirsearch
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/maurosoria/dirsearch/releases/tag/${version}";
-+    description = "command-line tool for brute-forcing directories and files in webservers, AKA a web path scanner";
-+    homepage = "https://github.com/maurosoria/dirsearch";
-+    license = lib.licenses.gpl2Only;
-+    mainProgram = "dirsearch";
-+    maintainers = with lib.maintainers; [ quantenzitrone ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6b4ce7eebdcc..82fbcfd718ee 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3194,6 +3194,8 @@ self: super: with self; {
- 
-   dirigera = callPackage ../development/python-modules/dirigera { };
- 
-+  dirsearch = callPackage ../development/python-modules/dirsearch { };
-+
-   dirty-equals = callPackage ../development/python-modules/dirty-equals { };
- 
-   dirtyjson = callPackage ../development/python-modules/dirtyjson { };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350551
+base-commit: d75577c34ff80f06f0539f4e4fc7bb398b05f48a

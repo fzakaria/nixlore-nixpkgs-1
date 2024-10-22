@@ -1,81 +1,85 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Fix indentation in strings
-Date: Tue, 22 Oct 2024 10:02:05 +0000
-Message-ID: <350296.c2428845368@nixpkgs.nixlore.dev>
-In-Reply-To: <350296@nixpkgs.nixlore.dev>
-References: <350296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] batman-adv: 2024.2 -> 2024.3
+Date: Tue, 22 Oct 2024 10:02:30 +0000
+Message-ID: <350373.c2428846304@nixpkgs.nixlore.dev>
+In-Reply-To: <350373@nixpkgs.nixlore.dev>
+References: <350373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350296#issuecomment-2428845368
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350373#issuecomment-2428846304
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 350296` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## `nixpkgs-review` result
 
-  9 packages failed to build:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- datadog-agent
-- emscriptenPackages.libxml2
-- emscriptenPackages.libxml2.bin
-- emscriptenPackages.libxml2.dev
-- emscriptenPackages.libxml2.devdoc
-- emscriptenPackages.xmlmirror
-- emscriptenPackages.xmlmirror.doc
-- pony-corral
-- ponyc
+Command: `nixpkgs-review pr 350373`
 
-  47 packages built:
+---
+### `x86_64-linux`
 
-- arion
-- arion.data
-- baresip
-- bottles
-- bottles-unwrapped
-- doodle
-- duc
-- gnunet
-- gnunet-gtk
-- gopsuinfo
-- grub2 (grub2_light)
-- grub2.debug (grub2_light.debug)
-- grub2_efi
-- grub2_efi.debug
-- grub2_pvgrub_image
-- grub2_xen
-- heroic
-- httpfs2
-- kcgi
-- leocad
-- libextractor
-- mangohud
-- mangohud.doc
-- mangohud.man
-- mindustry
-- mindustry-wayland
-- mkcl
-- openexrid-unstable
-- openexrid-unstable.dev
-- openexrid-unstable.lib
-- os-prober
-- pfixtools
-- povray
-- setbfree
-- taler-challenger
-- taler-exchange
-- taler-merchant
-- taler-sync
-- timeshift
-- tokyocabinet
-- tokyotyrant
-- toppler
-- vdrPlugins.xineliboutput
-- woeusb
-- woeusb-ng
-- woeusb-ng.dist
-- yabridge
+  :fast_forward: 2 packages marked as broken and skipped:
 
---------
+- linuxKernel.packages.linux_5_4_hardened.batman_adv
+- linuxPackages_5_4_hardened.batman_adv
 
-AFAICT, ponyc is already broken on master (CC @kamilchm @patternspandemic @redvers). The emscriptenPackages failures look like an unrelated dependency failure to me (CC @jtojnar @qknight). The datadog-agent failure is mine and will be fixed with the next push (I fell for the exact same syntax gotcha again which I was trying to fix …)
+  :white_check_mark: 19 packages built:
+
+- alfred
+- batctl
+- linuxKernel.packages.linux_5_10.batman_adv
+- linuxPackages_5_10_hardened.batman_adv (linuxKernel.packages.linux_5_10_hardened.batman_adv)
+- linuxKernel.packages.linux_5_15.batman_adv
+- linuxPackages_5_15_hardened.batman_adv (linuxKernel.packages.linux_5_15_hardened.batman_adv)
+- linuxKernel.packages.linux_5_4.batman_adv
+- linuxKernel.packages.linux_6_1.batman_adv
+- linuxKernel.packages.linux_6_10.batman_adv
+- linuxPackages_latest.batman_adv (linuxKernel.packages.linux_6_11.batman_adv)
+- linuxPackages_6_1_hardened.batman_adv (linuxKernel.packages.linux_6_1_hardened.batman_adv)
+- linuxPackages.batman_adv (linuxKernel.packages.linux_6_6.batman_adv)
+- linuxPackages_hardened.batman_adv (linuxPackages_6_6_hardened.batman_adv)
+- linuxPackages_latest-libre.batman_adv (linuxKernel.packages.linux_latest_libre.batman_adv)
+- linuxPackages-libre.batman_adv (linuxKernel.packages.linux_libre.batman_adv)
+- linuxPackages_lqx.batman_adv (linuxKernel.packages.linux_lqx.batman_adv)
+- linuxPackages_xanmod.batman_adv (linuxKernel.packages.linux_xanmod.batman_adv)
+- linuxPackages_xanmod_latest.batman_adv (linuxKernel.packages.linux_xanmod_latest.batman_adv ,linuxPackages_xanmod_stable.batman_adv)
+- linuxPackages_zen.batman_adv (linuxKernel.packages.linux_zen.batman_adv)
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_4_hardened.batman_adv
+- linuxKernel.packages.linux_lqx.batman_adv
+- linuxKernel.packages.linux_xanmod.batman_adv
+- linuxKernel.packages.linux_xanmod_latest.batman_adv
+- linuxKernel.packages.linux_xanmod_stable.batman_adv
+- linuxKernel.packages.linux_zen.batman_adv
+- linuxPackages_5_4_hardened.batman_adv
+- linuxPackages_lqx.batman_adv
+- linuxPackages_xanmod.batman_adv
+- linuxPackages_xanmod_latest.batman_adv
+- linuxPackages_xanmod_stable.batman_adv
+- linuxPackages_zen.batman_adv
+
+  :white_check_mark: 15 packages built:
+
+- alfred
+- batctl
+- linuxKernel.packages.linux_5_10.batman_adv
+- linuxPackages_5_10_hardened.batman_adv (linuxKernel.packages.linux_5_10_hardened.batman_adv)
+- linuxKernel.packages.linux_5_15.batman_adv
+- linuxPackages_5_15_hardened.batman_adv (linuxKernel.packages.linux_5_15_hardened.batman_adv)
+- linuxKernel.packages.linux_5_4.batman_adv
+- linuxKernel.packages.linux_6_1.batman_adv
+- linuxKernel.packages.linux_6_10.batman_adv
+- linuxPackages_latest.batman_adv (linuxKernel.packages.linux_6_11.batman_adv)
+- linuxPackages_6_1_hardened.batman_adv (linuxKernel.packages.linux_6_1_hardened.batman_adv)
+- linuxPackages.batman_adv (linuxKernel.packages.linux_6_6.batman_adv)
+- linuxPackages_hardened.batman_adv (linuxPackages_6_6_hardened.batman_adv)
+- linuxPackages_latest-libre.batman_adv (linuxKernel.packages.linux_latest_libre.batman_adv)
+- linuxPackages-libre.batman_adv (linuxKernel.packages.linux_libre.batman_adv)

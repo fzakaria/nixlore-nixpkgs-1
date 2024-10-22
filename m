@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] firefox-unwrapped: 131.0.3 -> 132.0
-Date: Tue, 22 Oct 2024 00:12:29 +0000
-Message-ID: <350376.patch.ced286778133@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] firefox-esr-unwrapped: 128.3.1esr -> 128.4.0esr
+Date: Tue, 22 Oct 2024 00:12:30 +0000
+Message-ID: <350376.patch.1561a5e1c6f0@nixpkgs.nixlore.dev>
 In-Reply-To: <350376@nixpkgs.nixlore.dev>
 References: <350376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/ced286778133e3ba93a65a326ddbcce80bd36ef1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/1561a5e1c6f01e608e3e88ff6073ee5979b44947
 X-GitHub-Login: keatonhasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,19 +18,19 @@ Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 5f766127de3e..f32fca4c8313 100644
+index f32fca4c8313..89bd79b57f5e 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -5,10 +5,10 @@
- {
-   firefox = buildMozillaMach rec {
+@@ -96,10 +96,10 @@
+ 
+   firefox-esr-128 = buildMozillaMach rec {
      pname = "firefox";
--    version = "131.0.3";
-+    version = "132.0";
+-    version = "128.3.1esr";
++    version = "128.4.0esr";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "3aa96db839f7a45e34c43b5e7e3333e1100ca11545ad26a8e42987fbc72df5ae7ebebe7dfc8c4e856d2bb4676c0516914a07c001f6047799f314146a3329c0ce";
-+      sha512 = "254ffba16d6e6c61cffaa8131f81a9a78880e5723b7ee78ac36251a27d82e6ff088238ae289d07469ba3a51b5b5969a08ecd1fc02dcb4d93325a08fac1cfc916";
+-      sha512 = "c5c1a2e951e0dbb1259a0f77a26b8678bfa4a4c7e909f8fcd5c6d0f807625926824ed235e114d9bab5e289232efaaf4c6691764db64860161ebc9bece9200f0c";
++      sha512 = "e720b1f993926d73f5a5727648f753176ac2fd093fb0b71393946bbc5919ce5fc7b88b82960bd1aa427b5663c7f659828dc6702485fc0c1e7a6961571c67faa3";
      };
  
-     extraPatches = [
+     meta = {

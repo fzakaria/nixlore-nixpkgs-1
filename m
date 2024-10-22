@@ -1,23 +1,15 @@
-From: "jdev082" <jdev082@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catalyst-browser: init at 3.9.4
-Date: Tue, 22 Oct 2024 22:29:33 +0000
-Message-ID: <350552.c2430435121@nixpkgs.nixlore.dev>
-In-Reply-To: <350552@nixpkgs.nixlore.dev>
-References: <350552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.trimesh: 4.5.0 -> 4.5.1
+Date: Tue, 22 Oct 2024 22:30:30 +0000
+Message-ID: <350508.merged.1729636230@nixpkgs.nixlore.dev>
+In-Reply-To: <350508@nixpkgs.nixlore.dev>
+References: <350508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350552#issuecomment-2430435121
-X-GitHub-Login: jdev082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350508
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to format the file with the format tool and it's not doing anything.
-
-*I am in the directory of the package.nix file*
-
-```
-$ nixpkgs-fmt ./package.nix
-
-0 / 1 have been reformatted
-```
+Merged into master as 220e4cf068479ab28ae2165f740db07e6a5d335f.

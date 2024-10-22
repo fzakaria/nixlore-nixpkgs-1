@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] ente-auth: init at 4.0.2
-Date: Tue, 22 Oct 2024 10:23:56 +0000
-Message-ID: <350413.closed.1729592636@nixpkgs.nixlore.dev>
-In-Reply-To: <350413@nixpkgs.nixlore.dev>
-References: <350413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprlock: 0.4.1 -> 0.5.0; sdbus-cpp_2: init at 2.0.0
+Date: Tue, 22 Oct 2024 10:24:48 +0000
+Message-ID: <350391.c2428896767@nixpkgs.nixlore.dev>
+In-Reply-To: <350391@nixpkgs.nixlore.dev>
+References: <350391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350413
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350391#issuecomment-2428896767
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Added sdbus-cpp_2 as a separate commit, updated hyprlock to use the new sdbus-cpp_2 package

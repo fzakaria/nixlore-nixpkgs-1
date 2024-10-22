@@ -1,17 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freecad: make customizable
-Date: Tue, 22 Oct 2024 01:41:07 +0000
-Message-ID: <347776.c2428038653@nixpkgs.nixlore.dev>
-In-Reply-To: <347776@nixpkgs.nixlore.dev>
-References: <347776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: create the stdenv team
+Date: Tue, 22 Oct 2024 03:45:27 +0000
+Message-ID: <347959.merged.1729568727@nixpkgs.nixlore.dev>
+In-Reply-To: <347959@nixpkgs.nixlore.dev>
+References: <347959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347776#issuecomment-2428038653
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347959
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't seem to understand what this code is doing. Would you mind adding documentation for how to customize freecad?
-
-Additionally, I'd argue this merits a changelog entry.
+Merged into master as 6b8153a54540a4c03b78165c6015f17c9377f46e.

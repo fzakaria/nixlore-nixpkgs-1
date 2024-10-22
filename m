@@ -1,29 +1,31 @@
 From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/miniflux: vendor & use upstream systemd service
-Date: Tue, 22 Oct 2024 01:12:34 +0000
-Message-ID: <325037.rc1809713428@nixpkgs.nixlore.dev>
-In-Reply-To: <325037.patch.ef039d09941e@nixpkgs.nixlore.dev>
-References: <325037@nixpkgs.nixlore.dev> <325037.patch.ef039d09941e@nixpkgs.nixlore.dev>
+Date: Tue, 22 Oct 2024 01:36:10 +0000
+Message-ID: <325037.r2383542016@nixpkgs.nixlore.dev>
+In-Reply-To: <325037@nixpkgs.nixlore.dev>
+References: <325037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325037#discussion_r1809713428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325037#pullrequestreview-2383542016
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
-> @@ -103,45 +105,27 @@ in
->          ++ lib.optionals cfg.createDatabaseLocally [ "postgresql.service" "miniflux-dbsetup.service" ];
+Changes requested.
 
-The upstream `miniflux.service` already sets
+I get that this is well intended and all, but I simply do not understand the benefit here.
 
-```
-After=network.target postgresql.service
-```
-https://github.com/miniflux/v2/blob/v2.2.0/packaging/systemd/miniflux.service#L12
+All of a sudden, you have no longer access to the systemd service's configuration at eval time and need to merge the unit file shipped with the package and the overrides made in `.nix` by hand.
 
-`After=` is, to my best knowledge, not something you can reset/override, only append to.
-Meaning, even if you try something like `after = [ "" "network.target" ]`, it will still depend on `postgresql.service`.
+Or, alternatively, deploy it blindly and then check whatever `systemctl cat` and `systemctl show` make of it.
 
-This renders the conditional partially useless.
+Not to mention in case `cfg.package` is a custom derivation, it suddenly also needs to provide the same unit file as upstream.
+
+In my mind, this is a huge decline of usability and increase of overhead.
+
+And finally, I don't believe every single maintainer and drive-by merger checks the whole upstream diff of a version bump for changes in the unit file and then also understands the implications of it - meaning there is genuine risk of regressions by some unassuming upstream unit file change.
+
+Take for example literally this PR.
+It first worsened the sandboxing and then had an `EnvironmentFile=` regression.
+The latter is something we likely only noticed by luck, as the VM tests don't cover a lot of variety.

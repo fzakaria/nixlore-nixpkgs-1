@@ -1,23 +1,15 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliases: keep the `utillinux` alias until `node2nix` is phased out
-Date: Tue, 22 Oct 2024 17:52:44 +0000
-Message-ID: <349783.c2429902207@nixpkgs.nixlore.dev>
-In-Reply-To: <349783@nixpkgs.nixlore.dev>
-References: <349783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ponyc: 0.54.0 -> 0.58.6; pony-corral: 0.8.0 -> 0.8.1
+Date: Tue, 22 Oct 2024 18:46:59 +0000
+Message-ID: <349902.c2430001166@nixpkgs.nixlore.dev>
+In-Reply-To: <349902@nixpkgs.nixlore.dev>
+References: <349902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349783#issuecomment-2429902207
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349902#issuecomment-2430001166
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This breaks my `nixos-rebuild --switch` with:
-> > > error: 'utillinux' has been renamed to/replaced by 'util-linux'
-> > 
-> > 
-> > because of [`master`/pkgs/development/node-packages/node-env.nix#L7](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/node-env.nix?rgh-link-date=2024-10-22T17%3A37%3A29Z#L7)
-> 
-> This fixes that
-
-Apparently I need more sleep. I read the diff backwards
+@ofborg build ponyc

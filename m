@@ -1,19 +1,19 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/suricata: Fix module and add to module-list
-Date: Tue, 22 Oct 2024 17:35:45 +0000
-Message-ID: <349826.c2429871013@nixpkgs.nixlore.dev>
-In-Reply-To: <349826@nixpkgs.nixlore.dev>
-References: <349826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliases: keep the `utillinux` alias until `node2nix` is phased out
+Date: Tue, 22 Oct 2024 17:37:29 +0000
+Message-ID: <349783.c2429874226@nixpkgs.nixlore.dev>
+In-Reply-To: <349783@nixpkgs.nixlore.dev>
+References: <349783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349826#issuecomment-2429871013
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349783#issuecomment-2429874226
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > the description could be a bit more elaborate and more a full sentence but other than that looking good
->
-> I don't think single-word descriptions are appropriate, agreed.
+This breaks my `nixos-rebuild --switch` with:
 
-Not quiet sure what to put in there yet. Some of them have good descriptions in https://docs.suricata.io/en/suricata-7.0.7/configuration/suricata-yaml.html, which I am going to adopt, but some of them aren't really documented that well.
+> error: 'utillinux' has been renamed to/replaced by 'util-linux'
+
+because of https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/node-env.nix#L7

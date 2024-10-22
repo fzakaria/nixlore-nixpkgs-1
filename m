@@ -1,49 +1,37 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.*: Add missing lib.recurseIntoAttrs
-Date: Tue, 22 Oct 2024 12:40:44 +0000
-Message-ID: <350480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.*: Add missing lib.recurseIntoAttrs
+Date: Tue, 22 Oct 2024 12:40:45 +0000
+Message-ID: <350480.patch.50432e13ae3d@nixpkgs.nixlore.dev>
+In-Reply-To: <350480@nixpkgs.nixlore.dev>
+References: <350480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350480/commits/50432e13ae3d6f8a9967d6d2455a58e50fc5df67
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixup commit 08eee7bd7ae2eb1278d08416740c709bd796f26c, so hydra build home-assistant-custom-components.* again.
-
-@mweinelt I've just noticed hydra ignore home-assistant-custom-components.* after https://github.com/NixOS/nixpkgs/pull/350207, sorry about that.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixup commit 08eee7bd7ae2eb1278d08416740c709bd796f26c, so hydra build
+home-assistant-custom-components.* again.
 ---
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350480
-base-commit: 8344fc9c5b25f982f9ac5f20e6bd5486098a4bba
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e98f6f318436..b952b4d085c9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24313,10 +24313,10 @@ with pkgs;
+   home-assistant = callPackage ../servers/home-assistant { };
+ 
+   buildHomeAssistantComponent = callPackage ../servers/home-assistant/build-custom-component { };
+-  home-assistant-custom-components = lib.packagesFromDirectoryRecursive {
++  home-assistant-custom-components = lib.recurseIntoAttrs (lib.packagesFromDirectoryRecursive {
+     inherit (home-assistant.python.pkgs) callPackage;
+     directory = ../servers/home-assistant/custom-components;
+-  };
++  });
+   home-assistant-custom-lovelace-modules = lib.recurseIntoAttrs
+     (callPackage ../servers/home-assistant/custom-lovelace-modules {});
+ 

@@ -1,52 +1,25 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system76-io-dkms: 1.0.2 -> 1.0.4
-Date: Tue, 22 Oct 2024 18:41:00 +0000
-Message-ID: <349436.c2429991019@nixpkgs.nixlore.dev>
-In-Reply-To: <349436@nixpkgs.nixlore.dev>
-References: <349436@nixpkgs.nixlore.dev>
+Subject: Re: `quarto` cannot `render`
+Date: Tue, 22 Oct 2024 18:51:51 +0000
+Message-ID: <349444.c2430009720@nixpkgs.nixlore.dev>
+In-Reply-To: <349444@nixpkgs.nixlore.dev>
+References: <349444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349436#issuecomment-2429991019
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349444#issuecomment-2430009720
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Please note that I don't use this software or even know what it does.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+In order to bring back deno_1, you need to bring back the code that was removed as if you were adding back a package. Given that deno_1 is EOL and likely to quickly accumulate CVEs, bringing it back means some friction as we generally don't want insecure or abandonware in Nixpkgs.
 
-Command: `nixpkgs-review pr 349436`
+Bringing it back as a regular package this would bring with it some expectations of the package generally working though which you might not be willing/capable to ensure. What would be easier to accept would be to basically "vendor" the package definition in the definition for quarto and not expose it in the regular `pkgs`; adding it back only for the purpose of making quarto work until it supports deno_2. The easiest way to achieve that would be to restore the deleted Nix files in quarto's package directory and `callPackage` them from within quarto's package definition.
 
----
-### `x86_64-linux`
+You should pre-emptively mark the deno_1 package as known vulnerable in any case though.
 
-  :fast_forward: 3 packages marked as broken and skipped:
+You must get in contact with upstream about this though. They need to be aware that a critical dependency of theirs is EOL and will therefore be unsupported by any distro worth its salt.
 
-- linuxKernel.packages.linux_5_4.system76-io
-- linuxKernel.packages.linux_5_4_hardened.system76-io
-- linuxPackages_5_4_hardened.system76-io
-
-  :x: 2 packages failed to build:
-
-- linuxPackages_xanmod.system76-io (linuxKernel.packages.linux_xanmod.system76-io)
-- linuxPackages_xanmod_latest.system76-io (linuxKernel.packages.linux_xanmod_latest.system76-io ,linuxPackages_xanmod_stable.system76-io)
-
-  :white_check_mark: 14 packages built:
-
-- linuxKernel.packages.linux_5_10.system76-io
-- linuxPackages_5_10_hardened.system76-io (linuxKernel.packages.linux_5_10_hardened.system76-io)
-- linuxKernel.packages.linux_5_15.system76-io
-- linuxPackages_5_15_hardened.system76-io (linuxKernel.packages.linux_5_15_hardened.system76-io)
-- linuxKernel.packages.linux_6_1.system76-io
-- linuxKernel.packages.linux_6_10.system76-io
-- linuxPackages_latest.system76-io (linuxKernel.packages.linux_6_11.system76-io)
-- linuxPackages_6_1_hardened.system76-io (linuxKernel.packages.linux_6_1_hardened.system76-io)
-- linuxPackages.system76-io (linuxKernel.packages.linux_6_6.system76-io)
-- linuxPackages_hardened.system76-io (linuxPackages_6_6_hardened.system76-io)
-- linuxPackages_latest-libre.system76-io (linuxKernel.packages.linux_latest_libre.system76-io)
-- linuxPackages-libre.system76-io (linuxKernel.packages.linux_libre.system76-io)
-- linuxPackages_lqx.system76-io (linuxKernel.packages.linux_lqx.system76-io)
-- linuxPackages_zen.system76-io (linuxKernel.packages.linux_zen.system76-io)
-
-Seems like the 2 packages that failed was a result of running out of space? So it seems safe to me to approve this :P.
+cc @emilazy

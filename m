@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rustdesk: 1.3.0 -> 1.3.1
-Date: Tue, 22 Oct 2024 16:35:10 +0000
-Message-ID: <349891.rc1811054574@nixpkgs.nixlore.dev>
+Date: Tue, 22 Oct 2024 16:35:22 +0000
+Message-ID: <349891.rc1811054868@nixpkgs.nixlore.dev>
 In-Reply-To: <349891.rc1811042059@nixpkgs.nixlore.dev>
 References: <349891@nixpkgs.nixlore.dev> <349891.rc1811042059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349891#discussion_r1811054574
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349891#discussion_r1811054868
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    ln -fs ${./Cargo.lock} Cargo.lock
 > +    cp ${./Cargo.lock} Cargo.lock
 
-Also matches what they had to do in rustdesk-flutter.
+Thank you.

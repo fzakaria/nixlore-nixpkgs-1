@@ -1,15 +1,17 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: 0.41.1 -> 0.42.0
-Date: Tue, 22 Oct 2024 19:17:22 +0000
-Message-ID: <350365.r2386083844@nixpkgs.nixlore.dev>
-In-Reply-To: <350365@nixpkgs.nixlore.dev>
-References: <350365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hledger*_1_40: wire up correctly
+Date: Tue, 22 Oct 2024 19:17:38 +0000
+Message-ID: <350473.r2386084888@nixpkgs.nixlore.dev>
+In-Reply-To: <350473@nixpkgs.nixlore.dev>
+References: <350473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350365#pullrequestreview-2386083844
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350473#pullrequestreview-2386084888
+X-GitHub-Login: ulysses4ever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me, other than an extraneous lint.
+Approved.
+
+Reviewed-by: ulysses4ever <ulysses4ever@users.noreply.github.com>

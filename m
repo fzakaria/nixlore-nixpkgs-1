@@ -1,21 +1,15 @@
-From: "DarkKronicle" <DarkKronicle@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt6ct not detecting installed qt styles
-Date: Tue, 22 Oct 2024 18:50:24 +0000
-Message-ID: <350514.c2430007092@nixpkgs.nixlore.dev>
-In-Reply-To: <350514@nixpkgs.nixlore.dev>
-References: <350514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-10-17
+Date: Tue, 22 Oct 2024 18:54:23 +0000
+Message-ID: <350491.merged.1729623263@nixpkgs.nixlore.dev>
+In-Reply-To: <350491@nixpkgs.nixlore.dev>
+References: <350491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350514#issuecomment-2430007092
-X-GitHub-Login: DarkKronicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350491
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looked into this, and found what I think is the issue:
-
-https://bugreports.qt.io/browse/QTBUG-130109
-
-They're supposedly having a meeting today to see when 6.8.1 will be released. Tentatively mid November
-
-https://www.mail-archive.com/releasing@qt-project.org/msg02629.html
+Merged into release-24.05 as c9449b8b357d7bc43101aaf3962f9f34329834e2.

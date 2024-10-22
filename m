@@ -1,81 +1,50 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "MatthieuBarthel" <MatthieuBarthel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rye: 0.41.0 -> 0.42.0
-Date: Tue, 22 Oct 2024 08:00:39 +0000
-Message-ID: <350421.patch.e7df6d2a3392@nixpkgs.nixlore.dev>
-In-Reply-To: <350421@nixpkgs.nixlore.dev>
-References: <350421@nixpkgs.nixlore.dev>
+Subject: Gitlab: cannot reference gitlab-rake and gitlab-rails packages to get their nix store full paths
+Date: Tue, 22 Oct 2024 08:01:50 +0000
+Message-ID: <350422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350421/commits/e7df6d2a3392b7845a95a999ad039f8108007bc5
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350422
+X-GitHub-Login: MatthieuBarthel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mitsuhiko/rye/compare/refs/tags/0.41.0...0.42.0
+### Describe the bug
+I asked [on discourse](https://discourse.nixos.org/t/get-the-nix-store-path-of-an-executable-built-as-a-derivation-inside-a-nixos-module-gitlab-rails/54688) and it seems we should be able to "access" the gitlab-rake and gitlab-rails packages from outside of the service module.
 
-Changelog: https://github.com/mitsuhiko/rye/releases/tag/0.42.0
+### Steps To Reproduce
+I have no way to get theses packages full path in the nix store, by example the following fails:
+```nix
+"${pkgs.gitlab.gitlab-rails}/bin/gitlab-rails"
+"${pkgs.gitlab-rails}/bin/gitlab-rails"
+```
+### Expected behavior
+Being able to get the executable full path in the nix store, I believe those 2 wrappers have no usage without gitlab and may be build directly in the main derivation, so we would access them like:
+```nix
+"${pkgs.gitlab}/bin/gitlab-rails"
+```
+### Notify maintainers
+@globin @krav @talyz @yayayayaka
+
+Thank you all <3
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.57, NixOS, 24.05 (Uakari), 24.05.20241017.4eb33fe`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - nixpkgs: `/nix/store/z7j461v8da67nwrad4xz50dx2l5wk0wz-source`
+```
 ---
- pkgs/by-name/ry/rye/Cargo.lock  |  2 +-
- pkgs/by-name/ry/rye/package.nix | 15 ++++++++++-----
- 2 files changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ry/rye/Cargo.lock b/pkgs/by-name/ry/rye/Cargo.lock
-index 615c6cb0f08b..d2a1fc0559ea 100644
---- a/pkgs/by-name/ry/rye/Cargo.lock
-+++ b/pkgs/by-name/ry/rye/Cargo.lock
-@@ -1819,7 +1819,7 @@ dependencies = [
- 
- [[package]]
- name = "rye"
--version = "0.41.0"
-+version = "0.42.0"
- dependencies = [
-  "age",
-  "anyhow",
-diff --git a/pkgs/by-name/ry/rye/package.nix b/pkgs/by-name/ry/rye/package.nix
-index e85172823324..529342dbe583 100644
---- a/pkgs/by-name/ry/rye/package.nix
-+++ b/pkgs/by-name/ry/rye/package.nix
-@@ -12,21 +12,21 @@
-   stdenv,
-   darwin,
- 
-+  versionCheckHook,
-+
-   # passthru
-   nix-update-script,
--  testers,
--  rye,
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rye";
--  version = "0.41.0";
-+  version = "0.42.0";
- 
-   src = fetchFromGitHub {
-     owner = "mitsuhiko";
-     repo = "rye";
-     rev = "refs/tags/${version}";
--    hash = "sha256-JpCa+7SwShfVM4Z+uPo7W2bCEf1QYHxClE/LgGSyFY0=";
-+    hash = "sha256-f+yVuyoer0bn38iYR94TUKRT5VzQHDZQyowtas+QOK0=";
-   };
- 
-   cargoLock = {
-@@ -99,9 +99,14 @@ rustPlatform.buildRustPackage rec {
-     "--skip=test_version"
-   ];
- 
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = [ "--version" ];
-+  doInstallCheck = true;
-+
-   passthru = {
-     updateScript = nix-update-script { };
--    tests.version = testers.testVersion { package = rye; };
-   };
- 
-   meta = {
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350422

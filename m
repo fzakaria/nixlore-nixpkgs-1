@@ -1,27 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "bmillwood" <bmillwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/types: make pattern of strMatching accessible
-Date: Tue, 22 Oct 2024 14:42:47 +0000
-Message-ID: <350467.rc1810869419@nixpkgs.nixlore.dev>
-In-Reply-To: <350467.patch.ad7b2f343896@nixpkgs.nixlore.dev>
-References: <350467@nixpkgs.nixlore.dev> <350467.patch.ad7b2f343896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/nginx: add strictTransportSecurity options
+Date: Tue, 22 Oct 2024 14:43:30 +0000
+Message-ID: <350302.rc1810870765@nixpkgs.nixlore.dev>
+In-Reply-To: <350302.rc1810737697@nixpkgs.nixlore.dev>
+References: <350302@nixpkgs.nixlore.dev> <350302.rc1810737697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350467#discussion_r1810869419
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350302#discussion_r1810870765
+X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -443,6 +443,10 @@ rec {
->        descriptionClass = "noun";
->        check = x: str.check x && builtins.match pattern x != null;
->        inherit (str) merge;
-> +      functor = defaultFunctor "strMatching" // {
-> +        payload = pattern;
+> diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+> @@ -212,6 +212,86 @@ with lib;
+> [...]
+> +        default = false;
+> +        description = ''
+> +          Whether to enable HTTP Strict Transport Security (HSTS). This sends
+> +          the header "strict-transport-security: max-age=63072000" on all
+> +          responses, which tells clients to refuse to use an insecure HTTP
+> +          connection for this host for the next 63072000 seconds (approximately
+> +          2 years), or for the duration specified by
+> +          `strictTransportSecurity.seconds` if set. This helps protects against
 
-Quick thing for forward compatibility:
-
-```suggestion
-        payload = { inherit pattern; };
-```
+(I believe this is covered by the change I made for the other comment)

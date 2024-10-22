@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-10-17
-Date: Tue, 22 Oct 2024 13:56:33 +0000
-Message-ID: <349578.c2429363914@nixpkgs.nixlore.dev>
-In-Reply-To: <349578@nixpkgs.nixlore.dev>
-References: <349578@nixpkgs.nixlore.dev>
+Subject: Re: system.autoUpgrade relies on deprecated functionality for flakes
+Date: Tue, 22 Oct 2024 14:27:33 +0000
+Message-ID: <349734.c2429444831@nixpkgs.nixlore.dev>
+In-Reply-To: <349734@nixpkgs.nixlore.dev>
+References: <349734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349578#issuecomment-2429363914
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349734#issuecomment-2429444831
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #350491
+Only marginally (but a bit) related: the man-page for nixos-rebuild still refers to the option `--update-input`:
+https://github.com/NixOS/nixpkgs/blob/deb5e0e4ebb067986f6da49aeb6265e395379b3b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8#L31
+https://github.com/NixOS/nixpkgs/blob/deb5e0e4ebb067986f6da49aeb6265e395379b3b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8#L463

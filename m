@@ -1,67 +1,47 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.postgresql-libpq-pkgconfig: unbreak
-Date: Tue, 22 Oct 2024 05:08:45 +0000
-Message-ID: <350404.patch.bad5f8db7121@nixpkgs.nixlore.dev>
-In-Reply-To: <350404@nixpkgs.nixlore.dev>
-References: <350404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.relation-algebra: 1.7.9 -> 1.7.11
+Date: Tue, 22 Oct 2024 05:20:01 +0000
+Message-ID: <350405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350404/commits/bad5f8db7121ae1a2e867b689b1b20aaa3ece77e
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350405
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix     | 2 ++
- .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix         | 4 ----
- 3 files changed, 2 insertions(+), 5 deletions(-)
+Tested there: https://github.com/coq-community/coq-nix-toolbox/pull/277
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 84831faf9ea3..cb6fea0cbee7 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1339,6 +1339,8 @@ self: super: {
-   # Requires pg_config program from postgresql.
-   postgresql-libpq-configure = addBuildTool pkgs.postgresql super.postgresql-libpq-configure;
- 
-+  postgresql-libpq-pkgconfig = addPkgconfigDepend pkgs.postgresql super.postgresql-libpq-pkgconfig;
-+
-   beam-postgres = lib.pipe super.beam-postgres [
-     # Requires pg_ctl command during tests
-     (addTestToolDepends [pkgs.postgresql])
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 5ff990ba599c..5ddb6c841b0e 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4702,7 +4702,6 @@ broken-packages:
-   - postgresql-config # failure in job https://hydra.nixos.org/build/233197788 at 2023-09-02
-   - postgresql-cube # failure in job https://hydra.nixos.org/build/233195283 at 2023-09-02
-   - PostgreSQL # failure in job https://hydra.nixos.org/build/233258066 at 2023-09-02
--  - postgresql-libpq-pkgconfig # doesn't declare system deps, but only needed for postgresql-libpq >= 0.11
-   - postgresql-lo-stream # failure in job https://hydra.nixos.org/build/233194012 at 2023-09-02
-   - postgresql-ltree # failure in job https://hydra.nixos.org/build/233199998 at 2023-09-02
-   - postgresql-named # failure in job https://hydra.nixos.org/build/233241920 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index fb3f1d3598c6..27f5ed864c48 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -245226,8 +245226,6 @@ self: {
-        doHaddock = false;
-        description = "low-level binding to libpq: configure based provider";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "postgresql-libpq-notify" = callPackage
-@@ -245258,8 +245256,6 @@ self: {
-        doHaddock = false;
-        description = "low-level binding to libpq: pkg-config based provider";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {libpq = null;};
- 
-   "postgresql-lo-stream" = callPackage
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350405
+base-commit: ec360c3ee05f8d83e94a798d3e377e0d089ea50c

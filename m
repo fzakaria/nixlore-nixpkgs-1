@@ -1,47 +1,45 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.postgresql-libpq-configure: unbreak
-Date: Tue, 22 Oct 2024 05:08:43 +0000
-Message-ID: <350404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.postgresql-libpq-configure: unbreak by adding postgresql dep
+Date: Tue, 22 Oct 2024 05:08:44 +0000
+Message-ID: <350404.patch.0ecd2624118c@nixpkgs.nixlore.dev>
+In-Reply-To: <350404@nixpkgs.nixlore.dev>
+References: <350404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350404/commits/0ecd2624118c893da41c4ec1723cdf61841fa034
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This gets the two haskell packages `postgresql-libpq-configure` and `postgresql-libpq-pkgconfig` building.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350404
-base-commit: 73e66bb824a9ed2996137e41c849298dd44db944
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 8078db8925de..84831faf9ea3 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1336,6 +1336,9 @@ self: super: {
+     pkgs.postgresqlTestHook
+   ] super.postgresql-simple;
+ 
++  # Requires pg_config program from postgresql.
++  postgresql-libpq-configure = addBuildTool pkgs.postgresql super.postgresql-libpq-configure;
++
+   beam-postgres = lib.pipe super.beam-postgres [
+     # Requires pg_ctl command during tests
+     (addTestToolDepends [pkgs.postgresql])
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 6d8bc6ad3b76..5ff990ba599c 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4702,7 +4702,6 @@ broken-packages:
+   - postgresql-config # failure in job https://hydra.nixos.org/build/233197788 at 2023-09-02
+   - postgresql-cube # failure in job https://hydra.nixos.org/build/233195283 at 2023-09-02
+   - PostgreSQL # failure in job https://hydra.nixos.org/build/233258066 at 2023-09-02
+-  - postgresql-libpq-configure # doesn't declare system deps, but only needed for postgresql-libpq >= 0.11
+   - postgresql-libpq-pkgconfig # doesn't declare system deps, but only needed for postgresql-libpq >= 0.11
+   - postgresql-lo-stream # failure in job https://hydra.nixos.org/build/233194012 at 2023-09-02
+   - postgresql-ltree # failure in job https://hydra.nixos.org/build/233199998 at 2023-09-02

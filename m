@@ -1,143 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.torchmetrics: 1.4.3 -> 1.6.1
-Date: Tue, 22 Oct 2024 13:56:27 +0000
-Message-ID: <350488.c2429363669@nixpkgs.nixlore.dev>
-In-Reply-To: <350488@nixpkgs.nixlore.dev>
-References: <350488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-10-17
+Date: Tue, 22 Oct 2024 13:56:31 +0000
+Message-ID: <350491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350488#issuecomment-2429363669
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350491
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.05`, triggered by a label in #349578.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 350488`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- piper-train
-- piper-train.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-
-  :white_check_mark: 18 packages built:
-
-- python311Packages.finetuning-scheduler
-- python311Packages.finetuning-scheduler.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python311Packages.torchmetrics
-- python311Packages.torchmetrics.dist
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- piper-train
-- piper-train.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-
-  :x: 2 packages failed to build:
-
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
-  :white_check_mark: 16 packages built:
-
-- python311Packages.finetuning-scheduler
-- python311Packages.finetuning-scheduler.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python311Packages.torchmetrics
-- python311Packages.torchmetrics.dist
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.finetuning-scheduler
-- python311Packages.finetuning-scheduler.dist
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-
-  :white_check_mark: 8 packages built:
-
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python311Packages.torchmetrics
-- python311Packages.torchmetrics.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 8 packages marked as broken and skipped:
-
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.finetuning-scheduler
-- python311Packages.finetuning-scheduler.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-
-  :x: 2 packages failed to build:
-
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-
-  :white_check_mark: 12 packages built:
-
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python311Packages.torchmetrics
-- python311Packages.torchmetrics.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/350491
+base-commit: a3f90277d366596f8fdac8d9608d2471e204a77a

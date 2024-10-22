@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.xiaomi-ble: 0.32.0 -> 0.33.0
-Date: Tue, 22 Oct 2024 18:37:27 +0000
-Message-ID: <350426.merged.1729622247@nixpkgs.nixlore.dev>
-In-Reply-To: <350426@nixpkgs.nixlore.dev>
-References: <350426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrcget: 0.4.0 -> 0.5.0
+Date: Tue, 22 Oct 2024 18:41:47 +0000
+Message-ID: <350347.r2386006689@nixpkgs.nixlore.dev>
+In-Reply-To: <350347@nixpkgs.nixlore.dev>
+References: <350347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350426
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350347#pullrequestreview-2386006689
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da62a01cf93c85935a44fb63dac3802bded0a954.
+Approved.
+
+Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>

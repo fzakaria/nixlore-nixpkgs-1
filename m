@@ -1,41 +1,47 @@
-From: "Brendan Tobolaski" <brendan@syllable.ai>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add the dependencies for the Freeswitch module shout
-Date: Tue, 22 Oct 2024 23:02:24 +0000
-Message-ID: <350569.patch.1173234d0e72@nixpkgs.nixlore.dev>
-In-Reply-To: <350569@nixpkgs.nixlore.dev>
-References: <350569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miracle-wm: 0.3.6 -> 0.3.7
+Date: Tue, 22 Oct 2024 23:11:58 +0000
+Message-ID: <350570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350569/commits/1173234d0e72447a0f0e3c3bc9cb6aae769949b0
-X-GitHub-Login: btobolaski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350570
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sip/freeswitch/modules.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+https://github.com/miracle-wm-org/miracle-wm/releases/tag/v0.3.7
 
-diff --git a/pkgs/servers/sip/freeswitch/modules.nix b/pkgs/servers/sip/freeswitch/modules.nix
-index 12d71e6d749c..21616460cc08 100644
---- a/pkgs/servers/sip/freeswitch/modules.nix
-+++ b/pkgs/servers/sip/freeswitch/modules.nix
-@@ -12,6 +12,9 @@
- , spandsp3
- , sofia_sip
- , libks
-+, libshout
-+, mpg123
-+, lame
- }:
- 
- let
-@@ -172,7 +175,7 @@ in
-     png = mk "formats/mod_png" [];
-     portaudio_stream = mk "formats/mod_portaudio_stream" [];
-     shell_stream = mk "formats/mod_shell_stream" [];
--    shout = mk "formats/mod_shout" [];
-+    shout = mk "formats/mod_shout" [ libshout mpg123 lame lame.lib ];
-     sndfile = mk "formats/mod_sndfile" [];
-     ssml = mk "formats/mod_ssml" [];
-     tone_stream = mk "formats/mod_tone_stream" [];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350570
+base-commit: e7d7f71c0b60d093397f544e5a827b316210683a

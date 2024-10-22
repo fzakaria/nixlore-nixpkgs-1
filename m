@@ -1,47 +1,97 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] jalv: 1.6.6 -> 1.6.8
-Date: Tue, 22 Oct 2024 12:06:19 +0000
-Message-ID: <350472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jalv: move to pkgs/by-name
+Date: Tue, 22 Oct 2024 12:06:20 +0000
+Message-ID: <350472.patch.30d7a3f7b662@nixpkgs.nixlore.dev>
+In-Reply-To: <350472@nixpkgs.nixlore.dev>
+References: <350472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350472/commits/30d7a3f7b6627c684f0af3846a31118b644815c5
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates to GTK3/Qt5.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/jalv/default.nix | 25 ------------------------
+ pkgs/by-name/ja/jalv/package.nix         | 25 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 --
+ 3 files changed, 25 insertions(+), 27 deletions(-)
+ delete mode 100644 pkgs/applications/audio/jalv/default.nix
+ create mode 100644 pkgs/by-name/ja/jalv/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350472
-base-commit: 8344fc9c5b25f982f9ac5f20e6bd5486098a4bba
+diff --git a/pkgs/applications/audio/jalv/default.nix b/pkgs/applications/audio/jalv/default.nix
+deleted file mode 100644
+index b17460e4e2e7..000000000000
+--- a/pkgs/applications/audio/jalv/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib, stdenv, fetchurl, gtk2, libjack2, lilv, lv2, pkg-config, python3
+-, serd, sord , sratom, suil, wafHook }:
+-
+-stdenv.mkDerivation  rec {
+-  pname = "jalv";
+-  version = "1.6.6";
+-
+-  src = fetchurl {
+-    url = "https://download.drobilla.net/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-ktFBeBtmQ3MgfDQ868XpuM7UYfryb9zLld8AB7BjnhY=";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config wafHook ];
+-  buildInputs = [
+-    gtk2 libjack2 lilv lv2 python3 serd sord sratom suil
+-  ];
+-
+-  meta = with lib; {
+-    description = "Simple but fully featured LV2 host for Jack";
+-    homepage = "http://drobilla.net/software/jalv";
+-    license = licenses.isc;
+-    maintainers = [ ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/ja/jalv/package.nix b/pkgs/by-name/ja/jalv/package.nix
+new file mode 100644
+index 000000000000..b17460e4e2e7
+--- /dev/null
++++ b/pkgs/by-name/ja/jalv/package.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, fetchurl, gtk2, libjack2, lilv, lv2, pkg-config, python3
++, serd, sord , sratom, suil, wafHook }:
++
++stdenv.mkDerivation  rec {
++  pname = "jalv";
++  version = "1.6.6";
++
++  src = fetchurl {
++    url = "https://download.drobilla.net/${pname}-${version}.tar.bz2";
++    sha256 = "sha256-ktFBeBtmQ3MgfDQ868XpuM7UYfryb9zLld8AB7BjnhY=";
++  };
++
++  nativeBuildInputs = [ pkg-config wafHook ];
++  buildInputs = [
++    gtk2 libjack2 lilv lv2 python3 serd sord sratom suil
++  ];
++
++  meta = with lib; {
++    description = "Simple but fully featured LV2 host for Jack";
++    homepage = "http://drobilla.net/software/jalv";
++    license = licenses.isc;
++    maintainers = [ ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 982de17fe824..3227959181d3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30229,8 +30229,6 @@ with pkgs;
+ 
+   jaeles = callPackage ../tools/security/jaeles { };
+ 
+-  jalv = callPackage ../applications/audio/jalv { };
+-
+   jameica = callPackage ../applications/office/jameica {
+     inherit (darwin.apple_sdk.frameworks) Cocoa;
+   };

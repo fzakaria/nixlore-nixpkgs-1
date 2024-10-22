@@ -1,15 +1,15 @@
-From: "scraptux" <scraptux@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.grpcio-tools: 1.65.1 -> 1.66.2
-Date: Tue, 22 Oct 2024 09:07:21 +0000
-Message-ID: <346856.closed.1729588041@nixpkgs.nixlore.dev>
-In-Reply-To: <346856@nixpkgs.nixlore.dev>
-References: <346856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddnet: 18.4 -> 18.6
+Date: Tue, 22 Oct 2024 13:11:48 +0000
+Message-ID: <346915.merged.1729602708@nixpkgs.nixlore.dev>
+In-Reply-To: <346915@nixpkgs.nixlore.dev>
+References: <346915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346856
-X-GitHub-Login: scraptux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346915
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 6ff3891da2f0e244c03d34cff4e617144bb80a89.

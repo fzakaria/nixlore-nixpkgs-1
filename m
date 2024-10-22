@@ -1,15 +1,16 @@
-From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] _1password: modernize; 2.29.0 -> 2.30.0
-Date: Tue, 22 Oct 2024 20:29:35 +0000
-Message-ID: <350504.c2430198813@nixpkgs.nixlore.dev>
-In-Reply-To: <350504@nixpkgs.nixlore.dev>
-References: <350504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bayesian-optimization: 1.5.1 -> 2.0.0
+Date: Tue, 22 Oct 2024 20:30:01 +0000
+Message-ID: <350515.c2430199499@nixpkgs.nixlore.dev>
+In-Reply-To: <350515@nixpkgs.nixlore.dev>
+References: <350515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350504#issuecomment-2430198813
-X-GitHub-Login: necessarily-equal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350515#issuecomment-2430199499
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaging changes seems ok for me. I'm not a NixPkgs expert though
+`aarch64-darwin` failures are unrelated and are caused by `jupyter-collection` being broken.
+This is taken care of in #350502.

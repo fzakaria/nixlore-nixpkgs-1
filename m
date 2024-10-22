@@ -1,45 +1,42 @@
 From: "cdunder" <cdunder@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] wprs: Fix missing runtime py dep.
-Date: Tue, 22 Oct 2024 00:13:05 +0000
-Message-ID: <350376.patch.8e51990db6ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] wprs: add sanity test.
+Date: Tue, 22 Oct 2024 00:13:06 +0000
+Message-ID: <350376.patch.5983b1481014@nixpkgs.nixlore.dev>
 In-Reply-To: <350376@nixpkgs.nixlore.dev>
 References: <350376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/8e51990db6ca06f3fa1678c4927986414e4b1314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/5983b148101415d2eb8faeaf1fd1ae365eb71f2e
 X-GitHub-Login: keatonhasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wprs command requires psutils but is not built to have it.
 ---
- pkgs/by-name/wp/wprs/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/by-name/wp/wprs/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/wp/wprs/package.nix b/pkgs/by-name/wp/wprs/package.nix
-index 9adb934731d1..6924a0f25a59 100644
+index 6924a0f25a59..829992ed8fbb 100644
 --- a/pkgs/by-name/wp/wprs/package.nix
 +++ b/pkgs/by-name/wp/wprs/package.nix
-@@ -5,9 +5,8 @@
+@@ -5,6 +5,8 @@
    pkg-config,
    libxkbcommon,
    python3,
--  python3Packages,
++  runCommand,
++  wprs,
  }:
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage {
+ rustPlatform.buildRustPackage {
    pname = "wprs";
-   version = "0-unstable-2024-10-22";
+@@ -40,6 +42,10 @@ rustPlatform.buildRustPackage {
+     cp  wprs "$out/bin/wprs"
+   '';
  
-@@ -24,9 +23,7 @@ rustPlatform.buildRustPackage rec {
- 
-   buildInputs = [
-     libxkbcommon
--    python3
--    python3Packages.psutil
--
-+    (python3.withPackages (pp: with pp; [ psutil ]))
-   ];
- 
-   cargoLock = {
++  passthru.tests.sanity = runCommand "wprs-sanity" { nativeBuildInputs = [ wprs ]; } ''
++    ${wprs}/bin/wprs -h > /dev/null && touch $out
++  '';
++
+   meta = with lib; {
+     description = "rootless remote desktop access for remote Wayland";
+     license = licenses.asl20;

@@ -1,17 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "atemp" <atemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/81] haskellPackages: update hackage and stackage
-Date: Mon, 21 Oct 2024 20:13:18 +0000
-Message-ID: <346720.c2427628892@nixpkgs.nixlore.dev>
-In-Reply-To: <346720@nixpkgs.nixlore.dev>
-References: <346720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddnet: 18.4 -> 18.6
+Date: Tue, 22 Oct 2024 08:02:42 +0000
+Message-ID: <346915.rc1810171350@nixpkgs.nixlore.dev>
+In-Reply-To: <346915.rc1807747698@nixpkgs.nixlore.dev>
+References: <346915@nixpkgs.nixlore.dev> <346915.rc1807747698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346720#issuecomment-2427628892
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346915#discussion_r1810171350
+X-GitHub-Login: atemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We've merged the current iteration into `staging-next`, so it will only propagate to `master` after #348827 is merged. This has been done in an effort to reduce the impact on `master` since we haven't been able to build/test any packages on Darwin (due to a lack of darwin build capacity). Merging to master would have meant introducing ~16k darwin rebuilds without any  binary cache behind them.
+> diff --git a/pkgs/games/ddnet/default.nix b/pkgs/games/ddnet/default.nix
+> @@ -92,12 +92,12 @@ stdenv.mkDerivation rec {
+> [...]
+> -    })
+> -  ];
+> +#  patches = [
+> +#    (fetchpatch {
+> +#      url = "https://github.com/ddnet/ddnet/pull/8517/commits/c840bf45016a30e629f7684df5fab5d07b2c70d5.patch";
+> +#      hash = "sha256-UG7pi0Xh/nAHFEF1RIyNZLewF+NFilTLARbV5oUlftc=";
+> +#    })
+> +#  ];
 
-Additional fixes can go to `staging-next` now. I won't open a new iteration for a bit since it would also need to target `staging-next` initially (which probably means extra delay until our jobset chews through the new builds) and there's no real incentive yet. We are waiting for a release of `ghc-lib-parser` and friends so we can have HLS for 9.8.3.
+very good idea, i removed the commted out lines

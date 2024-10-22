@@ -1,77 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python312Packages.mypy-boto3-*: updates
-Date: Tue, 22 Oct 2024 10:29:29 +0000
-Message-ID: <350443.c2428906754@nixpkgs.nixlore.dev>
-In-Reply-To: <350443@nixpkgs.nixlore.dev>
-References: <350443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] helm: fix build
+Date: Tue, 22 Oct 2024 10:31:29 +0000
+Message-ID: <350450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350443#issuecomment-2428906754
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350450
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://hydra.nixos.org/build/275056375/nixlog/1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 350443`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python311Packages.dependency-injector
-- python311Packages.dependency-injector.dist
-- python312Packages.dependency-injector
-- python312Packages.dependency-injector.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 2 packages failed to build:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-
-  :white_check_mark: 40 packages built:
-
-- python311Packages.mypy-boto3-application-insights
-- python311Packages.mypy-boto3-application-insights.dist
-- python311Packages.mypy-boto3-athena
-- python311Packages.mypy-boto3-athena.dist
-- python311Packages.mypy-boto3-autoscaling
-- python311Packages.mypy-boto3-autoscaling.dist
-- python311Packages.mypy-boto3-dms
-- python311Packages.mypy-boto3-dms.dist
-- python311Packages.mypy-boto3-ec2
-- python311Packages.mypy-boto3-ec2.dist
-- python311Packages.mypy-boto3-eks
-- python311Packages.mypy-boto3-eks.dist
-- python311Packages.mypy-boto3-fms
-- python311Packages.mypy-boto3-fms.dist
-- python311Packages.mypy-boto3-payment-cryptography-data
-- python311Packages.mypy-boto3-payment-cryptography-data.dist
-- python311Packages.mypy-boto3-s3
-- python311Packages.mypy-boto3-s3.dist
-- python311Packages.mypy-boto3-wafv2
-- python311Packages.mypy-boto3-wafv2.dist
-- python312Packages.mypy-boto3-application-insights
-- python312Packages.mypy-boto3-application-insights.dist
-- python312Packages.mypy-boto3-athena
-- python312Packages.mypy-boto3-athena.dist
-- python312Packages.mypy-boto3-autoscaling
-- python312Packages.mypy-boto3-autoscaling.dist
-- python312Packages.mypy-boto3-dms
-- python312Packages.mypy-boto3-dms.dist
-- python312Packages.mypy-boto3-ec2
-- python312Packages.mypy-boto3-ec2.dist
-- python312Packages.mypy-boto3-eks
-- python312Packages.mypy-boto3-eks.dist
-- python312Packages.mypy-boto3-fms
-- python312Packages.mypy-boto3-fms.dist
-- python312Packages.mypy-boto3-payment-cryptography-data
-- python312Packages.mypy-boto3-payment-cryptography-data.dist
-- python312Packages.mypy-boto3-s3
-- python312Packages.mypy-boto3-s3.dist
-- python312Packages.mypy-boto3-wafv2
-- python312Packages.mypy-boto3-wafv2.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350450
+base-commit: 41197b5b7cc71ad2af72ae3e5976d37c092cbc17

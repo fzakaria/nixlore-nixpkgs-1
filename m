@@ -1,17 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] remctl: init at 3.18
-Date: Tue, 22 Oct 2024 08:38:34 +0000
-Message-ID: <350206.r2384399626@nixpkgs.nixlore.dev>
-In-Reply-To: <350206@nixpkgs.nixlore.dev>
-References: <350206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-prole: 0.1.1 -> 0.5.1
+Date: Tue, 22 Oct 2024 09:21:55 +0000
+Message-ID: <350145.merged.1729588915@nixpkgs.nixlore.dev>
+In-Reply-To: <350145@nixpkgs.nixlore.dev>
+References: <350145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350206#pullrequestreview-2384399626
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350145
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+Merged into master as 0b7c15588a26187042602ee540ad0b2e38fde291.

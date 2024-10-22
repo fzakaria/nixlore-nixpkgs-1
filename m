@@ -1,63 +1,45 @@
-From: "Pavel Sobolev" <contact@paveloom.dev>
+From: "cdunder" <cdunder@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] earthlyls: init at 0.5.3
-Date: Tue, 22 Oct 2024 00:13:04 +0000
-Message-ID: <350376.patch.5683ab548a8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] wprs: Fix missing runtime py dep.
+Date: Tue, 22 Oct 2024 00:13:05 +0000
+Message-ID: <350376.patch.8e51990db6ca@nixpkgs.nixlore.dev>
 In-Reply-To: <350376@nixpkgs.nixlore.dev>
 References: <350376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/5683ab548a8c72d8385e54c506d412b0c26474f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/8e51990db6ca06f3fa1678c4927986414e4b1314
 X-GitHub-Login: keatonhasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+wprs command requires psutils but is not built to have it.
 ---
- pkgs/by-name/ea/earthlyls/package.nix | 38 +++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/ea/earthlyls/package.nix
+ pkgs/by-name/wp/wprs/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ea/earthlyls/package.nix b/pkgs/by-name/ea/earthlyls/package.nix
-new file mode 100644
-index 000000000000..07bb178a341e
---- /dev/null
-+++ b/pkgs/by-name/ea/earthlyls/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+
-+  earthlyls,
-+  nix-update-script,
-+  testers,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "earthlyls";
-+  version = "0.5.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "glehmann";
-+    repo = "earthlyls";
-+    rev = version;
-+    hash = "sha256-wn+6Aa4xTC5o4S+N7snB/vlyw0i23XkmaXUmrhfXuaA=";
-+  };
-+
-+  cargoHash = "sha256-eKBNZiFvIBuNPqDzMOa6J0UR4CIgi9OUowRaFSgi7Fg=";
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = testers.testVersion { package = earthlyls; };
-+  };
-+
-+  meta = {
-+    description = "Earthly language server";
-+    homepage = "https://github.com/glehmann/earthlyls";
-+    changelog = "https://github.com/glehmann/earthlyls/releases/tag/${version}";
-+    license = lib.licenses.mit;
-+    mainProgram = "earthlyls";
-+    maintainers = with lib.maintainers; [ paveloom ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+}
+diff --git a/pkgs/by-name/wp/wprs/package.nix b/pkgs/by-name/wp/wprs/package.nix
+index 9adb934731d1..6924a0f25a59 100644
+--- a/pkgs/by-name/wp/wprs/package.nix
++++ b/pkgs/by-name/wp/wprs/package.nix
+@@ -5,9 +5,8 @@
+   pkg-config,
+   libxkbcommon,
+   python3,
+-  python3Packages,
+ }:
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage {
+   pname = "wprs";
+   version = "0-unstable-2024-10-22";
+ 
+@@ -24,9 +23,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildInputs = [
+     libxkbcommon
+-    python3
+-    python3Packages.psutil
+-
++    (python3.withPackages (pp: with pp; [ psutil ]))
+   ];
+ 
+   cargoLock = {

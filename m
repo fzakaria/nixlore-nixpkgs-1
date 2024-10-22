@@ -1,31 +1,38 @@
 From: "Amelia Hamilton" <AmeliaHamilton@outlook.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] removed mdDoc
-Date: Tue, 22 Oct 2024 11:41:31 +0000
-Message-ID: <350465.patch.6ffbd52e9cc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] bumping surrealdb version
+Date: Tue, 22 Oct 2024 11:41:32 +0000
+Message-ID: <350465.patch.6d9b11591857@nixpkgs.nixlore.dev>
 In-Reply-To: <350465@nixpkgs.nixlore.dev>
 References: <350465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350465/commits/6ffbd52e9cc4d2cf55c26ef2f1e79ff79a39a6bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350465/commits/6d9b11591857c10efb35d096c532cea37f52ba84
 X-GitHub-Login: OnMoGa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/rutorrent.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/su/surrealdb/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/rutorrent.nix b/nixos/modules/services/web-apps/rutorrent.nix
-index e6af74953260..6f35abb7cab2 100644
---- a/nixos/modules/services/web-apps/rutorrent.nix
-+++ b/nixos/modules/services/web-apps/rutorrent.nix
-@@ -109,7 +109,7 @@ in {
-         extraConfig = mkOption {
-           type = types.lines;
-           default = "";
--          description = lib.mdDoc ''
-+          description = ''
-             These lines go to the end of the vhost verbatim.
-           '';
-         };
+diff --git a/pkgs/by-name/su/surrealdb/package.nix b/pkgs/by-name/su/surrealdb/package.nix
+index 79c859684449..7adc783ec2ee 100644
+--- a/pkgs/by-name/su/surrealdb/package.nix
++++ b/pkgs/by-name/su/surrealdb/package.nix
+@@ -16,13 +16,13 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "surrealdb";
+-  version = "1.3.1";
++  version = "2.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "surrealdb";
+     repo = "surrealdb";
+     rev = "v${version}";
+-    hash = "sha256-dnfgU7nTX3vvqN9Mox6USRfpFdEI/dAOKIVZ2Jd4t9o=";
++    hash = "";
+   };
+ 
+   cargoHash = "sha256-B+x+xEcwHqoYMolAuMQzSiO/QA1FiBGO3eis9kgN1S4=";

@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 9.1.0 -> 9.1.1
-Date: Tue, 22 Oct 2024 07:10:27 +0000
-Message-ID: <350407.c2428434452@nixpkgs.nixlore.dev>
-In-Reply-To: <350407@nixpkgs.nixlore.dev>
-References: <350407@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_postgresqlPackages.pgrouting:_3.6.2_=E2=86=92_3?= =?utf-8?q?.6.3?=
+Date: Tue, 22 Oct 2024 07:12:53 +0000
+Message-ID: <350298.merged.1729581173@nixpkgs.nixlore.dev>
+In-Reply-To: <350298@nixpkgs.nixlore.dev>
+References: <350298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350407#issuecomment-2428434452
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350298
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/qemu/qemu/compare/v9.1.0...v9.1.1
+Merged into master as ddf67bbac5b98199febe7ab1b01937f401c1450d.

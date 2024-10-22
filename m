@@ -1,47 +1,82 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] factorio: make update.py more robust about missing experimental versions
-Date: Tue, 22 Oct 2024 18:42:11 +0000
-Message-ID: <350528.patch.b9b0f03e881f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] factorio-experimental: 2.0.8 -> 2.0.9
+Date: Tue, 22 Oct 2024 18:42:12 +0000
+Message-ID: <350528.patch.a9522ff5d2d2@nixpkgs.nixlore.dev>
 In-Reply-To: <350528@nixpkgs.nixlore.dev>
 References: <350528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350528/commits/b9b0f03e881fc941f82ee6bf038590fefab54ae4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350528/commits/a9522ff5d2d262aebe38bb6cc171b5496e372da9
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When experimental==stable for Space Age, the experimental.expansion key
-just goes missing, so we need to fall back to stable in that case.
 ---
- pkgs/by-name/fa/factorio/update.py | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/fa/factorio/versions.json | 33 +++++++++++++++++---------
+ 1 file changed, 22 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/fa/factorio/update.py b/pkgs/by-name/fa/factorio/update.py
-index 0b04571cac4c..f7be9b368fd7 100755
---- a/pkgs/by-name/fa/factorio/update.py
-+++ b/pkgs/by-name/fa/factorio/update.py
-@@ -101,8 +101,12 @@ def generate_our_versions(factorio_versions: FactorioVersionsJSON) -> OurVersion
- 
-     # Deal with times where there's no experimental version
-     for rc in RELEASE_CHANNELS:
--        if not factorio_versions[rc.name]:
-+        if rc.name not in factorio_versions or not factorio_versions[rc.name]:
-             factorio_versions[rc.name] = factorio_versions['stable']
-+        for rt in RELEASE_TYPES:
-+            if rt.name not in factorio_versions[rc.name] or not factorio_versions[rc.name][rt.name]:
-+                factorio_versions[rc.name][rt.name] = factorio_versions['stable'][rt.name]
-+
- 
-     for system in SYSTEMS:
-         for release_type in RELEASE_TYPES:
-@@ -185,7 +189,7 @@ def main(argv):
-     if old_our_versions:
-         logging.info('Merging in old hashes')
-         new_our_versions = merge_versions(old_our_versions, new_our_versions)
--    logging.info('Fetching necessary tars to get hashes')
-+    logging.info('Updating hashes from Factorio SHA256')
-     new_our_versions = fill_in_hash(new_our_versions, factorio_hashes)
-     with open(our_versions_path, 'w') as f:
-         logging.info('Writing versions.json to %s', our_versions_path)
+diff --git a/pkgs/by-name/fa/factorio/versions.json b/pkgs/by-name/fa/factorio/versions.json
+index 1cdd2823e148..273ba332e646 100644
+--- a/pkgs/by-name/fa/factorio/versions.json
++++ b/pkgs/by-name/fa/factorio/versions.json
+@@ -3,14 +3,14 @@
+     "alpha": {
+       "experimental": {
+         "candidateHashFilenames": [
+-          "factorio_linux_2.0.8.tar.xz"
++          "factorio_linux_2.0.9.tar.xz"
+         ],
+-        "name": "factorio_alpha_x64-2.0.8.tar.xz",
++        "name": "factorio_alpha_x64-2.0.9.tar.xz",
+         "needsAuth": true,
+-        "sha256": "94ea36a5b9103369df7158a8281039dd2f1d7fa7bb3a2d854c715250dd73e185",
++        "sha256": "34c21cd3cbe91b65483786ccb4467b5d4766c748cbbddd2ce3b30d319d163e3b",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.8/alpha/linux64",
+-        "version": "2.0.8"
++        "url": "https://factorio.com/get-download/2.0.9/alpha/linux64",
++        "version": "2.0.9"
+       },
+       "stable": {
+         "candidateHashFilenames": [
+@@ -49,6 +49,17 @@
+       }
+     },
+     "expansion": {
++      "experimental": {
++        "candidateHashFilenames": [
++          "factorio-space-age_linux_2.0.9.tar.xz"
++        ],
++        "name": "factorio_expansion_x64-2.0.9.tar.xz",
++        "needsAuth": true,
++        "sha256": "6369d23550a7a721d3de1d34253e8321ee601fa759d1fb5efac9abc28aa7509d",
++        "tarDirectory": "x64",
++        "url": "https://factorio.com/get-download/2.0.9/expansion/linux64",
++        "version": "2.0.9"
++      },
+       "stable": {
+         "candidateHashFilenames": [
+           "factorio-space-age_linux_2.0.8.tar.xz"
+@@ -64,15 +75,15 @@
+     "headless": {
+       "experimental": {
+         "candidateHashFilenames": [
+-          "factorio-headless_linux_2.0.8.tar.xz",
+-          "factorio_headless_x64_2.0.8.tar.xz"
++          "factorio-headless_linux_2.0.9.tar.xz",
++          "factorio_headless_x64_2.0.9.tar.xz"
+         ],
+-        "name": "factorio_headless_x64-2.0.8.tar.xz",
++        "name": "factorio_headless_x64-2.0.9.tar.xz",
+         "needsAuth": false,
+-        "sha256": "d9594c4d552a3e4f965b188a4774da8c8b010fc23ddb0efc63b1d94818dde1ca",
++        "sha256": "f499077b3e2c1313452c350f1faf17db31cae2a0fa738f69166e97c3caa3c86d",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.8/headless/linux64",
+-        "version": "2.0.8"
++        "url": "https://factorio.com/get-download/2.0.9/headless/linux64",
++        "version": "2.0.9"
+       },
+       "stable": {
+         "candidateHashFilenames": [

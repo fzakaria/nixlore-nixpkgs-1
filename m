@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gmt: adoption by the geospatial team
-Date: Tue, 22 Oct 2024 07:21:58 +0000
-Message-ID: <344941.merged.1729581718@nixpkgs.nixlore.dev>
-In-Reply-To: <344941@nixpkgs.nixlore.dev>
-References: <344941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: allow building with ld.lld (for LTO)
+Date: Tue, 22 Oct 2024 13:54:04 +0000
+Message-ID: <344665.c2429357410@nixpkgs.nixlore.dev>
+In-Reply-To: <344665@nixpkgs.nixlore.dev>
+References: <344665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344941
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344665#issuecomment-2429357410
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as deeb93f8eb4e53b52b4d22e1d30d2caa47aecb20.
+@RossComputerGuy Can you also check how this version looks for you? If this works, it would remove quite a bit of clutter from the derivations.

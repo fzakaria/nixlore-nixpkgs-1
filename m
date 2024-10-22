@@ -1,39 +1,27 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.wingpanel-indicator-power: 8.0.0 -> 8.0.1
-Date: Tue, 22 Oct 2024 12:46:42 +0000
-Message-ID: <350481.patch.e39a50ebaa74@nixpkgs.nixlore.dev>
-In-Reply-To: <350481@nixpkgs.nixlore.dev>
-References: <350481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] liblsl and python3.pkgs.pylsl: init at 1.16.2
+Date: Tue, 22 Oct 2024 12:50:21 +0000
+Message-ID: <350286.rc1810665629@nixpkgs.nixlore.dev>
+In-Reply-To: <350286.patch.cc61a44bf9aa@nixpkgs.nixlore.dev>
+References: <350286@nixpkgs.nixlore.dev> <350286.patch.cc61a44bf9aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350481/commits/e39a50ebaa74e9f5bd1ca73fdf1975e4749ff1f1
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350286#discussion_r1810665629
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/wingpanel-indicator-power/compare/8.0.0...8.0.1
----
- .../pantheon/desktop/wingpanel-indicators/power/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pylsl/default.nix b/pkgs/development/python-modules/pylsl/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "pylsl" ];
+> +
+> +  meta = with lib; {
+> +    description = "Python bindings (pylsl) for liblsl";
+> +    homepage = "https://github.com/labstreaminglayer/pylsl";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ ];
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
-index 74bd1be5f24e..7c4e18d7bebb 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wingpanel-indicator-power";
--  version = "8.0.0";
-+  version = "8.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-RelK4HIyTQ6kXi7/K8U33sKIrDrhA3IFVnnvX4x88UQ=";
-+    sha256 = "sha256-zMvw96uRr9hrgXck+OhMiPku9qu8/zUtusiaJLUcuys=";
-   };
- 
-   patches = [
+You need to add yourself as a maintainer

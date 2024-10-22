@@ -1,55 +1,32 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/wakapi; fix logical errors; add NixOS test
-Date: Tue, 22 Oct 2024 09:28:37 +0000
-Message-ID: <350435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/wakapi: fix typo in warning conditional
+Date: Tue, 22 Oct 2024 09:28:38 +0000
+Message-ID: <350435.patch.c3ce64b13a18@nixpkgs.nixlore.dev>
+In-Reply-To: <350435@nixpkgs.nixlore.dev>
+References: <350435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350435/commits/c3ce64b13a18825ef34d51eca1b5b244e245bd26
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **nixos/wakapi: fix typo in warning conditional**
-- **nixos/wakapi: fix failing assertions**
-- **nixos/wakapi: fix incorrect assertion conditions**
-- **nixos/tests: add wakapi**
-
-Adds basic NixOS tests for the Wakapi module. Also fixes a few typos and logical errors.
-The tests are very basic, but it is better than nothing imho. If more test cases arise, we may support them accordingly.
-
-CC: @isabelroses for review and testing.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This makes the warning work as intended again.
 ---
+ nixos/modules/services/web-apps/wakapi.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350435
-base-commit: 0b7c15588a26187042602ee540ad0b2e38fde291
+diff --git a/nixos/modules/services/web-apps/wakapi.nix b/nixos/modules/services/web-apps/wakapi.nix
+index ab322cad7aed..522c815e3ae3 100644
+--- a/nixos/modules/services/web-apps/wakapi.nix
++++ b/nixos/modules/services/web-apps/wakapi.nix
+@@ -196,7 +196,7 @@ in
+     ];
+ 
+     warnings = [
+-      (lib.optionalString (cfg.db.createLocall -> cfg.db.dialect != "postgres") ''
++      (lib.optionalString (cfg.db.createLocally -> cfg.db.dialect != "postgres") ''
+         You have enabled automatic database configuration, but the database dialect is not set to "posgres".
+ 
+         The Wakapi module only supports for PostgreSQL. Please set `services.wakapi.database.createLocally`

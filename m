@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update rnhmjoj
-Date: Tue, 22 Oct 2024 12:42:55 +0000
-Message-ID: <350478.merged.1729600975@nixpkgs.nixlore.dev>
-In-Reply-To: <350478@nixpkgs.nixlore.dev>
-References: <350478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] grpc: 1.62.1 -> 1.67.0
+Date: Tue, 22 Oct 2024 12:43:39 +0000
+Message-ID: <350432.r2385087660@nixpkgs.nixlore.dev>
+In-Reply-To: <350432@nixpkgs.nixlore.dev>
+References: <350432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350478
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350432#pullrequestreview-2385087660
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4438282c0ae0cec8196992bb18d948e14ac0b96.
+Approved.
+
+looks good 👍🏻
+
+Reviewed-by: matdibu <matdibu@users.noreply.github.com>

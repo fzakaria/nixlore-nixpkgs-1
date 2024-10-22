@@ -1,22 +1,35 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rustdesk: 1.3.0 -> 1.3.1
-Date: Tue, 22 Oct 2024 16:55:08 +0000
-Message-ID: <349891.rc1811082230@nixpkgs.nixlore.dev>
-In-Reply-To: <349891.rc1811060914@nixpkgs.nixlore.dev>
-References: <349891@nixpkgs.nixlore.dev> <349891.rc1811060914@nixpkgs.nixlore.dev>
+Date: Tue, 22 Oct 2024 17:13:04 +0000
+Message-ID: <349891.c2429828426@nixpkgs.nixlore.dev>
+In-Reply-To: <349891@nixpkgs.nixlore.dev>
+References: <349891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349891#discussion_r1811082230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349891#issuecomment-2429828426
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rustdesk/package.nix b/pkgs/by-name/ru/rustdesk/package.nix
-> @@ -178,6 +178,7 @@ rustPlatform.buildRustPackage rec {
->    env = {
->      SODIUM_USE_PKG_CONFIG = true;
->      ZSTD_SYS_USE_PKG_CONFIG = true;
-> +    VCPKG_ROOT = "/homeless-shelter"; # Build error of "Couldn't find VCPKG_ROOT" on darwin
+## `nixpkgs-review` result
 
-Just gonna pull it, for now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349891`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rustdesk
+
+---
+### `aarch64-linux`
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

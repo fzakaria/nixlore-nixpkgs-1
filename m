@@ -1,60 +1,37 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python312Packages.ttls: refactor
-Date: Tue, 22 Oct 2024 00:12:02 +0000
-Message-ID: <350376.patch.1225f10b740d@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] tenv: only generate shell completions when possible
+Date: Tue, 22 Oct 2024 00:12:03 +0000
+Message-ID: <350376.patch.680052fd81b8@nixpkgs.nixlore.dev>
 In-Reply-To: <350376@nixpkgs.nixlore.dev>
 References: <350376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/1225f10b740db99650fcd31a3e700eddafcefd40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/680052fd81b89187bcdc96129ea924a98ece19c2
 X-GitHub-Login: keatonhasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ttls/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ pkgs/by-name/te/tenv/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ttls/default.nix b/pkgs/development/python-modules/ttls/default.nix
-index a92ef03b7224..53a0566eaaf2 100644
---- a/pkgs/development/python-modules/ttls/default.nix
-+++ b/pkgs/development/python-modules/ttls/default.nix
-@@ -2,33 +2,29 @@
-   lib,
-   aiohttp,
-   buildPythonPackage,
--  colour,
-   fetchFromGitHub,
-   poetry-core,
-   pythonOlder,
--  setuptools,
- }:
+diff --git a/pkgs/by-name/te/tenv/package.nix b/pkgs/by-name/te/tenv/package.nix
+index c2c7c21321c2..480f5b46ab97 100644
+--- a/pkgs/by-name/te/tenv/package.nix
++++ b/pkgs/by-name/te/tenv/package.nix
+@@ -1,4 +1,4 @@
+-{ buildGoModule, fetchFromGitHub, installShellFiles, lib, tenv, testers }:
++{ stdenv, buildGoModule, fetchFromGitHub, installShellFiles, lib, tenv, testers }:
  
- buildPythonPackage rec {
-   pname = "ttls";
-   version = "1.9.0";
--  format = "pyproject";
-+  pyproject = true;
+ buildGoModule rec {
+   pname = "tenv";
+@@ -23,7 +23,7 @@ buildGoModule rec {
  
-   disabled = pythonOlder "3.8";
+   nativeBuildInputs = [ installShellFiles ];
  
-   src = fetchFromGitHub {
-     owner = "jschlyter";
--    repo = pname;
-+    repo = "ttls";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-itGXZbQZ+HYpiwySLeGN3mPy3fgsxx0A9byOxIVpRBc=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
--    colour
--    setuptools
-   ];
- 
-   # Module has no tests
+-  postInstall = ''
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd tenv \
+       --zsh <($out/bin/tenv completion zsh) \
+       --bash <($out/bin/tenv completion bash) \

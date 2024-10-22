@@ -1,23 +1,49 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oil, oils-for-unix: 0.22.0 -> 0.23.0 and deprecate oil
-Date: Tue, 22 Oct 2024 07:50:55 +0000
-Message-ID: <350417.rc1810151025@nixpkgs.nixlore.dev>
-In-Reply-To: <350417.patch.b8c539e68ff4@nixpkgs.nixlore.dev>
-References: <350417@nixpkgs.nixlore.dev> <350417.patch.b8c539e68ff4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.open-clip-torch: 2.27.1 -> 2.28.0
+Date: Tue, 22 Oct 2024 07:56:15 +0000
+Message-ID: <350420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350417#discussion_r1810151025
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350420
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oi/oil/package.nix b/pkgs/by-name/oi/oil/package.nix
-> @@ -5,13 +5,13 @@ let
->      name = "readline-all"; paths = [ readline readline.dev ];
->    };
->  in
-> -stdenv.mkDerivation rec {
-> +lib.trivial.warn "'oil' is deprecated in favor of the much faster C++ compiled binary 'oils-for-unix'. It will be removed soon. See also https://github.com/oils-for-unix/oils/wiki/Oils-Deployments" stdenv.mkDerivation rec {
+## Things done
 
-This warning will show up in every `nix-env -q` and `nix search`, so we shouldn't have it as it becomes spam my if many packages do that. We can add this to `aliases.nix` if we actually remove it.
+Changelog: https://github.com/mlfoundations/open_clip/releases/tag/v2.28.0
+
+cc @iynaix
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350420
+base-commit: 402a8368f7a19b72fccfc45ec8d4cc5cbbcd0e38

@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "lromor" <lromor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: fix withNodeJs regression
-Date: Tue, 22 Oct 2024 19:52:44 +0000
-Message-ID: <350345.merged.1729626764@nixpkgs.nixlore.dev>
-In-Reply-To: <350345@nixpkgs.nixlore.dev>
-References: <350345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bant: 0.1.7 fix changed hash of fixed derivation.
+Date: Tue, 22 Oct 2024 19:53:39 +0000
+Message-ID: <350381.r2386156210@nixpkgs.nixlore.dev>
+In-Reply-To: <350381@nixpkgs.nixlore.dev>
+References: <350381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350345
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350381#pullrequestreview-2386156210
+X-GitHub-Login: lromor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bf032ab9db6810d601053b9cda32f8bdd0a5eb1.
+Approved.
+
+Reviewed-by: lromor <lromor@users.noreply.github.com>

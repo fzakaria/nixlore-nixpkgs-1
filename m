@@ -1,33 +1,42 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] vscode-extensions.apollographql.vscode-apollo: 2.3.3 -> 2.3.6
-Date: Tue, 22 Oct 2024 00:12:15 +0000
-Message-ID: <350376.patch.73877fa49560@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python312Packages.langfuse: 2.51.5 -> 2.53.3
+Date: Tue, 22 Oct 2024 00:12:16 +0000
+Message-ID: <350376.patch.9a3f0dcb5161@nixpkgs.nixlore.dev>
 In-Reply-To: <350376@nixpkgs.nixlore.dev>
 References: <350376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/73877fa49560e6ae44baec6b20ad2c6eb6399a5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/9a3f0dcb51617381e177484fef8526d5b6859a28
 X-GitHub-Login: keatonhasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/langfuse/langfuse-python/compare/refs/tags/v2.51.5...v2.53.3
+
+Changelog: https://github.com/langfuse/langfuse-python/releases/tag/v2.53.3
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ pkgs/development/python-modules/langfuse/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 02d48e6e70f7..ed62da5e8223 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -313,8 +313,8 @@ let
-         mktplcRef = {
-           name = "vscode-apollo";
-           publisher = "apollographql";
--          version = "2.3.3";
--          hash = "sha256-pxj3BM+LJPS9KxxniEtBLT3x1FERGr4yPndxOSVLgR8=";
-+          version = "2.3.6";
-+          hash = "sha256-4AehjV7XO9NxS3aHpqm2sKA+kaFbYLrr3E5sUCTRW0I=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/apollographql.vscode-apollo/changelog";
+diff --git a/pkgs/development/python-modules/langfuse/default.nix b/pkgs/development/python-modules/langfuse/default.nix
+index 2a76b9e8e8dd..8319c140be52 100644
+--- a/pkgs/development/python-modules/langfuse/default.nix
++++ b/pkgs/development/python-modules/langfuse/default.nix
+@@ -17,14 +17,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "langfuse";
+-  version = "2.51.5";
++  version = "2.53.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "langfuse";
+     repo = "langfuse-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-2zcEpSXpW67ltB87LIqH6+DCKvNK1gstJU+/JHDJoPE=";
++    hash = "sha256-uhbCLDjOU13KAJcCXz03IPNICG5ZI16KIShY2sXPkp4=";
+   };
+ 
+   build-system = [ poetry-core ];

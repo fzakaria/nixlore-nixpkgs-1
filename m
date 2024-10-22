@@ -1,29 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-dyndns: 4.1 -> 5.0
-Date: Mon, 21 Oct 2024 23:43:56 +0000
-Message-ID: <349990.rc1809663973@nixpkgs.nixlore.dev>
-In-Reply-To: <349990.patch.f90bad19d57e@nixpkgs.nixlore.dev>
-References: <349990@nixpkgs.nixlore.dev> <349990.patch.f90bad19d57e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs/vim.section.md: Add note about nvimRequireCheck
+Date: Tue, 22 Oct 2024 00:43:20 +0000
+Message-ID: <349864.rc1809696856@nixpkgs.nixlore.dev>
+In-Reply-To: <349864.rc1809545215@nixpkgs.nixlore.dev>
+References: <349864@nixpkgs.nixlore.dev> <349864.rc1809545215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349990#discussion_r1809663973
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349864#discussion_r1809696856
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cloudflare-dyndns/default.nix b/pkgs/applications/networking/cloudflare-dyndns/default.nix
-> @@ -1,19 +1,19 @@
-> [...]
->      owner = "kissgyorgy";
->      repo = pname;
->      rev = "v${version}";
-> -    hash = "sha256-6Q5fpJ+HuQ+hc3xTtB5tR43pn9WZ0nZZR723iLAkpis=";
-> +    hash = "sha256-tI6qdNxIMEuAR+BcqsRi2EBXTQnfdDLKW7Y+fbcmlao=";
->    };
+> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+> @@ -232,6 +232,19 @@ To add a new plugin, run `nix-shell -p vimPluginsUpdater --run 'vim-plugins-upda
 >  
->    nativeBuildInputs = with python3.pkgs; [
+>  Finally, there are some plugins that are also packaged in nodePackages because they have Javascript-related build steps, such as running webpack. Those plugins are not listed in `vim-plugin-names` or managed by `vimPluginsUpdater` at all, and are included separately in `overrides.nix`. Currently, all these plugins are related to the `coc.nvim` ecosystem of the Language Server Protocol integration with Vim/Neovim.
+>  
+> +### Testing Neovim plugins {#testing-neovim-plugins}
+> +
+> +A good way to identify required dependencies, and prevent surprise breaking changes, is by running Neovim and requiring the plugin to watch for runtime errors.
 
-```suggestion
-  build-system = with python3.pkgs; [
-```
+Updated and tweaked the following message to follow a similar clarification.

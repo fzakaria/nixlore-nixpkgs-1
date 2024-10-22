@@ -1,15 +1,17 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.*: Add missing lib.recurseIntoAttrs
-Date: Tue, 22 Oct 2024 12:56:53 +0000
-Message-ID: <350480.merged.1729601813@nixpkgs.nixlore.dev>
-In-Reply-To: <350480@nixpkgs.nixlore.dev>
-References: <350480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] drawio: update license
+Date: Tue, 22 Oct 2024 12:58:55 +0000
+Message-ID: <350483.r2385128309@nixpkgs.nixlore.dev>
+In-Reply-To: <350483@nixpkgs.nixlore.dev>
+References: <350483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350483#pullrequestreview-2385128309
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a76d5fa0add37ea6e5293d53f3887e620b471182.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

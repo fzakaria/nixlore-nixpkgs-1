@@ -1,47 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rye: 0.41.0 -> 0.42.0
-Date: Tue, 22 Oct 2024 08:17:50 +0000
-Message-ID: <350421.c2428580815@nixpkgs.nixlore.dev>
-In-Reply-To: <350421@nixpkgs.nixlore.dev>
-References: <350421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: move to by-name
+Date: Tue, 22 Oct 2024 08:18:30 +0000
+Message-ID: <350402.c2428582395@nixpkgs.nixlore.dev>
+In-Reply-To: <350402@nixpkgs.nixlore.dev>
+References: <350402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350421#issuecomment-2428580815
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350402#issuecomment-2428582395
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 350421`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rye
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rye
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rye
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rye
+Result of `nixpkgs-review pr 350402` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)

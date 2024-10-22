@@ -1,85 +1,62 @@
-From: =?utf-8?q?Johannes_J=C3=B6ns?= <34899572+jopejoe1@users.noreply.github.com>
+From: "Tomo" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] discord: various updates (#352190)
-Date: Tue, 22 Oct 2024 00:13:25 +0000
-Message-ID: <350376.patch.9dd6cee54533@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] gradle_6: mark very insecure
+Date: Tue, 22 Oct 2024 00:13:26 +0000
+Message-ID: <350376.patch.2d6f3395044e@nixpkgs.nixlore.dev>
 In-Reply-To: <350376@nixpkgs.nixlore.dev>
 References: <350376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/9dd6cee54533c8eb163efb0a7ec5afcda1e9c8e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/2d6f3395044e24bd92270bf1877b003cee951ef9
 X-GitHub-Login: keatonhasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* discord-canary: 0.0.508 -> 0.0.509
-
-* discord-ptb: 0.0.112 -> 0.0.113
-
-* discord-development: 0.0.32 -> 0.0.33
-
-* pkgsCross.aarch64-darwin.discord-canary: 0.0.617 -> 0.0.618
-
-* pkgsCross.aarch64-darwin.discord-ptb: 0.0.142 -> 0.0.143
+v6 is vulnerable to a number of vulnerabiliites:
+* CVE-2021-29429, affecting confidentiality
+* CVE-2021-29427, affecting confidentiality and can lead to dependency poisoning
+* CVE-2021-29428, a privilege escalation involving the temp dir
+* CVE-2021-32751, arbitrary code execution
 ---
- .../instant-messengers/discord/default.nix    | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ .../tools/build-managers/gradle/default.nix        | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index ac97f0d52ffc..7641013f4de6 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -10,15 +10,15 @@ let
-     if stdenv.hostPlatform.isLinux then
-       {
-         stable = "0.0.72";
--        ptb = "0.0.112";
--        canary = "0.0.508";
--        development = "0.0.32";
-+        ptb = "0.0.113";
-+        canary = "0.0.509";
-+        development = "0.0.33";
-       }
-     else
-       {
-         stable = "0.0.323";
--        ptb = "0.0.142";
--        canary = "0.0.617";
-+        ptb = "0.0.143";
-+        canary = "0.0.618";
-         development = "0.0.55";
-       };
-   version = versions.${branch};
-@@ -30,15 +30,15 @@ let
-       };
-       ptb = fetchurl {
-         url = "https://ptb.dl2.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--        hash = "sha256-wJIVKrP+F6IKeE7rT8vAmWRTtvWj9h3vKJDsPu8x2kQ=";
-+        hash = "sha256-1Rhn6pH6KvuhGNTymBK01tA78it7JXekG48XvRZQOiA=";
-       };
-       canary = fetchurl {
-         url = "https://canary.dl2.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        hash = "sha256-zvjIVXZtYl9GdDCvKyuU+9+rNhRX4fGLpw9jPKEpFCs=";
-+        hash = "sha256-jLAeix6IQ6rqOM8NKNryEeswB5VSzc1lIEI7X7Nrc68=";
-       };
-       development = fetchurl {
-         url = "https://development.dl2.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
--        hash = "sha256-Ec2kdoVA5NImT4afXi4GZ9GQF8NjT+h7qM7K3w3qrjU=";
-+        hash = "sha256-A87sVmaYRjRi0Q9IrXuQBr+yC+FtGgZA2L/9V4WuYbU=";
-       };
-     };
-     x86_64-darwin = {
-@@ -48,11 +48,11 @@ let
-       };
-       ptb = fetchurl {
-         url = "https://ptb.dl2.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
--        hash = "sha256-69ioQKRoQ1RTO39BdVppOuwQb/6ylnSy1luMAX5TCeQ=";
-+        hash = "sha256-ZbHz0OR7p873U7YpwsHxa3Uuf3uPsmVOQF9exARQzdI=";
-       };
-       canary = fetchurl {
-         url = "https://canary.dl2.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
--        hash = "sha256-L/nnwHNPni93axBvXS4MH/NuoQbl7Ugva2sozVg6GEk=";
-+        hash = "sha256-UsJRw7gforZ1OAA6GNtXuTe/y95mIr7R6MRa+qe44tk=";
-       };
-       development = fetchurl {
-         url = "https://development.dl2.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index 52800a8694f0..970dcf2d638f 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -23,7 +23,11 @@ rec {
+         "x86_64-darwin"
+         "x86_64-linux"
+         "x86_64-windows"
+-      ]
++      ],
++
++      # Extra attributes to be merged into the resulting derivation's
++      # meta attribute.
++      meta ? {}
+     }:
+ 
+     { lib
+@@ -172,7 +176,7 @@ rec {
+         license = licenses.asl20;
+         maintainers = with maintainers; [ lorenzleutgeb liff ];
+         mainProgram = "gradle";
+-      };
++      } // meta;
+     });
+ 
+   # NOTE: Default JDKs that are hardcoded below must be LTS versions
+@@ -195,6 +199,12 @@ rec {
+     version = "6.9.4";
+     hash = "sha256-PiQCKFON6fGHcqV06ZoLqVnoPW7zUQFDgazZYxeBOJo=";
+     defaultJava = jdk11;
++    meta.knownVulnerabilities = [
++      "CVE-2021-29429: '[...]files created with open permissions in the system temporary directory can allow an attacker to access information downloaded by Gradle[...]'"
++      "CVE-2021-29427: '[...]there is a vulnerability which can lead to information disclosure and/or dependency poisoning[...] In some cases, Gradle may ignore content filters and search all repositories for dependencies. This only occurs when repository content filtering is used from within a `pluginManagement` block in a settings file.'"
++      "CVE-2021-29428: '[...]the system temporary directory can be created with open permissions that allow multiple users to create and delete files within it. Gradle builds could be vulnerable to a local privilege escalation from an attacker quickly deleting and recreating files in the system temporary directory.'"
++      "CVE-2021-32751: '[...]start scripts generated by the `application` plugin and the `gradlew` script are both vulnerable to arbitrary code execution when an attacker is able to change environment variables for the user running the script[...]'"
++    ];
+   };
+ 
+   wrapGradle = {

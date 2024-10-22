@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.sensorpush-ble: 1.6.2 -> 1.7.0
-Date: Tue, 22 Oct 2024 14:07:45 +0000
-Message-ID: <350412.merged.1729606065@nixpkgs.nixlore.dev>
-In-Reply-To: <350412@nixpkgs.nixlore.dev>
-References: <350412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angular-language-server: init at 18.2.0
+Date: Tue, 22 Oct 2024 14:10:29 +0000
+Message-ID: <350257.c2429400678@nixpkgs.nixlore.dev>
+In-Reply-To: <350257@nixpkgs.nixlore.dev>
+References: <350257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350412
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350257#issuecomment-2429400678
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c57d25eaebd4675fd1fbf54be95f76d7114b8a71.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4727

@@ -1,24 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs/vim.section.md: Add note about nvimRequireCheck
-Date: Tue, 22 Oct 2024 00:43:20 +0000
-Message-ID: <349864.rc1809696856@nixpkgs.nixlore.dev>
-In-Reply-To: <349864.rc1809545215@nixpkgs.nixlore.dev>
-References: <349864@nixpkgs.nixlore.dev> <349864.rc1809545215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-intro-and-ref: init at 0.0-unstable-2024-08-31
+Date: Tue, 22 Oct 2024 03:26:05 +0000
+Message-ID: <349765.c2428132519@nixpkgs.nixlore.dev>
+In-Reply-To: <349765@nixpkgs.nixlore.dev>
+References: <349765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349864#discussion_r1809696856
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349765#issuecomment-2428132519
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-> @@ -232,6 +232,19 @@ To add a new plugin, run `nix-shell -p vimPluginsUpdater --run 'vim-plugins-upda
->  
->  Finally, there are some plugins that are also packaged in nodePackages because they have Javascript-related build steps, such as running webpack. Those plugins are not listed in `vim-plugin-names` or managed by `vimPluginsUpdater` at all, and are included separately in `overrides.nix`. Currently, all these plugins are related to the `coc.nvim` ecosystem of the Language Server Protocol integration with Vim/Neovim.
->  
-> +### Testing Neovim plugins {#testing-neovim-plugins}
-> +
-> +A good way to identify required dependencies, and prevent surprise breaking changes, is by running Neovim and requiring the plugin to watch for runtime errors.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Updated and tweaked the following message to follow a similar clarification.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4725

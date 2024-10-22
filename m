@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nebula3-python: 3.8.2 -> 3.8.3
-Date: Tue, 22 Oct 2024 19:46:49 +0000
-Message-ID: <350482.merged.1729626409@nixpkgs.nixlore.dev>
-In-Reply-To: <350482@nixpkgs.nixlore.dev>
-References: <350482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron-source.electron_33: init at 33.0.0, electron: 32 -> 33
+Date: Tue, 22 Oct 2024 19:47:34 +0000
+Message-ID: <350348.c2430116488@nixpkgs.nixlore.dev>
+In-Reply-To: <350348@nixpkgs.nixlore.dev>
+References: <350348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350482
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350348#issuecomment-2430116488
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ea7534ad4b53406c634d2590ed36bf896c4dee7.
+> Thank you for taking care of this. Could you bump the version to 33.0.2?
+
+It might be a week before I have time to work on that. Feel free to take on the work or just merge this for now.

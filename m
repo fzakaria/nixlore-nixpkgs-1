@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jappie3" <jasper22034@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] kwok: 0.6.0 -> 0.6.1
-Date: Tue, 22 Oct 2024 00:11:58 +0000
-Message-ID: <350376.patch.b639dc787a93@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] cfssl: add meta.mainProgram
+Date: Tue, 22 Oct 2024 00:11:59 +0000
+Message-ID: <350376.patch.cc59f47fecb1@nixpkgs.nixlore.dev>
 In-Reply-To: <350376@nixpkgs.nixlore.dev>
 References: <350376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/b639dc787a9361493ba9b0ac314fdf7d0528ff64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/cc59f47fecb1a577c8bd37d6ae0b2bba1f3df0d9
 X-GitHub-Login: keatonhasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/kw/kwok/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/cfssl/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/kw/kwok/package.nix b/pkgs/by-name/kw/kwok/package.nix
-index cf11b9dadb0e..140dd1d60f12 100644
---- a/pkgs/by-name/kw/kwok/package.nix
-+++ b/pkgs/by-name/kw/kwok/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "kwok";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "kwok";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-3g8enPxxh2SaxiDgDwJpAfSjv/iRoBRmTnXwDtuMdFA=";
-+    hash = "sha256-RVyXGPT30Fz+K1VdMneYldXvzHyimuCX406DMKOtUq4=";
+diff --git a/pkgs/tools/security/cfssl/default.nix b/pkgs/tools/security/cfssl/default.nix
+index cfc608820aaf..df13c004b1a7 100644
+--- a/pkgs/tools/security/cfssl/default.nix
++++ b/pkgs/tools/security/cfssl/default.nix
+@@ -38,5 +38,6 @@ buildGoModule rec {
+     description = "Cloudflare's PKI and TLS toolkit";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ mbrgm ];
++    mainProgram = "cfssl";
    };
- 
--  vendorHash = "sha256-YVGXYN7PgGgBzxhx6piP3NHRAsR1/pCj97UWB21WNMg=";
-+  vendorHash = "sha256-xzFbcsL6pz91GFwjkriTMKlX2fgm2NMO9+H3lqH/C2c=";
- 
-   doCheck = false; # docker is need for test
- 
+ }

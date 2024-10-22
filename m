@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] _64gram: 1.1.39 -> 1.1.43
-Date: Tue, 22 Oct 2024 00:11:56 +0000
-Message-ID: <350376.patch.38bd37b3c585@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] fantomas: 6.3.15 -> 6.3.16
+Date: Tue, 22 Oct 2024 00:11:57 +0000
+Message-ID: <350376.patch.e5d38edfab9e@nixpkgs.nixlore.dev>
 In-Reply-To: <350376@nixpkgs.nixlore.dev>
 References: <350376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/38bd37b3c58575fb49fe3d2b7bb812b2982a53e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/e5d38edfab9eeabc6f52df554085484173b058db
 X-GitHub-Login: keatonhasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/_6/_64gram/package.nix | 4 ++--
+ pkgs/by-name/fa/fantomas/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
-index 65ba3347eb48..dfca50eb902e 100644
---- a/pkgs/by-name/_6/_64gram/package.nix
-+++ b/pkgs/by-name/_6/_64gram/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/by-name/fa/fantomas/package.nix b/pkgs/by-name/fa/fantomas/package.nix
+index 49536d8e39ae..050330f49fac 100644
+--- a/pkgs/by-name/fa/fantomas/package.nix
++++ b/pkgs/by-name/fa/fantomas/package.nix
+@@ -2,9 +2,9 @@
  
- telegram-desktop.overrideAttrs (old: rec {
-   pname = "64gram";
--  version = "1.1.39";
-+  version = "1.1.43";
+ buildDotnetGlobalTool {
+   pname = "fantomas";
+-  version = "6.3.15";
++  version = "6.3.16";
  
-   src = fetchFromGitHub {
-     owner = "TDesktop-x64";
-@@ -16,7 +16,7 @@ telegram-desktop.overrideAttrs (old: rec {
-     rev = "v${version}";
+-  nugetHash = "sha256-Gjw7MxjUNckMWSfnOye4UTe5fZWnor6RHCls3PNsuG8=";
++  nugetHash = "sha256-4tRdYf+/Q1iedx+DDuIKVGlIWQdr6erM51VdKzZkhCs=";
  
-     fetchSubmodules = true;
--    hash = "sha256-+slLW177PhNvMb4ARY3X95eKVZiZTxJIPuSurTiGTls=";
-+    hash = "sha256-vRiAIGY3CU5+hsdn8xiNbgvSM3eGRVwnvsSmSoaDN/k=";
-   };
- 
-   patches = (old.patches or []) ++ [
+   meta = with lib; {
+     description = "F# source code formatter";

@@ -1,39 +1,83 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] nixos/doc/rl: Add NixOS apply script
-Date: Tue, 22 Oct 2024 00:12:48 +0000
-Message-ID: <350376.patch.eea4836db26d@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] nixos: Update s-t-c and apply help text
+Date: Tue, 22 Oct 2024 00:12:49 +0000
+Message-ID: <350376.patch.cec287e29885@nixpkgs.nixlore.dev>
 In-Reply-To: <350376@nixpkgs.nixlore.dev>
 References: <350376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/eea4836db26d75ababedfb2563787e1c55df2f54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/cec287e298851bcfd2c619ad664cf2b7feffbb6b
 X-GitHub-Login: keatonhasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ nixos/modules/system/activation/apply/apply.sh  | 17 +++++++++++++++++
+ .../activation/switch-to-configuration.pl       |  7 ++-----
+ .../switch-to-configuration-ng/src/src/main.rs  |  5 +----
+ 3 files changed, 20 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index a0600247bcd1..8123f2ca52e9 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -50,6 +50,16 @@
-   If you experience any issues, please report them.
-   The original Perl script is deprecated and is planned for removal in the 25.05 release. It will remain accessible until then by setting `system.switch.enableNg` to `false`.
+diff --git a/nixos/modules/system/activation/apply/apply.sh b/nixos/modules/system/activation/apply/apply.sh
+index f3dd9a658b2e..c494b76b7c29 100644
+--- a/nixos/modules/system/activation/apply/apply.sh
++++ b/nixos/modules/system/activation/apply/apply.sh
+@@ -28,6 +28,23 @@ die() {
+     exit 1
+ }
  
-+- Built NixOS configurations now have a `$toplevel/bin/apply` script.
-+  Unlike `switch-to-configuration`, it is capable of performing a complete `switch` operation.
-+  If you call `switch-to-configuration` directly, you are recommended to use `apply` instead, and remove your call to `nix-env --profile /nix/var/nix/profiles/system --set $toplevel` or similar.
-+  It will run the switch operation as a systemd unit if available, as `nixos-rebuild switch` would.
++usage() {
++    log "NixOS apply invocation error: $*"
++cat >&2 <<EOF
++Usage: apply [switch|boot|test|dry-activate] [OPTIONS]
++Subcommands:
++    switch        make the configuration the boot default and activate it
++    boot          make the configuration the boot default
++    test          activate the configuration, but don\'t make it the boot default
++    dry-activate  show what would be done if this configuration were activated
++Options:
++    --install-bootloader    install the bootloader
++    --profile PROFILE       use PROFILE as the target profile (if applicable)
++    --specialisation NAME   use the specialisation NAME
++EOF
++}
 +
-+  Benefits include:
-+  - The `apply` script reduces the roundtrips required when performing a remote deployment with `nixos-rebuild switch --target-host HOST`.
-+  - Developers and power users can now update NixOS in a single call.
-+  - Alternative NixOS deployment methods have feature parity with `nixos-rebuild`, and NixOS can evolve all of its switching logic in one place.
 +
- - Support for mounting filesystems from block devices protected with [dm-verity](https://docs.kernel.org/admin-guide/device-mapper/verity.html)
-   was added through the `boot.initrd.systemd.dmVerity` option.
+ parse_args() {
+     while [[ $# -gt 0 ]]; do
+         case "$1" in
+diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+index 4beca4f0a42a..622e25bc10e4 100755
+--- a/nixos/modules/system/activation/switch-to-configuration.pl
++++ b/nixos/modules/system/activation/switch-to-configuration.pl
+@@ -80,12 +80,9 @@ if ("@localeArchive@" ne "") {
  
+ if (!defined($action) || ($action ne "switch" && $action ne "boot" && $action ne "test" && $action ne "dry-activate")) {
+     print STDERR <<"EOF";
++error: Unknown action $action
+ Usage: $0 [switch|boot|test|dry-activate]
+-
+-switch:       make the configuration the boot default and activate now
+-boot:         make the configuration the boot default
+-test:         activate the configuration, but don\'t make it the boot default
+-dry-activate: show what would be done if this configuration were activated
++Consider calling `apply` instead of `switch-to-configuration`.
+ EOF
+     exit(1);
+ }
+diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+index 61932cb55591..7996d1454a65 100644
+--- a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
++++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+@@ -940,10 +940,7 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
+ fn usage(argv0: &str) -> ! {
+     eprintln!(
+         r#"Usage: {} [switch|boot|test|dry-activate]
+-switch:       make the configuration the boot default and activate now
+-boot:         make the configuration the boot default
+-test:         activate the configuration, but don't make it the boot default
+-dry-activate: show what would be done if this configuration were activated
++Consider calling `apply` instead of `switch-to-configuration`.
+ "#,
+         argv0
+     );

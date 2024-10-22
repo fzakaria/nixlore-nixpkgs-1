@@ -1,106 +1,47 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] linux: cherry-pick netfilter fix
-Date: Tue, 22 Oct 2024 15:05:59 +0000
-Message-ID: <350500.patch.7f3092416aeb@nixpkgs.nixlore.dev>
-In-Reply-To: <350500@nixpkgs.nixlore.dev>
-References: <350500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdePackages: Plasma 6.2.1 -> 6.2.2
+Date: Tue, 22 Oct 2024 15:06:17 +0000
+Message-ID: <350501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350500/commits/7f3092416aeb3a50c7a5301dce051ea3198716c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350501
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/patches.nix | 10 ++++++++++
- pkgs/top-level/linux-kernels.nix          |  8 ++++++++
- 2 files changed, 18 insertions(+)
+https://kde.org/announcements/changelogs/plasma/6/6.2.1-6.2.2/
 
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index 9e15991dd635..17598d74e5f6 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -60,4 +60,14 @@
-     name = "export-rt-sched-migrate";
-     patch = ./export-rt-sched-migrate.patch;
-   };
-+
-+  # Backport upstream fix for very annoying Tailscale issue
-+  # FIXME: remove when merged upstream
-+  netfilter-typo-fix = {
-+    name = "netfilter-typo-fix";
-+    patch = fetchpatch {
-+      url = "https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git/patch/?id=306ed1728e8438caed30332e1ab46b28c25fe3d8";
-+      hash = "sha256-ZGc1xAIjf+MlV02jhIWZ4jHC742+z/WpN7RenqpU7e4=";
-+    };
-+  };
- }
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 8099591d0c6a..3418a7925ca4 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -138,6 +138,7 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-+        kernelPatches.netfilter-typo-fix
-       ];
-     };
- 
-@@ -146,6 +147,7 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.export-rt-sched-migrate
-+        kernelPatches.netfilter-typo-fix
-       ];
-     };
- 
-@@ -154,6 +156,7 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-+        kernelPatches.netfilter-typo-fix
-       ];
-     };
- 
-@@ -162,6 +165,7 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.export-rt-sched-migrate
-+        kernelPatches.netfilter-typo-fix
-       ];
-     };
- 
-@@ -170,6 +174,7 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-+        kernelPatches.netfilter-typo-fix
-       ];
-     };
- 
-@@ -178,6 +183,7 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.export-rt-sched-migrate
-+        kernelPatches.netfilter-typo-fix
-       ];
-     };
- 
-@@ -194,6 +200,7 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-+        kernelPatches.netfilter-typo-fix
-       ];
-     };
- 
-@@ -205,6 +212,7 @@ in {
-         kernelPatches = [
-           kernelPatches.bridge_stp_helper
-           kernelPatches.request_key_helper
-+          kernelPatches.netfilter-typo-fix
-         ];
-       };
-       latest = packageAliases.linux_latest.kernel;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350501
+base-commit: 87c6221b509d1390128f0461d975724ec617724c

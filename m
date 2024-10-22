@@ -1,27 +1,21 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ifcopenshell: 0.7.0 -> 0.8.0
-Date: Tue, 22 Oct 2024 16:21:36 +0000
-Message-ID: <347916.c2429723380@nixpkgs.nixlore.dev>
-In-Reply-To: <347916@nixpkgs.nixlore.dev>
-References: <347916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freecad: make customizable
+Date: Tue, 22 Oct 2024 16:59:56 +0000
+Message-ID: <347776.c2429802198@nixpkgs.nixlore.dev>
+In-Reply-To: <347776@nixpkgs.nixlore.dev>
+References: <347776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347916#issuecomment-2429723380
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347776#issuecomment-2429802198
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Where do you expect to see documentation additionally? Inline in code?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Oh duh, you can't add stuff to the wiki in a PR. Please disregard, although if/when this is merged, I highly recommend you create a page at https://wiki.nixos.org/wiki/FreeCAD.
 
-Command: `nixpkgs-review pr 347916`
+> And can you please link me a documentation how to add a changelog entry?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python311Packages.ifcopenshell
-- python312Packages.ifcopenshell
+You edit `nixos/doc/manual/release-notes/rl-2411.section.md` to add a quick bullet point noting the change you made to the package.

@@ -1,70 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] gsan: init at 5.0.0
-Date: Tue, 22 Oct 2024 00:12:12 +0000
-Message-ID: <350376.patch.bd2edcb2c9dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python312Packages.transformers: 4.46.0 -> 4.46.1
+Date: Tue, 22 Oct 2024 00:12:13 +0000
+Message-ID: <350376.patch.ee788af734be@nixpkgs.nixlore.dev>
 In-Reply-To: <350376@nixpkgs.nixlore.dev>
 References: <350376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/bd2edcb2c9ddcfa8751aea6fd13951218a2d68e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/ee788af734be16d19cc81e5bdd0a552e1cf708f3
 X-GitHub-Login: keatonhasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool to extract subdomains from SSL certificates in HTTPS sites
+Diff: https://github.com/huggingface/transformers/compare/refs/tags/v4.46.0...v4.46.1
 
-https://github.com/franccesco/getaltname
+Changelog: https://github.com/huggingface/transformers/releases/tag/v4.46.1
 ---
- pkgs/by-name/gs/gsan/package.nix | 42 ++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/gs/gsan/package.nix
+ pkgs/development/python-modules/transformers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gs/gsan/package.nix b/pkgs/by-name/gs/gsan/package.nix
-new file mode 100644
-index 000000000000..8217d4b1c3c2
---- /dev/null
-+++ b/pkgs/by-name/gs/gsan/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3,
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "gsan";
-+  version = "5.0.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "franccesco";
-+    repo = "getaltname";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-Os/NappuvdadGqCouF5vhvPhRnu1SLpii+Esq0C1j48=";
-+  };
-+
-+  build-system = with python3.pkgs; [ setuptools ];
-+
-+  dependencies = with python3.pkgs; [
-+    cryptography
-+    pyasn1
-+    pyopenssl
-+    rich
-+    typer
-+  ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "gsan" ];
-+
-+  meta = {
-+    description = "Tool to extract subdomains from SSL certificates in HTTPS sites";
-+    homepage = "https://github.com/franccesco/getaltname";
-+    changelog = "https://github.com/franccesco/getaltname/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "gsan";
-+  };
-+}
+diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
+index 944ccabe161e..f3dc2897f798 100644
+--- a/pkgs/development/python-modules/transformers/default.nix
++++ b/pkgs/development/python-modules/transformers/default.nix
+@@ -58,14 +58,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "transformers";
+-  version = "4.46.0";
++  version = "4.46.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = "transformers";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-R+uHo98K+uOXbxE4Axam/FONZgeFyyPfe0IZiOCpFF4=";
++    hash = "sha256-lVpzOjBb92EZpNLSPBSWrpkENgdovCDSoMp6R13nzsM=";
+   };
+ 
+   build-system = [ setuptools ];

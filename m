@@ -1,18 +1,15 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloudPackages.apps.files_mindmap: init at 0.0.30
-Date: Tue, 22 Oct 2024 14:36:58 +0000
-Message-ID: <350493.c2429469198@nixpkgs.nixlore.dev>
-In-Reply-To: <350493@nixpkgs.nixlore.dev>
-References: <350493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: use the same config file name for cargo-setup-hook and fetch-cargo-tarball
+Date: Tue, 22 Oct 2024 14:39:28 +0000
+Message-ID: <350446.c2429475516@nixpkgs.nixlore.dev>
+In-Reply-To: <350446@nixpkgs.nixlore.dev>
+References: <350446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350493#issuecomment-2429469198
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350446#issuecomment-2429475516
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your PR only mentions the addition but there are updates too. Your commit, title is too long by the way, should be split:
-https://github.com/NixOS/nixpkgs/blob/86c19dd026cd371140b6a5b9f7e6188830ee2621/CONTRIBUTING.md?plain=1#L497
-and the updates should be mentioned in the PR.
-And why only for `28.json`?
+I did the most I could without breaking FOD which as I learned (again) leads to silent breakage. I believe any further changes would have to be with a different api so that users can opt-into it. I have not looked at https://github.com/NixOS/nixpkgs/pull/349360.

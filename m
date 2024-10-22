@@ -1,22 +1,17 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/suricata: Fix module and add to module-list
-Date: Tue, 22 Oct 2024 17:31:43 +0000
-Message-ID: <349826.rc1811127899@nixpkgs.nixlore.dev>
-In-Reply-To: <349826.rc1809191738@nixpkgs.nixlore.dev>
-References: <349826@nixpkgs.nixlore.dev> <349826.rc1809191738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliases: keep the `utillinux` alias until `node2nix` is phased out
+Date: Tue, 22 Oct 2024 17:33:59 +0000
+Message-ID: <349783.c2429867690@nixpkgs.nixlore.dev>
+In-Reply-To: <349783@nixpkgs.nixlore.dev>
+References: <349783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349826#discussion_r1811127899
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349783#issuecomment-2429867690
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/suricata.nix b/nixos/tests/suricata.nix
-> @@ -8,7 +8,6 @@ import ./make-test-python.nix (
->        ids = {
->          imports = [
->            ../modules/profiles/minimal.nix
-> -          ../modules/services/networking/suricata/default.nix
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-you right, not required; removed it.
+https://discourse.nixos.org/t/cant-find-whats-incorrectly-referencing-utillinux-instead-of-util-linux/54757/3

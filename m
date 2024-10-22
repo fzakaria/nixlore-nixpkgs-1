@@ -1,86 +1,49 @@
-From: "Reputable2722" <153411261+Reputable2772@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] redact: init at 0.18.0
-Date: Tue, 22 Oct 2024 12:37:06 +0000
-Message-ID: <350479.patch.7bae2b0a89d2@nixpkgs.nixlore.dev>
-In-Reply-To: <350479@nixpkgs.nixlore.dev>
-References: <350479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-components.*: Add missing lib.recurseIntoAttrs
+Date: Tue, 22 Oct 2024 12:40:44 +0000
+Message-ID: <350480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350479/commits/7bae2b0a89d2474af11dfd193ef834a5da9bbaf3
-X-GitHub-Login: Reputable2772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350480
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Reputable2722 <153411261+Reputable2772@users.noreply.github.com>
----
- pkgs/by-name/re/redact/package.nix | 60 ++++++++++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/re/redact/package.nix
+Fixup commit 08eee7bd7ae2eb1278d08416740c709bd796f26c, so hydra build home-assistant-custom-components.* again.
 
-diff --git a/pkgs/by-name/re/redact/package.nix b/pkgs/by-name/re/redact/package.nix
-new file mode 100644
-index 000000000000..d922ce7e26c1
---- /dev/null
-+++ b/pkgs/by-name/re/redact/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  fetchurl,
-+  appimageTools,
-+  makeWrapper,
-+  writeScript,
-+}:
-+let
-+  pname = "redact";
-+  version = "0.18.0";
-+  src = fetchurl {
-+    url = "https://update-desktop.redact.dev/build/Redact-${version}.AppImage";
-+    hash = "sha256-qqqf8BAwXEKgZwl6vsPw/0S+qItz5ZqB59DJkW9q1xc=";
-+  };
-+  appimageContents = appimageTools.extractType2 { inherit pname src version; };
-+in
-+appimageTools.wrapType2 {
-+  inherit pname version src;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  extraInstallCommands = ''
-+    wrapProgram $out/bin/${pname} \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations}}"
-+    install -Dm444 ${appimageContents}/redact.desktop -t $out/share/applications
-+    install -Dm444 ${appimageContents}/redact.png -t $out/share/icons/hicolor/512x512/apps/redact.png
-+    substituteInPlace $out/share/applications/redact.desktop \
-+      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
-+  '';
-+
-+  passthru.updateScript =
-+    writeScript "update.sh"
-+      /**
-+        Scraping the Windows URL for version is intentional, since
-+        the download link for Linux on redact.dev points to an older version,
-+        even though the Cloudflare bucket contains the latest Linux version.
-+      */
-+      ''
-+        #!/usr/bin/env nix-shell
-+        #!nix-shell -i bash -p curl coreutils gnused common-updater-scripts
-+        set -eu -o pipefail
-+        url="$(curl -ILs -w %{url_effective} -o /dev/null https://download.redact.dev/windows)"
-+        version="$(echo $url | sed -n 's/.*Redact-Setup-\([0-9]\+\.[0-9]\+\.[0-9]\+\).*/\1/p')"
-+        currentVersion=$(nix-instantiate --eval -E "with import ./. {}; redact.version or (lib.getVersion redact)" | tr -d '"')
-+        if [[ "$version" != "$currentVersion" ]]; then
-+          hash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "$url")")
-+          update-source-version redact "$version" "$hash" --print-changes
-+        fi
-+      '';
-+
-+  meta = {
-+    description = "The only platform that allows you to automatically clean up your old posts from services like Twitter, Reddit, Facebook, Discord, and more, all in one place.";
-+    homepage = "https://redact.dev/";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ reputable2772 ];
-+    mainProgram = "redact";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
+@mweinelt I've just noticed hydra ignore home-assistant-custom-components.* after https://github.com/NixOS/nixpkgs/pull/350207, sorry about that.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350480
+base-commit: 8344fc9c5b25f982f9ac5f20e6bd5486098a4bba

@@ -1,51 +1,25 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 1password-gui: 8.10.46 -> 8.10.48 (beta 8.10.48-17 -> 8.10.50-8)
-Date: Tue, 22 Oct 2024 15:32:18 +0000
-Message-ID: <350364.c2429608716@nixpkgs.nixlore.dev>
-In-Reply-To: <350364@nixpkgs.nixlore.dev>
-References: <350364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] helm: fix build
+Date: Tue, 22 Oct 2024 15:33:46 +0000
+Message-ID: <350450.r2385590746@nixpkgs.nixlore.dev>
+In-Reply-To: <350450@nixpkgs.nixlore.dev>
+References: <350450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350364#issuecomment-2429608716
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350450#pullrequestreview-2385590746
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks!
 
-Command: `nixpkgs-review pr 350364`
+Result of `nixpkgs-review pr 350450` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
----
-### `x86_64-linux`
+  1 package built:
 
-  :white_check_mark: 2 packages built:
+- helm
 
-- _1password-gui
-- _1password-gui-beta
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- _1password-gui
-- _1password-gui-beta
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- _1password-gui
-- _1password-gui-beta
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- _1password-gui
-- _1password-gui-beta
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>

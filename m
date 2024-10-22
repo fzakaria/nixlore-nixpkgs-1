@@ -1,47 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] waybar-mpris: fix updateScript; unstable-2022-01-27 -> 0.1.0-unstable-2022-01-27
-Date: Tue, 22 Oct 2024 15:54:18 +0000
-Message-ID: <350499.c2429662537@nixpkgs.nixlore.dev>
-In-Reply-To: <350499@nixpkgs.nixlore.dev>
-References: <350499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lenmus: fix build
+Date: Tue, 22 Oct 2024 15:56:48 +0000
+Message-ID: <350490.rc1810999215@nixpkgs.nixlore.dev>
+In-Reply-To: <350490.rc1810924376@nixpkgs.nixlore.dev>
+References: <350490@nixpkgs.nixlore.dev> <350490.rc1810924376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350499#issuecomment-2429662537
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350490#discussion_r1810999215
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/le/lenmus/package.nix b/pkgs/by-name/le/lenmus/package.nix
+> @@ -1,37 +1,42 @@
+> [...]
+> +  openlilylib-fonts,
+>  }:
+>  
+>  let
+>    inherit (darwin.apple_sdk.frameworks) Cocoa;
+>  in
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/NixOS/nixpkgs/pull/336221
 
-Command: `nixpkgs-review pr 350499`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- waybar-mpris
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- waybar-mpris
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- waybar-mpris
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- waybar-mpris
+I'm not sure if nixpkgs suggest using finalAttrs. But that's what most packages do.

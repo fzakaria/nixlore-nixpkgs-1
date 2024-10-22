@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "korrat" <korrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-intro-and-ref: init at 0.0-unstable-2024-08-31
-Date: Tue, 22 Oct 2024 03:26:05 +0000
-Message-ID: <349765.c2428132519@nixpkgs.nixlore.dev>
-In-Reply-To: <349765@nixpkgs.nixlore.dev>
-References: <349765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkdt: 0.7.0 -> 0.9.0
+Date: Tue, 22 Oct 2024 05:19:57 +0000
+Message-ID: <349979.c2428281186@nixpkgs.nixlore.dev>
+In-Reply-To: <349979@nixpkgs.nixlore.dev>
+References: <349979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349765#issuecomment-2428132519
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349979#issuecomment-2428281186
+X-GitHub-Login: korrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> When you say "both binaries start" do you mean vkdt and vkdt-cli?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4725
+Exactly. I also tested out the `vkdt-wayland` package which seems to be automatically created.
+
+> My other question is can we use the Cargo.lock file in src/pipe/modules/i-raw/rawloader-c/Cargo.lock [seen here](https://github.com/hanatos/vkdt/blob/master/src/pipe/modules/i-raw/rawloader-c/Cargo.lock) or is that lock file not sufficient?
+
+I tried using the commited `Cargo.lock` with [`fetchCargoTarball`], but that did not work due to the git dependency. Therefore, I switched to `importCargoLock`, but that requires the `Cargo.lock` in `nixpkgs`, as far as I can tell.
+
+[`fetchCargoTarball`]: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#vendoring-of-dependencies-vendoring-of-dependencies

@@ -1,19 +1,47 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.4.20 -> 0.4.25
-Date: Tue, 22 Oct 2024 08:07:02 +0000
-Message-ID: <350366.r2384292582@nixpkgs.nixlore.dev>
-In-Reply-To: <350366@nixpkgs.nixlore.dev>
-References: <350366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rye: 0.41.0 -> 0.42.0
+Date: Tue, 22 Oct 2024 08:17:50 +0000
+Message-ID: <350421.c2428580815@nixpkgs.nixlore.dev>
+In-Reply-To: <350421@nixpkgs.nixlore.dev>
+References: <350421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350366#pullrequestreview-2384292582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350421#issuecomment-2428580815
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Command: `nixpkgs-review pr 350421`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rye
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rye
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rye
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rye

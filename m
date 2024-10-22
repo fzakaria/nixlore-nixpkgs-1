@@ -1,19 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis: don't build with grass by default
-Date: Tue, 22 Oct 2024 07:53:04 +0000
-Message-ID: <350203.c2428524391@nixpkgs.nixlore.dev>
-In-Reply-To: <350203@nixpkgs.nixlore.dev>
-References: <350203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotestwaf: 0.5.5 -> 0.5.6
+Date: Tue, 22 Oct 2024 08:23:24 +0000
+Message-ID: <350250.merged.1729585404@nixpkgs.nixlore.dev>
+In-Reply-To: <350250@nixpkgs.nixlore.dev>
+References: <350250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350203#issuecomment-2428524391
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350250
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As already suggested in [#281189 (comment)](https://github.com/NixOS/nixpkgs/pull/281189#issuecomment-1893295901)
-> 
-> changing a default should be documented and also checked with `nixpkgs-review` for breakage.
-
-Documentation added. Thanks.
+Merged into master as 499f5e1005813c9da44f9d65daaa125ff404bdba.

@@ -1,31 +1,17 @@
-From: "nicoo" <nicoo@mur.at>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fixup! mpvScripts.webtorrent-mpv-hook: 1.4.1 -> 1.4.4
-Date: Tue, 22 Oct 2024 11:18:19 +0000
-Message-ID: <350461.patch.dd8cd28bd934@nixpkgs.nixlore.dev>
-In-Reply-To: <350461@nixpkgs.nixlore.dev>
-References: <350461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.open-clip-torch: 2.27.1 -> 2.28.0
+Date: Tue, 22 Oct 2024 11:18:58 +0000
+Message-ID: <350420.r2384885337@nixpkgs.nixlore.dev>
+In-Reply-To: <350420@nixpkgs.nixlore.dev>
+References: <350420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350461/commits/dd8cd28bd93476fde4ecc0cb8a7e2a0bbf2b48eb
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350420#pullrequestreview-2384885337
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/webtorrent-mpv-hook.nix | 2 --
- 1 file changed, 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/video/mpv/scripts/webtorrent-mpv-hook.nix b/pkgs/applications/video/mpv/scripts/webtorrent-mpv-hook.nix
-index 2ec154823a9d..daa2ed947ae0 100644
---- a/pkgs/applications/video/mpv/scripts/webtorrent-mpv-hook.nix
-+++ b/pkgs/applications/video/mpv/scripts/webtorrent-mpv-hook.nix
-@@ -56,8 +56,6 @@ let
-       # don't fetch node headers
-       substituteInPlace node_modules/cmake-js/lib/dist.js \
-           --replace-fail '!this.downloaded' 'false'
--
--      npm rebuild --verbose
-     '';
- 
-     installPhase = ''
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

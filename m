@@ -1,26 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "cjshearer" <cjshearer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] _1password: modernize; 2.29.0 -> 2.30.0
-Date: Tue, 22 Oct 2024 23:02:04 +0000
-Message-ID: <350504.rc1811542741@nixpkgs.nixlore.dev>
-In-Reply-To: <350504.rc1811540164@nixpkgs.nixlore.dev>
-References: <350504@nixpkgs.nixlore.dev> <350504.rc1811540164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron_30-bin: mark as insecure because it's EOL, electron-source.electron_30: remove as it's EOL
+Date: Tue, 22 Oct 2024 23:04:07 +0000
+Message-ID: <350549.c2430472326@nixpkgs.nixlore.dev>
+In-Reply-To: <350549@nixpkgs.nixlore.dev>
+References: <350549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350504#discussion_r1811542741
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350549#issuecomment-2430472326
+X-GitHub-Login: cjshearer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
-> @@ -78,14 +78,10 @@ stdenv.mkDerivation {
->  
->    doInstallCheck = true;
->  
-> -  installCheckPhase = ''
-> -    $out/bin/${mainProgram} --version
-> -  '';
-> +  versionCheckProgram = "${builtins.placeholder "out"}/bin/${mainProgram}";
-> +  versionCheckProgramArg = [ "--version" ];
-
-I can check again when I get home. But, I added the main program because it failed without it
+@NovusTheory is ytmdesktop in a position to cut a release with its latest changes (notably, electron 33)?

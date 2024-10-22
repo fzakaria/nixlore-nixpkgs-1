@@ -1,17 +1,17 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.beta: 560.31.02 -> 565.57.01
-Date: Tue, 22 Oct 2024 21:34:46 +0000
-Message-ID: <350530.c2430354405@nixpkgs.nixlore.dev>
-In-Reply-To: <350530@nixpkgs.nixlore.dev>
-References: <350530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron_30-bin: mark as insecure because it's EOL, electron-source.electron_30: remove as it's EOL
+Date: Tue, 22 Oct 2024 21:43:37 +0000
+Message-ID: <350549.c2430368513@nixpkgs.nixlore.dev>
+In-Reply-To: <350549@nixpkgs.nixlore.dev>
+References: <350549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350530#issuecomment-2430354405
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350549#issuecomment-2430368513
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works well.
+Electron versions sure do get deprecated fast...
 
-Do you happen to know anything about why Firefox crashes on wakeups?
+I'll take a look at Webcord soon.

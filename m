@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cadical: 2.0.0 -> 2.1.0
-Date: Tue, 22 Oct 2024 04:15:21 +0000
-Message-ID: <348755.c2428192694@nixpkgs.nixlore.dev>
-In-Reply-To: <348755@nixpkgs.nixlore.dev>
-References: <348755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ion: unstable-2022-11-27 -> unstable-2024-09-20
+Date: Tue, 22 Oct 2024 09:05:11 +0000
+Message-ID: <348570.r2384482205@nixpkgs.nixlore.dev>
+In-Reply-To: <348570@nixpkgs.nixlore.dev>
+References: <348570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348755#issuecomment-2428192694
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348570#pullrequestreview-2384482205
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke `cvc5`.
+Changes requested.
+
+Thank you!
+
+Could you please remove the commented lines altogether?

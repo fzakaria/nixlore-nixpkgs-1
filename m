@@ -1,15 +1,15 @@
-From: "Daru-san" <Daru-san@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mixxc: 0.2.2 -> 0.2.3
-Date: Tue, 22 Oct 2024 16:48:13 +0000
-Message-ID: <350505.c2429778896@nixpkgs.nixlore.dev>
+Date: Tue, 22 Oct 2024 16:48:22 +0000
+Message-ID: <350505.c2429779326@nixpkgs.nixlore.dev>
 In-Reply-To: <350505@nixpkgs.nixlore.dev>
 References: <350505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350505#issuecomment-2429778896
-X-GitHub-Login: Daru-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350505#issuecomment-2429779326
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+One or more checks are still pending, please retry after they are done. darwin checks can be ignored.

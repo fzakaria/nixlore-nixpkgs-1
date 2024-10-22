@@ -1,60 +1,49 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python312Packages.mail-parser: switch to pypa builder
-Date: Tue, 22 Oct 2024 00:12:57 +0000
-Message-ID: <350376.patch.1c1cbf949641@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python312Packages.mail-parser: refactor test
+Date: Tue, 22 Oct 2024 00:12:58 +0000
+Message-ID: <350376.patch.e05cc1e1f197@nixpkgs.nixlore.dev>
 In-Reply-To: <350376@nixpkgs.nixlore.dev>
 References: <350376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/1c1cbf9496418fe965cc4b9f881f4d016ab01a02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350376/commits/e05cc1e1f197c08740e8df7ce9fe91d4d7e690b3
 X-GitHub-Login: keatonhasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mail-parser/default.nix       | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ .../python-modules/mail-parser/default.nix           | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mail-parser/default.nix b/pkgs/development/python-modules/mail-parser/default.nix
-index fbac89a71b2e..85b975b0c9c2 100644
+index 85b975b0c9c2..226fe1878de2 100644
 --- a/pkgs/development/python-modules/mail-parser/default.nix
 +++ b/pkgs/development/python-modules/mail-parser/default.nix
-@@ -4,27 +4,31 @@
+@@ -4,6 +4,8 @@
    python,
    glibcLocales,
    fetchFromGitHub,
-+  setuptools,
++  pytest-cov-stub,
++  pytestCheckHook,
+   setuptools,
    six,
--  simplejson,
  }:
- 
- buildPythonPackage rec {
-   pname = "mail-parser";
-   version = "4.0.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SpamScope";
--    repo = pname;
-+    repo = "mail-parser";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-WpV1WJFwzAquPXimew86YpEp++dnkIiBe5E4lMBDl7w=";
-+    hash = "sha256-WpV1WJFwzAquPXimew86YpEp++dnkIiBe5E4lMBDl7w=";
-   };
- 
-   LC_ALL = "en_US.utf-8";
- 
-   nativeBuildInputs = [ glibcLocales ];
--  propagatedBuildInputs = [
--    simplejson
-+
-+  build-system = [ setuptools ];
-+
-+  pythonRemoveDeps = [ "ipaddress" ];
-+
-+  dependencies = [
+@@ -32,9 +34,15 @@ buildPythonPackage rec {
      six
    ];
  
++  pythonImportsCheck = [ "mailparser" ];
++
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++  ];
++
+   # Taken from .travis.yml
+-  checkPhase = ''
+-    ${python.interpreter} tests/test_main.py
++  postCheck = ''
+     ${python.interpreter} -m mailparser -v
+     ${python.interpreter} -m mailparser -h
+     ${python.interpreter} -m mailparser -f tests/mails/mail_malformed_3 -j

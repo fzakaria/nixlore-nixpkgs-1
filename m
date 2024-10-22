@@ -1,15 +1,16 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazarr: allow overriding package in module
-Date: Sun, 20 Oct 2024 18:45:57 +0000
-Message-ID: <334521.merged.1729449957@nixpkgs.nixlore.dev>
-In-Reply-To: <334521@nixpkgs.nixlore.dev>
-References: <334521@nixpkgs.nixlore.dev>
+Subject: Re: Use pkgconf as our pkg-config implementation
+Date: Tue, 22 Oct 2024 07:22:32 +0000
+Message-ID: <334195.c2428458882@nixpkgs.nixlore.dev>
+In-Reply-To: <334195@nixpkgs.nixlore.dev>
+References: <334195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334521
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334195#issuecomment-2428458882
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05b9e0a09f482f22708dd4217f34ba53f57b1796.
+There is an important difference between the two in `nixpkgs` tho:
+`pkg-config` is patched to ignore `Requires.private` for `--cflags` without `--static`, whereas `libpkgconf` is not. I believe such a change also has to be made for `pkgconf` to be viable.

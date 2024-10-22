@@ -1,31 +1,51 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ladybird: Browser doesn't work
-Date: Tue, 22 Oct 2024 09:37:55 +0000
-Message-ID: <350266.c2428787124@nixpkgs.nixlore.dev>
-In-Reply-To: <350266@nixpkgs.nixlore.dev>
-References: <350266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Pakcages.dncil: init at 1.0.2
+Date: Tue, 22 Oct 2024 09:39:38 +0000
+Message-ID: <350438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350266#issuecomment-2428787124
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350438
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No.
+Module to disassemble Common Intermediate Language (CIL) instructions
 
-...can you try it? Does it fix the issue?
+https://github.com/mandiant/dncil
 
-In general, if a package does not work on its own and there is an option with the same name, it's likely necessary and you should try enabling it.
+Required for `flare-floss` update.
 
-> Is there a reason that ladybird needs a system configuration option?
+## Things done
 
-Yes, it's because ladybird looks for fonts in standard locations under `$XDG_DATA_DIRS`, and by default NixOS does not put fonts under that location. `programs.ladybird.enable` is almost an alias for `fonts.fontDir.enable`:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-https://github.com/NixOS/nixpkgs/blob/a9b86fc2290b69375c5542b622088eb6eca2a7c3/nixos/modules/programs/ladybird.nix#L12 
+---
 
-This will no longer be necessary if/when upstream switches to fontconfig (looks like they are [working on it](https://github.com/LadybirdBrowser/ladybird/pull/1736)).
+Add a :+1: [reaction] to [pull requests you find important].
 
-> Couldn't the necessary fonts be included in the derivation?
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-No. The fonts you are going to install in your system are not known at package build time. However, we could include a fallback font. I'm reluctant to do that myself because ladybird is a fast-moving target and the package is already pretty complex, but I would probably accept a pr.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350438
+base-commit: ee96528a72f9c15188a6df7d87c52aa2eb0eb5c1

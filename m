@@ -1,26 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-uml: fix --version output
-Date: Wed, 23 Oct 2024 13:57:52 +0000
-Message-ID: <350575.rc1812836403@nixpkgs.nixlore.dev>
-In-Reply-To: <350575.patch.d74ae64fbb10@nixpkgs.nixlore.dev>
-References: <350575@nixpkgs.nixlore.dev> <350575.patch.d74ae64fbb10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: 0.13.2 -> 0.14.0
+Date: Wed, 23 Oct 2024 14:02:16 +0000
+Message-ID: <350596.c2432311240@nixpkgs.nixlore.dev>
+In-Reply-To: <350596@nixpkgs.nixlore.dev>
+References: <350596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350575#discussion_r1812836403
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350596#issuecomment-2432311240
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clang-uml/package.nix b/pkgs/by-name/cl/clang-uml/package.nix
-> @@ -72,6 +76,12 @@ stdenv.mkDerivation (finalAttrs: {
->    dontFixup = debug;
->    dontStrip = debug;
->  
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  doInstallCheck = true;
-> +  versionCheckProgramArg = "--version";
-> +
-> +  passthru.tests.version = testers.testVersion { package = clang-uml; };
+Result of `nixpkgs-review pr 350596` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Double insurance??
+  1 package marked as broken and skipped:
+
+- wio
+
+  2 packages built:
+
+- alacritty
+- alacritty.terminfo

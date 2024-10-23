@@ -1,39 +1,15 @@
-From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pytest-mpl: fix darwin
-Date: Wed, 23 Oct 2024 20:21:12 +0000
-Message-ID: <350784.patch.9f3e8a9f0b97@nixpkgs.nixlore.dev>
-In-Reply-To: <350784@nixpkgs.nixlore.dev>
-References: <350784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grimblast: patch shebang in `.grimblast-wrapped`
+Date: Wed, 23 Oct 2024 20:21:53 +0000
+Message-ID: <350782.c2433364173@nixpkgs.nixlore.dev>
+In-Reply-To: <350782@nixpkgs.nixlore.dev>
+References: <350782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350784/commits/9f3e8a9f0b97939c5cc79f98842db3b7940954ed
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350782#issuecomment-2433364173
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix checkphase on darwin to not access the display by using a workaround
-for matplotlib:
-https://github.com/matplotlib/matplotlib/issues/26292#issuecomment-1632887774
----
- pkgs/development/python-modules/pytest-mpl/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/python-modules/pytest-mpl/default.nix b/pkgs/development/python-modules/pytest-mpl/default.nix
-index 26cca96a3d42..d5bfa4402cbe 100644
---- a/pkgs/development/python-modules/pytest-mpl/default.nix
-+++ b/pkgs/development/python-modules/pytest-mpl/default.nix
-@@ -43,10 +43,13 @@ buildPythonPackage rec {
-     "tests/subtests/test_subtest.py"
-   ];
- 
-+  # need to set MPLBACKEND=agg for headless matplotlib for darwin
-+  # https://github.com/matplotlib/matplotlib/issues/26292
-   # The default tolerance is too strict in our build environment
-   # https://github.com/matplotlib/pytest-mpl/pull/9
-   # https://github.com/matplotlib/pytest-mpl/issues/225
-   preCheck = ''
-+    export MPLBACKEND=agg
-     substituteInPlace pytest_mpl/plugin.py \
-       --replace-fail "DEFAULT_TOLERANCE = 2" "DEFAULT_TOLERANCE = 10"
-     substituteInPlace tests/test_pytest_mpl.py \
+So bash in buildInputs will trigger the shebang patching and we don't need to add it to the wrapper? Not too familiar with https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/patch-shebangs.sh so sorry for the basic question. I did see https://github.com/NixOS/nixpkgs/blob/5650eb70d1d8971fdbaad27b75912e2016d393e8/pkgs/test/stdenv/patch-shebangs.nix#L6 which mentions what you talked about.

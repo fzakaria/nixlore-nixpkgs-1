@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron_30-bin: mark as insecure because it's EOL, electron-source.electron_30: remove as it's EOL
-Date: Wed, 23 Oct 2024 06:19:36 +0000
-Message-ID: <350549.c2431010531@nixpkgs.nixlore.dev>
-In-Reply-To: <350549@nixpkgs.nixlore.dev>
-References: <350549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmodbus: 3.1.10 -> 3.1.11
+Date: Wed, 23 Oct 2024 06:27:28 +0000
+Message-ID: <350544.r2387394369@nixpkgs.nixlore.dev>
+In-Reply-To: <350544@nixpkgs.nixlore.dev>
+References: <350544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350549#issuecomment-2431010531
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350544#pullrequestreview-2387394369
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bilibili can't work properly on newer electron. We should use electron from upstream or use electron_30-bin.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

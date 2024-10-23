@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitwarden-cli: 2024.9.0 -> 2024.11.0
-Date: Wed, 23 Oct 2024 01:59:47 +0000
-Message-ID: <350601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitwarden-cli: 2024.9.0 -> 2024.11.0
+Date: Wed, 23 Oct 2024 01:59:48 +0000
+Message-ID: <350601.patch.82bb9f42b9d9@nixpkgs.nixlore.dev>
+In-Reply-To: <350601@nixpkgs.nixlore.dev>
+References: <350601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350601/commits/82bb9f42b9d9fbfc07a10b64b6b8a273dc43105d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,71 @@ Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/bitwarden/clients/compare/cli-v2024.9.0...cli-v2024.11.0
 
-Changelog: https://github.com/bitwarden/clients/releases/tag/cli-v2024.11.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/bitwarden/clients/releases/tag/cli-v2024.10.0
+           https://github.com/bitwarden/clients/releases/tag/cli-v2024.11.0
 ---
+ pkgs/by-name/bi/bitwarden-cli/package.nix | 22 ++++++----------------
+ 1 file changed, 6 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350601
-base-commit: 21e00d7f2f6f1f9c184ab3b0adef594c7e349645
+diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
+index 2fe5a8e36878..9eaff37058e8 100644
+--- a/pkgs/by-name/bi/bitwarden-cli/package.nix
++++ b/pkgs/by-name/bi/bitwarden-cli/package.nix
+@@ -3,22 +3,22 @@
+ , buildNpmPackage
+ , nodejs_20
+ , fetchFromGitHub
+-, python3
+ , cctools
+ , nix-update-script
+ , nixosTests
++, perl
+ , xcbuild
+ }:
+ 
+ buildNpmPackage rec {
+   pname = "bitwarden-cli";
+-  version = "2024.9.0";
++  version = "2024.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bitwarden";
+     repo = "clients";
+     rev = "cli-v${version}";
+-    hash = "sha256-o5nRG2j73qheDOyeFfSga64D8HbTn1EUrCiN0W+Xn0w=";
++    hash = "sha256-4QTQgW8k3EMf07Xqs2B+VXQOUPzoOgaNvoC02x4zvu8=";
+   };
+ 
+   postPatch = ''
+@@ -28,12 +28,11 @@ buildNpmPackage rec {
+ 
+   nodejs = nodejs_20;
+ 
+-  npmDepsHash = "sha256-L7/frKCNlq0xr6T+aSqyEQ44yrIXwcpdU/djrhCJNNk=";
++  npmDepsHash = "sha256-YzhCyNMvfXGmgOpl3qWj1Pqd1hY8CJ9QLwQds5ZMnqg=";
+ 
+-  nativeBuildInputs = [
+-    (python3.withPackages (ps: with ps; [ setuptools ]))
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     cctools
++    perl
+     xcbuild.xcrun
+   ];
+ 
+@@ -44,15 +43,6 @@ buildNpmPackage rec {
+     npm_config_build_from_source = "true";
+   };
+ 
+-  # node-argon2 builds with LTO, but that causes missing symbols. So disable it
+-  # and rebuild. See https://github.com/ranisalt/node-argon2/pull/415
+-  preConfigure = ''
+-    pushd node_modules/argon2
+-    substituteInPlace binding.gyp --replace-fail '"-flto", ' ""
+-    "$npm_config_node_gyp" rebuild
+-    popd
+-  '';
+-
+   npmBuildScript = "build:oss:prod";
+ 
+   npmWorkspace = "apps/cli";

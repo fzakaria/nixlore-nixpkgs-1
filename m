@@ -1,57 +1,54 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nssTools: install man pages
-Date: Wed, 23 Oct 2024 12:11:34 +0000
-Message-ID: <350701.patch.dd09ec94c144@nixpkgs.nixlore.dev>
-In-Reply-To: <350701@nixpkgs.nixlore.dev>
-References: <350701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] linuxKernel.kernels.linux_zen: 6.11.2-zen1 -> v6.11.5-zen1; linuxKernel.kernels.linux_lqx: 6.11.2-lqx1 -> v6.11.5-lqx1
+Date: Wed, 23 Oct 2024 12:13:13 +0000
+Message-ID: <350702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350701/commits/dd09ec94c14451d50f56b1a23f3271036a97f903
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350702
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nss/generic.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+https://github.com/zen-kernel/zen-kernel/releases/tag/v6.11.5-zen1
+https://github.com/zen-kernel/zen-kernel/releases/tag/v6.11.5-lqx1
 
-diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
-index 9e54ddda866f..eda3955217fe 100644
---- a/pkgs/development/libraries/nss/generic.nix
-+++ b/pkgs/development/libraries/nss/generic.nix
-@@ -4,6 +4,7 @@
- , fetchFromGitHub
- , nspr
- , perl
-+, installShellFiles
- , zlib
- , sqlite
- , ninja
-@@ -35,7 +36,7 @@ stdenv.mkDerivation rec {
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
--  nativeBuildInputs = [ perl ninja (buildPackages.python3.withPackages (ps: with ps; [ gyp ])) ]
-+  nativeBuildInputs = [ perl ninja (buildPackages.python3.withPackages (ps: with ps; [ gyp ])) installShellFiles ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools fixDarwinDylibNames ];
- 
-   buildInputs = [ zlib sqlite ];
-@@ -61,7 +62,7 @@ stdenv.mkDerivation rec {
-     substituteInPlace coreconf/config.gypi --replace "'DYLIB_INSTALL_NAME_BASE': '@executable_path'" "'DYLIB_INSTALL_NAME_BASE': '$out/lib'"
-   '';
- 
--  outputs = [ "out" "dev" "tools" ];
-+  outputs = [ "out" "dev" "tools" "man" ];
- 
-   buildPhase =
-     let
-@@ -140,6 +141,8 @@ stdenv.mkDerivation rec {
-         -e "s,@MOD_PATCH_VERSION@,$NSS_PATCH_VERSION," \
-         pkg/pkg-config/nss-config.in > $out/bin/nss-config
-     chmod 0755 $out/bin/nss-config
-+
-+    installManPage doc/nroff/*
-   '';
- 
-   postInstall = lib.optionalString useP11kit ''
+I removed the options related to `Z3FOLD` that were stopping the build with
+```
+linux-config> error: option not set correctly: Z3FOLD (wanted 'y', got 'm')
+```
+but the derivations ideally need another reconciliation with Arch/Liquorix upstream configurations. I'm playing around with a Python script to assist with with this.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350702
+base-commit: 0888f66cd32ea2ff219755af1cd10698acc1eac8

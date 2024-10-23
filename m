@@ -1,15 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytt: refactor
-Date: Wed, 23 Oct 2024 17:19:55 +0000
-Message-ID: <350668.c2432926016@nixpkgs.nixlore.dev>
-In-Reply-To: <350668@nixpkgs.nixlore.dev>
-References: <350668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: Add pandapipbot
+Date: Wed, 23 Oct 2024 17:34:50 +0000
+Message-ID: <350640.c2432963305@nixpkgs.nixlore.dev>
+In-Reply-To: <350640@nixpkgs.nixlore.dev>
+References: <350640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350668#issuecomment-2432926016
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350640#issuecomment-2432963305
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2058

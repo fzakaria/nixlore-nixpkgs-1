@@ -1,27 +1,17 @@
-From: "kaleocheng" <kaleocheng@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/services.tun2socks: init module
-Date: Wed, 23 Oct 2024 07:15:03 +0000
-Message-ID: <348055.rc1812030448@nixpkgs.nixlore.dev>
-In-Reply-To: <348055.rc1808970799@nixpkgs.nixlore.dev>
-References: <348055@nixpkgs.nixlore.dev> <348055.rc1808970799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.world-bank-data: init at 0.1.4
+Date: Wed, 23 Oct 2024 08:10:06 +0000
+Message-ID: <347774.r2387672862@nixpkgs.nixlore.dev>
+In-Reply-To: <347774@nixpkgs.nixlore.dev>
+References: <347774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348055#discussion_r1812030448
-X-GitHub-Login: kaleocheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347774#pullrequestreview-2387672862
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tun2socks.nix b/nixos/modules/services/networking/tun2socks.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +  pkgs,
-> +  ...
-> +}:
-> +let
-> +  cfg = config.services.tun2socks;
-> +  settingsFormat = pkgs.formats.yaml { };
-> +in
-> +with lib;
+Approved.
 
-will remove it. just curious any place  to know the latest patterns like that.
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

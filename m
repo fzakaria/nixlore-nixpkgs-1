@@ -1,45 +1,99 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libdigidoc: 3.17.1 -> 4.0.0, qdigidoc: 4.5.1 -> 4.6.0
-Date: Wed, 23 Oct 2024 10:36:57 +0000
-Message-ID: <350685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libdigidoc: 3.17.1 -> 4.0.0
+Date: Wed, 23 Oct 2024 10:36:58 +0000
+Message-ID: <350685.patch.8defa559dc82@nixpkgs.nixlore.dev>
+In-Reply-To: <350685@nixpkgs.nixlore.dev>
+References: <350685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350685/commits/8defa559dc8224474ffac2717d9aaae31083d784
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+See https://github.com/open-eid/libdigidocpp/releases/tag/v4.0.0 for
+release notes.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+They dropped dependencies on xalan-c and xml-security-c and instead
+depend on libxml2 and xmlsec now.
 
+The change in the TSA_URL is now included as well, so we can stop
+patching it manually.
+
+It also doesn't complain about an invalid signature in the TSL list
+anymore.
 ---
+ .../libraries/libdigidocpp/default.nix        | 48 +++++++++++++------
+ 1 file changed, 34 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350685
-base-commit: d084336c705fb55a6c0daa247adb2d99d091810c
+diff --git a/pkgs/development/libraries/libdigidocpp/default.nix b/pkgs/development/libraries/libdigidocpp/default.nix
+index 85dbf3a72b9d..81a129587dd7 100644
+--- a/pkgs/development/libraries/libdigidocpp/default.nix
++++ b/pkgs/development/libraries/libdigidocpp/default.nix
+@@ -1,31 +1,51 @@
+-{ lib, stdenv, fetchurl, cmake, minizip, pcsclite, opensc, openssl
+-, xercesc, xml-security-c, pkg-config, xsd, zlib, xalanc, xxd }:
++{ lib
++, stdenv
++, fetchurl
++, cmake
++, libtool
++, libxml2
++, minizip
++, pcsclite
++, opensc
++, openssl
++, xercesc
++, pkg-config
++, xsd
++, zlib
++, xmlsec
++, xxd
++}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.17.1";
++  version = "4.0.0";
+   pname = "libdigidocpp";
+ 
+   src = fetchurl {
+-     url = "https://github.com/open-eid/libdigidocpp/releases/download/v${version}/libdigidocpp-${version}.tar.gz";
+-     hash = "sha256-3qDsIAOiWMZDj2zLE+Os7BoeCPeC4JQ6p8jSBd7PdV0=";
++    url = "https://github.com/open-eid/libdigidocpp/releases/download/v${version}/libdigidocpp-${version}.tar.gz";
++    hash = "sha256-0G7cjJEgLJ24SwHRznKJ18cRY0m50lr6HXstfbYq9f8=";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config xxd ];
+ 
+   buildInputs = [
+-    minizip pcsclite opensc openssl xercesc
+-    xml-security-c xsd zlib xalanc
++    libxml2
++    minizip
++    pcsclite
++    opensc
++    openssl
++    xercesc
++    xsd
++    zlib
++    xmlsec
+   ];
+ 
+   outputs = [ "out" "lib" "dev" "bin" ];
+ 
+-  # Cherry-pick of
+-  # https://github.com/open-eid/libdigidocpp/commit/2b5db855ba3ceb9bae1f11589ea1aea22bb7595a
+-  # Fixes https://github.com/NixOS/nixpkgs/issues/334397
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail 'TSA_URL "http://dd-at.ria.ee/tsa"' 'TSA_URL "https://eid-dd.ria.ee/ts"'
+-  '';
++  # This wants to link to ${CMAKE_DL_LIBS} (ltdl), and there doesn't seem to be
++  # a way to tell CMake where this should be pulled from.
++  # A cleaner fix would probably be to patch cmake to use
++  # `-L${libtool.lib}/lib -ltdl` for `CMAKE_DL_LIBS`, but that's a world rebuild.
++  env.NIX_LDFLAGS = "-L${libtool.lib}/lib";
+ 
+   # libdigidocpp.so's `PKCS11Signer::PKCS11Signer()` dlopen()s "opensc-pkcs11.so"
+   # itself, so add OpenSC to its DT_RUNPATH after the fixupPhase shrinked it.

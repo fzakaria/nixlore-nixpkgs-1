@@ -1,15 +1,17 @@
-From: "mykiwi" <mykiwi@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php83Packages.castor: 0.17.1 -> 0.18.2
-Date: Wed, 23 Oct 2024 18:09:21 +0000
-Message-ID: <350740.c2433043857@nixpkgs.nixlore.dev>
-In-Reply-To: <350740@nixpkgs.nixlore.dev>
-References: <350740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netlify-cli: Fix eval for utillinux alias/removal
+Date: Wed, 23 Oct 2024 18:10:11 +0000
+Message-ID: <350735.c2433045499@nixpkgs.nixlore.dev>
+In-Reply-To: <350735@nixpkgs.nixlore.dev>
+References: <350735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350740#issuecomment-2433043857
-X-GitHub-Login: mykiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350735#issuecomment-2433045499
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CI is ❌ but I don't understand why... Any idea of what should I do?
+It did!
+I guess we'd do this treewide if we choose to go this route.
+Also no update in nixos-unstable for 4 days then :/

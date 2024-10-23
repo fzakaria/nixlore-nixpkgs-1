@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.bayesian-optimization: 1.5.1 -> 2.0.0
-Date: Wed, 23 Oct 2024 11:52:34 +0000
-Message-ID: <350515.merged.1729684354@nixpkgs.nixlore.dev>
-In-Reply-To: <350515@nixpkgs.nixlore.dev>
-References: <350515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wired: init at 0.10.6
+Date: Wed, 23 Oct 2024 11:54:42 +0000
+Message-ID: <350270.c2431882671@nixpkgs.nixlore.dev>
+In-Reply-To: <350270@nixpkgs.nixlore.dev>
+References: <350270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350515
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350270#issuecomment-2431882671
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 962f7b27ee7c7ae4648bd7c4e6e8429eddc56100.
+```shell
+# reset to master as of the time of your PR, keeping local changes
+git reset --mixed f8a409c8c9b1a6743074522121e3868701465ab7
+# undo unrelated changes
+git checkout pkgs/development/python-modules/pbs-installer/default.nix
+# rename directory to be same as `pname`
+mv -i pkgs/by-name/wi/wired{-notify,}
+``` 
+then the usual `git add`, `git commit` and `git push --force-with-lease` again ;)

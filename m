@@ -1,56 +1,33 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] uiua: 0.13.0-dev.1 -> 0.13.0
-Date: Wed, 23 Oct 2024 20:29:16 +0000
-Message-ID: <350786.patch.c5821e5da6c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.uiua-lang.uiua-vscode: 0.0.54 -> 0.0.56
+Date: Wed, 23 Oct 2024 20:29:17 +0000
+Message-ID: <350786.patch.1e90a8d0176a@nixpkgs.nixlore.dev>
 In-Reply-To: <350786@nixpkgs.nixlore.dev>
 References: <350786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350786/commits/c5821e5da6c633bc525b9dcb82473955ffd4219e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350786/commits/1e90a8d0176acb47790e85bb49a79732d94a67f5
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ui/uiua/package.nix    | 6 +++---
- pkgs/by-name/ui/uiua386/package.nix | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
-index 19dbe22d987f..9c3de766bcff 100644
---- a/pkgs/by-name/ui/uiua/package.nix
-+++ b/pkgs/by-name/ui/uiua/package.nix
-@@ -20,16 +20,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "uiua";
--  version = "0.13.0-dev.1";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "uiua-lang";
-     repo = "uiua";
-     rev = version;
--    hash = "sha256-dwiwv24bhn8/WVxrq8uReEPhU/5zn3oaH/AMjNJiA4M=";
-+    hash = "sha256-5IqJ/lvozXzc7LRUzxpG04M3Nir+3h+GoL7dqTgC9J8=";
-   };
- 
--  cargoHash = "sha256-4XHKcmOeaeSGfl7uvQQdhm29DBWEdZLX021d9+Ebrww=";
-+  cargoHash = "sha256-0hbE2ZH7daw/VQLe51CxOIborABDF0x00kTyx9NCs9g=";
- 
-   nativeBuildInputs =
-     lib.optionals (webcamSupport || stdenv.hostPlatform.isDarwin) [ rustPlatform.bindgenHook ]
-diff --git a/pkgs/by-name/ui/uiua386/package.nix b/pkgs/by-name/ui/uiua386/package.nix
-index 6b37680ba232..198d0a8cea9f 100644
---- a/pkgs/by-name/ui/uiua386/package.nix
-+++ b/pkgs/by-name/ui/uiua386/package.nix
-@@ -8,7 +8,7 @@ stdenvNoCC.mkDerivation {
-   installPhase = ''
-     runHook preInstall
- 
--    install -Dm444 -t $out/share/fonts/truetype ./site/Uiua386.ttf
-+    install -Dm444 -t $out/share/fonts/truetype ./src/algorithm/Uiua386.ttf
- 
-     runHook postInstall
-   '';
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 6faa812d4423..252e708c4592 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -4904,8 +4904,8 @@ let
+         mktplcRef = {
+           name = "uiua-vscode";
+           publisher = "uiua-lang";
+-          version = "0.0.54";
+-          hash = "sha256-oY8z3q4LOLhiTttm9Rtcy/CnhaSHkjyCBjwqYnuNBQA=";
++          version = "0.0.56";
++          hash = "sha256-4uze2hmTV8sNDSdlvwLf1Z/4dGn4pda0mT0FCg/xWqM=";
+         };
+         meta = {
+           description = "VSCode language extension for Uiua";

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mrgiles" <mrgiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] webdav: 5.3.0 -> 5.4.2
-Date: Wed, 23 Oct 2024 13:54:15 +0000
-Message-ID: <348380.merged.1729691655@nixpkgs.nixlore.dev>
-In-Reply-To: <348380@nixpkgs.nixlore.dev>
-References: <348380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k8sgpt: 0.3.30 -> 0.3.41; move to by-name
+Date: Wed, 23 Oct 2024 19:50:31 +0000
+Message-ID: <348479.c2433304942@nixpkgs.nixlore.dev>
+In-Reply-To: <348479@nixpkgs.nixlore.dev>
+References: <348479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348380
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348479#issuecomment-2433304942
+X-GitHub-Login: mrgiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1066cba80198f542eebb68548bb71e5967dfbe9c.
+I've renamed the commits as requested. Thanks for reviewing @gepbird

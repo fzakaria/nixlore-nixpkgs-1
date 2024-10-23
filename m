@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openthread-border-router: init at unstable-2024-10-18
-Date: Wed, 23 Oct 2024 16:25:42 +0000
-Message-ID: <332296.r2389351533@nixpkgs.nixlore.dev>
-In-Reply-To: <332296@nixpkgs.nixlore.dev>
-References: <332296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-go-grpc: mark as unmaintained
+Date: Wed, 23 Oct 2024 19:40:20 +0000
+Message-ID: <332177.r2390015673@nixpkgs.nixlore.dev>
+In-Reply-To: <332177@nixpkgs.nixlore.dev>
+References: <332177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#pullrequestreview-2389351533
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332177#pullrequestreview-2390015673
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

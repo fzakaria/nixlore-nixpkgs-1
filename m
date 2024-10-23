@@ -1,47 +1,62 @@
-From: "aymanbagabas" <aymanbagabas@users.noreply.github.com>
+From: "Ayman Bagabas" <ayman.bagabas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/calibre-web: customize data directory
-Date: Wed, 23 Oct 2024 03:04:08 +0000
-Message-ID: <350617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calibre-web: customize data directory
+Date: Wed, 23 Oct 2024 03:04:09 +0000
+Message-ID: <350617.patch.df08ea72fc08@nixpkgs.nixlore.dev>
+In-Reply-To: <350617@nixpkgs.nixlore.dev>
+References: <350617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350617/commits/df08ea72fc0859d13a3ffc626623aa4c87ca8464
 X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds the ability to customize the data directory where Calibre-Web stores its data. It uses systemd tmpfiles to create the directory with the correct permissions.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit adds the ability to customize the data directory where
+Calibre-Web stores its data. It uses systemd tmpfiles to create the
+directory with the correct permissions.
 ---
+ nixos/modules/services/web-apps/calibre-web.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350617
-base-commit: fc5fcd5ff4a64367ba9043d8a74bb771325cd4bb
+diff --git a/nixos/modules/services/web-apps/calibre-web.nix b/nixos/modules/services/web-apps/calibre-web.nix
+index 0ca9ed2fbcf3..c0fdbaa23435 100644
+--- a/nixos/modules/services/web-apps/calibre-web.nix
++++ b/nixos/modules/services/web-apps/calibre-web.nix
+@@ -32,9 +32,9 @@ in
+ 
+       dataDir = mkOption {
+         type = types.str;
+-        default = "calibre-web";
++        default = "/var/lib/calibre-web";
+         description = ''
+-          The directory below {file}`/var/lib` where Calibre-Web stores its data.
++          The directory where Calibre-Web stores its data.
+         '';
+       };
+ 
+@@ -107,9 +107,14 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
++    systemd.tmpfiles.settings."10-calibre-web".${cfg.dataDir}.d = {
++      inherit (cfg) user group;
++      mode = "0700";
++    };
++
+     systemd.services.calibre-web = let
+-      appDb = "/var/lib/${cfg.dataDir}/app.db";
+-      gdriveDb = "/var/lib/${cfg.dataDir}/gdrive.db";
++      appDb = "${cfg.dataDir}/app.db";
++      gdriveDb = "${cfg.dataDir}/gdrive.db";
+       calibreWebCmd = "${cfg.package}/bin/calibre-web -p ${appDb} -g ${gdriveDb}";
+ 
+       settings = concatStringsSep ", " (
+@@ -134,7 +139,6 @@ in
+           User = cfg.user;
+           Group = cfg.group;
+ 
+-          StateDirectory = cfg.dataDir;
+           ExecStartPre = pkgs.writeShellScript "calibre-web-pre-start" (
+             ''
+               __RUN_MIGRATIONS_AND_EXIT=1 ${calibreWebCmd}

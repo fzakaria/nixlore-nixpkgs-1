@@ -1,47 +1,88 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-mfa3: init at 0.13.0
-Date: Wed, 23 Oct 2024 11:35:32 +0000
-Message-ID: <350697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-mfa3: init at 0.13.0
+Date: Wed, 23 Oct 2024 11:35:33 +0000
+Message-ID: <350697.patch.0995809cca85@nixpkgs.nixlore.dev>
+In-Reply-To: <350697@nixpkgs.nixlore.dev>
+References: <350697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350697/commits/0995809cca85577b05328a65c84c59c4a266830f
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adding [django-mfa3](https://github.com/xi/django-mfa3) python module, „Multi factor authentication for Django“
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/django-mfa3/default.nix    | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-mfa3/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350697
-base-commit: 1f7fb330a9869cfb68d1cac6680de415b6532607
+diff --git a/pkgs/development/python-modules/django-mfa3/default.nix b/pkgs/development/python-modules/django-mfa3/default.nix
+new file mode 100644
+index 000000000000..c0ed1e4f287b
+--- /dev/null
++++ b/pkgs/development/python-modules/django-mfa3/default.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  django,
++  setuptools,
++  pyotp,
++  fido2,
++  qrcode,
++  python,
++}:
++
++buildPythonPackage rec {
++  pname = "django-mfa3";
++  version = "0.13.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "xi";
++    repo = "django-mfa3";
++    rev = "refs/tags/${version}";
++    hash = "sha256-O8po7VevqyHlP2isnNnLbpgfs1p4sFezxIZKMTgnwuY=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    django
++    pyotp
++    fido2
++    qrcode
++  ];
++
++  # qrcode 8.0 not supported yet
++  # See https://github.com/xi/django-mfa3/pull/14
++  pythonRelaxDeps = [ "qrcode" ];
++
++  checkPhase = ''
++    ${python.interpreter} -m django test --settings tests.settings
++  '';
++
++  meta = {
++    description = "Multi factor authentication for Django";
++    homepage = "https://github.com/xi/django-mfa3";
++    changelog = "https://github.com/xi/django-mfa3/blob/${src.rev}/CHANGES.md";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.onny ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 051fead9ec4d..d86f8de75cb9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3444,6 +3444,8 @@ self: super: with self; {
+ 
+   django-markdownx = callPackage ../development/python-modules/django-markdownx { };
+ 
++  django-mfa3 = callPackage ../development/python-modules/django-mfa3 { };
++
+   django-model-utils = callPackage ../development/python-modules/django-model-utils { };
+ 
+   django-modelcluster = callPackage ../development/python-modules/django-modelcluster { };

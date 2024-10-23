@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mysql-shell: 8.4.1 -> 8.4.3, mysql-shell-innovation: 9.0.1 -> 9.1.0
-Date: Wed, 23 Oct 2024 01:59:22 +0000
-Message-ID: <349181.c2430653012@nixpkgs.nixlore.dev>
-In-Reply-To: <349181@nixpkgs.nixlore.dev>
-References: <349181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam (and friends): migrate to by-name, small cleanups all over
+Date: Wed, 23 Oct 2024 03:03:23 +0000
+Message-ID: <349109.c2430739831@nixpkgs.nixlore.dev>
+In-Reply-To: <349109@nixpkgs.nixlore.dev>
+References: <349109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349181#issuecomment-2430653012
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349109#issuecomment-2430739831
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4730
+There shouldn't be any users of it left.

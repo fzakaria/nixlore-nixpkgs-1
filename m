@@ -1,34 +1,39 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.langchain-aws: relax boto dependency
-Date: Wed, 23 Oct 2024 19:05:24 +0000
-Message-ID: <350758.patch.171dec98d81f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.langchain-community: 0.3.1->0.3.3
+Date: Wed, 23 Oct 2024 19:05:25 +0000
+Message-ID: <350758.patch.86edf928e5c9@nixpkgs.nixlore.dev>
 In-Reply-To: <350758@nixpkgs.nixlore.dev>
 References: <350758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350758/commits/171dec98d81f55f2a6793e10c9b74c7a511d1438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350758/commits/86edf928e5c92bd88cdba678235d8ef0379d0596
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain-aws/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../python-modules/langchain-community/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
-index 767f2262c287..7e65e82eefeb 100644
---- a/pkgs/development/python-modules/langchain-aws/default.nix
-+++ b/pkgs/development/python-modules/langchain-aws/default.nix
-@@ -45,6 +45,11 @@ buildPythonPackage rec {
-     numpy
-   ];
+diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
+index 6d29c6e12ffd..c27c61afe939 100644
+--- a/pkgs/development/python-modules/langchain-community/default.nix
++++ b/pkgs/development/python-modules/langchain-community/default.nix
+@@ -38,14 +38,14 @@
  
-+  pythonRelaxDeps = [
-+    # Boto @ 1.35 has outstripped the version requirement
-+    "boto3"
-+  ];
-+
-   nativeCheckInputs = [
-     langchain-standard-tests
-     pytest-asyncio
+ buildPythonPackage rec {
+   pname = "langchain-community";
+-  version = "0.3.1";
++  version = "0.3.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langchain";
+     rev = "refs/tags/langchain-community==${version}";
+-    hash = "sha256-h7+89w8PkSpFxGGQKFC6FuB6Q2B27EYgLk0aiPqwp4s=";
++    hash = "sha256-xWr4v+4gL8LAegqerQc1SdAynPk5X8qLlPF211+OBvY=";
+   };
+ 
+   sourceRoot = "${src.name}/libs/community";

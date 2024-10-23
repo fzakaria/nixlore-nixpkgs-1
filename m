@@ -1,27 +1,27 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
-Date: Wed, 23 Oct 2024 22:50:17 +0000
-Message-ID: <350751.rc1813878586@nixpkgs.nixlore.dev>
-In-Reply-To: <350751.rc1813860174@nixpkgs.nixlore.dev>
-References: <350751@nixpkgs.nixlore.dev> <350751.rc1813860174@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 22:50:33 +0000
+Message-ID: <350751.rc1813879392@nixpkgs.nixlore.dev>
+In-Reply-To: <350751.rc1813789962@nixpkgs.nixlore.dev>
+References: <350751@nixpkgs.nixlore.dev> <350751.rc1813789962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#discussion_r1813878586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#discussion_r1813879392
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
-> @@ -32,79 +33,84 @@
+> diff --git a/pkgs/by-name/ba/bash-language-server/package.nix b/pkgs/by-name/ba/bash-language-server/package.nix
+> @@ -19,9 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
->            };
-> -      installFlags = lib.optionalString (pnpmWorkspace != "") "--filter=${pnpmWorkspace}";
-> +
-> +      filterFlags = lib.map (package: "--filter=${package}") pnpmWorkspaces;
->      in
-> -    stdenvNoCC.mkDerivation (
-> -      finalAttrs:
-> +    lib.throwIf (args.pnpmWorkspace != null)
+> +  pnpmWorkspaces = [ "bash-language-server" ];
+>    pnpmDeps = pnpm_8.fetchDeps {
+> -    inherit (finalAttrs) pname version src pnpmWorkspace;
+> +    inherit (finalAttrs)
+> +      pname
+> +      version
+> +      src
+> +      pnpmWorkspace
 
-Fixed
+Fixed both of these instances.

@@ -1,32 +1,17 @@
-From: "Kommynct" <Kommynct@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: charachorder nexus
-Date: Wed, 23 Oct 2024 21:36:40 +0000
-Message-ID: <350796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripgrep-all: avoid producing debug symbols
+Date: Wed, 23 Oct 2024 21:38:42 +0000
+Message-ID: <350768.r2390704091@nixpkgs.nixlore.dev>
+In-Reply-To: <350768@nixpkgs.nixlore.dev>
+References: <350768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350796
-X-GitHub-Login: Kommynct
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350768#pullrequestreview-2390704091
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-CharaChorder's logging and analysis desktop app
-
-**Metadata**
-
-* homepage URL: https://github.com/CharaChorder/nexus
-* source URL: https://github.com/CharaChorder/nexus
-* license: agpl-3.0
-* platforms: linux ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/350796
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

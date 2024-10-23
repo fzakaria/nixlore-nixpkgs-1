@@ -1,15 +1,17 @@
-From: "mrgiles" <mrgiles@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k8sgpt: 0.3.30 -> 0.3.41; move to by-name
-Date: Wed, 23 Oct 2024 19:50:31 +0000
-Message-ID: <348479.c2433304942@nixpkgs.nixlore.dev>
-In-Reply-To: <348479@nixpkgs.nixlore.dev>
-References: <348479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: do not limit credentials functionality to DNS/S3 config
+Date: Wed, 23 Oct 2024 22:17:41 +0000
+Message-ID: <348344.c2433570951@nixpkgs.nixlore.dev>
+In-Reply-To: <348344@nixpkgs.nixlore.dev>
+References: <348344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348479#issuecomment-2433304942
-X-GitHub-Login: mrgiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348344#issuecomment-2433570951
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've renamed the commits as requested. Thanks for reviewing @gepbird
+One of these times it'll work :wink: 
+
+@ofborg test acme

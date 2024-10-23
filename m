@@ -1,38 +1,33 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "TheJolman" <TheJolman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nspr: 4.35 -> 4.36
-Date: Tue, 22 Oct 2024 23:44:16 +0000
-Message-ID: <350576.patch.34176efd70ce@nixpkgs.nixlore.dev>
-In-Reply-To: <350576@nixpkgs.nixlore.dev>
-References: <350576@nixpkgs.nixlore.dev>
+Subject: Package request: Lets-Plot Python
+Date: Wed, 23 Oct 2024 00:01:06 +0000
+Message-ID: <350577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350576/commits/34176efd70ce1e820870fabe37703ccb3d187942
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350577
+X-GitHub-Login: TheJolman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/FhX0-10xYrI
-(cherry picked from commit f922c45fded80b7371a637203afd7bdd7dad5cbe)
----
- pkgs/development/libraries/nspr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Python port of R's ggplot2 library**
 
-diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
-index 59a3b4975793..db65d8eef82e 100644
---- a/pkgs/development/libraries/nspr/default.nix
-+++ b/pkgs/development/libraries/nspr/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nspr";
--  version = "4.35";
-+  version = "4.36";
- 
-   src = fetchurl {
-     url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
--    hash = "sha256-fqMpfqWWm10lpd2NR/JEPNqI6e50YwH24eFCb4pqvI8=";
-+    hash = "sha256-Vd7DF/FAHNLl26hE00C5MKt1R/gYF5pAArzmLm8caJU=";
-   };
- 
-   patches = [
+Lets-Plot is a "A faithful port of R’s ggplot2 to Python" and "multiplatform plotting library built on the principles of the Grammar of Graphics".
+It's a user-friendly declarative plotting library with nice defaults.
+
+**Metadata**
+
+* homepage URL: https://lets-plot.org/
+* source URL: https://github.com/JetBrains/lets-plot
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350577

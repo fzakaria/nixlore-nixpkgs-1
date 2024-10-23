@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autogluon: init at version 1.1.1
-Date: Wed, 23 Oct 2024 05:58:16 +0000
-Message-ID: <340365.rc1811926648@nixpkgs.nixlore.dev>
-In-Reply-To: <340365.rc1807398249@nixpkgs.nixlore.dev>
-References: <340365@nixpkgs.nixlore.dev> <340365.rc1807398249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add plainRedirectExtraConfig
+Date: Wed, 23 Oct 2024 07:38:16 +0000
+Message-ID: <340170.c2431160647@nixpkgs.nixlore.dev>
+In-Reply-To: <340170@nixpkgs.nixlore.dev>
+References: <340170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340365#discussion_r1811926648
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340170#issuecomment-2431160647
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autogluon/package.nix b/pkgs/by-name/au/autogluon/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +    done
-> +  '';
-> +
-> +  postFixup = ''
-> +    for f in $out/bin/*; do
-> +      wrapProgram $f --prefix PYTHONPATH : $PYTHONPATH
-> +    done
-> +  '';
-
-In that case, why loop over the contents of `$out/bin`?
+Is the `error_page` parameter in the main block after redirect not working?

@@ -1,50 +1,40 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] python311Packages.python-zunclient: 5.0.0 -> 5.1.0
-Date: Wed, 23 Oct 2024 19:36:55 +0000
-Message-ID: <350764.patch.fb3df2356c18@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] python311Packages.tempest: 40.0.0 -> 41.0.0
+Date: Wed, 23 Oct 2024 19:36:56 +0000
+Message-ID: <350764.patch.bcdc2a22c6f9@nixpkgs.nixlore.dev>
 In-Reply-To: <350764@nixpkgs.nixlore.dev>
 References: <350764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350764/commits/fb3df2356c18055c9515d68356c6be6626522dfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350764/commits/bcdc2a22c6f98cf016fdf9990844f088c5a95ae3
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openstack/python-zunclient/compare/5.0.0...5.1.0
+https://github.com/openstack/tempest/compare/40.0.0...41.0.0
 ---
- .../development/python-modules/python-zunclient/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tempest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-zunclient/default.nix b/pkgs/development/python-modules/python-zunclient/default.nix
-index f538cdbac638..a9f62457090d 100644
---- a/pkgs/development/python-modules/python-zunclient/default.nix
-+++ b/pkgs/development/python-modules/python-zunclient/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/tempest/default.nix b/pkgs/development/python-modules/tempest/default.nix
+index 63ed58fca0b9..976b9e0a2035 100644
+--- a/pkgs/development/python-modules/tempest/default.nix
++++ b/pkgs/development/python-modules/tempest/default.nix
+@@ -34,14 +34,14 @@
  
  buildPythonPackage rec {
-   pname = "python-zunclient";
--  version = "5.0.0";
-+  version = "5.1.0";
+   pname = "tempest";
+-  version = "40.0.0";
++  version = "41.0.0";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "openstack";
-     repo = "python-zunclient";
-     rev = "refs/tags/${version}";
--    hash = "sha256-EVfrxSc/eHYZR0FGFnNAxFCiXangt8uRkAC2zpwWqcA=";
-+    hash = "sha256-2gC2aMaMI//QKIpbDNT9cii17680g4X1c0rgrgPbAsg=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-s2EvD1TDoRoKrvpRc6h3P7xRyT941nW1hveucXDLB4w=";
++    hash = "sha256-e0cxWm0ZNQl2bJnVzcMiiN+Wadd65nJZoLJnBRr2Qqw=";
    };
  
-   env.PBR_VERSION = version;
-@@ -83,7 +83,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "zunclient" ];
- 
-   meta = {
--    homepage = "https://opendev.org/openstack/python-zunclient";
-+    homepage = "https://github.com/openstack/python-zunclient";
-     description = "Client library for OpenStack Zun API";
-     license = lib.licenses.asl20;
-     mainProgram = "zun";
+   pythonRelaxDeps = [ "defusedxml" ];

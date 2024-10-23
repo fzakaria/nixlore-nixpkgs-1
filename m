@@ -1,15 +1,40 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 1.2.5 -> 1.2.6
-Date: Wed, 23 Oct 2024 14:22:10 +0000
-Message-ID: <350724.merged.1729693330@nixpkgs.nixlore.dev>
-In-Reply-To: <350724@nixpkgs.nixlore.dev>
-References: <350724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20241019 -> 1.0.2.20241023
+Date: Wed, 23 Oct 2024 14:26:44 +0000
+Message-ID: <350721.c2432403274@nixpkgs.nixlore.dev>
+In-Reply-To: <350721@nixpkgs.nixlore.dev>
+References: <350721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350724
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350721#issuecomment-2432403274
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 60045be98ee5ae494e00777ca760d9bb612ebbd4.
+Result of `nixpkgs-review pr 350721` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+
+  15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

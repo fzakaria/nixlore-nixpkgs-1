@@ -1,27 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-player: init at unstable-2024-03-13
-Date: Wed, 23 Oct 2024 16:32:04 +0000
-Message-ID: <350710.rc1813154384@nixpkgs.nixlore.dev>
-In-Reply-To: <350710.rc1813117903@nixpkgs.nixlore.dev>
-References: <350710@nixpkgs.nixlore.dev> <350710.rc1813117903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] open{jdk{8,11,17,21,23},jfx{17,21,23}}: deduplicate
+Date: Wed, 23 Oct 2024 16:33:50 +0000
+Message-ID: <350736.c2432809213@nixpkgs.nixlore.dev>
+In-Reply-To: <350736@nixpkgs.nixlore.dev>
+References: <350736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350710#discussion_r1813154384
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736#issuecomment-2432809213
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-player/package.nix b/pkgs/by-name/co/cosmic-player/package.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +  runtimeDependencies = [
-> +          xorg.libX11
-> +          xorg.libXcursor
-> +          xorg.libXrandr
-> +          xorg.libXi
-> +          wayland
-> +          libxkbcommon
-> +  ];
+The way it is set up now allows doing e.g. `uv run nixpkgs-openjdk-updater …` to test it and using a standard `buildPythonApplication`. Given the existing `by-name` constraints requiring a full‐blown package, the only real boilerplate is a couple nested directories. I would prefer to stick with what Python tooling does rather than making sacrifices on the development and testing front in the absence of a strongly compelling reason to the contrary.
 
-Did you test if this suggestion worked? It doesn't link these by default and attempts to dlopen them, hence `runtimeDependencies` and `autoPatchelfHook`
+A bigger problem is that `nixpkgs-vet` isn’t happy with my interpolated JSON path. I might have to move things back to one big JSON file and eat the annoying merge conflicts that might result from updates.

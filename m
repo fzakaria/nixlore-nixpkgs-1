@@ -1,17 +1,17 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "samhug" <samhug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnatcoll-python3: upgrade from Python 3.9 to Python 3.12
-Date: Wed, 23 Oct 2024 00:33:46 +0000
-Message-ID: <350003.c2430564018@nixpkgs.nixlore.dev>
-In-Reply-To: <350003@nixpkgs.nixlore.dev>
-References: <350003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pop-launcher: 1.2.1 -> 1.2.4
+Date: Wed, 23 Oct 2024 03:31:47 +0000
+Message-ID: <349835.r2386887676@nixpkgs.nixlore.dev>
+In-Reply-To: <349835@nixpkgs.nixlore.dev>
+References: <349835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350003#issuecomment-2430564018
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349835#pullrequestreview-2386887676
+X-GitHub-Login: samhug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not really sure this is safe to do. Upgrading the python interpreter used should be able to break user code. Since upstream says they support up to 3.10 and recommend that, it seems reasonable to upgrade to that point, but not necessarily beyond.
+Approved.
 
-On the other hand, it looks like upstream just didn't push a release out. I'll let you and @emilazy tell me what you prefer.
+Reviewed-by: samhug <samhug@users.noreply.github.com>

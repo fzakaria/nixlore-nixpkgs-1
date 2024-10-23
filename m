@@ -1,15 +1,17 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_cargo-hakari_0.9.28_=E2=86=92_0.9.33?=
-Date: Wed, 23 Oct 2024 22:55:59 +0000
-Message-ID: <350749.closed.1729724159@nixpkgs.nixlore.dev>
-In-Reply-To: <350749@nixpkgs.nixlore.dev>
-References: <350749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grimblast: patch shebang in `.grimblast-wrapped`
+Date: Wed, 23 Oct 2024 23:03:41 +0000
+Message-ID: <350782.r2390821421@nixpkgs.nixlore.dev>
+In-Reply-To: <350782@nixpkgs.nixlore.dev>
+References: <350782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350749
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350782#pullrequestreview-2390821421
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

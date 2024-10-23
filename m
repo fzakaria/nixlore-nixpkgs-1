@@ -1,16 +1,16 @@
-From: "fccapria" <fccapria@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wired: init at 0.10.6
-Date: Wed, 23 Oct 2024 13:05:51 +0000
-Message-ID: <350270.c2432097335@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 13:19:37 +0000
+Message-ID: <350270.c2432149182@nixpkgs.nixlore.dev>
 In-Reply-To: <350270@nixpkgs.nixlore.dev>
 References: <350270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350270#issuecomment-2432097335
-X-GitHub-Login: fccapria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350270#issuecomment-2432149182
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zi3m5f Thank you, you were super clear and very helpful!
-I just committed the correct `package.nix` :)
+My pleasure.
+Now if you change in the PR and commit title `wired-notify` to `wired` it's perfect ;)

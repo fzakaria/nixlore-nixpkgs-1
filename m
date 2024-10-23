@@ -1,285 +1,91 @@
 From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/pds: init module
-Date: Wed, 23 Oct 2024 05:59:47 +0000
-Message-ID: <350645.patch.6091da47e56b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pds: add NixOS test
+Date: Wed, 23 Oct 2024 05:59:48 +0000
+Message-ID: <350645.patch.6d0241ebb0d9@nixpkgs.nixlore.dev>
 In-Reply-To: <350645@nixpkgs.nixlore.dev>
 References: <350645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350645/commits/6091da47e56b3fabed1e19488524adc356c427e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350645/commits/6d0241ebb0d98e9562554b66be10c893fb269bfb
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2505.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/web-apps/pds.nix       | 233 ++++++++++++++++++
- 3 files changed, 236 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/pds.nix
+ nixos/tests/all-tests.nix       |  1 +
+ nixos/tests/pds.nix             | 29 +++++++++++++++++++++++++++++
+ pkgs/by-name/pd/pds/package.nix |  5 +++++
+ 3 files changed, 35 insertions(+)
+ create mode 100644 nixos/tests/pds.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 18277e877340..cd549fdda64a 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -117,6 +117,8 @@
- 
- - [Fider](https://fider.io/), an open platform to collect and prioritize feedback. Available as [services.fider](#opt-services.fider.enable).
- 
-+- [PDS](https://github.com/bluesky-social/pds), Personal Data Server for [bsky](https://bsky.social/). Available as [services.pds](option.html#opt-services.pds).
-+
- - [mqtt-exporter](https://github.com/kpetremann/mqtt-exporter/), a Prometheus exporter for exposing messages from MQTT. Available as [services.prometheus.exporters.mqtt](#opt-services.prometheus.exporters.mqtt.enable).
- 
- - [nvidia-gpu](https://github.com/utkuozdemir/nvidia_gpu_exporter), a Prometheus exporter that scrapes `nvidia-smi` for GPU metrics. Available as [services.prometheus.exporters.nvidia-gpu](#opt-services.prometheus.exporters.nvidia-gpu.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 63cfe03299e4..1bba51daba3a 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1549,6 +1549,7 @@
-   ./services/web-apps/mobilizon.nix
-   ./services/web-apps/openwebrx.nix
-   ./services/web-apps/outline.nix
-+  ./services/web-apps/pds.nix
-   ./services/web-apps/peering-manager.nix
-   ./services/web-apps/peertube.nix
-   ./services/web-apps/pgpkeyserver-lite.nix
-diff --git a/nixos/modules/services/web-apps/pds.nix b/nixos/modules/services/web-apps/pds.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index dd117cca93b8..5b11b5e55903 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -806,6 +806,7 @@ in {
+   parsedmarc = handleTest ./parsedmarc {};
+   password-option-override-ordering = handleTest ./password-option-override-ordering.nix {};
+   pdns-recursor = handleTest ./pdns-recursor.nix {};
++  pds = handleTest ./pds.nix {};
+   peerflix = handleTest ./peerflix.nix {};
+   peering-manager = handleTest ./web-apps/peering-manager.nix {};
+   peertube = handleTestOn ["x86_64-linux"] ./web-apps/peertube.nix {};
+diff --git a/nixos/tests/pds.nix b/nixos/tests/pds.nix
 new file mode 100644
-index 000000000000..b17cd628c157
+index 000000000000..4c4ab2a64326
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/pds.nix
-@@ -0,0 +1,233 @@
-+{
-+  lib,
-+  pkgs,
-+  config,
-+  ...
-+}:
-+let
-+  cfg = config.services.pds;
++++ b/nixos/tests/pds.nix
+@@ -0,0 +1,29 @@
++import ./make-test-python.nix (
++  { lib, ... }:
++  {
++    name = "PDS";
 +
-+  inherit (lib)
-+    getExe
-+    mkEnableOption
-+    mkIf
-+    mkOption
-+    mkPackageOption
-+    escapeShellArgs
-+    concatMapStringsSep
-+    types
-+    literalExpression
-+    ;
++    nodes.machine = {
++      services.pds = {
++        enable = true;
++        settings = {
++          PDS_PORT = 3000;
++          PDS_HOSTNAME = "example.com";
 +
-+  pdsadminWrapper =
-+    let
-+      cfgSystemd = config.systemd.services.pds.serviceConfig;
-+    in
-+    pkgs.writeShellScriptBin "pdsadmin" ''
-+      DUMMY_PDS_ENV_FILE="$(mktemp)"
-+      trap 'rm -f "$DUMMY_PDS_ENV_FILE"' EXIT
-+      env "PDS_ENV_FILE=$DUMMY_PDS_ENV_FILE"                                                   \
-+          ${escapeShellArgs cfgSystemd.Environment}                                            \
-+          ${concatMapStringsSep " " (envFile: "$(cat ${envFile})") cfgSystemd.EnvironmentFile} \
-+          ${getExe pkgs.pdsadmin} "$@"
-+    '';
-+in
-+# All defaults are from https://github.com/bluesky-social/pds/blob/8b9fc24cec5f30066b0d0b86d2b0ba3d66c2b532/installer.sh
-+{
-+  options.services.pds = {
-+    enable = mkEnableOption "pds";
-+
-+    package = mkPackageOption pkgs "pds" { };
-+
-+    settings = mkOption {
-+      type = types.submodule {
-+        freeformType = types.attrsOf (
-+          types.oneOf [
-+            (types.nullOr types.str)
-+            types.port
-+          ]
-+        );
-+        options = {
-+          PDS_PORT = mkOption {
-+            type = types.port;
-+            default = 3000;
-+            description = "Port to listen on";
-+          };
-+
-+          PDS_HOSTNAME = mkOption {
-+            type = types.str;
-+            example = "pds.example.com";
-+            description = "Instance hostname (base domain name)";
-+          };
-+
-+          PDS_BLOB_UPLOAD_LIMIT = mkOption {
-+            type = types.str;
-+            default = "52428800";
-+            description = "Size limit of uploaded blobs in bytes";
-+          };
-+
-+          PDS_DID_PLC_URL = mkOption {
-+            type = types.str;
-+            default = "https://plc.directory";
-+            description = "URL of DID PLC directory";
-+          };
-+
-+          PDS_BSKY_APP_VIEW_URL = mkOption {
-+            type = types.str;
-+            default = "https://api.bsky.app";
-+            description = "URL of bsky frontend";
-+          };
-+
-+          PDS_BSKY_APP_VIEW_DID = mkOption {
-+            type = types.str;
-+            default = "did:web:api.bsky.app";
-+            description = "DID of bsky frontend";
-+          };
-+
-+          PDS_REPORT_SERVICE_URL = mkOption {
-+            type = types.str;
-+            default = "https://mod.bsky.app";
-+            description = "URL of mod service";
-+          };
-+
-+          PDS_REPORT_SERVICE_DID = mkOption {
-+            type = types.str;
-+            default = "did:plc:ar7c4by46qjdydhdevvrndac";
-+            description = "DID of mod service";
-+          };
-+
-+          PDS_CRAWLERS = mkOption {
-+            type = types.str;
-+            default = "https://bsky.network";
-+            description = "URL of crawlers";
-+          };
-+
-+          PDS_DATA_DIRECTORY = mkOption {
-+            type = types.str;
-+            default = "/var/lib/pds";
-+            description = "Directory to store state";
-+          };
-+
-+          PDS_BLOBSTORE_DISK_LOCATION = mkOption {
-+            type = types.nullOr types.str;
-+            default = "/var/lib/pds/blocks";
-+            description = "Store blobs at this location, set to null to use e.g. S3";
-+          };
-+
-+          LOG_ENABLED = mkOption {
-+            type = types.nullOr types.str;
-+            default = "true";
-+            description = "Enable logging";
-+          };
++          # Snake oil testing credentials
++          PDS_JWT_SECRET = "7b93fee53be046bf59c27a32a0fb2069";
++          PDS_ADMIN_PASSWORD = "3a4077bc0d5f04eca945ef0509f7e809";
++          PDS_PLC_ROTATION_KEY_K256_PRIVATE_KEY_HEX = "ae4f5028d04c833ba630f29debd5ff80b7700e43e9f4bf70f729a88cd6a6ce35";
 +        };
 +      };
-+
-+      description = ''
-+        Environment variables to set for the service. Secrets should be
-+        specified using {option}`environmentFile`.
-+
-+        Refer to <https://github.com/bluesky-social/atproto/blob/main/packages/pds/src/config/env.ts> for available environment variables.
-+      '';
 +    };
 +
-+    environmentFiles = mkOption {
-+      type = types.listOf types.path;
-+      default = [ ];
-+      description = ''
-+        File to load environment variables from. Loaded variables override
-+        values set in {option}`environment`.
++    testScript = ''
++      machine.wait_for_unit("pds.service")
++      machine.wait_for_open_port(3000)
++      machine.succeed("curl --fail http://localhost:3000")
++    '';
 +
-+        Use it to set values of `PDS_JWT_SECRET`, `PDS_ADMIN_PASSWORD`,
-+        and `PDS_PLC_ROTATION_KEY_K256_PRIVATE_KEY_HEX` secrets.
-+        `PDS_JWT_SECRET` and `PDS_ADMIN_PASSWORD` can be generated with
-+        ```
-+        openssl rand --hex 16
-+        ```
-+        `PDS_PLC_ROTATION_KEY_K256_PRIVATE_KEY_HEX` can be generated with
-+        ```
-+        openssl ecparam --name secp256k1 --genkey --noout --outform DER | tail --bytes=+8 | head --bytes=32 | xxd --plain --cols 32
-+        ```
-+      '';
-+    };
-+
-+    pdsadmin = {
-+      enable = mkOption {
-+        type = types.bool;
-+        default = cfg.enable;
-+        defaultText = literalExpression "config.services.pds.enable";
-+        description = "Add pdsadmin script to PATH";
-+      };
-+    };
++    meta.maintainers = with lib.maintainers; [ t4ccer ];
++  }
++)
+diff --git a/pkgs/by-name/pd/pds/package.nix b/pkgs/by-name/pd/pds/package.nix
+index 8f6fbdf29c73..4dbe0e355763 100644
+--- a/pkgs/by-name/pd/pds/package.nix
++++ b/pkgs/by-name/pd/pds/package.nix
+@@ -9,6 +9,7 @@
+   nodejs,
+   vips,
+   pkg-config,
++  nixosTests,
+   lib,
+ }:
+ 
+@@ -78,6 +79,10 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  passthru.tests = {
++    inherit (nixosTests) pds;
 +  };
 +
-+  config = mkIf cfg.enable {
-+    environment = mkIf cfg.pdsadmin.enable {
-+      systemPackages = [ pdsadminWrapper ];
-+    };
-+
-+    systemd.services.pds = {
-+      description = "pds";
-+
-+      after = [ "network-online.target" ];
-+      wants = [ "network-online.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      serviceConfig = {
-+        ExecStart = getExe cfg.package;
-+        Environment = lib.mapAttrsToList (k: v: "${k}=${if builtins.isInt v then toString v else v}") (
-+          lib.filterAttrs (_: v: v != null) cfg.settings
-+        );
-+
-+        EnvironmentFile = cfg.environmentFiles;
-+        User = "pds";
-+        Group = "pds";
-+        StateDirectory = "pds";
-+        StateDirectoryMode = "0755";
-+        Restart = "always";
-+
-+        # Hardening
-+        RemoveIPC = true;
-+        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        ProtectClock = true;
-+        ProtectKernelLogs = true;
-+        ProtectControlGroups = true;
-+        ProtectKernelModules = true;
-+        PrivateMounts = true;
-+        SystemCallArchitectures = [ "native" ];
-+        MemoryDenyWriteExecute = false; # required by V8 JIT
-+        RestrictNamespaces = true;
-+        RestrictSUIDSGID = true;
-+        ProtectHostname = true;
-+        LockPersonality = true;
-+        ProtectKernelTunables = true;
-+        RestrictAddressFamilies = [
-+          "AF_UNIX"
-+          "AF_INET"
-+          "AF_INET6"
-+        ];
-+        RestrictRealtime = true;
-+        DeviceAllow = [ "" ];
-+        ProtectSystem = "strict";
-+        ProtectProc = "invisible";
-+        ProcSubset = "pid";
-+        ProtectHome = true;
-+        PrivateUsers = true;
-+        PrivateTmp = true;
-+        UMask = "0077";
-+      };
-+    };
-+
-+    users = {
-+      users.pds = {
-+        group = "pds";
-+        isSystemUser = true;
-+      };
-+      groups.pds = { };
-+    };
-+
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ t4ccer ];
-+}
+   meta = {
+     description = "Bluesky Personal Data Server (PDS)";
+     homepage = "https://github.com/bluesky-social/pds";

@@ -1,53 +1,62 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.{langgraph->0.2.39, langgraph-sdk->0.1.33,langgraph-checkpoint->2.0.1, langgraph-checkpoint-postgres->2.0.1}
-Date: Wed, 23 Oct 2024 19:52:34 +0000
-Message-ID: <350773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.langgraph: 0.2.34->0.2.39
+Date: Wed, 23 Oct 2024 19:52:35 +0000
+Message-ID: <350773.patch.391bedea5379@nixpkgs.nixlore.dev>
+In-Reply-To: <350773@nixpkgs.nixlore.dev>
+References: <350773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350773/commits/391bedea5379691fcec9b9133a5ddddeb589551e
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Fixed update script to not error out if a package update wasn't found. (In this case, the sqlite checkpointer didn't have a recent release.)
-2. `python3Packages.langchain` now depends on the langchain-sdk. Added dependency.
-3. Ran update script:
-- langgraph 0.2.34 -> 0.2.39
-- langgraph-sdk 0.1.32 -> 0.1.33
-- langgraph-checkpoint 2.0.0 -> 2.0.1
-- langgraph-checkpoint-postgres 2.0.0 -> 2.0.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/langgraph/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350773
-base-commit: 5badcf866cdfb4bdb62903f2daccc95df51c5cff
+diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
+index 20e8b241033d..6ddb731aab37 100644
+--- a/pkgs/development/python-modules/langgraph/default.nix
++++ b/pkgs/development/python-modules/langgraph/default.nix
+@@ -10,6 +10,7 @@
+   # dependencies
+   langchain-core,
+   langgraph-checkpoint,
++  langgraph-sdk,
+ 
+   # tests
+   aiosqlite,
+@@ -29,21 +30,18 @@
+   syrupy,
+   postgresql,
+   postgresqlTestHook,
+-
+-  # passthru
+-  langgraph-sdk,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "langgraph";
+-  version = "0.2.34";
++  version = "0.2.39";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langgraph";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-5Suyj6pEslgR383MkYGGz7IC2A0A++02YooZmi8YtyM=";
++    hash = "sha256-VZRGlE3MSOzur1TWC6swQjf/o5M62LsYncx2g8dtS+o=";
+   };
+ 
+   postgresqlTestSetupPost = ''
+@@ -58,6 +56,7 @@ buildPythonPackage rec {
+   dependencies = [
+     langchain-core
+     langgraph-checkpoint
++    langgraph-sdk
+   ];
+ 
+   pythonImportsCheck = [ "langgraph" ];

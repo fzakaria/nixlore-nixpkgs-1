@@ -1,48 +1,38 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/21] mpv: remove `xineramaSupport` flag
-Date: Wed, 23 Oct 2024 09:19:14 +0000
-Message-ID: <350674.patch.fefef477f99b@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/21] mpv: remove unused `libXxf86vm` dependency
+Date: Wed, 23 Oct 2024 09:19:15 +0000
+Message-ID: <350674.patch.0ef8ba26e1d8@nixpkgs.nixlore.dev>
 In-Reply-To: <350674@nixpkgs.nixlore.dev>
 References: <350674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350674/commits/fefef477f99b8203b2b6b78404cd619ddf5b9dd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350674/commits/0ef8ba26e1d8222ec3d905a6edaafb9d66494cfe
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed upstream:
-<https://github.com/mpv-player/mpv/commit/200992f90c49fdc2d5605cf79ffaa5247fd62e3e>.
 ---
- pkgs/applications/video/mpv/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/applications/video/mpv/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 7f12e9516846..dfe27d34276d 100644
+index dfe27d34276d..0bea24c1b7da 100644
 --- a/pkgs/applications/video/mpv/default.nix
 +++ b/pkgs/applications/video/mpv/default.nix
-@@ -18,7 +18,6 @@
-   libX11,
-   libXScrnSaver,
-   libXext,
--  libXinerama,
+@@ -21,7 +21,6 @@
    libXpresent,
    libXrandr,
    libXv,
-@@ -90,7 +89,6 @@
-   vulkanSupport ? true,
-   waylandSupport ? stdenv.hostPlatform.isLinux,
-   x11Support ? stdenv.hostPlatform.isLinux,
--  xineramaSupport ? stdenv.hostPlatform.isLinux,
-   xvSupport ? stdenv.hostPlatform.isLinux,
-   zimgSupport ? true,
- }:
-@@ -223,7 +221,6 @@ stdenv.mkDerivation (finalAttrs: {
+-  libXxf86vm,
+   libarchive,
+   libass,
+   libbluray,
+@@ -216,7 +215,6 @@ stdenv.mkDerivation (finalAttrs: {
+       libXext
+       libGLU
+       libGL
+-      libXxf86vm
+       libXrandr
        libXpresent
        libXScrnSaver
-     ]
--    ++ lib.optionals xineramaSupport [ libXinerama ]
-     ++ lib.optionals xvSupport [ libXv ]
-     ++ lib.optionals zimgSupport [ zimg ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [ nv-codec-headers-11 ];

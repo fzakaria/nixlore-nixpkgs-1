@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maa-cli: 0.4.12 -> 0.5.1
-Date: Wed, 23 Oct 2024 06:38:13 +0000
-Message-ID: <350610.c2431046754@nixpkgs.nixlore.dev>
-In-Reply-To: <350610@nixpkgs.nixlore.dev>
-References: <350610@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pyinfra
+Date: Wed, 23 Oct 2024 06:44:01 +0000
+Message-ID: <350559.c2431056120@nixpkgs.nixlore.dev>
+In-Reply-To: <350559@nixpkgs.nixlore.dev>
+References: <350559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350610#issuecomment-2431046754
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350559#issuecomment-2431056120
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+`paramiko` is broken. Fix is in `staging-next`.

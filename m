@@ -1,59 +1,58 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mumps: install mumps libseq headers to include/mumps_seq
-Date: Wed, 23 Oct 2024 00:59:17 +0000
-Message-ID: <350591.patch.259d67cbd92d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mumps: remove unnecessary patch from coin-or-mumps
+Date: Wed, 23 Oct 2024 00:59:18 +0000
+Message-ID: <350591.patch.d335073fa4c8@nixpkgs.nixlore.dev>
 In-Reply-To: <350591@nixpkgs.nixlore.dev>
 References: <350591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350591/commits/259d67cbd92d34f4f4830fb0297ff187ef107982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350591/commits/d335073fa4c8e7d05108295ed738ec58fa05c5a6
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Directory libseq contains dummy MPI/BLACS/ScaLAPACK symbols to allow
-linking/running MUMPS on a platform where MPI is not installed.
-The install directory name mumps_seq comes from Debian source package
-and Aur pkgbuild. See
-- https://sources.debian.org/src/mumps/5.7.3-2/debian/libmumps-headers-dev.install
-- https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=mumps-seq
+The coin-or project ipopt use a thirdparty-mumps, this variant renames `libseq/mpi.h`
+to `libseq/mumps_mpi.h` to avoid conflicts when building in a MPI environment.
+See https://github.com/coin-or/Ipopt/blob/stable/3.14/ChangeLog.md?plain=1#L582.
+Nix packagers don't need to worry about this cause we build in a sandbox environment.
+For parrallel version of mumps built with mpi support, libseq is not needed and there will be no conflicts.
 ---
- pkgs/by-name/ca/casadi/package.nix | 5 -----
- pkgs/by-name/mu/mumps/package.nix  | 6 ++++--
- 2 files changed, 4 insertions(+), 7 deletions(-)
+ pkgs/by-name/mu/mumps/package.nix | 24 +++++-------------------
+ 1 file changed, 5 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/ca/casadi/package.nix b/pkgs/by-name/ca/casadi/package.nix
-index 0f1f3e3d7a00..595514ed1cdd 100644
---- a/pkgs/by-name/ca/casadi/package.nix
-+++ b/pkgs/by-name/ca/casadi/package.nix
-@@ -71,11 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
-         "<ocp/" \
-         "<fatrop/ocp/"
- 
--      # fix mumps lib name. No idea where this comes from.
--      substituteInPlace cmake/FindMUMPS.cmake --replace-fail \
--        "mumps_seq" \
--        "mumps"
--
-       # help casadi find its own libs
-       substituteInPlace casadi/core/casadi_os.cpp --replace-fail \
-         "std::vector<std::string> search_paths;" \
 diff --git a/pkgs/by-name/mu/mumps/package.nix b/pkgs/by-name/mu/mumps/package.nix
-index 41894f9dcd0f..cde024e054c6 100644
+index cde024e054c6..7c70fef7ad79 100644
 --- a/pkgs/by-name/mu/mumps/package.nix
 +++ b/pkgs/by-name/mu/mumps/package.nix
-@@ -61,9 +61,11 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir $out
-     cp -r include lib $out
+@@ -18,25 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-ZnIfAuvOBJDYqCtKGlWs0r39nG6X2lAVRuUmeIJenZw=";
+   };
  
-+    # Install mumps_seq headers
-+    install -Dm 444 -t $out/include/mumps_seq libseq/*.h
-+
-     # Add some compatibility with coin-or-mumps
--    ln -s $out/include $out/include/mumps
--    cp libseq/mumps_mpi.h $out/include
-+    ln -s $out/include/mumps_seq/mpi.h $out/include/mumps_mpi.h
-   '';
+-  patches = [
+-    # Compatibility with coin-or-mumps version
+-    (fetchpatch {
+-      url = "https://raw.githubusercontent.com/coin-or-tools/ThirdParty-Mumps/bd0bdf9baa3f3677bd34fb36ce63b2b32cc6cc7d/mumps_mpi.patch";
+-      hash = "sha256-70qZUKBVBpJOSRxYxng5Y6ct1fdCUQUGur3chDhGabQ=";
+-    })
+-  ];
+-
+-  postPatch =
+-    ''
+-      # Compatibility with coin-or-mumps version
+-      # https://github.com/coin-or-tools/ThirdParty-Mumps/blob/stable/3.0/get.Mumps#L66
+-      cp libseq/mpi.h libseq/mumps_mpi.h
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      substituteInPlace src/Makefile --replace-fail \
+-        "-Wl,\''$(SONAME),libmumps_common" \
+-        "-Wl,-install_name,$out/lib/libmumps_common"
+-    '';
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace src/Makefile --replace-fail \
++      "-Wl,\''$(SONAME),libmumps_common" \
++      "-Wl,-install_name,$out/lib/libmumps_common"
++  '';
  
-   nativeBuildInputs = [ gfortran ];
+   configurePhase = ''
+     cp Make.inc/Makefile.debian.SEQ ./Makefile.inc

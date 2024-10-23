@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: use lore URL for netfilter fix, remove linux 6.10 (EOL)
-Date: Wed, 23 Oct 2024 19:07:41 +0000
-Message-ID: <350757.c2433220579@nixpkgs.nixlore.dev>
-In-Reply-To: <350757@nixpkgs.nixlore.dev>
-References: <350757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
+Date: Wed, 23 Oct 2024 19:11:13 +0000
+Message-ID: <350751.rc1813396341@nixpkgs.nixlore.dev>
+In-Reply-To: <350751.rc1813334415@nixpkgs.nixlore.dev>
+References: <350751@nixpkgs.nixlore.dev> <350751.rc1813334415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350757#issuecomment-2433220579
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#discussion_r1813396341
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-net-next shouldn't get rebased generally, but I don't really care where we get the patch from.
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
+> @@ -16,7 +16,9 @@
+>        hash ? "",
+>        pname,
+>        pnpmWorkspace ? "",
+> +      pnpmWorkspaces ? [ ],
+>        prePnpmInstall ? "",
+> +      pnpmInstallFlags ? [ ],
+
+Added a mention of this.

@@ -1,17 +1,19 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ruff missing python library
-Date: Wed, 23 Oct 2024 06:20:13 +0000
-Message-ID: <350608.c2431011441@nixpkgs.nixlore.dev>
-In-Reply-To: <350608@nixpkgs.nixlore.dev>
-References: <350608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.clarifai-grpc: 10.8.7 -> 10.9.10
+Date: Wed, 23 Oct 2024 06:20:26 +0000
+Message-ID: <350633.r2387367922@nixpkgs.nixlore.dev>
+In-Reply-To: <350633@nixpkgs.nixlore.dev>
+References: <350633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350608#issuecomment-2431011441
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350633#pullrequestreview-2387367922
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It will pull python, no other library. But you're using ruff, you should already have python?
+Approved.
 
-That's enough for me to be against that change. Consider example I run ruff in CI to lint python code, I don't need python or anything else just ruff binary and I want to build nix env as fast as possible. Pulling python env in this example is just a waste of resourcers.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

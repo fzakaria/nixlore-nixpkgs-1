@@ -1,25 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruff: move to buildPythonPackage
-Date: Wed, 23 Oct 2024 07:11:44 +0000
-Message-ID: <350654.rc1812024559@nixpkgs.nixlore.dev>
-In-Reply-To: <350654.patch.6f3c4aabc11b@nixpkgs.nixlore.dev>
-References: <350654@nixpkgs.nixlore.dev> <350654.patch.6f3c4aabc11b@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 07:12:19 +0000
+Message-ID: <350654.r2387522137@nixpkgs.nixlore.dev>
+In-Reply-To: <350654@nixpkgs.nixlore.dev>
+References: <350654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350654#discussion_r1812024559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350654#pullrequestreview-2387522137
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-> @@ -22,26 +26,46 @@ rustPlatform.buildRustPackage rec {
->      hash = "sha256-//ayB5ayYM5FqiSXDDns2tIL+PJ0Osvkp8+MEEL0L+8=";
->    };
->  
-> -  cargoLock = {
-> +  postPatch = ''
-> +    sed -i -f ${./ruff_exe.sed} python/ruff/__main__.py
-> +    sed -i 's#@RUFF_BIN@#${placeholder "bin"}/bin/ruff#' python/ruff/__main__.py
+Changes requested.
 
-Why not use a `.patch` file ? (and/or `substituteInPlace` ?)
+I have still to think about the implication of such a change.
+I already have minor comments though.

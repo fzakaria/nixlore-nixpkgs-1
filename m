@@ -1,17 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "svrana" <svrana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry 4 boot fails with rpi4 kernel, systemd-boot, UEFI
-Date: Wed, 23 Oct 2024 17:24:08 +0000
-Message-ID: <350689.c2432938712@nixpkgs.nixlore.dev>
-In-Reply-To: <350689@nixpkgs.nixlore.dev>
-References: <350689@nixpkgs.nixlore.dev>
+Subject: Re: utillinux got renamed to util-linux but utillinux is still used by mx-puppet-discord
+Date: Wed, 23 Oct 2024 17:30:19 +0000
+Message-ID: <350738.c2432950963@nixpkgs.nixlore.dev>
+In-Reply-To: <350738@nixpkgs.nixlore.dev>
+References: <350738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350689#issuecomment-2432938712
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350738#issuecomment-2432950963
+X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How are you booting the RPi4 with UEFI? That's not a standard part of the pi and there's multiple ways to do it, so it's a relevant detail.
+This should be resolved by #349783
 
-Though whenever you see no output following `EFI stub: Exiting boot services...`, it usually means it is actually booting fine but the kernel just isn't using the right console. So try to e.g. connect to it over ssh or something, and/or use a `console=` kernel param to get it to output to the right console.
+https://nixpk.gs/pr-tracker.html?pr=349783

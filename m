@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.axis: 62 -> 63
-Date: Wed, 23 Oct 2024 02:38:17 +0000
-Message-ID: <350611.patch.647427eac4c5@nixpkgs.nixlore.dev>
-In-Reply-To: <350611@nixpkgs.nixlore.dev>
-References: <350611@nixpkgs.nixlore.dev>
+Subject: Re: Ruff missing python library
+Date: Wed, 23 Oct 2024 02:38:27 +0000
+Message-ID: <350608.c2430707287@nixpkgs.nixlore.dev>
+In-Reply-To: <350608@nixpkgs.nixlore.dev>
+References: <350608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350611/commits/647427eac4c5cb022ee16587471af0dc375f8873
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350608#issuecomment-2430707287
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/axis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Arguably, the `ruff/__main__.py` will need to be patched to point to the ruff binary we just built.
 
-diff --git a/pkgs/development/python-modules/axis/default.nix b/pkgs/development/python-modules/axis/default.nix
-index e0a316317ef3..766e8ff1026a 100644
---- a/pkgs/development/python-modules/axis/default.nix
-+++ b/pkgs/development/python-modules/axis/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "axis";
--  version = "62";
-+  version = "63";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "Kane610";
-     repo = "axis";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ey0yt+AIbMO74brHepnCFtekDS4XscTKswshlTrS41A=";
-+    hash = "sha256-XqNzYd7WgSDho3jyCHF1lDZWWpBEZFqGFmVOAUlm50o=";
-   };
- 
-   postPatch = ''
+I'd be happy to make the work here, I think the easiest way to go is to move ruff to `pkgs/development/python-modules/` and make it a `maturin` build.
+This cause breakage because that move ruff from to the top-level to `python3Packages.ruff` and stuff, but nothing that can't be fixed with an alias?
+
+Anyway, I'm opening a bug to gather thoughts :)

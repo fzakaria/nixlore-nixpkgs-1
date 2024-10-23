@@ -1,17 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tclPackages: init
-Date: Tue, 22 Oct 2024 17:50:13 +0000
-Message-ID: <344716.c2429897645@nixpkgs.nixlore.dev>
-In-Reply-To: <344716@nixpkgs.nixlore.dev>
-References: <344716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x509-limbo: remove
+Date: Wed, 23 Oct 2024 04:10:14 +0000
+Message-ID: <344812.r2387021285@nixpkgs.nixlore.dev>
+In-Reply-To: <344812@nixpkgs.nixlore.dev>
+References: <344812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344716#issuecomment-2429897645
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344812#pullrequestreview-2387021285
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@agbrooks thanks!
+You just drop youself from maintainer list.
 
-Tcl packages are being updated because of the recent 9.0 release, so conflicts are likely. Most other review requests are due to all the renames, so I will add a a changelog entry and **merge this pr on Friday** unless there are objections.
+Also if you don't think others will use it, don't add it in the first place. See https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package
+
+Also if you drop a package, you have to add an deprecation alias in `pkgs/top-level/aliases.nix`.

@@ -1,15 +1,16 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "definfo" <definfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: python312 3.12.6 -> 3.12.7
-Date: Wed, 23 Oct 2024 00:46:49 +0000
-Message-ID: <345925.closed.1729644409@nixpkgs.nixlore.dev>
-In-Reply-To: <345925@nixpkgs.nixlore.dev>
-References: <345925@nixpkgs.nixlore.dev>
+Subject: Re: Package request: rime-ls
+Date: Wed, 23 Oct 2024 05:59:20 +0000
+Message-ID: <345612.c2430981146@nixpkgs.nixlore.dev>
+In-Reply-To: <345612@nixpkgs.nixlore.dev>
+References: <345612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345925
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345612#issuecomment-2430981146
+X-GitHub-Login: definfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I've written a problematic package definition here [rime-ls](https://github.com/definfo/nur-packages/blob/master/pkgs/rime-ls/default.nix).
+Known issue: rime data customization is broken. I am trying to fix it :(

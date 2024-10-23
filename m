@@ -1,27 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tpi: init at 1.0.6
-Date: Wed, 23 Oct 2024 09:05:31 +0000
-Message-ID: <349522.rc1812275801@nixpkgs.nixlore.dev>
-In-Reply-To: <349522.patch.56f7815a1f2c@nixpkgs.nixlore.dev>
-References: <349522@nixpkgs.nixlore.dev> <349522.patch.56f7815a1f2c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright: download browsers for darwin
+Date: Wed, 23 Oct 2024 09:12:48 +0000
+Message-ID: <349469.rc1812297536@nixpkgs.nixlore.dev>
+In-Reply-To: <349469.rc1806011924@nixpkgs.nixlore.dev>
+References: <349469@nixpkgs.nixlore.dev> <349469.rc1806011924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349522#discussion_r1812275801
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349469#discussion_r1812297536
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tp/tpi/package.nix b/pkgs/by-name/tp/tpi/package.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
+> @@ -161,13 +161,13 @@ let
 > [...]
-> +  };
-> +
-> +  cargoHash = "sha256-hSWDr1XuD6x96QV2QIdhGPQ00Sg7G5O5bkFNTdUx0ug=";
-> +
-> +  meta = {
-> +    description = "CLI tool to control your Turing Pi 2 board";
-> +    homepage = "https://github.com/turing-machines/tpi";
-> +    license = lib.licenses.asl20;
+>          {
+> -          x86_64-linux = browsers-linux { };
+> -          aarch64-linux = browsers-linux { };
+> -          x86_64-darwin = browsers-mac;
+> -          aarch64-darwin = browsers-mac;
+> +          x86_64-linux = browsers { };
+> +          aarch64-linux = browsers { };
+> +          x86_64-darwin = browsers { withWebkit = false; };
 
-missing `mainProgram`
+enabled using mac-14 build, works on my macos 15 as well

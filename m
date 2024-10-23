@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "monkiki" <monkiki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pax-utils: 1.3.7 -> 1.3.8
-Date: Mon, 21 Oct 2024 21:15:14 +0000
-Message-ID: <343695.merged.1729545314@nixpkgs.nixlore.dev>
-In-Reply-To: <343695@nixpkgs.nixlore.dev>
-References: <343695@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 Digital Clock widget is missing KDE-PIM calendar integration
+Date: Wed, 23 Oct 2024 07:14:31 +0000
+Message-ID: <344025.c2431113268@nixpkgs.nixlore.dev>
+In-Reply-To: <344025@nixpkgs.nixlore.dev>
+References: <344025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343695
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344025#issuecomment-2431113268
+X-GitHub-Login: monkiki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59616e5883c5b5561ddcbe22152cbed4c216f63a.
+Any current workaroud?

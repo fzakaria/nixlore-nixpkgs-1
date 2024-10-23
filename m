@@ -1,12 +1,12 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: update platform documentation for the new Darwin SDK pattern
-Date: Wed, 23 Oct 2024 00:42:44 +0000
-Message-ID: <350395.rc1811604205@nixpkgs.nixlore.dev>
-In-Reply-To: <350395.patch.deabb1ff4d30@nixpkgs.nixlore.dev>
-References: <350395@nixpkgs.nixlore.dev> <350395.patch.deabb1ff4d30@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 00:45:28 +0000
+Message-ID: <350395.rc1811605553@nixpkgs.nixlore.dev>
+In-Reply-To: <350395.rc1811604205@nixpkgs.nixlore.dev>
+References: <350395@nixpkgs.nixlore.dev> <350395.rc1811604205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350395#discussion_r1811604205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350395#discussion_r1811605553
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  - If a package specifies a range of supported SDK versions _and_ a minimum supported version, assume the package is using availability checks to support the indicated minimum version.Add latest supported SDK package and a `darwinMinVersionHook` set to the minimum supported by the upstream package.
 
-```suggestion
-  - If a package specifies a range of supported SDK versions _and_ a minimum supported version, assume the package is using availability checks to support the indicated minimum version. Add latest supported SDK package and a `darwinMinVersionHook` set to the minimum supported by the upstream package.
-```
+Maybe it's just me but I find "highest SDK version" less ambiguous than "latest SDK package".

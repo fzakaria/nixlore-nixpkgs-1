@@ -1,48 +1,48 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] mpv: remove `theoraSupport` flag
-Date: Wed, 23 Oct 2024 09:19:11 +0000
-Message-ID: <350674.patch.cc7d201a92c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] mpv: remove `libpngSupport` flag
+Date: Wed, 23 Oct 2024 09:19:12 +0000
+Message-ID: <350674.patch.45d592fbbeee@nixpkgs.nixlore.dev>
 In-Reply-To: <350674@nixpkgs.nixlore.dev>
 References: <350674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350674/commits/cc7d201a92c9ae81fdfc37d18a88ee32f5ca6254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350674/commits/45d592fbbeeecad61d345950c65dc30e461c078b
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Does nothing, removed upstream in 2012(!):
-<https://github.com/mpv-player/mpv/commit/1fde09db6f4cee7347842261234082470dd3a2ca>.
+<https://github.com/mpv-player/mpv/commit/6a26b4a66504f701baf35e58467e55aea28c0ad5>.
 ---
  pkgs/applications/video/mpv/default.nix | 3 ---
  1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 2b54a7979458..d7df14c76e4e 100644
+index d7df14c76e4e..aec2083f09e3 100644
 --- a/pkgs/applications/video/mpv/default.nix
 +++ b/pkgs/applications/video/mpv/default.nix
-@@ -38,7 +38,6 @@
+@@ -34,7 +34,6 @@
+   libdvdnav,
+   libjack2,
+   libplacebo,
+-  libpng,
    libpthreadstubs,
    libpulseaudio,
    libsixel,
--  libtheora,
-   libuchardet,
-   libva,
-   libvdpau,
-@@ -88,7 +87,6 @@
-   screenSaverSupport ? true,
-   sdl2Support ? !stdenv.hostPlatform.isDarwin,
-   sixelSupport ? false,
--  theoraSupport ? true,
-   vaapiSupport ? x11Support || waylandSupport,
-   vapoursynthSupport ? false,
-   vdpauSupport ? true,
-@@ -207,7 +205,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ lib.optionals screenSaverSupport [ libXScrnSaver ]
-     ++ lib.optionals sdl2Support [ SDL2 ]
-     ++ lib.optionals sixelSupport [ libsixel ]
--    ++ lib.optionals theoraSupport [ libtheora ]
-     ++ lib.optionals vaapiSupport [ libva ]
-     ++ lib.optionals vapoursynthSupport [ vapoursynth ]
-     ++ lib.optionals vdpauSupport [ libvdpau ]
+@@ -79,7 +78,6 @@
+   dvdnavSupport ? stdenv.hostPlatform.isLinux,
+   jackaudioSupport ? false,
+   javascriptSupport ? true,
+-  libpngSupport ? true,
+   openalSupport ? true,
+   pipewireSupport ? stdenv.hostPlatform.isLinux,
+   pulseSupport ? config.pulseaudio or stdenv.hostPlatform.isLinux,
+@@ -197,7 +195,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ]
+     ++ lib.optionals jackaudioSupport [ libjack2 ]
+     ++ lib.optionals javascriptSupport [ mujs ]
+-    ++ lib.optionals libpngSupport [ libpng ]
+     ++ lib.optionals openalSupport [ openalSoft ]
+     ++ lib.optionals pipewireSupport [ pipewire ]
+     ++ lib.optionals pulseSupport [ libpulseaudio ]

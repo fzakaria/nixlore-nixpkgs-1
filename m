@@ -1,17 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdm: 2.19.2 -> 2.19.3
-Date: Wed, 23 Oct 2024 06:16:47 +0000
-Message-ID: <350237.r2387356186@nixpkgs.nixlore.dev>
-In-Reply-To: <350237@nixpkgs.nixlore.dev>
-References: <350237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] isa-l: 2.31.0 -> 2.31.0-unstable-2024-04-25 to fix compilation on aarch64-darwin
+Date: Wed, 23 Oct 2024 06:42:55 +0000
+Message-ID: <350167.c2431054444@nixpkgs.nixlore.dev>
+In-Reply-To: <350167@nixpkgs.nixlore.dev>
+References: <350167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350237#pullrequestreview-2387356186
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350167#issuecomment-2431054444
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Yes, `home-assistant*` breakages are unrelated.
+What about `python3Packages.isal` and `python3Packages.aiohttp-fast-zlib` on `aarch64-darwin` though ?

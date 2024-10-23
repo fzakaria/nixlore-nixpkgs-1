@@ -1,47 +1,106 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gower: init at 0.1.2
-Date: Wed, 23 Oct 2024 17:55:51 +0000
-Message-ID: <350747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gower: init at version 0.1.2
+Date: Wed, 23 Oct 2024 17:55:52 +0000
+Message-ID: <350747.patch.0af8b18cef1a@nixpkgs.nixlore.dev>
+In-Reply-To: <350747@nixpkgs.nixlore.dev>
+References: <350747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350747/commits/0af8b18cef1a5ed1002493e7a5e6c8731427d13b
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Link: https://pypi.org/project/gower/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/gower/default.nix          | 47 +++++++++++++++++++
+ .../gower/fix-pyproject_toml.patch            | 11 +++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gower/default.nix
+ create mode 100644 pkgs/development/python-modules/gower/fix-pyproject_toml.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350747
-base-commit: 76a5e34e788c9a1e5eb1a0002480c5eff65464fe
+diff --git a/pkgs/development/python-modules/gower/default.nix b/pkgs/development/python-modules/gower/default.nix
+new file mode 100644
+index 000000000000..ad05ba9153cc
+--- /dev/null
++++ b/pkgs/development/python-modules/gower/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytestCheckHook,
++  setuptools,
++  scipy,
++  pandas,
++}:
++
++buildPythonPackage rec {
++
++  pname = "gower";
++  version = "0.1.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "wwwjk366";
++    repo = "gower";
++    rev = "d92f2145e65efe305143e9e30cc69b722d1c52e3";
++    hash = "sha256-9S4uUEuntKyFbUY4wdYshsVT5Cssc/MCHqOnKHwZoVI=";
++  };
++
++  patches = [
++    ./fix-pyproject_toml.patch
++  ];
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    scipy
++    pandas
++  ];
++
++  pythonImportsCheck = [ "gower" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "Gower's distance calculation in Python";
++    homepage = "https://github.com/wwwjk366/gower";
++    license = licenses.mit;
++    maintainers = with maintainers; [ b-rodrigues ];
++  };
++}
+diff --git a/pkgs/development/python-modules/gower/fix-pyproject_toml.patch b/pkgs/development/python-modules/gower/fix-pyproject_toml.patch
+new file mode 100644
+index 000000000000..bcc95340cc70
+--- /dev/null
++++ b/pkgs/development/python-modules/gower/fix-pyproject_toml.patch
+@@ -0,0 +1,11 @@
++diff --git a/pyproject.toml b/pyproject.toml
++index dc396ba..d12ba41 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -18,4 +18,5 @@ classifiers = [
++     "License :: OSI Approved :: MIT License",
++     "Operating System :: OS Independent",
++ ]
+++dynamic = ["license", "dependencies"]
++ 
++ [project.urls]
+\ No newline at end of file
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c66cb7c38c7d..6375b3a719a9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5407,6 +5407,8 @@ self: super: with self; {
+ 
+   goveelights = callPackage ../development/python-modules/goveelights { };
+ 
++  gower = callPackage ../development/python-modules/gower { };
++
+   gpapi = callPackage ../development/python-modules/gpapi { };
+ 
+   gpaw = callPackage ../development/python-modules/gpaw { };

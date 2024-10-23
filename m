@@ -1,17 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-uml: fix --version output
-Date: Wed, 23 Oct 2024 18:00:41 +0000
-Message-ID: <350575.r2389642125@nixpkgs.nixlore.dev>
-In-Reply-To: <350575@nixpkgs.nixlore.dev>
-References: <350575@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_hardened.kernel
+Date: Wed, 23 Oct 2024 19:22:39 +0000
+Message-ID: <350681.c2433253511@nixpkgs.nixlore.dev>
+In-Reply-To: <350681@nixpkgs.nixlore.dev>
+References: <350681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350575#pullrequestreview-2389642125
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350681#issuecomment-2433253511
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hatch01 <hatch01@users.noreply.github.com>
+Fix part of #350757.

@@ -1,19 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: addAttrsToDerivation seems broken
-Date: Mon, 21 Oct 2024 21:43:24 +0000
-Message-ID: <306953.c2427794069@nixpkgs.nixlore.dev>
-In-Reply-To: <306953@nixpkgs.nixlore.dev>
-References: <306953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sd-card: explicitly set core_freq for Raspberry Pi 3
+Date: Wed, 23 Oct 2024 07:02:53 +0000
+Message-ID: <306724.r2387498970@nixpkgs.nixlore.dev>
+In-Reply-To: <306724@nixpkgs.nixlore.dev>
+References: <306724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306953#issuecomment-2427794069
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306724#pullrequestreview-2387498970
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@allsey87 if we expose `extendMkDerivationArgs` the solution would be something like
+Approved.
 
-```
-extendMkDerivationArgs (args: { env = args.env or { } // { NIX_COMPILE_CFLAGS = args.env.NIX_COMPILE_CFLAGS or "" + "..."; }; }) stdenv
-```
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bambu-studio: 01.09.00.70 -> 01.09.07.52
-Date: Wed, 23 Oct 2024 07:52:11 +0000
-Message-ID: <348091.c2431195528@nixpkgs.nixlore.dev>
-In-Reply-To: <348091@nixpkgs.nixlore.dev>
-References: <348091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-klipper-exporter: init at v0.11.2
+Date: Wed, 23 Oct 2024 09:24:53 +0000
+Message-ID: <348187.c2431456221@nixpkgs.nixlore.dev>
+In-Reply-To: <348187@nixpkgs.nixlore.dev>
+References: <348187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348091#issuecomment-2431195528
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348187#issuecomment-2431456221
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build bambu-studio
+@NyCodeGHG sorry, maybe I merged this one a bit too fast. I thought you were done reviewing.
+
+We can make a follow-up PR to address the remaining issues.

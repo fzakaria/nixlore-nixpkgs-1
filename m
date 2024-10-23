@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php83Packages.castor: 0.17.1 -> 0.18.2
-Date: Wed, 23 Oct 2024 18:29:23 +0000
-Message-ID: <350740.c2433115907@nixpkgs.nixlore.dev>
-In-Reply-To: <350740@nixpkgs.nixlore.dev>
-References: <350740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] open{jdk{8,11,17,21,23},jfx{17,21,23}}: deduplicate
+Date: Wed, 23 Oct 2024 18:30:05 +0000
+Message-ID: <350736.c2433118684@nixpkgs.nixlore.dev>
+In-Reply-To: <350736@nixpkgs.nixlore.dev>
+References: <350736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350740#issuecomment-2433115907
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736#issuecomment-2433118684
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, you can track your PR at https://nixpkgs-tracker.ocfox.me/?pr=350740, it will be available when it's on all the branches. The process might take 2 or 3 days usually.
+Okay, hopefully fixed both of those. Naturally it was of course an error in the OpenJDK 8 derivation that I accidentally fixed.

@@ -1,18 +1,17 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: move to buildPythonPackage
-Date: Wed, 23 Oct 2024 07:34:08 +0000
-Message-ID: <350654.c2431152189@nixpkgs.nixlore.dev>
-In-Reply-To: <350654@nixpkgs.nixlore.dev>
-References: <350654@nixpkgs.nixlore.dev>
+Subject: Re: Gajim 1.9.5 misses the entire `/share` subdir
+Date: Wed, 23 Oct 2024 07:42:45 +0000
+Message-ID: <350652.c2431170583@nixpkgs.nixlore.dev>
+In-Reply-To: <350652@nixpkgs.nixlore.dev>
+References: <350652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350654#issuecomment-2431152189
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350652#issuecomment-2431170583
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we are going to add python package then other packages depending on it should be updated, eg:
+I found the culprit: @jfvillablanca deleted old metadata lines without replacing them with `make.py`, like Arch maintainers [did](https://gitlab.archlinux.org/archlinux/packaging/packages/gajim/-/commit/ff670fcc620442b1ddd0955a1e62bd5a7f21e97b#9b9baac1eb9b72790eef5540a1685306fc43fd6c_47_38).
 
-- https://github.com/NixOS/nixpkgs/blob/4e031c3c925cd463351a0fb9ee72f04a0e1c6964/pkgs/by-name/ru/ruff-lsp/package.nix#L30
-- https://github.com/NixOS/nixpkgs/blob/4e031c3c925cd463351a0fb9ee72f04a0e1c6964/pkgs/by-name/op/openapi-python-client/package.nix#L53
+I will make a PR in a mo

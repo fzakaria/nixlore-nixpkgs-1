@@ -1,49 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ray: 2.37.0 -> 2.38.0
-Date: Wed, 23 Oct 2024 22:22:06 +0000
-Message-ID: <350801.c2433578116@nixpkgs.nixlore.dev>
-In-Reply-To: <350801@nixpkgs.nixlore.dev>
-References: <350801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
+Date: Wed, 23 Oct 2024 22:23:36 +0000
+Message-ID: <350751.r2390757510@nixpkgs.nixlore.dev>
+In-Reply-To: <350751@nixpkgs.nixlore.dev>
+References: <350751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350801#issuecomment-2433578116
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#pullrequestreview-2390757510
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Ofborg failed because you forgot to change `pnpmWorkspace` in `pnpmDeps`.
 
-Command: `nixpkgs-review pr 350801`
+Also would you mind splitting up your first commit? It contains many formatting changes that makes the diff a bit hard to read.
 
----
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.vllm
-- python311Packages.vllm.dist
-- python312Packages.vllm
-- python312Packages.vllm.dist
-
-  :white_check_mark: 8 packages built:
-
-- python311Packages.kserve
-- python311Packages.kserve.dist
-- python311Packages.ray
-- python311Packages.ray.dist
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.ray
-- python312Packages.ray.dist
-
----
-### `aarch64-linux`
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+Edit: eval fails for some other reason too

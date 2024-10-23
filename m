@@ -1,47 +1,78 @@
-From: "DavSanchez" <DavSanchez@users.noreply.github.com>
+From: =?utf-8?q?David_S=C3=A1nchez?= <davidslt+git@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] infrastructure-agent: init at 1.57.2
-Date: Wed, 23 Oct 2024 21:08:18 +0000
-Message-ID: <350792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] infrastructure-agent: init at 1.57.2
+Date: Wed, 23 Oct 2024 21:08:19 +0000
+Message-ID: <350792.patch.d353f6161f1b@nixpkgs.nixlore.dev>
+In-Reply-To: <350792@nixpkgs.nixlore.dev>
+References: <350792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350792/commits/d353f6161f1b303457d35ba9d7b93cd83ae8e5ec
 X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the New Relic Infrastructure Agent derivation.
+fix: lowercase maintainer name
 
-## Things done
+style: reduce `with` scope usage
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Update pkgs/by-name/in/infrastructure-agent/package.nix
 
+Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
+
+Update pkgs/by-name/in/infrastructure-agent/package.nix
+
+Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
 ---
+ .../in/infrastructure-agent/package.nix       | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/in/infrastructure-agent/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350792
-base-commit: 801a62c2e2801fc4ac9e87142180ede184e1ceaa
+diff --git a/pkgs/by-name/in/infrastructure-agent/package.nix b/pkgs/by-name/in/infrastructure-agent/package.nix
+new file mode 100644
+index 000000000000..7812ec87e160
+--- /dev/null
++++ b/pkgs/by-name/in/infrastructure-agent/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++buildGoModule rec {
++  pname = "infrastructure-agent";
++  version = "1.57.2";
++
++  src = fetchFromGitHub {
++    owner = "newrelic";
++    repo = "infrastructure-agent";
++    rev = version;
++    hash = "sha256-74aBFGBrrEiqAVG3kVYLOz3P4VTCw4G3vV/iBucFPYs=";
++  };
++
++  vendorHash = "sha256-0WLL15CXRi/flp4EV3Qt0wO1VaUmAokzsChpiqjs+YQ=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.buildVersion=${version}"
++    "-X main.gitCommit=${src.rev}"
++  ];
++
++  CGO_ENABLED = if stdenv.hostPlatform.isDarwin then "1" else "0";
++
++  subPackages = [
++    "cmd/newrelic-infra"
++    "cmd/newrelic-infra-ctl"
++    "cmd/newrelic-infra-service"
++  ];
++
++  meta = {
++    description = "New Relic Infrastructure Agent";
++    homepage = "https://github.com/newrelic/infrastructure-agent.git";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ davsanchez ];
++    mainProgram = "newrelic-infra";
++  };
++}

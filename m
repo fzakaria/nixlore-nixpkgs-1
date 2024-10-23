@@ -1,15 +1,18 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: 2.0.8 -> 2.0.9
-Date: Wed, 23 Oct 2024 17:45:11 +0000
-Message-ID: <350686.closed.1729705511@nixpkgs.nixlore.dev>
-In-Reply-To: <350686@nixpkgs.nixlore.dev>
-References: <350686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-python-client: 0.21.5 -> 0.21.6
+Date: Wed, 23 Oct 2024 17:52:18 +0000
+Message-ID: <350731.c2433007997@nixpkgs.nixlore.dev>
+In-Reply-To: <350731@nixpkgs.nixlore.dev>
+References: <350731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350686
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350731#issuecomment-2433007997
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@konradmalik you can merge that yourself using the merge-bot btw:
+```
+@NixOS/nixpkgs-merge-bot merge
+```

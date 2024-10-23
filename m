@@ -1,28 +1,55 @@
-From: "impl" <impl@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p4{,d,v}: upgrade, use GitHub as a mirror
-Date: Wed, 23 Oct 2024 00:58:55 +0000
-Message-ID: <350557.c2430585176@nixpkgs.nixlore.dev>
-In-Reply-To: <350557@nixpkgs.nixlore.dev>
-References: <350557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Mumps: keep parallel with Debian mumps-seq
+Date: Wed, 23 Oct 2024 00:59:15 +0000
+Message-ID: <350591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350557#issuecomment-2430585176
-X-GitHub-Login: impl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350591
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not a fan of using github for this purpose.  At least with archive.org we can be pretty sure it was a file pulled from the official site on a particular date.
-> 
-> It would be great if we could get stable download links from upstream...
-> 
+## Motivation
+This pr install header files in libseq to $out/include/mumps_seq to keep parrallel with Debian and Archlinux.
+See
+    - https://sources.debian.org/src/mumps/5.7.3-2/debian/libmumps-headers-dev.install
+    - https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=mumps-seq
+Also remove unnecessary patch from coin-or-mumps. Tested building mumps and ipopt succcessfully.
 
-I agree it's not great. You can compare the hashes at the time of publication to make sure they match up so there's some provenance but then they go and change the SHA256SUMS file too later...
+@nim65s
+@abbradar
 
-I've had a few conversations about this with the Helix Core product team over the years and their perspective is basically that they don't want to keep buggy or outdated code available and it's downstream responsibility to figure this problem out. I don't anticipate it changing anytime soon sadly.
+## Things done
 
-> This only seems to be true for p4d. p4v is unfreeRedistributable and p4 is free.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I believe anything that needs an unfree flag to install doesn't get included in the NixOS cache (so p4d and p4v). But you're right, p4 itself would be fine, assuming the Wayback Machine is actually available when Hydra picks it up of course.
+---
 
-Any other ideas for how to mirror it? Maybe there's another distro repository we can yoink it from...
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350591
+base-commit: 1c9fee8711a88d5b09e2072caf331efaec6501d3

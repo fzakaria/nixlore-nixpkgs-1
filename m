@@ -1,25 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "CalfMoon" <CalfMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sway: workaround idle inhibit not working in Firefox
-Date: Wed, 23 Oct 2024 16:37:30 +0000
-Message-ID: <348792.rc1813162284@nixpkgs.nixlore.dev>
-In-Reply-To: <348792.rc1812711928@nixpkgs.nixlore.dev>
-References: <348792@nixpkgs.nixlore.dev> <348792.rc1812711928@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_calcure_3.0.2_=E2=86=92_3.1?=
+Date: Wed, 23 Oct 2024 16:44:38 +0000
+Message-ID: <348962.c2432831996@nixpkgs.nixlore.dev>
+In-Reply-To: <348962@nixpkgs.nixlore.dev>
+References: <348962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348792#discussion_r1813162284
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348962#issuecomment-2432831996
+X-GitHub-Login: CalfMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/sway.nix b/nixos/modules/programs/wayland/sway.nix
-> @@ -144,7 +144,19 @@ in
->        services.displayManager.sessionPackages = lib.optional (cfg.package != null) cfg.package;
->  
->        # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1050913
-> -      xdg.portal.config.sway.default = lib.mkDefault [ "wlr" "gtk" ];
-> +      # https://github.com/emersion/xdg-desktop-portal-wlr/blob/master/contrib/wlroots-portals.conf
-> +      # https://github.com/emersion/xdg-desktop-portal-wlr/pull/315
-> +      xdg.portal.config.sway = lib.mkDefault {
-
-Done in https://github.com/NixOS/nixpkgs/commit/7e7a06994fe41ce961755bb98e168e5c4dd630d4.
+The main reason i asked for update was because 3.0.2 was not working for me because of taskw.

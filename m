@@ -1,15 +1,37 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "david7a68" <david7a68@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] open{jdk{8,11,17,21,23},jfx{17,21,23}}: deduplicate
-Date: Wed, 23 Oct 2024 17:59:07 +0000
-Message-ID: <350736.c2433022692@nixpkgs.nixlore.dev>
-In-Reply-To: <350736@nixpkgs.nixlore.dev>
-References: <350736@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_cargo-hakari_0.9.28_=E2=86=92_0.9.33?=
+Date: Wed, 23 Oct 2024 18:01:41 +0000
+Message-ID: <350749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736#issuecomment-2433022692
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350749
+X-GitHub-Login: david7a68
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like I also have to figure out what’s causing the rebuild.
+- Package name: cargo-hakari
+- Latest released version: 0.9.33
+- Current version on the unstable channel: 0.9.30
+- Current version on the stable/release channel: 0.9.28
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+There appears to be a partial update at #331244
+
+**Notify maintainers**
+
+@figsoda
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350749

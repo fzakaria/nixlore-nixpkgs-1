@@ -1,23 +1,17 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.beta: 560.31.02 -> 565.57.01
-Date: Wed, 23 Oct 2024 19:06:22 +0000
-Message-ID: <350530.c2433217445@nixpkgs.nixlore.dev>
-In-Reply-To: <350530@nixpkgs.nixlore.dev>
-References: <350530@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ripgrep-all
+Date: Wed, 23 Oct 2024 19:15:01 +0000
+Message-ID: <350367.c2433235209@nixpkgs.nixlore.dev>
+In-Reply-To: <350367@nixpkgs.nixlore.dev>
+References: <350367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350530#issuecomment-2433217445
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350367#issuecomment-2433235209
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is in fact just a freeze, so there isn't anything useful in the logs. Here are the logs with WAYLAND_DEBUG=1 though:
+Does anybody have an idea how the `rga-fzf-open.dSYM` ends up in there? And is this even needed or just an artifact that ends up there for no real reason?
 
-[firefox.log](https://github.com/user-attachments/files/17497119/firefox.log)
-
-
-1. Opened Firefox
-2. Suspended
-3. Turned my PC back on
-4. Killed Firefox
+If the latter is actually the case, we could also just `rm` it before creating the wrappers.

@@ -1,51 +1,47 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.27.1 -> 2.28.0
-Date: Wed, 23 Oct 2024 02:33:00 +0000
-Message-ID: <350607.c2430700538@nixpkgs.nixlore.dev>
-In-Reply-To: <350607@nixpkgs.nixlore.dev>
-References: <350607@nixpkgs.nixlore.dev>
+Subject: Ruff missing python library
+Date: Wed, 23 Oct 2024 02:34:46 +0000
+Message-ID: <350608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350607#issuecomment-2430700538
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350608
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Describe the bug
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The ruff packaging is missing the python library part (https://github.com/astral-sh/ruff/tree/main/python).
 
-Command: `nixpkgs-review pr 350607`
+This is a dependency of packages like https://github.com/businho/pytest-ruff 
 
----
-### `x86_64-linux`
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix-build . -A ruff
 
-  :white_check_mark: 2 packages built:
+### Expected behavior
 
-- fastfetch
-- fastfetch.man
+Have `ruff/__main__.py` in one of the outputs
 
----
-### `aarch64-linux`
+### Notify maintainers
 
-  :white_check_mark: 2 packages built:
+@GaetanLepage @figsoda 
 
-- fastfetch
-- fastfetch.man
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- fastfetch
-- fastfetch.man
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [issues you find important].
 
-- fastfetch
-- fastfetch.man
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350608

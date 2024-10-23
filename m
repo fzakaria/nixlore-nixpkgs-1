@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python312Packages.primp: init at 0.6.4
-Date: Wed, 23 Oct 2024 07:32:56 +0000
-Message-ID: <349614.c2431149747@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 07:45:37 +0000
+Message-ID: <349614.c2431179521@nixpkgs.nixlore.dev>
 In-Reply-To: <349614@nixpkgs.nixlore.dev>
 References: <349614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349614#issuecomment-2431149747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349614#issuecomment-2431179521
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -67,7 +67,7 @@ Command: `nixpkgs-review pr 349614`
 - open-webui
 - open-webui.dist
 
-  :x: 8 packages failed to build:
+  :white_check_mark: 8 packages built:
 
 - python311Packages.duckduckgo-search
 - python311Packages.duckduckgo-search.dist
@@ -81,10 +81,13 @@ Command: `nixpkgs-review pr 349614`
 ---
 ### `aarch64-darwin`
 
-  :x: 10 packages failed to build:
+  :x: 2 packages failed to build:
 
 - open-webui
 - open-webui.dist
+
+  :white_check_mark: 8 packages built:
+
 - python311Packages.duckduckgo-search
 - python311Packages.duckduckgo-search.dist
 - python311Packages.primp

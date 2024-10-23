@@ -1,155 +1,225 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] openjfx{17,21,23}: deduplicate into `generic.nix`
-Date: Wed, 23 Oct 2024 15:43:52 +0000
-Message-ID: <350736.patch.f05216c37302@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] openjfx{17,21,23}: move to `pkgs/by-name`
+Date: Wed, 23 Oct 2024 15:43:53 +0000
+Message-ID: <350736.patch.f2569008ab1a@nixpkgs.nixlore.dev>
 In-Reply-To: <350736@nixpkgs.nixlore.dev>
 References: <350736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736/commits/f05216c37302b8e12e0bc13856e19353a48972c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736/commits/f2569008ab1ab7dae2e2d28c58be6705805e89d6
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/openjdk/openjfx/17/default.nix  |  98 --------
+ pkgs/by-name/op/openjfx/17/deps.json          | 152 +++++++++++++
  .../backport-ffmpeg-6-support-jfx11.patch     |  70 ++++++
  .../backport-ffmpeg-7-support-jfx11.patch     | 155 +++++++++++++
- .../compilers/openjdk/openjfx/17/source.json  |   6 +
- .../compilers/openjdk/openjfx/21/default.nix  |  94 --------
+ pkgs/by-name/op/openjfx/17/source.json        |   6 +
+ pkgs/by-name/op/openjfx/21/deps.json          | 152 +++++++++++++
  .../backport-ffmpeg-7-support-jfx21.patch     | 213 ++++++++++++++++++
- .../compilers/openjdk/openjfx/21/source.json  |   6 +
- .../compilers/openjdk/openjfx/23/default.nix  | 111 ---------
- .../compilers/openjdk/openjfx/23/source.json  |   6 +
+ pkgs/by-name/op/openjfx/21/source.json        |   6 +
+ pkgs/by-name/op/openjfx/23/deps.json          | 152 +++++++++++++
+ pkgs/by-name/op/openjfx/23/source.json        |   6 +
+ pkgs/by-name/op/openjfx/package.nix           | 176 +++++++++++++++
+ .../compilers/openjdk/openjfx/17/deps.json    | 152 -------------
  .../backport-ffmpeg-6-support-jfx11.patch     |  70 ------
  .../backport-ffmpeg-7-support-jfx11.patch     | 155 -------------
+ .../compilers/openjdk/openjfx/17/source.json  |   6 -
+ .../compilers/openjdk/openjfx/21/deps.json    | 152 -------------
  .../backport-ffmpeg-7-support-jfx21.patch     | 213 ------------------
- .../compilers/openjdk/openjfx/generic.nix     | 172 ++++++++------
- pkgs/top-level/java-packages.nix              |   6 +-
- 14 files changed, 567 insertions(+), 808 deletions(-)
- delete mode 100644 pkgs/development/compilers/openjdk/openjfx/17/default.nix
- create mode 100644 pkgs/development/compilers/openjdk/openjfx/17/patches/backport-ffmpeg-6-support-jfx11.patch
- create mode 100644 pkgs/development/compilers/openjdk/openjfx/17/patches/backport-ffmpeg-7-support-jfx11.patch
- create mode 100644 pkgs/development/compilers/openjdk/openjfx/17/source.json
- delete mode 100644 pkgs/development/compilers/openjdk/openjfx/21/default.nix
- create mode 100644 pkgs/development/compilers/openjdk/openjfx/21/patches/backport-ffmpeg-7-support-jfx21.patch
- create mode 100644 pkgs/development/compilers/openjdk/openjfx/21/source.json
- delete mode 100644 pkgs/development/compilers/openjdk/openjfx/23/default.nix
- create mode 100644 pkgs/development/compilers/openjdk/openjfx/23/source.json
- delete mode 100644 pkgs/development/compilers/openjdk/openjfx/backport-ffmpeg-6-support-jfx11.patch
- delete mode 100644 pkgs/development/compilers/openjdk/openjfx/backport-ffmpeg-7-support-jfx11.patch
- delete mode 100644 pkgs/development/compilers/openjdk/openjfx/backport-ffmpeg-7-support-jfx21.patch
+ .../compilers/openjdk/openjfx/21/source.json  |   6 -
+ .../compilers/openjdk/openjfx/23/deps.json    | 152 -------------
+ .../compilers/openjdk/openjfx/23/source.json  |   6 -
+ .../compilers/openjdk/openjfx/generic.nix     | 176 ---------------
+ pkgs/top-level/all-packages.nix               |   5 +-
+ pkgs/top-level/java-packages.nix              |   9 +-
+ 22 files changed, 1093 insertions(+), 1097 deletions(-)
+ create mode 100644 pkgs/by-name/op/openjfx/17/deps.json
+ create mode 100644 pkgs/by-name/op/openjfx/17/patches/backport-ffmpeg-6-support-jfx11.patch
+ create mode 100644 pkgs/by-name/op/openjfx/17/patches/backport-ffmpeg-7-support-jfx11.patch
+ create mode 100644 pkgs/by-name/op/openjfx/17/source.json
+ create mode 100644 pkgs/by-name/op/openjfx/21/deps.json
+ create mode 100644 pkgs/by-name/op/openjfx/21/patches/backport-ffmpeg-7-support-jfx21.patch
+ create mode 100644 pkgs/by-name/op/openjfx/21/source.json
+ create mode 100644 pkgs/by-name/op/openjfx/23/deps.json
+ create mode 100644 pkgs/by-name/op/openjfx/23/source.json
+ create mode 100644 pkgs/by-name/op/openjfx/package.nix
+ delete mode 100644 pkgs/development/compilers/openjdk/openjfx/17/deps.json
+ delete mode 100644 pkgs/development/compilers/openjdk/openjfx/17/patches/backport-ffmpeg-6-support-jfx11.patch
+ delete mode 100644 pkgs/development/compilers/openjdk/openjfx/17/patches/backport-ffmpeg-7-support-jfx11.patch
+ delete mode 100644 pkgs/development/compilers/openjdk/openjfx/17/source.json
+ delete mode 100644 pkgs/development/compilers/openjdk/openjfx/21/deps.json
+ delete mode 100644 pkgs/development/compilers/openjdk/openjfx/21/patches/backport-ffmpeg-7-support-jfx21.patch
+ delete mode 100644 pkgs/development/compilers/openjdk/openjfx/21/source.json
+ delete mode 100644 pkgs/development/compilers/openjdk/openjfx/23/deps.json
+ delete mode 100644 pkgs/development/compilers/openjdk/openjfx/23/source.json
+ delete mode 100644 pkgs/development/compilers/openjdk/openjfx/generic.nix
 
-diff --git a/pkgs/development/compilers/openjdk/openjfx/17/default.nix b/pkgs/development/compilers/openjdk/openjfx/17/default.nix
-deleted file mode 100644
-index d43ffc8b6862..000000000000
---- a/pkgs/development/compilers/openjdk/openjfx/17/default.nix
-+++ /dev/null
-@@ -1,98 +0,0 @@
--{ stdenv, lib, pkgs, fetchFromGitHub, writeText, openjdk17_headless, gradle_7
--, pkg-config, perl, cmake, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib
--, ffmpeg-headless, python3, ruby
--, withMedia ? true
--, withWebKit ? false
--}:
--
--let
--  pname = "openjfx-modular-sdk";
--  major = "17";
--  update = ".0.11";
--  build = "-ga";
--  repover = "${major}${update}${build}";
--  jdk = openjdk17_headless;
--  gradle = gradle_7;
--
--in stdenv.mkDerivation {
--  inherit pname;
--  version = "${major}${update}${build}";
--
--  src = fetchFromGitHub {
--    owner = "openjdk";
--    repo = "jfx${major}u";
--    rev = repover;
--    sha256 = "sha256-9VfXk2EfMebMyVKPohPRP2QXRFf8XemUtfY0JtBCHyw=";
--  };
--
--  patches = [
--    ../backport-ffmpeg-6-support-jfx11.patch
--    ../backport-ffmpeg-7-support-jfx11.patch
--  ];
--
--  buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg-headless ];
--  nativeBuildInputs = [ gradle perl pkg-config cmake gperf python3 ruby ];
--
--  dontUseCmakeConfigure = true;
--
--  config = writeText "gradle.properties" ''
--    CONF = Release
--    JDK_HOME = ${jdk.home}
--    COMPILE_MEDIA = ${lib.boolToString withMedia}
--    COMPILE_WEBKIT = ${lib.boolToString withWebKit}
--  '';
--
--  postPatch = ''
--    # Add missing includes for gcc-13 for webkit build:
--    sed -e '1i #include <cstdio>' \
--      -i modules/javafx.web/src/main/native/Source/bmalloc/bmalloc/Heap.cpp \
--         modules/javafx.web/src/main/native/Source/bmalloc/bmalloc/IsoSharedPageInlines.h
--
--    substituteInPlace modules/javafx.web/src/main/native/Source/JavaScriptCore/offlineasm/parser.rb \
--      --replace-fail "File.exists?" "File.exist?"
--
--    ln -s $config gradle.properties
--  '';
--
--  mitmCache = gradle.fetchDeps {
--    attrPath = "openjfx${major}";
--    pkg = pkgs."openjfx${major}".override { withWebKit = true; };
--    data = ./deps.json;
--  };
--
--  __darwinAllowLocalNetworking = true;
--
--  preBuild = ''
--    export NUMBER_OF_PROCESSORS=$NIX_BUILD_CORES
--    export NIX_CFLAGS_COMPILE="$(pkg-config --cflags glib-2.0) $NIX_CFLAGS_COMPILE"
--  '';
--
--  enableParallelBuilding = false;
--
--  gradleBuildTask = "sdk";
--
--  installPhase = ''
--    cp -r build/modular-sdk $out
--  '';
--
--  stripDebugList = [ "." ];
--
--  postFixup = ''
--    # Remove references to bootstrap.
--    export openjdkOutPath='${jdk.outPath}'
--    find "$out" -name \*.so | while read lib; do
--      new_refs="$(patchelf --print-rpath "$lib" | perl -pe 's,:?\Q$ENV{openjdkOutPath}\E[^:]*,,')"
--      patchelf --set-rpath "$new_refs" "$lib"
--    done
--  '';
--
--  disallowedReferences = [ jdk gradle.jdk ];
--
--  meta = with lib; {
--    homepage = "http://openjdk.java.net/projects/openjfx/";
--    license = licenses.gpl2;
--    description = "Next-generation Java client toolkit";
--    maintainers = with maintainers; [ abbradar ];
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/development/compilers/openjdk/openjfx/17/patches/backport-ffmpeg-6-support-jfx11.patch b/pkgs/development/compilers/openjdk/openjfx/17/patches/backport-ffmpeg-6-support-jfx11.patch
+diff --git a/pkgs/by-name/op/openjfx/17/deps.json b/pkgs/by-name/op/openjfx/17/deps.json
+new file mode 100644
+index 000000000000..a9fa40a91be1
+--- /dev/null
++++ b/pkgs/by-name/op/openjfx/17/deps.json
+@@ -0,0 +1,152 @@
++{
++ "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
++ "!version": 1,
++ "https://download.eclipse.org": {
++  "eclipse/updates/4.6/R-4.6.3-201703010400/plugins/org.eclipse.swt.gtk.linux.x86_64_3.105.3.v20170228-0512": {
++   "jar": "sha256-qWM1HV97griQxJlOFY2AVV2uOLAK87jXPzh1wh/zmLw="
++  }
++ },
++ "https://github.com": {
++  "unicode-org/icu/releases/download/release-71-1/icu4c-71_1-data-bin-l": {
++   "zip": "sha256-pVWIy0BkICsthA5mxhR9SJQHleMNnaEcGl/AaLi5qZM="
++  }
++ },
++ "https://repo.maven.apache.org/maven2": {
++  "com/ibm/icu#icu4j/61.1": {
++   "jar": "sha256-VcmOsYOLKku5oH3Da9N4Uy1k0M3LfO7pFCNoZqfeRGQ=",
++   "pom": "sha256-E7h6QHnOsFUVsZrHoVIDlHB1YB1JQj9xk1ikmACYBWs="
++  },
++  "junit#junit/4.13.2": {
++   "jar": "sha256-jklbY0Rp1k+4rPo0laBly6zIoP/1XOHjEAe+TBbcV9M=",
++   "pom": "sha256-Vptpd+5GA8llwcRsMFj6bpaSkbAWDraWTdCSzYnq3ZQ="
++  },
++  "net/java#jvnet-parent/3": {
++   "pom": "sha256-MPV4nvo53b+WCVqto/wSYMRWH68vcUaGcXyy3FBJR1o="
++  },
++  "org/abego/treelayout#org.abego.treelayout.core/1.0.3": {
++   "jar": "sha256-+l4xOVw5wufUasoPgfcgYJMWB7L6Qb02A46yy2+5MyY=",
++   "pom": "sha256-o7KyI3lDcDVeeSQzrwEvyZNmfAMxviusrYTbwJrOSgw="
++  },
++  "org/antlr#ST4/4.1": {
++   "jar": "sha256-ixzK7Z7cVc0lXZwZxNjaR1bZtvy0NWcSkrQ0cLFtddg=",
++   "pom": "sha256-cz5r2XyjTMbfk6QkPlEeVnPLm4jHSxiETgQqRdUWmHw="
++  },
++  "org/antlr#antlr-master/3.5.2": {
++   "pom": "sha256-QtkaUx6lEA6wm1QaoALDuQjo8oK9c7bi9S83HvEzG9Y="
++  },
++  "org/antlr#antlr-runtime/3.5.2": {
++   "jar": "sha256-zj/I7LEPOemjzdy7LONQ0nLZzT0LHhjm/nPDuTichzQ=",
++   "pom": "sha256-RqnCIAu4sSvXEkqnpQl/9JCZkIMpyFGgTLIFFCCqfyU="
++  },
++  "org/antlr#antlr4-master/4.7.2": {
++   "pom": "sha256-upnLJdI5DzhoDHUChCoO4JWdHmQD4BPM/2mP1YVu6tE="
++  },
++  "org/antlr#antlr4-runtime/4.7.2": {
++   "jar": "sha256-TFGLh9S9/4tEzYy8GvgW6US2Kj/luAt4FQHPH0dZu8Q=",
++   "pom": "sha256-3AnLqYwl08BuSuxRaIXUw68DBiulX0/mKD/JzxdqYPs="
++  },
++  "org/antlr#antlr4/4.7.2": {
++   "pom": "sha256-z56zaUD6xEiBA4wb4/LFjgbmjRq/v9SmjTS72LrFV3E="
++  },
++  "org/antlr#antlr4/4.7.2/complete": {
++   "jar": "sha256-aFI4bXl17/KRcdrgAswiMlFRDTXyka4neUjzgaezgLQ="
++  },
++  "org/apache#apache/13": {
++   "pom": "sha256-/1E9sDYf1BI3vvR4SWi8FarkeNTsCpSW+BEHLMrzhB0="
++  },
++  "org/apache/lucene#lucene-core/7.7.3": {
++   "jar": "sha256-jrAzNcGjxqixiN9012G6qDVplTWCq0QLU0yIRJ6o4N4=",
++   "pom": "sha256-gvilIoHGyLp5dKy6rESzLXbiYAgvP0u+FlwPbkuJFCo="
++  },
++  "org/apache/lucene#lucene-grouping/7.7.3": {
++   "jar": "sha256-L1vNY7JXQ9MMMTmGIk0Qf3XFKThxSVQlNRDFfT9nvrg=",
++   "pom": "sha256-HwStk+IETUCP2SXu4K6ktKHvjAdXe0Jme7U2BgKCImU="
++  },
++  "org/apache/lucene#lucene-parent/7.7.3": {
++   "pom": "sha256-6PrdU9XwBMQN3SNdQ4ZI5yxyVZn+4VQ+ViTV+1AQcwU="
++  },
++  "org/apache/lucene#lucene-queries/7.7.3": {
++   "jar": "sha256-PLWS2wpulWnGrMvbiKmtex2nQo28p5Ia0cWlhl1bQiY=",
++   "pom": "sha256-rkBsiiuw12SllERCefRiihl2vQlB551CzmTgmHxYnFA="
++  },
++  "org/apache/lucene#lucene-queryparser/7.7.3": {
++   "jar": "sha256-F3XJ/o7dlobTt6ZHd4+kTqqW8cwMSZMVCHEz4amDnoQ=",
++   "pom": "sha256-z2klkhWscjC5+tYKXInKDp9bm6rM7dFGlY/76Q9OsNI="
++  },
++  "org/apache/lucene#lucene-sandbox/7.7.3": {
++   "jar": "sha256-VfG38J2uKwytMhw00Vw8/FmgIRviM/Yp0EbEK/FwErc=",
++   "pom": "sha256-1vbdxsz1xvymRH1HD1BJ4WN6xje/HbWuDV8WaP34EiI="
++  },
++  "org/apache/lucene#lucene-solr-grandparent/7.7.3": {
++   "pom": "sha256-Oig3WAynavNq99/i3B0zT8b/XybRDySJnbd3CtfP2f4="
++  },
++  "org/apiguardian#apiguardian-api/1.1.2": {
++   "jar": "sha256-tQlEisUG1gcxnxglN/CzXXEAdYLsdBgyofER5bW3Czg=",
++   "module": "sha256-4IAoExN1s1fR0oc06aT7QhbahLJAZByz7358fWKCI/w=",
++   "pom": "sha256-MjVQgdEJCVw9XTdNWkO09MG3XVSemD71ByPidy5TAqA="
++  },
++  "org/glassfish#javax.json/1.0.4": {
++   "jar": "sha256-Dh3sQKHt6WWUElHtqWiu7gUsxPUDeLwxbMSOgVm9vrQ=",
++   "pom": "sha256-a6+Dg/+pi2bqls1b/B7H8teUY7uYrJgFKWSxIcIhLVQ="
++  },
++  "org/glassfish#json/1.0.4": {
++   "pom": "sha256-bXxoQjEV+SFxjZRPhZkktMaFIX7AOkn3BFWossqpcuY="
++  },
++  "org/hamcrest#hamcrest-core/1.3": {
++   "jar": "sha256-Zv3vkelzk0jfeglqo4SlaF9Oh1WEzOiThqekclHE2Ok=",
++   "pom": "sha256-/eOGp5BRc6GxA95quCBydYS1DQ4yKC4nl3h8IKZP+pM="
++  },
++  "org/hamcrest#hamcrest-parent/1.3": {
++   "pom": "sha256-bVNflO+2Y722gsnyelAzU5RogAlkK6epZ3UEvBvkEps="
++  },
++  "org/junit#junit-bom/5.8.1": {
++   "module": "sha256-a4LLpSoTSxPBmC8M+WIsbUhTcdQLmJJG8xJOOwpbGFQ=",
++   "pom": "sha256-733Ef45KFoZPR3lyjofteFOYGeT7iSdoqdprjvkD+GM="
++  },
++  "org/junit/jupiter#junit-jupiter-api/5.8.1": {
++   "jar": "sha256-zjN0p++6YF4tK2mj/vkBNAMrqz7MPthXmkhxscLEcpw=",
++   "module": "sha256-DWnbwja33Kq0ynNpqlYOmwqbvvf5WIgv+0hTPLunwJ0=",
++   "pom": "sha256-d61+1KYwutH8h0agpuZ1wj+2lAsnq2LMyzTk/Pz+Ob8="
++  },
++  "org/junit/jupiter#junit-jupiter-engine/5.8.1": {
++   "jar": "sha256-Rom8kCJVoZ/pgndoO6MjHAlNEHxUyNNfK2+cl9ImQY4=",
++   "module": "sha256-aHkP7DP5ew7IQM9HrEDuDHLgVvEiyg88ZkZ0M0mTdpk=",
++   "pom": "sha256-qjIKMYpyceMyYsSA/POZZbmobap2Zm63dTQrgOnN1F4="
++  },
++  "org/junit/jupiter#junit-jupiter-params/5.8.1": {
++   "jar": "sha256-OJuNE6jYhy/L1PDrp7LEavxihBn5obKjqfkyQaBqchg=",
++   "module": "sha256-Ek1gPG2AMzZtjKRxY2tEbji5zBvQEPMpVCNYGHr6hl4=",
++   "pom": "sha256-OrrKWfvfJTMg9yRCwQPjnOQDjcEf6MSJ28ScwjoHHws="
++  },
++  "org/junit/jupiter#junit-jupiter/5.8.1": {
++   "jar": "sha256-jxBJ7iSzShC2DNgQBICZ94HCZYzeIYHoMUlqswqYKYU=",
++   "module": "sha256-LjS6TIWMOM0KNlr//syTKnGWzpOF4utUBZQuWBwV/1w=",
++   "pom": "sha256-rssFDSMtOT9Az/EfjMMPUrZslQpB+IOSXIEULt7l9PU="
++  },
++  "org/junit/platform#junit-platform-commons/1.8.1": {
++   "jar": "sha256-+k+mjIvVTdDLScP8vpsuQvTaa+2+fnzPKgXxoeYJtZM=",
++   "module": "sha256-aY/QVBrLfv/GZZhI/Qx91QEKSfFfDBy6Q+U1gH+Q9ms=",
++   "pom": "sha256-4ZcoLlLnANEriJie3FSJh0aTUC5KqJB6zwgpgBq6bUQ="
++  },
++  "org/junit/platform#junit-platform-engine/1.8.1": {
++   "jar": "sha256-cCho7X6GubRnLt4PHhhekFusqa+rV3RqfGUL48e8oEc=",
++   "module": "sha256-2fQgpkU5o+32D4DfDG/XIrdQcldEx5ykD30lrlbKS6Q=",
++   "pom": "sha256-hqrU5ld1TkOgDfIm3VTIrsHsarZTP1ASGQfkZi3i5fI="
++  },
++  "org/junit/vintage#junit-vintage-engine/5.8.1": {
++   "jar": "sha256-F2tTzRvb+SM+lsiwx6nluGQoL7veukO1zq/e2ymkkVY=",
++   "module": "sha256-nOn6Lk7mp0DWEBAlMEYqcc4PqdLxQYUi5LK9tgcvZ5o=",
++   "pom": "sha256-Ndc3M08dvouMVnZ/oVCKwbVEsB1P5cmXl76QA+5YGxI="
++  },
++  "org/opentest4j#opentest4j/1.2.0": {
++   "jar": "sha256-WIEt5giY2Xb7ge87YtoFxmBMGP1KJJ9QRCgkefwoavI=",
++   "pom": "sha256-qW5nGBbB/4gDvex0ySQfAlvfsnfaXStO4CJmQFk2+ZQ="
++  },
++  "org/sonatype/oss#oss-parent/7": {
++   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
++  },
++  "org/sonatype/oss#oss-parent/9": {
++   "pom": "sha256-+0AmX5glSCEv+C42LllzKyGH7G8NgBgohcFO8fmCgno="
++  }
++ }
++}
+diff --git a/pkgs/by-name/op/openjfx/17/patches/backport-ffmpeg-6-support-jfx11.patch b/pkgs/by-name/op/openjfx/17/patches/backport-ffmpeg-6-support-jfx11.patch
 new file mode 100644
 index 000000000000..2d75ecb9562a
 --- /dev/null
-+++ b/pkgs/development/compilers/openjdk/openjfx/17/patches/backport-ffmpeg-6-support-jfx11.patch
++++ b/pkgs/by-name/op/openjfx/17/patches/backport-ffmpeg-6-support-jfx11.patch
 @@ -0,0 +1,70 @@
 +Backported from <https://github.com/openjdk/jfx/pull/1259>.
 +
@@ -221,11 +291,11 @@ index 000000000000..2d75ecb9562a
 + 
 + /*
 +  * Callback passed to dl_iterate_phdr(): finds the path of
-diff --git a/pkgs/development/compilers/openjdk/openjfx/17/patches/backport-ffmpeg-7-support-jfx11.patch b/pkgs/development/compilers/openjdk/openjfx/17/patches/backport-ffmpeg-7-support-jfx11.patch
+diff --git a/pkgs/by-name/op/openjfx/17/patches/backport-ffmpeg-7-support-jfx11.patch b/pkgs/by-name/op/openjfx/17/patches/backport-ffmpeg-7-support-jfx11.patch
 new file mode 100644
 index 000000000000..edd49ddf4a99
 --- /dev/null
-+++ b/pkgs/development/compilers/openjdk/openjfx/17/patches/backport-ffmpeg-7-support-jfx11.patch
++++ b/pkgs/by-name/op/openjfx/17/patches/backport-ffmpeg-7-support-jfx11.patch
 @@ -0,0 +1,155 @@
 +Backported from <https://github.com/openjdk/jfx/pull/1552>.
 +
@@ -382,11 +452,11 @@ index 000000000000..edd49ddf4a99
 +                     GST_BUFFER_DURATION(outbuf) = GST_BUFFER_DURATION(buf); // Duration for video usually same
 +                 }
 + 
-diff --git a/pkgs/development/compilers/openjdk/openjfx/17/source.json b/pkgs/development/compilers/openjdk/openjfx/17/source.json
+diff --git a/pkgs/by-name/op/openjfx/17/source.json b/pkgs/by-name/op/openjfx/17/source.json
 new file mode 100644
 index 000000000000..932875548f4b
 --- /dev/null
-+++ b/pkgs/development/compilers/openjdk/openjfx/17/source.json
++++ b/pkgs/by-name/op/openjfx/17/source.json
 @@ -0,0 +1,6 @@
 +{
 +  "owner": "openjdk",
@@ -394,111 +464,169 @@ index 000000000000..932875548f4b
 +  "rev": "17.0.11-ga",
 +  "sha256": "sha256-9VfXk2EfMebMyVKPohPRP2QXRFf8XemUtfY0JtBCHyw="
 +}
-diff --git a/pkgs/development/compilers/openjdk/openjfx/21/default.nix b/pkgs/development/compilers/openjdk/openjfx/21/default.nix
-deleted file mode 100644
-index 5266f5d8072f..000000000000
---- a/pkgs/development/compilers/openjdk/openjfx/21/default.nix
-+++ /dev/null
-@@ -1,94 +0,0 @@
--{ stdenv, lib, pkgs, fetchFromGitHub, writeText
--, openjdk21_headless, gradle_7, pkg-config, perl, cmake, gperf, gtk2, gtk3, libXtst
--, libXxf86vm, glib, alsa-lib, ffmpeg, python3, ruby
--, withMedia ? true
--, withWebKit ? false
--}:
--
--let
--  pname = "openjfx-modular-sdk";
--  major = "21";
--  update = ".0.3";
--  build = "-ga";
--  repover = "${major}${update}${build}";
--  jdk = openjdk21_headless;
--  gradle = gradle_7;
--
--in stdenv.mkDerivation {
--  inherit pname;
--  version = "${major}${update}${build}";
--
--  src = fetchFromGitHub {
--    owner = "openjdk";
--    repo = "jfx21u";
--    rev = repover;
--    hash = "sha256-7z0GIbkQwG9mXY9dssaicqaKpMo3FkNEpyAvkswoQQ4=";
--  };
--
--  patches = [
--    ../backport-ffmpeg-7-support-jfx21.patch
--  ];
--
--  buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg ];
--  nativeBuildInputs = [ gradle perl pkg-config cmake gperf python3 ruby ];
--
--  dontUseCmakeConfigure = true;
--
--  config = writeText "gradle.properties" ''
--    CONF = Release
--    JDK_HOME = ${jdk.home}
--    COMPILE_MEDIA = ${lib.boolToString withMedia}
--    COMPILE_WEBKIT = ${lib.boolToString withWebKit}
--  '';
--
--  postPatch = ''
--    # Add missing includes for gcc-13 for webkit build:
--    sed -e '1i #include <cstdio>' \
--      -i modules/javafx.web/src/main/native/Source/bmalloc/bmalloc/Heap.cpp \
--         modules/javafx.web/src/main/native/Source/bmalloc/bmalloc/IsoSharedPageInlines.h
--
--    ln -s $config gradle.properties
--  '';
--
--  mitmCache = gradle.fetchDeps {
--    attrPath = "openjfx${major}";
--    pkg = pkgs."openjfx${major}".override { withWebKit = true; };
--    data = ./deps.json;
--  };
--
--  __darwinAllowLocalNetworking = true;
--
--  preBuild = ''
--    export NUMBER_OF_PROCESSORS=$NIX_BUILD_CORES
--    export NIX_CFLAGS_COMPILE="$(pkg-config --cflags glib-2.0) $NIX_CFLAGS_COMPILE"
--  '';
--
--  enableParallelBuilding = false;
--
--  gradleBuildTask = "sdk";
--
--  installPhase = ''
--    cp -r build/modular-sdk $out
--  '';
--
--  stripDebugList = [ "." ];
--
--  postFixup = ''
--    # Remove references to bootstrap.
--    export openjdkOutPath='${jdk.outPath}'
--    find "$out" -name \*.so | while read lib; do
--      new_refs="$(patchelf --print-rpath "$lib" | perl -pe 's,:?\Q$ENV{openjdkOutPath}\E[^:]*,,')"
--      patchelf --set-rpath "$new_refs" "$lib"
--    done
--  '';
--
--  disallowedReferences = [ jdk gradle.jdk ];
--
--  meta = with lib; {
--    homepage = "https://openjdk.org/projects/openjfx/";
--    license = licenses.gpl2Classpath;
--    description = "Next-generation Java client toolkit";
--    maintainers = with maintainers; [ abbradar ];
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/development/compilers/openjdk/openjfx/21/patches/backport-ffmpeg-7-support-jfx21.patch b/pkgs/development/compilers/openjdk/openjfx/21/patches/backport-ffmpeg-7-support-jfx21.patch
+diff --git a/pkgs/by-name/op/openjfx/21/deps.json b/pkgs/by-name/op/openjfx/21/deps.json
+new file mode 100644
+index 000000000000..ec1816339f40
+--- /dev/null
++++ b/pkgs/by-name/op/openjfx/21/deps.json
+@@ -0,0 +1,152 @@
++{
++ "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
++ "!version": 1,
++ "https://download.eclipse.org": {
++  "eclipse/updates/4.6/R-4.6.3-201703010400/plugins/org.eclipse.swt.gtk.linux.x86_64_3.105.3.v20170228-0512": {
++   "jar": "sha256-qWM1HV97griQxJlOFY2AVV2uOLAK87jXPzh1wh/zmLw="
++  }
++ },
++ "https://github.com": {
++  "unicode-org/icu/releases/download/release-73-1/icu4c-73_1-data-bin-l": {
++   "zip": "sha256-QDgpjuAqDDiRcYXvj/Tr3pyLVSx3f9A+TfbGtLGCXiA="
++  }
++ },
++ "https://repo.maven.apache.org/maven2": {
++  "com/ibm/icu#icu4j/61.1": {
++   "jar": "sha256-VcmOsYOLKku5oH3Da9N4Uy1k0M3LfO7pFCNoZqfeRGQ=",
++   "pom": "sha256-E7h6QHnOsFUVsZrHoVIDlHB1YB1JQj9xk1ikmACYBWs="
++  },
++  "junit#junit/4.13.2": {
++   "jar": "sha256-jklbY0Rp1k+4rPo0laBly6zIoP/1XOHjEAe+TBbcV9M=",
++   "pom": "sha256-Vptpd+5GA8llwcRsMFj6bpaSkbAWDraWTdCSzYnq3ZQ="
++  },
++  "net/java#jvnet-parent/3": {
++   "pom": "sha256-MPV4nvo53b+WCVqto/wSYMRWH68vcUaGcXyy3FBJR1o="
++  },
++  "org/abego/treelayout#org.abego.treelayout.core/1.0.3": {
++   "jar": "sha256-+l4xOVw5wufUasoPgfcgYJMWB7L6Qb02A46yy2+5MyY=",
++   "pom": "sha256-o7KyI3lDcDVeeSQzrwEvyZNmfAMxviusrYTbwJrOSgw="
++  },
++  "org/antlr#ST4/4.1": {
++   "jar": "sha256-ixzK7Z7cVc0lXZwZxNjaR1bZtvy0NWcSkrQ0cLFtddg=",
++   "pom": "sha256-cz5r2XyjTMbfk6QkPlEeVnPLm4jHSxiETgQqRdUWmHw="
++  },
++  "org/antlr#antlr-master/3.5.2": {
++   "pom": "sha256-QtkaUx6lEA6wm1QaoALDuQjo8oK9c7bi9S83HvEzG9Y="
++  },
++  "org/antlr#antlr-runtime/3.5.2": {
++   "jar": "sha256-zj/I7LEPOemjzdy7LONQ0nLZzT0LHhjm/nPDuTichzQ=",
++   "pom": "sha256-RqnCIAu4sSvXEkqnpQl/9JCZkIMpyFGgTLIFFCCqfyU="
++  },
++  "org/antlr#antlr4-master/4.7.2": {
++   "pom": "sha256-upnLJdI5DzhoDHUChCoO4JWdHmQD4BPM/2mP1YVu6tE="
++  },
++  "org/antlr#antlr4-runtime/4.7.2": {
++   "jar": "sha256-TFGLh9S9/4tEzYy8GvgW6US2Kj/luAt4FQHPH0dZu8Q=",
++   "pom": "sha256-3AnLqYwl08BuSuxRaIXUw68DBiulX0/mKD/JzxdqYPs="
++  },
++  "org/antlr#antlr4/4.7.2": {
++   "pom": "sha256-z56zaUD6xEiBA4wb4/LFjgbmjRq/v9SmjTS72LrFV3E="
++  },
++  "org/antlr#antlr4/4.7.2/complete": {
++   "jar": "sha256-aFI4bXl17/KRcdrgAswiMlFRDTXyka4neUjzgaezgLQ="
++  },
++  "org/apache#apache/13": {
++   "pom": "sha256-/1E9sDYf1BI3vvR4SWi8FarkeNTsCpSW+BEHLMrzhB0="
++  },
++  "org/apache/lucene#lucene-core/7.7.3": {
++   "jar": "sha256-jrAzNcGjxqixiN9012G6qDVplTWCq0QLU0yIRJ6o4N4=",
++   "pom": "sha256-gvilIoHGyLp5dKy6rESzLXbiYAgvP0u+FlwPbkuJFCo="
++  },
++  "org/apache/lucene#lucene-grouping/7.7.3": {
++   "jar": "sha256-L1vNY7JXQ9MMMTmGIk0Qf3XFKThxSVQlNRDFfT9nvrg=",
++   "pom": "sha256-HwStk+IETUCP2SXu4K6ktKHvjAdXe0Jme7U2BgKCImU="
++  },
++  "org/apache/lucene#lucene-parent/7.7.3": {
++   "pom": "sha256-6PrdU9XwBMQN3SNdQ4ZI5yxyVZn+4VQ+ViTV+1AQcwU="
++  },
++  "org/apache/lucene#lucene-queries/7.7.3": {
++   "jar": "sha256-PLWS2wpulWnGrMvbiKmtex2nQo28p5Ia0cWlhl1bQiY=",
++   "pom": "sha256-rkBsiiuw12SllERCefRiihl2vQlB551CzmTgmHxYnFA="
++  },
++  "org/apache/lucene#lucene-queryparser/7.7.3": {
++   "jar": "sha256-F3XJ/o7dlobTt6ZHd4+kTqqW8cwMSZMVCHEz4amDnoQ=",
++   "pom": "sha256-z2klkhWscjC5+tYKXInKDp9bm6rM7dFGlY/76Q9OsNI="
++  },
++  "org/apache/lucene#lucene-sandbox/7.7.3": {
++   "jar": "sha256-VfG38J2uKwytMhw00Vw8/FmgIRviM/Yp0EbEK/FwErc=",
++   "pom": "sha256-1vbdxsz1xvymRH1HD1BJ4WN6xje/HbWuDV8WaP34EiI="
++  },
++  "org/apache/lucene#lucene-solr-grandparent/7.7.3": {
++   "pom": "sha256-Oig3WAynavNq99/i3B0zT8b/XybRDySJnbd3CtfP2f4="
++  },
++  "org/apiguardian#apiguardian-api/1.1.2": {
++   "jar": "sha256-tQlEisUG1gcxnxglN/CzXXEAdYLsdBgyofER5bW3Czg=",
++   "module": "sha256-4IAoExN1s1fR0oc06aT7QhbahLJAZByz7358fWKCI/w=",
++   "pom": "sha256-MjVQgdEJCVw9XTdNWkO09MG3XVSemD71ByPidy5TAqA="
++  },
++  "org/glassfish#javax.json/1.0.4": {
++   "jar": "sha256-Dh3sQKHt6WWUElHtqWiu7gUsxPUDeLwxbMSOgVm9vrQ=",
++   "pom": "sha256-a6+Dg/+pi2bqls1b/B7H8teUY7uYrJgFKWSxIcIhLVQ="
++  },
++  "org/glassfish#json/1.0.4": {
++   "pom": "sha256-bXxoQjEV+SFxjZRPhZkktMaFIX7AOkn3BFWossqpcuY="
++  },
++  "org/hamcrest#hamcrest-core/1.3": {
++   "jar": "sha256-Zv3vkelzk0jfeglqo4SlaF9Oh1WEzOiThqekclHE2Ok=",
++   "pom": "sha256-/eOGp5BRc6GxA95quCBydYS1DQ4yKC4nl3h8IKZP+pM="
++  },
++  "org/hamcrest#hamcrest-parent/1.3": {
++   "pom": "sha256-bVNflO+2Y722gsnyelAzU5RogAlkK6epZ3UEvBvkEps="
++  },
++  "org/junit#junit-bom/5.8.1": {
++   "module": "sha256-a4LLpSoTSxPBmC8M+WIsbUhTcdQLmJJG8xJOOwpbGFQ=",
++   "pom": "sha256-733Ef45KFoZPR3lyjofteFOYGeT7iSdoqdprjvkD+GM="
++  },
++  "org/junit/jupiter#junit-jupiter-api/5.8.1": {
++   "jar": "sha256-zjN0p++6YF4tK2mj/vkBNAMrqz7MPthXmkhxscLEcpw=",
++   "module": "sha256-DWnbwja33Kq0ynNpqlYOmwqbvvf5WIgv+0hTPLunwJ0=",
++   "pom": "sha256-d61+1KYwutH8h0agpuZ1wj+2lAsnq2LMyzTk/Pz+Ob8="
++  },
++  "org/junit/jupiter#junit-jupiter-engine/5.8.1": {
++   "jar": "sha256-Rom8kCJVoZ/pgndoO6MjHAlNEHxUyNNfK2+cl9ImQY4=",
++   "module": "sha256-aHkP7DP5ew7IQM9HrEDuDHLgVvEiyg88ZkZ0M0mTdpk=",
++   "pom": "sha256-qjIKMYpyceMyYsSA/POZZbmobap2Zm63dTQrgOnN1F4="
++  },
++  "org/junit/jupiter#junit-jupiter-params/5.8.1": {
++   "jar": "sha256-OJuNE6jYhy/L1PDrp7LEavxihBn5obKjqfkyQaBqchg=",
++   "module": "sha256-Ek1gPG2AMzZtjKRxY2tEbji5zBvQEPMpVCNYGHr6hl4=",
++   "pom": "sha256-OrrKWfvfJTMg9yRCwQPjnOQDjcEf6MSJ28ScwjoHHws="
++  },
++  "org/junit/jupiter#junit-jupiter/5.8.1": {
++   "jar": "sha256-jxBJ7iSzShC2DNgQBICZ94HCZYzeIYHoMUlqswqYKYU=",
++   "module": "sha256-LjS6TIWMOM0KNlr//syTKnGWzpOF4utUBZQuWBwV/1w=",
++   "pom": "sha256-rssFDSMtOT9Az/EfjMMPUrZslQpB+IOSXIEULt7l9PU="
++  },
++  "org/junit/platform#junit-platform-commons/1.8.1": {
++   "jar": "sha256-+k+mjIvVTdDLScP8vpsuQvTaa+2+fnzPKgXxoeYJtZM=",
++   "module": "sha256-aY/QVBrLfv/GZZhI/Qx91QEKSfFfDBy6Q+U1gH+Q9ms=",
++   "pom": "sha256-4ZcoLlLnANEriJie3FSJh0aTUC5KqJB6zwgpgBq6bUQ="
++  },
++  "org/junit/platform#junit-platform-engine/1.8.1": {
++   "jar": "sha256-cCho7X6GubRnLt4PHhhekFusqa+rV3RqfGUL48e8oEc=",
++   "module": "sha256-2fQgpkU5o+32D4DfDG/XIrdQcldEx5ykD30lrlbKS6Q=",
++   "pom": "sha256-hqrU5ld1TkOgDfIm3VTIrsHsarZTP1ASGQfkZi3i5fI="
++  },
++  "org/junit/vintage#junit-vintage-engine/5.8.1": {
++   "jar": "sha256-F2tTzRvb+SM+lsiwx6nluGQoL7veukO1zq/e2ymkkVY=",
++   "module": "sha256-nOn6Lk7mp0DWEBAlMEYqcc4PqdLxQYUi5LK9tgcvZ5o=",
++   "pom": "sha256-Ndc3M08dvouMVnZ/oVCKwbVEsB1P5cmXl76QA+5YGxI="
++  },
++  "org/opentest4j#opentest4j/1.2.0": {
++   "jar": "sha256-WIEt5giY2Xb7ge87YtoFxmBMGP1KJJ9QRCgkefwoavI=",
++   "pom": "sha256-qW5nGBbB/4gDvex0ySQfAlvfsnfaXStO4CJmQFk2+ZQ="
++  },
++  "org/sonatype/oss#oss-parent/7": {
++   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
++  },
++  "org/sonatype/oss#oss-parent/9": {
++   "pom": "sha256-+0AmX5glSCEv+C42LllzKyGH7G8NgBgohcFO8fmCgno="
++  }
++ }
++}
+diff --git a/pkgs/by-name/op/openjfx/21/patches/backport-ffmpeg-7-support-jfx21.patch b/pkgs/by-name/op/openjfx/21/patches/backport-ffmpeg-7-support-jfx21.patch
 new file mode 100644
 index 000000000000..3e746b0cab8f
 --- /dev/null
-+++ b/pkgs/development/compilers/openjdk/openjfx/21/patches/backport-ffmpeg-7-support-jfx21.patch
++++ b/pkgs/by-name/op/openjfx/21/patches/backport-ffmpeg-7-support-jfx21.patch
 @@ -0,0 +1,213 @@
 +Backported from <https://github.com/openjdk/jfx/pull/1552>.
 +
@@ -713,11 +841,11 @@ index 000000000000..3e746b0cab8f
 +                     GST_BUFFER_DURATION(outbuf) = GST_BUFFER_DURATION(buf); // Duration for video usually same
 +                 }
 + 
-diff --git a/pkgs/development/compilers/openjdk/openjfx/21/source.json b/pkgs/development/compilers/openjdk/openjfx/21/source.json
+diff --git a/pkgs/by-name/op/openjfx/21/source.json b/pkgs/by-name/op/openjfx/21/source.json
 new file mode 100644
 index 000000000000..adecaa605bcc
 --- /dev/null
-+++ b/pkgs/development/compilers/openjdk/openjfx/21/source.json
++++ b/pkgs/by-name/op/openjfx/21/source.json
 @@ -0,0 +1,6 @@
 +{
 +  "hash": "sha256-7z0GIbkQwG9mXY9dssaicqaKpMo3FkNEpyAvkswoQQ4=",
@@ -725,128 +853,169 @@ index 000000000000..adecaa605bcc
 +  "repo": "jfx21u",
 +  "rev": "21.0.3-ga"
 +}
-diff --git a/pkgs/development/compilers/openjdk/openjfx/23/default.nix b/pkgs/development/compilers/openjdk/openjfx/23/default.nix
-deleted file mode 100644
-index 70677e247646..000000000000
---- a/pkgs/development/compilers/openjdk/openjfx/23/default.nix
-+++ /dev/null
-@@ -1,111 +0,0 @@
--{ stdenv
--, lib
--, pkgs
--, fetchFromGitHub
--, fetchpatch2
--, writeText
--, openjdk23_headless
--, gradle
--, pkg-config
--, perl
--, cmake
--, gperf
--, gtk2
--, gtk3
--, libXtst
--, libXxf86vm
--, glib
--, alsa-lib
--, ffmpeg
--, python3
--, ruby
--, withMedia ? true
--, withWebKit ? false
--}:
--
--let
--  pname = "openjfx-modular-sdk";
--  major = "23";
--  update = "";
--  build = "-ga";
--  repover = "${major}${update}${build}";
--  jdk = openjdk23_headless;
--
--in stdenv.mkDerivation {
--  inherit pname;
--  version = "${major}${update}${build}";
--
--  src = fetchFromGitHub {
--    owner = "openjdk";
--    repo = "jfx23u";
--    rev = repover;
--    hash = "sha256-a/ev91Rq7D3z9O56ZZQCgvvbfj5GBt5Lonow2NH3s/E=";
--  };
--
--  patches = [
--    # 8338701: Provide media support for libavcodec version 61
--    # <https://github.com/openjdk/jfx23u/pull/18>
--    (fetchpatch2 {
--      url = "https://github.com/openjdk/jfx23u/commit/aba60fda1c82f00e8e685107592305c403a31287.patch?full_index=1";
--      hash = "sha256-+aRhTwi4VQthAq1SH1jxPl0mTosNMKoTY52jm+jiKso=";
--    })
--  ];
--
--  buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg ];
--  nativeBuildInputs = [ gradle perl pkg-config cmake gperf python3 ruby ];
--
--  dontUseCmakeConfigure = true;
--
--  config = writeText "gradle.properties" ''
--    CONF = Release
--    JDK_HOME = ${jdk.home}
--    COMPILE_MEDIA = ${lib.boolToString withMedia}
--    COMPILE_WEBKIT = ${lib.boolToString withWebKit}
--  '';
--
--  postPatch = ''
--    ln -s $config gradle.properties
--  '';
--
--  mitmCache = gradle.fetchDeps {
--    attrPath = "openjfx${major}";
--    pkg = pkgs."openjfx${major}".override { withWebKit = true; };
--    data = ./deps.json;
--  };
--
--  __darwinAllowLocalNetworking = true;
--
--  preBuild = ''
--    export NUMBER_OF_PROCESSORS=$NIX_BUILD_CORES
--    export NIX_CFLAGS_COMPILE="$(pkg-config --cflags glib-2.0) $NIX_CFLAGS_COMPILE"
--  '';
--
--  enableParallelBuilding = false;
--
--  gradleBuildTask = "sdk";
--
--  installPhase = ''
--    cp -r build/modular-sdk $out
--  '';
--
--  stripDebugList = [ "." ];
--
--  postFixup = ''
--    # Remove references to bootstrap.
--    export openjdkOutPath='${jdk.outPath}'
--    find "$out" -name \*.so | while read lib; do
--      new_refs="$(patchelf --print-rpath "$lib" | perl -pe 's,:?\Q$ENV{openjdkOutPath}\E[^:]*,,')"
--      patchelf --set-rpath "$new_refs" "$lib"
--    done
--  '';
--
--  disallowedReferences = [ jdk gradle.jdk ];
--
--  meta = with lib; {
--    homepage = "https://openjdk.org/projects/openjfx/";
--    license = licenses.gpl2Classpath;
--    description = "Next-generation Java client toolkit";
--    maintainers = with maintainers; [ abbradar ];
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/development/compilers/openjdk/openjfx/23/source.json b/pkgs/development/compilers/openjdk/openjfx/23/source.json
+diff --git a/pkgs/by-name/op/openjfx/23/deps.json b/pkgs/by-name/op/openjfx/23/deps.json
+new file mode 100644
+index 000000000000..a5b5a76852bf
+--- /dev/null
++++ b/pkgs/by-name/op/openjfx/23/deps.json
+@@ -0,0 +1,152 @@
++{
++ "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
++ "!version": 1,
++ "https://download.eclipse.org": {
++  "eclipse/updates/4.30/R-4.30-202312010110/plugins/org.eclipse.swt.gtk.linux.x86_64_3.124.200.v20231113-1355": {
++   "jar": "sha256-Q048o4oWnZ9Y33AxXiSxbxEeayfbWOf1HoxtoLS4SIs="
++  }
++ },
++ "https://github.com": {
++  "unicode-org/icu/releases/download/release-74-2/icu4c-74_2-data-bin-l": {
++   "zip": "sha256-Ks2xuYIigECWPRg7LdnTISUsYT4PTbIT1LvBBBfN5Wk="
++  }
++ },
++ "https://repo.maven.apache.org/maven2": {
++  "com/ibm/icu#icu4j/61.1": {
++   "jar": "sha256-VcmOsYOLKku5oH3Da9N4Uy1k0M3LfO7pFCNoZqfeRGQ=",
++   "pom": "sha256-E7h6QHnOsFUVsZrHoVIDlHB1YB1JQj9xk1ikmACYBWs="
++  },
++  "junit#junit/4.13.2": {
++   "jar": "sha256-jklbY0Rp1k+4rPo0laBly6zIoP/1XOHjEAe+TBbcV9M=",
++   "pom": "sha256-Vptpd+5GA8llwcRsMFj6bpaSkbAWDraWTdCSzYnq3ZQ="
++  },
++  "net/java#jvnet-parent/3": {
++   "pom": "sha256-MPV4nvo53b+WCVqto/wSYMRWH68vcUaGcXyy3FBJR1o="
++  },
++  "org/abego/treelayout#org.abego.treelayout.core/1.0.3": {
++   "jar": "sha256-+l4xOVw5wufUasoPgfcgYJMWB7L6Qb02A46yy2+5MyY=",
++   "pom": "sha256-o7KyI3lDcDVeeSQzrwEvyZNmfAMxviusrYTbwJrOSgw="
++  },
++  "org/antlr#ST4/4.1": {
++   "jar": "sha256-ixzK7Z7cVc0lXZwZxNjaR1bZtvy0NWcSkrQ0cLFtddg=",
++   "pom": "sha256-cz5r2XyjTMbfk6QkPlEeVnPLm4jHSxiETgQqRdUWmHw="
++  },
++  "org/antlr#antlr-master/3.5.2": {
++   "pom": "sha256-QtkaUx6lEA6wm1QaoALDuQjo8oK9c7bi9S83HvEzG9Y="
++  },
++  "org/antlr#antlr-runtime/3.5.2": {
++   "jar": "sha256-zj/I7LEPOemjzdy7LONQ0nLZzT0LHhjm/nPDuTichzQ=",
++   "pom": "sha256-RqnCIAu4sSvXEkqnpQl/9JCZkIMpyFGgTLIFFCCqfyU="
++  },
++  "org/antlr#antlr4-master/4.7.2": {
++   "pom": "sha256-upnLJdI5DzhoDHUChCoO4JWdHmQD4BPM/2mP1YVu6tE="
++  },
++  "org/antlr#antlr4-runtime/4.7.2": {
++   "jar": "sha256-TFGLh9S9/4tEzYy8GvgW6US2Kj/luAt4FQHPH0dZu8Q=",
++   "pom": "sha256-3AnLqYwl08BuSuxRaIXUw68DBiulX0/mKD/JzxdqYPs="
++  },
++  "org/antlr#antlr4/4.7.2": {
++   "pom": "sha256-z56zaUD6xEiBA4wb4/LFjgbmjRq/v9SmjTS72LrFV3E="
++  },
++  "org/antlr#antlr4/4.7.2/complete": {
++   "jar": "sha256-aFI4bXl17/KRcdrgAswiMlFRDTXyka4neUjzgaezgLQ="
++  },
++  "org/apache#apache/13": {
++   "pom": "sha256-/1E9sDYf1BI3vvR4SWi8FarkeNTsCpSW+BEHLMrzhB0="
++  },
++  "org/apache/lucene#lucene-core/7.7.3": {
++   "jar": "sha256-jrAzNcGjxqixiN9012G6qDVplTWCq0QLU0yIRJ6o4N4=",
++   "pom": "sha256-gvilIoHGyLp5dKy6rESzLXbiYAgvP0u+FlwPbkuJFCo="
++  },
++  "org/apache/lucene#lucene-grouping/7.7.3": {
++   "jar": "sha256-L1vNY7JXQ9MMMTmGIk0Qf3XFKThxSVQlNRDFfT9nvrg=",
++   "pom": "sha256-HwStk+IETUCP2SXu4K6ktKHvjAdXe0Jme7U2BgKCImU="
++  },
++  "org/apache/lucene#lucene-parent/7.7.3": {
++   "pom": "sha256-6PrdU9XwBMQN3SNdQ4ZI5yxyVZn+4VQ+ViTV+1AQcwU="
++  },
++  "org/apache/lucene#lucene-queries/7.7.3": {
++   "jar": "sha256-PLWS2wpulWnGrMvbiKmtex2nQo28p5Ia0cWlhl1bQiY=",
++   "pom": "sha256-rkBsiiuw12SllERCefRiihl2vQlB551CzmTgmHxYnFA="
++  },
++  "org/apache/lucene#lucene-queryparser/7.7.3": {
++   "jar": "sha256-F3XJ/o7dlobTt6ZHd4+kTqqW8cwMSZMVCHEz4amDnoQ=",
++   "pom": "sha256-z2klkhWscjC5+tYKXInKDp9bm6rM7dFGlY/76Q9OsNI="
++  },
++  "org/apache/lucene#lucene-sandbox/7.7.3": {
++   "jar": "sha256-VfG38J2uKwytMhw00Vw8/FmgIRviM/Yp0EbEK/FwErc=",
++   "pom": "sha256-1vbdxsz1xvymRH1HD1BJ4WN6xje/HbWuDV8WaP34EiI="
++  },
++  "org/apache/lucene#lucene-solr-grandparent/7.7.3": {
++   "pom": "sha256-Oig3WAynavNq99/i3B0zT8b/XybRDySJnbd3CtfP2f4="
++  },
++  "org/apiguardian#apiguardian-api/1.1.2": {
++   "jar": "sha256-tQlEisUG1gcxnxglN/CzXXEAdYLsdBgyofER5bW3Czg=",
++   "module": "sha256-4IAoExN1s1fR0oc06aT7QhbahLJAZByz7358fWKCI/w=",
++   "pom": "sha256-MjVQgdEJCVw9XTdNWkO09MG3XVSemD71ByPidy5TAqA="
++  },
++  "org/glassfish#javax.json/1.0.4": {
++   "jar": "sha256-Dh3sQKHt6WWUElHtqWiu7gUsxPUDeLwxbMSOgVm9vrQ=",
++   "pom": "sha256-a6+Dg/+pi2bqls1b/B7H8teUY7uYrJgFKWSxIcIhLVQ="
++  },
++  "org/glassfish#json/1.0.4": {
++   "pom": "sha256-bXxoQjEV+SFxjZRPhZkktMaFIX7AOkn3BFWossqpcuY="
++  },
++  "org/hamcrest#hamcrest-core/1.3": {
++   "jar": "sha256-Zv3vkelzk0jfeglqo4SlaF9Oh1WEzOiThqekclHE2Ok=",
++   "pom": "sha256-/eOGp5BRc6GxA95quCBydYS1DQ4yKC4nl3h8IKZP+pM="
++  },
++  "org/hamcrest#hamcrest-parent/1.3": {
++   "pom": "sha256-bVNflO+2Y722gsnyelAzU5RogAlkK6epZ3UEvBvkEps="
++  },
++  "org/junit#junit-bom/5.8.1": {
++   "module": "sha256-a4LLpSoTSxPBmC8M+WIsbUhTcdQLmJJG8xJOOwpbGFQ=",
++   "pom": "sha256-733Ef45KFoZPR3lyjofteFOYGeT7iSdoqdprjvkD+GM="
++  },
++  "org/junit/jupiter#junit-jupiter-api/5.8.1": {
++   "jar": "sha256-zjN0p++6YF4tK2mj/vkBNAMrqz7MPthXmkhxscLEcpw=",
++   "module": "sha256-DWnbwja33Kq0ynNpqlYOmwqbvvf5WIgv+0hTPLunwJ0=",
++   "pom": "sha256-d61+1KYwutH8h0agpuZ1wj+2lAsnq2LMyzTk/Pz+Ob8="
++  },
++  "org/junit/jupiter#junit-jupiter-engine/5.8.1": {
++   "jar": "sha256-Rom8kCJVoZ/pgndoO6MjHAlNEHxUyNNfK2+cl9ImQY4=",
++   "module": "sha256-aHkP7DP5ew7IQM9HrEDuDHLgVvEiyg88ZkZ0M0mTdpk=",
++   "pom": "sha256-qjIKMYpyceMyYsSA/POZZbmobap2Zm63dTQrgOnN1F4="
++  },
++  "org/junit/jupiter#junit-jupiter-params/5.8.1": {
++   "jar": "sha256-OJuNE6jYhy/L1PDrp7LEavxihBn5obKjqfkyQaBqchg=",
++   "module": "sha256-Ek1gPG2AMzZtjKRxY2tEbji5zBvQEPMpVCNYGHr6hl4=",
++   "pom": "sha256-OrrKWfvfJTMg9yRCwQPjnOQDjcEf6MSJ28ScwjoHHws="
++  },
++  "org/junit/jupiter#junit-jupiter/5.8.1": {
++   "jar": "sha256-jxBJ7iSzShC2DNgQBICZ94HCZYzeIYHoMUlqswqYKYU=",
++   "module": "sha256-LjS6TIWMOM0KNlr//syTKnGWzpOF4utUBZQuWBwV/1w=",
++   "pom": "sha256-rssFDSMtOT9Az/EfjMMPUrZslQpB+IOSXIEULt7l9PU="
++  },
++  "org/junit/platform#junit-platform-commons/1.8.1": {
++   "jar": "sha256-+k+mjIvVTdDLScP8vpsuQvTaa+2+fnzPKgXxoeYJtZM=",
++   "module": "sha256-aY/QVBrLfv/GZZhI/Qx91QEKSfFfDBy6Q+U1gH+Q9ms=",
++   "pom": "sha256-4ZcoLlLnANEriJie3FSJh0aTUC5KqJB6zwgpgBq6bUQ="
++  },
++  "org/junit/platform#junit-platform-engine/1.8.1": {
++   "jar": "sha256-cCho7X6GubRnLt4PHhhekFusqa+rV3RqfGUL48e8oEc=",
++   "module": "sha256-2fQgpkU5o+32D4DfDG/XIrdQcldEx5ykD30lrlbKS6Q=",
++   "pom": "sha256-hqrU5ld1TkOgDfIm3VTIrsHsarZTP1ASGQfkZi3i5fI="
++  },
++  "org/junit/vintage#junit-vintage-engine/5.8.1": {
++   "jar": "sha256-F2tTzRvb+SM+lsiwx6nluGQoL7veukO1zq/e2ymkkVY=",
++   "module": "sha256-nOn6Lk7mp0DWEBAlMEYqcc4PqdLxQYUi5LK9tgcvZ5o=",
++   "pom": "sha256-Ndc3M08dvouMVnZ/oVCKwbVEsB1P5cmXl76QA+5YGxI="
++  },
++  "org/opentest4j#opentest4j/1.2.0": {
++   "jar": "sha256-WIEt5giY2Xb7ge87YtoFxmBMGP1KJJ9QRCgkefwoavI=",
++   "pom": "sha256-qW5nGBbB/4gDvex0ySQfAlvfsnfaXStO4CJmQFk2+ZQ="
++  },
++  "org/sonatype/oss#oss-parent/7": {
++   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
++  },
++  "org/sonatype/oss#oss-parent/9": {
++   "pom": "sha256-+0AmX5glSCEv+C42LllzKyGH7G8NgBgohcFO8fmCgno="
++  }
++ }
++}
+diff --git a/pkgs/by-name/op/openjfx/23/source.json b/pkgs/by-name/op/openjfx/23/source.json
 new file mode 100644
 index 000000000000..a67cd0f370f1
 --- /dev/null
-+++ b/pkgs/development/compilers/openjdk/openjfx/23/source.json
++++ b/pkgs/by-name/op/openjfx/23/source.json
 @@ -0,0 +1,6 @@
 +{
 +  "hash": "sha256-a/ev91Rq7D3z9O56ZZQCgvvbfj5GBt5Lonow2NH3s/E=",
@@ -854,10 +1023,350 @@ index 000000000000..a67cd0f370f1
 +  "repo": "jfx23u",
 +  "rev": "23-ga"
 +}
-diff --git a/pkgs/development/compilers/openjdk/openjfx/backport-ffmpeg-6-support-jfx11.patch b/pkgs/development/compilers/openjdk/openjfx/backport-ffmpeg-6-support-jfx11.patch
+diff --git a/pkgs/by-name/op/openjfx/package.nix b/pkgs/by-name/op/openjfx/package.nix
+new file mode 100644
+index 000000000000..e2cd6ced4f8c
+--- /dev/null
++++ b/pkgs/by-name/op/openjfx/package.nix
+@@ -0,0 +1,176 @@
++{
++  featureVersion ? "17",
++
++  lib,
++  stdenv,
++  pkgs,
++
++  fetchFromGitHub,
++  fetchpatch2,
++
++  gradle,
++  gradle_7,
++  perl,
++  pkg-config,
++  cmake,
++  gperf,
++  python3,
++  ruby,
++
++  gtk2,
++  gtk3,
++  libXtst,
++  libXxf86vm,
++  glib,
++  alsa-lib,
++  ffmpeg,
++  ffmpeg-headless,
++
++  writeText,
++
++  withMedia ? true,
++  withWebKit ? false,
++
++  jdk17_headless,
++  jdk21_headless,
++  jdk23_headless,
++  jdk-bootstrap ?
++    {
++      "17" = jdk17_headless;
++      "21" = jdk21_headless;
++      "23" = jdk23_headless;
++    }
++    .${featureVersion},
++}:
++
++let
++  sourceFile = ./. + "/${featureVersion}/source.json";
++  sourceInfo = lib.importJSON sourceFile;
++
++  atLeast21 = lib.versionAtLeast featureVersion "21";
++  atLeast23 = lib.versionAtLeast featureVersion "23";
++
++  gradle_openjfx = if atLeast23 then gradle else gradle_7;
++in
++
++assert lib.assertMsg (lib.pathExists sourceFile)
++  "OpenJFX ${featureVersion} is not a supported version";
++
++stdenv.mkDerivation {
++  pname = "openjfx-modular-sdk";
++  version = lib.removePrefix "refs/tags/" sourceInfo.rev;
++
++  # TODO: Tighten up after update scripts are run.
++  src = fetchFromGitHub sourceInfo;
++
++  patches =
++    if featureVersion == "23" then
++      [
++        # 8338701: Provide media support for libavcodec version 61
++        # <https://github.com/openjdk/jfx23u/pull/18>
++        (fetchpatch2 {
++          url = "https://github.com/openjdk/jfx23u/commit/aba60fda1c82f00e8e685107592305c403a31287.patch?full_index=1";
++          hash = "sha256-+aRhTwi4VQthAq1SH1jxPl0mTosNMKoTY52jm+jiKso=";
++        })
++      ]
++    else if atLeast21 then
++      [
++        ./21/patches/backport-ffmpeg-7-support-jfx21.patch
++      ]
++    else
++      [
++        ./17/patches/backport-ffmpeg-6-support-jfx11.patch
++        ./17/patches/backport-ffmpeg-7-support-jfx11.patch
++      ];
++
++  nativeBuildInputs = [
++    gradle_openjfx
++    perl
++    pkg-config
++    cmake
++    gperf
++    python3
++    ruby
++  ];
++
++  buildInputs = [
++    gtk2
++    gtk3
++    libXtst
++    libXxf86vm
++    glib
++    alsa-lib
++    (if atLeast21 then ffmpeg else ffmpeg-headless)
++  ];
++
++  mitmCache = gradle_openjfx.fetchDeps {
++    attrPath = "openjfx${featureVersion}";
++    pkg = pkgs."openjfx${featureVersion}".override { withWebKit = true; };
++    data = ./. + "/${featureVersion}/deps.json";
++  };
++
++  gradleBuildTask = "sdk";
++
++  stripDebugList = [ "." ];
++
++  enableParallelBuilding = false;
++
++  __darwinAllowLocalNetworking = true;
++
++  env.config = writeText "gradle.properties" ''
++    CONF = Release
++    JDK_HOME = ${jdk-bootstrap.home}
++    COMPILE_MEDIA = ${lib.boolToString withMedia}
++    COMPILE_WEBKIT = ${lib.boolToString withWebKit}
++  '';
++
++  dontUseCmakeConfigure = true;
++
++  postPatch =
++    lib.optionalString (!atLeast23) ''
++      # Add missing includes for gcc-13 for webkit build:
++      sed -e '1i #include <cstdio>' \
++        -i modules/javafx.web/src/main/native/Source/bmalloc/bmalloc/Heap.cpp \
++           modules/javafx.web/src/main/native/Source/bmalloc/bmalloc/IsoSharedPageInlines.h
++
++    ''
++    + lib.optionalString (!atLeast21) ''
++      substituteInPlace modules/javafx.web/src/main/native/Source/JavaScriptCore/offlineasm/parser.rb \
++        --replace-fail "File.exists?" "File.exist?"
++
++    ''
++    + ''
++      ln -s $config gradle.properties
++    '';
++
++  preBuild = ''
++    export NUMBER_OF_PROCESSORS=$NIX_BUILD_CORES
++    export NIX_CFLAGS_COMPILE="$(pkg-config --cflags glib-2.0) $NIX_CFLAGS_COMPILE"
++  '';
++
++  installPhase = ''
++    cp -r build/modular-sdk $out
++  '';
++
++  postFixup = ''
++    # Remove references to bootstrap.
++    export openjdkOutPath='${jdk-bootstrap.outPath}'
++    find "$out" -name \*.so | while read lib; do
++      new_refs="$(patchelf --print-rpath "$lib" | perl -pe 's,:?\Q$ENV{openjdkOutPath}\E[^:]*,,')"
++      patchelf --set-rpath "$new_refs" "$lib"
++    done
++  '';
++
++  disallowedReferences = [
++    jdk-bootstrap
++    gradle_openjfx.jdk
++  ];
++
++  meta = {
++    description = "Next-generation Java client toolkit";
++    homepage = "https://openjdk.org/projects/openjfx/";
++    license = lib.licenses.gpl2Classpath;
++    maintainers = with lib.maintainers; [ abbradar ];
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/development/compilers/openjdk/openjfx/17/deps.json b/pkgs/development/compilers/openjdk/openjfx/17/deps.json
+deleted file mode 100644
+index a9fa40a91be1..000000000000
+--- a/pkgs/development/compilers/openjdk/openjfx/17/deps.json
++++ /dev/null
+@@ -1,152 +0,0 @@
+-{
+- "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
+- "!version": 1,
+- "https://download.eclipse.org": {
+-  "eclipse/updates/4.6/R-4.6.3-201703010400/plugins/org.eclipse.swt.gtk.linux.x86_64_3.105.3.v20170228-0512": {
+-   "jar": "sha256-qWM1HV97griQxJlOFY2AVV2uOLAK87jXPzh1wh/zmLw="
+-  }
+- },
+- "https://github.com": {
+-  "unicode-org/icu/releases/download/release-71-1/icu4c-71_1-data-bin-l": {
+-   "zip": "sha256-pVWIy0BkICsthA5mxhR9SJQHleMNnaEcGl/AaLi5qZM="
+-  }
+- },
+- "https://repo.maven.apache.org/maven2": {
+-  "com/ibm/icu#icu4j/61.1": {
+-   "jar": "sha256-VcmOsYOLKku5oH3Da9N4Uy1k0M3LfO7pFCNoZqfeRGQ=",
+-   "pom": "sha256-E7h6QHnOsFUVsZrHoVIDlHB1YB1JQj9xk1ikmACYBWs="
+-  },
+-  "junit#junit/4.13.2": {
+-   "jar": "sha256-jklbY0Rp1k+4rPo0laBly6zIoP/1XOHjEAe+TBbcV9M=",
+-   "pom": "sha256-Vptpd+5GA8llwcRsMFj6bpaSkbAWDraWTdCSzYnq3ZQ="
+-  },
+-  "net/java#jvnet-parent/3": {
+-   "pom": "sha256-MPV4nvo53b+WCVqto/wSYMRWH68vcUaGcXyy3FBJR1o="
+-  },
+-  "org/abego/treelayout#org.abego.treelayout.core/1.0.3": {
+-   "jar": "sha256-+l4xOVw5wufUasoPgfcgYJMWB7L6Qb02A46yy2+5MyY=",
+-   "pom": "sha256-o7KyI3lDcDVeeSQzrwEvyZNmfAMxviusrYTbwJrOSgw="
+-  },
+-  "org/antlr#ST4/4.1": {
+-   "jar": "sha256-ixzK7Z7cVc0lXZwZxNjaR1bZtvy0NWcSkrQ0cLFtddg=",
+-   "pom": "sha256-cz5r2XyjTMbfk6QkPlEeVnPLm4jHSxiETgQqRdUWmHw="
+-  },
+-  "org/antlr#antlr-master/3.5.2": {
+-   "pom": "sha256-QtkaUx6lEA6wm1QaoALDuQjo8oK9c7bi9S83HvEzG9Y="
+-  },
+-  "org/antlr#antlr-runtime/3.5.2": {
+-   "jar": "sha256-zj/I7LEPOemjzdy7LONQ0nLZzT0LHhjm/nPDuTichzQ=",
+-   "pom": "sha256-RqnCIAu4sSvXEkqnpQl/9JCZkIMpyFGgTLIFFCCqfyU="
+-  },
+-  "org/antlr#antlr4-master/4.7.2": {
+-   "pom": "sha256-upnLJdI5DzhoDHUChCoO4JWdHmQD4BPM/2mP1YVu6tE="
+-  },
+-  "org/antlr#antlr4-runtime/4.7.2": {
+-   "jar": "sha256-TFGLh9S9/4tEzYy8GvgW6US2Kj/luAt4FQHPH0dZu8Q=",
+-   "pom": "sha256-3AnLqYwl08BuSuxRaIXUw68DBiulX0/mKD/JzxdqYPs="
+-  },
+-  "org/antlr#antlr4/4.7.2": {
+-   "pom": "sha256-z56zaUD6xEiBA4wb4/LFjgbmjRq/v9SmjTS72LrFV3E="
+-  },
+-  "org/antlr#antlr4/4.7.2/complete": {
+-   "jar": "sha256-aFI4bXl17/KRcdrgAswiMlFRDTXyka4neUjzgaezgLQ="
+-  },
+-  "org/apache#apache/13": {
+-   "pom": "sha256-/1E9sDYf1BI3vvR4SWi8FarkeNTsCpSW+BEHLMrzhB0="
+-  },
+-  "org/apache/lucene#lucene-core/7.7.3": {
+-   "jar": "sha256-jrAzNcGjxqixiN9012G6qDVplTWCq0QLU0yIRJ6o4N4=",
+-   "pom": "sha256-gvilIoHGyLp5dKy6rESzLXbiYAgvP0u+FlwPbkuJFCo="
+-  },
+-  "org/apache/lucene#lucene-grouping/7.7.3": {
+-   "jar": "sha256-L1vNY7JXQ9MMMTmGIk0Qf3XFKThxSVQlNRDFfT9nvrg=",
+-   "pom": "sha256-HwStk+IETUCP2SXu4K6ktKHvjAdXe0Jme7U2BgKCImU="
+-  },
+-  "org/apache/lucene#lucene-parent/7.7.3": {
+-   "pom": "sha256-6PrdU9XwBMQN3SNdQ4ZI5yxyVZn+4VQ+ViTV+1AQcwU="
+-  },
+-  "org/apache/lucene#lucene-queries/7.7.3": {
+-   "jar": "sha256-PLWS2wpulWnGrMvbiKmtex2nQo28p5Ia0cWlhl1bQiY=",
+-   "pom": "sha256-rkBsiiuw12SllERCefRiihl2vQlB551CzmTgmHxYnFA="
+-  },
+-  "org/apache/lucene#lucene-queryparser/7.7.3": {
+-   "jar": "sha256-F3XJ/o7dlobTt6ZHd4+kTqqW8cwMSZMVCHEz4amDnoQ=",
+-   "pom": "sha256-z2klkhWscjC5+tYKXInKDp9bm6rM7dFGlY/76Q9OsNI="
+-  },
+-  "org/apache/lucene#lucene-sandbox/7.7.3": {
+-   "jar": "sha256-VfG38J2uKwytMhw00Vw8/FmgIRviM/Yp0EbEK/FwErc=",
+-   "pom": "sha256-1vbdxsz1xvymRH1HD1BJ4WN6xje/HbWuDV8WaP34EiI="
+-  },
+-  "org/apache/lucene#lucene-solr-grandparent/7.7.3": {
+-   "pom": "sha256-Oig3WAynavNq99/i3B0zT8b/XybRDySJnbd3CtfP2f4="
+-  },
+-  "org/apiguardian#apiguardian-api/1.1.2": {
+-   "jar": "sha256-tQlEisUG1gcxnxglN/CzXXEAdYLsdBgyofER5bW3Czg=",
+-   "module": "sha256-4IAoExN1s1fR0oc06aT7QhbahLJAZByz7358fWKCI/w=",
+-   "pom": "sha256-MjVQgdEJCVw9XTdNWkO09MG3XVSemD71ByPidy5TAqA="
+-  },
+-  "org/glassfish#javax.json/1.0.4": {
+-   "jar": "sha256-Dh3sQKHt6WWUElHtqWiu7gUsxPUDeLwxbMSOgVm9vrQ=",
+-   "pom": "sha256-a6+Dg/+pi2bqls1b/B7H8teUY7uYrJgFKWSxIcIhLVQ="
+-  },
+-  "org/glassfish#json/1.0.4": {
+-   "pom": "sha256-bXxoQjEV+SFxjZRPhZkktMaFIX7AOkn3BFWossqpcuY="
+-  },
+-  "org/hamcrest#hamcrest-core/1.3": {
+-   "jar": "sha256-Zv3vkelzk0jfeglqo4SlaF9Oh1WEzOiThqekclHE2Ok=",
+-   "pom": "sha256-/eOGp5BRc6GxA95quCBydYS1DQ4yKC4nl3h8IKZP+pM="
+-  },
+-  "org/hamcrest#hamcrest-parent/1.3": {
+-   "pom": "sha256-bVNflO+2Y722gsnyelAzU5RogAlkK6epZ3UEvBvkEps="
+-  },
+-  "org/junit#junit-bom/5.8.1": {
+-   "module": "sha256-a4LLpSoTSxPBmC8M+WIsbUhTcdQLmJJG8xJOOwpbGFQ=",
+-   "pom": "sha256-733Ef45KFoZPR3lyjofteFOYGeT7iSdoqdprjvkD+GM="
+-  },
+-  "org/junit/jupiter#junit-jupiter-api/5.8.1": {
+-   "jar": "sha256-zjN0p++6YF4tK2mj/vkBNAMrqz7MPthXmkhxscLEcpw=",
+-   "module": "sha256-DWnbwja33Kq0ynNpqlYOmwqbvvf5WIgv+0hTPLunwJ0=",
+-   "pom": "sha256-d61+1KYwutH8h0agpuZ1wj+2lAsnq2LMyzTk/Pz+Ob8="
+-  },
+-  "org/junit/jupiter#junit-jupiter-engine/5.8.1": {
+-   "jar": "sha256-Rom8kCJVoZ/pgndoO6MjHAlNEHxUyNNfK2+cl9ImQY4=",
+-   "module": "sha256-aHkP7DP5ew7IQM9HrEDuDHLgVvEiyg88ZkZ0M0mTdpk=",
+-   "pom": "sha256-qjIKMYpyceMyYsSA/POZZbmobap2Zm63dTQrgOnN1F4="
+-  },
+-  "org/junit/jupiter#junit-jupiter-params/5.8.1": {
+-   "jar": "sha256-OJuNE6jYhy/L1PDrp7LEavxihBn5obKjqfkyQaBqchg=",
+-   "module": "sha256-Ek1gPG2AMzZtjKRxY2tEbji5zBvQEPMpVCNYGHr6hl4=",
+-   "pom": "sha256-OrrKWfvfJTMg9yRCwQPjnOQDjcEf6MSJ28ScwjoHHws="
+-  },
+-  "org/junit/jupiter#junit-jupiter/5.8.1": {
+-   "jar": "sha256-jxBJ7iSzShC2DNgQBICZ94HCZYzeIYHoMUlqswqYKYU=",
+-   "module": "sha256-LjS6TIWMOM0KNlr//syTKnGWzpOF4utUBZQuWBwV/1w=",
+-   "pom": "sha256-rssFDSMtOT9Az/EfjMMPUrZslQpB+IOSXIEULt7l9PU="
+-  },
+-  "org/junit/platform#junit-platform-commons/1.8.1": {
+-   "jar": "sha256-+k+mjIvVTdDLScP8vpsuQvTaa+2+fnzPKgXxoeYJtZM=",
+-   "module": "sha256-aY/QVBrLfv/GZZhI/Qx91QEKSfFfDBy6Q+U1gH+Q9ms=",
+-   "pom": "sha256-4ZcoLlLnANEriJie3FSJh0aTUC5KqJB6zwgpgBq6bUQ="
+-  },
+-  "org/junit/platform#junit-platform-engine/1.8.1": {
+-   "jar": "sha256-cCho7X6GubRnLt4PHhhekFusqa+rV3RqfGUL48e8oEc=",
+-   "module": "sha256-2fQgpkU5o+32D4DfDG/XIrdQcldEx5ykD30lrlbKS6Q=",
+-   "pom": "sha256-hqrU5ld1TkOgDfIm3VTIrsHsarZTP1ASGQfkZi3i5fI="
+-  },
+-  "org/junit/vintage#junit-vintage-engine/5.8.1": {
+-   "jar": "sha256-F2tTzRvb+SM+lsiwx6nluGQoL7veukO1zq/e2ymkkVY=",
+-   "module": "sha256-nOn6Lk7mp0DWEBAlMEYqcc4PqdLxQYUi5LK9tgcvZ5o=",
+-   "pom": "sha256-Ndc3M08dvouMVnZ/oVCKwbVEsB1P5cmXl76QA+5YGxI="
+-  },
+-  "org/opentest4j#opentest4j/1.2.0": {
+-   "jar": "sha256-WIEt5giY2Xb7ge87YtoFxmBMGP1KJJ9QRCgkefwoavI=",
+-   "pom": "sha256-qW5nGBbB/4gDvex0ySQfAlvfsnfaXStO4CJmQFk2+ZQ="
+-  },
+-  "org/sonatype/oss#oss-parent/7": {
+-   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
+-  },
+-  "org/sonatype/oss#oss-parent/9": {
+-   "pom": "sha256-+0AmX5glSCEv+C42LllzKyGH7G8NgBgohcFO8fmCgno="
+-  }
+- }
+-}
+diff --git a/pkgs/development/compilers/openjdk/openjfx/17/patches/backport-ffmpeg-6-support-jfx11.patch b/pkgs/development/compilers/openjdk/openjfx/17/patches/backport-ffmpeg-6-support-jfx11.patch
 deleted file mode 100644
 index 2d75ecb9562a..000000000000
---- a/pkgs/development/compilers/openjdk/openjfx/backport-ffmpeg-6-support-jfx11.patch
+--- a/pkgs/development/compilers/openjdk/openjfx/17/patches/backport-ffmpeg-6-support-jfx11.patch
 +++ /dev/null
 @@ -1,70 +0,0 @@
 -Backported from <https://github.com/openjdk/jfx/pull/1259>.
@@ -930,10 +1439,10 @@ index 2d75ecb9562a..000000000000
 - 
 - /*
 -  * Callback passed to dl_iterate_phdr(): finds the path of
-diff --git a/pkgs/development/compilers/openjdk/openjfx/backport-ffmpeg-7-support-jfx11.patch b/pkgs/development/compilers/openjdk/openjfx/backport-ffmpeg-7-support-jfx11.patch
+diff --git a/pkgs/development/compilers/openjdk/openjfx/17/patches/backport-ffmpeg-7-support-jfx11.patch b/pkgs/development/compilers/openjdk/openjfx/17/patches/backport-ffmpeg-7-support-jfx11.patch
 deleted file mode 100644
 index edd49ddf4a99..000000000000
---- a/pkgs/development/compilers/openjdk/openjfx/backport-ffmpeg-7-support-jfx11.patch
+--- a/pkgs/development/compilers/openjdk/openjfx/17/patches/backport-ffmpeg-7-support-jfx11.patch
 +++ /dev/null
 @@ -1,155 +0,0 @@
 -Backported from <https://github.com/openjdk/jfx/pull/1552>.
@@ -1091,10 +1600,180 @@ index edd49ddf4a99..000000000000
 -                     GST_BUFFER_DURATION(outbuf) = GST_BUFFER_DURATION(buf); // Duration for video usually same
 -                 }
 - 
-diff --git a/pkgs/development/compilers/openjdk/openjfx/backport-ffmpeg-7-support-jfx21.patch b/pkgs/development/compilers/openjdk/openjfx/backport-ffmpeg-7-support-jfx21.patch
+diff --git a/pkgs/development/compilers/openjdk/openjfx/17/source.json b/pkgs/development/compilers/openjdk/openjfx/17/source.json
+deleted file mode 100644
+index 932875548f4b..000000000000
+--- a/pkgs/development/compilers/openjdk/openjfx/17/source.json
++++ /dev/null
+@@ -1,6 +0,0 @@
+-{
+-  "owner": "openjdk",
+-  "repo": "jfx17u",
+-  "rev": "17.0.11-ga",
+-  "sha256": "sha256-9VfXk2EfMebMyVKPohPRP2QXRFf8XemUtfY0JtBCHyw="
+-}
+diff --git a/pkgs/development/compilers/openjdk/openjfx/21/deps.json b/pkgs/development/compilers/openjdk/openjfx/21/deps.json
+deleted file mode 100644
+index ec1816339f40..000000000000
+--- a/pkgs/development/compilers/openjdk/openjfx/21/deps.json
++++ /dev/null
+@@ -1,152 +0,0 @@
+-{
+- "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
+- "!version": 1,
+- "https://download.eclipse.org": {
+-  "eclipse/updates/4.6/R-4.6.3-201703010400/plugins/org.eclipse.swt.gtk.linux.x86_64_3.105.3.v20170228-0512": {
+-   "jar": "sha256-qWM1HV97griQxJlOFY2AVV2uOLAK87jXPzh1wh/zmLw="
+-  }
+- },
+- "https://github.com": {
+-  "unicode-org/icu/releases/download/release-73-1/icu4c-73_1-data-bin-l": {
+-   "zip": "sha256-QDgpjuAqDDiRcYXvj/Tr3pyLVSx3f9A+TfbGtLGCXiA="
+-  }
+- },
+- "https://repo.maven.apache.org/maven2": {
+-  "com/ibm/icu#icu4j/61.1": {
+-   "jar": "sha256-VcmOsYOLKku5oH3Da9N4Uy1k0M3LfO7pFCNoZqfeRGQ=",
+-   "pom": "sha256-E7h6QHnOsFUVsZrHoVIDlHB1YB1JQj9xk1ikmACYBWs="
+-  },
+-  "junit#junit/4.13.2": {
+-   "jar": "sha256-jklbY0Rp1k+4rPo0laBly6zIoP/1XOHjEAe+TBbcV9M=",
+-   "pom": "sha256-Vptpd+5GA8llwcRsMFj6bpaSkbAWDraWTdCSzYnq3ZQ="
+-  },
+-  "net/java#jvnet-parent/3": {
+-   "pom": "sha256-MPV4nvo53b+WCVqto/wSYMRWH68vcUaGcXyy3FBJR1o="
+-  },
+-  "org/abego/treelayout#org.abego.treelayout.core/1.0.3": {
+-   "jar": "sha256-+l4xOVw5wufUasoPgfcgYJMWB7L6Qb02A46yy2+5MyY=",
+-   "pom": "sha256-o7KyI3lDcDVeeSQzrwEvyZNmfAMxviusrYTbwJrOSgw="
+-  },
+-  "org/antlr#ST4/4.1": {
+-   "jar": "sha256-ixzK7Z7cVc0lXZwZxNjaR1bZtvy0NWcSkrQ0cLFtddg=",
+-   "pom": "sha256-cz5r2XyjTMbfk6QkPlEeVnPLm4jHSxiETgQqRdUWmHw="
+-  },
+-  "org/antlr#antlr-master/3.5.2": {
+-   "pom": "sha256-QtkaUx6lEA6wm1QaoALDuQjo8oK9c7bi9S83HvEzG9Y="
+-  },
+-  "org/antlr#antlr-runtime/3.5.2": {
+-   "jar": "sha256-zj/I7LEPOemjzdy7LONQ0nLZzT0LHhjm/nPDuTichzQ=",
+-   "pom": "sha256-RqnCIAu4sSvXEkqnpQl/9JCZkIMpyFGgTLIFFCCqfyU="
+-  },
+-  "org/antlr#antlr4-master/4.7.2": {
+-   "pom": "sha256-upnLJdI5DzhoDHUChCoO4JWdHmQD4BPM/2mP1YVu6tE="
+-  },
+-  "org/antlr#antlr4-runtime/4.7.2": {
+-   "jar": "sha256-TFGLh9S9/4tEzYy8GvgW6US2Kj/luAt4FQHPH0dZu8Q=",
+-   "pom": "sha256-3AnLqYwl08BuSuxRaIXUw68DBiulX0/mKD/JzxdqYPs="
+-  },
+-  "org/antlr#antlr4/4.7.2": {
+-   "pom": "sha256-z56zaUD6xEiBA4wb4/LFjgbmjRq/v9SmjTS72LrFV3E="
+-  },
+-  "org/antlr#antlr4/4.7.2/complete": {
+-   "jar": "sha256-aFI4bXl17/KRcdrgAswiMlFRDTXyka4neUjzgaezgLQ="
+-  },
+-  "org/apache#apache/13": {
+-   "pom": "sha256-/1E9sDYf1BI3vvR4SWi8FarkeNTsCpSW+BEHLMrzhB0="
+-  },
+-  "org/apache/lucene#lucene-core/7.7.3": {
+-   "jar": "sha256-jrAzNcGjxqixiN9012G6qDVplTWCq0QLU0yIRJ6o4N4=",
+-   "pom": "sha256-gvilIoHGyLp5dKy6rESzLXbiYAgvP0u+FlwPbkuJFCo="
+-  },
+-  "org/apache/lucene#lucene-grouping/7.7.3": {
+-   "jar": "sha256-L1vNY7JXQ9MMMTmGIk0Qf3XFKThxSVQlNRDFfT9nvrg=",
+-   "pom": "sha256-HwStk+IETUCP2SXu4K6ktKHvjAdXe0Jme7U2BgKCImU="
+-  },
+-  "org/apache/lucene#lucene-parent/7.7.3": {
+-   "pom": "sha256-6PrdU9XwBMQN3SNdQ4ZI5yxyVZn+4VQ+ViTV+1AQcwU="
+-  },
+-  "org/apache/lucene#lucene-queries/7.7.3": {
+-   "jar": "sha256-PLWS2wpulWnGrMvbiKmtex2nQo28p5Ia0cWlhl1bQiY=",
+-   "pom": "sha256-rkBsiiuw12SllERCefRiihl2vQlB551CzmTgmHxYnFA="
+-  },
+-  "org/apache/lucene#lucene-queryparser/7.7.3": {
+-   "jar": "sha256-F3XJ/o7dlobTt6ZHd4+kTqqW8cwMSZMVCHEz4amDnoQ=",
+-   "pom": "sha256-z2klkhWscjC5+tYKXInKDp9bm6rM7dFGlY/76Q9OsNI="
+-  },
+-  "org/apache/lucene#lucene-sandbox/7.7.3": {
+-   "jar": "sha256-VfG38J2uKwytMhw00Vw8/FmgIRviM/Yp0EbEK/FwErc=",
+-   "pom": "sha256-1vbdxsz1xvymRH1HD1BJ4WN6xje/HbWuDV8WaP34EiI="
+-  },
+-  "org/apache/lucene#lucene-solr-grandparent/7.7.3": {
+-   "pom": "sha256-Oig3WAynavNq99/i3B0zT8b/XybRDySJnbd3CtfP2f4="
+-  },
+-  "org/apiguardian#apiguardian-api/1.1.2": {
+-   "jar": "sha256-tQlEisUG1gcxnxglN/CzXXEAdYLsdBgyofER5bW3Czg=",
+-   "module": "sha256-4IAoExN1s1fR0oc06aT7QhbahLJAZByz7358fWKCI/w=",
+-   "pom": "sha256-MjVQgdEJCVw9XTdNWkO09MG3XVSemD71ByPidy5TAqA="
+-  },
+-  "org/glassfish#javax.json/1.0.4": {
+-   "jar": "sha256-Dh3sQKHt6WWUElHtqWiu7gUsxPUDeLwxbMSOgVm9vrQ=",
+-   "pom": "sha256-a6+Dg/+pi2bqls1b/B7H8teUY7uYrJgFKWSxIcIhLVQ="
+-  },
+-  "org/glassfish#json/1.0.4": {
+-   "pom": "sha256-bXxoQjEV+SFxjZRPhZkktMaFIX7AOkn3BFWossqpcuY="
+-  },
+-  "org/hamcrest#hamcrest-core/1.3": {
+-   "jar": "sha256-Zv3vkelzk0jfeglqo4SlaF9Oh1WEzOiThqekclHE2Ok=",
+-   "pom": "sha256-/eOGp5BRc6GxA95quCBydYS1DQ4yKC4nl3h8IKZP+pM="
+-  },
+-  "org/hamcrest#hamcrest-parent/1.3": {
+-   "pom": "sha256-bVNflO+2Y722gsnyelAzU5RogAlkK6epZ3UEvBvkEps="
+-  },
+-  "org/junit#junit-bom/5.8.1": {
+-   "module": "sha256-a4LLpSoTSxPBmC8M+WIsbUhTcdQLmJJG8xJOOwpbGFQ=",
+-   "pom": "sha256-733Ef45KFoZPR3lyjofteFOYGeT7iSdoqdprjvkD+GM="
+-  },
+-  "org/junit/jupiter#junit-jupiter-api/5.8.1": {
+-   "jar": "sha256-zjN0p++6YF4tK2mj/vkBNAMrqz7MPthXmkhxscLEcpw=",
+-   "module": "sha256-DWnbwja33Kq0ynNpqlYOmwqbvvf5WIgv+0hTPLunwJ0=",
+-   "pom": "sha256-d61+1KYwutH8h0agpuZ1wj+2lAsnq2LMyzTk/Pz+Ob8="
+-  },
+-  "org/junit/jupiter#junit-jupiter-engine/5.8.1": {
+-   "jar": "sha256-Rom8kCJVoZ/pgndoO6MjHAlNEHxUyNNfK2+cl9ImQY4=",
+-   "module": "sha256-aHkP7DP5ew7IQM9HrEDuDHLgVvEiyg88ZkZ0M0mTdpk=",
+-   "pom": "sha256-qjIKMYpyceMyYsSA/POZZbmobap2Zm63dTQrgOnN1F4="
+-  },
+-  "org/junit/jupiter#junit-jupiter-params/5.8.1": {
+-   "jar": "sha256-OJuNE6jYhy/L1PDrp7LEavxihBn5obKjqfkyQaBqchg=",
+-   "module": "sha256-Ek1gPG2AMzZtjKRxY2tEbji5zBvQEPMpVCNYGHr6hl4=",
+-   "pom": "sha256-OrrKWfvfJTMg9yRCwQPjnOQDjcEf6MSJ28ScwjoHHws="
+-  },
+-  "org/junit/jupiter#junit-jupiter/5.8.1": {
+-   "jar": "sha256-jxBJ7iSzShC2DNgQBICZ94HCZYzeIYHoMUlqswqYKYU=",
+-   "module": "sha256-LjS6TIWMOM0KNlr//syTKnGWzpOF4utUBZQuWBwV/1w=",
+-   "pom": "sha256-rssFDSMtOT9Az/EfjMMPUrZslQpB+IOSXIEULt7l9PU="
+-  },
+-  "org/junit/platform#junit-platform-commons/1.8.1": {
+-   "jar": "sha256-+k+mjIvVTdDLScP8vpsuQvTaa+2+fnzPKgXxoeYJtZM=",
+-   "module": "sha256-aY/QVBrLfv/GZZhI/Qx91QEKSfFfDBy6Q+U1gH+Q9ms=",
+-   "pom": "sha256-4ZcoLlLnANEriJie3FSJh0aTUC5KqJB6zwgpgBq6bUQ="
+-  },
+-  "org/junit/platform#junit-platform-engine/1.8.1": {
+-   "jar": "sha256-cCho7X6GubRnLt4PHhhekFusqa+rV3RqfGUL48e8oEc=",
+-   "module": "sha256-2fQgpkU5o+32D4DfDG/XIrdQcldEx5ykD30lrlbKS6Q=",
+-   "pom": "sha256-hqrU5ld1TkOgDfIm3VTIrsHsarZTP1ASGQfkZi3i5fI="
+-  },
+-  "org/junit/vintage#junit-vintage-engine/5.8.1": {
+-   "jar": "sha256-F2tTzRvb+SM+lsiwx6nluGQoL7veukO1zq/e2ymkkVY=",
+-   "module": "sha256-nOn6Lk7mp0DWEBAlMEYqcc4PqdLxQYUi5LK9tgcvZ5o=",
+-   "pom": "sha256-Ndc3M08dvouMVnZ/oVCKwbVEsB1P5cmXl76QA+5YGxI="
+-  },
+-  "org/opentest4j#opentest4j/1.2.0": {
+-   "jar": "sha256-WIEt5giY2Xb7ge87YtoFxmBMGP1KJJ9QRCgkefwoavI=",
+-   "pom": "sha256-qW5nGBbB/4gDvex0ySQfAlvfsnfaXStO4CJmQFk2+ZQ="
+-  },
+-  "org/sonatype/oss#oss-parent/7": {
+-   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
+-  },
+-  "org/sonatype/oss#oss-parent/9": {
+-   "pom": "sha256-+0AmX5glSCEv+C42LllzKyGH7G8NgBgohcFO8fmCgno="
+-  }
+- }
+-}
+diff --git a/pkgs/development/compilers/openjdk/openjfx/21/patches/backport-ffmpeg-7-support-jfx21.patch b/pkgs/development/compilers/openjdk/openjfx/21/patches/backport-ffmpeg-7-support-jfx21.patch
 deleted file mode 100644
 index 3e746b0cab8f..000000000000
---- a/pkgs/development/compilers/openjdk/openjfx/backport-ffmpeg-7-support-jfx21.patch
+--- a/pkgs/development/compilers/openjdk/openjfx/21/patches/backport-ffmpeg-7-support-jfx21.patch
 +++ /dev/null
 @@ -1,213 +0,0 @@
 -Backported from <https://github.com/openjdk/jfx/pull/1552>.
@@ -1310,263 +1989,403 @@ index 3e746b0cab8f..000000000000
 -                     GST_BUFFER_DURATION(outbuf) = GST_BUFFER_DURATION(buf); // Duration for video usually same
 -                 }
 - 
+diff --git a/pkgs/development/compilers/openjdk/openjfx/21/source.json b/pkgs/development/compilers/openjdk/openjfx/21/source.json
+deleted file mode 100644
+index adecaa605bcc..000000000000
+--- a/pkgs/development/compilers/openjdk/openjfx/21/source.json
++++ /dev/null
+@@ -1,6 +0,0 @@
+-{
+-  "hash": "sha256-7z0GIbkQwG9mXY9dssaicqaKpMo3FkNEpyAvkswoQQ4=",
+-  "owner": "openjdk",
+-  "repo": "jfx21u",
+-  "rev": "21.0.3-ga"
+-}
+diff --git a/pkgs/development/compilers/openjdk/openjfx/23/deps.json b/pkgs/development/compilers/openjdk/openjfx/23/deps.json
+deleted file mode 100644
+index a5b5a76852bf..000000000000
+--- a/pkgs/development/compilers/openjdk/openjfx/23/deps.json
++++ /dev/null
+@@ -1,152 +0,0 @@
+-{
+- "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
+- "!version": 1,
+- "https://download.eclipse.org": {
+-  "eclipse/updates/4.30/R-4.30-202312010110/plugins/org.eclipse.swt.gtk.linux.x86_64_3.124.200.v20231113-1355": {
+-   "jar": "sha256-Q048o4oWnZ9Y33AxXiSxbxEeayfbWOf1HoxtoLS4SIs="
+-  }
+- },
+- "https://github.com": {
+-  "unicode-org/icu/releases/download/release-74-2/icu4c-74_2-data-bin-l": {
+-   "zip": "sha256-Ks2xuYIigECWPRg7LdnTISUsYT4PTbIT1LvBBBfN5Wk="
+-  }
+- },
+- "https://repo.maven.apache.org/maven2": {
+-  "com/ibm/icu#icu4j/61.1": {
+-   "jar": "sha256-VcmOsYOLKku5oH3Da9N4Uy1k0M3LfO7pFCNoZqfeRGQ=",
+-   "pom": "sha256-E7h6QHnOsFUVsZrHoVIDlHB1YB1JQj9xk1ikmACYBWs="
+-  },
+-  "junit#junit/4.13.2": {
+-   "jar": "sha256-jklbY0Rp1k+4rPo0laBly6zIoP/1XOHjEAe+TBbcV9M=",
+-   "pom": "sha256-Vptpd+5GA8llwcRsMFj6bpaSkbAWDraWTdCSzYnq3ZQ="
+-  },
+-  "net/java#jvnet-parent/3": {
+-   "pom": "sha256-MPV4nvo53b+WCVqto/wSYMRWH68vcUaGcXyy3FBJR1o="
+-  },
+-  "org/abego/treelayout#org.abego.treelayout.core/1.0.3": {
+-   "jar": "sha256-+l4xOVw5wufUasoPgfcgYJMWB7L6Qb02A46yy2+5MyY=",
+-   "pom": "sha256-o7KyI3lDcDVeeSQzrwEvyZNmfAMxviusrYTbwJrOSgw="
+-  },
+-  "org/antlr#ST4/4.1": {
+-   "jar": "sha256-ixzK7Z7cVc0lXZwZxNjaR1bZtvy0NWcSkrQ0cLFtddg=",
+-   "pom": "sha256-cz5r2XyjTMbfk6QkPlEeVnPLm4jHSxiETgQqRdUWmHw="
+-  },
+-  "org/antlr#antlr-master/3.5.2": {
+-   "pom": "sha256-QtkaUx6lEA6wm1QaoALDuQjo8oK9c7bi9S83HvEzG9Y="
+-  },
+-  "org/antlr#antlr-runtime/3.5.2": {
+-   "jar": "sha256-zj/I7LEPOemjzdy7LONQ0nLZzT0LHhjm/nPDuTichzQ=",
+-   "pom": "sha256-RqnCIAu4sSvXEkqnpQl/9JCZkIMpyFGgTLIFFCCqfyU="
+-  },
+-  "org/antlr#antlr4-master/4.7.2": {
+-   "pom": "sha256-upnLJdI5DzhoDHUChCoO4JWdHmQD4BPM/2mP1YVu6tE="
+-  },
+-  "org/antlr#antlr4-runtime/4.7.2": {
+-   "jar": "sha256-TFGLh9S9/4tEzYy8GvgW6US2Kj/luAt4FQHPH0dZu8Q=",
+-   "pom": "sha256-3AnLqYwl08BuSuxRaIXUw68DBiulX0/mKD/JzxdqYPs="
+-  },
+-  "org/antlr#antlr4/4.7.2": {
+-   "pom": "sha256-z56zaUD6xEiBA4wb4/LFjgbmjRq/v9SmjTS72LrFV3E="
+-  },
+-  "org/antlr#antlr4/4.7.2/complete": {
+-   "jar": "sha256-aFI4bXl17/KRcdrgAswiMlFRDTXyka4neUjzgaezgLQ="
+-  },
+-  "org/apache#apache/13": {
+-   "pom": "sha256-/1E9sDYf1BI3vvR4SWi8FarkeNTsCpSW+BEHLMrzhB0="
+-  },
+-  "org/apache/lucene#lucene-core/7.7.3": {
+-   "jar": "sha256-jrAzNcGjxqixiN9012G6qDVplTWCq0QLU0yIRJ6o4N4=",
+-   "pom": "sha256-gvilIoHGyLp5dKy6rESzLXbiYAgvP0u+FlwPbkuJFCo="
+-  },
+-  "org/apache/lucene#lucene-grouping/7.7.3": {
+-   "jar": "sha256-L1vNY7JXQ9MMMTmGIk0Qf3XFKThxSVQlNRDFfT9nvrg=",
+-   "pom": "sha256-HwStk+IETUCP2SXu4K6ktKHvjAdXe0Jme7U2BgKCImU="
+-  },
+-  "org/apache/lucene#lucene-parent/7.7.3": {
+-   "pom": "sha256-6PrdU9XwBMQN3SNdQ4ZI5yxyVZn+4VQ+ViTV+1AQcwU="
+-  },
+-  "org/apache/lucene#lucene-queries/7.7.3": {
+-   "jar": "sha256-PLWS2wpulWnGrMvbiKmtex2nQo28p5Ia0cWlhl1bQiY=",
+-   "pom": "sha256-rkBsiiuw12SllERCefRiihl2vQlB551CzmTgmHxYnFA="
+-  },
+-  "org/apache/lucene#lucene-queryparser/7.7.3": {
+-   "jar": "sha256-F3XJ/o7dlobTt6ZHd4+kTqqW8cwMSZMVCHEz4amDnoQ=",
+-   "pom": "sha256-z2klkhWscjC5+tYKXInKDp9bm6rM7dFGlY/76Q9OsNI="
+-  },
+-  "org/apache/lucene#lucene-sandbox/7.7.3": {
+-   "jar": "sha256-VfG38J2uKwytMhw00Vw8/FmgIRviM/Yp0EbEK/FwErc=",
+-   "pom": "sha256-1vbdxsz1xvymRH1HD1BJ4WN6xje/HbWuDV8WaP34EiI="
+-  },
+-  "org/apache/lucene#lucene-solr-grandparent/7.7.3": {
+-   "pom": "sha256-Oig3WAynavNq99/i3B0zT8b/XybRDySJnbd3CtfP2f4="
+-  },
+-  "org/apiguardian#apiguardian-api/1.1.2": {
+-   "jar": "sha256-tQlEisUG1gcxnxglN/CzXXEAdYLsdBgyofER5bW3Czg=",
+-   "module": "sha256-4IAoExN1s1fR0oc06aT7QhbahLJAZByz7358fWKCI/w=",
+-   "pom": "sha256-MjVQgdEJCVw9XTdNWkO09MG3XVSemD71ByPidy5TAqA="
+-  },
+-  "org/glassfish#javax.json/1.0.4": {
+-   "jar": "sha256-Dh3sQKHt6WWUElHtqWiu7gUsxPUDeLwxbMSOgVm9vrQ=",
+-   "pom": "sha256-a6+Dg/+pi2bqls1b/B7H8teUY7uYrJgFKWSxIcIhLVQ="
+-  },
+-  "org/glassfish#json/1.0.4": {
+-   "pom": "sha256-bXxoQjEV+SFxjZRPhZkktMaFIX7AOkn3BFWossqpcuY="
+-  },
+-  "org/hamcrest#hamcrest-core/1.3": {
+-   "jar": "sha256-Zv3vkelzk0jfeglqo4SlaF9Oh1WEzOiThqekclHE2Ok=",
+-   "pom": "sha256-/eOGp5BRc6GxA95quCBydYS1DQ4yKC4nl3h8IKZP+pM="
+-  },
+-  "org/hamcrest#hamcrest-parent/1.3": {
+-   "pom": "sha256-bVNflO+2Y722gsnyelAzU5RogAlkK6epZ3UEvBvkEps="
+-  },
+-  "org/junit#junit-bom/5.8.1": {
+-   "module": "sha256-a4LLpSoTSxPBmC8M+WIsbUhTcdQLmJJG8xJOOwpbGFQ=",
+-   "pom": "sha256-733Ef45KFoZPR3lyjofteFOYGeT7iSdoqdprjvkD+GM="
+-  },
+-  "org/junit/jupiter#junit-jupiter-api/5.8.1": {
+-   "jar": "sha256-zjN0p++6YF4tK2mj/vkBNAMrqz7MPthXmkhxscLEcpw=",
+-   "module": "sha256-DWnbwja33Kq0ynNpqlYOmwqbvvf5WIgv+0hTPLunwJ0=",
+-   "pom": "sha256-d61+1KYwutH8h0agpuZ1wj+2lAsnq2LMyzTk/Pz+Ob8="
+-  },
+-  "org/junit/jupiter#junit-jupiter-engine/5.8.1": {
+-   "jar": "sha256-Rom8kCJVoZ/pgndoO6MjHAlNEHxUyNNfK2+cl9ImQY4=",
+-   "module": "sha256-aHkP7DP5ew7IQM9HrEDuDHLgVvEiyg88ZkZ0M0mTdpk=",
+-   "pom": "sha256-qjIKMYpyceMyYsSA/POZZbmobap2Zm63dTQrgOnN1F4="
+-  },
+-  "org/junit/jupiter#junit-jupiter-params/5.8.1": {
+-   "jar": "sha256-OJuNE6jYhy/L1PDrp7LEavxihBn5obKjqfkyQaBqchg=",
+-   "module": "sha256-Ek1gPG2AMzZtjKRxY2tEbji5zBvQEPMpVCNYGHr6hl4=",
+-   "pom": "sha256-OrrKWfvfJTMg9yRCwQPjnOQDjcEf6MSJ28ScwjoHHws="
+-  },
+-  "org/junit/jupiter#junit-jupiter/5.8.1": {
+-   "jar": "sha256-jxBJ7iSzShC2DNgQBICZ94HCZYzeIYHoMUlqswqYKYU=",
+-   "module": "sha256-LjS6TIWMOM0KNlr//syTKnGWzpOF4utUBZQuWBwV/1w=",
+-   "pom": "sha256-rssFDSMtOT9Az/EfjMMPUrZslQpB+IOSXIEULt7l9PU="
+-  },
+-  "org/junit/platform#junit-platform-commons/1.8.1": {
+-   "jar": "sha256-+k+mjIvVTdDLScP8vpsuQvTaa+2+fnzPKgXxoeYJtZM=",
+-   "module": "sha256-aY/QVBrLfv/GZZhI/Qx91QEKSfFfDBy6Q+U1gH+Q9ms=",
+-   "pom": "sha256-4ZcoLlLnANEriJie3FSJh0aTUC5KqJB6zwgpgBq6bUQ="
+-  },
+-  "org/junit/platform#junit-platform-engine/1.8.1": {
+-   "jar": "sha256-cCho7X6GubRnLt4PHhhekFusqa+rV3RqfGUL48e8oEc=",
+-   "module": "sha256-2fQgpkU5o+32D4DfDG/XIrdQcldEx5ykD30lrlbKS6Q=",
+-   "pom": "sha256-hqrU5ld1TkOgDfIm3VTIrsHsarZTP1ASGQfkZi3i5fI="
+-  },
+-  "org/junit/vintage#junit-vintage-engine/5.8.1": {
+-   "jar": "sha256-F2tTzRvb+SM+lsiwx6nluGQoL7veukO1zq/e2ymkkVY=",
+-   "module": "sha256-nOn6Lk7mp0DWEBAlMEYqcc4PqdLxQYUi5LK9tgcvZ5o=",
+-   "pom": "sha256-Ndc3M08dvouMVnZ/oVCKwbVEsB1P5cmXl76QA+5YGxI="
+-  },
+-  "org/opentest4j#opentest4j/1.2.0": {
+-   "jar": "sha256-WIEt5giY2Xb7ge87YtoFxmBMGP1KJJ9QRCgkefwoavI=",
+-   "pom": "sha256-qW5nGBbB/4gDvex0ySQfAlvfsnfaXStO4CJmQFk2+ZQ="
+-  },
+-  "org/sonatype/oss#oss-parent/7": {
+-   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
+-  },
+-  "org/sonatype/oss#oss-parent/9": {
+-   "pom": "sha256-+0AmX5glSCEv+C42LllzKyGH7G8NgBgohcFO8fmCgno="
+-  }
+- }
+-}
+diff --git a/pkgs/development/compilers/openjdk/openjfx/23/source.json b/pkgs/development/compilers/openjdk/openjfx/23/source.json
+deleted file mode 100644
+index a67cd0f370f1..000000000000
+--- a/pkgs/development/compilers/openjdk/openjfx/23/source.json
++++ /dev/null
+@@ -1,6 +0,0 @@
+-{
+-  "hash": "sha256-a/ev91Rq7D3z9O56ZZQCgvvbfj5GBt5Lonow2NH3s/E=",
+-  "owner": "openjdk",
+-  "repo": "jfx23u",
+-  "rev": "23-ga"
+-}
 diff --git a/pkgs/development/compilers/openjdk/openjfx/generic.nix b/pkgs/development/compilers/openjdk/openjfx/generic.nix
-index 94de7c0e575c..e2cd6ced4f8c 100644
+deleted file mode 100644
+index e2cd6ced4f8c..000000000000
 --- a/pkgs/development/compilers/openjdk/openjfx/generic.nix
-+++ b/pkgs/development/compilers/openjdk/openjfx/generic.nix
-@@ -1,16 +1,22 @@
- {
++++ /dev/null
+@@ -1,176 +0,0 @@
+-{
+-  featureVersion ? "17",
+-
+-  lib,
 -  stdenv,
-+  featureVersion ? "17",
-+
-   lib,
-+  stdenv,
-   pkgs,
-+
-   fetchFromGitHub,
-   fetchpatch2,
--  writeText,
--  openjdk23_headless,
-+
-   gradle,
+-  pkgs,
+-
+-  fetchFromGitHub,
+-  fetchpatch2,
+-
+-  gradle,
+-  gradle_7,
+-  perl,
 -  pkg-config,
-+  gradle_7,
-   perl,
-+  pkg-config,
-   cmake,
-   gperf,
-+  python3,
-+  ruby,
-+
-   gtk2,
-   gtk3,
-   libXtst,
-@@ -18,39 +24,73 @@
-   glib,
-   alsa-lib,
-   ffmpeg,
+-  cmake,
+-  gperf,
 -  python3,
 -  ruby,
-+  ffmpeg-headless,
-+
-+  writeText,
-+
-   withMedia ? true,
-   withWebKit ? false,
-+
-+  jdk17_headless,
-+  jdk21_headless,
-+  jdk23_headless,
-+  jdk-bootstrap ?
-+    {
-+      "17" = jdk17_headless;
-+      "21" = jdk21_headless;
-+      "23" = jdk23_headless;
-+    }
-+    .${featureVersion},
- }:
- 
- let
--  pname = "openjfx-modular-sdk";
--  major = "23";
--  update = "";
--  build = "-ga";
--  repover = "${major}${update}${build}";
--  jdk = openjdk23_headless;
-+  sourceFile = ./. + "/${featureVersion}/source.json";
-+  sourceInfo = lib.importJSON sourceFile;
- 
-+  atLeast21 = lib.versionAtLeast featureVersion "21";
-+  atLeast23 = lib.versionAtLeast featureVersion "23";
-+
-+  gradle_openjfx = if atLeast23 then gradle else gradle_7;
- in
-+
-+assert lib.assertMsg (lib.pathExists sourceFile)
-+  "OpenJFX ${featureVersion} is not a supported version";
-+
- stdenv.mkDerivation {
--  inherit pname;
--  version = "${major}${update}${build}";
 -
--  src = fetchFromGitHub {
--    owner = "openjdk";
--    repo = "jfx23u";
--    rev = repover;
--    hash = "sha256-a/ev91Rq7D3z9O56ZZQCgvvbfj5GBt5Lonow2NH3s/E=";
--  };
-+  pname = "openjfx-modular-sdk";
-+  version = lib.removePrefix "refs/tags/" sourceInfo.rev;
-+
-+  # TODO: Tighten up after update scripts are run.
-+  src = fetchFromGitHub sourceInfo;
-+
-+  patches =
-+    if featureVersion == "23" then
-+      [
-+        # 8338701: Provide media support for libavcodec version 61
-+        # <https://github.com/openjdk/jfx23u/pull/18>
-+        (fetchpatch2 {
-+          url = "https://github.com/openjdk/jfx23u/commit/aba60fda1c82f00e8e685107592305c403a31287.patch?full_index=1";
-+          hash = "sha256-+aRhTwi4VQthAq1SH1jxPl0mTosNMKoTY52jm+jiKso=";
-+        })
-+      ]
-+    else if atLeast21 then
-+      [
-+        ./21/patches/backport-ffmpeg-7-support-jfx21.patch
-+      ]
-+    else
-+      [
-+        ./17/patches/backport-ffmpeg-6-support-jfx11.patch
-+        ./17/patches/backport-ffmpeg-7-support-jfx11.patch
-+      ];
- 
--  patches = [
--    # 8338701: Provide media support for libavcodec version 61
--    # <https://github.com/openjdk/jfx23u/pull/18>
--    (fetchpatch2 {
--      url = "https://github.com/openjdk/jfx23u/commit/aba60fda1c82f00e8e685107592305c403a31287.patch?full_index=1";
--      hash = "sha256-+aRhTwi4VQthAq1SH1jxPl0mTosNMKoTY52jm+jiKso=";
--    })
-+  nativeBuildInputs = [
-+    gradle_openjfx
-+    perl
-+    pkg-config
-+    cmake
-+    gperf
-+    python3
-+    ruby
-   ];
- 
-   buildInputs = [
-@@ -60,57 +100,61 @@ stdenv.mkDerivation {
-     libXxf86vm
-     glib
-     alsa-lib
--    ffmpeg
--  ];
+-  gtk2,
+-  gtk3,
+-  libXtst,
+-  libXxf86vm,
+-  glib,
+-  alsa-lib,
+-  ffmpeg,
+-  ffmpeg-headless,
+-
+-  writeText,
+-
+-  withMedia ? true,
+-  withWebKit ? false,
+-
+-  jdk17_headless,
+-  jdk21_headless,
+-  jdk23_headless,
+-  jdk-bootstrap ?
+-    {
+-      "17" = jdk17_headless;
+-      "21" = jdk21_headless;
+-      "23" = jdk23_headless;
+-    }
+-    .${featureVersion},
+-}:
+-
+-let
+-  sourceFile = ./. + "/${featureVersion}/source.json";
+-  sourceInfo = lib.importJSON sourceFile;
+-
+-  atLeast21 = lib.versionAtLeast featureVersion "21";
+-  atLeast23 = lib.versionAtLeast featureVersion "23";
+-
+-  gradle_openjfx = if atLeast23 then gradle else gradle_7;
+-in
+-
+-assert lib.assertMsg (lib.pathExists sourceFile)
+-  "OpenJFX ${featureVersion} is not a supported version";
+-
+-stdenv.mkDerivation {
+-  pname = "openjfx-modular-sdk";
+-  version = lib.removePrefix "refs/tags/" sourceInfo.rev;
+-
+-  # TODO: Tighten up after update scripts are run.
+-  src = fetchFromGitHub sourceInfo;
+-
+-  patches =
+-    if featureVersion == "23" then
+-      [
+-        # 8338701: Provide media support for libavcodec version 61
+-        # <https://github.com/openjdk/jfx23u/pull/18>
+-        (fetchpatch2 {
+-          url = "https://github.com/openjdk/jfx23u/commit/aba60fda1c82f00e8e685107592305c403a31287.patch?full_index=1";
+-          hash = "sha256-+aRhTwi4VQthAq1SH1jxPl0mTosNMKoTY52jm+jiKso=";
+-        })
+-      ]
+-    else if atLeast21 then
+-      [
+-        ./21/patches/backport-ffmpeg-7-support-jfx21.patch
+-      ]
+-    else
+-      [
+-        ./17/patches/backport-ffmpeg-6-support-jfx11.patch
+-        ./17/patches/backport-ffmpeg-7-support-jfx11.patch
+-      ];
+-
 -  nativeBuildInputs = [
--    gradle
+-    gradle_openjfx
 -    perl
 -    pkg-config
 -    cmake
 -    gperf
 -    python3
 -    ruby
-+    (if atLeast21 then ffmpeg else ffmpeg-headless)
-   ];
- 
--  dontUseCmakeConfigure = true;
-+  mitmCache = gradle_openjfx.fetchDeps {
-+    attrPath = "openjfx${featureVersion}";
-+    pkg = pkgs."openjfx${featureVersion}".override { withWebKit = true; };
-+    data = ./. + "/${featureVersion}/deps.json";
-+  };
-+
-+  gradleBuildTask = "sdk";
-+
-+  stripDebugList = [ "." ];
-+
-+  enableParallelBuilding = false;
- 
--  config = writeText "gradle.properties" ''
-+  __darwinAllowLocalNetworking = true;
-+
-+  env.config = writeText "gradle.properties" ''
-     CONF = Release
--    JDK_HOME = ${jdk.home}
-+    JDK_HOME = ${jdk-bootstrap.home}
-     COMPILE_MEDIA = ${lib.boolToString withMedia}
-     COMPILE_WEBKIT = ${lib.boolToString withWebKit}
-   '';
- 
--  postPatch = ''
--    ln -s $config gradle.properties
--  '';
-+  dontUseCmakeConfigure = true;
- 
--  mitmCache = gradle.fetchDeps {
--    attrPath = "openjfx${major}";
--    pkg = pkgs."openjfx${major}".override { withWebKit = true; };
--    data = ./deps.json;
+-  ];
+-
+-  buildInputs = [
+-    gtk2
+-    gtk3
+-    libXtst
+-    libXxf86vm
+-    glib
+-    alsa-lib
+-    (if atLeast21 then ffmpeg else ffmpeg-headless)
+-  ];
+-
+-  mitmCache = gradle_openjfx.fetchDeps {
+-    attrPath = "openjfx${featureVersion}";
+-    pkg = pkgs."openjfx${featureVersion}".override { withWebKit = true; };
+-    data = ./. + "/${featureVersion}/deps.json";
 -  };
-+  postPatch =
-+    lib.optionalString (!atLeast23) ''
-+      # Add missing includes for gcc-13 for webkit build:
-+      sed -e '1i #include <cstdio>' \
-+        -i modules/javafx.web/src/main/native/Source/bmalloc/bmalloc/Heap.cpp \
-+           modules/javafx.web/src/main/native/Source/bmalloc/bmalloc/IsoSharedPageInlines.h
- 
--  __darwinAllowLocalNetworking = true;
-+    ''
-+    + lib.optionalString (!atLeast21) ''
-+      substituteInPlace modules/javafx.web/src/main/native/Source/JavaScriptCore/offlineasm/parser.rb \
-+        --replace-fail "File.exists?" "File.exist?"
-+
-+    ''
-+    + ''
-+      ln -s $config gradle.properties
-+    '';
- 
-   preBuild = ''
-     export NUMBER_OF_PROCESSORS=$NIX_BUILD_CORES
-     export NIX_CFLAGS_COMPILE="$(pkg-config --cflags glib-2.0) $NIX_CFLAGS_COMPILE"
-   '';
- 
--  enableParallelBuilding = false;
 -
 -  gradleBuildTask = "sdk";
 -
-   installPhase = ''
-     cp -r build/modular-sdk $out
-   '';
- 
 -  stripDebugList = [ "." ];
 -
-   postFixup = ''
-     # Remove references to bootstrap.
--    export openjdkOutPath='${jdk.outPath}'
-+    export openjdkOutPath='${jdk-bootstrap.outPath}'
-     find "$out" -name \*.so | while read lib; do
-       new_refs="$(patchelf --print-rpath "$lib" | perl -pe 's,:?\Q$ENV{openjdkOutPath}\E[^:]*,,')"
-       patchelf --set-rpath "$new_refs" "$lib"
-@@ -118,15 +162,15 @@ stdenv.mkDerivation {
-   '';
- 
-   disallowedReferences = [
--    jdk
--    gradle.jdk
-+    jdk-bootstrap
-+    gradle_openjfx.jdk
-   ];
- 
--  meta = with lib; {
+-  enableParallelBuilding = false;
+-
+-  __darwinAllowLocalNetworking = true;
+-
+-  env.config = writeText "gradle.properties" ''
+-    CONF = Release
+-    JDK_HOME = ${jdk-bootstrap.home}
+-    COMPILE_MEDIA = ${lib.boolToString withMedia}
+-    COMPILE_WEBKIT = ${lib.boolToString withWebKit}
+-  '';
+-
+-  dontUseCmakeConfigure = true;
+-
+-  postPatch =
+-    lib.optionalString (!atLeast23) ''
+-      # Add missing includes for gcc-13 for webkit build:
+-      sed -e '1i #include <cstdio>' \
+-        -i modules/javafx.web/src/main/native/Source/bmalloc/bmalloc/Heap.cpp \
+-           modules/javafx.web/src/main/native/Source/bmalloc/bmalloc/IsoSharedPageInlines.h
+-
+-    ''
+-    + lib.optionalString (!atLeast21) ''
+-      substituteInPlace modules/javafx.web/src/main/native/Source/JavaScriptCore/offlineasm/parser.rb \
+-        --replace-fail "File.exists?" "File.exist?"
+-
+-    ''
+-    + ''
+-      ln -s $config gradle.properties
+-    '';
+-
+-  preBuild = ''
+-    export NUMBER_OF_PROCESSORS=$NIX_BUILD_CORES
+-    export NIX_CFLAGS_COMPILE="$(pkg-config --cflags glib-2.0) $NIX_CFLAGS_COMPILE"
+-  '';
+-
+-  installPhase = ''
+-    cp -r build/modular-sdk $out
+-  '';
+-
+-  postFixup = ''
+-    # Remove references to bootstrap.
+-    export openjdkOutPath='${jdk-bootstrap.outPath}'
+-    find "$out" -name \*.so | while read lib; do
+-      new_refs="$(patchelf --print-rpath "$lib" | perl -pe 's,:?\Q$ENV{openjdkOutPath}\E[^:]*,,')"
+-      patchelf --set-rpath "$new_refs" "$lib"
+-    done
+-  '';
+-
+-  disallowedReferences = [
+-    jdk-bootstrap
+-    gradle_openjfx.jdk
+-  ];
+-
+-  meta = {
+-    description = "Next-generation Java client toolkit";
 -    homepage = "https://openjdk.org/projects/openjfx/";
--    license = licenses.gpl2Classpath;
-+  meta = {
-     description = "Next-generation Java client toolkit";
--    maintainers = with maintainers; [ abbradar ];
--    platforms = platforms.unix;
-+    homepage = "https://openjdk.org/projects/openjfx/";
-+    license = lib.licenses.gpl2Classpath;
-+    maintainers = with lib.maintainers; [ abbradar ];
-+    platforms = lib.platforms.unix;
-   };
- }
+-    license = lib.licenses.gpl2Classpath;
+-    maintainers = with lib.maintainers; [ abbradar ];
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 534b09999bd6..c046335cdac1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15039,8 +15039,9 @@ with pkgs;
+ 
+   hugs = callPackage ../development/interpreters/hugs { };
+ 
+-  inherit (javaPackages) openjfx17 openjfx21 openjfx23;
+-  openjfx = openjfx17;
++  openjfx17 = openjfx;
++  openjfx21 = callPackage ../by-name/op/openjfx/package.nix { featureVersion = "21"; };
++  openjfx23 = callPackage ../by-name/op/openjfx/package.nix { featureVersion = "23"; };
+ 
+   openjdk8-bootstrap = javaPackages.compiler.openjdk8-bootstrap;
+   openjdk8 = javaPackages.compiler.openjdk8;
 diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
-index 7c270d134cfb..edcd30c45970 100644
+index edcd30c45970..bef177372945 100644
 --- a/pkgs/top-level/java-packages.nix
 +++ b/pkgs/top-level/java-packages.nix
-@@ -3,9 +3,9 @@
+@@ -2,13 +2,8 @@
+ 
  with pkgs;
  
- let
--  openjfx17 = callPackage ../development/compilers/openjdk/openjfx/17 { };
--  openjfx21 = callPackage ../development/compilers/openjdk/openjfx/21 { };
--  openjfx23 = callPackage ../development/compilers/openjdk/openjfx/23 { };
-+  openjfx17 = callPackage ../development/compilers/openjdk/openjfx/generic.nix { featureVersion = "17"; };
-+  openjfx21 = callPackage ../development/compilers/openjdk/openjfx/generic.nix { featureVerison = "21"; };
-+  openjfx23 = callPackage ../development/compilers/openjdk/openjfx/generic.nix { featureVersion = "23"; };
+-let
+-  openjfx17 = callPackage ../development/compilers/openjdk/openjfx/generic.nix { featureVersion = "17"; };
+-  openjfx21 = callPackage ../development/compilers/openjdk/openjfx/generic.nix { featureVerison = "21"; };
+-  openjfx23 = callPackage ../development/compilers/openjdk/openjfx/generic.nix { featureVersion = "23"; };
+-
+-in {
+-  inherit openjfx17 openjfx21 openjfx23;
++{
++  inherit (pkgs) openjfx17 openjfx21 openjfx23;
  
- in {
-   inherit openjfx17 openjfx21 openjfx23;
+   compiler = let
+     mkOpenjdk = featureVersion: path-darwin:

@@ -1,48 +1,59 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "zi3m5f" <113244000+zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/manual: enhance appimage instructions
-Date: Wed, 23 Oct 2024 21:10:56 +0000
-Message-ID: <350793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/manual: enhance appimage instructions
+Date: Wed, 23 Oct 2024 21:10:57 +0000
+Message-ID: <350793.patch.20ebe18d2cd8@nixpkgs.nixlore.dev>
+In-Reply-To: <350793@nixpkgs.nixlore.dev>
+References: <350793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350793/commits/20ebe18d2cd82793fc2467c0ea78628c481fe56c
 X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following a bug report (#350383) about `appimage-run` missing a shared library, add better instructions to nixos manual.
-https://nixos.org/manual/nixos/unstable/#sec-custom-packages-prebuilt
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Following a bug report (#350383) about `appimage-run` missing a
+shared library, add instructions to nixos manual.
 ---
+ .../adding-custom-packages.section.md         | 22 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350793
-base-commit: eee954a451fa06ca47d392a99c9cb3abae2b25f4
+diff --git a/nixos/doc/manual/configuration/adding-custom-packages.section.md b/nixos/doc/manual/configuration/adding-custom-packages.section.md
+index f9a5221d6c93..f2012d9c2462 100644
+--- a/nixos/doc/manual/configuration/adding-custom-packages.section.md
++++ b/nixos/doc/manual/configuration/adding-custom-packages.section.md
+@@ -90,16 +90,30 @@ Hello, world!
+ 
+ Most pre-built executables will not work on NixOS. There are two notable
+ exceptions: flatpaks and AppImages. For flatpaks see the [dedicated
+-section](#module-services-flatpak). AppImages will not run "as-is" on NixOS.
+-First you need to install `appimage-run`: add to `/etc/nixos/configuration.nix`
++section](#module-services-flatpak). AppImages can run "as-is" on NixOS.
++
++First you need to enable AppImage support: add to `/etc/nixos/configuration.nix`
+ 
+ ```nix
+ {
+-  environment.systemPackages = [ pkgs.appimage-run ];
++  programs.appimage.enable = true;
++  programs.appimage.binfmt = true;
+ }
+ ```
+ 
+-Then instead of running the AppImage "as-is", run `appimage-run foo.appimage`.
++Then you can run the AppImage "as-is" or with `appimage-run foo.appimage`.
++
++If there are shared libraries missing add them with
++
++```nix
++{
++  programs.appimage.package = pkgs.appimage-run.override {
++    extraPkgs = pkgs: [
++      # missing libraries here, e.g.: `pkgs.libepoxy`
++    ];
++  }
++}
++```
+ 
+ To make other pre-built executables work on NixOS, you need to package them
+ with Nix and special helpers like `autoPatchelfHook` or `buildFHSEnv`. See

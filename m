@@ -1,15 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchurl: enable TLS verification when `NIX_SSL_CERT_FILE` is set
-Date: Wed, 23 Oct 2024 21:07:18 +0000
-Message-ID: <350222.merged.1729717638@nixpkgs.nixlore.dev>
-In-Reply-To: <350222@nixpkgs.nixlore.dev>
-References: <350222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.wandb: 0.16.0 -> 0.18.5
+Date: Wed, 23 Oct 2024 21:31:47 +0000
+Message-ID: <350098.c2433501961@nixpkgs.nixlore.dev>
+In-Reply-To: <350098@nixpkgs.nixlore.dev>
+References: <350098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350222
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350098#issuecomment-2433501961
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db44da13e1cca7eb4da4f5dd332eaae9a463f577.
+@samuela do you have any further concern ?
+I would like to have this merged soon if possible as it blocks other PRs that I have prepared since then.

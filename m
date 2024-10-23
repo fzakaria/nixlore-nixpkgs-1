@@ -1,48 +1,54 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python311Packages.python-openstackclient: 7.1.2 -> 7.2.0
-Date: Wed, 23 Oct 2024 19:36:50 +0000
-Message-ID: <350764.patch.fd4c19a2137d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python311Packages.python-troveclient: 8.5.0 -> 8.6.0
+Date: Wed, 23 Oct 2024 19:36:51 +0000
+Message-ID: <350764.patch.5114de533caa@nixpkgs.nixlore.dev>
 In-Reply-To: <350764@nixpkgs.nixlore.dev>
 References: <350764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350764/commits/fd4c19a2137d44b33f4b490dcf0b000ece0f5847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350764/commits/5114de533caafda47e86249ca525dc14dcf2c361
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openstack/python-openstackclient/compare/7.1.2...7.2.0
+https://github.com/openstack/python-troveclient/compare/8.5.0...8.6.0
 ---
- .../python-modules/python-openstackclient/default.nix      | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/python-troveclient/default.nix           | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
-index 3fa1de5b4e21..2933fa619b55 100644
---- a/pkgs/development/python-modules/python-openstackclient/default.nix
-+++ b/pkgs/development/python-modules/python-openstackclient/default.nix
-@@ -22,6 +22,7 @@
-   python-watcherclient,
-   python-zaqarclient,
-   python-zunclient,
-+  pythonOlder,
-   requests-mock,
-   requests,
-   setuptools,
-@@ -33,12 +34,14 @@
+diff --git a/pkgs/development/python-modules/python-troveclient/default.nix b/pkgs/development/python-modules/python-troveclient/default.nix
+index 891a907e55bf..05d5ce033cea 100644
+--- a/pkgs/development/python-modules/python-troveclient/default.nix
++++ b/pkgs/development/python-modules/python-troveclient/default.nix
+@@ -20,11 +20,12 @@
+   sphinxcontrib-apidoc,
+   sphinxHook,
+   stestr,
++  stevedore,
+ }:
  
  buildPythonPackage rec {
-   pname = "python-openstackclient";
--  version = "7.1.2";
-+  version = "7.2.0";
+   pname = "python-troveclient";
+-  version = "8.5.0";
++  version = "8.6.0";
    pyproject = true;
  
-+  disabled = pythonOlder "3.9";
-+
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-hLbxcm/LkqMU2dyTMYhIB12iR7eYMUhC0bFS8zZEGl0=";
-+    hash = "sha256-9je3W78PU3iZJjzVMSPXPxBZ0vMYY5xSLJA9zBJ7O5I=";
+   disabled = pythonOlder "3.8";
+@@ -33,7 +34,7 @@ buildPythonPackage rec {
+     owner = "openstack";
+     repo = "python-troveclient";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-lfnAmQ/IxEdc+XxC0dYxK2FgY7csNewGPuQuq0dNffM=";
++    hash = "sha256-6JviPG2ikKRqvW/eqPIHMvpV6GjqbaXYHhcOOpaIS4U=";
    };
  
-   build-system = [
+   env.PBR_VERSION = version;
+@@ -61,6 +62,7 @@ buildPythonPackage rec {
+     python-openstackclient
+     python-swiftclient
+     requests
++    stevedore
+   ];
+ 
+   nativeCheckInputs = [

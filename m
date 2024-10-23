@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam (and friends): migrate to by-name, small cleanups all over
-Date: Wed, 23 Oct 2024 03:03:23 +0000
-Message-ID: <349109.c2430739831@nixpkgs.nixlore.dev>
-In-Reply-To: <349109@nixpkgs.nixlore.dev>
-References: <349109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 2.0.18 -> 2.0.20
+Date: Wed, 23 Oct 2024 04:15:57 +0000
+Message-ID: <349233.r2387035646@nixpkgs.nixlore.dev>
+In-Reply-To: <349233@nixpkgs.nixlore.dev>
+References: <349233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349109#issuecomment-2430739831
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349233#pullrequestreview-2387035646
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There shouldn't be any users of it left.
+Approved.
+
+4 packages built:
+chickenPackages_5.chickenEggs.mosquitto mosquitto mosquitto.dev mosquitto.lib
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

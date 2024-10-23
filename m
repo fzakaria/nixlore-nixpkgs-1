@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] guestfs-tools: 1.52.0 -> 1.52.2
-Date: Wed, 23 Oct 2024 00:23:25 +0000
-Message-ID: <350431.merged.1729643005@nixpkgs.nixlore.dev>
-In-Reply-To: <350431@nixpkgs.nixlore.dev>
-References: <350431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update platform documentation for the new Darwin SDK pattern
+Date: Wed, 23 Oct 2024 00:30:22 +0000
+Message-ID: <350395.rc1811596400@nixpkgs.nixlore.dev>
+In-Reply-To: <350395.patch.deabb1ff4d30@nixpkgs.nixlore.dev>
+References: <350395@nixpkgs.nixlore.dev> <350395.patch.deabb1ff4d30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350431
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350395#discussion_r1811596400
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfe2827b1b58d026680b911d99f2cc1f9c3addf9.
+> diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
+> @@ -46,22 +46,189 @@ Some common issues when packaging software for Darwin:
+> [...]
+> +  ```nix
+> +  stdenv.mkDerivation {
+> +    name = "libfoo-1.2.3";
+>      prePatch = ''
+>        substituteInPlace Makefile \
+> -          --replace-fail '/usr/bin/xcrun clang' clang
+> +        --replace-fail /usr/bin/xcrun xcrun
+> +        # or: --replace-fail /usr/bin/xcrun '${lib.getExe' buildPackages.xcbuild "xcrun"}'
+
+is `getExe'` form for when you don't have access to shell command expansion?

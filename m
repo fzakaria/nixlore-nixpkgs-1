@@ -1,19 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Orca slicer not working
-Date: Wed, 23 Oct 2024 07:45:34 +0000
-Message-ID: <345590.c2431179390@nixpkgs.nixlore.dev>
-In-Reply-To: <345590@nixpkgs.nixlore.dev>
-References: <345590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoserver: 2.25.3 -> 2.26.0
+Date: Wed, 23 Oct 2024 14:57:44 +0000
+Message-ID: <345638.c2432519257@nixpkgs.nixlore.dev>
+In-Reply-To: <345638@nixpkgs.nixlore.dev>
+References: <345638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345590#issuecomment-2431179390
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345638#issuecomment-2432519257
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-> I 've done some investigation and it has to do with webkit.
-
-May be related if webkit is the problem 
-https://github.com/NixOS/nixpkgs/pull/348091
+Let's wait for #350694 (and possibly #318188)

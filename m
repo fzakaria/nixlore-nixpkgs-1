@@ -1,81 +1,267 @@
-From: "anthr76" <anthr76@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: cannot no longer set `privateTmp = false;`
-Date: Wed, 23 Oct 2024 21:48:22 +0000
-Message-ID: <350598.c2433527246@nixpkgs.nixlore.dev>
-In-Reply-To: <350598@nixpkgs.nixlore.dev>
-References: <350598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: move to buildPythonPackage
+Date: Wed, 23 Oct 2024 21:50:04 +0000
+Message-ID: <350654.c2433529316@nixpkgs.nixlore.dev>
+In-Reply-To: <350654@nixpkgs.nixlore.dev>
+References: <350654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350598#issuecomment-2433527246
-X-GitHub-Login: anthr76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350654#issuecomment-2433529316
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think `extraLibraries` is broken:
+## `nixpkgs-review` result
 
-```
-error:
-       … while calling the 'head' builtin
-         at /nix/store/dyzl40h25l04565n90psbhzgnc5vp2xr-source/lib/attrsets.nix:1575:11:
-         1574|         || pred here (elemAt values 1) (head values) then
-         1575|           head values
-             |           ^
-         1576|         else
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-       … while evaluating the attribute 'value'
-         at /nix/store/dyzl40h25l04565n90psbhzgnc5vp2xr-source/lib/modules.nix:816:9:
-          815|     in warnDeprecation opt //
-          816|       { value = addErrorContext "while evaluating the option `${showOption loc}':" value;
-             |         ^
-          817|         inherit (res.defsFinal') highestPrio;
+Command: `nixpkgs-review pr 350654`
 
-       … while evaluating the option `system.build.toplevel':
+---
+### `x86_64-linux`
 
-       … while evaluating definitions from `/nix/store/dyzl40h25l04565n90psbhzgnc5vp2xr-source/nixos/modules/system/activation/top-level.nix':
+  :x: 4 packages failed to build:
 
-       … while evaluating the option `system.systemBuilderArgs':
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
 
-       … while evaluating definitions from `/nix/store/dyzl40h25l04565n90psbhzgnc5vp2xr-source/nixos/modules/system/activation/activatable-system.nix':
+  :white_check_mark: 52 packages built:
 
-       … while evaluating the option `system.activationScripts.etc.text':
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- nbqa
+- nbqa.dist
+- openapi-python-client
+- openapi-python-client.dist
+- python311Packages.explorerscript
+- python311Packages.explorerscript.dist
+- python311Packages.ifcopenshell
+- python311Packages.marimo
+- python311Packages.marimo.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.ruff
+- python311Packages.ruff.bin
+- python311Packages.ruff.dist
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-dtef.dist
+- python311Packages.skytemple-files
+- python311Packages.skytemple-files.dist
+- python311Packages.skytemple-ssb-debugger
+- python311Packages.skytemple-ssb-debugger.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.ifcopenshell
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- ruff (python312Packages.ruff)
+- ruff.bin (python312Packages.ruff.bin)
+- ruff.dist (python312Packages.ruff.dist)
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-dtef.dist
+- python312Packages.skytemple-files
+- python312Packages.skytemple-files.dist
+- python312Packages.skytemple-ssb-debugger
+- python312Packages.skytemple-ssb-debugger.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff-lsp
+- ruff-lsp.dist
+- skytemple
+- skytemple.dist
+- vunnel
+- vunnel.dist
 
-       … while evaluating definitions from `/nix/store/dyzl40h25l04565n90psbhzgnc5vp2xr-source/nixos/modules/system/etc/etc-activation.nix':
+---
+### `aarch64-linux`
 
-       … while evaluating definitions from `/nix/store/dyzl40h25l04565n90psbhzgnc5vp2xr-source/nixos/modules/system/etc/etc.nix':
+  :x: 4 packages failed to build:
 
-       … while evaluating the option `environment.etc.dbus-1.source':
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+  :white_check_mark: 52 packages built:
 
-       error: attempt to call something which is not a function but a list: [ «thunk» ]
-       at /nix/store/dyzl40h25l04565n90psbhzgnc5vp2xr-source/nixos/modules/programs/steam.nix:52:52:
-           51|         extraLibraries = pkgs: let
-           52|           prevLibs = if prev ? extraLibraries then prev.extraLibraries pkgs else [ ];
-             |                                                    ^
-           53|           additionalLibs = with config.hardware.graphics;
-```
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- nbqa
+- nbqa.dist
+- openapi-python-client
+- openapi-python-client.dist
+- python311Packages.explorerscript
+- python311Packages.explorerscript.dist
+- python311Packages.ifcopenshell
+- python311Packages.marimo
+- python311Packages.marimo.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.ruff
+- python311Packages.ruff.bin
+- python311Packages.ruff.dist
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-dtef.dist
+- python311Packages.skytemple-files
+- python311Packages.skytemple-files.dist
+- python311Packages.skytemple-ssb-debugger
+- python311Packages.skytemple-ssb-debugger.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.ifcopenshell
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- ruff (python312Packages.ruff)
+- ruff.bin (python312Packages.ruff.bin)
+- ruff.dist (python312Packages.ruff.dist)
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-dtef.dist
+- python312Packages.skytemple-files
+- python312Packages.skytemple-files.dist
+- python312Packages.skytemple-ssb-debugger
+- python312Packages.skytemple-ssb-debugger.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff-lsp
+- ruff-lsp.dist
+- skytemple
+- skytemple.dist
+- vunnel
+- vunnel.dist
 
-```Nix
-  programs.steam = {
-    enable = true;
-    gamescopeSession.enable = true;
-    extest.enable = false;
-    protontricks.enable = true;
-    fontPackages = with pkgs; [
-      liberation_ttf
-      wqy_zenhei
-      source-han-sans
-    ];
-    extraPackages = with pkgs; [
-      gamemode
-    ];
-    package = pkgs.steam.override {
-      extraEnv = { STEAM_FORCE_DESKTOPUI_SCALING = "1.5"; };
-      extraLibraries = [ pkgs.libxcb ];
-    };
-    extraCompatPackages = with pkgs; [ proton-ge-bin ];
-  };
-```
+---
+### `x86_64-darwin`
 
-I did add it to `extraPackages` and that worked!!! 🎉
+  :fast_forward: 16 packages marked as broken and skipped:
+
+- nbqa
+- nbqa.dist
+- python311Packages.ifcopenshell
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-dtef.dist
+- python311Packages.skytemple-files
+- python311Packages.skytemple-files.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.ifcopenshell
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-dtef.dist
+- python312Packages.skytemple-files
+- python312Packages.skytemple-files.dist
+
+  :x: 34 packages failed to build:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- openapi-python-client
+- openapi-python-client.dist
+- python311Packages.explorerscript
+- python311Packages.explorerscript.dist
+- python311Packages.marimo
+- python311Packages.marimo.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.ruff
+- python311Packages.ruff.bin
+- python311Packages.ruff.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- ruff (python312Packages.ruff)
+- ruff.bin (python312Packages.ruff.bin)
+- ruff.dist (python312Packages.ruff.dist)
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff-lsp
+- ruff-lsp.dist
+- vunnel
+- vunnel.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 16 packages marked as broken and skipped:
+
+- nbqa
+- nbqa.dist
+- python311Packages.ifcopenshell
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-dtef.dist
+- python311Packages.skytemple-files
+- python311Packages.skytemple-files.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.ifcopenshell
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-dtef.dist
+- python312Packages.skytemple-files
+- python312Packages.skytemple-files.dist
+
+  :x: 34 packages failed to build:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- openapi-python-client
+- openapi-python-client.dist
+- python311Packages.explorerscript
+- python311Packages.explorerscript.dist
+- python311Packages.marimo
+- python311Packages.marimo.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.ruff
+- python311Packages.ruff.bin
+- python311Packages.ruff.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- ruff (python312Packages.ruff)
+- ruff.bin (python312Packages.ruff.bin)
+- ruff.dist (python312Packages.ruff.dist)
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff-lsp
+- ruff-lsp.dist
+- vunnel
+- vunnel.dist

@@ -1,12 +1,12 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: update platform documentation for the new Darwin SDK pattern
-Date: Wed, 23 Oct 2024 00:30:22 +0000
-Message-ID: <350395.rc1811596400@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 00:32:25 +0000
+Message-ID: <350395.rc1811597927@nixpkgs.nixlore.dev>
 In-Reply-To: <350395.patch.deabb1ff4d30@nixpkgs.nixlore.dev>
 References: <350395@nixpkgs.nixlore.dev> <350395.patch.deabb1ff4d30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350395#discussion_r1811596400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350395#discussion_r1811597927
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,11 +17,13 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +  ```nix
 > +  stdenv.mkDerivation {
-> +    name = "libfoo-1.2.3";
->      prePatch = ''
->        substituteInPlace Makefile \
-> -          --replace-fail '/usr/bin/xcrun clang' clang
-> +        --replace-fail /usr/bin/xcrun xcrun
-> +        # or: --replace-fail /usr/bin/xcrun '${lib.getExe' buildPackages.xcbuild "xcrun"}'
+> +    name = "libfoo-1.2.3"; # Upstream specifies the minimum supported version as 12.5.
+> +    buildInputs = [ (darwinMinVersionHook "12.5") ];
+> +  }
+> +  ```
+> +
+> +  If your derivation has multiple versions of this hook in its inputs (e.g., because it has been propagated by one your dependencies), it will use the highest deployment target available.
 
-is `getExe'` form for when you don't have access to shell command expansion?
+```suggestion
+  If your derivation has multiple versions of this hook in its inputs (e.g., because it has been propagated by one of your dependencies), it will use the highest deployment target available.
+```

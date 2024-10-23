@@ -1,15 +1,33 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `quarto` cannot `render`
-Date: Wed, 23 Oct 2024 10:22:37 +0000
-Message-ID: <349444.c2431651834@nixpkgs.nixlore.dev>
-In-Reply-To: <349444@nixpkgs.nixlore.dev>
-References: <349444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright: download browsers for darwin
+Date: Wed, 23 Oct 2024 10:55:24 +0000
+Message-ID: <349469.rc1812483501@nixpkgs.nixlore.dev>
+In-Reply-To: <349469.patch.aeba1dd05ab1@nixpkgs.nixlore.dev>
+References: <349469@nixpkgs.nixlore.dev> <349469.patch.aeba1dd05ab1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349444#issuecomment-2431651834
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349469#discussion_r1812483501
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, ultimately if there’s no way around a hard requirement on specific pinned versions and it's going to continually lag behind what upstreams support, then the best approach may be for people to volunteer to, say, maintain a Nix flake including derivations for the required dependency versions upstream in the Quarto repository. But I don’t think Nixpkgs itself can really take on that burden, so our choices are to exploit wiggle‐room in the dependency versions and accept that the package might sometimes break, or remove it entirely.
+> diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
+> @@ -161,13 +161,13 @@ let
+> [...]
+> +          x86_64-linux = browsers { };
+> +          aarch64-linux = browsers { };
+> +          x86_64-darwin = browsers { };
+> +          aarch64-darwin = browsers { };
+>          }
+>          .${system} or throwSystem;
+> -      browsers-chromium = browsers-linux { };
+> +      browsers-chromium = browsers { };
+
+should we change this?
+```suggestion
+      browsers-chromium = browsers { 
+        withWebkit = false;
+        withFirefox = false;
+      };
+```

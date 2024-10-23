@@ -1,20 +1,19 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: legacy-launcher
-Date: Wed, 23 Oct 2024 06:42:52 +0000
-Message-ID: <336763.c2431054368@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 09:54:29 +0000
+Message-ID: <336763.c2431566962@nixpkgs.nixlore.dev>
 In-Reply-To: <336763@nixpkgs.nixlore.dev>
 References: <336763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336763#issuecomment-2431054368
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336763#issuecomment-2431566962
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Arguably Vesktop and the like is different since those exist as original sources still. If Discord performed a DMCA on them I'd suggest removing them from Nixpkgs too.
 
-> This launcher has been DCMA'd by Mojang, as per the website https://llaun.ch/en.
-> 
-> Think adding something like this can potentially cause legal troubles and should be avoided entirely.
+Anyways I wasn't aware of the existence of other packages like that. Personally I don't think they should exist either just purely off the problems they may bring, but thats a personal opinion. If we havent has trouble before I guess it wouldn't be a problem for another.
 
-i'll play devil's advocate here, but in nixpkgs already so much "questioning" packages, like vesktop, yet, nothing gone wrong with repo. as i remember from [my PR for pollymc](https://github.com/NixOS/nixpkgs/pull/325889) - we also have cracked and DMCA'd launcher here.
+~~This package still needs a 3rd party source though, since the main site is down. Does the flathub have something?~~ Sources exist as per original comment. That's really good for the package.

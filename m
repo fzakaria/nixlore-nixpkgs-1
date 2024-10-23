@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualbox: 7.0.20 -> 7.0.22
-Date: Wed, 23 Oct 2024 13:01:01 +0000
-Message-ID: <350707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualbox: 7.0.20 -> 7.0.22
+Date: Wed, 23 Oct 2024 13:01:02 +0000
+Message-ID: <350707.patch.b78ee7ec032f@nixpkgs.nixlore.dev>
+In-Reply-To: <350707@nixpkgs.nixlore.dev>
+References: <350707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350707/commits/b78ee7ec032fdf9d15fbb4b7da712199083d0530
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,101 +16,69 @@ Fixes CVE-2024-21248, CVE-2024-21253, CVE-2024-21259, CVE-2024-21263 and CVE-202
 
 Changelog:
 https://www.virtualbox.org/wiki/Changelog-7.0#v22
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 350707`
-
 ---
-### `x86_64-linux`
+ pkgs/applications/virtualization/virtualbox/default.nix       | 4 ++--
+ pkgs/applications/virtualization/virtualbox/extpack.nix       | 2 +-
+ .../virtualization/virtualbox/guest-additions-iso/default.nix | 2 +-
+ .../virtualization/virtualbox/guest-additions/builder.nix     | 4 ++--
+ 4 files changed, 6 insertions(+), 6 deletions(-)
 
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- linuxKernel.packages.linux_5_4_hardened.virtualbox
-- linuxKernel.packages.linux_5_4_hardened.virtualboxGuestAdditions
-
-  :x: 7 packages failed to build:
-
-- linuxKernel.packages.linux_5_15_hardened.virtualbox
-- linuxKernel.packages.linux_5_15_hardened.virtualboxGuestAdditions
-- linuxKernel.packages.linux_6_1_hardened.virtualbox
-- linuxKernel.packages.linux_6_1_hardened.virtualboxGuestAdditions
-- linuxKernel.packages.linux_hardened.virtualbox (linuxKernel.packages.linux_6_6_hardened.virtualbox)
-- linuxKernel.packages.linux_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_6_6_hardened.virtualboxGuestAdditions)
-- virtualboxKvm
-
-  :white_check_mark: 37 packages built:
-
-- linuxKernel.packages.linux_5_10.virtualbox
-- linuxKernel.packages.linux_5_10.virtualboxGuestAdditions
-- linuxKernel.packages.linux_5_10_hardened.virtualbox
-- linuxKernel.packages.linux_5_10_hardened.virtualboxGuestAdditions
-- linuxKernel.packages.linux_5_15.virtualbox
-- linuxKernel.packages.linux_5_15.virtualboxGuestAdditions
-- linuxKernel.packages.linux_5_4.virtualbox
-- linuxKernel.packages.linux_5_4.virtualboxGuestAdditions
-- linuxKernel.packages.linux_6_1.virtualbox
-- linuxKernel.packages.linux_6_1.virtualboxGuestAdditions
-- linuxKernel.packages.linux_6_10.virtualbox
-- linuxKernel.packages.linux_6_10.virtualboxGuestAdditions
-- linuxKernel.packages.linux_6_11.virtualbox
-- linuxKernel.packages.linux_6_11.virtualboxGuestAdditions
-- linuxKernel.packages.linux_6_6.virtualbox
-- linuxKernel.packages.linux_6_6.virtualboxGuestAdditions
-- linuxKernel.packages.linux_latest_libre.virtualbox
-- linuxKernel.packages.linux_latest_libre.virtualboxGuestAdditions
-- linuxKernel.packages.linux_libre.virtualbox
-- linuxKernel.packages.linux_libre.virtualboxGuestAdditions
-- linuxKernel.packages.linux_lqx.virtualbox
-- linuxKernel.packages.linux_lqx.virtualboxGuestAdditions
-- linuxKernel.packages.linux_xanmod.virtualbox
-- linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions
-- linuxKernel.packages.linux_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_stable.virtualbox)
-- linuxKernel.packages.linux_xanmod_latest.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod_stable.virtualboxGuestAdditions)
-- linuxKernel.packages.linux_zen.virtualbox
-- linuxKernel.packages.linux_zen.virtualboxGuestAdditions
-- virtualbox
-- virtualbox.modsrc
-- virtualboxExtpack
-- virtualboxHardened
-- virtualboxHardened.modsrc
-- virtualboxHeadless
-- virtualboxHeadless.modsrc
-- virtualboxWithExtpack
-- virtualboxWithExtpack.modsrc
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350707
-base-commit: 23ca692e3683f5c098c3879f5c3609e773cfe030
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index 13d254699fef..23e93e8fdf2f 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -78,8 +78,8 @@ let
+   buildType = "release";
+   # Use maintainers/scripts/update.nix to update the version and all related hashes or
+   # change the hashes in extpack.nix and guest-additions/default.nix as well manually.
+-  virtualboxVersion = "7.0.20";
+-  virtualboxSha256 = "5cf5979bef66ebab3fcd495796b215a940e8a07c469d4bc56d064de44222dd02";
++  virtualboxVersion = "7.0.22";
++  virtualboxSha256 = "cf3ddf633ca410f1b087b0722413e83247cda4f14d33323dc122a4a42ff61981";
+ 
+   kvmPatchVersion = "20240828";
+   kvmPatchHash = "sha256-g0esJbB1IGyLGZMLFJIY8ZYdHWuiM5IZtLMHZvCY6bs=";
+diff --git a/pkgs/applications/virtualization/virtualbox/extpack.nix b/pkgs/applications/virtualization/virtualbox/extpack.nix
+index 524077cd02fd..dfb0bd98142b 100644
+--- a/pkgs/applications/virtualization/virtualbox/extpack.nix
++++ b/pkgs/applications/virtualization/virtualbox/extpack.nix
+@@ -14,7 +14,7 @@ fetchurl rec {
+     # Thus do not use `nix-prefetch-url` but instead plain old `sha256sum`.
+     # Checksums can also be found at https://www.virtualbox.org/download/hashes/${version}/SHA256SUMS
+     let
+-      value = "d750fb17688d70e0cb2d7b06f1ad3a661303793f4d1ac39cfa9a54806b89da25";
++      value = "6b0c16074dde1ea273b15e091336034368217ba569e09359a63c4d32af558886";
+     in
+     assert (builtins.stringLength value) == 64;
+     value;
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions-iso/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions-iso/default.nix
+index 9eda8a64da98..0aed33ced10b 100644
+--- a/pkgs/applications/virtualization/virtualbox/guest-additions-iso/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/guest-additions-iso/default.nix
+@@ -9,7 +9,7 @@ let
+ in
+ fetchurl {
+   url = "http://download.virtualbox.org/virtualbox/${version}/VBoxGuestAdditions_${version}.iso";
+-  sha256 = "4c7523fa6d17436e3b7788f62956674270572cfefa340d03111b85f8517d5981";
++  sha256 = "486f90cbfe9ed4bf2b12d726ebf54a839758a237e967aa65fc2c92d90a963021";
+   meta = {
+     description = "Guest additions ISO for VirtualBox";
+     longDescription = ''
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix
+index f2571d11fe15..e94206070d16 100644
+--- a/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix
++++ b/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix
+@@ -28,11 +28,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "VirtualBox-GuestAdditions-builder-${kernel.version}";
+-  version = "7.0.20";
++  version = "7.0.22";
+ 
+   src = fetchurl {
+     url = "https://download.virtualbox.org/virtualbox/${finalAttrs.version}/VirtualBox-${finalAttrs.version}.tar.bz2";
+-    sha256 = "5cf5979bef66ebab3fcd495796b215a940e8a07c469d4bc56d064de44222dd02";
++    sha256 = "cf3ddf633ca410f1b087b0722413e83247cda4f14d33323dc122a4a42ff61981";
+   };
+ 
+   env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types -Wno-error=implicit-function-declaration";

@@ -1,15 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mosquitto: 2.0.18 -> 2.0.20
-Date: Wed, 23 Oct 2024 04:16:51 +0000
-Message-ID: <349233.merged.1729657011@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 04:17:17 +0000
+Message-ID: <349233.c2430847323@nixpkgs.nixlore.dev>
 In-Reply-To: <349233@nixpkgs.nixlore.dev>
 References: <349233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349233
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349233#issuecomment-2430847323
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca91897506088d82f998c27beb4ab2fc24439c84.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-349233-to-release-24.05 origin/release-24.05
+cd .worktree/backport-349233-to-release-24.05
+git switch --create backport-349233-to-release-24.05
+git cherry-pick -x bff96234a226ba495083176ebc3edded0698728b
+```

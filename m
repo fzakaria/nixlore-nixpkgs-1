@@ -1,61 +1,115 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] gtklock: format with nixfmt-rfc-style
-Date: Wed, 23 Oct 2024 08:27:37 +0000
-Message-ID: <350671.patch.e220f5b28da0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] gtklock-playerctl-module: move to pkgs/by-name
+Date: Wed, 23 Oct 2024 08:27:38 +0000
+Message-ID: <350671.patch.2421f1e6eef8@nixpkgs.nixlore.dev>
 In-Reply-To: <350671@nixpkgs.nixlore.dev>
 References: <350671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350671/commits/e220f5b28da0e8b5292fc7c3fbe0766ca08b4b76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350671/commits/2421f1e6eef8c374f18872d1ce4d6f73fd24fc10
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gt/gtklock/package.nix | 28 ++++++++++++++++------------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+ .../gt/gtklock-playerctl-module/package.nix   | 34 +++++++++++++++++++
+ .../wayland/gtklock/playerctl-module.nix      | 34 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 34 insertions(+), 36 deletions(-)
+ create mode 100644 pkgs/by-name/gt/gtklock-playerctl-module/package.nix
+ delete mode 100644 pkgs/tools/wayland/gtklock/playerctl-module.nix
 
-diff --git a/pkgs/by-name/gt/gtklock/package.nix b/pkgs/by-name/gt/gtklock/package.nix
-index 79e3870b81a4..0f60a056dbda 100644
---- a/pkgs/by-name/gt/gtklock/package.nix
-+++ b/pkgs/by-name/gt/gtklock/package.nix
-@@ -1,14 +1,15 @@
+diff --git a/pkgs/by-name/gt/gtklock-playerctl-module/package.nix b/pkgs/by-name/gt/gtklock-playerctl-module/package.nix
+new file mode 100644
+index 000000000000..ac3c31ca0a03
+--- /dev/null
++++ b/pkgs/by-name/gt/gtklock-playerctl-module/package.nix
+@@ -0,0 +1,34 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, gtk3
++, playerctl
++, libsoup
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gtklock-playerctl-module";
++  version = "3.0.0";
++
++  src = fetchFromGitHub {
++    owner = "jovanlanik";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-eN4E3+jv8IyRvV8pvfCjCc6pl8y7qSLRlj7tYkX0JrE=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ gtk3 playerctl libsoup ];
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = with lib; {
++    description = "Gtklock module adding media player controls to the lockscreen";
++    homepage = "https://github.com/jovanlanik/gtklock-playerctl-module";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ aleksana ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/wayland/gtklock/playerctl-module.nix b/pkgs/tools/wayland/gtklock/playerctl-module.nix
+deleted file mode 100644
+index ac3c31ca0a03..000000000000
+--- a/pkgs/tools/wayland/gtklock/playerctl-module.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
 -{ lib
 -, stdenv
 -, fetchFromGitHub
--, meson
--, ninja
--, scdoc
 -, pkg-config
--, wrapGAppsHook3
 -, gtk3
--, pam
--, gtk-session-lock
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  scdoc,
-+  pkg-config,
-+  wrapGAppsHook3,
-+  gtk3,
-+  pam,
-+  gtk-session-lock,
- }:
+-, playerctl
+-, libsoup
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "gtklock-playerctl-module";
+-  version = "3.0.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "jovanlanik";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-eN4E3+jv8IyRvV8pvfCjCc6pl8y7qSLRlj7tYkX0JrE=";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildInputs = [ gtk3 playerctl libsoup ];
+-
+-  makeFlags = [ "PREFIX=$(out)" ];
+-
+-  meta = with lib; {
+-    description = "Gtklock module adding media player controls to the lockscreen";
+-    homepage = "https://github.com/jovanlanik/gtklock-playerctl-module";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ aleksana ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 64baeb662bef..7216d05cba74 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14388,8 +14388,6 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-@@ -50,7 +51,10 @@ stdenv.mkDerivation rec {
-     ''; # Following  nixpkgs/pkgs/applications/window-managers/sway/lock.nix
-     homepage = "https://github.com/jovanlanik/gtklock";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ dit7ya aleksana ];
-+    maintainers = with maintainers; [
-+      dit7ya
-+      aleksana
-+    ];
-     platforms = platforms.linux;
-     mainProgram = "gtklock";
-   };
+   gpxsee = gpxsee-qt5;
+ 
+-  gtklock-playerctl-module = callPackage ../tools/wayland/gtklock/playerctl-module.nix { };
+-
+   gtklock-powerbar-module = callPackage ../tools/wayland/gtklock/powerbar-module.nix { };
+ 
+   gtklock-userinfo-module = callPackage ../tools/wayland/gtklock/userinfo-module.nix { };

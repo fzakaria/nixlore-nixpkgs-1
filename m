@@ -1,39 +1,36 @@
-From: "Daniel Fahey" <daniel.fahey@pm.me>
+From: "Luz" <Luz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linuxKernel.kernels.linux_zen: remove deprecated config opts re: `Z3FOLD`
-Date: Wed, 23 Oct 2024 12:13:16 +0000
-Message-ID: <350702.patch.ff63c60b9986@nixpkgs.nixlore.dev>
-In-Reply-To: <350702@nixpkgs.nixlore.dev>
-References: <350702@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_lightburn_1.6.04_=E2=86=92_1.7.02?=
+Date: Wed, 23 Oct 2024 12:14:11 +0000
+Message-ID: <350703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350702/commits/ff63c60b99868cee5b883cd2d0d5a74594fe6edb
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350703
+X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 3 ---
- 1 file changed, 3 deletions(-)
+- Package name: lightburn
+- Latest released version: 1.7.02
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 5f222cae02fa..f4eda83e6f64 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -83,8 +83,6 @@ let
-       HZ = freeform "1000";
-       HZ_1000 = yes;
- 
--      # Alternative zpool for zswap
--      Z3FOLD = yes;
-     } // lib.optionalAttrs (isLqx) {
-       # Google's BBRv3 TCP congestion Control
-       TCP_CONG_BBR = yes;
-@@ -101,7 +99,6 @@ let
-       # Swap storage is compressed with LZ4 using zswap
-       ZSWAP_COMPRESSOR_DEFAULT_LZ4  = lib.mkOptionDefault yes;
-       ZSWAP_COMPRESSOR_DEFAULT_ZSTD = lib.mkDefault no;
--      ZSWAP_ZPOOL_DEFAULT_Z3FOLD = yes;
- 
-       # Fix error: unused option: XXX.
-       CFS_BANDWIDTH = lib.mkForce (option no);
+- Current version on the unstable channel: 1.6.04
+- Current version on the stable/release channel: 1.6.00
+
+- [ x ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@q3k
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350703

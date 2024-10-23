@@ -1,15 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
-Date: Wed, 23 Oct 2024 22:49:03 +0000
-Message-ID: <350751.c2433669025@nixpkgs.nixlore.dev>
-In-Reply-To: <350751@nixpkgs.nixlore.dev>
-References: <350751@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 22:50:17 +0000
+Message-ID: <350751.rc1813878586@nixpkgs.nixlore.dev>
+In-Reply-To: <350751.rc1813860174@nixpkgs.nixlore.dev>
+References: <350751@nixpkgs.nixlore.dev> <350751.rc1813860174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#issuecomment-2433669025
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#discussion_r1813878586
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aside from the those and some minor formatting issues that we don't have time for, this LGTM! Tested the 2 affected packages on x86_64-linux. I'm going to sleep and may not be available before this should be merged, I'd appreciate if someone could run a nixpkgs-review on this.
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
+> @@ -32,79 +33,84 @@
+> [...]
+>            };
+> -      installFlags = lib.optionalString (pnpmWorkspace != "") "--filter=${pnpmWorkspace}";
+> +
+> +      filterFlags = lib.map (package: "--filter=${package}") pnpmWorkspaces;
+>      in
+> -    stdenvNoCC.mkDerivation (
+> -      finalAttrs:
+> +    lib.throwIf (args.pnpmWorkspace != null)
+
+Fixed

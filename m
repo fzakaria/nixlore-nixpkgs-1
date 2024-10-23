@@ -1,39 +1,34 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.langchain: 0.3.1 -> 0.3.4
-Date: Wed, 23 Oct 2024 19:05:23 +0000
-Message-ID: <350758.patch.36692efbc7c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.langchain-aws: relax boto dependency
+Date: Wed, 23 Oct 2024 19:05:24 +0000
+Message-ID: <350758.patch.171dec98d81f@nixpkgs.nixlore.dev>
 In-Reply-To: <350758@nixpkgs.nixlore.dev>
 References: <350758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350758/commits/36692efbc7c2f60f2671989a8865c0011ffd9c81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350758/commits/171dec98d81f55f2a6793e10c9b74c7a511d1438
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/langchain-aws/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
-index e96e44365e04..3d0ae4b72f48 100644
---- a/pkgs/development/python-modules/langchain/default.nix
-+++ b/pkgs/development/python-modules/langchain/default.nix
-@@ -42,14 +42,14 @@
+diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
+index 767f2262c287..7e65e82eefeb 100644
+--- a/pkgs/development/python-modules/langchain-aws/default.nix
++++ b/pkgs/development/python-modules/langchain-aws/default.nix
+@@ -45,6 +45,11 @@ buildPythonPackage rec {
+     numpy
+   ];
  
- buildPythonPackage rec {
-   pname = "langchain";
--  version = "0.3.1";
-+  version = "0.3.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     rev = "refs/tags/langchain==${version}";
--    hash = "sha256-Zg+9ZwzTDKCyfz4T/tVIGfRUUmkE939hocxSWpFRngQ=";
-+    hash = "sha256-MRpXR4nQDobzofhzkU5Y2OiEsi+VdjCcF/vcxcG/144=";
-   };
- 
-   sourceRoot = "${src.name}/libs/langchain";
++  pythonRelaxDeps = [
++    # Boto @ 1.35 has outstripped the version requirement
++    "boto3"
++  ];
++
+   nativeCheckInputs = [
+     langchain-standard-tests
+     pytest-asyncio

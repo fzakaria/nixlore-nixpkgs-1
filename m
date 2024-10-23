@@ -1,15 +1,27 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perf_data_converter: 0-unstable-2024-07-25 -> 0-unstable-2024-10-14
-Date: Wed, 23 Oct 2024 06:55:05 +0000
-Message-ID: <350378.c2431074384@nixpkgs.nixlore.dev>
-In-Reply-To: <350378@nixpkgs.nixlore.dev>
-References: <350378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-import-id: refactor and move to pkgs/by-name
+Date: Wed, 23 Oct 2024 06:57:50 +0000
+Message-ID: <350322.c2431080117@nixpkgs.nixlore.dev>
+In-Reply-To: <350322@nixpkgs.nixlore.dev>
+References: <350322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350378#issuecomment-2431074384
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350322#issuecomment-2431080117
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding @pbsds as you merged my last PR on this project.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 350322`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ssh-import-id
+- ssh-import-id.dist

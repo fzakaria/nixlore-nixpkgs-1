@@ -1,71 +1,85 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 11.2.2+security-01 -> 11.3.0
-Date: Wed, 23 Oct 2024 22:28:04 +0000
-Message-ID: <350803.patch.5cc9035f6dd8@nixpkgs.nixlore.dev>
-In-Reply-To: <350803@nixpkgs.nixlore.dev>
-References: <350803@nixpkgs.nixlore.dev>
+Subject: Build failure: vkquake
+Date: Wed, 23 Oct 2024 22:33:29 +0000
+Message-ID: <350804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350803/commits/5cc9035f6dd837d50e4eb3200a249137ad97a53f
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350804
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/grafana/grafana/releases/tag/v11.3.0
----
- pkgs/servers/monitoring/grafana/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index d2b4fc16d436..af9673228d4a 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, buildGo122Module, fetchFromGitHub, removeReferencesTo
-+{ lib, stdenv, buildGoModule, fetchFromGitHub, removeReferencesTo
- , tzdata, wire
- , yarn, nodejs, python3, cacert
- , jq, moreutils
-@@ -6,10 +6,9 @@
- , faketty
- }:
- 
--# TODO: Go back to using buildGoModule when upgrading to grafana 11.3.
--buildGo122Module rec {
-+buildGoModule rec {
-   pname = "grafana";
--  version = "11.2.2+security-01";
-+  version = "11.3.0";
- 
-   subPackages = [ "pkg/cmd/grafana" "pkg/cmd/grafana-server" "pkg/cmd/grafana-cli" ];
- 
-@@ -17,7 +16,7 @@ buildGo122Module rec {
-     owner = "grafana";
-     repo = "grafana";
-     rev = "v${version}";
--    hash = "sha256-1ZDX0R3t6CAdIfrYfR373olGL5orSDs2iwriAszl7qk=";
-+    hash = "sha256-tPPhRCZ8auVaX68YhGzpkykxqln8zzqdAZiedpmYqlk=";
-   };
- 
-   # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
-@@ -52,16 +51,16 @@ buildGo122Module rec {
-     dontFixup = true;
-     outputHashMode = "recursive";
-     outputHash = rec {
--      x86_64-linux = "sha256-rz/IP6wi4VKWgO8P4Mov3oviwsDe5iBSKamArVR/+T0=";
-+      x86_64-linux = "sha256-8XuRhipddv28msoSpG5WjpHc7NUEh4/+wRutKrY9r1U=";
-       aarch64-linux = x86_64-linux;
--      aarch64-darwin = "sha256-9J9wD8nJ4JEUKroxCEBYZytywzjGkGhujdj9FcNe0rM=";
-+      aarch64-darwin = "sha256-IOuE2QjZmeCOZdqA49RWoAtz2FROGqWo8Dp4wFnEkkk=";
-       x86_64-darwin = aarch64-darwin;
-     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
- 
-   disallowedRequisites = [ offlineCache ];
- 
--  vendorHash = "sha256-shQ39N9YxksfzHDgHx3qjLbZfv5D1+sqtpALI0hCK3U=";
-+  vendorHash = "sha256-3dRXvBmorItNa2HAFhEhMxKwD4LSKSgTUSjukOV2RSg=";
- 
-   proxyVendor = true;
- 
+1. Attempt to build vkquake
+
+### Build log
+
+```
+> FAILED: indirect_clear.comp.c
+> /nix/store/gfwz9xkxw1ingpbb69imbhvmbgsfpisw-glslang-14.3.0-bin/bin/glslangValidator -V -o indirect_clear.comp.spv ../Shaders/indirect_clear.comp --depfile indirect_clear.comp.deps && /nix/store/gfwz9xkxw1ingpbb69imbhvmbgsfpisw-glslang-14.3.0-bin/bin/spirv-opt -Os indirect_clear.comp.spv -o indirect_clear.comp.spv && /nix/store/gfwz9xkxw1ingpbb69imbhvmbgsfpisw-glslang-14.3.0-bin/bin/spirv-remap -s -o . -i indirect_clear.comp.spv && /build/source/build/bintoc indirect_clear.comp.spv indirect_clear.comp_spv indirect_clear.comp.c
+> ../Shaders/indirect_clear.comp
+> free(): double free detected in tcache 2
+> Aborted (core dumped)
+> [15/149] Generating Shaders_alias_frag with a custom command
+> FAILED: alias.frag.c
+> /nix/store/gfwz9xkxw1ingpbb69imbhvmbgsfpisw-glslang-14.3.0-bin/bin/glslangValidator -V -o alias.frag.spv ../Shaders/alias.frag --depfile alias.frag.deps && /nix/store/gfwz9xkxw1ingpbb69imbhvmbgsfpisw-glslang-14.3.0-bin/bin/spirv-opt -Os alias.frag.spv -o alias.frag.spv && /nix/store/gfwz9xkxw1ingpbb69imbhvmbgsfpisw-glslang-14.3.0-bin/bin/spirv-remap -s -o . -i alias.frag.spv && /build/source/build/bintoc alias.frag.spv alias.frag_spv alias.frag.c
+> ../Shaders/alias.frag
+> free(): double free detected in tcache 2
+> Aborted (core dumped)
+> [16/149] Generating Shaders_indirect_comp with a custom command
+> FAILED: indirect.comp.c
+> /nix/store/gfwz9xkxw1ingpbb69imbhvmbgsfpisw-glslang-14.3.0-bin/bin/glslangValidator -V -o indirect.comp.spv ../Shaders/indirect.comp --depfile indirect.comp.deps && /nix/store/gfwz9xkxw1ingpbb69imbhvmbgsfpisw-glslang-14.3.0-bin/bin/spirv-opt -Os indirect.comp.spv -o indirect.comp.spv && /nix/store/gfwz9xkxw1ingpbb69imbhvmbgsfpisw-glslang-14.3.0-bin/bin/spirv-remap -s -o . -i indirect.comp.spv && /build/source/build/bintoc indirect.comp.spv indirect.comp_spv indirect.comp.c
+> ../Shaders/indirect.comp
+> free(): double free detected in tcache 2
+> Aborted (core dumped)
+> [17/149] Generating Shaders_alias_alphatest_frag with a custom command
+> FAILED: alias_alphatest.frag.c
+> /nix/store/gfwz9xkxw1ingpbb69imbhvmbgsfpisw-glslang-14.3.0-bin/bin/glslangValidator -V -o alias_alphatest.frag.spv ../Shaders/alias_alphatest.frag --depfile alias_alphatest.frag.deps && /nix/store/gfwz9xkxw1ingpbb69imbhvmbgsfpisw-glslang-14.3.0-bin/bin/spirv-opt -Os alias_alphatest.frag.spv -o alias_alphatest.frag.spv && /nix/store/gfwz9xkxw1ingpbb69imbhvmbgsfpisw-glslang-14.3.0-bin/bin/spirv-remap -s -o . -i alias_alphatest.frag.spv && /build/source/build/bintoc alias_alphatest.frag.spv alias_alphatest.frag_spv alias_alphatest.frag.c
+> ../Shaders/alias_alphatest.frag
+> free(): double free detected in tcache 2
+> Aborted (core dumped)
+> [18/149] Precompiling header ../Quake/quakedef.h
+> ninja: build stopped: subcommand failed.
+For full logs, run 'nix log /nix/store/95a8jr7q7s9j1zhcs6igdj4bk11w8jv9-vkquake-1.31.2.drv'.
+```
+
+### Additional context
+
+This build failure was introduced by commit c3948c21ef00fbf8ef02f3c2922e84ba72e8a62b
+
+### Notify maintainers
+
+@bobby3605
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.2, NixOS, 24.11 (Vicuna), 24.11.20241006.c31898a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.0
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/cassidy/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/cassidy/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/cassidy/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/cassidy/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/cfl6rqw64ndbh2m0qapg410jf4xmycia-lix-2.91.0/share`
+ - nixpkgs: `/nix/store/rs4fjbnw4qx7ns2hzzrz2iz52va7vs5z-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350804

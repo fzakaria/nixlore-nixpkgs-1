@@ -1,23 +1,17 @@
-From: "anthr76" <anthr76@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: cannot no longer set `privateTmp = false;`
-Date: Wed, 23 Oct 2024 13:14:43 +0000
-Message-ID: <350598.c2432137119@nixpkgs.nixlore.dev>
-In-Reply-To: <350598@nixpkgs.nixlore.dev>
-References: <350598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.truststore: 0.9.1 -> 0.9.2
+Date: Wed, 23 Oct 2024 13:21:26 +0000
+Message-ID: <350556.r2388673600@nixpkgs.nixlore.dev>
+In-Reply-To: <350556@nixpkgs.nixlore.dev>
+References: <350556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350598#issuecomment-2432137119
-X-GitHub-Login: anthr76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350556#pullrequestreview-2388673600
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same result :( removing WSI
+Approved.
 
-Also FWIW (as expected)
-
-If I do
-
-`env DXVK_HDR=1 gamescope --adaptive-sync --force-grab-cursor --rt -f -W 3840 -H 2160 -r 240 --prefer-vk-device 1002:744c  --hdr-enabled --hdr-debug-force-output -- steam`
-
-and launch a game without arguments it works.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

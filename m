@@ -1,17 +1,17 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsh-system-clipboard: 0.7.0 -> 0.8.0
-Date: Wed, 23 Oct 2024 16:06:33 +0000
-Message-ID: <347495.r2389325515@nixpkgs.nixlore.dev>
-In-Reply-To: <347495@nixpkgs.nixlore.dev>
-References: <347495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nezha-agent: 0.18.5 -> 0.20.2
+Date: Wed, 23 Oct 2024 16:17:05 +0000
+Message-ID: <347544.r2389351217@nixpkgs.nixlore.dev>
+In-Reply-To: <347544@nixpkgs.nixlore.dev>
+References: <347544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347495#pullrequestreview-2389325515
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347544#pullrequestreview-2389351217
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: zi3m5f <zi3m5f@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,65 +1,32 @@
-From: "Vortriz" <Vortriz@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GLMakie.jl fails to precompile / Graphics wont work
-Date: Wed, 23 Oct 2024 21:03:25 +0000
-Message-ID: <350790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.157.5 -> 0.158.1
+Date: Wed, 23 Oct 2024 21:03:27 +0000
+Message-ID: <350753.c2433459553@nixpkgs.nixlore.dev>
+In-Reply-To: <350753@nixpkgs.nixlore.dev>
+References: <350753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350790
-X-GitHub-Login: Vortriz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350753#issuecomment-2433459553
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I am trying to use [GLMakie](https://docs.makie.org/dev/explanations/backends/glmakie) in Julia but it just fails to precompile. I am on the unstable branch so I am using `julia.withPackages` to install GLMakie. The [documentation](https://github.com/NixOS/nixpkgs/blob/nixpkgs-unstable/doc/languages-frameworks/julia.section.md) mentions
-
-> * `precompile`: Whether to run `Pkg.precompile()` on the generated environment.
->
->  This will make package imports faster, but may fail in some cases.
->  For example, there is an upstream issue with `Gtk.jl` that prevents precompilation from working in the Nix build sandbox, because the precompiled code tries to access a display.
->  Packages like this will work fine if you build with `precompile=false`, and then precompile as needed once your environment starts.
-
-So I tried both `precompile = true` and `false`. But none works.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. add GLMakie with `nix-shell -p 'julia.withPackages [ "GLMakie" ]' --run julia`, it will fail to precompile with the error `LoadError: InitError: Exception[GLFW.GLFWError(65550, "Failed to detect any supported platform"), ErrorException("glfwInit failed")]`
-2. now try `nix-shell -p 'julia.withPackages.override { precompile = false; } [ "GLMakie" ]' --run julia`. then run `import Pkg; Pkg.precompile()` and it will still fail to precompile with the error `ERROR: LoadError: GLFWError (API_UNAVAILABLE): EGL: Failed to get EGL display: Success`
-
-### Expected behavior
-GLMakie should precompile.
-
-### Additional context
-I have enabled OpenGL using
+Looks like this introduces a new test that fails on macOS (I rebased this commit on staging-next):
 ```
-hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-}
+      > running 21 tests
+       > test zed::tests::test_bundled_settings_and_themes ... ok
+       > 2024-10-23 21:01:37.210 zed-fb3636c1981e150b[47141:1148269] XType: Using static font registry.
+       > test zed::tests::test_base_keymap ... ok
+       > test zed::tests::test_disabled_keymap_binding ... ok
+       > error: test failed, to rerun pass `--bin zed`
+       >
+       > Caused by:
+       >   process didn't exit successfully: `/private/tmp/nix-build-zed-editor-0.158.1.drv-0/source/target/aarch64-apple-darwin/release/deps/zed-fb3636c1981e150b --test-threads=12 '--skip=zed::tests::test_window_edit_state_restoring_enabled'` (signal: 11, SIGSEGV: invalid memory reference)
+       For full logs, run 'nix log /nix/store/207j70gzhwx02j87anbr9y6yi2qa2n8g-zed-editor-0.158.1.drv'.
 ```
-but still `glxinfo` throws `Error: unable to open display`
+Edit: I'll provide a PR once I figured out if this is consistent or not, and once master has been synced into staging-next again
 
-### Notify maintainers
+Edit 2: on a second build it passed, I guess we'll have to wait how hydra reacts
 
-@NickCao @joshniemela @thomasjm
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.2, NixOS, 24.11 (Vicuna), 24.11.20241009.5633bcf`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - nixpkgs: `/nix/store/60sn02zhawl3kwn0r515zff3h6hg6ydz-source`
-
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/350790
+https://github.com/user-attachments/assets/d1f412f9-ba64-4923-ae81-f32105a8eb02

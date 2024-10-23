@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] activitywatch: 0.12.2 -> 0.13.2
-Date: Wed, 23 Oct 2024 16:21:16 +0000
-Message-ID: <319121.c2432779418@nixpkgs.nixlore.dev>
-In-Reply-To: <319121@nixpkgs.nixlore.dev>
-References: <319121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] voicevox: init at 0.20.0
+Date: Wed, 23 Oct 2024 20:28:06 +0000
+Message-ID: <319403.c2433375219@nixpkgs.nixlore.dev>
+In-Reply-To: <319403@nixpkgs.nixlore.dev>
+References: <319403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319121#issuecomment-2432779418
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319403#issuecomment-2433375219
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NickCao hope you don't mind me bringing you in here, but wanted to ask rq if I'm doing `buildPythonApplication` correctly.
+Anything else that needs to be done?
 
-I don't see obvious problems. A nitpick is we do prefer `python3Packages` over `python3.pkgs` due to issues with splicing/cross-compilation.
+(btw, 0.21.0 is out, but I'll deal with that in a separate PR to see how easy it is to update.)

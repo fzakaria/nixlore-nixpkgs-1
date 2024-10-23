@@ -1,16 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "mykiwi" <mykiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-python-client: 0.21.5 -> 0.21.6
-Date: Wed, 23 Oct 2024 18:07:18 +0000
-Message-ID: <350731.c2433039868@nixpkgs.nixlore.dev>
-In-Reply-To: <350731@nixpkgs.nixlore.dev>
-References: <350731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php83Packages.castor: 0.17.1 -> 0.18.2
+Date: Wed, 23 Oct 2024 18:09:21 +0000
+Message-ID: <350740.c2433043857@nixpkgs.nixlore.dev>
+In-Reply-To: <350740@nixpkgs.nixlore.dev>
+References: <350740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350731#issuecomment-2433039868
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350740#issuecomment-2433043857
+X-GitHub-Login: mykiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ha, wait, that only works if r-ryantm is the author of the PR?!
-That is a whole lot less useful all of a sudden.
+The CI is ❌ but I don't understand why... Any idea of what should I do?

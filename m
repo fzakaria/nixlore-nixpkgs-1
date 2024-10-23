@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] python3Packages: remove all usage of pytest-cov in builds
-Date: Wed, 23 Oct 2024 04:17:36 +0000
-Message-ID: <349324.merged.1729657056@nixpkgs.nixlore.dev>
-In-Reply-To: <349324@nixpkgs.nixlore.dev>
-References: <349324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tpi: init at 1.0.6
+Date: Wed, 23 Oct 2024 06:20:44 +0000
+Message-ID: <349522.rc1811947776@nixpkgs.nixlore.dev>
+In-Reply-To: <349522.patch.56f7815a1f2c@nixpkgs.nixlore.dev>
+References: <349522@nixpkgs.nixlore.dev> <349522.patch.56f7815a1f2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349324
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349522#discussion_r1811947776
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 87ee5a5ff3b6580d309d0a36354a260778e17352.
+> diff --git a/pkgs/by-name/tp/tpi/package.nix b/pkgs/by-name/tp/tpi/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +rustPlatform.buildRustPackage {
+> +  pname = "tpi";
+> +  version = "1.0.6";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "turing-machines";
+> +    repo = "tpi";
+> +    rev = "v1.0.6";
+
+Usually this would be "v${version}" or similar

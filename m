@@ -1,17 +1,18 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grimblast: patch shebang in `.grimblast-wrapped`
-Date: Wed, 23 Oct 2024 23:03:41 +0000
-Message-ID: <350782.r2390821421@nixpkgs.nixlore.dev>
-In-Reply-To: <350782@nixpkgs.nixlore.dev>
-References: <350782@nixpkgs.nixlore.dev>
+Subject: github-runner exposes dotnet v6 into build environments, thus breaking them
+Date: Wed, 23 Oct 2024 23:04:31 +0000
+Message-ID: <350806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350782#pullrequestreview-2390821421
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350806
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`PATH` in the build jobs always starts with `/nix/store/cdj6q50nq8zaqczpkbpya43pa0qd96nw-dotnet-runtime-6.0.33/bin`, if I add a custom dotnet SDK into `extraPackages` it has lower precedence and is never used.
 
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+So, the runner cannot be used to build dotnet projects without quirks.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350806

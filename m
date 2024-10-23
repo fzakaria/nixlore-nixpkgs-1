@@ -1,17 +1,24 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-klipper-exporter: init at v0.11.2
-Date: Wed, 23 Oct 2024 09:24:53 +0000
-Message-ID: <348187.c2431456221@nixpkgs.nixlore.dev>
-In-Reply-To: <348187@nixpkgs.nixlore.dev>
-References: <348187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legcord: 1.0.0 -> 1.0.1
+Date: Wed, 23 Oct 2024 09:36:04 +0000
+Message-ID: <348131.c2431498114@nixpkgs.nixlore.dev>
+In-Reply-To: <348131@nixpkgs.nixlore.dev>
+References: <348131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348187#issuecomment-2431456221
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348131#issuecomment-2431498114
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NyCodeGHG sorry, maybe I merged this one a bit too fast. I thought you were done reviewing.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-We can make a follow-up PR to address the remaining issues.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-348131-to-release-24.05 origin/release-24.05
+cd .worktree/backport-348131-to-release-24.05
+git switch --create backport-348131-to-release-24.05
+git cherry-pick -x 17910cc615bf66c747ec0abfe3ecfa3826504ce4
+```

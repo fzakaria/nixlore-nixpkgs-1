@@ -1,81 +1,100 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] openjdk{8,11,17,21,23}: add update script
-Date: Wed, 23 Oct 2024 15:43:56 +0000
-Message-ID: <350736.patch.bb161ee13880@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] openjfx{17,21,23}: add update script
+Date: Wed, 23 Oct 2024 15:43:57 +0000
+Message-ID: <350736.patch.f3b30d484e5f@nixpkgs.nixlore.dev>
 In-Reply-To: <350736@nixpkgs.nixlore.dev>
 References: <350736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736/commits/bb161ee1388034171b7d840cc4ea3ecee16a8544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736/commits/f3b30d484e5f4afc155554c00542ca07e38d51c9
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/generic.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/by-name/op/openjfx/package.nix | 42 +++++++++++++++++++++++++----
+ 1 file changed, 37 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/generic.nix b/pkgs/development/compilers/openjdk/generic.nix
-index 00a66512161e..49742ca8b989 100644
---- a/pkgs/development/compilers/openjdk/generic.nix
-+++ b/pkgs/development/compilers/openjdk/generic.nix
-@@ -4,7 +4,6 @@
-   lib,
+diff --git a/pkgs/by-name/op/openjfx/package.nix b/pkgs/by-name/op/openjfx/package.nix
+index e2cd6ced4f8c..96269280f7b6 100644
+--- a/pkgs/by-name/op/openjfx/package.nix
++++ b/pkgs/by-name/op/openjfx/package.nix
+@@ -5,7 +5,6 @@
    stdenv,
+   pkgs,
  
 -  fetchFromGitHub,
-   fetchurl,
-   fetchpatch,
+   fetchpatch2,
  
-@@ -48,6 +47,8 @@
-   liberation_ttf,
-   cacert,
+   gradle,
+@@ -28,6 +27,11 @@
  
+   writeText,
+ 
++  _experimental-update-script-combinators,
 +  nixpkgs-openjdk-updater,
++  writeShellScript,
++  path,
 +
-   # TODO(@sternenseemann): gtk3 fails to evaluate in pkgsCross.ghcjs.buildPackages
-   # which should be fixable, this is a no-rebuild workaround for GHC.
-   headless ? lib.versionAtLeast featureVersion "21" && stdenv.targetPlatform.isGhcjs,
-@@ -87,7 +88,10 @@
+   withMedia ? true,
+   withWebKit ? false,
+ 
+@@ -45,7 +49,10 @@
  
  let
    sourceFile = ./. + "/${featureVersion}/source.json";
 -  sourceInfo = lib.importJSON sourceFile;
 +  source = nixpkgs-openjdk-updater.openjdkSource {
 +    inherit sourceFile;
-+    featureVersionPrefix = tagPrefix + featureVersion;
++    featureVersionPrefix = featureVersion;
 +  };
  
-   atLeast11 = lib.versionAtLeast featureVersion "11";
-   atLeast17 = lib.versionAtLeast featureVersion "17";
-@@ -97,7 +101,7 @@ let
-   tagPrefix = if atLeast11 then "jdk-" else "jdk";
-   # TODO: Merge these `lib.removePrefix` calls once update scripts have
-   # been run.
--  version = lib.removePrefix tagPrefix (lib.removePrefix "refs/tags/" sourceInfo.rev);
-+  version = lib.removePrefix tagPrefix (lib.removePrefix "refs/tags/" source.src.rev);
-   versionSplit =
-     # TODO: Remove `-ga` logic once update scripts have been run.
-     builtins.match (if atLeast11 then "(.+)[-+](.+)" else "(.+)-b?(.+)") version;
-@@ -137,9 +141,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "jre"
-     ];
+   atLeast21 = lib.versionAtLeast featureVersion "21";
+   atLeast23 = lib.versionAtLeast featureVersion "23";
+@@ -58,10 +65,9 @@ assert lib.assertMsg (lib.pathExists sourceFile)
  
--  src = fetchFromGitHub {
--    inherit (sourceInfo) owner repo rev hash;
--  };
+ stdenv.mkDerivation {
+   pname = "openjfx-modular-sdk";
+-  version = lib.removePrefix "refs/tags/" sourceInfo.rev;
++  version = lib.removePrefix "refs/tags/" source.src.rev;
+ 
+-  # TODO: Tighten up after update scripts are run.
+-  src = fetchFromGitHub sourceInfo;
 +  inherit (source) src;
  
    patches =
-     [
-@@ -622,8 +624,8 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru =
-     {
-       home = "${finalAttrs.finalPackage}/lib/openjdk";
--
-       inherit jdk-bootstrap;
-+      inherit (source) updateScript;
-     }
-     // (if atLeast11 then { inherit gtk3; } else { inherit gtk2; })
-     // lib.optionalAttrs (!atLeast23) {
+     if featureVersion == "23" then
+@@ -166,6 +172,32 @@ stdenv.mkDerivation {
+     gradle_openjfx.jdk
+   ];
+ 
++  passthru.updateScript = _experimental-update-script-combinators.sequence [
++    source.updateScript
++
++    {
++      command = [
++        # We need to do this separate script rather than simply using
++        # `finalAttrs.mitmCache.updateScript` because the Gradle update
++        # script captures the source at the time of evaluation, making
++        # it miss the update.
++        (writeShellScript "update-openjfx-deps.sh" ''
++          eval "$(
++            nix-build "$1" \
++            -A openjfx${featureVersion}.mitmCache.updateScript
++          )"
++        '')
++
++        # This has to be a separate argument so that
++        # `maintainers/scripts/update.py` can rewrite it to the
++        # appropriate Git work tree.
++        path
++      ];
++
++      supportedFeatures = [ "silent" ];
++    }
++  ];
++
+   meta = {
+     description = "Next-generation Java client toolkit";
+     homepage = "https://openjdk.org/projects/openjfx/";

@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "frankplow" <frankplow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update nix.gc.dates description to be more precise
-Date: Wed, 23 Oct 2024 11:17:49 +0000
-Message-ID: <336940.merged.1729682269@nixpkgs.nixlore.dev>
-In-Reply-To: <336940@nixpkgs.nixlore.dev>
-References: <336940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyobjc-core: init at 10.3.1
+Date: Wed, 23 Oct 2024 17:34:08 +0000
+Message-ID: <336801.c2432961966@nixpkgs.nixlore.dev>
+In-Reply-To: <336801@nixpkgs.nixlore.dev>
+References: <336801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336940
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336801#issuecomment-2432961966
+X-GitHub-Login: frankplow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4b68ba2c4b0b6e54a9af4017652b88957cbeac5.
+It looks like the oustanding requested changes, with the exception of the `checkPhase` [as explained by the contributor](https://github.com/NixOS/nixpkgs/pull/336801#discussion_r1775528985), were addressed in c0ea0f0a072dab2933867904fe6aca20dd4de708.  Is there anything else blocking this being merged?

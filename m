@@ -1,27 +1,32 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipeline: init at 2.0.2
-Date: Wed, 23 Oct 2024 10:07:05 +0000
-Message-ID: <350476.rc1812401288@nixpkgs.nixlore.dev>
-In-Reply-To: <350476.rc1812232809@nixpkgs.nixlore.dev>
-References: <350476@nixpkgs.nixlore.dev> <350476.rc1812232809@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_libhv:_1.3.2_=E2=86=92_1.3.3?=
+Date: Wed, 23 Oct 2024 10:26:40 +0000
+Message-ID: <350316.r2388127185@nixpkgs.nixlore.dev>
+In-Reply-To: <350316@nixpkgs.nixlore.dev>
+References: <350316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350476#discussion_r1812401288
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350316#pullrequestreview-2388127185
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnome-pipeline/package.nix b/pkgs/by-name/gn/gnome-pipeline/package.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +    gst_all_1.gst-plugins-bad
-> +    gtuber
-> +    glib-networking # For GIO_EXTRA_MODULES. Fixes "TLS support is not available"
-> +  ];
-> +
-> +  # Pull in WebP support for YouTube avatars.
-> +  # In postInstall to run before gappsWrapperArgsHook.
-> +  postInstall = ''
+Approved.
 
-Nevermind, I just found that using `gdk-pixbuf`'s `setupHook` can achieve the same thing
+Changes looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 350316`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libhv
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

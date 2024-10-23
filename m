@@ -1,48 +1,48 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python311Packages.openstackdocstheme: 3.3.0 -> 3.4.0
-Date: Wed, 23 Oct 2024 19:36:49 +0000
-Message-ID: <350764.patch.55131d78ae2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python311Packages.python-openstackclient: 7.1.2 -> 7.2.0
+Date: Wed, 23 Oct 2024 19:36:50 +0000
+Message-ID: <350764.patch.fd4c19a2137d@nixpkgs.nixlore.dev>
 In-Reply-To: <350764@nixpkgs.nixlore.dev>
 References: <350764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350764/commits/55131d78ae2b5ac07e4721455f5eaed9f6349c65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350764/commits/fd4c19a2137d44b33f4b490dcf0b000ece0f5847
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openstack/openstackdocstheme/compare/3.3.0...3.4.0
+https://github.com/openstack/python-openstackclient/compare/7.1.2...7.2.0
 ---
- .../python-modules/openstackdocstheme/default.nix         | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ .../python-modules/python-openstackclient/default.nix      | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openstackdocstheme/default.nix b/pkgs/development/python-modules/openstackdocstheme/default.nix
-index b316a7aaeee2..7391fb37ba7a 100644
---- a/pkgs/development/python-modules/openstackdocstheme/default.nix
-+++ b/pkgs/development/python-modules/openstackdocstheme/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
+index 3fa1de5b4e21..2933fa619b55 100644
+--- a/pkgs/development/python-modules/python-openstackclient/default.nix
++++ b/pkgs/development/python-modules/python-openstackclient/default.nix
+@@ -22,6 +22,7 @@
+   python-watcherclient,
+   python-zaqarclient,
+   python-zunclient,
++  pythonOlder,
+   requests-mock,
+   requests,
+   setuptools,
+@@ -33,12 +34,14 @@
  
  buildPythonPackage rec {
-   pname = "openstackdocstheme";
--  version = "3.3.0";
-+  version = "3.4.0";
+   pname = "python-openstackclient";
+-  version = "7.1.2";
++  version = "7.2.0";
    pyproject = true;
  
-   # breaks on import due to distutils import through pbr.packaging
-@@ -19,13 +19,11 @@ buildPythonPackage rec {
- 
++  disabled = pythonOlder "3.9";
++
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-wmZJmX5bQKM1uwqWxynkY5jPJaBn+Y2eqSRkE2Ub0qM=";
-+    hash = "sha256-YA3nY7Q6UM9sviGRUh08EwwLEjneO2KAh4Hsr/hn25U=";
+-    hash = "sha256-hLbxcm/LkqMU2dyTMYhIB12iR7eYMUhC0bFS8zZEGl0=";
++    hash = "sha256-9je3W78PU3iZJjzVMSPXPxBZ0vMYY5xSLJA9zBJ7O5I=";
    };
  
-   postPatch = ''
--    # only a small portion of the listed packages are actually needed for running the tests
--    # so instead of removing them one by one remove everything
--    rm test-requirements.txt
-+    patchShebangs bin/
-   '';
- 
-   build-system = [ setuptools ];
+   build-system = [

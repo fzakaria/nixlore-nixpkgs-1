@@ -1,15 +1,19 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system76-io-dkms: 1.0.2 -> 1.0.4
-Date: Wed, 23 Oct 2024 23:24:53 +0000
-Message-ID: <349436.closed.1729725893@nixpkgs.nixlore.dev>
-In-Reply-To: <349436@nixpkgs.nixlore.dev>
-References: <349436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clang: skip the `-nostdlibinc` patch on Darwin; ld64: search standard library locations
+Date: Wed, 23 Oct 2024 23:26:58 +0000
+Message-ID: <349555.r2390853967@nixpkgs.nixlore.dev>
+In-Reply-To: <349555@nixpkgs.nixlore.dev>
+References: <349555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349436
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349555#pullrequestreview-2390853967
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM before the 25th.
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

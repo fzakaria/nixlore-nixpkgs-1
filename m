@@ -1,56 +1,21 @@
-From: "Emily" <vcs@emily.moe>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/21] mpv: use wrapped bundle executable on Darwin
-Date: Wed, 23 Oct 2024 09:19:23 +0000
-Message-ID: <350674.patch.12ce8fdbc6f2@nixpkgs.nixlore.dev>
-In-Reply-To: <350674@nixpkgs.nixlore.dev>
-References: <350674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-24.05] Kernel updates for 2024-10-22
+Date: Wed, 23 Oct 2024 09:19:56 +0000
+Message-ID: <350639.c2431440157@nixpkgs.nixlore.dev>
+In-Reply-To: <350639@nixpkgs.nixlore.dev>
+References: <350639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350674/commits/12ce8fdbc6f22b2c9f24b31e1e0887984f4169bb
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350639#issuecomment-2431440157
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On macOS, many things won’t work properly unless mpv is executed from
-the app bundle, such as spatial audio with `--ao=avfoundation`. This
-ensures that those features work reliably and also avoids duplicating
-the entire `mpv` binary.
----
- pkgs/applications/video/mpv/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+the cherry-picked netfilter patch broke the hardened kernel for us.
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 87ace96d60c2..8624506e52e4 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -38,6 +38,7 @@
-   libvdpau,
-   libxkbcommon,
-   lua,
-+  makeWrapper,
-   mesa,
-   meson,
-   mujs,
-@@ -152,6 +153,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       buildPackages.darwin.sigtool
-       swift
-+      makeWrapper
-     ]
-     ++ lib.optionals waylandSupport [ wayland-scanner ];
- 
-@@ -244,6 +246,13 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString stdenv.hostPlatform.isDarwin ''
-       mkdir -p $out/Applications
-       cp -r mpv.app $out/Applications
-+
-+      # On macOS, many things won’t work properly unless `mpv(1)` is
-+      # executed from the app bundle, such as spatial audio with
-+      # `--ao=avfoundation`. This wrapper ensures that those features
-+      # work reliably and also avoids shipping two copies of the entire
-+      # `mpv` executable.
-+      makeWrapper $out/Applications/mpv.app/Contents/MacOS/mpv $out/bin/mpv
-     '';
- 
-   # Set RUNPATH so that libcuda in /run/opengl-driver(-32)/lib can be found.
+```
+NIX_PATH= nix-build . -A linuxKernel.packages.linux_hardened.kernel
+```
+
+should i open a new issue?

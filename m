@@ -1,15 +1,29 @@
-From: "secufoe" <secufoe@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux/jitterentropy_rng: module doesn't load in stage 1(?)
-Date: Sat, 07 Sep 2024 14:52:51 +0000
-Message-ID: <274709.c2335337073@nixpkgs.nixlore.dev>
-In-Reply-To: <274709@nixpkgs.nixlore.dev>
-References: <274709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] enigma: cleanup; use `finalAttrs` pattern
+Date: Wed, 23 Oct 2024 20:34:27 +0000
+Message-ID: <274873.rc1813502562@nixpkgs.nixlore.dev>
+In-Reply-To: <274873.r2390481659@nixpkgs.nixlore.dev>
+References: <274873@nixpkgs.nixlore.dev> <274873.r2390481659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274709#issuecomment-2335337073
-X-GitHub-Login: secufoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274873#discussion_r1813502562
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this patch also fixes the self-test problem and applies to 6.6.48: https://cgit.radix.pro/starfive-tech/linux.git/branches/esmil_starlight/crypto/?op=diff&rev=04597c8dd6c4b55e946fec50dc3b14a5d9d54501
+> diff --git a/pkgs/games/enigma/default.nix b/pkgs/games/enigma/default.nix
+> @@ -1,18 +1,36 @@
+> [...]
+> +libpng,
+> +SDL2,
+> +SDL2_image,
+> +SDL2_mixer,
+> +SDL2_ttf,
+> +xercesc,
+> +xdg-utils,
+> +hicolor-icon-theme
+
+```suggestion
+```
+not used

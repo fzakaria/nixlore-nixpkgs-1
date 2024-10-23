@@ -1,12 +1,12 @@
 From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] perlPackages.NetSNMP: add patch to support modern SHA algorithms for authentication
-Date: Wed, 23 Oct 2024 18:47:04 +0000
-Message-ID: <349861.rc1813354751@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 18:49:44 +0000
+Message-ID: <349861.rc1813360070@nixpkgs.nixlore.dev>
 In-Reply-To: <349861.rc1813272089@nixpkgs.nixlore.dev>
 References: <349861@nixpkgs.nixlore.dev> <349861.rc1813272089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349861#discussion_r1813354751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349861#discussion_r1813360070
 X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        name = "enable-newer-sha-algorithms.patch";
 > +        url = "https://raw.githubusercontent.com/openbsd/ports/refs/heads/master/net/p5-Net-SNMP/patches/patch-lib_Net_SNMP_Security_USM_pm";
 
-Yes of course, my bad.
+Fixed.

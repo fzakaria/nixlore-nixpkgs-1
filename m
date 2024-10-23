@@ -1,15 +1,23 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] open{jdk{8,11,17,21,23},jfx{17,21,23}}: deduplicate
-Date: Wed, 23 Oct 2024 18:30:05 +0000
-Message-ID: <350736.c2433118684@nixpkgs.nixlore.dev>
-In-Reply-To: <350736@nixpkgs.nixlore.dev>
-References: <350736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
+Date: Wed, 23 Oct 2024 18:32:35 +0000
+Message-ID: <350751.rc1813333502@nixpkgs.nixlore.dev>
+In-Reply-To: <350751.patch.698f4accb3a8@nixpkgs.nixlore.dev>
+References: <350751@nixpkgs.nixlore.dev> <350751.patch.698f4accb3a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736#issuecomment-2433118684
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#discussion_r1813333502
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, hopefully fixed both of those. Naturally it was of course an error in the OpenJDK 8 derivation that I accidentally fixed.
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
+> @@ -16,7 +16,9 @@
+>        hash ? "",
+>        pname,
+>        pnpmWorkspace ? "",
+
+Having both `pnpmWorkspace` and `pnpmWorkspaces` will probably cause some unnecessary refactors and nitpicks when reviewing. Can we deprecate the other (not necessarily in this PR)?
+```suggestion
+```

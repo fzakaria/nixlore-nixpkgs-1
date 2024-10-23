@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sway: workaround idle inhibit not working in Firefox
-Date: Wed, 23 Oct 2024 13:00:14 +0000
-Message-ID: <348792.rc1812711928@nixpkgs.nixlore.dev>
-In-Reply-To: <348792.patch.7e7a06994fe4@nixpkgs.nixlore.dev>
-References: <348792@nixpkgs.nixlore.dev> <348792.patch.7e7a06994fe4@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 14:34:30 +0000
+Message-ID: <348792.rc1812917847@nixpkgs.nixlore.dev>
+In-Reply-To: <348792.rc1812711928@nixpkgs.nixlore.dev>
+References: <348792@nixpkgs.nixlore.dev> <348792.rc1812711928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348792#discussion_r1812711928
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348792#discussion_r1812917847
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      # https://github.com/emersion/xdg-desktop-portal-wlr/pull/315
 > +      xdg.portal.config.sway = lib.mkDefault {
 
-Do we overwrite all values when adding any other value?
+The way I understand `lib.mkDefault`, any change to `xdg.portal.config.sway` would change the whole set. I might be wrong though.

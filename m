@@ -1,84 +1,47 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factorio-experimental: 2.0.9 -> 2.0.10
-Date: Wed, 23 Oct 2024 22:24:42 +0000
-Message-ID: <350802.patch.33892f852d6e@nixpkgs.nixlore.dev>
-In-Reply-To: <350802@nixpkgs.nixlore.dev>
-References: <350802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 11.2.2+security-01 -> 11.3.0
+Date: Wed, 23 Oct 2024 22:28:03 +0000
+Message-ID: <350803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350802/commits/33892f852d6e7ae02495a15008a725359fce11d3
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350803
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/factorio/versions.json | 32 +++++++++++++-------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ChangeLog: https://github.com/grafana/grafana/releases/tag/v11.3.0
 
-diff --git a/pkgs/by-name/fa/factorio/versions.json b/pkgs/by-name/fa/factorio/versions.json
-index 6389b381e74a..701052130b5d 100644
---- a/pkgs/by-name/fa/factorio/versions.json
-+++ b/pkgs/by-name/fa/factorio/versions.json
-@@ -3,14 +3,14 @@
-     "alpha": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio_linux_2.0.9.tar.xz"
-+          "factorio_linux_2.0.10.tar.xz"
-         ],
--        "name": "factorio_alpha_x64-2.0.9.tar.xz",
-+        "name": "factorio_alpha_x64-2.0.10.tar.xz",
-         "needsAuth": true,
--        "sha256": "34c21cd3cbe91b65483786ccb4467b5d4766c748cbbddd2ce3b30d319d163e3b",
-+        "sha256": "07508fc5112f95ef5d5afedea66863ea326e039bd872b772b934ed08545c399b",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.9/alpha/linux64",
--        "version": "2.0.9"
-+        "url": "https://factorio.com/get-download/2.0.10/alpha/linux64",
-+        "version": "2.0.10"
-       },
-       "stable": {
-         "candidateHashFilenames": [
-@@ -51,14 +51,14 @@
-     "expansion": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio-space-age_linux_2.0.9.tar.xz"
-+          "factorio-space-age_linux_2.0.10.tar.xz"
-         ],
--        "name": "factorio_expansion_x64-2.0.9.tar.xz",
-+        "name": "factorio_expansion_x64-2.0.10.tar.xz",
-         "needsAuth": true,
--        "sha256": "6369d23550a7a721d3de1d34253e8321ee601fa759d1fb5efac9abc28aa7509d",
-+        "sha256": "f7d346578c812314be8b72fbf6fd291c53d23ecc2dc6556a8948d26b3b95d71e",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.9/expansion/linux64",
--        "version": "2.0.9"
-+        "url": "https://factorio.com/get-download/2.0.10/expansion/linux64",
-+        "version": "2.0.10"
-       },
-       "stable": {
-         "candidateHashFilenames": [
-@@ -75,15 +75,15 @@
-     "headless": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio-headless_linux_2.0.9.tar.xz",
--          "factorio_headless_x64_2.0.9.tar.xz"
-+          "factorio-headless_linux_2.0.10.tar.xz",
-+          "factorio_headless_x64_2.0.10.tar.xz"
-         ],
--        "name": "factorio_headless_x64-2.0.9.tar.xz",
-+        "name": "factorio_headless_x64-2.0.10.tar.xz",
-         "needsAuth": false,
--        "sha256": "f499077b3e2c1313452c350f1faf17db31cae2a0fa738f69166e97c3caa3c86d",
-+        "sha256": "2d7dd212fa6f715218a5e33bad7d593af8998fa7bf7ce727343159ee1f8c23f4",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.9/headless/linux64",
--        "version": "2.0.9"
-+        "url": "https://factorio.com/get-download/2.0.10/headless/linux64",
-+        "version": "2.0.10"
-       },
-       "stable": {
-         "candidateHashFilenames": [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350803
+base-commit: 6301495959cf1737c6ebcd153833e4c4596f56e2

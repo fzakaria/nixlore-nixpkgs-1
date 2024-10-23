@@ -1,15 +1,26 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.beta: 560.31.02 -> 565.57.01
-Date: Wed, 23 Oct 2024 12:02:33 +0000
-Message-ID: <350530.c2431899823@nixpkgs.nixlore.dev>
-In-Reply-To: <350530@nixpkgs.nixlore.dev>
-References: <350530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: 0.41.1 -> 0.42.0
+Date: Wed, 23 Oct 2024 12:09:48 +0000
+Message-ID: <350365.c2431915928@nixpkgs.nixlore.dev>
+In-Reply-To: <350365@nixpkgs.nixlore.dev>
+References: <350365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350530#issuecomment-2431899823
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350365#issuecomment-2431915928
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do have that enabled. And it's more so a freeze than a crash, but I'll see if there is an error.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 350365`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vector

@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dune3d: 1.1.0 -> 1.2.0
-Date: Wed, 23 Oct 2024 01:41:41 +0000
-Message-ID: <350597.patch.b737624fa3f5@nixpkgs.nixlore.dev>
-In-Reply-To: <350597@nixpkgs.nixlore.dev>
-References: <350597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p4{,d,v}: upgrade, use GitHub as a mirror
+Date: Wed, 23 Oct 2024 01:46:20 +0000
+Message-ID: <350557.c2430629031@nixpkgs.nixlore.dev>
+In-Reply-To: <350557@nixpkgs.nixlore.dev>
+References: <350557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350597/commits/b737624fa3f5fe0eeb1376accb39751819f3128a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350557#issuecomment-2430629031
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/dune3d/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On AUR it looks like they just use the upstream url and I imagine it's currently broken since the hash is out of date:
 
-diff --git a/pkgs/by-name/du/dune3d/package.nix b/pkgs/by-name/du/dune3d/package.nix
-index b1e1863581b8..01d3d45a7817 100644
---- a/pkgs/by-name/du/dune3d/package.nix
-+++ b/pkgs/by-name/du/dune3d/package.nix
-@@ -29,13 +29,13 @@ let
- in
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "dune3d";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "dune3d";
-     repo = "dune3d";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Z/kdOc/MbnnEyRsel3aZGndTAy1eCdAK0Wdta0HxaE4=";
-+    hash = "sha256-oS10xek4IyRrjZTBvDsjqCA9NE93vzB0W9iQEm2IMf4=";
-   };
- 
-   nativeBuildInputs = [
+https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=p4v
+
+They also have:
+```
+# Perforce Software (Package Signing) <support+packaging@perforce.com>
+# validpgpkeys=('7123CB760FF18869'
+#               'E58131C0AEA7B082C6DC4C937123CB760FF18869')
+```
+Signature + version test would make it pretty hard for someone to bring in a malicious blob, but on the ftp there only seem to be signatures for some specific binaries, and not for the archives we use.
+
+I went looking, and I couldn't find anything that I prefer to archive.org.  It's also pretty widely used in nixpkgs for this purpose.
+
+Caching `unfreeRedistributable` would help, but that's not currently happening.  I'm not sure what the store is there.

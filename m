@@ -1,30 +1,22 @@
-From: "Benno Bielmeier" <nix@bbenno.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keepassxc: add mainProgram attribute
-Date: Wed, 23 Oct 2024 11:30:56 +0000
-Message-ID: <350695.patch.bb15ce73f3e8@nixpkgs.nixlore.dev>
-In-Reply-To: <350695@nixpkgs.nixlore.dev>
-References: <350695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] openvi: 7.5.29 -> 7.6.30
+Date: Wed, 23 Oct 2024 11:31:41 +0000
+Message-ID: <350696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350695/commits/bb15ce73f3e8f64740021eece52b9d87305b2857
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350696
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/keepassxc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-24.05`, triggered by a label in #347234.
 
-diff --git a/pkgs/applications/misc/keepassxc/default.nix b/pkgs/applications/misc/keepassxc/default.nix
-index 914884a9aa2b..b5b246526063 100644
---- a/pkgs/applications/misc/keepassxc/default.nix
-+++ b/pkgs/applications/misc/keepassxc/default.nix
-@@ -146,6 +146,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "https://keepassxc.org/";
-     license = licenses.gpl2Plus;
-+    mainProgram = "keepassxc";
-     maintainers = with maintainers; [ blankparticle ];
-     platforms = platforms.linux ++ platforms.darwin;
-   };
+Closes #350693
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350696
+base-commit: f885d67e3dbd2afe0c779a9f763ddf7a4b603d97

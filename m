@@ -1,19 +1,17 @@
-From: "anthr76" <anthr76@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: cannot no longer set `privateTmp = false;`
-Date: Wed, 23 Oct 2024 13:23:50 +0000
-Message-ID: <350598.c2432163326@nixpkgs.nixlore.dev>
-In-Reply-To: <350598@nixpkgs.nixlore.dev>
-References: <350598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-uml: fix --version output
+Date: Wed, 23 Oct 2024 13:30:55 +0000
+Message-ID: <350575.c2432188498@nixpkgs.nixlore.dev>
+In-Reply-To: <350575@nixpkgs.nixlore.dev>
+References: <350575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350598#issuecomment-2432163326
-X-GitHub-Login: anthr76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350575#issuecomment-2432188498
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To make things even more confusing and annoying this somehow works
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-steam-run env DXVK_HDR=1 gamescope --adaptive-sync --force-grab-cursor --rt -f -W 3840 -H 2160 -r 240 --prefer-vk-device 1002:744c  --hdr-enabled --hdr-debug-force-output -- vkcube
-```
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2056

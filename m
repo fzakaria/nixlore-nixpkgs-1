@@ -1,15 +1,15 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `quarto` cannot `render`
-Date: Wed, 23 Oct 2024 04:02:35 +0000
-Message-ID: <349444.c2430832232@nixpkgs.nixlore.dev>
-In-Reply-To: <349444@nixpkgs.nixlore.dev>
-References: <349444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] python3Packages: remove all usage of pytest-cov in builds
+Date: Wed, 23 Oct 2024 04:17:36 +0000
+Message-ID: <349324.merged.1729657056@nixpkgs.nixlore.dev>
+In-Reply-To: <349324@nixpkgs.nixlore.dev>
+References: <349324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349444#issuecomment-2430832232
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349324
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've modified my [PR](https://github.com/NixOS/nixpkgs/pull/349683) to use the `callPackage` route. We can go ahead with that if we need a fix sooner.
+Merged into staging as 87ee5a5ff3b6580d309d0a36354a260778e17352.

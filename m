@@ -1,23 +1,30 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages.NetSNMP: add patch to support modern SHA algorithms for authentication
-Date: Wed, 23 Oct 2024 19:18:39 +0000
-Message-ID: <349861.c2433245730@nixpkgs.nixlore.dev>
-In-Reply-To: <349861@nixpkgs.nixlore.dev>
-References: <349861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] opentrack: 2022.3.0 -> 2023.3.0
+Date: Wed, 23 Oct 2024 19:33:23 +0000
+Message-ID: <349971.r2389977148@nixpkgs.nixlore.dev>
+In-Reply-To: <349971@nixpkgs.nixlore.dev>
+References: <349971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349861#issuecomment-2433245730
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349971#pullrequestreview-2389977148
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The dependencies for Net::SNMP should be updated, `DigestHMAC` is needed for `Digest::HMAC_MD5`.
-> 
-> The other additions seem to be required by the failing test suite (although I didn't look at the failing tests in detail).
-> 
-> ```
-> propagatedBuildInputs = [ CryptDES CryptRijndael DigestHMAC  DigestSHA1 Socket6 ];
-> ```
+Approved.
 
-I've added a follow-up patch which corrects the dependencies specified in the project.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349971`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opentrack
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

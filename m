@@ -1,22 +1,17 @@
-From: "nix-owners" <nix-owners@users.noreply.github.com>
+From: "bmillwood" <bmillwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-24.05] factorio 1.1.107 -> 1.1.110
-Date: Wed, 23 Oct 2024 10:01:59 +0000
-Message-ID: <350682.c2431587824@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 10:06:02 +0000
+Message-ID: <350682.c2431598948@nixpkgs.nixlore.dev>
 In-Reply-To: <350682@nixpkgs.nixlore.dev>
 References: <350682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350682#issuecomment-2431587824
-X-GitHub-Login: nix-owners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350682#issuecomment-2431598948
+X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to master, but 5915 commits from the release-24.05 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the release-24.05 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-24.05
-- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-24.05 HEAD)
-  git rebase --onto 0b49ef697b3e5cff1e6f18033de2b422e2fe1f43 f885d67e3dbd2afe0c779a9f763ddf7a4b603d97
-  git push --force-with-lease
-  ```
+sigh. misset the initial base branch again.
+
+It's a mystery to me why the github-actions bot doesn't quite manage to remove all the labels that it added in the meantime.

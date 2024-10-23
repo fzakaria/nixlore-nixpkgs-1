@@ -1,17 +1,19 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] legcord: 1.0.1 -> 1.0.2
-Date: Wed, 23 Oct 2024 13:57:36 +0000
-Message-ID: <350123.c2432298198@nixpkgs.nixlore.dev>
-In-Reply-To: <350123@nixpkgs.nixlore.dev>
-References: <350123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] janus-gateway: fix build, 1.2.3 -> 1.2.4
+Date: Wed, 23 Oct 2024 14:45:04 +0000
+Message-ID: <350103.r2389022919@nixpkgs.nixlore.dev>
+In-Reply-To: <350103@nixpkgs.nixlore.dev>
+References: <350103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350123#issuecomment-2432298198
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350103#pullrequestreview-2389022919
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think you didn't actually use cherry-pick here, right? Would you mind cherry-picking the commits that you want to backport from the master branch, so that we have git include the cherry-pick information automatically?
+Approved.
 
-Correct, the source build from master [has issues with electron](https://github.com/NixOS/nixpkgs/pull/347988#issuecomment-2408205833) on the release branch and armcord/legcord was always a binary build on 24.05. Given we are a month away from 24.11 release, my current thought is to leave it working as is and let the binary build be retired with 24.05. I am backporting the intent (legcord -> 1.0.2) rather than the actual source build in this case.
+LGTM. Force-pushed small typo fix for the comment, added reformat, by-name migration and version bump while we are at it. Unfortunately the new version with the included fix mentioned in the upstream issue doesn't fix the build for us.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

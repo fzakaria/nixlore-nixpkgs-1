@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyduotecno: 2024.10.0 -> 2024.10.1
-Date: Wed, 23 Oct 2024 19:30:38 +0000
-Message-ID: <350720.reopened.1729711838@nixpkgs.nixlore.dev>
-In-Reply-To: <350720@nixpkgs.nixlore.dev>
-References: <350720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
+Date: Wed, 23 Oct 2024 19:31:14 +0000
+Message-ID: <350751.c2433269685@nixpkgs.nixlore.dev>
+In-Reply-To: <350751@nixpkgs.nixlore.dev>
+References: <350751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350720
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#issuecomment-2433269685
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Forgot to push the commits with the related package changes. I expect a good ofborg eval, can't check locally atm sorry.

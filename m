@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] edopro: init
-Date: Wed, 23 Oct 2024 15:17:42 +0000
-Message-ID: <342365.c2432591953@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 15:47:38 +0000
+Message-ID: <342365.r2389265977@nixpkgs.nixlore.dev>
 In-Reply-To: <342365@nixpkgs.nixlore.dev>
 References: <342365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342365#issuecomment-2432591953
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342365#pullrequestreview-2389265977
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4731
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

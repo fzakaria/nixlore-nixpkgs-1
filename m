@@ -1,66 +1,47 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.175.0 -> 0.177.1
-Date: Sat, 12 Dec 2026 01:54:39 +0000
-Message-ID: <600896.c7641756143@nixpkgs.nixlore.dev>
-In-Reply-To: <600896@nixpkgs.nixlore.dev>
-References: <600896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scc: 3.3.5 -> 3.4.0
+Date: Wed, 23 Oct 2024 10:36:36 +0000
+Message-ID: <350684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600896#issuecomment-7641756143
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350684
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Supersedes #346267, updates the license field to match as changed in this release.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 600896 --tests`
-Commit: `f898d89e3cd89ef866d6b972e9578f244e2deebc`
-
----
-### `x86_64-linux`
-
-  ✅ 3 tests built:
-
-- codex-acp.tests.e2e
-- codex.tests.app-server-daemon
-- codex.tests.voice-runtime
-
-  ✅ 4 packages built:
-
-- codex
-- codex-acp
-- chatgpt
-- t3code
-
----
-### `aarch64-darwin`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- codex.tests.app-server-daemon
-
-  ❌ 1 package failed to build:
-
-- codex-acp.tests.e2e
-
-  ✅ 1 test built:
-
-- codex.tests.voice-runtime
-
-  ✅ 3 packages built:
-
-- codex
-- codex-acp
-- t3code
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-codex-acp.tests.e2e
-<pre>https://attic.home.arpa/default/qhjjh9mkdn4gni0phhiswafc5rhs9h6x.narinfo
-https://cache.ihar.dev/github/qhjjh9mkdn4gni0phhiswafc5rhs9h6x.narinfo
-https://cache.nixos.org/qhjjh9mkdn4gni0phhiswafc5rhs9h6x.narinfo
-[SYSTEM_ERROR] [APP-SERVER EXIT] The Codex app-server exited with code 1: {&quot;generation&quot;:1,&quot;pid&quot;:85930,&quot;code&quot;:1,&quot;signal&quot;:null,&quot;uptimeMs&quot;:121,&quot;intentional&quot;:false,&quot;likelyOutOfMemory&quot;:false,&quot;stderrTail&quot;:&quot;WARNING: proceeding, even though we could not create PATH aliases: Cannot create Codex helper binaries because CODEX_HOME resolves to \&quot;/nix/var/nix/builds/nix-85918-2811184680/.home/.codex\&quot; under the system temporary directory \&quot;/nix/var/nix/builds/nix-85918-2811184680\&quot;. Set CODEX_HOME to an existing writable directory outside the system temporary directory.\nError: Failed to read config file /etc/codex/config.toml: Operation not permitted (os error 1)\n&quot;}
-false</pre>
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350684
+base-commit: d084336c705fb55a6c0daa247adb2d99d091810c

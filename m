@@ -1,12 +1,12 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] openthread-border-router: init at unstable-2024-10-18
-Date: Wed, 23 Oct 2024 16:17:46 +0000
-Message-ID: <332296.rc1813132286@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 16:18:18 +0000
+Message-ID: <332296.rc1813133418@nixpkgs.nixlore.dev>
 In-Reply-To: <332296.patch.0c4c97066d55@nixpkgs.nixlore.dev>
 References: <332296@nixpkgs.nixlore.dev> <332296.patch.0c4c97066d55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#discussion_r1813132286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#discussion_r1813133418
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/home-automation/openthread-border-router.nix b/nixos/modules/services/home-automation/openthread-border-router.nix
 > @@ -0,0 +1,223 @@
 > [...]
-> +          CRIT 2
-> +          ERR 3
-> +          WARNING 4
-> +          NOTICE 5
-> +          INFO 6
-> +          DEBUG 7
-> +      '';
+> +        type = lib.types.port;
+> +        default = 8081;
+> +        description = "The port on which to listen for REST API requests";
+> +      };
 > +    };
+> +
+> +    web = {
+> +      enable = lib.mkEnableOption "enable the web interface";
 
-Nit: This would ideally be an enum type
+```suggestion
+      enable = lib.mkEnableOption "the web interface";
+```
+`lib.mkEnableOption` prefixes the string with `"Enable "`

@@ -1,45 +1,56 @@
-From: "DavSanchez" <DavSanchez@users.noreply.github.com>
+From: =?utf-8?q?David_S=C3=A1nchez?= <davidslt+git@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] opentelemetry-collector-builder: 0.101.0 -> 0.112.0
-Date: Wed, 23 Oct 2024 21:35:09 +0000
-Message-ID: <350795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] opentelemetry-collector-builder: 0.101.0 -> 0.112.0
+Date: Wed, 23 Oct 2024 21:35:10 +0000
+Message-ID: <350795.patch.539b157626e3@nixpkgs.nixlore.dev>
+In-Reply-To: <350795@nixpkgs.nixlore.dev>
+References: <350795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350795/commits/539b157626e30fc4e74c5cecca0fd181b7bf228f
 X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../op/opentelemetry-collector-builder/package.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350795
-base-commit: 8cf7063393e955ef96a7c6a5ac1e36ed7ed5dd48
+diff --git a/pkgs/by-name/op/opentelemetry-collector-builder/package.nix b/pkgs/by-name/op/opentelemetry-collector-builder/package.nix
+index 1f47665155e2..2559f8783c03 100644
+--- a/pkgs/by-name/op/opentelemetry-collector-builder/package.nix
++++ b/pkgs/by-name/op/opentelemetry-collector-builder/package.nix
+@@ -5,13 +5,13 @@
+ }:
+ buildGoModule rec {
+   pname = "ocb";
+-  version = "0.101.0";
++  version = "0.112.0";
+ 
+   src = fetchFromGitHub {
+     owner = "open-telemetry";
+     repo = "opentelemetry-collector";
+     rev = "cmd/builder/v${version}";
+-    hash = "sha256-Ucp00OjyPtHA6so/NOzTLtPSuhXwz6A2708w2WIZb/E=";
++    sha256 = "sha256-Ucp00OjyPtHA6so/NOzTLtPSuhXwz6A2708w2WIZb/E=";
+   };
+ 
+   sourceRoot = "${src.name}/cmd/builder";
+@@ -27,7 +27,7 @@ buildGoModule rec {
+   # The TestGenerateAndCompile tests download new dependencies for a modified go.mod. Nix doesn't allow network access so skipping.
+   checkFlags = [ "-skip TestGenerateAndCompile" ];
+ 
+-  # Rename the to ocb (it's generated as "builder")
++  # Rename to ocb (it's generated as "builder")
+   postInstall = ''
+     mv $out/bin/builder $out/bin/ocb
+   '';
+@@ -37,7 +37,7 @@ buildGoModule rec {
+     homepage = "https://github.com/open-telemetry/opentelemetry-collector.git";
+     changelog = "https://github.com/open-telemetry/opentelemetry-collector/blob/${src.rev}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ davsanchez ];
++    maintainers = with lib.maintainers; [ DavSanchez ];
+     mainProgram = "ocb";
+   };
+ }

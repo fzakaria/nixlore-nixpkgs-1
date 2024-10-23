@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sway: workaround idle inhibit not working in Firefox
-Date: Wed, 23 Oct 2024 16:30:29 +0000
-Message-ID: <348792.rc1813152283@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 16:37:30 +0000
+Message-ID: <348792.rc1813162284@nixpkgs.nixlore.dev>
 In-Reply-To: <348792.rc1812711928@nixpkgs.nixlore.dev>
 References: <348792@nixpkgs.nixlore.dev> <348792.rc1812711928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348792#discussion_r1813152283
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348792#discussion_r1813162284
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      # https://github.com/emersion/xdg-desktop-portal-wlr/pull/315
 > +      xdg.portal.config.sway = lib.mkDefault {
 
-Yes. Let's not mark it with `lib.mkDefault` if anyone wants to override its value, they can use `lib.mkForce`.
+Done in https://github.com/NixOS/nixpkgs/commit/7e7a06994fe41ce961755bb98e168e5c4dd630d4.

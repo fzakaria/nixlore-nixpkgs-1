@@ -1,47 +1,69 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.NotebookNavigator-nvim: init at 2024-05-23
-Date: Wed, 23 Oct 2024 13:58:12 +0000
-Message-ID: <350718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.NotebookNavigator-nvim: init at 2024-05-23
+Date: Wed, 23 Oct 2024 13:58:13 +0000
+Message-ID: <350718.patch.eaaa6597d6c9@nixpkgs.nixlore.dev>
+In-Reply-To: <350718@nixpkgs.nixlore.dev>
+References: <350718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350718/commits/eaaa6597d6c95e2d4fede264a0b2f77c60e12457
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add vim plugin [NotebookNavigator.nvim](https://github.com/GCBallesteros/NotebookNavigator.nvim), a neovim plugin to navigate and execute code cells.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 17 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350718
-base-commit: 22198d76aaa0c17305b89da700895f176230f016
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index c6a826f386b1..2cca961bd128 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -18756,5 +18756,17 @@ final: prev:
+     meta.homepage = "https://github.com/jhradilek/vim-snippets/";
+   };
+ 
++  NotebookNavigator-nvim = buildVimPlugin {
++    pname = "NotebookNavigator.nvim";
++    version = "2024-05-23";
++    src = fetchFromGitHub {
++      owner = "GCBallesteros";
++      repo = "NotebookNavigator.nvim";
++      rev = "20cb6f72939194e32eb3060578b445e5f2e7ae8b";
++      sha256 = "sha256-+FLHJ1tfIplXhO/6kajdcDBTIsNYN9kCOR9IdhXL6d4=";
++    };
++    meta.homepage = "https://github.com/GCBallesteros/NotebookNavigator.nvim";
++  };
++
+ 
+ }
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 36b595b4d022..6b170299b217 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1527,6 +1527,10 @@ in
+     nvimRequireCheck = "null-ls";
+   };
+ 
++  NotebookNavigator-nvim = super.NotebookNavigator-nvim.overrideAttrs {
++    nvimRequireCheck = "notebook-navigator";
++  };
++
+   null-ls-nvim = super.null-ls-nvim.overrideAttrs {
+     dependencies = with self; [ plenary-nvim ];
+     nvimRequireCheck = "null-ls";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 07f334bdaa7b..c35abdb75ab3 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -19,6 +19,7 @@ https://github.com/Yggdroot/LeaderF/,,
+ https://github.com/Valloric/MatchTagAlways/,,
+ https://github.com/numToStr/Navigator.nvim/,,
+ https://github.com/overcache/NeoSolarized/,,
++https://github.com/GCBallesteros/NotebookNavigator.nvim/,HEAD,
+ https://github.com/chrisbra/NrrwRgn/,,
+ https://github.com/vim-scripts/PreserveNoEOL/,,
+ https://github.com/henriklovhaug/Preview.nvim/,HEAD,

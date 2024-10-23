@@ -1,17 +1,17 @@
-From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] detect-it-easy: init at 3.09
-Date: Wed, 23 Oct 2024 05:51:43 +0000
-Message-ID: <350560.r2387271321@nixpkgs.nixlore.dev>
-In-Reply-To: <350560@nixpkgs.nixlore.dev>
-References: <350560@nixpkgs.nixlore.dev>
+Subject: Re: Ruff missing python library
+Date: Wed, 23 Oct 2024 05:52:55 +0000
+Message-ID: <350608.c2430972300@nixpkgs.nixlore.dev>
+In-Reply-To: <350608@nixpkgs.nixlore.dev>
+References: <350608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350560#pullrequestreview-2387271321
-X-GitHub-Login: hexadecimalDinosaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350608#issuecomment-2430972300
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Especially, it is built using the `buildRustPackage` builder and not `buildPython{Package,Application}`.
 
-Reviewed-by: hexadecimalDinosaur <hexadecimalDinosaur@users.noreply.github.com>
+Yeah, that is essentially what maturin does. Rust gets built by the `buildPythonPackage`. Try my PR to see for yourself.

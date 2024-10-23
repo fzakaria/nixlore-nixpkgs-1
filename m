@@ -1,40 +1,53 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.langgraph-checkpoint-postgres: 2.0.0 -> 2.0.1
-Date: Wed, 23 Oct 2024 19:52:37 +0000
-Message-ID: <350773.patch.54458743b326@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.langgraph-sdk: 0.1.32 -> 0.1.33
+Date: Wed, 23 Oct 2024 19:52:38 +0000
+Message-ID: <350773.patch.5473aa19978b@nixpkgs.nixlore.dev>
 In-Reply-To: <350773@nixpkgs.nixlore.dev>
 References: <350773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350773/commits/54458743b32659440a4fd5c3292915a5459dacf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350773/commits/5473aa19978bbdba6437a109de21023afb01f7ef
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langgraph-checkpoint-postgres/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/langgraph-sdk/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
-index b2091019084d..0161609fdd08 100644
---- a/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
-+++ b/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/langgraph-sdk/default.nix b/pkgs/development/python-modules/langgraph-sdk/default.nix
+index 1ce25fc35aa9..2a488218994f 100644
+--- a/pkgs/development/python-modules/langgraph-sdk/default.nix
++++ b/pkgs/development/python-modules/langgraph-sdk/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage rec {
-   pname = "langgraph-checkpoint-postgres";
--  version = "2.0.0";
-+  version = "2.0.1";
+   pname = "langgraph-sdk";
+-  version = "0.1.32";
++  version = "0.1.33";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langgraph";
-     rev = "refs/tags/checkpointpostgres==${version}";
--    hash = "sha256-piBWr6F1YWML9D8+Bk4KvReQJhgb1Z7Xf5q8bcVUeEQ=";
-+    hash = "sha256-5gKgCd0hl2iPLBfh94n8kMojECknhd0r+W4gt3m4g+M=";
+     rev = "refs/tags/sdk==${version}";
+-    hash = "sha256-qOxtrRbdK0M4aFWJX0SFn7U27rvAyqu53iCbYZX3s8A=";
++    hash = "sha256-oSkF82AvIycGaw0Pb2tldtvjyG9HkXPlSE6onRbDDPE=";
    };
  
-   postgresqlTestSetupPost = ''
+   sourceRoot = "${src.name}/libs/sdk-py";
+@@ -40,12 +40,11 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "langgraph_sdk" ];
+ 
+   passthru = {
+-    # python3Packages.langgraph-sdk depends on python3Packages.langgraph. langgraph-cli is independent of both.
+     updateScript = writeScript "update.sh" ''
+       #!/usr/bin/env nix-shell
+       #!nix-shell -i bash -p nix-update
+ 
+-      set -eu -o pipefail
++      set -eu -o pipefail +e
+       nix-update --commit --version-regex '(.*)' python3Packages.langgraph
+       nix-update --commit --version-regex 'sdk==(.*)' python3Packages.langgraph-sdk
+       nix-update --commit --version-regex 'checkpoint==(.*)' python3Packages.langgraph-checkpoint

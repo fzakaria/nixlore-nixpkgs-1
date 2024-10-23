@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nginx: add locations."name".uwsgiPass option and use it
-Date: Wed, 23 Oct 2024 18:20:32 +0000
-Message-ID: <346776.rc1813313389@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 19:08:14 +0000
+Message-ID: <346776.rc1813392344@nixpkgs.nixlore.dev>
 In-Reply-To: <346776.rc1797715822@nixpkgs.nixlore.dev>
 References: <346776@nixpkgs.nixlore.dev> <346776.rc1797715822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346776#discussion_r1813313389
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346776#discussion_r1813392344
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,9 @@ Content-Transfer-Encoding: 8bit
 > +      }
 > +      ${optionalString (config.uwsgiPass != null && cfg.proxyResolveWhileRunning) ''
 
-I've added the ones that existed. uwsgi has no http_version or set_header commands.
+I'm also leaning towards adding uwsgi counterparts because this behavior is not intuitive. If we keep the proposed behavior in this PR we IMHO should at least mention in the proxy-related options documentation that they also apply to uwsgi.
+
+As far as I can see this only applies to:
+  * `recommendedProxySettings`
+  * `proxyResolveWhileRunning`
+  * `proxyTimeout`

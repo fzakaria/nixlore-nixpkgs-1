@@ -1,29 +1,19 @@
-From: "Steffen70" <Steffen70@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue: dart run build_runner Cannot Find Flutter SDK in Nixpkgs
-Date: Wed, 23 Oct 2024 14:57:43 +0000
-Message-ID: <350726.c2432519197@nixpkgs.nixlore.dev>
-In-Reply-To: <350726@nixpkgs.nixlore.dev>
-References: <350726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssh, openssh_hpn, openssh_gssapi: 9.8p1 -> 9.9p1
+Date: Wed, 23 Oct 2024 15:05:11 +0000
+Message-ID: <350699.c2432544729@nixpkgs.nixlore.dev>
+In-Reply-To: <350699@nixpkgs.nixlore.dev>
+References: <350699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350726#issuecomment-2432519197
-X-GitHub-Login: Steffen70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350699#issuecomment-2432544729
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found a seemingly related issue here: [#322871](https://github.com/NixOS/nixpkgs/issues/322871).
+> Should we add a hint in the release notes about the removal of DSA signature algorithm?
 
-After reviewing it, I tried adding `FLUTTER_ROOT` in the shell hook, and now both `dart run` and `flutter pub run` work. However, I still get the same `InvalidType` error when running the build (screenshot attached).
+It's already off by default in 24.05 since 6ee4b8c8bf815567f7d0fa131576d2b8c0a18167.
 
-Could you please help investigate this?
-
-Notify maintainers:
-@babariviere  
-@ericdallo  
-@mkg20001  
-@RossComputerGuy  
-@FlafyDev  
-@hacker1024  
-
-![image](https://github.com/user-attachments/assets/8c3800d7-5488-4490-b027-50abc2c771bd)
+I'm not sure if we should be more pro-active than upstream on the final removal, in any cases if we do I would prefer to do it in a dedicated PR, it does not need to be tied to the upgrade.

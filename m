@@ -1,52 +1,49 @@
-From: "atbarry" <atbarry@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kavita: Changing user option results in error
-Date: Wed, 23 Oct 2024 01:58:41 +0000
-Message-ID: <350600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwarden-cli: 2024.9.0 -> 2024.11.0
+Date: Wed, 23 Oct 2024 01:59:47 +0000
+Message-ID: <350601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350600
-X-GitHub-Login: atbarry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350601
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Changing the services.kavita.user option to that of a normal user results in the error
-```
-Failed assertions:
-       - Exactly one of users.users.foo.isSystemUser and users.users.foo.isNormalUser must be set.
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Set services.kavita.user = "foo" (a normal user)
+Diff: https://github.com/bitwarden/clients/compare/cli-v2024.9.0...cli-v2024.11.0
 
-### Expected behavior
-Due to how I have a drive mounted under a user, I usually just end up changing the "user" option for services so that they can access the drive. For example in the [docs](https://wiki.nixos.org/wiki/Jellyfin#Allow_Jellyfin_to_read_external_drives) for jellyfin this  is the recommended solution. The expected behavior would be to not throw an error when changing the user.
+Changelog: https://github.com/bitwarden/clients/releases/tag/cli-v2024.11.0
 
-### Additional context
-In the [kavita.nix](https://github.com/NixOS/nixpkgs/blob/89172919243df199fe237ba0f776c3e3e3d72367/nixos/modules/services/web-apps/kavita.nix#L94), the value "isSystemUser" always appears to be to true. Compare to [jellyfin.nix](https://github.com/NixOS/nixpkgs/blob/89172919243df199fe237ba0f776c3e3e3d72367/nixos/modules/services/misc/jellyfin.nix#L144) there is a makeIf to conditionally set "isSystemUser"
+## Things done
 
-### Notify maintainers
-@nevivurn @Misterio77
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.48, NixOS, 24.05 (Uakari), 24.05.20241006.ecbc1ca`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - nixpkgs: `/nix/store/5cypwijbjdxmr4i7ckpq1in7f09547fc-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/350600
+GitHub: https://github.com/NixOS/nixpkgs/pull/350601
+base-commit: 21e00d7f2f6f1f9c184ab3b0adef594c7e349645

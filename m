@@ -1,24 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legcord: 1.0.0 -> 1.0.1
-Date: Wed, 23 Oct 2024 09:36:04 +0000
-Message-ID: <348131.c2431498114@nixpkgs.nixlore.dev>
-In-Reply-To: <348131@nixpkgs.nixlore.dev>
-References: <348131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-klipper-exporter: init at v0.11.2
+Date: Wed, 23 Oct 2024 14:25:21 +0000
+Message-ID: <348187.rc1812897418@nixpkgs.nixlore.dev>
+In-Reply-To: <348187.rc1812099049@nixpkgs.nixlore.dev>
+References: <348187@nixpkgs.nixlore.dev> <348187.rc1812099049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348131#issuecomment-2431498114
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348187#discussion_r1812897418
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/klipper.nix b/nixos/modules/services/monitoring/prometheus/exporters/klipper.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +          ];
+> +        };
+> +      }
+> +    ]
+> +    ++ [
+> +      (mkIf config.services.moonraker.enable {
+> +        after = [ "moonraker.service" ];
+> +        requires = [ "moonraker.service" ];
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-348131-to-release-24.05 origin/release-24.05
-cd .worktree/backport-348131-to-release-24.05
-git switch --create backport-348131-to-release-24.05
-git cherry-pick -x 17910cc615bf66c747ec0abfe3ecfa3826504ce4
-```
+I chose to include this because moonraker being enabled implies that the exporter is running on the same machine that runs the printer. It makes sense to me in that case to await the API server this relies on to be available.

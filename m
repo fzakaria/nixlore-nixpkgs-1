@@ -1,47 +1,95 @@
-From: "aymanbagabas" <aymanbagabas@users.noreply.github.com>
+From: "Ayman Bagabas" <ayman.bagabas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prowlarr: add user, group, and dataDir options
-Date: Wed, 23 Oct 2024 13:43:05 +0000
-Message-ID: <350715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prowlarr: add user, group, and dataDir options
+Date: Wed, 23 Oct 2024 13:43:06 +0000
+Message-ID: <350715.patch.bcd60235f246@nixpkgs.nixlore.dev>
+In-Reply-To: <350715@nixpkgs.nixlore.dev>
+References: <350715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350715/commits/bcd60235f246a7a9d4783142dcab085ee0b42821
 X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds the `user`, `group`, and `dataDir` options to the Prowlarr service module to allow changing the user and group that own the Prowlarr process and data files, and the directory where Prowlarr stores its data files.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit adds the `user`, `group`, and `dataDir` options to the
+Prowlarr service module to allow changing the user and group that own
+the Prowlarr process and data files, and the directory where Prowlarr
+stores its data files.
 ---
+ nixos/modules/services/misc/prowlarr.nix | 40 +++++++++++++++++++++---
+ 1 file changed, 36 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350715
-base-commit: be79af5ec63facf6c7709094db72b253c34e1ac2
+diff --git a/nixos/modules/services/misc/prowlarr.nix b/nixos/modules/services/misc/prowlarr.nix
+index e37f0dc36d14..0de2b77345da 100644
+--- a/nixos/modules/services/misc/prowlarr.nix
++++ b/nixos/modules/services/misc/prowlarr.nix
+@@ -13,15 +13,38 @@ in
+ 
+       package = mkPackageOption pkgs "prowlarr" { };
+ 
++      dataDir = mkOption {
++        type = types.str;
++        default = "/var/lib/prowlarr/.config/Prowlarr";
++        description = "The directory where prowlarr stores its data files.";
++      };
++
+       openFirewall = mkOption {
+         type = types.bool;
+         default = false;
+         description = "Open ports in the firewall for the Prowlarr web interface.";
+       };
++
++      user = mkOption {
++        type = types.str;
++        default = "prowlarr";
++        description = "User account under which Prowlarr runs.";
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "prowlarr";
++        description = "Group under which Prowlarr runs.";
++      };
+     };
+   };
+ 
+   config = mkIf cfg.enable {
++    systemd.tmpfiles.settings."10-prowlarr".${cfg.dataDir}.d = {
++      inherit (cfg) user group;
++      mode = "0700";
++    };
++
+     systemd.services.prowlarr = {
+       description = "Prowlarr";
+       after = [ "network.target" ];
+@@ -29,16 +52,25 @@ in
+ 
+       serviceConfig = {
+         Type = "simple";
+-        DynamicUser = true;
+-        StateDirectory = "prowlarr";
+-        ExecStart = "${lib.getExe cfg.package} -nobrowser -data=/var/lib/prowlarr";
++        User = cfg.user;
++        Group = cfg.group;
++        ExecStart = "${lib.getExe cfg.package} -nobrowser -data='${cfg.dataDir}'";
+         Restart = "on-failure";
+       };
+-      environment.HOME = "/var/empty";
+     };
+ 
+     networking.firewall = mkIf cfg.openFirewall {
+       allowedTCPPorts = [ 9696 ];
+     };
++
++    users.users = mkIf (cfg.user == "prowlarr") {
++      prowlarr = {
++        isSystemUser = true;
++        group = cfg.group;
++        home = cfg.dataDir;
++      };
++    };
++
++    users.groups = mkIf (cfg.group == "prowlarr") { prowlarr = { }; };
+   };
+ }

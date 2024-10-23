@@ -1,37 +1,64 @@
-From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lsof: fix darwin
-Date: Wed, 23 Oct 2024 06:32:52 +0000
-Message-ID: <350651.patch.3a5f4c8b3473@nixpkgs.nixlore.dev>
-In-Reply-To: <350651@nixpkgs.nixlore.dev>
-References: <350651@nixpkgs.nixlore.dev>
+Subject: Gajim 1.9.5 misses the entire `/share` subdir
+Date: Wed, 23 Oct 2024 06:36:40 +0000
+Message-ID: <350652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350651/commits/3a5f4c8b3473a0c2cd5079071119a718e2e68d63
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350652
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-edit Configure to use $SDKROOT to find libproc.h
----
- pkgs/development/tools/misc/lsof/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+### Describe the bug
+As said in the title: no desktop entries, no manpages.
+```console
+❯ tree "$(nix build github:nixos/nixpkgs#gajim --no-link --print-out-paths)" -Ca -L 2 | less
+/nix/store/jwl2r4ngc9yvknx2zrpkz6rc4w1agxhr-gajim-1.9.5
+├── bin
+│   ├── gajim
+│   ├── gajim-remote
+│   ├── .gajim-remote-wrapped
+│   └── .gajim-wrapped
+├── lib
+│   └── python3.12
+└── nix-support
+    └── propagated-build-inputs
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install Gajim v1.9.5 from any commit that has it (can reproduce it on current nixos-unstable and master HEADs)
 
-diff --git a/pkgs/development/tools/misc/lsof/default.nix b/pkgs/development/tools/misc/lsof/default.nix
-index 9355144733ec..a878b5ff8ab5 100644
---- a/pkgs/development/tools/misc/lsof/default.nix
-+++ b/pkgs/development/tools/misc/lsof/default.nix
-@@ -21,8 +21,11 @@ stdenv.mkDerivation rec {
-     # We remove phony 'FRC' target that forces rebuilds:
-     #   'version.h: FRC ...' is translated to 'version.h: ...'.
-     sed -i lib/dialects/*/Makefile -e 's/version.h:\s*FRC/version.h:/'
--  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
--    sed -i 's|lcurses|lncurses|g' Configure
-+  ''
-+    # help Configure find libproc.h in $SDKROOT
-+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    sed -i -e 's|lcurses|lncurses|g' \
-+           -e "s|/Library.*/MacOSX.sdk/|\"$SDKROOT\"/|" Configure
-   '';
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+### Expected behavior
+Gajim v1.9.3 had those.
+```console
+❯ tree "$(nix build github:nixos/nixpkgs/a3c0b3b21515f74fd2665903d4ce6bc4dc81c77c#gajim --no-link --print-out-paths)" -Ca -L 2 | less
+/nix/store/8vh1hk4qjp26a86dgypp0kx0m3nifs9r-gajim-1.9.3
+├── bin
+│   ├── gajim
+│   ├── gajim-remote
+│   ├── .gajim-remote-wrapped
+│   └── .gajim-wrapped
+├── lib
+│   └── python3.12
+├── nix-support
+│   └── propagated-build-inputs
+└── share
+    ├── applications
+    ├── icons
+    ├── man
+    └── metainfo
+```
+### Notify maintainers
+maintainers: @7c6f434c @abbradar
+the fella who did the update: @jfvillablanca
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350652

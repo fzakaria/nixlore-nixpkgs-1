@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamPackages.steam-runtime: 0.20240415.84615 -> 0.20240806.97925
-Date: Sat, 19 Oct 2024 02:33:37 +0000
-Message-ID: <322222.closed.1729305217@nixpkgs.nixlore.dev>
-In-Reply-To: <322222@nixpkgs.nixlore.dev>
-References: <322222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quick-webapps: init at 0-unstable-2024-08-05
+Date: Wed, 23 Oct 2024 16:03:57 +0000
+Message-ID: <322226.rc1813101857@nixpkgs.nixlore.dev>
+In-Reply-To: <322226.rc1729572602@nixpkgs.nixlore.dev>
+References: <322226@nixpkgs.nixlore.dev> <322226.rc1729572602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322222
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322226#discussion_r1813101857
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/qu/quick-webapps/package.nix b/pkgs/by-name/qu/quick-webapps/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +    "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/quick-webapps"
+> +  ];
+> +
+> +  # LD_LIBRARY_PATH can be removed once tiny-xlib is bumped above 0.2.2
+> +  postInstall = ''
+> +    wrapProgram "$out/bin/${pname}" \
+> +      --suffix XDG_DATA_DIRS : "${cosmic-icons}/share" \
+> +      --prefix LD_LIBRARY_PATH : ${
+
+Add `autoPatchelfHook` to `nativeBuildInputs`.

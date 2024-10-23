@@ -1,46 +1,178 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ausweisapp: 2.2.1 -> 2.2.2
-Date: Wed, 23 Oct 2024 11:20:21 +0000
-Message-ID: <350692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aider-chat: 0.59.0 -> 0.60.0
+Date: Wed, 23 Oct 2024 11:20:22 +0000
+Message-ID: <350691.patch.973913863027@nixpkgs.nixlore.dev>
+In-Reply-To: <350691@nixpkgs.nixlore.dev>
+References: <350691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350692
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350691/commits/973913863027b4e3ab7cacb6d8e84e1ccaa59eba
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request updates AusweisApp to version 2.2.2 and adds `gitUpdater` as `passthru.updateScript`.
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ai/aider-chat/package.nix | 134 ++++++++++++++++---------
+ 1 file changed, 87 insertions(+), 47 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350692
-base-commit: da466ad6602f7eff6c4ecfa78b3a1e5fb89886e9
+diff --git a/pkgs/by-name/ai/aider-chat/package.nix b/pkgs/by-name/ai/aider-chat/package.nix
+index d8d42d73c4e8..2b2e9cc9dbbe 100644
+--- a/pkgs/by-name/ai/aider-chat/package.nix
++++ b/pkgs/by-name/ai/aider-chat/package.nix
+@@ -12,7 +12,7 @@ let
+     self = python3;
+     packageOverrides = _: super: { tree-sitter = super.tree-sitter_0_21; };
+   };
+-  version = "0.59.0";
++  version = "0.60.0";
+ in
+ python3.pkgs.buildPythonApplication {
+   pname = "aider-chat";
+@@ -20,60 +20,100 @@ python3.pkgs.buildPythonApplication {
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+-    owner = "paul-gauthier";
++    owner = "Aider-AI";
+     repo = "aider";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-20LicYj1j5gGzhF+SxPUKu858nHZgwDF1JxXeHRtYe0=";
++    hash = "sha256-0jAdUcGGJzxvTKY/56an0oLEghZHz6fdNLg8cPer1Qc=";
+   };
+ 
+   pythonRelaxDeps = true;
+ 
+   build-system = with python3.pkgs; [ setuptools-scm ];
+ 
+-  dependencies =
+-    with python3.pkgs;
+-    [
+-      aiohappyeyeballs
+-      backoff
+-      beautifulsoup4
+-      configargparse
+-      diff-match-patch
+-      diskcache
+-      flake8
+-      gitpython
+-      grep-ast
+-      importlib-resources
+-      json5
+-      jsonschema
+-      jiter
+-      litellm
+-      networkx
+-      numpy
+-      packaging
+-      pathspec
+-      pexpect
+-      pillow
+-      playwright
+-      prompt-toolkit
+-      ptyprocess
+-      pypager
+-      pypandoc
+-      pyperclip
+-      pyyaml
+-      psutil
+-      rich
+-      scipy
+-      sounddevice
+-      soundfile
+-      streamlit
+-      tokenizers
+-      watchdog
+-      pydub
+-    ]
+-    ++ lib.optionals (!tensorflow.meta.broken) [
+-      llama-index-core
+-      llama-index-embeddings-huggingface
+-    ];
++  dependencies = with python3.pkgs; [
++    aiohappyeyeballs
++    aiohttp
++    aiosignal
++    annotated-types
++    anyio
++    attrs
++    backoff
++    beautifulsoup4
++    certifi
++    cffi
++    charset-normalizer
++    click
++    configargparse
++    diff-match-patch
++    diskcache
++    distro
++    filelock
++    flake8
++    frozenlist
++    fsspec
++    gitdb
++    gitpython
++    grep-ast
++    h11
++    httpcore
++    httpx
++    huggingface-hub
++    idna
++    importlib-resources
++    jinja2
++    jiter
++    json5
++    jsonschema
++    jsonschema-specifications
++    litellm
++    markdown-it-py
++    markupsafe
++    mccabe
++    mdurl
++    multidict
++    networkx
++    numpy
++    openai
++    packaging
++    pathspec
++    pexpect
++    pillow
++    prompt-toolkit
++    psutil
++    ptyprocess
++    pycodestyle
++    pycparser
++    pydantic
++    pydantic-core
++    pydub
++    pyflakes
++    pygments
++    pypandoc
++    pyperclip
++    python-dotenv
++    pyyaml
++    referencing
++    regex
++    requests
++    rich
++    rpds-py
++    scipy
++    smmap
++    sniffio
++    sounddevice
++    soundfile
++    soupsieve
++    tiktoken
++    tokenizers
++    tqdm
++    tree-sitter
++    tree-sitter-languages
++    typing-extensions
++    urllib3
++    wcwidth
++    yarl
++    zipp
++  ];
+ 
+   buildInputs = [ portaudio ];
+ 

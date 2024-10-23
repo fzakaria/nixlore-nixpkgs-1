@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.torchmetrics: 1.4.3 -> 1.6.1
-Date: Wed, 23 Oct 2024 13:31:13 +0000
-Message-ID: <350488.c2432191927@nixpkgs.nixlore.dev>
-In-Reply-To: <350488@nixpkgs.nixlore.dev>
-References: <350488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angular-language-server: init at 18.2.0
+Date: Wed, 23 Oct 2024 13:52:34 +0000
+Message-ID: <350257.rc1812823046@nixpkgs.nixlore.dev>
+In-Reply-To: <350257.rc1809332641@nixpkgs.nixlore.dev>
+References: <350257@nixpkgs.nixlore.dev> <350257.rc1809332641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350488#issuecomment-2432191927
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350257#discussion_r1812823046
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I bisected it to [this commit](https://github.com/Lightning-AI/torchmetrics/commit/1ac0b63677dd720dd453772239bbc63fe1562d6a).
+> diff --git a/pkgs/by-name/an/angular-language-server-bin/package.nix b/pkgs/by-name/an/angular-language-server-bin/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +  ];
+> +
+> +  buildInputs = [ nodejs ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm755 server/bin/ngserver $out/bin/ngserver
+> +    install -Dm755 server/index.js $out/index.js
 
-What is very strange is that this bug happens only:
-- on `aarch64-linux`
-- within a 3-layer deep downstream dependency (`torchmetrics` -> `pytorch-lightning` -> `pyannote-audio` -> `whisper-ctranslate2`).
+Alright, I put them under $out/lib.

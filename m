@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: Add pandapipbot
-Date: Wed, 23 Oct 2024 17:34:50 +0000
-Message-ID: <350640.c2432963305@nixpkgs.nixlore.dev>
-In-Reply-To: <350640@nixpkgs.nixlore.dev>
-References: <350640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-uml: fix --version output
+Date: Wed, 23 Oct 2024 18:00:41 +0000
+Message-ID: <350575.r2389642125@nixpkgs.nixlore.dev>
+In-Reply-To: <350575@nixpkgs.nixlore.dev>
+References: <350575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350640#issuecomment-2432963305
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350575#pullrequestreview-2389642125
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2058
+Reviewed-by: hatch01 <hatch01@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: OpenROAD - upgrade attempt
-Date: Mon, 21 Oct 2024 20:26:31 +0000
-Message-ID: <331075.c2427651742@nixpkgs.nixlore.dev>
-In-Reply-To: <331075@nixpkgs.nixlore.dev>
-References: <331075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyevtk: 1.2.0 -> 1.6.0; change upstream url
+Date: Wed, 23 Oct 2024 20:03:38 +0000
+Message-ID: <331360.r2390214137@nixpkgs.nixlore.dev>
+In-Reply-To: <331360@nixpkgs.nixlore.dev>
+References: <331360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331075#issuecomment-2427651742
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331360#pullrequestreview-2390214137
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [OpenROAD repo](https://github.com/The-OpenROAD-Project/OpenROAD) includes a `default.nix` from which we should be able to learn how to propeerly build it.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

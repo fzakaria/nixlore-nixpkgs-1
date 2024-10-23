@@ -1,15 +1,95 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-conduit: 0.8.0 -> 0.9.0
-Date: Wed, 23 Oct 2024 07:11:20 +0000
-Message-ID: <349752.c2431107658@nixpkgs.nixlore.dev>
-In-Reply-To: <349752@nixpkgs.nixlore.dev>
-References: <349752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.primp: init at 0.6.4
+Date: Wed, 23 Oct 2024 07:32:56 +0000
+Message-ID: <349614.c2431149747@nixpkgs.nixlore.dev>
+In-Reply-To: <349614@nixpkgs.nixlore.dev>
+References: <349614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349752#issuecomment-2431107658
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349614#issuecomment-2431149747
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been running this for a few days without any issues. but I suggest we wait a little for @pstn
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349614`
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- open-webui
+- open-webui.dist
+- python311Packages.duckduckgo-search
+- python311Packages.duckduckgo-search.dist
+- python311Packages.primp
+- python311Packages.primp.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.duckduckgo-search
+- python312Packages.duckduckgo-search.dist
+- python312Packages.primp
+- python312Packages.primp.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- open-webui
+- open-webui.dist
+
+  :x: 4 packages failed to build:
+
+- python311Packages.duckduckgo-search
+- python311Packages.duckduckgo-search.dist
+- python311Packages.primp
+- python311Packages.primp.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.duckduckgo-search
+- python312Packages.duckduckgo-search.dist
+- python312Packages.primp
+- python312Packages.primp.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- open-webui
+- open-webui.dist
+
+  :x: 8 packages failed to build:
+
+- python311Packages.duckduckgo-search
+- python311Packages.duckduckgo-search.dist
+- python311Packages.primp
+- python311Packages.primp.dist
+- python312Packages.duckduckgo-search
+- python312Packages.duckduckgo-search.dist
+- python312Packages.primp
+- python312Packages.primp.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 10 packages failed to build:
+
+- open-webui
+- open-webui.dist
+- python311Packages.duckduckgo-search
+- python311Packages.duckduckgo-search.dist
+- python311Packages.primp
+- python311Packages.primp.dist
+- python312Packages.duckduckgo-search
+- python312Packages.duckduckgo-search.dist
+- python312Packages.primp
+- python312Packages.primp.dist

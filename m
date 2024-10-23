@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libarchive-c: apply patch fixing a test with recent `libarchive` versions
-Date: Wed, 23 Oct 2024 14:16:30 +0000
-Message-ID: <348582.c2432358955@nixpkgs.nixlore.dev>
-In-Reply-To: <348582@nixpkgs.nixlore.dev>
-References: <348582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oil: 0.22.0 -> 0.23.0
+Date: Wed, 23 Oct 2024 14:44:11 +0000
+Message-ID: <348636.closed.1729694651@nixpkgs.nixlore.dev>
+In-Reply-To: <348636@nixpkgs.nixlore.dev>
+References: <348636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348582#issuecomment-2432358955
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348636
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #350723
+Closed without merging.

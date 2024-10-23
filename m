@@ -1,37 +1,27 @@
-From: "Noa Aarts" <noa@voorwaarts.nl>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] code-cursor: 0.41.3 -> 0.42.3
-Date: Wed, 23 Oct 2024 13:32:39 +0000
-Message-ID: <350712.patch.0652d54c18cc@nixpkgs.nixlore.dev>
-In-Reply-To: <350712@nixpkgs.nixlore.dev>
-References: <350712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-player: init at unstable-2024-03-13
+Date: Wed, 23 Oct 2024 13:33:54 +0000
+Message-ID: <350710.rc1812778952@nixpkgs.nixlore.dev>
+In-Reply-To: <350710.patch.0f1f39a0d691@nixpkgs.nixlore.dev>
+References: <350710@nixpkgs.nixlore.dev> <350710.patch.0f1f39a0d691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350712/commits/0652d54c18cc71c3e310e6f0a39ecb7140ea657e
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350710#discussion_r1812778952
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/code-cursor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/co/cosmic-player/package.nix b/pkgs/by-name/co/cosmic-player/package.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://github.com/pop-os/cosmic-player";
+> +    description = "Media Player for the COSMIC Desktop Environment";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ jh-devv ];
+> +    platforms = lib.platforms.linux;
 
-diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-index 41cb3aaec1b1..c3e879be8e4a 100644
---- a/pkgs/by-name/co/code-cursor/package.nix
-+++ b/pkgs/by-name/co/code-cursor/package.nix
-@@ -8,11 +8,11 @@
- }:
- let
-   pname = "cursor";
--  version = "0.41.3";
-+  version = "0.42.3";
-   appKey = "230313mzl4w4u92";
-   src = fetchurl {
--    url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.41.3-build-240925fkhcqg263-x86_64.AppImage";
--    hash = "sha256-WtfyiNGnUn8g1HR0TQPyn3SMJmjqe+otAYeyokMIO+w=";
-+    url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.42.3-build-241016kxu9umuir-x86_64.AppImage";
-+    hash = "sha256-GWkilBlpXube//jbxRjmKJjYcmB42nhMY8K0OgkvtwA=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit version pname src; };
- in
+missing `mainProgram`

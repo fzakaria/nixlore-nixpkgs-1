@@ -1,45 +1,161 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] gtklock: 3.0.0 -> 4.0.0 and plugins
-Date: Wed, 23 Oct 2024 08:27:35 +0000
-Message-ID: <350671@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] gtklock: move to pkgs/by-name
+Date: Wed, 23 Oct 2024 08:27:36 +0000
+Message-ID: <350671.patch.76bd26326b69@nixpkgs.nixlore.dev>
+In-Reply-To: <350671@nixpkgs.nixlore.dev>
+References: <350671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350671/commits/76bd26326b692c788d16cfab4e57676ac9bd5878
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gt/gtklock/package.nix    | 57 ++++++++++++++++++++++++++
+ pkgs/tools/wayland/gtklock/default.nix | 57 --------------------------
+ pkgs/top-level/all-packages.nix        |  2 -
+ 3 files changed, 57 insertions(+), 59 deletions(-)
+ create mode 100644 pkgs/by-name/gt/gtklock/package.nix
+ delete mode 100644 pkgs/tools/wayland/gtklock/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350671
-base-commit: 43eac3c9e618c4114a3441b52949609ea2104670
+diff --git a/pkgs/by-name/gt/gtklock/package.nix b/pkgs/by-name/gt/gtklock/package.nix
+new file mode 100644
+index 000000000000..79e3870b81a4
+--- /dev/null
++++ b/pkgs/by-name/gt/gtklock/package.nix
+@@ -0,0 +1,57 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, meson
++, ninja
++, scdoc
++, pkg-config
++, wrapGAppsHook3
++, gtk3
++, pam
++, gtk-session-lock
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gtklock";
++  version = "3.0.0";
++
++  src = fetchFromGitHub {
++    owner = "jovanlanik";
++    repo = "gtklock";
++    rev = "v${version}";
++    hash = "sha256-B6pySjiwPBRFb4avE9NHsS1KkWMPW81DAqYro/wtrmQ=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    scdoc
++    pkg-config
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    gtk3
++    pam
++    gtk-session-lock
++  ];
++
++  strictDeps = true;
++
++  installFlags = [
++    "DESTDIR=$(out)"
++    "PREFIX="
++  ];
++
++  meta = with lib; {
++    description = "GTK-based lockscreen for Wayland";
++    longDescription = ''
++      Important note: for gtklock to work you need to set "security.pam.services.gtklock = {};" manually.
++    ''; # Following  nixpkgs/pkgs/applications/window-managers/sway/lock.nix
++    homepage = "https://github.com/jovanlanik/gtklock";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ dit7ya aleksana ];
++    platforms = platforms.linux;
++    mainProgram = "gtklock";
++  };
++}
+diff --git a/pkgs/tools/wayland/gtklock/default.nix b/pkgs/tools/wayland/gtklock/default.nix
+deleted file mode 100644
+index 79e3870b81a4..000000000000
+--- a/pkgs/tools/wayland/gtklock/default.nix
++++ /dev/null
+@@ -1,57 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, meson
+-, ninja
+-, scdoc
+-, pkg-config
+-, wrapGAppsHook3
+-, gtk3
+-, pam
+-, gtk-session-lock
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "gtklock";
+-  version = "3.0.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "jovanlanik";
+-    repo = "gtklock";
+-    rev = "v${version}";
+-    hash = "sha256-B6pySjiwPBRFb4avE9NHsS1KkWMPW81DAqYro/wtrmQ=";
+-  };
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    scdoc
+-    pkg-config
+-    wrapGAppsHook3
+-  ];
+-
+-  buildInputs = [
+-    gtk3
+-    pam
+-    gtk-session-lock
+-  ];
+-
+-  strictDeps = true;
+-
+-  installFlags = [
+-    "DESTDIR=$(out)"
+-    "PREFIX="
+-  ];
+-
+-  meta = with lib; {
+-    description = "GTK-based lockscreen for Wayland";
+-    longDescription = ''
+-      Important note: for gtklock to work you need to set "security.pam.services.gtklock = {};" manually.
+-    ''; # Following  nixpkgs/pkgs/applications/window-managers/sway/lock.nix
+-    homepage = "https://github.com/jovanlanik/gtklock";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ dit7ya aleksana ];
+-    platforms = platforms.linux;
+-    mainProgram = "gtklock";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4de9da69dcc9..64baeb662bef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14388,8 +14388,6 @@ with pkgs;
+ 
+   gpxsee = gpxsee-qt5;
+ 
+-  gtklock = callPackage ../tools/wayland/gtklock { };
+-
+   gtklock-playerctl-module = callPackage ../tools/wayland/gtklock/playerctl-module.nix { };
+ 
+   gtklock-powerbar-module = callPackage ../tools/wayland/gtklock/powerbar-module.nix { };

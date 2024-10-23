@@ -1,33 +1,35 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] mpv: enable Vulkan on Darwin
-Date: Wed, 23 Oct 2024 09:19:08 +0000
-Message-ID: <350674.patch.2226998074e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] mpv: remove obsolete Swift library path hack
+Date: Wed, 23 Oct 2024 09:19:09 +0000
+Message-ID: <350674.patch.84d64ade98bd@nixpkgs.nixlore.dev>
 In-Reply-To: <350674@nixpkgs.nixlore.dev>
 References: <350674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350674/commits/2226998074e595bfd275f851217238f2d7c9a93e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350674/commits/84d64ade98bd69f4dbe3534560e15dae2839d1d4
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `--vo=gpu` or `--vo=gpu-next` with MoltenVK is now supported
-and has replaced the previous `cocoa-cb` as the default.
+This is now detected correctly as part of the SDK, as it should be.
 ---
- pkgs/applications/video/mpv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/video/mpv/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 3dec86129609..d2f8993bc2f8 100644
+index d2f8993bc2f8..68bb464dcff9 100644
 --- a/pkgs/applications/video/mpv/default.nix
 +++ b/pkgs/applications/video/mpv/default.nix
-@@ -94,7 +94,7 @@
-   vaapiSupport ? x11Support || waylandSupport,
-   vapoursynthSupport ? false,
-   vdpauSupport ? true,
--  vulkanSupport ? stdenv.hostPlatform.isLinux,
-+  vulkanSupport ? true,
-   waylandSupport ? stdenv.hostPlatform.isLinux,
-   x11Support ? stdenv.hostPlatform.isLinux,
-   xineramaSupport ? stdenv.hostPlatform.isLinux,
+@@ -141,11 +141,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ''
+   ];
+ 
+-  # Ensure we reference 'lib' (not 'out') of Swift.
+-  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    export SWIFT_LIB_DYNAMIC="${lib.getLib swift.swift}/lib/swift/macosx"
+-  '';
+-
+   mesonFlags = [
+     (lib.mesonOption "default_library" "shared")
+     (lib.mesonBool "libmpv" true)

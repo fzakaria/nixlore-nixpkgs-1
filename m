@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "peigongdsd" <peigongdsd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPython*: Deprecate and remove (buildPython* { ... }).override
-Date: Mon, 21 Oct 2024 17:58:20 +0000
-Message-ID: <333670.c2427372325@nixpkgs.nixlore.dev>
-In-Reply-To: <333670@nixpkgs.nixlore.dev>
-References: <333670@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_46_=E2=86=92_47?=
+Date: Wed, 23 Oct 2024 04:09:36 +0000
+Message-ID: <333911.c2430839115@nixpkgs.nixlore.dev>
+In-Reply-To: <333911@nixpkgs.nixlore.dev>
+References: <333911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333670#issuecomment-2427372325
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911#issuecomment-2430839115
+X-GitHub-Login: peigongdsd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi #350127 is now ready for review. Please take a look.
+Hello I'm wondering which branch should I track if I'm gonna adopt gnome 47 at this time if the gnome branch is deleted? Is binary cache available for the stating branch?

@@ -1,32 +1,17 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vimPlugins.nvim-navbuddy: enable nvimRequireCheck
-Date: Wed, 23 Oct 2024 02:06:16 +0000
-Message-ID: <350606.patch.dcd92be686f4@nixpkgs.nixlore.dev>
-In-Reply-To: <350606@nixpkgs.nixlore.dev>
-References: <350606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] cups-brother-hl3170cdw: init at 1.1.4-0
+Date: Wed, 23 Oct 2024 02:09:28 +0000
+Message-ID: <350592.r2386750762@nixpkgs.nixlore.dev>
+In-Reply-To: <350592@nixpkgs.nixlore.dev>
+References: <350592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350606/commits/dcd92be686f4f21dec06f9bae4dc2db2495eb946
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350592#pullrequestreview-2386750762
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index d4902cfd4394..36b595b4d022 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1586,8 +1586,7 @@ in
-       nvim-lspconfig
-       nvim-navic
-     ];
--    # TODO: enable after https://github.com/NixOS/nixpkgs/pull/342240 merged
--    # nvimRequireCheck = "nvim-navbuddy";
-+    nvimRequireCheck = "nvim-navbuddy";
-   };
- 
-   vim-mediawiki-editor = super.vim-mediawiki-editor.overrideAttrs {
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

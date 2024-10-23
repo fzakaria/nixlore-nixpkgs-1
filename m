@@ -1,140 +1,94 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/21] mpv: remove legacy Darwin SDK pattern detritus
-Date: Wed, 23 Oct 2024 09:19:06 +0000
-Message-ID: <350674.patch.f2280510e3e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/21] mpv: remove `swiftSupport` flag
+Date: Wed, 23 Oct 2024 09:19:07 +0000
+Message-ID: <350674.patch.c7a1d6097d24@nixpkgs.nixlore.dev>
 In-Reply-To: <350674@nixpkgs.nixlore.dev>
 References: <350674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350674/commits/f2280510e3e431e9c0907fe233a3534def4a7162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350674/commits/c7a1d6097d2414dc1a029ae8672af199fb78ee13
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, this is satisfying.
-
-Swift already propagates its corresponding SDK, so we don’t need
-the patch.
+mpv currently doesn’t even build successfully on macOS without Swift,
+and there’s no use of Swift outside of the platform.
 ---
- pkgs/applications/video/mpv/default.nix | 49 +------------------------
- pkgs/top-level/all-packages.nix         |  2 +-
- 2 files changed, 3 insertions(+), 48 deletions(-)
+ pkgs/applications/video/mpv/default.nix | 38 +++++++++----------------
+ 1 file changed, 14 insertions(+), 24 deletions(-)
 
 diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 327009b88e23..cf14df58e656 100644
+index cf14df58e656..3dec86129609 100644
 --- a/pkgs/applications/video/mpv/default.nix
 +++ b/pkgs/applications/video/mpv/default.nix
-@@ -7,7 +7,6 @@
-   buildPackages,
-   callPackage,
-   config,
--  darwin,
-   docutils,
-   fetchFromGitHub,
-   ffmpeg,
-@@ -33,7 +32,6 @@
-   libcdio-paranoia,
-   libdrm,
-   libdvdnav,
--  libiconv,
-   libjack2,
-   libplacebo,
-   libpng,
-@@ -68,7 +66,6 @@
-   wayland,
-   wayland-protocols,
-   wayland-scanner,
--  xcbuild,
-   zimg,
+@@ -90,7 +90,6 @@
+   sdl2Support ? !stdenv.hostPlatform.isDarwin,
+   sixelSupport ? false,
+   speexSupport ? true,
+-  swiftSupport ? stdenv.hostPlatform.isDarwin,
+   theoraSupport ? true,
+   vaapiSupport ? x11Support || waylandSupport,
+   vapoursynthSupport ? false,
+@@ -143,29 +142,21 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   # Boolean
-@@ -107,33 +104,9 @@
- }:
+   # Ensure we reference 'lib' (not 'out') of Swift.
+-  preConfigure = lib.optionalString swiftSupport ''
++  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     export SWIFT_LIB_DYNAMIC="${lib.getLib swift.swift}/lib/swift/macosx"
+   '';
  
- let
--  inherit (darwin.apple_sdk_11_0.frameworks)
--    AVFoundation
--    Accelerate
--    Cocoa
--    CoreAudio
--    CoreFoundation
--    CoreMedia
--    MediaPlayer
--    VideoToolbox
--    ;
-   luaEnv = lua.withPackages (ps: with ps; [ luasocket ]);
--
--  overrideSDK =
--    platform: version:
--    platform // lib.optionalAttrs (platform ? darwinMinVersion) { darwinMinVersion = version; };
--
--  stdenv' =
--    if swiftSupport && stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64 then
--      stdenv.override (old: {
--        buildPlatform = overrideSDK old.buildPlatform "11.0";
--        hostPlatform = overrideSDK old.hostPlatform "11.0";
--        targetPlatform = overrideSDK old.targetPlatform "11.0";
--      })
--    else
--      stdenv;
- in
--stdenv'.mkDerivation (finalAttrs: {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "mpv";
-   version = "0.39.0";
+-  mesonFlags =
+-    [
+-      (lib.mesonOption "default_library" "shared")
+-      (lib.mesonBool "libmpv" true)
+-      (lib.mesonEnable "libarchive" archiveSupport)
+-      (lib.mesonEnable "manpage-build" true)
+-      (lib.mesonEnable "cdda" cddaSupport)
+-      (lib.mesonEnable "dvbin" dvbinSupport)
+-      (lib.mesonEnable "dvdnav" dvdnavSupport)
+-      (lib.mesonEnable "openal" openalSupport)
+-      (lib.mesonEnable "sdl2" sdl2Support)
+-      # Disable whilst Swift isn't supported
+-      (lib.mesonEnable "swift-build" swiftSupport)
+-      (lib.mesonEnable "macos-cocoa-cb" swiftSupport)
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      # Toggle explicitly because it fails on darwin
+-      (lib.mesonEnable "videotoolbox-pl" vulkanSupport)
+-    ];
++  mesonFlags = [
++    (lib.mesonOption "default_library" "shared")
++    (lib.mesonBool "libmpv" true)
++    (lib.mesonEnable "libarchive" archiveSupport)
++    (lib.mesonEnable "manpage-build" true)
++    (lib.mesonEnable "cdda" cddaSupport)
++    (lib.mesonEnable "dvbin" dvbinSupport)
++    (lib.mesonEnable "dvdnav" dvdnavSupport)
++    (lib.mesonEnable "openal" openalSupport)
++    (lib.mesonEnable "sdl2" sdl2Support)
++  ];
  
-@@ -151,11 +124,6 @@ stdenv'.mkDerivation (finalAttrs: {
-     hash = "sha256-BOGh+QBTO7hrHohh+RqjSF8eHQH8jVBPjG/k4eyFaaM=";
-   };
+   mesonAutoFeatures = "auto";
  
--  patches = [
--    # Fix build with Darwin SDK 11
--    ./0001-fix-darwin-build.patch
--  ];
--
-   postPatch = lib.concatStringsSep "\n" [
-     # Don't reference compile time dependencies or create a build outputs cycle
-     # between out and dev
-@@ -211,7 +179,6 @@ stdenv'.mkDerivation (finalAttrs: {
+@@ -179,8 +170,8 @@ stdenv.mkDerivation (finalAttrs: {
      ]
      ++ lib.optionals stdenv.hostPlatform.isDarwin [
        buildPackages.darwin.sigtool
--      xcbuild.xcrun
++      swift
      ]
-     ++ lib.optionals swiftSupport [ swift ]
+-    ++ lib.optionals swiftSupport [ swift ]
      ++ lib.optionals waylandSupport [ wayland-scanner ];
-@@ -284,19 +251,7 @@ stdenv'.mkDerivation (finalAttrs: {
+ 
+   buildInputs =
+@@ -250,8 +241,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optionals xineramaSupport [ libXinerama ]
      ++ lib.optionals xvSupport [ libXv ]
      ++ lib.optionals zimgSupport [ zimg ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [ nv-codec-headers-11 ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      Accelerate
--      CoreFoundation
--      Cocoa
--      CoreAudio
--      MediaPlayer
--      VideoToolbox
--    ]
--    ++ lib.optionals (stdenv.hostPlatform.isDarwin && swiftSupport) [
--      AVFoundation
--      CoreMedia
--    ];
-+    ;
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [ nv-codec-headers-11 ]
+-    ;
++    ++ lib.optionals stdenv.hostPlatform.isLinux [ nv-codec-headers-11 ];
  
    postBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
      pushd .. # Must be run from the source dir because it uses relative paths
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 40ee0d60265f..63ff10afe552 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31181,7 +31181,7 @@ with pkgs;
-     libdvdnav = libdvdnav_4_2_1;
-   } // (config.mplayer or {}));
- 
--  mpv-unwrapped = darwin.apple_sdk_11_0.callPackage ../applications/video/mpv {
-+  mpv-unwrapped = callPackage ../applications/video/mpv {
-     stdenv = if stdenv.hostPlatform.isDarwin then swiftPackages.stdenv else stdenv;
-   };
- 

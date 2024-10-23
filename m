@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-git: fix error in home folder cleanup
-Date: Wed, 23 Oct 2024 20:03:47 +0000
-Message-ID: <350683.merged.1729713827@nixpkgs.nixlore.dev>
-In-Reply-To: <350683@nixpkgs.nixlore.dev>
-References: <350683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: move to buildPythonPackage
+Date: Wed, 23 Oct 2024 20:23:17 +0000
+Message-ID: <350654.c2433366549@nixpkgs.nixlore.dev>
+In-Reply-To: <350654@nixpkgs.nixlore.dev>
+References: <350654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350683
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350654#issuecomment-2433366549
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c73098dfbba40e7dab5821321dd8846b395e81ca.
+> Also, are cargo tests run when using `buildPythonPackage` with maturin ?
+
+No, But I'm having issue trying to reenable those at the moment.

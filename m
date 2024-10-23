@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.openai: 1.51.0 -> 1.52.1
-Date: Wed, 23 Oct 2024 12:53:46 +0000
-Message-ID: <350276.merged.1729688026@nixpkgs.nixlore.dev>
-In-Reply-To: <350276@nixpkgs.nixlore.dev>
-References: <350276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.wingpanel-indicator-power: 8.0.0 -> 8.0.1
+Date: Wed, 23 Oct 2024 12:53:58 +0000
+Message-ID: <350481.merged.1729688038@nixpkgs.nixlore.dev>
+In-Reply-To: <350481@nixpkgs.nixlore.dev>
+References: <350481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350276
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350481
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e79a554a4f60f87d675e989492c1e8936ac131b1.
+Merged into master as d0ba5e04851ac6371dc048592a1553f10ea2ce70.

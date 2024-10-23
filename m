@@ -1,51 +1,43 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildNpmPackage: pass down patchFlags to fetchNpmDeps
-Date: Wed, 23 Oct 2024 19:32:31 +0000
-Message-ID: <350761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildNpmPackage: pass down patchFlags to fetchNpmDeps
+Date: Wed, 23 Oct 2024 19:32:32 +0000
+Message-ID: <350761.patch.f52c685f9727@nixpkgs.nixlore.dev>
+In-Reply-To: <350761@nixpkgs.nixlore.dev>
+References: <350761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350761/commits/f52c685f972760eb1db2b61b0c098cb69baa0958
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fetchNpmDeps` works from the exact same source tree, thus `patchFlags` must be respected so that any patches get applied correctly.
+`fetchNpmDeps` works from the exact same source tree, thus `patchFlags`
+must be respected so that any patches get applied correctly.
 
-Otherwise, the whole thing breaks.
-
-Tested that with such a package that requires it, with this - everything works as expected when setting `patchFlags`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
+ pkgs/build-support/node/build-npm-package/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350761
-base-commit: 95ee0b6830b0bed1517dd188b10e30044bae1ca9
+diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
+index 52b4f5a30e2a..372124829b09 100644
+--- a/pkgs/build-support/node/build-npm-package/default.nix
++++ b/pkgs/build-support/node/build-npm-package/default.nix
+@@ -13,6 +13,7 @@
+ , prePatch ? ""
+ , patches ? [ ]
+ , postPatch ? ""
++, patchFlags ? []
+ , nativeBuildInputs ? [ ]
+ , buildInputs ? [ ]
+   # The output hash of the dependencies for this project.
+@@ -45,7 +46,7 @@
+ , npmWorkspace ? null
+ , nodejs ? topLevelArgs.nodejs
+ , npmDeps ?  fetchNpmDeps {
+-  inherit forceGitDeps forceEmptyCache src srcs sourceRoot prePatch patches postPatch;
++  inherit forceGitDeps forceEmptyCache src srcs sourceRoot prePatch patches postPatch patchFlags;
+   name = "${name}-npm-deps";
+   hash = npmDepsHash;
+ }

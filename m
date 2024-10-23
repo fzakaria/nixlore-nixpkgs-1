@@ -1,15 +1,21 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
-Date: Wed, 23 Oct 2024 18:33:43 +0000
-Message-ID: <350751.r2389728111@nixpkgs.nixlore.dev>
-In-Reply-To: <350751@nixpkgs.nixlore.dev>
-References: <350751@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2024 18:35:11 +0000
+Message-ID: <350751.rc1813337317@nixpkgs.nixlore.dev>
+In-Reply-To: <350751.rc1813333502@nixpkgs.nixlore.dev>
+References: <350751@nixpkgs.nixlore.dev> <350751.rc1813333502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#pullrequestreview-2389728111
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#discussion_r1813337317
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
+> @@ -16,7 +16,9 @@
+>        hash ? "",
+>        pname,
+>        pnpmWorkspace ? "",
+
+Note that the deadline for breaking changes is the 25th, so there’s about 25½ hours left to merge this PR if that option is chosen.

@@ -1,17 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix: set a group for the fusion inventory agent
-Date: Wed, 23 Oct 2024 06:53:03 +0000
-Message-ID: <317677.r2387472821@nixpkgs.nixlore.dev>
-In-Reply-To: <317677@nixpkgs.nixlore.dev>
-References: <317677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.njs: 0.8.1 -> 0.8.4
+Date: Wed, 23 Oct 2024 12:20:02 +0000
+Message-ID: <317683.r2388449058@nixpkgs.nixlore.dev>
+In-Reply-To: <317683@nixpkgs.nixlore.dev>
+References: <317683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317677#pullrequestreview-2387472821
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317683#pullrequestreview-2388449058
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please target the `release-24.05` branch, and make sure your commit message follows CONTRIBUTING.md
+LGTM.
+
+Reviewed-by: pinpox <pinpox@users.noreply.github.com>

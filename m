@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-uml: fix --version output
-Date: Wed, 23 Oct 2024 13:30:55 +0000
-Message-ID: <350575.c2432188498@nixpkgs.nixlore.dev>
-In-Reply-To: <350575@nixpkgs.nixlore.dev>
-References: <350575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tar2ext4: 0.12.7 -> 0.12.8
+Date: Wed, 23 Oct 2024 13:32:57 +0000
+Message-ID: <350583.r2388726566@nixpkgs.nixlore.dev>
+In-Reply-To: <350583@nixpkgs.nixlore.dev>
+References: <350583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350575#issuecomment-2432188498
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350583#pullrequestreview-2388726566
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2056
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,21 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angular-language-server: init at 18.2.0
-Date: Wed, 23 Oct 2024 13:26:19 +0000
-Message-ID: <350257.c2432171156@nixpkgs.nixlore.dev>
-In-Reply-To: <350257@nixpkgs.nixlore.dev>
-References: <350257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wired: init at 0.10.6
+Date: Wed, 23 Oct 2024 13:26:58 +0000
+Message-ID: <350270.r2388695608@nixpkgs.nixlore.dev>
+In-Reply-To: <350270@nixpkgs.nixlore.dev>
+References: <350270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350257#issuecomment-2432171156
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350270#pullrequestreview-2388695608
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have put this because there are already some packages with the -bin suffix in nixpkgs, e.g. vlc-bin, vault-bin and all the prebuilt jdks-bins.
+Approved.
 
-If there is no source variant for those, the suffix there should also go.
-
-> Do we have another naming convention to differentiate binary builds from source builds for the same package?
-
-yes, set meta.sourceProvenance. We don't name pacakages differently because we usually do not want both variants even. Why have a binary package if there is a source one? There are only very little exceptions.
+Reviewed-by: zi3m5f <zi3m5f@users.noreply.github.com>

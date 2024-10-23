@@ -1,26 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] n8n: 1.61.0 -> 1.64.0, drop maintainer freezeboy
-Date: Wed, 23 Oct 2024 07:41:39 +0000
-Message-ID: <350101.c2431168412@nixpkgs.nixlore.dev>
-In-Reply-To: <350101@nixpkgs.nixlore.dev>
-References: <350101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.fabric: add pynacl as dependency
+Date: Wed, 23 Oct 2024 07:45:01 +0000
+Message-ID: <350059.c2431177102@nixpkgs.nixlore.dev>
+In-Reply-To: <350059@nixpkgs.nixlore.dev>
+References: <350059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350101#issuecomment-2431168412
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350059#issuecomment-2431177102
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 350101`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- n8n
+Build failure is in paramiko, see https://github.com/NixOS/nixpkgs/issues/348995. Fix is already in staging-next.

@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipeline: init at 2.0.2
-Date: Wed, 23 Oct 2024 02:42:34 +0000
-Message-ID: <350476.r2386791263@nixpkgs.nixlore.dev>
-In-Reply-To: <350476@nixpkgs.nixlore.dev>
-References: <350476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rcodesign: 0.22.0 -> 0.27.0
+Date: Wed, 23 Oct 2024 03:06:05 +0000
+Message-ID: <350374.merged.1729652765@nixpkgs.nixlore.dev>
+In-Reply-To: <350374@nixpkgs.nixlore.dev>
+References: <350374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350476#pullrequestreview-2386791263
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350374
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the package is officially from GNOME? If not, it should not be prefixed with `gnome-`.
+Merged into staging-next as bd63c00c7b77e2c2d27ad5e8a91d8de44f4be8b6.

@@ -1,19 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] open{jdk{8,11,17,21,23},jfx{17,21,23}}: deduplicate
-Date: Thu, 24 Oct 2024 10:40:52 +0000
-Message-ID: <350736.rc1814734031@nixpkgs.nixlore.dev>
-In-Reply-To: <350736.patch.cdddf15c8166@nixpkgs.nixlore.dev>
-References: <350736@nixpkgs.nixlore.dev> <350736.patch.cdddf15c8166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/victoriametrics: harden systemd unit, add more options.
+Date: Thu, 24 Oct 2024 10:41:48 +0000
+Message-ID: <350737.rc1814735239@nixpkgs.nixlore.dev>
+In-Reply-To: <350737.rc1813754242@nixpkgs.nixlore.dev>
+References: <350737@nixpkgs.nixlore.dev> <350737.rc1813754242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736#discussion_r1814734031
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350737#discussion_r1814735239
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixpkgs-openjdk-updater/package.nix b/pkgs/by-name/ni/nixpkgs-openjdk-updater/package.nix
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -355,6 +355,7 @@ in
+>        rstudio-server = 324;
+>        localtimed = 325;
+>        automatic-timezoned = 326;
+> +      victoriametrics = 328;
 
-Small nit, but maybe we should call this `_nixpkgs-openjdk-updater` since this is not supposed to be exported in all-packages and I don't want to go through the aliases shenanigans if we ever want to remove this script.
-
-But not strong opinions here, if you think this is fine @emilazy it is to me.
+OK, I’ve reverted the changes to ids.nix and switched back to using DynamicUser.

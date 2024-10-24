@@ -1,37 +1,27 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloak: 26.0.1 -> 26.0.2
-Date: Thu, 24 Oct 2024 18:02:17 +0000
-Message-ID: <350982.patch.d9fe61d0981d@nixpkgs.nixlore.dev>
-In-Reply-To: <350982@nixpkgs.nixlore.dev>
-References: <350982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sword: fix crossbuild
+Date: Thu, 24 Oct 2024 18:03:10 +0000
+Message-ID: <350817.rc1815504285@nixpkgs.nixlore.dev>
+In-Reply-To: <350817.rc1814556364@nixpkgs.nixlore.dev>
+References: <350817@nixpkgs.nixlore.dev> <350817.rc1814556364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350982/commits/d9fe61d0981d55d1a642461f51888c80eba5cfdc
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350817#discussion_r1815504285
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/keycloak/keycloak/compare/26.0.1...26.0.2
----
- pkgs/servers/keycloak/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
+> @@ -33,18 +57,34 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  # script doesn't allow the final linkage to happen with autotools
+> +  cmakeFlags = lib.optionals isWindows [
+> +    "-DLIBSWORD_LIBRARY_TYPE=Shared"
+> +    "-DCROSS_COMPILE_MINGW32=TRUE"
+> +    "-DICU_CONFIG_OPTS=\"--no-verify\""
+>    ];
+>  
+> +  CXXFLAGS =
 
-diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
-index 2bf5cc37a441..e89feea01c14 100644
---- a/pkgs/servers/keycloak/default.nix
-+++ b/pkgs/servers/keycloak/default.nix
-@@ -18,11 +18,11 @@ let
-   '';
- in stdenv.mkDerivation rec {
-   pname = "keycloak";
--  version = "26.0.1";
-+  version = "26.0.2";
- 
-   src = fetchzip {
-     url = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
--    hash = "sha256-8dA38Xjvr5+LqyD222mOg8RIhw3gFbilPgVxlrdiCq4=";
-+    hash = "sha256-bhzzhFYMimGts5EElvlRpii4UGPzug6R0/F1lfbXKok=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper jre ];
+That's exactly what I was going with.

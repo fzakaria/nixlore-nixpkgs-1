@@ -1,15 +1,30 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] puffin: init at 2.1.1
-Date: Wed, 23 Oct 2024 20:17:40 +0000
-Message-ID: <333574.r2390332938@nixpkgs.nixlore.dev>
-In-Reply-To: <333574@nixpkgs.nixlore.dev>
-References: <333574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dmenu-rs: refactor to add variant with enabled plugins
+Date: Thu, 24 Oct 2024 06:15:21 +0000
+Message-ID: <333837.rc1814327180@nixpkgs.nixlore.dev>
+In-Reply-To: <333837.r2391396945@nixpkgs.nixlore.dev>
+References: <333837@nixpkgs.nixlore.dev> <333837.r2391396945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333574#pullrequestreview-2390332938
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333837#discussion_r1814327180
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM overall. Maybe update to the latest version.
+> diff --git a/pkgs/by-name/dm/dmenu-rs-full/package.nix b/pkgs/by-name/dm/dmenu-rs-full/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +
+> +# This version of the dmenu-rs package is built with all the plugins that have
+> +# been checked into the upstream repository. If you'd like to further
+> +# customize dmenu-rs, either disabling specific plugins or enabling additional
+> +# plugins from outside of the dmenu-rs repository, you'll have to build it
+> +# from the source.
+> +# See: https://github.com/Shizcow/dmenu-rs#plugins
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation rec {
+```
+Any reason to not use `rustPlatform.buildRustPackage` ?

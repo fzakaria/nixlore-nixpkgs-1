@@ -1,13 +1,13 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gtk4: fix x64 darwin
-Date: Thu, 24 Oct 2024 23:54:18 +0000
-Message-ID: <351004.rc1815822169@nixpkgs.nixlore.dev>
-In-Reply-To: <351004.patch.0d75f35bc4ae@nixpkgs.nixlore.dev>
-References: <351004@nixpkgs.nixlore.dev> <351004.patch.0d75f35bc4ae@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2024 23:58:05 +0000
+Message-ID: <351004.rc1815824157@nixpkgs.nixlore.dev>
+In-Reply-To: <351004.rc1815822169@nixpkgs.nixlore.dev>
+References: <351004@nixpkgs.nixlore.dev> <351004.rc1815822169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351004#discussion_r1815822169
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351004#discussion_r1815824157
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
 > +    (darwinMinVersionHook "15.0")
 
-wait a sec -- I wanted 10.15 here.
+Uh, whoops. Do you mind opening a PR to fix? Otherwise I’ll get to it tomorrow.
+
+(Finally an aggressive macOS version support policy!)

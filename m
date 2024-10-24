@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-10-22
-Date: Thu, 24 Oct 2024 05:50:03 +0000
-Message-ID: <350533.c2434358056@nixpkgs.nixlore.dev>
-In-Reply-To: <350533@nixpkgs.nixlore.dev>
-References: <350533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] luaPackages, vimPlugins: update on 2024-10-24
+Date: Thu, 24 Oct 2024 06:00:24 +0000
+Message-ID: <350532.c2434369726@nixpkgs.nixlore.dev>
+In-Reply-To: <350532@nixpkgs.nixlore.dev>
+References: <350532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350533#issuecomment-2434358056
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350532#issuecomment-2434369726
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #350856
+> @teto @GaetanLepage OCD made me want to fix sorting in the few files we keep working in here. But, do you think the vim-plugin-names will be annoying for contributors with open PRs?
+
+You sorted them ?

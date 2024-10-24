@@ -1,17 +1,40 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 17.2.9 -> 17.3.6
-Date: Thu, 24 Oct 2024 12:22:40 +0000
-Message-ID: <350915.c2435145698@nixpkgs.nixlore.dev>
-In-Reply-To: <350915@nixpkgs.nixlore.dev>
-References: <350915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ray: 2.37.0 -> 2.38.0
+Date: Thu, 24 Oct 2024 12:26:12 +0000
+Message-ID: <350801.c2435155747@nixpkgs.nixlore.dev>
+In-Reply-To: <350801@nixpkgs.nixlore.dev>
+References: <350801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350915#issuecomment-2435145698
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350801#issuecomment-2435155747
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gitaly really wants to have its git built with the `install-bundled-git` target instead, but that's not very palatable... I'm also unsure whether the dependency tracking will succeed with the bundled binaries embedded in the gitaly binary, but _probably_... 
+## `nixpkgs-review` result
 
-Definitely WIP
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 350801`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.vllm
+- python311Packages.vllm.dist
+- python312Packages.vllm
+- python312Packages.vllm.dist
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.kserve
+- python311Packages.kserve.dist
+- python311Packages.ray
+- python311Packages.ray.dist
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.ray
+- python312Packages.ray.dist

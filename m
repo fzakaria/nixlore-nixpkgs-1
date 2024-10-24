@@ -1,87 +1,27 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.openslide: init at 1.3.1
-Date: Thu, 24 Oct 2024 02:51:35 +0000
-Message-ID: <350823.patch.bec88bb00323@nixpkgs.nixlore.dev>
-In-Reply-To: <350823@nixpkgs.nixlore.dev>
-References: <350823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] open{jdk{8,11,17,21,23},jfx{17,21,23}}: deduplicate
+Date: Thu, 24 Oct 2024 03:06:17 +0000
+Message-ID: <350736.rc1814174213@nixpkgs.nixlore.dev>
+In-Reply-To: <350736.patch.49606d943aa6@nixpkgs.nixlore.dev>
+References: <350736@nixpkgs.nixlore.dev> <350736.patch.49606d943aa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350823/commits/bec88bb003235fd81eec490ed2126ddde6fdc6b8
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736#discussion_r1814174213
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/openslide/default.nix      | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/openslide/default.nix
+> diff --git a/pkgs/common-updater/combinators.nix b/pkgs/common-updater/combinators.nix
+> @@ -120,21 +120,28 @@ rec {
+> [...]
+> +        else if hasSilentSupport then
+> +          ({ supportedFeatures, ... }: supportedFeatures == [ "silent" ])
+>          else
+>            ({ supportedFeatures, ... }: supportedFeatures == [ ]);
+>      in
+>  
+> -    assert lib.assertMsg (lib.all validateFeatures scripts) "Combining update scripts with features enabled (other than a single script with “commit” and all other with “silent”) is currently unsupported.";
+> +    assert lib.assertMsg (lib.all validateFeatures scripts) "Combining update scripts with features enabled (other than “silent” scripts and an optional single script with “commit”) is currently unsupported.";
 
-diff --git a/pkgs/development/python-modules/openslide/default.nix b/pkgs/development/python-modules/openslide/default.nix
-new file mode 100644
-index 000000000000..9878366a7250
---- /dev/null
-+++ b/pkgs/development/python-modules/openslide/default.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  openslide,
-+  pillow,
-+  pytestCheckHook,
-+  pythonOlder,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "openslide";
-+  version = "1.3.1";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "openslide";
-+    repo = "openslide-python";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-GokWpRuon8lnxNzxsYGYrQBQDhGPxl8HDaO7fR+2Ldo=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace openslide/lowlevel.py \
-+      --replace-fail "return cdll.LoadLibrary(name)" "return cdll.LoadLibrary(f'${lib.getLib openslide}/lib/{name}')"
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ pillow ];
-+
-+  pythonImportsCheck = [ "openslide" ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  preCheck = ''rm -rf openslide/'';
-+
-+  meta = {
-+    description = "Python bindings to the OpenSlide library for reading whole-slide microscopy images";
-+    homepage = "https://github.com/openslide/openslide-python";
-+    changelog = "https://github.com/openslide/openslide-python/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.lgpl21Only;
-+    maintainers = with lib.maintainers; [ bcdarwin ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bf85502d987a..db3459457af0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9379,6 +9379,8 @@ self: super: with self; {
- 
-   opensimplex = callPackage ../development/python-modules/opensimplex { };
- 
-+  openslide = callPackage ../development/python-modules/openslide { inherit (pkgs) openslide; };
-+
-   openstackdocstheme = callPackage ../development/python-modules/openstackdocstheme { };
- 
-   openstacksdk = callPackage ../development/python-modules/openstacksdk { };
+Is there a reason why this (and the original source) uses fancy quotes instead of normal double quotes?

@@ -1,48 +1,58 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepin.dde-shell: fix error with qt 6.8
-Date: Thu, 24 Oct 2024 05:15:12 +0000
-Message-ID: <350852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepin.dde-shell: fix error with qt 6.8
+Date: Thu, 24 Oct 2024 05:15:13 +0000
+Message-ID: <350852.patch.8fbaa1df720b@nixpkgs.nixlore.dev>
+In-Reply-To: <350852@nixpkgs.nixlore.dev>
+References: <350852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350852/commits/8fbaa1df720bc507b5e7102f6f7cd19e1a9cf007
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A temporary solution to fix dde-dock not rendering properly
-Without this, the dock will just be a blank box.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../deepin/core/dde-shell/default.nix         |  1 +
+ .../fix-dock-can-not-show-with-qt6_8.diff     | 20 +++++++++++++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/core/dde-shell/fix-dock-can-not-show-with-qt6_8.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350852
-base-commit: 02ba5770a733b0b1d40afab6da8e3a576b7159c3
+diff --git a/pkgs/desktops/deepin/core/dde-shell/default.nix b/pkgs/desktops/deepin/core/dde-shell/default.nix
+index a27406db9892..a9980375022b 100644
+--- a/pkgs/desktops/deepin/core/dde-shell/default.nix
++++ b/pkgs/desktops/deepin/core/dde-shell/default.nix
+@@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     ./fix-path-for-nixos.diff
++    ./fix-dock-can-not-show-with-qt6_8.diff
+   ];
+ 
+   postPatch = ''
+diff --git a/pkgs/desktops/deepin/core/dde-shell/fix-dock-can-not-show-with-qt6_8.diff b/pkgs/desktops/deepin/core/dde-shell/fix-dock-can-not-show-with-qt6_8.diff
+new file mode 100644
+index 000000000000..c372dc1e5cf2
+--- /dev/null
++++ b/pkgs/desktops/deepin/core/dde-shell/fix-dock-can-not-show-with-qt6_8.diff
+@@ -0,0 +1,20 @@
++diff --git a/panels/dock/OverflowContainer.qml b/panels/dock/OverflowContainer.qml
++index 74ca966..312f2a0 100644
++--- a/panels/dock/OverflowContainer.qml
+++++ b/panels/dock/OverflowContainer.qml
++@@ -52,13 +52,13 @@ Item {
++         for (let child of listView.contentItem.visibleChildren) {
++             width = calculateImplicitWidth(width, child.implicitWidth)
++         }
++-        return width
+++        return Math.max(width, 1)
++     }
++     implicitHeight: {
++         let height = 0
++         for (let child of listView.contentItem.visibleChildren) {
++             height = calculateImplicitHeight(height, child.implicitHeight)
++         }
++-        return height
+++        return Math.max(height, 1)
++     }
++ }

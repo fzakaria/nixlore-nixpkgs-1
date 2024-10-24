@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "Nishimara" <Nishimara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tuxedo-keyboard: fix compilation for kernel 6.10 and 6.11
-Date: Wed, 23 Oct 2024 16:16:36 +0000
-Message-ID: <336633.c2432765088@nixpkgs.nixlore.dev>
-In-Reply-To: <336633@nixpkgs.nixlore.dev>
-References: <336633@nixpkgs.nixlore.dev>
+Subject: Re: Package request: legacy-launcher
+Date: Thu, 24 Oct 2024 10:26:29 +0000
+Message-ID: <336763.c2434893437@nixpkgs.nixlore.dev>
+In-Reply-To: <336763@nixpkgs.nixlore.dev>
+References: <336763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336633#issuecomment-2432765088
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336763#issuecomment-2434893437
+X-GitHub-Login: Nishimara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @SuperSandro2000
+Site is still there if you visit it from CIS country. Sadly, i don't think it'll help pushing legacy launcher to nixpkgs.

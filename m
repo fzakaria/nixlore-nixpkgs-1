@@ -1,31 +1,27 @@
-From: "Anthony ROUSSEL" <anthony@roussel.dev>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nagiosPlugins: add recurseIntoAttrs
-Date: Thu, 24 Oct 2024 19:41:43 +0000
-Message-ID: <351008.patch.19d546a34fea@nixpkgs.nixlore.dev>
-In-Reply-To: <351008@nixpkgs.nixlore.dev>
-References: <351008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
+Date: Thu, 24 Oct 2024 19:42:18 +0000
+Message-ID: <350751.rc1815610575@nixpkgs.nixlore.dev>
+In-Reply-To: <350751.rc1815340666@nixpkgs.nixlore.dev>
+References: <350751@nixpkgs.nixlore.dev> <350751.rc1815340666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351008/commits/19d546a34fea0245a313678cbc562a2c70c34d02
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#discussion_r1815610575
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
+> @@ -32,8 +32,14 @@
+> [...]
+>              outputHashAlgo = "sha256";
+>            };
+> -      installFlags = lib.optionalString (pnpmWorkspace != "") "--filter=${pnpmWorkspace}";
+> +
+> +      filterFlags = lib.map (package: "--filter=${package}") pnpmWorkspaces;
+>      in
+> +    # pnpmWorkspace was deprecated, so throw if it's used.
+> +    assert (lib.throwIf (args ? pnpmWorkspace)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e98ee48b794f..c7aa3b9414c2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24811,7 +24811,7 @@ with pkgs;
- 
-   nagios = callPackage ../servers/monitoring/nagios { };
- 
--  nagiosPlugins = callPackages ../servers/monitoring/nagios-plugins { };
-+  nagiosPlugins = recurseIntoAttrs (callPackages ../servers/monitoring/nagios-plugins { });
- 
-   monitoring-plugins = callPackage ../servers/monitoring/plugins { };
- 
+FWIW even with `assertMsg` you need a `true` on the end. I’m not sure what the difference between `throwIf` and `assertMsg` is beyond a negation.

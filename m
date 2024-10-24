@@ -1,26 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.codecov: drop
-Date: Thu, 24 Oct 2024 12:52:18 +0000
-Message-ID: <350862.rc1814924622@nixpkgs.nixlore.dev>
-In-Reply-To: <350862.rc1814763480@nixpkgs.nixlore.dev>
-References: <350862@nixpkgs.nixlore.dev> <350862.rc1814763480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc98.ghc-lib{,-parser}: 9.8.2.20240223 -> 9.8.3.20241022
+Date: Thu, 24 Oct 2024 12:54:00 +0000
+Message-ID: <350904.c2435218228@nixpkgs.nixlore.dev>
+In-Reply-To: <350904@nixpkgs.nixlore.dev>
+References: <350904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350862#discussion_r1814924622
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350904#issuecomment-2435218228
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -2434,8 +2434,6 @@ self: super: with self; {
->  
->    cocotb-bus = callPackage ../development/python-modules/cocotb-bus { };
->  
-> -  codecov = callPackage ../development/python-modules/codecov { };
+Good question. I don’t know. I have to say I am not super in a rush with this. I am very certain that we will get this in for the next release.
 
-Suggestion:
-
-```nix
-  codecov = throw "codecov has been removed, as it was deprecated and broken since February 2022"; # added 2024-10-24
-```
+@sternenseemann wdyt?

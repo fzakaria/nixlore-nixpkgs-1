@@ -1,15 +1,15 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt6ct not detecting installed qt styles
-Date: Thu, 24 Oct 2024 10:29:07 +0000
-Message-ID: <350514.c2434898610@nixpkgs.nixlore.dev>
-In-Reply-To: <350514@nixpkgs.nixlore.dev>
-References: <350514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cypari2: 2.1.5 -> 2.2.0
+Date: Thu, 24 Oct 2024 11:04:32 +0000
+Message-ID: <350517.merged.1729767872@nixpkgs.nixlore.dev>
+In-Reply-To: <350517@nixpkgs.nixlore.dev>
+References: <350517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350514#issuecomment-2434898610
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350517
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-waiting for https://github.com/NixOS/nixpkgs/pull/349457
+Merged into master as defc58c0b0845e102926f4b3a59dee41522175d2.

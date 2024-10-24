@@ -1,54 +1,52 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/switchable-system: add evaluation warning when using perl stc
-Date: Thu, 24 Oct 2024 13:29:28 +0000
-Message-ID: <350945.patch.9bbef50e246b@nixpkgs.nixlore.dev>
-In-Reply-To: <350945@nixpkgs.nixlore.dev>
-References: <350945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "linux_testing: disable NFS_LOCALIO on aarch64-linux"
+Date: Thu, 24 Oct 2024 13:29:31 +0000
+Message-ID: <350946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350945/commits/9bbef50e246b27ccb8eb1b38175a24f86d93b195
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350946
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2411.section.md     |  2 +-
- nixos/modules/system/activation/switchable-system.nix | 11 +++++++++++
- 2 files changed, 12 insertions(+), 1 deletion(-)
+This reverts commit bda6c82a8162ebbf3c25e028992a4b8a9c323065.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 84a5b01212ce..e555a8f921da 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -48,7 +48,7 @@
- 
- - The Rust rewrite of the `switch-to-configuration` program is now used for system activation by default.
-   If you experience any issues, please report them.
--  The original Perl script can still be used for now by setting `system.switch.enableNg` to `false`.
-+  The original Perl script is deprecated and is planned for removal in the 25.05 release. It will remain accessible until then by setting `system.switch.enableNg` to `false`.
- 
- - Support for mounting filesystems from block devices protected with [dm-verity](https://docs.kernel.org/admin-guide/device-mapper/verity.html)
-   was added through the `boot.initrd.systemd.dmVerity` option.
-diff --git a/nixos/modules/system/activation/switchable-system.nix b/nixos/modules/system/activation/switchable-system.nix
-index 53e22900d5b1..d1326a18e5fe 100644
---- a/nixos/modules/system/activation/switchable-system.nix
-+++ b/nixos/modules/system/activation/switchable-system.nix
-@@ -42,6 +42,17 @@ in
- 
-   config = lib.mkMerge [
-     (lib.mkIf (config.system.switch.enable && !config.system.switch.enableNg) {
-+      warnings = [
-+        ''
-+          The Perl implementation of switch-to-configuration will be deprecated
-+          and removed in the 25.05 release of NixOS. Please migrate to the
-+          newer implementation by removing `system.switch.enableNg = false`
-+          from your configuration. If you are unable to migrate due to any
-+          issues with the new implementation, please create an issue and tag
-+          the maintainers of `switch-to-configuration-ng`.
-+        ''
-+      ];
-+
-       system.activatableSystemBuilderCommands = ''
-         mkdir $out/bin
-         substitute ${./switch-to-configuration.pl} $out/bin/switch-to-configuration \
+> This was fixed via v6.12-rc3 commit 009b15b57485 ("nfs_common: fix
+> Kconfig for NFS_COMMON_LOCALIO_SUPPORT")
+
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=219370#c5
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350946
+base-commit: 15aad9d3a13dfe03be4aaa0676ecd79a16885cf2

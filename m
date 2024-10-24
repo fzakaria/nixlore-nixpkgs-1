@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cast-text: init at 0.1.3
-Date: Thu, 24 Oct 2024 21:54:31 +0000
-Message-ID: <346190.c2436401791@nixpkgs.nixlore.dev>
-In-Reply-To: <346190@nixpkgs.nixlore.dev>
-References: <346190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windterm: init at 2.6.1
+Date: Thu, 24 Oct 2024 21:54:32 +0000
+Message-ID: <346369.c2436401806@nixpkgs.nixlore.dev>
+In-Reply-To: <346369@nixpkgs.nixlore.dev>
+References: <346369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346190#issuecomment-2436401791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346369#issuecomment-2436401806
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

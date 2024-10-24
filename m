@@ -1,17 +1,21 @@
-From: "voronind-com" <voronind-com@users.noreply.github.com>
+From: "youwen5" <youwen5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-upgrade.service and nixos-rebuild-switch-configuration.service (system.autoUpgrade) hang and do not exit
-Date: Thu, 24 Oct 2024 21:40:51 +0000
-Message-ID: <347315.c2436384996@nixpkgs.nixlore.dev>
-In-Reply-To: <347315@nixpkgs.nixlore.dev>
-References: <347315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Thu, 24 Oct 2024 21:53:29 +0000
+Message-ID: <347222.c2436400612@nixpkgs.nixlore.dev>
+In-Reply-To: <347222@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347315#issuecomment-2436384996
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2436400612
+X-GitHub-Login: youwen5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Identical symptoms when using the AWS EC2 rebuild services. Hangs on the rebuild called at boot, but works just fine when called manually.
+> > @HeitorAugustoLN what platform are you on?
+> 
+> 
+> 
+> x86_64-linux
 
-I added a delay and it seems to work.
+Are you sure you're on x86_64? I only get this error on aarch64-linux

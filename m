@@ -1,15 +1,15 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotatogram-desktop: switch to qt5 build
-Date: Thu, 24 Oct 2024 17:28:08 +0000
-Message-ID: <350831.c2435912462@nixpkgs.nixlore.dev>
-In-Reply-To: <350831@nixpkgs.nixlore.dev>
-References: <350831@nixpkgs.nixlore.dev>
+Subject: Re: there is no game in the launcher
+Date: Thu, 24 Oct 2024 17:28:53 +0000
+Message-ID: <350892.c2435913828@nixpkgs.nixlore.dev>
+In-Reply-To: <350892@nixpkgs.nixlore.dev>
+References: <350892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350831#issuecomment-2435912462
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350892#issuecomment-2435913828
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be thankful if you try calls if you have already built this cause I have suspicion ffmpeg 7 is likely to break calls. If not, I can check that on my own a little bit later.
+What? I don't understand what's the actionable issue here. What exactly do you want Nixpkgs to do?

@@ -1,70 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python312Packages.fastapi: 0.115.0 -> 0.115.3
-Date: Thu, 24 Oct 2024 16:53:42 +0000
-Message-ID: <350975.patch.d38c5bebc6a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python312Packages.aiohttp: 3.10.8 -> 3.10.10
+Date: Thu, 24 Oct 2024 16:53:43 +0000
+Message-ID: <350975.patch.a92ce87eb3d5@nixpkgs.nixlore.dev>
 In-Reply-To: <350975@nixpkgs.nixlore.dev>
 References: <350975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350975/commits/d38c5bebc6a9db57ec77303ef7c3c952512507d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350975/commits/a92ce87eb3d50d91a947a8ab89baab37436e8743
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fastapi/fastapi/releases/tag/0.115.1
-https://github.com/fastapi/fastapi/releases/tag/0.115.2
-https://github.com/fastapi/fastapi/releases/tag/0.115.3
+https://github.com/aio-libs/aiohttp/blob/v3.10.10/CHANGES.rst
 ---
- pkgs/development/python-modules/fastapi/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/aiohttp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
-index 1f29059bba72..e9ed6eb2e2ea 100644
---- a/pkgs/development/python-modules/fastapi/default.nix
-+++ b/pkgs/development/python-modules/fastapi/default.nix
-@@ -40,7 +40,7 @@
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index e021832f15d1..2ccea52e36a7 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -39,7 +39,7 @@
  
  buildPythonPackage rec {
-   pname = "fastapi";
--  version = "0.115.0";
-+  version = "0.115.3";
+   pname = "aiohttp";
+-  version = "3.10.8";
++  version = "3.10.10";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-     owner = "tiangolo";
-     repo = "fastapi";
-     rev = "refs/tags/${version}";
--    hash = "sha256-TewFTbYdWIHcgRH+YNxNEUZVlaUn2aTZ0YFmDPrPZl4=";
-+    hash = "sha256-JIaPgZVbz887liVwd3YtubJm+L4tFCM9Jcn9/smjiKo=";
+   disabled = pythonOlder "3.8";
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
+     owner = "aio-libs";
+     repo = "aiohttp";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ksvGRzar1Gp+86WrRFwyHoEdthyzvaAbyubdIhON/sk=";
++    hash = "sha256-c2mnt2ZQ7d7WO7Z8eDaUo9y+v0V0JwXUa1WJI9bwGTM=";
    };
  
-   build-system = [ pdm-backend ];
-@@ -106,24 +106,20 @@ buildPythonPackage rec {
-   disabledTests = [
-     # Coverage test
-     "test_fastapi_cli"
--    # ResourceWarning: Unclosed <MemoryObjectSendStream>
--    "test_openapi_schema"
-   ];
- 
-   disabledTestPaths = [
-     # Don't test docs and examples
-     "docs_src"
--    # databases is incompatible with SQLAlchemy 2.0
--    "tests/test_tutorial/test_async_sql_databases"
-     "tests/test_tutorial/test_sql_databases"
-   ];
- 
-   pythonImportsCheck = [ "fastapi" ];
- 
-   meta = with lib; {
--    changelog = "https://github.com/tiangolo/fastapi/releases/tag/${version}";
-+    changelog = "https://github.com/fastapi/fastapi/releases/tag/${version}";
-     description = "Web framework for building APIs";
--    homepage = "https://github.com/tiangolo/fastapi";
-+    homepage = "https://github.com/fastapi/fastapi";
-     license = licenses.mit;
-     maintainers = with maintainers; [ wd15 ];
-   };
+   patches = [

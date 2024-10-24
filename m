@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quick-webapps: init at 0-unstable-2024-08-05
-Date: Thu, 24 Oct 2024 04:32:23 +0000
-Message-ID: <322226.c2434268066@nixpkgs.nixlore.dev>
-In-Reply-To: <322226@nixpkgs.nixlore.dev>
-References: <322226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iterm2: Indicate sourceProvenance
+Date: Thu, 24 Oct 2024 07:51:07 +0000
+Message-ID: <322156.r2391609437@nixpkgs.nixlore.dev>
+In-Reply-To: <322156@nixpkgs.nixlore.dev>
+References: <322156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322226#issuecomment-2434268066
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322156#pullrequestreview-2391609437
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ahoneybun Did you mean to do this?
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

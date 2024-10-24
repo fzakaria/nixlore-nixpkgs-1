@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "specter42" <specter42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-crev: 0.25.9 -> 0.25.11
-Date: Thu, 24 Oct 2024 13:58:46 +0000
-Message-ID: <350950.patch.1774c3828724@nixpkgs.nixlore.dev>
-In-Reply-To: <350950@nixpkgs.nixlore.dev>
-References: <350950@nixpkgs.nixlore.dev>
+Subject: Package request: UI-Lovelace-Minimalist
+Date: Thu, 24 Oct 2024 13:59:19 +0000
+Message-ID: <350951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350950/commits/1774c38287241cc385fae69bb7c05f14c37d2048
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350951
+X-GitHub-Login: specter42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-crev/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/tools/rust/cargo-crev/default.nix b/pkgs/development/tools/rust/cargo-crev/default.nix
-index 67c5ca0bc0a3..ab41565e01d9 100644
---- a/pkgs/development/tools/rust/cargo-crev/default.nix
-+++ b/pkgs/development/tools/rust/cargo-crev/default.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-crev";
--  version = "0.25.9";
-+  version = "0.25.11";
- 
-   src = fetchFromGitHub {
-     owner = "crev-dev";
-     repo = "cargo-crev";
-     rev = "v${version}";
--    sha256 = "sha256-ZevtYJ1ibSs3an3m1KJNTTquz1w6UfTiFgd1mNHFHWE=";
-+    sha256 = "sha256-suKnbCCJWKCDVGEmpddTphUfvuebBeiV+N/B6BIid88=";
-   };
- 
--  cargoHash = "sha256-QHhfHm2fDFR5BpSnw1wzr3dfCWDTzWNDDdRtj2qOoKE=";
-+  cargoHash = "sha256-U6pznzHE9yURptV+7rC63vIdD1HxRD+Vg9vemHk7G+Q=";
- 
-   preCheck = ''
-     export HOME=$(mktemp -d)
+UI-Lovelace-Minimalist is a "theme" for HomeAssistant 
+
+**Metadata**
+
+* homepage URL: https://github.com/UI-Lovelace-Minimalist/UI
+* source URL: https://github.com/UI-Lovelace-Minimalist/UI
+* license: apache2
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350951

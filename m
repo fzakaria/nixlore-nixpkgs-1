@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "sbancuz" <sbancuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/niri: init module
-Date: Thu, 24 Oct 2024 07:20:35 +0000
-Message-ID: <348193.merged.1729754435@nixpkgs.nixlore.dev>
-In-Reply-To: <348193@nixpkgs.nixlore.dev>
-References: <348193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wgpu-native: init at 22.1.0.5
+Date: Thu, 24 Oct 2024 10:02:06 +0000
+Message-ID: <348084.c2434838216@nixpkgs.nixlore.dev>
+In-Reply-To: <348084@nixpkgs.nixlore.dev>
+References: <348084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348193
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348084#issuecomment-2434838216
+X-GitHub-Login: sbancuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe8daa8baca967da4ea19662277199391203ed7c.
+@Aleksanaa are there any other problems? Thanks for the help btw!

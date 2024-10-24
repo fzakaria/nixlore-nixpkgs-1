@@ -1,29 +1,47 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "cortsf" <cortsf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distrobuilder: 3.0 -> 3.1
-Date: Thu, 24 Oct 2024 11:26:00 +0000
-Message-ID: <350825.c2435013480@nixpkgs.nixlore.dev>
-In-Reply-To: <350825@nixpkgs.nixlore.dev>
-References: <350825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inv-sig-helper: 0-unstable-2024-08-17 -> 0-unstable-2024-09-24
+Date: Thu, 24 Oct 2024 11:26:25 +0000
+Message-ID: <350924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350825#issuecomment-2435013480
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350924
+X-GitHub-Login: cortsf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: builder for '/nix/store/9ibj8l4ii6vhpcj9hrwgiv76isa4dmcr-distrobuilder-nixos-generator.drv' failed with exit code 1;
-       last 10 log lines:
-       > Running phase: patchPhase
-       > applying patch /nix/store/j6spyrs8c0988j8n0aiscpih04c6r5jn-nixos-generator.patch
-       > patching file distrobuilder/lxc.generator
-       > Hunk #1 succeeded at 21 (offset -4 lines).
-       > Hunk #2 FAILED at 35.
-       > Hunk #3 succeeded at 103 (offset 1 line).
-       > Hunk #4 FAILED at 113.
-       > Hunk #5 succeeded at 177 (offset 4 lines).
-       > Hunk #6 succeeded at 206 with fuzz 1 (offset 4 lines).
-       > 2 out of 6 hunks FAILED -- saving rejects to file distrobuilder/lxc.generator.rej
-       For full logs, run 'nix log /nix/store/9ibj8l4ii6vhpcj9hrwgiv76isa4dmcr-distrobuilder-nixos-generator.drv'.
-```
+Most videos fail with previous rev. Updating to latest ([5025e49](https://github.com/iv-org/inv_sig_helper/commit/5025e49e6106f93ec06d0e3fd542a51e1c44c25a))
+
+## Things done
+
+Simple rev and cargoHash update.
+
+- Built on platform(s)
+  - [ x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350924
+base-commit: c5702bd28cbde41a191a9c2a00501f18941efbd0

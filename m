@@ -1,98 +1,45 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openslide: 3.4.1 -> 4.0.0
-Date: Thu, 24 Oct 2024 03:18:57 +0000
-Message-ID: <350830.patch.246ad67e6654@nixpkgs.nixlore.dev>
-In-Reply-To: <350830@nixpkgs.nixlore.dev>
-References: <350830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kotatogram-desktop: switch to qt5 build
+Date: Thu, 24 Oct 2024 03:22:02 +0000
+Message-ID: <350831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350830/commits/246ad67e665487a17e654751aedb74165cb1a951
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350831
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/openslide/default.nix           | 32 ++++++++++++-------
- 1 file changed, 21 insertions(+), 11 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/libraries/openslide/default.nix b/pkgs/development/libraries/openslide/default.nix
-index 73345e6c51ae..799896f50f8f 100644
---- a/pkgs/development/libraries/openslide/default.nix
-+++ b/pkgs/development/libraries/openslide/default.nix
-@@ -2,11 +2,14 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  autoreconfHook,
-+  meson,
-+  ninja,
-   pkg-config,
-   cairo,
-+  doxygen,
-   glib,
-   gdk-pixbuf,
-+  libdicom,
-   libjpeg,
-   libpng,
-   libtiff,
-@@ -14,23 +17,32 @@
-   openjpeg,
-   sqlite,
-   zlib,
-+  zstd,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "openslide";
--  version = "3.4.1";
-+  version = "4.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "openslide";
-     repo = "openslide";
--    rev = "v${version}";
--    sha256 = "1g4hhjr4cbx754cwi9wl84k33bkg232w8ajic7aqhzm8x182hszp";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-9LvQ7FG/0E0WpFyIUyrL4Fvn60iYWejjbgdKHMVOFdI=";
-   };
- 
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    doxygen
-+  ];
-+
-   buildInputs = [
-     cairo
-     glib
-     gdk-pixbuf
-+    libdicom
-     libjpeg
-     libpng
-     libtiff
-@@ -38,18 +50,16 @@ stdenv.mkDerivation rec {
-     openjpeg
-     sqlite
-     zlib
--  ];
--
--  nativeBuildInputs = [
--    autoreconfHook
--    pkg-config
-+    zstd
-   ];
- 
-   meta = with lib; {
-     homepage = "https://openslide.org";
-     description = "C library that provides a simple interface to read whole-slide images";
-     license = licenses.lgpl21;
-+    changelog = "https://github.com/openslide/openslide/releases/tag/v${finalAttrs.version}";
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ lromor ];
-+    mainProgram = "slidetool";
-   };
--}
-+})
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350831
+base-commit: 07bbb086dc88266b0a9821a6430f9566d709fe7c

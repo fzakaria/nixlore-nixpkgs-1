@@ -1,54 +1,38 @@
 From: "Steffen Vogel" <post@steffenvogel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] rpiboot: format with nixfmt (RFC166)
-Date: Thu, 24 Oct 2024 18:16:12 +0000
-Message-ID: <350985.patch.e01877fecb19@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] rpiboot: 20221215-105525 -> 20240926-102326
+Date: Thu, 24 Oct 2024 18:16:13 +0000
+Message-ID: <350985.patch.51c1e3250946@nixpkgs.nixlore.dev>
 In-Reply-To: <350985@nixpkgs.nixlore.dev>
 References: <350985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350985/commits/e01877fecb19fc7e9800039fb2328704c93c4fcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350985/commits/51c1e325094691818b82403cc9355a3bd3667e81
 X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/rp/rpiboot/package.nix | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+ pkgs/by-name/rp/rpiboot/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/rp/rpiboot/package.nix b/pkgs/by-name/rp/rpiboot/package.nix
-index 53b8c0326b1b..641ed450c727 100644
+index 641ed450c727..338535c938ca 100644
 --- a/pkgs/by-name/rp/rpiboot/package.nix
 +++ b/pkgs/by-name/rp/rpiboot/package.nix
-@@ -1,4 +1,10 @@
--{ lib, stdenv, fetchFromGitHub, libusb1, pkg-config }:
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  libusb1,
-+  pkg-config,
-+}:
+@@ -8,13 +8,13 @@
  
  stdenv.mkDerivation rec {
    pname = "rpiboot";
-@@ -31,7 +37,17 @@ stdenv.mkDerivation rec {
-     description = "Utility to boot a Raspberry Pi CM/CM3/CM4/Zero over USB";
-     mainProgram = "rpiboot";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ cartr flokli ];
--    platforms = [ "aarch64-linux" "aarch64-darwin" "armv7l-linux" "armv6l-linux" "x86_64-linux" "x86_64-darwin" ];
-+    maintainers = with maintainers; [
-+      cartr
-+      flokli
-+    ];
-+    platforms = [
-+      "aarch64-linux"
-+      "aarch64-darwin"
-+      "armv7l-linux"
-+      "armv6l-linux"
-+      "x86_64-linux"
-+      "x86_64-darwin"
-+    ];
+-  version = "20221215-105525";
++  version = "20240926-102326";
+ 
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+     repo = "usbboot";
+     rev = version;
+-    hash = "sha256-Y77IrDblXmnpZleJ3zTyiGDYLZ7gNxASXpqUzwS1NCU=";
++    hash = "sha256-9m7PAw1WNQlfqOr5hDXrCsZlZLBmvoGUT58NN2cVolw=";
    };
- }
+ 
+   buildInputs = [ libusb1 ];

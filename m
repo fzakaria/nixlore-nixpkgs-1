@@ -1,15 +1,17 @@
-From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvisual: 0.4.1 -> 0.4.2
-Date: Thu, 24 Oct 2024 04:58:02 +0000
-Message-ID: <350848.closed.1729745882@nixpkgs.nixlore.dev>
-In-Reply-To: <350848@nixpkgs.nixlore.dev>
-References: <350848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliqr: init at 0.1.25
+Date: Thu, 24 Oct 2024 04:59:24 +0000
+Message-ID: <350841.r2391274568@nixpkgs.nixlore.dev>
+In-Reply-To: <350841@nixpkgs.nixlore.dev>
+References: <350841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350848
-X-GitHub-Login: simonhollingshead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350841#pullrequestreview-2391274568
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

@@ -1,44 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python312Packages.starlette: 0.39.2 -> 0.40.0
-Date: Thu, 24 Oct 2024 16:53:39 +0000
-Message-ID: <350975.patch.000c1bad0d8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python312Packages.anyio: 4.6.0 -> 4.6.2
+Date: Thu, 24 Oct 2024 16:53:40 +0000
+Message-ID: <350975.patch.427db1945c38@nixpkgs.nixlore.dev>
 In-Reply-To: <350975@nixpkgs.nixlore.dev>
 References: <350975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350975/commits/000c1bad0d8a0fba6b7c3753ed25a80cef707643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350975/commits/427db1945c38561784df1d88bae6694f0491d2a0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.starlette.io/release-notes/#0400-october-15-2024
-https://github.com/encode/starlette/security/advisories/GHSA-f96h-pmfr-66vw
-
-Fixes: CVE-2024-47874
+https://github.com/agronholm/anyio/blob/refs/tags/4.6.2/docs/versionhistory.rst
 ---
- pkgs/development/python-modules/starlette/default.nix | 4 ++--
+ pkgs/development/python-modules/anyio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
-index c68e0f515ce5..c1b0fa8be4bd 100644
---- a/pkgs/development/python-modules/starlette/default.nix
-+++ b/pkgs/development/python-modules/starlette/default.nix
-@@ -28,7 +28,7 @@
+diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
+index 298bd4d7e33c..c5e13ea20f1c 100644
+--- a/pkgs/development/python-modules/anyio/default.nix
++++ b/pkgs/development/python-modules/anyio/default.nix
+@@ -32,7 +32,7 @@
  
  buildPythonPackage rec {
-   pname = "starlette";
--  version = "0.39.2";
-+  version = "0.40.0";
+   pname = "anyio";
+-  version = "4.6.0";
++  version = "4.6.2";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-     owner = "encode";
-     repo = "starlette";
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+     owner = "agronholm";
+     repo = "anyio";
      rev = "refs/tags/${version}";
--    hash = "sha256-sAvtqeyfyMf+xt78bqlaNYW9xYYCFkiW45OVlI9itgg=";
-+    hash = "sha256-CBkDDsIw9LAIeAzN5E9gdEvznFugoa/RilPmnwcJBy4=";
+-    hash = "sha256-aC/+46SWrpt+4MtvrqZq4gljWb3Kgps2r2/CeN0JfHE=";
++    hash = "sha256-8QLOAjQpiNtbd+YSHfqcBVdtMSGJFRevOcacZErKuso=";
    };
  
-   build-system = [ hatchling ];
+   build-system = [ setuptools-scm ];

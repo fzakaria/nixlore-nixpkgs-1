@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grimblast: patch shebang in `.grimblast-wrapped`
-Date: Thu, 24 Oct 2024 02:49:00 +0000
-Message-ID: <350782.merged.1729738140@nixpkgs.nixlore.dev>
-In-Reply-To: <350782@nixpkgs.nixlore.dev>
-References: <350782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edopro: Fixups
+Date: Thu, 24 Oct 2024 02:49:12 +0000
+Message-ID: <350820.c2434130041@nixpkgs.nixlore.dev>
+In-Reply-To: <350820@nixpkgs.nixlore.dev>
+References: <350820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350782
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350820#issuecomment-2434130041
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9198f1d6d92f2ee211bb651d8784cf9a2b1c4cae.
+I'm confused how this wasn't found by you on the original pr because this pr is basically reverting all the changes your requested from me in the first place.

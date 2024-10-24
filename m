@@ -1,17 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to work with appimages
-Date: Thu, 24 Oct 2024 08:15:33 +0000
-Message-ID: <350842.c2434599620@nixpkgs.nixlore.dev>
-In-Reply-To: <350842@nixpkgs.nixlore.dev>
-References: <350842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.visualjj.visualjj: 0.11.8 -> 0.12.0
+Date: Thu, 24 Oct 2024 08:16:24 +0000
+Message-ID: <350776.merged.1729757784@nixpkgs.nixlore.dev>
+In-Reply-To: <350776@nixpkgs.nixlore.dev>
+References: <350776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350842#issuecomment-2434599620
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350776
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, Sorry but why you dont use steam integrated ?
-
-Best Regards
+Merged into master as e19ea2eb33fea1a38b4c19ad568b5ef3c8c8962a.

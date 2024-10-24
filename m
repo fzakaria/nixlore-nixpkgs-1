@@ -1,33 +1,47 @@
 From: "universish" <universish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: I cannot run auth.appimage in NixOS. error while loading shared libraries: libepoxy.so.0
-Date: Thu, 24 Oct 2024 01:58:51 +0000
-Message-ID: <350383.c2434069460@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2024 02:10:35 +0000
+Message-ID: <350383.c2434084305@nixpkgs.nixlore.dev>
 In-Reply-To: <350383@nixpkgs.nixlore.dev>
 References: <350383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350383#issuecomment-2434069460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350383#issuecomment-2434084305
 X-GitHub-Login: universish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to do a lot of editing. it was giving me an error when I didn't write the code correctly. i did the correct spelling of the code. this is the correct spelling of the latest version.
-
-First I reinstalled appimage-run:
-`nix-env -iA nixos.appimage-run`
-Then;
-I added the following lines to the configuration.nix file and saved it:
-
+This lines is incorrect:
+```
+    package = pkgs.appimage-run.override {
+      extraPkgs = pkgs: [ pkgs.libepoxy ];
+    };
+```
+After I wrote this and saved it, when I rebuilt with the code, it rebuilt incorrectly:
+```
+[macellan@nixos:~/İndirilenler]$ sudo nixos-rebuild switch
+building Nix...
+building the system configuration...
+updating GRUB 2 menu...
+Warning: os-prober will be executed to detect other bootable partitions.
+Its output will be used to detect bootable binaries on them and create new boot entries.
+lsblk: /dev/mapper/no*[0-9]: bir blok aygıtı değil
+lsblk: /dev/mapper/block*[0-9]: bir blok aygıtı değil
+lsblk: /dev/mapper/devices*[0-9]: bir blok aygıtı değil
+lsblk: /dev/mapper/found*[0-9]: bir blok aygıtı değil
+activating the configuration...
+setting up /etc...
+reloading user units for macellan...
+restarting sysinit-reactivation.target
+```
+When I deleted this line and rebuilt, it rebuilt correctly. Also this line is not on the wiki page.
 ```
   programs.appimage = {
     enable = true;
     binfmt = true;
-    package = pkgs.appimage-run.override {
-      extraPkgs = pkgs: [ pkgs.libepoxy ];
-    };
   };
 ```
 
-Then;
-`sudo nixos-rebuild switch`, rebuilt without error. Then I typed `appimage-run ente-auth-v4.0.2-x86_64.AppImage` and it gave the error “libepoxy.so.0: cannot open shared object file” again.
+I did the rebuild after deleting and saving this line, then I tried to run ente-auth appimage again, it didn't work. I got the same error.
+As you can see, I tried all combinations one by one, it doesn't work.

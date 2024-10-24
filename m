@@ -1,34 +1,19 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: `emulicious`
-Date: Thu, 24 Oct 2024 19:24:39 +0000
-Message-ID: <351003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua: 0.13.0-dev.1 -> 0.13.0
+Date: Thu, 24 Oct 2024 19:25:31 +0000
+Message-ID: <350786.r2393538418@nixpkgs.nixlore.dev>
+In-Reply-To: <350786@nixpkgs.nixlore.dev>
+References: <350786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351003
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350786#pullrequestreview-2393538418
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Game Boy, Game Boy Color, Master System, Game Gear and MSX Emulator
+LGTM
 
-(Inlcudes probably the best visual debugging tools in a gameboy emulator)
-
-**Metadata**
-
-* homepage URL: https://emulicious.net/
-* source URL: https://emulicious.net/
-* license: `unfree` (freeware/personal-use only)
-* platforms: `linux`, `unix`, `darwin` (all platforms supported by Java)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/351003
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>

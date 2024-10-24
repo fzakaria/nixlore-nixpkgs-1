@@ -1,21 +1,29 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [tracking issue] Refactor docbook
-Date: Thu, 24 Oct 2024 21:49:49 +0000
-Message-ID: <351040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3: proper syntax for Windows patches
+Date: Thu, 24 Oct 2024 21:50:12 +0000
+Message-ID: <351010.rc1815731289@nixpkgs.nixlore.dev>
+In-Reply-To: <351010.patch.708a493c1397@nixpkgs.nixlore.dev>
+References: <351010@nixpkgs.nixlore.dev> <351010.patch.708a493c1397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351040
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351010#discussion_r1815731289
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A tracking issue for migrating Docbook to by-name.
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -310,12 +310,25 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  in (
+> +    lib.filter
+> +      (
+> +        f:
+> +          (lib.hasSuffix ".patch" f) &&
+> +          (!(lib.any (s: lib.hasSuffix s f) skipped-patches))
+> +      )
+> +      (lib.filesystem.listFilesRecursive mingw-patch)
 
-- [ ] https://github.com/NixOS/nixpkgs/pull/351039
-- [ ] https://github.com/NixOS/nixpkgs/pull/350585
-- [ ] https://github.com/NixOS/nixpkgs/pull/351036
-- [ ] https://github.com/NixOS/nixpkgs/pull/351038
+Won't this be import-from-derivation (IFD), which is not allowed in Nixpkgs?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/351040
+(If I'm right, OfBorg will fail.)

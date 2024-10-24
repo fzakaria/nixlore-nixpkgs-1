@@ -1,36 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "DavSanchez" <DavSanchez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rectangle: 0.83 -> 0.84
-Date: Thu, 24 Oct 2024 22:47:50 +0000
-Message-ID: <351050.patch.f3a14b1af79e@nixpkgs.nixlore.dev>
-In-Reply-To: <351050@nixpkgs.nixlore.dev>
-References: <351050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infrastructure-agent: init at 1.57.2
+Date: Thu, 24 Oct 2024 22:48:31 +0000
+Message-ID: <350792.rc1815785240@nixpkgs.nixlore.dev>
+In-Reply-To: <350792.rc1815571403@nixpkgs.nixlore.dev>
+References: <350792@nixpkgs.nixlore.dev> <350792.rc1815571403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351050/commits/f3a14b1af79e76ce65ce34dc10aef30f47322833
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350792#discussion_r1815785240
+X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/rectangle/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/in/infrastructure-agent/package.nix b/pkgs/by-name/in/infrastructure-agent/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  subPackages = [
+> +    "cmd/newrelic-infra"
+> +    "cmd/newrelic-infra-ctl"
+> +    "cmd/newrelic-infra-service"
+> +  ];
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/by-name/re/rectangle/package.nix b/pkgs/by-name/re/rectangle/package.nix
-index 4b0ccc0109aa..8690439df1d5 100644
---- a/pkgs/by-name/re/rectangle/package.nix
-+++ b/pkgs/by-name/re/rectangle/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "rectangle";
--  version = "0.83";
-+  version = "0.84";
- 
-   src = fetchurl {
-     url = "https://github.com/rxhanson/Rectangle/releases/download/v${version}/Rectangle${version}.dmg";
--    hash = "sha256-R364m1X0NQky/W9NzszUzP+2f06ZqBuJKh5m2uOXLmo=";
-+    hash = "sha256-W09un/7gkKvYUQZtkZMJLeuZHpbQLfvfYm20NSK4oBg=";
-   };
- 
-   sourceRoot = ".";
+Thanks! Done for the `meta` attrset, but still using it for `maintainers` as more could be added to the list. Let me know if it's good practice to still not use it e.g. when the lists have few items.

@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cofob" <cofob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/avahi-daemon: set up sandboxing
-Date: Thu, 24 Oct 2024 13:05:02 +0000
-Message-ID: <348406.c2435243992@nixpkgs.nixlore.dev>
-In-Reply-To: <348406@nixpkgs.nixlore.dev>
-References: <348406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxmox-auto-install-assistant: init at 8.2.6
+Date: Thu, 24 Oct 2024 13:52:11 +0000
+Message-ID: <348351.r2392637154@nixpkgs.nixlore.dev>
+In-Reply-To: <348351@nixpkgs.nixlore.dev>
+References: <348351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348406#issuecomment-2435243992
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348351#pullrequestreview-2392637154
+X-GitHub-Login: cofob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like I typoed the `@chown` group by missing the leading `@`.
+Approved.
 
-And I didn't know systemd couldn't deal with AF_UNSPEC, but fine. Removed.
+The package builds and runs correctly on `aarch64-darwin` (but I only tested the basic startup of the binary, I didn't test the functionality), so it may be worth expanding the list of supported systems in the package.
+
+Reviewed-by: cofob <cofob@users.noreply.github.com>

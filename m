@@ -1,31 +1,15 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Sonusmix
-Date: Thu, 24 Oct 2024 18:20:26 +0000
-Message-ID: <350986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmrig-mo: 6.22.0-mo3 -> 6.22.1-mo1
+Date: Thu, 24 Oct 2024 18:21:16 +0000
+Message-ID: <350843.merged.1729794076@nixpkgs.nixlore.dev>
+In-Reply-To: <350843@nixpkgs.nixlore.dev>
+References: <350843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350986
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350843
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-A tool to easily route and manage audio devices in Pipewire. It intends to enable the same features and workflows as [Voicemeeter](https://vb-audio.com/Voicemeeter/) or [Pulsemeeter](https://github.com/theRealCarneiro/pulsemeeter), but with a more intuitive interface, and while making it as easy as possible to combine with other Pipewire audio apps.
-
-**Metadata**
-
-* homepage URL: https://codeberg.org/sonusmix/sonusmix
-* source URL: https://codeberg.org/sonusmix/sonusmix
-* license: Mozilla Public License Version 2.0
-* platforms: Linux
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/350986
+Merged into master as c74d1f570a30804abf3531f16397c3cac8d715c3.

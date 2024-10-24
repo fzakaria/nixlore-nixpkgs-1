@@ -1,8 +1,8 @@
 From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: more Bazel versions
-Date: Thu, 24 Oct 2024 15:01:04 +0000
-Message-ID: <339241.closed.1729782064@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2024 15:01:21 +0000
+Message-ID: <339241.closed.1729782081@nixpkgs.nixlore.dev>
 In-Reply-To: <339241@nixpkgs.nixlore.dev>
 References: <339241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

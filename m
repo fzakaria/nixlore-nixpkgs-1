@@ -1,15 +1,27 @@
-From: "gnull" <gnull@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.12-insightface
-Date: Thu, 24 Oct 2024 22:02:05 +0000
-Message-ID: <350797.closed.1729807325@nixpkgs.nixlore.dev>
-In-Reply-To: <350797@nixpkgs.nixlore.dev>
-References: <350797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3: proper syntax for Windows patches
+Date: Thu, 24 Oct 2024 22:02:22 +0000
+Message-ID: <351010.rc1815744000@nixpkgs.nixlore.dev>
+In-Reply-To: <351010.rc1815731289@nixpkgs.nixlore.dev>
+References: <351010@nixpkgs.nixlore.dev> <351010.rc1815731289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350797
-X-GitHub-Login: gnull
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351010#discussion_r1815744000
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -310,12 +310,25 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  in (
+> +    lib.filter
+> +      (
+> +        f:
+> +          (lib.hasSuffix ".patch" f) &&
+> +          (!(lib.any (s: lib.hasSuffix s f) skipped-patches))
+> +      )
+> +      (lib.filesystem.listFilesRecursive mingw-patch)
+
+I don't know? Its just pulling files from a fetched collection, same as any other source files.

@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: music-assistant
-Date: Sat, 05 Oct 2024 17:19:05 +0000
-Message-ID: <310509.closed.1728148745@nixpkgs.nixlore.dev>
-In-Reply-To: <310509@nixpkgs.nixlore.dev>
-References: <310509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libseccomp: update supported platforms
+Date: Thu, 24 Oct 2024 17:12:57 +0000
+Message-ID: <310547.r2393289956@nixpkgs.nixlore.dev>
+In-Reply-To: <310547@nixpkgs.nixlore.dev>
+References: <310547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310509
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310547#pullrequestreview-2393289956
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

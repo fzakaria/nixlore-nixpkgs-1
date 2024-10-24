@@ -1,46 +1,46 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] electron_32-bin: 32.2.1 -> 32.2.2
-Date: Thu, 24 Oct 2024 18:14:45 +0000
-Message-ID: <350984.patch.d8aeb21ab119@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] electron_31-bin: 31.6.0 -> 32.7.2
+Date: Thu, 24 Oct 2024 18:14:46 +0000
+Message-ID: <350984.patch.9aa1e5c1b5d3@nixpkgs.nixlore.dev>
 In-Reply-To: <350984@nixpkgs.nixlore.dev>
 References: <350984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350984/commits/d8aeb21ab119ad9f72632dc25984e6a73a90c85f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350984/commits/9aa1e5c1b5d3d01b87146850b49b9a12d1463eaa
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v32.2.2
-- Diff: https://github.com/electron/electron/compare/refs/tags/v32.2.1...v32.2.2
+- Changelog: https://github.com/electron/electron/releases/tag/v31.7.2
+- Diff: https://github.com/electron/electron/compare/refs/tags/v31.6.0...v31.7.2
 ---
  pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index f3f4fe1676ce..0b81021dd06b 100644
+index 0b81021dd06b..e6f6c9f38f11 100644
 --- a/pkgs/development/tools/electron/binary/info.json
 +++ b/pkgs/development/tools/electron/binary/info.json
-@@ -67,14 +67,14 @@
+@@ -56,14 +56,14 @@
+     },
+     "31": {
+         "hashes": {
+-            "aarch64-darwin": "dec23ecc15f4d0503163c5f65f59114127ce6d2518af8e6547ea787372575fcb",
+-            "aarch64-linux": "1911b1cef253d68fead45432e93740223c686ebc11c931bdd08439ec88030cfd",
+-            "armv7l-linux": "957d888d016270b658fb558f6e2061ffaa7f71c9d2b1c73c4f122342519ba741",
+-            "headers": "1vm3r688cjl5014x4lmmwh9927wbx26nd38lijmim434n32aby88",
+-            "x86_64-darwin": "4d5d21963bf833ccc25edbc2e8e884f408e24c2a39b53f1d0c30f4017ac2ba8a",
+-            "x86_64-linux": "86b3794aba055e84f23cba5d8319ca9f23a05385d2c06fe7d78d24d2bb356b67"
++            "aarch64-darwin": "d275eebc7cdaa1374e18ca97fe864767642203d89a0c66a49ed2e37acd11ff1c",
++            "aarch64-linux": "b67eb45065b3045041ccca358a9b608ff2fce9eb08ab45085b43c69790476e21",
++            "armv7l-linux": "58a257d20535933982ed27b5b58a79222e7b95b8fd24e057c06140755a03be10",
++            "headers": "1kqw3z7nwqrldbhc6ai8x903hwrl2grpq5ald0j0lgg8j1b0kjbj",
++            "x86_64-darwin": "1d64ae2924c92ee56bbd195076e125c80cc9cb47ebd88700600a504f212c3057",
++            "x86_64-linux": "bab1b66aa54d3d32e98c1b298a8c5ef38a2adb6205b697e34ea5fa1aec7727aa"
+         },
+-        "version": "31.6.0"
++        "version": "31.7.2"
      },
      "32": {
-         "hashes": {
--            "aarch64-darwin": "906fbf9e7a5ee6d49ea107fdfd0e98bc80884fbf1f6ff38d824453f58c6ec259",
--            "aarch64-linux": "6500fdbff988e0cda909643ba8439660a207c9a2d393fa63f680a0337e530342",
--            "armv7l-linux": "7ffcce19ebdb30a9db78671c7f222edde66181a37c895834682d224e459200fc",
--            "headers": "1z2khnsi8ngg762zfbdvy8g6vn87nj211xvv808isfca0lsd1fxm",
--            "x86_64-darwin": "56e2e4252b4d4e92075345f0b9dbefc8db49bdc6a4c45a87000f3cc705057907",
--            "x86_64-linux": "4fc58e6e79e5b5793ec9b5d35c8926fcad5352b6a1b21b3edf42343487c90185"
-+            "aarch64-darwin": "c3fd68b5bdf0346c99b7c6bf41804dcaa74701847f5bbc58d25c261d33056967",
-+            "aarch64-linux": "5587eeed9c507fc0f62006cb5206b37cd335d34ad0ae692d1c44b8009e2c0ab7",
-+            "armv7l-linux": "cd44653e3602136a9dabef1db9305df8b1a24e77ace24f0cccbeed1fc041ce2c",
-+            "headers": "1gh4cgpfxi9mv0l17wki21hd0rhrrvk68a7f2wksmhmsnj4yqyxi",
-+            "x86_64-darwin": "4ee209cdf27df4af79fad026a24b3df120ff9c89c2bdbc68ab5478fa7f32f5d7",
-+            "x86_64-linux": "0b515f5ba76e919540af17251a4ce4bc355fdb497fcd7bd47d689872a1aae82c"
-         },
--        "version": "32.2.1"
-+        "version": "32.2.2"
-     },
-     "33": {
          "hashes": {

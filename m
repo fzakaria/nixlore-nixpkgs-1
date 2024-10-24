@@ -1,43 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.msgraph-core: 1.1.5 -> 1.1.6
-Date: Thu, 24 Oct 2024 20:06:38 +0000
-Message-ID: <351012.patch.ac2015b24817@nixpkgs.nixlore.dev>
-In-Reply-To: <351012@nixpkgs.nixlore.dev>
-References: <351012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyfetch: 1.4.11 -> 1.99.0; use modern standards
+Date: Thu, 24 Oct 2024 20:07:33 +0000
+Message-ID: <350800.rc1815636553@nixpkgs.nixlore.dev>
+In-Reply-To: <350800.patch.f625128f925e@nixpkgs.nixlore.dev>
+References: <350800@nixpkgs.nixlore.dev> <350800.patch.f625128f925e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351012/commits/ac2015b24817f63e1e0217a968fefcf546fe2610
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350800#discussion_r1815636553
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoftgraph/msgraph-sdk-python-core/compare/refs/tags/v1.1.5...v1.1.6
+> diff --git a/pkgs/by-name/hy/hyfetch/package.nix b/pkgs/by-name/hy/hyfetch/package.nix
+> @@ -1,23 +1,23 @@
+> [...]
+> -    hash = "sha256-xzN/tbS5BUvpKeozesE99gNp3NRDjvf4Qx7BHLc4svo=";
+> +    hash = "sha256-GL1/V+LgSXJ4b28PfinScDrJhU9VDa4pVi24zWEzbAk=";
+>    };
+>  
+> -  propagatedBuildInputs = with python3.pkgs; [
+> -    typing-extensions
+> +  dependencies = with python3Packages; [
+>      setuptools
 
-Changelog: https://github.com/microsoftgraph/msgraph-sdk-python-core/releases/tag/v1.1.6
----
- pkgs/development/python-modules/msgraph-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Misread and thought this was `format = "other";` for the first review, *oops*
 
-diff --git a/pkgs/development/python-modules/msgraph-core/default.nix b/pkgs/development/python-modules/msgraph-core/default.nix
-index c2e9a8b653d0..717c03e50ea6 100644
---- a/pkgs/development/python-modules/msgraph-core/default.nix
-+++ b/pkgs/development/python-modules/msgraph-core/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "msgraph-core";
--  version = "1.1.5";
-+  version = "1.1.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "microsoftgraph";
-     repo = "msgraph-sdk-python-core";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-cyqhNpV3gowSDmZhdI3NbbJ1VOwnrJTXZYR/rYNnFVE=";
-+    hash = "sha256-W1tttt4jWGftW8zzklHV3SrAyugi6XZv0PYGs3T5gZ4=";
-   };
- 
-   build-system = [ setuptools ];
+`setuptools` [should be in `build-system`](https://nixos.org/manual/nixpkgs/stable/#buildpythonpackage-parameters)

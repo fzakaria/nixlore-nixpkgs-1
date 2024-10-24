@@ -1,27 +1,27 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] open{jdk{8,11,17,21,23},jfx{17,21,23}}: deduplicate
-Date: Thu, 24 Oct 2024 13:35:49 +0000
-Message-ID: <350736.rc1815008287@nixpkgs.nixlore.dev>
-In-Reply-To: <350736.rc1814195904@nixpkgs.nixlore.dev>
-References: <350736@nixpkgs.nixlore.dev> <350736.rc1814195904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-io-dkms: 1.0.2 -> 1.0.4
+Date: Thu, 24 Oct 2024 13:36:10 +0000
+Message-ID: <350933.rc1815008941@nixpkgs.nixlore.dev>
+In-Reply-To: <350933.rc1814978049@nixpkgs.nixlore.dev>
+References: <350933@nixpkgs.nixlore.dev> <350933.rc1814978049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736#discussion_r1815008287
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350933#discussion_r1815008941
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/generic.nix b/pkgs/development/compilers/openjdk/generic.nix
-> @@ -0,0 +1,664 @@
+> diff --git a/pkgs/os-specific/linux/system76-io/default.nix b/pkgs/os-specific/linux/system76-io/default.nix
+> @@ -27,12 +27,13 @@ stdenv.mkDerivation {
 > [...]
-> +      libXrandr
-> +      fontconfig
-> +      jdk-bootstrap'
-> +    ]
-> +    ++ lib.optionals (!headless && enableGtk) [
-> +      (if atLeast11 then gtk3 else gtk2)
-> +      glib
-> +    ];
+> +    license = lib.licenses.gpl2Plus;
+> +    platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" ];
+> +    broken = lib.versionOlder kernel.version "5.10";
+> +    description = "DKMS module for controlling System76 Io board";
+>      homepage = "https://github.com/pop-os/system76-io-dkms";
+>    };
+>  }
+> +
 
-There can definitely be semantic meaning, but it feels messier with it as split up as it is. Given it causes rebuilds this can be marked resolved and thought about later.
+Should be fixed now.

@@ -1,19 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clang: skip the `-nostdlibinc` patch on Darwin; ld64: search standard library locations
-Date: Wed, 23 Oct 2024 23:26:58 +0000
-Message-ID: <349555.r2390853967@nixpkgs.nixlore.dev>
-In-Reply-To: <349555@nixpkgs.nixlore.dev>
-References: <349555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pysigma: 0.11.14 -> 0.11.17
+Date: Thu, 24 Oct 2024 06:24:22 +0000
+Message-ID: <349397.merged.1729751062@nixpkgs.nixlore.dev>
+In-Reply-To: <349397@nixpkgs.nixlore.dev>
+References: <349397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349555#pullrequestreview-2390853967
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349397
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM before the 25th.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Merged into master as 51b5b3a4a476303c9bf93863d01a7c0660624720.

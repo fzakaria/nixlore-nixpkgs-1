@@ -1,27 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-dyndns: 4.1 -> 5.0
-Date: Thu, 24 Oct 2024 00:52:24 +0000
-Message-ID: <349990.c2433980802@nixpkgs.nixlore.dev>
-In-Reply-To: <349990@nixpkgs.nixlore.dev>
-References: <349990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: improve user experience
+Date: Thu, 24 Oct 2024 03:47:11 +0000
+Message-ID: <349834.merged.1729741631@nixpkgs.nixlore.dev>
+In-Reply-To: <349834@nixpkgs.nixlore.dev>
+References: <349834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349990#issuecomment-2433980802
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349834
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 349990`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cloudflare-dyndns
-- cloudflare-dyndns.dist
+Merged into master as 13008b3cc1705fe222e2166f1660b3988b14a5c6.

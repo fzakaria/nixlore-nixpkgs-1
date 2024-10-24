@@ -1,34 +1,34 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] anyrun: add khaneliman maintainer
-Date: Thu, 24 Oct 2024 04:46:04 +0000
-Message-ID: <350847.patch.c89efac4abec@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] btop: add khaneliman maintainer
+Date: Thu, 24 Oct 2024 04:46:05 +0000
+Message-ID: <350847.patch.684ccea4492b@nixpkgs.nixlore.dev>
 In-Reply-To: <350847@nixpkgs.nixlore.dev>
 References: <350847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350847/commits/c89efac4abec9c76c48938a8babac401ba16782a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350847/commits/684ccea4492bdf14fd17a81bc78ee9d75d9721c5
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/anyrun/package.nix | 5 ++++-
+ pkgs/tools/system/btop/default.nix | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/an/anyrun/package.nix b/pkgs/by-name/an/anyrun/package.nix
-index d7712ea43e12..50d02d6a963f 100644
---- a/pkgs/by-name/an/anyrun/package.nix
-+++ b/pkgs/by-name/an/anyrun/package.nix
-@@ -68,7 +68,10 @@ rustPlatform.buildRustPackage rec {
-     description = "Wayland-native, highly customizable runner";
-     homepage = "https://github.com/kirottu/anyrun";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ NotAShelf ];
-+    maintainers = with lib.maintainers; [
+diff --git a/pkgs/tools/system/btop/default.nix b/pkgs/tools/system/btop/default.nix
+index 0f67b4111aa6..f49f77f6e22c 100644
+--- a/pkgs/tools/system/btop/default.nix
++++ b/pkgs/tools/system/btop/default.nix
+@@ -56,7 +56,10 @@ stdenv.mkDerivation rec {
+     changelog = "https://github.com/aristocratos/btop/blob/v${version}/CHANGELOG.md";
+     license = licenses.asl20;
+     platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ rmcgibbo ];
++    maintainers = with maintainers; [
 +      khaneliman
-+      NotAShelf
++      rmcgibbo
 +    ];
-     mainProgram = "anyrun";
+     mainProgram = "btop";
    };
  }

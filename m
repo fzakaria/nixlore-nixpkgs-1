@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oscar: 1.5.1 -> 1.5.3
-Date: Thu, 24 Oct 2024 08:32:30 +0000
-Message-ID: <349004.merged.1729758750@nixpkgs.nixlore.dev>
-In-Reply-To: <349004@nixpkgs.nixlore.dev>
-References: <349004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute: set color default to dark background
+Date: Thu, 24 Oct 2024 10:29:50 +0000
+Message-ID: <348776.c2434899884@nixpkgs.nixlore.dev>
+In-Reply-To: <348776@nixpkgs.nixlore.dev>
+References: <348776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349004
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348776#issuecomment-2434899884
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47f60c5be5103dfcef585811e95936b335878dbe.
+I would be okay with setting a default in a NixOS module.

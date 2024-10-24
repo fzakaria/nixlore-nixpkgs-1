@@ -1,15 +1,15 @@
 From: "mrgiles" <mrgiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] k8sgpt: 0.3.30 -> 0.3.41; move to by-name
-Date: Thu, 24 Oct 2024 23:18:27 +0000
-Message-ID: <348479.reopened.1729811907@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2024 23:27:24 +0000
+Message-ID: <348479.c2436510556@nixpkgs.nixlore.dev>
 In-Reply-To: <348479@nixpkgs.nixlore.dev>
 References: <348479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348479#issuecomment-2436510556
 X-GitHub-Login: mrgiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Let's see if this works. I've started it from scratch this time. Thanks.

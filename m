@@ -1,44 +1,71 @@
 From: "Florian Sanders" <florian.sanders@clever-cloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] clever-tools: 3.8.3 -> 3.9.0
-Date: Thu, 24 Oct 2024 18:55:37 +0000
-Message-ID: <350990.patch.cd4ebf6c8178@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] clever-tools: rely on bundled package generated through the build script
+Date: Thu, 24 Oct 2024 18:55:38 +0000
+Message-ID: <350990.patch.d8b13b8f8b61@nixpkgs.nixlore.dev>
 In-Reply-To: <350990@nixpkgs.nixlore.dev>
 References: <350990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350990/commits/cd4ebf6c8178227ad7e68392ef821a5c5850ac29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350990/commits/d8b13b8f8b6178a60d3e39d230d94f580f00f565
 X-GitHub-Login: florian-sanders-cc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clever-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/cl/clever-tools/package.nix | 32 ++++++++++++++----------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/by-name/cl/clever-tools/package.nix b/pkgs/by-name/cl/clever-tools/package.nix
-index ddea9886a888..bdd81a849fef 100644
+index bdd81a849fef..ca7b6fa5c617 100644
 --- a/pkgs/by-name/cl/clever-tools/package.nix
 +++ b/pkgs/by-name/cl/clever-tools/package.nix
-@@ -10,7 +10,7 @@
- buildNpmPackage rec {
-   pname = "clever-tools";
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   nodejs_18,
+   installShellFiles,
++  makeWrapper,
+   stdenv,
+ }:
  
--  version = "3.8.3";
-+  version = "3.9.0";
+@@ -23,22 +24,27 @@ buildNpmPackage rec {
  
-   nodejs = nodejs_18;
+   npmDepsHash = "sha256-+3/zSsO5+s1MUome3CQ1p1tN3OtWp+XE9Z6GSdDiRh8=";
  
-@@ -18,10 +18,10 @@ buildNpmPackage rec {
-     owner = "CleverCloud";
-     repo = "clever-tools";
-     rev = version;
--    hash = "sha256-70wyu8+Jb9kR5lIucBZG9UWIufMhsgMBMkT2ohGvE50=";
-+    hash = "sha256-nSTcJIZO/CMliAYFUGu/oA+VdtONDPwyj6vCr5Ry6ac=";
-   };
+-  dontNpmBuild = true;
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++  ];
  
--  npmDepsHash = "sha256-LljwS6Rd/8WnGpxSHwCr87KWLaRR2i7sMdUuuprYiOE=";
-+  npmDepsHash = "sha256-+3/zSsO5+s1MUome3CQ1p1tN3OtWp+XE9Z6GSdDiRh8=";
+-  nativeBuildInputs = [ installShellFiles ];
++  installPhase = ''
++    mkdir -p $out/bin $out/lib/clever-tools
++    cp build/clever.cjs $out/lib/clever-tools/clever.cjs
  
-   dontNpmBuild = true;
+-  makeWrapperArgs = [ "--set NO_UPDATE_NOTIFIER true" ];
++    makeWrapper ${nodejs}/bin/node $out/bin/clever \
++      --add-flags "$out/lib/clever-tools/clever.cjs" \
++      --set NO_UPDATE_NOTIFIER true
  
+-  postInstall =
+-    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-      installShellCompletion --cmd clever \
+-        --bash <($out/bin/clever --bash-autocomplete-script $out/bin/clever) \
+-        --zsh <($out/bin/clever --zsh-autocomplete-script $out/bin/clever)
+-    ''
+-    + ''
+-      rm $out/bin/install-clever-completion
+-      rm $out/bin/uninstall-clever-completion
+-    '';
++    runHook postInstall
++  '';
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd clever \
++      --bash <($out/bin/clever --bash-autocomplete-script $out/bin/clever) \
++      --zsh <($out/bin/clever --zsh-autocomplete-script $out/bin/clever)
++  '';
+ 
+   meta = with lib; {
+     homepage = "https://github.com/CleverCloud/clever-tools";

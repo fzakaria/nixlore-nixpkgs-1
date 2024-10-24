@@ -1,27 +1,26 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sword: fix crossbuild
-Date: Thu, 24 Oct 2024 15:49:48 +0000
-Message-ID: <350817.rc1815279171@nixpkgs.nixlore.dev>
-In-Reply-To: <350817.rc1814556364@nixpkgs.nixlore.dev>
-References: <350817@nixpkgs.nixlore.dev> <350817.rc1814556364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/switchable-system: add evaluation warning when using perl stc
+Date: Thu, 24 Oct 2024 15:51:32 +0000
+Message-ID: <350945.rc1815282242@nixpkgs.nixlore.dev>
+In-Reply-To: <350945.rc1815025196@nixpkgs.nixlore.dev>
+References: <350945@nixpkgs.nixlore.dev> <350945.rc1815025196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350817#discussion_r1815279171
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350945#discussion_r1815282242
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
-> @@ -33,18 +57,34 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  # script doesn't allow the final linkage to happen with autotools
-> +  cmakeFlags = lib.optionals isWindows [
-> +    "-DLIBSWORD_LIBRARY_TYPE=Shared"
-> +    "-DCROSS_COMPILE_MINGW32=TRUE"
-> +    "-DICU_CONFIG_OPTS=\"--no-verify\""
->    ];
+> diff --git a/nixos/modules/system/activation/switchable-system.nix b/nixos/modules/system/activation/switchable-system.nix
+> @@ -36,6 +42,14 @@ in
 >  
-> +  CXXFLAGS =
+>    config = lib.mkMerge [
+>      (lib.mkIf (config.system.switch.enable && !config.system.switch.enableNg) {
+> +      warnings = [
+> +        ''
+> +          The Perl implementation of switch-to-configuration will be deprecated
+> +          and removed in a future release of NixOS. Please migrate to the newer
+> +          implementation by setting `system.switch.enableNg = true`.
 
-Then convert it to string.
+Got it, should be changed now! LMK if the wording doesn't sound right

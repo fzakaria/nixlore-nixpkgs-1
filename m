@@ -1,45 +1,63 @@
-From: "bct" <bct@users.noreply.github.com>
+From: "Brendan Taylor" <bct@diffeq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/paperless: add environmentFile option
-Date: Thu, 24 Oct 2024 13:27:37 +0000
-Message-ID: <350944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/paperless: add secretsFile option
+Date: Thu, 24 Oct 2024 13:27:38 +0000
+Message-ID: <350944.patch.d581c42d5d55@nixpkgs.nixlore.dev>
+In-Reply-To: <350944@nixpkgs.nixlore.dev>
+References: <350944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350944/commits/d581c42d5d55c612a687cb22db8f748c4f608c7b
 X-GitHub-Login: bct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds an `environmentFile` option to the `paperless` module.
-
-This allows arbitrary secrets to be passed to Paperless as environment variables. This is useful for the settings `PAPERLESS_DBPASS` and `PAPERLESS_EMAIL_HOST_PASSWORD`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] `nix-build -A nixosTests.paperless`
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/paperless.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350944
-base-commit: 608a4a6e70426ea21661d72315b463bb67fe4496
+diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+index 73f09d804f29..78c7b3c24507 100644
+--- a/nixos/modules/services/misc/paperless.nix
++++ b/nixos/modules/services/misc/paperless.nix
+@@ -37,6 +37,7 @@ let
+   manage = pkgs.writeShellScript "manage" ''
+     set -o allexport # Export the following env vars
+     ${lib.toShellVars env}
++    ${lib.optionalString (cfg.environmentFile != null) "source ${cfg.environmentFile}"}
+     exec ${cfg.package}/bin/paperless-ngx "$@"
+   '';
+ 
+@@ -52,6 +53,7 @@ let
+     CapabilityBoundingSet = "";
+     # ProtectClock adds DeviceAllow=char-rtc r
+     DeviceAllow = "";
++    EnvironmentFile = mkIf (cfg.environmentFile != null) cfg.environmentFile;
+     LockPersonality = true;
+     MemoryDenyWriteExecute = true;
+     NoNewPrivileges = true;
+@@ -228,6 +230,24 @@ in
+       This sets `OMP_NUM_THREADS` to `1` in order to mitigate the issue. See
+       https://github.com/NixOS/nixpkgs/issues/240591 for more information
+     '' // mkOption { default = true; };
++
++    environmentFile = mkOption {
++      type = types.nullOr lib.types.path;
++      default = null;
++      example = "/run/secrets/paperless";
++      description = ''
++        Path to a file containing extra paperless config options in the systemd `EnvironmentFile`
++        format. Refer to the [documentation](https://docs.paperless-ngx.com/configuration/) for
++        config options.
++
++        This can be used to pass secrets to paperless without putting them in the Nix store.
++
++        To set a database password, point `environmentFile` at a file containing:
++        ```
++        PAPERLESS_DBPASS=<pass>
++        ```
++      '';
++    };
+   };
+ 
+   config = mkIf cfg.enable {

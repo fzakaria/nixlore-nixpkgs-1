@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder: Install the systemd unit again
-Date: Thu, 24 Oct 2024 17:09:36 +0000
-Message-ID: <350956.merged.1729789776@nixpkgs.nixlore.dev>
-In-Reply-To: <350956@nixpkgs.nixlore.dev>
-References: <350956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-power: 1.2.1 -> 1.2.2
+Date: Thu, 24 Oct 2024 17:11:31 +0000
+Message-ID: <350954.rc1815430549@nixpkgs.nixlore.dev>
+In-Reply-To: <350954.rc1815258462@nixpkgs.nixlore.dev>
+References: <350954@nixpkgs.nixlore.dev> <350954.rc1815258462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350956
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350954#discussion_r1815430549
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c78e5456d84f6cc33f04871bf99277997d31d1c1.
+> diff --git a/pkgs/by-name/sy/system76-power/Cargo.lock b/pkgs/by-name/sy/system76-power/Cargo.lock
+
+I thought the Cargo.lock file is for any Rust project?

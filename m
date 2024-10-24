@@ -1,17 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jedit: 5.6.0-unstable-2023-11-19 -> 5.7.0
-Date: Wed, 23 Oct 2024 20:24:19 +0000
-Message-ID: <332195.r2390406336@nixpkgs.nixlore.dev>
-In-Reply-To: <332195@nixpkgs.nixlore.dev>
-References: <332195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openthread-border-router: init at unstable-2024-10-18
+Date: Thu, 24 Oct 2024 03:27:12 +0000
+Message-ID: <332296.rc1814185785@nixpkgs.nixlore.dev>
+In-Reply-To: <332296.rc1813132286@nixpkgs.nixlore.dev>
+References: <332296@nixpkgs.nixlore.dev> <332296.rc1813132286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332195#pullrequestreview-2390406336
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#discussion_r1814185785
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/home-automation/openthread-border-router.nix b/nixos/modules/services/home-automation/openthread-border-router.nix
+> @@ -0,0 +1,223 @@
+> [...]
+> +          CRIT 2
+> +          ERR 3
+> +          WARNING 4
+> +          NOTICE 5
+> +          INFO 6
+> +          DEBUG 7
+> +      '';
+> +    };
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Good idea!

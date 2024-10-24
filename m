@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] splice.nix: remove toplevel {build,host,target}Platform in `__splicedPackages`
-Date: Thu, 24 Oct 2024 07:19:21 +0000
-Message-ID: <350299.merged.1729754361@nixpkgs.nixlore.dev>
-In-Reply-To: <350299@nixpkgs.nixlore.dev>
-References: <350299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclreadline: 2.3.8 -> 2.4.0
+Date: Thu, 24 Oct 2024 08:04:22 +0000
+Message-ID: <350516.r2391644786@nixpkgs.nixlore.dev>
+In-Reply-To: <350516@nixpkgs.nixlore.dev>
+References: <350516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350299
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350516#pullrequestreview-2391644786
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af50c28579043cc957826ee9fef68047df3f574b.
+Approved.
+
+Works fine
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>

@@ -1,23 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
-Date: Thu, 24 Oct 2024 16:37:11 +0000
-Message-ID: <350751.rc1815365104@nixpkgs.nixlore.dev>
-In-Reply-To: <350751.rc1815329850@nixpkgs.nixlore.dev>
-References: <350751@nixpkgs.nixlore.dev> <350751.rc1815329850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rzpipe: refactor
+Date: Thu, 24 Oct 2024 16:40:41 +0000
+Message-ID: <350894.merged.1729788041@nixpkgs.nixlore.dev>
+In-Reply-To: <350894@nixpkgs.nixlore.dev>
+References: <350894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#discussion_r1815365104
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350894
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pnpm/fetch-deps/pnpm-config-hook.sh b/pkgs/development/tools/pnpm/fetch-deps/pnpm-config-hook.sh
-> @@ -23,10 +23,13 @@ pnpmConfigHook() {
->      pnpm config set store-dir "$STORE_PATH"
->  
->      echo "Installing dependencies"
-> -
-> -    if [[ -n "$pnpmWorkspace" ]]; then
-
-There's an assert to guard for it in the fetchdeps default.nix, so pnpmWorkspace should never reach the script.
+Merged into master as ac934fe4e6f4021b9f2e5295d49ec195b6901d2b.

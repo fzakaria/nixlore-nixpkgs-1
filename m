@@ -1,15 +1,15 @@
-From: "sunng87" <sunng87@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to build clojure on ubuntu 20.04
-Date: Thu, 24 Oct 2024 17:38:42 +0000
-Message-ID: <347362.closed.1729791522@nixpkgs.nixlore.dev>
-In-Reply-To: <347362@nixpkgs.nixlore.dev>
-References: <347362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Thu, 24 Oct 2024 18:39:09 +0000
+Message-ID: <347222.c2436095079@nixpkgs.nixlore.dev>
+In-Reply-To: <347222@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347362
-X-GitHub-Login: sunng87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2436095079
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It works for me perfectly. I cannot reproduce the error you're getting @HeitorAugustoLN

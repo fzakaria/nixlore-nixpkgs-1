@@ -1,40 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.oauthenticator: 17.0.0 -> 17.1.0
-Date: Thu, 24 Oct 2024 20:20:34 +0000
-Message-ID: <351015.patch.f59e1c666714@nixpkgs.nixlore.dev>
-In-Reply-To: <351015@nixpkgs.nixlore.dev>
-References: <351015@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_rustic_0.9.3_=E2=86=92_rustic_0.9.4?=
+Date: Thu, 24 Oct 2024 20:26:22 +0000
+Message-ID: <351016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351015/commits/f59e1c666714edc0ae778de65bef5e230e4c9974
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351016
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyterhub/oauthenticator/blob/17.1.0/docs/source/reference/changelog.md
----
- pkgs/development/python-modules/oauthenticator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: rustic
+- Latest released version: 0.9.4
 
-diff --git a/pkgs/development/python-modules/oauthenticator/default.nix b/pkgs/development/python-modules/oauthenticator/default.nix
-index c971467d17a1..95d9a582587a 100644
---- a/pkgs/development/python-modules/oauthenticator/default.nix
-+++ b/pkgs/development/python-modules/oauthenticator/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "oauthenticator";
--  version = "17.0.0";
-+  version = "17.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-0eRfcuI+GuhgF0myZPy8ZcL4kBCLv6PcGEk+92J+GZ0=";
-+    hash = "sha256-2RWsrS+W09AY9wWvvM/pYzsM0xzqcwWZYSv4BCsegiw=";
-   };
- 
-   build-system = [ setuptools ];
+- Current version on the unstable channel: 0.9.3
+- Current version on the stable/release channel: 0.7.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/351016

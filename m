@@ -1,17 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apkeditor: init at 1.4.1
-Date: Thu, 24 Oct 2024 17:21:41 +0000
-Message-ID: <349470.rc1815447389@nixpkgs.nixlore.dev>
-In-Reply-To: <349470.rc1814636638@nixpkgs.nixlore.dev>
-References: <349470@nixpkgs.nixlore.dev> <349470.rc1814636638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] youtrack_2022_3: drop
+Date: Thu, 24 Oct 2024 20:46:57 +0000
+Message-ID: <349356.merged.1729802817@nixpkgs.nixlore.dev>
+In-Reply-To: <349356@nixpkgs.nixlore.dev>
+References: <349356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349470#discussion_r1815447389
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349356
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apkeditor/package.nix b/pkgs/by-name/ap/apkeditor/package.nix
-
-Great. I will try to package APKEditor from source.
+Merged into master as a378c720993acbe2dc771f96a6ca271d82eb2a04.

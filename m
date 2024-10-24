@@ -1,38 +1,46 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python312Packages.asteroid-filterbanks: remove deprecated codecov dependency
-Date: Thu, 24 Oct 2024 06:02:15 +0000
-Message-ID: <350862.patch.578349bcd863@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python312Packages.nipype: remove deprecated codecov dependency
+Date: Thu, 24 Oct 2024 06:02:16 +0000
+Message-ID: <350862.patch.fe20b932397c@nixpkgs.nixlore.dev>
 In-Reply-To: <350862@nixpkgs.nixlore.dev>
 References: <350862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350862/commits/578349bcd86346b6d5aa8b0a027acf6cd4a38fdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350862/commits/fe20b932397c734fcc9aa68d015a1845dd207670
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/asteroid-filterbanks/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/nipype/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asteroid-filterbanks/default.nix b/pkgs/development/python-modules/asteroid-filterbanks/default.nix
-index 9c4181642175..e7dc0cba9798 100644
---- a/pkgs/development/python-modules/asteroid-filterbanks/default.nix
-+++ b/pkgs/development/python-modules/asteroid-filterbanks/default.nix
-@@ -5,7 +5,6 @@
-   setuptools,
-   wheel,
-   black,
+diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
+index 6169a0f69da3..a6a7a45edef1 100644
+--- a/pkgs/development/python-modules/nipype/default.nix
++++ b/pkgs/development/python-modules/nipype/default.nix
+@@ -29,7 +29,6 @@
+   simplejson,
+   traits,
+   xvfbwrapper,
 -  codecov,
-   coverage,
-   librosa,
-   numpy,
-@@ -34,7 +33,6 @@ buildPythonPackage rec {
+   # other dependencies
+   which,
+   bash,
+@@ -56,7 +55,6 @@ buildPythonPackage rec {
+       --replace "/usr/bin/env bash" "${bash}/bin/bash"
+   '';
+ 
+-
+   pythonRelaxDeps = [ "traits" ];
  
    propagatedBuildInputs = [
-     black
+@@ -83,7 +81,6 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pybids
 -    codecov
-     coverage
-     librosa
-     numpy
+     glibcLocales
+     mock
+     pytest

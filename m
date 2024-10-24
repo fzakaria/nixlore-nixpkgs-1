@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.grpcio: 1.64.1 -> 1.67.0
-Date: Thu, 24 Oct 2024 07:09:06 +0000
-Message-ID: <349727.closed.1729753746@nixpkgs.nixlore.dev>
-In-Reply-To: <349727@nixpkgs.nixlore.dev>
-References: <349727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opnborg: init at 0.1.2
+Date: Thu, 24 Oct 2024 08:28:30 +0000
+Message-ID: <349726.merged.1729758510@nixpkgs.nixlore.dev>
+In-Reply-To: <349726@nixpkgs.nixlore.dev>
+References: <349726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349727
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349726
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as b0cb49dd5d96c79885de5fd352496861dff53384.

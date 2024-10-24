@@ -1,35 +1,34 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] hyprpaper: add khaneliman maintainer
-Date: Thu, 24 Oct 2024 04:45:58 +0000
-Message-ID: <350847.patch.c1dfbf9d6325@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] hypridle: add khaneliman maintainer
+Date: Thu, 24 Oct 2024 04:45:59 +0000
+Message-ID: <350847.patch.4d2584ae06b8@nixpkgs.nixlore.dev>
 In-Reply-To: <350847@nixpkgs.nixlore.dev>
 References: <350847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350847/commits/c1dfbf9d6325dac50e70e2a5471d0f2995ea4ee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350847/commits/4d2584ae06b813ac9b3b97c61c887707aa640493
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/hyprwm/hyprpaper/default.nix            | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/hy/hypridle/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix b/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
-index 771b3b1841a5..db4af50f4966 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
-@@ -86,7 +86,11 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs.src.meta) homepage;
-     description = "Blazing fast wayland wallpaper utility";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ wozeparrot fufexan ];
-+    maintainers = with maintainers; [
-+      fufexan
+diff --git a/pkgs/by-name/hy/hypridle/package.nix b/pkgs/by-name/hy/hypridle/package.nix
+index 1c0a2225ef86..05ce061e19ca 100644
+--- a/pkgs/by-name/hy/hypridle/package.nix
++++ b/pkgs/by-name/hy/hypridle/package.nix
+@@ -43,7 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Hyprland's idle daemon";
+     homepage = "https://github.com/hyprwm/hypridle";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ iogamaster ];
++    maintainers = with lib.maintainers; [
++      iogamaster
 +      khaneliman
-+      wozeparrot
 +    ];
-     inherit (wayland.meta) platforms;
-     broken = stdenv.hostPlatform.isDarwin;
-     mainProgram = "hyprpaper";
+     mainProgram = "hypridle";
+     platforms = [
+       "aarch64-linux"

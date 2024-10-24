@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ksoloti: init at 1.0.12-8
-Date: Thu, 24 Oct 2024 12:52:32 +0000
-Message-ID: <319591.c2435214649@nixpkgs.nixlore.dev>
-In-Reply-To: <319591@nixpkgs.nixlore.dev>
-References: <319591@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2024 19:00:32 +0000
+Message-ID: <319591.rc1815568099@nixpkgs.nixlore.dev>
+In-Reply-To: <319591.patch.ea615cc6ccb3@nixpkgs.nixlore.dev>
+References: <319591@nixpkgs.nixlore.dev> <319591.patch.ea615cc6ccb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319591#issuecomment-2435214649
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319591#discussion_r1815568099
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ks/ksoloti/package.nix b/pkgs/by-name/ks/ksoloti/package.nix
+> @@ -0,0 +1,203 @@
+> [...]
+> +      mkdir -p $out
+> +      cp -r firmware{,_axoloti_legacy} $out
+> +
+> +      runHook postInstall
+> +    '';
+> +  };
+> +in
+> +stdenv.mkDerivation rec {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4736
+Please try to avoid `rec`:
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```

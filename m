@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.base58: refactor
-Date: Thu, 24 Oct 2024 06:59:29 +0000
-Message-ID: <350780.merged.1729753169@nixpkgs.nixlore.dev>
-In-Reply-To: <350780@nixpkgs.nixlore.dev>
-References: <350780@nixpkgs.nixlore.dev>
+Subject: Re: zed editor ldconfig issue
+Date: Thu, 24 Oct 2024 06:59:38 +0000
+Message-ID: <350810.c2434456750@nixpkgs.nixlore.dev>
+In-Reply-To: <350810@nixpkgs.nixlore.dev>
+References: <350810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350780
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350810#issuecomment-2434456750
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86daa71fc8c3ace26c4ee2a84e7f40dc55cad262.
+If you're using an FHS, you don't need to add the language servers yourself. Zed should be able to download its own language servers and run them.
+Is there anything missing from our provided FHS wrapper for the language servers you need?

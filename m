@@ -1,15 +1,17 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "xddxdd" <xddxdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] detect-it-easy: init at 3.09
-Date: Thu, 24 Oct 2024 02:01:34 +0000
-Message-ID: <350560.merged.1729735294@nixpkgs.nixlore.dev>
-In-Reply-To: <350560@nixpkgs.nixlore.dev>
-References: <350560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edl: 3.52.1-unstable-2024-08-27 -> 3.52.1-unstable-2024-10-12
+Date: Thu, 24 Oct 2024 02:52:39 +0000
+Message-ID: <350649.r2391103107@nixpkgs.nixlore.dev>
+In-Reply-To: <350649@nixpkgs.nixlore.dev>
+References: <350649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350560
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350649#pullrequestreview-2391103107
+X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as dcac30de8091c96bd4fbfb013ce425ea23e93baf.
+Approved.
+
+Reviewed-by: xddxdd <xddxdd@users.noreply.github.com>

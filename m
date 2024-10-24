@@ -1,15 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.transformers: 4.45.2 -> 4.46.0
-Date: Thu, 24 Oct 2024 09:47:20 +0000
-Message-ID: <350893.c2434805048@nixpkgs.nixlore.dev>
-In-Reply-To: <350893@nixpkgs.nixlore.dev>
-References: <350893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
+Date: Thu, 24 Oct 2024 09:47:46 +0000
+Message-ID: <350751.rc1814657045@nixpkgs.nixlore.dev>
+In-Reply-To: <350751.patch.698f4accb3a8@nixpkgs.nixlore.dev>
+References: <350751@nixpkgs.nixlore.dev> <350751.patch.698f4accb3a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350893#issuecomment-2434805048
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#discussion_r1814657045
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No obvious regression.
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
+> @@ -32,8 +33,14 @@
+> [...]
+>              outputHashAlgo = "sha256";
+>            };
+> -      installFlags = lib.optionalString (pnpmWorkspace != "") "--filter=${pnpmWorkspace}";
+> +
+> +      filterFlags = lib.map (package: "--filter=${package}") pnpmWorkspaces;
+>      in
+> +    # pnpmWorkspace was deprecated, so throw if it's used.
+> +    assert (lib.throwIf (!args ? pnpmWorkspace)
+
+We want to throw when a user DID give a `pnpmWorkspace`
+```suggestion
+    assert (lib.throwIf (args ? pnpmWorkspace)
+```

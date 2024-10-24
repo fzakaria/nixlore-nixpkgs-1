@@ -1,35 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix-cli: 3.1.2 -> 3.1.3
-Date: Thu, 24 Oct 2024 18:25:45 +0000
-Message-ID: <350766.c2436070068@nixpkgs.nixlore.dev>
-In-Reply-To: <350766@nixpkgs.nixlore.dev>
-References: <350766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1256 -> 3.0.1257
+Date: Thu, 24 Oct 2024 18:26:27 +0000
+Message-ID: <350884.r2393434158@nixpkgs.nixlore.dev>
+In-Reply-To: <350884@nixpkgs.nixlore.dev>
+References: <350884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350766#issuecomment-2436070068
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350884#pullrequestreview-2393434158
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 350766`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- zabbix-cli
-- zabbix-cli.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- zabbix-cli
-- zabbix-cli.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

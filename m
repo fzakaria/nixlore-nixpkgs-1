@@ -1,26 +1,19 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdfcpu: 0.8.1 -> 0.9.1
-Date: Thu, 24 Oct 2024 22:21:21 +0000
-Message-ID: <350858.c2436441458@nixpkgs.nixlore.dev>
-In-Reply-To: <350858@nixpkgs.nixlore.dev>
-References: <350858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pycurl: fix darwin build
+Date: Thu, 24 Oct 2024 22:27:03 +0000
+Message-ID: <351043.r2393820110@nixpkgs.nixlore.dev>
+In-Reply-To: <351043@nixpkgs.nixlore.dev>
+References: <351043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350858#issuecomment-2436441458
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351043#pullrequestreview-2393820110
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Fixes the build for me, thanks!
 
-Command: `nixpkgs-review pr 350858`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pdfcpu
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio: 5.2.4 -> 5.2.5
-Date: Thu, 24 Oct 2024 12:48:26 +0000
-Message-ID: <349471.r2392390296@nixpkgs.nixlore.dev>
-In-Reply-To: <349471@nixpkgs.nixlore.dev>
-References: <349471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.databricks-sdk: 0.34.0 -> 0.35.0
+Date: Thu, 24 Oct 2024 13:26:52 +0000
+Message-ID: <349295.c2435297175@nixpkgs.nixlore.dev>
+In-Reply-To: <349295@nixpkgs.nixlore.dev>
+References: <349295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349471#pullrequestreview-2392390296
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349295#issuecomment-2435297175
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bfortz <bfortz@users.noreply.github.com>
+Failures are caused by broken `opentelemetry-proto` and `dbx`. Hence, they are not regressions.

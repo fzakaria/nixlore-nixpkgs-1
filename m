@@ -1,49 +1,86 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk4: fix x64 darwin
-Date: Thu, 24 Oct 2024 19:28:52 +0000
-Message-ID: <351004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk4: fix x64 darwin
+Date: Thu, 24 Oct 2024 19:28:53 +0000
+Message-ID: <351004.patch.0d75f35bc4ae@nixpkgs.nixlore.dev>
+In-Reply-To: <351004@nixpkgs.nixlore.dev>
+References: <351004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351004/commits/0d75f35bc4ae3bd7187896d2fa4b5672428b6a65
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use 10.15 sdk to fix build
-
-https://hydra.nixos.org/build/276111373
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+use 10.15 sdk to fix build and propagate the sdk and min sdk version (10.15)
 ---
+ pkgs/development/libraries/gtk/4.x.nix | 16 +++++++++-------
+ pkgs/top-level/all-packages.nix        |  4 +---
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351004
-base-commit: e80a134a39181f59a6a56148cc8eccf13dec7a47
+diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
+index 0de95e8ef8f9..c60f1f880437 100644
+--- a/pkgs/development/libraries/gtk/4.x.nix
++++ b/pkgs/development/libraries/gtk/4.x.nix
+@@ -50,11 +50,12 @@
+ , cupsSupport ? stdenv.hostPlatform.isLinux
+ , compileSchemas ? stdenv.hostPlatform.emulatorAvailable buildPackages
+ , cups
+-, AppKit
+-, Cocoa
+ , libexecinfo
+ , broadwaySupport ? true
+ , testers
++, apple-sdk
++, apple-sdk_10_15
++, darwinMinVersionHook
+ }:
+ 
+ let
+@@ -131,9 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libXi
+     libXrandr
+     libXrender
+-  ]) ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    AppKit
+-  ] ++ lib.optionals trackerSupport [
++  ]) ++ lib.optionals trackerSupport [
+     tinysparql
+   ] ++ lib.optionals waylandSupport [
+     libGL
+@@ -143,8 +142,6 @@ stdenv.mkDerivation (finalAttrs: {
+     xorg.libXinerama
+   ] ++ lib.optionals cupsSupport [
+     cups
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    Cocoa
+   ] ++ lib.optionals stdenv.hostPlatform.isMusl [
+     libexecinfo
+   ];
+@@ -165,6 +162,11 @@ stdenv.mkDerivation (finalAttrs: {
+     # Required for GSettings schemas at runtime.
+     # Will be picked up by wrapGAppsHook4.
+     gsettings-desktop-schemas
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    (darwinMinVersionHook "15.0")
++  ] ++ lib.optionals (stdenv.hostPlatform.isDarwin
++                   && lib.versionOlder apple-sdk.version "10.15") [
++      apple-sdk_10_15
+   ];
+ 
+   mesonFlags = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8920306e82d8..357a2a28d78b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20052,9 +20052,7 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) AppKit Cocoa QuartzCore;
+   };
+ 
+-  gtk4 = callPackage ../development/libraries/gtk/4.x.nix {
+-    inherit (darwin.apple_sdk.frameworks) AppKit Cocoa;
+-  };
++  gtk4 = callPackage ../development/libraries/gtk/4.x.nix { };
+ 
+ 
+   # On darwin gtk uses cocoa by default instead of x11.

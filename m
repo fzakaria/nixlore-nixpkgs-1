@@ -1,15 +1,15 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/transmission: improvements
-Date: Thu, 24 Oct 2024 13:18:28 +0000
-Message-ID: <350085.c2435276944@nixpkgs.nixlore.dev>
-In-Reply-To: <350085@nixpkgs.nixlore.dev>
-References: <350085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] isa-l: 2.31.0 -> 2.31.0-unstable-2024-04-25 to fix compilation on aarch64-darwin
+Date: Thu, 24 Oct 2024 17:04:31 +0000
+Message-ID: <350167.c2435844666@nixpkgs.nixlore.dev>
+In-Reply-To: <350167@nixpkgs.nixlore.dev>
+References: <350167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350085#issuecomment-2435276944
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350167#issuecomment-2435844666
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And do you know why setting downloadDirPermissions to null makes it 755? I'll add a note about that to the description.
+I improved the package test to reduce code repetition.

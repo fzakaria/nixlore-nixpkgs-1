@@ -1,115 +1,54 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "cublae" <cublae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-webui: 0.3.32 -> 0.3.35
-Date: Thu, 24 Oct 2024 20:57:39 +0000
-Message-ID: <351022.patch.719d463c10f0@nixpkgs.nixlore.dev>
-In-Reply-To: <351022@nixpkgs.nixlore.dev>
-References: <351022@nixpkgs.nixlore.dev>
+Subject: Steam: UpdateUI: skip show logodlmopen steamui.so failed: /lib32/libcairo.so.2: undefined symbol: pixman_image_set_dither
+Date: Thu, 24 Oct 2024 20:58:16 +0000
+Message-ID: <351023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351022/commits/719d463c10f0f00003279cffabb773485e2237f3
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351023
+X-GitHub-Login: cublae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/open-webui/open-webui/compare/v0.3.32..v0.3.35
-changelog: https://github.com/open-webui/open-webui/releases/tag/v0.3.35
----
- pkgs/by-name/op/open-webui/package.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+### Describe the bug
+Steam won't launch, gives steamui.so error on last commit if enabled via program.steam.
 
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index e401e72d0ff3..af467cde7467 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -2,24 +2,24 @@
-   lib,
-   buildNpmPackage,
-   fetchFromGitHub,
--  python3,
-+  python311,
-   nixosTests,
- }:
- let
-   pname = "open-webui";
--  version = "0.3.32";
-+  version = "0.3.35";
- 
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XpPaMGn+JA3Rq+Eb97IGWMLAR+0pI+ZJRxOTmxIMPZg=";
-+    hash = "sha256-H46qoOEajPKRU/Lbd6r7r0vRjWSd7uGoA0deaDv6HSw=";
-   };
- 
-   frontend = buildNpmPackage {
-     inherit pname version src;
- 
--    npmDepsHash = "sha256-tAPI/H5/lv+RuDZ68lL/cZHcOs8H6ZxXSwiFvkp0y4A=";
-+    npmDepsHash = "sha256-ohWSfwZfC/jfOpnNSqsvMyYnukk3Xa3Tq32PAl8Ds60=";
- 
-     # Disabling `pyodide:fetch` as it downloads packages during `buildPhase`
-     # Until this is solved, running python packages from the browser will not work.
-@@ -29,6 +29,7 @@ let
-     '';
- 
-     env.CYPRESS_INSTALL_BINARY = "0"; # disallow cypress from downloading binaries in sandbox
-+    env.ONNXRUNTIME_NODE_INSTALL_CUDA = "skip";
- 
-     installPhase = ''
-       runHook preInstall
-@@ -40,7 +41,7 @@ let
-     '';
-   };
- in
--python3.pkgs.buildPythonApplication rec {
-+python311.pkgs.buildPythonApplication rec {
-   inherit pname version src;
-   pyproject = true;
- 
-@@ -64,12 +65,13 @@ python3.pkgs.buildPythonApplication rec {
-     "pytest-docker"
-   ];
- 
--  dependencies = with python3.pkgs; [
-+  dependencies = with python311.pkgs; [
-     aiohttp
-     alembic
-     anthropic
-     apscheduler
-     argon2-cffi
-+    async-timeout
-     authlib
-     bcrypt
-     beautifulsoup4
-@@ -88,6 +90,7 @@ python3.pkgs.buildPythonApplication rec {
-     flask-cors
-     fpdf2
-     ftfy
-+    qdrant-client
-     google-generativeai
-     googleapis-common-protos
-     langchain
-@@ -107,6 +110,7 @@ python3.pkgs.buildPythonApplication rec {
-     psycopg2
-     pydub
-     pyjwt
-+    pymdown-extensions
-     pymilvus
-     pymongo
-     pymysql
-@@ -128,11 +132,12 @@ python3.pkgs.buildPythonApplication rec {
-     unstructured
-     uvicorn
-     validators
-+    xhtml2pdf
-     xlrd
-     youtube-transcript-api
-   ];
- 
--  build-system = with python3.pkgs; [ hatchling ];
-+  build-system = with python311.pkgs; [ hatchling ];
- 
-   pythonImportsCheck = [ "open_webui" ];
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Update flake.lock
+2. Run steam
+3. See the error
+
+### Expected behavior
+Successful launch of Steam
+
+### Steam logs
+```
+UpdateUI: skip show logodlmopen steamui.so failed: /lib32/libcairo.so.2: undefined symbol: pixman_image_set_dither
+Failed to load steamui.so - dlerror(): (null)
+[2024-10-24 23:35:13] Shutdown
+```
+### Notify maintainers
+@K900
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.58, NixOS, 24.11 (Vicuna), 24.11.20241023.2768c7d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - nixpkgs: `/nix/store/lsy6c2f9alj2gkjj36h754kk63x6701l-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/351023

@@ -1,54 +1,30 @@
-From: "cublae" <cublae@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam: UpdateUI: skip show logodlmopen steamui.so failed: /lib32/libcairo.so.2: undefined symbol: pixman_image_set_dither
-Date: Thu, 24 Oct 2024 20:58:16 +0000
-Message-ID: <351023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sword: fix crossbuild
+Date: Thu, 24 Oct 2024 20:58:26 +0000
+Message-ID: <350817.rc1815687458@nixpkgs.nixlore.dev>
+In-Reply-To: <350817.rc1815566418@nixpkgs.nixlore.dev>
+References: <350817@nixpkgs.nixlore.dev> <350817.rc1815566418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351023
-X-GitHub-Login: cublae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350817#discussion_r1815687458
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Steam won't launch, gives steamui.so error on last commit if enabled via program.steam.
+> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
+> @@ -17,12 +21,28 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  ];
+> +  nativeBuildInputs =
+> +    [
+> +      pkg-config
+> +    ]
+> +    ++ (lib.optionals stdenv.hostPlatform.isWindows [
+> +      autoreconfHook # The Windows patch modifies autotools files
+> +      (curl.override { pslSupport = false; }).dev # Provides curl-config
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Update flake.lock
-2. Run steam
-3. See the error
+Works for git https://github.com/git/git/blob/fd3785337beb285ed7fd67ce6fc3d3bed2097b40/configure.ac#L565
+https://github.com/NixOS/nixpkgs/blob/a378c720993acbe2dc771f96a6ca271d82eb2a04/pkgs/applications/version-management/git/default.nix#L102
 
-### Expected behavior
-Successful launch of Steam
-
-### Steam logs
-```
-UpdateUI: skip show logodlmopen steamui.so failed: /lib32/libcairo.so.2: undefined symbol: pixman_image_set_dither
-Failed to load steamui.so - dlerror(): (null)
-[2024-10-24 23:35:13] Shutdown
-```
-### Notify maintainers
-@K900
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.58, NixOS, 24.11 (Vicuna), 24.11.20241023.2768c7d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - nixpkgs: `/nix/store/lsy6c2f9alj2gkjj36h754kk63x6701l-source`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/351023
+I know, no one wants to touch autotools.

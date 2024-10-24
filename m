@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "hansemschnokeloch" <hansemschnokeloch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentofu: 1.8.3 -> 1.8.4
-Date: Thu, 24 Oct 2024 08:10:08 +0000
-Message-ID: <350864.merged.1729757408@nixpkgs.nixlore.dev>
-In-Reply-To: <350864@nixpkgs.nixlore.dev>
-References: <350864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.parallel: init at 1.2.4
+Date: Thu, 24 Oct 2024 08:10:35 +0000
+Message-ID: <350771.c2434589848@nixpkgs.nixlore.dev>
+In-Reply-To: <350771@nixpkgs.nixlore.dev>
+References: <350771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350864
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350771#issuecomment-2434589848
+X-GitHub-Login: hansemschnokeloch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cdf53c7b5b625331aa9c529c80d5180f432bc3a.
+Commit updated.

@@ -1,42 +1,47 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: fix incorrect manual merge
-Date: Thu, 24 Oct 2024 09:24:56 +0000
-Message-ID: <350896.c2434755328@nixpkgs.nixlore.dev>
-In-Reply-To: <350896@nixpkgs.nixlore.dev>
-References: <350896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.packages.ghc98.ghc-lib{,-parser}: 9.8.2.20240223 -> 9.8.3.20241022
+Date: Thu, 24 Oct 2024 09:26:12 +0000
+Message-ID: <350904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350896#issuecomment-2434755328
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350904
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build also passes
+The new version of ghc-lib was released recently. With this we should be able to switch to ghc983 in nixpkgs
 
-```
-zed-editor> test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.63s
-zed-editor>
-zed-editor> Finished cargoCheckHook
-zed-editor> checkPhase completed in 7 minutes 37 seconds
-zed-editor> Running phase: installPhase
-zed-editor> /private/tmp/nix-build-zed-editor-0.158.1.drv-0/source/crates/zed /private/tmp/nix-build-zed-editor-0.158.1.drv-0/source
-zed-editor>     Bundling Zed.app
-zed-editor>     Finished 1 bundle at:
-zed-editor> /private/tmp/nix-build-zed-editor-0.158.1.drv-0/source
-zed-editor> Running phase: fixupPhase
-zed-editor> checking for references to /private/tmp/nix-build-zed-editor-0.158.1.drv-0/ in /nix/store/a4r5jcnmj85vps8f97i5baimpw51xaa9-zed-editor-0.158.1...
-zed-editor> patching script interpreter paths in /nix/store/a4r5jcnmj85vps8f97i5baimpw51xaa9-zed-editor-0.158.1
-zed-editor> stripping (with command strip and flags -S) in  /nix/store/a4r5jcnmj85vps8f97i5baimpw51xaa9-zed-editor-0.158.1/bin
-zed-editor> rewriting symlink /nix/store/a4r5jcnmj85vps8f97i5baimpw51xaa9-zed-editor-0.158.1/bin/zeditor to be relative to /nix/store/a4r5jcnmj85vps8f97i5baimpw51xaa9-zed-editor-0.158.1
-zed-editor> Running phase: installCheckPhase
-zed-editor> Executing versionCheckPhase
-zed-editor> Successfully managed to find version 0.158.1 in the output of the command /nix/store/a4r5jcnmj85vps8f97i5baimpw51xaa9-zed-editor-0.158.1/bin/zeditor --version
-zed-editor> Zed 0.158.1 – {{storeDir}}/Applications/Zed.app
-zed-editor> Finished versionCheckPhase
-zed-editor> no Makefile or custom installCheckPhase, doing nothing
-┏━ Dependency Graph:
-┃ ✔ zed-editor-0.158.1 ⏱ 19m7s
-┣━━━ Builds
-┗━ ∑ ⏵ 0 │ ✔ 1 │ ⏸ 0 │ Finished at 11:18:49 after 19m34s
-```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350904
+base-commit: 3b9586426176329a4fdb69709e8bdd4dae6f034a

@@ -1,31 +1,74 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: I cannot run auth.appimage in NixOS. error while loading shared libraries: libepoxy.so.0
-Date: Thu, 24 Oct 2024 19:09:36 +0000
-Message-ID: <350383.c2436150940@nixpkgs.nixlore.dev>
-In-Reply-To: <350383@nixpkgs.nixlore.dev>
-References: <350383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python312Packages.mypy-boto3-*: updates
+Date: Thu, 24 Oct 2024 19:46:32 +0000
+Message-ID: <350443.c2436212936@nixpkgs.nixlore.dev>
+In-Reply-To: <350443@nixpkgs.nixlore.dev>
+References: <350443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350383#issuecomment-2436150940
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350443#issuecomment-2436212936
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor:
-I am sure you mean well but after @universish wrote:
-> If you are not open to help, please leave the open source community.
-> I always think of others, unlike you.
-> Thank you for giving proper answers without procrastinating and for writing working codes.
+## `nixpkgs-review` result
 
-You point to me:
-> Please refrain from personal attacks towards each other. A NixOS user may or may not be familiarised with nix language and programming in general, but that should not stop them from asking questions.
-> @zi3m5f [..] And do be more gentle with new users, please keep in mind that they might not have the knowledge and experience as you.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I tried to help but in hindsight my tone was not correct and I am sorry about it.
+Command: `nixpkgs-review pr 350443`
 
-But that is no justification for personal and offensive attacks violating CoC.
+---
+### `x86_64-linux`
 
-Your (lack of) response sanctions such behavior.
+  :fast_forward: 4 packages marked as broken and skipped:
 
-Escalated and unsubscribed.
+- python311Packages.dependency-injector
+- python311Packages.dependency-injector.dist
+- python312Packages.dependency-injector
+- python312Packages.dependency-injector.dist
+
+  :white_check_mark: 42 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.mypy-boto3-application-insights
+- python311Packages.mypy-boto3-application-insights.dist
+- python311Packages.mypy-boto3-athena
+- python311Packages.mypy-boto3-athena.dist
+- python311Packages.mypy-boto3-autoscaling
+- python311Packages.mypy-boto3-autoscaling.dist
+- python311Packages.mypy-boto3-dms
+- python311Packages.mypy-boto3-dms.dist
+- python311Packages.mypy-boto3-ec2
+- python311Packages.mypy-boto3-ec2.dist
+- python311Packages.mypy-boto3-eks
+- python311Packages.mypy-boto3-eks.dist
+- python311Packages.mypy-boto3-fms
+- python311Packages.mypy-boto3-fms.dist
+- python311Packages.mypy-boto3-payment-cryptography-data
+- python311Packages.mypy-boto3-payment-cryptography-data.dist
+- python311Packages.mypy-boto3-s3
+- python311Packages.mypy-boto3-s3.dist
+- python311Packages.mypy-boto3-wafv2
+- python311Packages.mypy-boto3-wafv2.dist
+- python312Packages.mypy-boto3-application-insights
+- python312Packages.mypy-boto3-application-insights.dist
+- python312Packages.mypy-boto3-athena
+- python312Packages.mypy-boto3-athena.dist
+- python312Packages.mypy-boto3-autoscaling
+- python312Packages.mypy-boto3-autoscaling.dist
+- python312Packages.mypy-boto3-dms
+- python312Packages.mypy-boto3-dms.dist
+- python312Packages.mypy-boto3-ec2
+- python312Packages.mypy-boto3-ec2.dist
+- python312Packages.mypy-boto3-eks
+- python312Packages.mypy-boto3-eks.dist
+- python312Packages.mypy-boto3-fms
+- python312Packages.mypy-boto3-fms.dist
+- python312Packages.mypy-boto3-payment-cryptography-data
+- python312Packages.mypy-boto3-payment-cryptography-data.dist
+- python312Packages.mypy-boto3-s3
+- python312Packages.mypy-boto3-s3.dist
+- python312Packages.mypy-boto3-wafv2
+- python312Packages.mypy-boto3-wafv2.dist

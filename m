@@ -1,17 +1,17 @@
-From: "skeuchel" <skeuchel@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] cargo,clippy,rustc,rustfmt: 1.81.0 -> 1.82.0
-Date: Thu, 24 Oct 2024 16:09:15 +0000
-Message-ID: <349348.c2435701903@nixpkgs.nixlore.dev>
-In-Reply-To: <349348@nixpkgs.nixlore.dev>
-References: <349348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apkeditor: init at 1.4.1
+Date: Thu, 24 Oct 2024 16:21:47 +0000
+Message-ID: <349470.rc1815339641@nixpkgs.nixlore.dev>
+In-Reply-To: <349470.rc1814636638@nixpkgs.nixlore.dev>
+References: <349470@nixpkgs.nixlore.dev> <349470.rc1814636638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349348#issuecomment-2435701903
-X-GitHub-Login: skeuchel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349470#discussion_r1815339641
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, but this is going to be the Rust release that we stick to for 24.11, hmm…
+> diff --git a/pkgs/by-name/ap/apkeditor/package.nix b/pkgs/by-name/ap/apkeditor/package.nix
 
-I forgot about that. Going to prepare a PR.
+Related: #17342.

@@ -1,15 +1,17 @@
-From: "chrisguida" <chrisguida@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nss-cacert fails to build with extra cert
-Date: Fri, 18 Oct 2024 02:13:46 +0000
-Message-ID: <309623.c2421097433@nixpkgs.nixlore.dev>
-In-Reply-To: <309623@nixpkgs.nixlore.dev>
-References: <309623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml-server: remove unnecessary systemd option path
+Date: Thu, 24 Oct 2024 07:03:36 +0000
+Message-ID: <309893.r2391502103@nixpkgs.nixlore.dev>
+In-Reply-To: <309893@nixpkgs.nixlore.dev>
+References: <309893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309623#issuecomment-2421097433
-X-GitHub-Login: chrisguida
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309893#pullrequestreview-2391502103
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa are you saying my /root/cert .crt files are somehow magically imported into the build dir?
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,88 +1,31 @@
-From: "Tamara Schmitz" <tamara.zoe.schmitz@posteo.de>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zramSwap: update description, by default disable zSwap, optional sysctls
-Date: Thu, 24 Oct 2024 19:19:07 +0000
-Message-ID: <351002.patch.8ccdf3e06ca4@nixpkgs.nixlore.dev>
-In-Reply-To: <351002@nixpkgs.nixlore.dev>
-References: <351002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sword: fix crossbuild
+Date: Thu, 24 Oct 2024 19:19:16 +0000
+Message-ID: <350817.rc1815586733@nixpkgs.nixlore.dev>
+In-Reply-To: <350817.rc1815566418@nixpkgs.nixlore.dev>
+References: <350817@nixpkgs.nixlore.dev> <350817.rc1815566418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351002/commits/8ccdf3e06ca497fe02e18e83ae7adeaf3b116652
-X-GitHub-Login: tamara-schmitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350817#discussion_r1815586733
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/zram.nix | 43 +++++++++++++++++++++++++++++++++--
- 1 file changed, 41 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
+> @@ -17,12 +21,28 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  ];
+> +  nativeBuildInputs =
+> +    [
+> +      pkg-config
+> +    ]
+> +    ++ (lib.optionals stdenv.hostPlatform.isWindows [
+> +      autoreconfHook # The Windows patch modifies autotools files
+> +      (curl.override { pslSupport = false; }).dev # Provides curl-config
 
-diff --git a/nixos/modules/config/zram.nix b/nixos/modules/config/zram.nix
-index 1846ac51eea6..3dfae1c723d5 100644
---- a/nixos/modules/config/zram.nix
-+++ b/nixos/modules/config/zram.nix
-@@ -24,10 +24,21 @@ in
-         type = lib.types.bool;
-         description = ''
-           Enable in-memory compressed devices and swap space provided by the zram
--          kernel module.
-+          kernel module. This is useful if you prefer to avoid setting up a
-+          swap partition or swap file stored on a storage device.
-+
-           See [
-             https://www.kernel.org/doc/Documentation/blockdev/zram.txt
-           ](https://www.kernel.org/doc/Documentation/blockdev/zram.txt).
-+
-+          If you intend to use swap on-disk as well, then instead of using zramSwap,
-+          consider enabling
-+          [zswap](https://www.kernel.org/doc/html/latest/admin-guide/mm/zswap.html).
-+          Zswap applies more suitable heuristics in this case when using disk swap.
-+
-+          Zswap can be enabled using `boot.kernelParams = [ "zswap.enabled=1" ];`.
-+
-+          Do keep zswap disabled when using this zramSwap module though.
-         '';
-       };
- 
-@@ -92,6 +103,29 @@ in
-           as there's no gain from keeping them in RAM.
-         '';
-       };
-+
-+      recommendedTuningSettings = lib.mkOption {
-+        default = true;
-+        type = lib.types.bool;
-+        description = ''
-+          Applies some sysctls to optimize the virtual memory subsystem
-+          for zramSwap.
-+
-+          - `vm.swappiness = 150` increase swapping aka compression to be
-+            able to cache more file page data
-+          - `vm.watermark_boost_factor = 0` watermark boosting can cause unpredictable stalls as seen here:
-+            https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1861359
-+          - `vm.watermark_scale_factor = 125` initiate kswapd much earlier
-+            as zram will also apply pressure when requesting memory for
-+            compressed swap
-+          - `vm.page-cluster = 0` disables page prefetching
-+
-+          This option when enabled, sets these sysctls when you also
-+          enable the zramSwap module.
-+
-+          When zramSwap is enabled, this defaults to `true`.
-+        '';
-+      };
-     };
- 
-   };
-@@ -125,6 +159,11 @@ in
-         })
-         devices);
- 
-+    boot.kernel.sysctl = lib.mkIf cfg.recommendedTuningSettings {
-+        "vm.swappiness" = 150;
-+        "vm.watermark_boost_factor" = 0;
-+        "vm.watermark_scale_factor" = 125;
-+        "vm.page-cluster" = 0;
-+    };
-   };
--
- }
+So you mean things like `curl-config` shouldn't be used by SWORD's autotools scripts?
+
+I don't believe we're checking it for `--protocols` at all. Only for the library's existence. This override to disable `pslSupport` is only because cross-compiling the curl package for MinGW is broken due to its dependency on libpsl which depends on python3. That package currently fails because it's pulling Windows specific patches and passing them incorrectly to the patches array. Although I've fixed that logic locally, the patch set it pulls is for Python 3.11 instead of 3.12 and won't apply cleanly. Until that patchset (from Fedora's MinGW team) is updated or python3 is dropped from MinGW libpsl builds, we're stuck with this override.
+
+The only officially supported protocols for SWORD usage of libcurl is FTP, HTTP, and HTTPS, but SWORD just constructs the URL blindly and passes it to libcurl and if it supports the protocol, so be it.

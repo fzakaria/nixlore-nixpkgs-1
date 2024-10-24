@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.ihm: 1.6 -> 1.7
-Date: Thu, 24 Oct 2024 09:18:22 +0000
-Message-ID: <350902.patch.633771498472@nixpkgs.nixlore.dev>
-In-Reply-To: <350902@nixpkgs.nixlore.dev>
-References: <350902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basilk: init at 0.2.0
+Date: Thu, 24 Oct 2024 09:19:25 +0000
+Message-ID: <350812.rc1814611989@nixpkgs.nixlore.dev>
+In-Reply-To: <350812.patch.aa1cc643da0c@nixpkgs.nixlore.dev>
+References: <350812@nixpkgs.nixlore.dev> <350812.patch.aa1cc643da0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350902/commits/633771498472e02abe51e5aefbe4e6ed4fed7f21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350812#discussion_r1814611989
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ihm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ba/basilk/package.nix b/pkgs/by-name/ba/basilk/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    repo = pname;
+> +    rev = "refs/tags/${version}";
+> +    sha256 = "sha256-b77vVf+WbDNzKwGaMJvgMEMCC41h5TXmg45OM9g4v+4=";
+> +  };
+> +
+> +  cargoHash = "sha256-ZYyRUqWbwAoNaGuCXJvqWTgUm5jNpihqvPe5SsfjEq4=";
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/development/python-modules/ihm/default.nix b/pkgs/development/python-modules/ihm/default.nix
-index bf7b81b05dad..1d07533f536a 100644
---- a/pkgs/development/python-modules/ihm/default.nix
-+++ b/pkgs/development/python-modules/ihm/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "ihm";
--  version = "1.6";
-+  version = "1.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ihmwg";
-     repo = "python-ihm";
-     rev = "refs/tags/${version}";
--    hash = "sha256-G6u1z0bPC6EDVMLL9oCWi2B7AEj4UikGnSDQ8AOpuMA=";
-+    hash = "sha256-jQm8Xl2yyR+y1Leyz8naT1rFJpgK5XdUd7YgnhDuBWo=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  meta =  {
+```

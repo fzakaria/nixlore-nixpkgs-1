@@ -1,30 +1,30 @@
-From: "rseichter" <rseichter@users.noreply.github.com>
+From: "Orisphera" <Orisphera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stown: 1.2.1 -> 1.3.0
-Date: Fri, 11 Dec 2026 20:14:56 +0000
-Message-ID: <600998@nixpkgs.nixlore.dev>
+Subject: Add the --fallback option to nixos-install
+Date: Thu, 24 Oct 2024 12:58:24 +0000
+Message-ID: <352259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600998
-X-GitHub-Login: rseichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352259
+X-GitHub-Login: Orisphera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211201456.ZOwZ6iOes3_DViiZbVyJ317K-jCkcCMoA1iVs6wHes4@z>
 
-Version bump for latest [upstream feature release](https://github.com/rseichter/stown/releases/tag/1.3.0).
+**Is your feature request related to a problem? Please describe.**
+When I use `nixos-rebuild switch` and it fails, using `--fallback` usually works. However, it seems like there is no such option for `nixos-install`. As a result, installing NixOS may require a workaround I haven't tested yet (I've edited this part after submitting).
 
-## Things done
+**Describe the solution you'd like**
+Add `--fallback` to `nixos-install` that works the same as for `nixos-rebuild switch`.
 
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-- [x] Follows the automation/AI policy.
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files.
-  - [x] Ran `nixpkgs-review` on this PR.
+**Describe alternatives you've considered**
+Another possible solution is to change the CLI. For example, `nixos-rebuild switch` may be changed to `nix build --system --switch`, and `nixos-install` may be changed to `nix build --system --root /mnt`. This way, `--fallback` would work for both and it may be easier to add new options. Also, an option can be added to `nixos-install` and `nixos-rebuild` that passes arbitrary options to `nix build` or whatever they use to build.
+
+**Additional context**
+Add any other context or screenshots about the feature request here.
+
+**Priorities**
+
+Add :+1: to [issues you find important](https://github.com/NixOS/nix/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600998
-base-commit: b12de79c64c80c01b0c2c812a8b14b13d3518559
+GitHub: https://github.com/NixOS/nixpkgs/issues/352259

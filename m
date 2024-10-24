@@ -1,45 +1,66 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] electron: updates
-Date: Thu, 24 Oct 2024 18:14:36 +0000
-Message-ID: <350984@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] electron-source.electron_31: 31.6.0 -> 31.7.2
+Date: Thu, 24 Oct 2024 18:14:37 +0000
+Message-ID: <350984.patch.780e8451cfa3@nixpkgs.nixlore.dev>
+In-Reply-To: <350984@nixpkgs.nixlore.dev>
+References: <350984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350984/commits/780e8451cfa33ab58094dcc80f7bbbfac2f16c6d
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Changelog:
+  https://github.com/electron/electron/releases/tag/v31.7.2
+      - Diff:
+        https://github.com/electron/electron/compare/refs/tags/v31.6.0...v31.7.2
 ---
+ pkgs/development/tools/electron/info.json | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350984
-base-commit: 9801748d78845bda7f7b9d854edccef173a04c35
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 046de00cf35e..fbd3edaf42d4 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -964,10 +964,10 @@
+             },
+             "src/electron": {
+                 "fetcher": "fetchFromGitHub",
+-                "hash": "sha256-dw2WLjkHCt/uYXT+eZpaJ1bdB6DdMcJLjnscREp4YU8=",
++                "hash": "sha256-OlnSVTCfhl8Gl6DHG6JBi/x0G9cXar1KC3mfxcZ3y1Y=",
+                 "owner": "electron",
+                 "repo": "electron",
+-                "rev": "v31.6.0"
++                "rev": "v31.7.2"
+             },
+             "src/media/cdm/api": {
+                 "fetcher": "fetchFromGitiles",
+@@ -1211,10 +1211,10 @@
+             },
+             "src/third_party/electron_node": {
+                 "fetcher": "fetchFromGitHub",
+-                "hash": "sha256-fYx771gbZTsgEmHQf4mj3qSqmFHs8YVg4sVyUnfsmqI=",
++                "hash": "sha256-gm0mJNq6RVWfSsy7vxz44zz0OKjoH50APKOkOnI+Is8=",
+                 "owner": "nodejs",
+                 "repo": "node",
+-                "rev": "v20.17.0"
++                "rev": "v20.18.0"
+             },
+             "src/third_party/emoji-segmenter/src": {
+                 "fetcher": "fetchFromGitiles",
+@@ -1852,10 +1852,10 @@
+                 "url": "https://chromium.googlesource.com/v8/v8.git"
+             }
+         },
+-        "electron_yarn_hash": "12pcq3zzx6627igdfd5bgyismz9n21093smpd43c4aall2mn6194",
++        "electron_yarn_hash": "0mkq703idswn1qdmrm21ra58pa69hz79hyhaqnigyc854qf4k6w2",
+         "modules": "125",
+-        "node": "20.17.0",
+-        "version": "31.6.0"
++        "node": "20.18.0",
++        "version": "31.7.2"
+     },
+     "32": {
+         "chrome": "128.0.6613.186",

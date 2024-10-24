@@ -1,31 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] emacsPackages: fix build for a few hundred packages
-Date: Thu, 24 Oct 2024 04:12:33 +0000
-Message-ID: <343925.rc1814217650@nixpkgs.nixlore.dev>
-In-Reply-To: <343925.rc1813331419@nixpkgs.nixlore.dev>
-References: <343925@nixpkgs.nixlore.dev> <343925.rc1813331419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stract: init at version 0-unstable-2024-09-14
+Date: Thu, 24 Oct 2024 17:53:48 +0000
+Message-ID: <343811.rc1815492905@nixpkgs.nixlore.dev>
+In-Reply-To: <343811.patch.8a359b2b27f0@nixpkgs.nixlore.dev>
+References: <343811@nixpkgs.nixlore.dev> <343811.patch.8a359b2b27f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343925#discussion_r1814217650
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343811#discussion_r1815492905
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-> @@ -718,6 +733,812 @@ let
-> [...]
-> +
-> +        # https://github.com/brianc/jade-mode/issues/73
-> +        stylus-mode = addPackageRequires super.stylus-mode [ self.sws-mode ];
-> +
-> +        # missing optional dependencies
-> +        suggest = addPackageRequires super.suggest [ self.shut-up ];
-> +
-> +        symex = ignoreCompilationError super.symex; # elisp error
+> diff --git a/pkgs/by-name/st/stract/package.nix b/pkgs/by-name/st/stract/package.nix
+> @@ -0,0 +1,37 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  pkg-config,
+> +  openssl,
+> +  curl,
+> +  fetchurl,
 
-> My theory is that the underlying error--which this ignores--was recently fixed.
-
-I do not think so.  Many errors reported in https://github.com/drym-org/symex.el/issues/130 are in the build [log].  Those errors are not specific to nix and should be fixed upstream. 
-
-[log]: https://hydra.nixos.org/build/273770270/nixlog/1
+```suggestion
+```

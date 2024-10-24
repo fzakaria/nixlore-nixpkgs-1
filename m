@@ -1,46 +1,105 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cava: add darwin support
-Date: Thu, 24 Oct 2024 02:50:38 +0000
-Message-ID: <350822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cava: format
+Date: Thu, 24 Oct 2024 02:50:39 +0000
+Message-ID: <350822.patch.6e03f1b2c298@nixpkgs.nixlore.dev>
+In-Reply-To: <350822@nixpkgs.nixlore.dev>
+References: <350822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350822/commits/6e03f1b2c29848198f2ec62117085fb7f1bac995
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Updated derivation to support darwin and tested that it works locally.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/cava/default.nix | 65 +++++++++++++-----------
+ 1 file changed, 36 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350822
-base-commit: 9198f1d6d92f2ee211bb651d8784cf9a2b1c4cae
+diff --git a/pkgs/applications/audio/cava/default.nix b/pkgs/applications/audio/cava/default.nix
+index ed15a6df8808..71e51f103645 100644
+--- a/pkgs/applications/audio/cava/default.nix
++++ b/pkgs/applications/audio/cava/default.nix
+@@ -1,19 +1,20 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, autoreconfHook
+-, autoconf-archive
+-, alsa-lib
+-, fftw
+-, iniparser
+-, libpulseaudio
+-, pipewire
+-, ncurses
+-, pkgconf
+-, SDL2
+-, libGL
+-, withSDL2 ? false
+-, withPipewire ? true
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  autoconf-archive,
++  alsa-lib,
++  fftw,
++  iniparser,
++  libpulseaudio,
++  pipewire,
++  ncurses,
++  pkgconf,
++  SDL2,
++  libGL,
++  withSDL2 ? false,
++  withPipewire ? true,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -27,18 +28,21 @@ stdenv.mkDerivation rec {
+     hash = "sha256-y6RslsU/zmr0Ai/rnr73N3OtjuBcWa3JCwh9P5GkNss=";
+   };
+ 
+-  buildInputs = [
+-    alsa-lib
+-    fftw
+-    libpulseaudio
+-    ncurses
+-    iniparser
+-  ] ++ lib.optionals withSDL2 [
+-    SDL2
+-    libGL
+-  ] ++ lib.optionals withPipewire [
+-    pipewire
+-  ];
++  buildInputs =
++    [
++      alsa-lib
++      fftw
++      libpulseaudio
++      ncurses
++      iniparser
++    ]
++    ++ lib.optionals withSDL2 [
++      SDL2
++      libGL
++    ]
++    ++ lib.optionals withPipewire [
++      pipewire
++    ];
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+@@ -54,7 +58,10 @@ stdenv.mkDerivation rec {
+     description = "Console-based Audio Visualizer for Alsa";
+     homepage = "https://github.com/karlstav/cava";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ offline mirrexagon ];
++    maintainers = with maintainers; [
++      offline
++      mirrexagon
++    ];
+     platforms = platforms.linux;
+     mainProgram = "cava";
+   };

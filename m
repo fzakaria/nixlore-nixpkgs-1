@@ -1,31 +1,31 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] openjdk21: 21.0.4+7 -> 21.0.5+11
-Date: Thu, 24 Oct 2024 21:06:20 +0000
-Message-ID: <351025.patch.fc8beb4a6a02@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] openjdk23: 23-ga -> 23.0.1+11
+Date: Thu, 24 Oct 2024 21:06:21 +0000
+Message-ID: <351025.patch.860924d70406@nixpkgs.nixlore.dev>
 In-Reply-To: <351025@nixpkgs.nixlore.dev>
 References: <351025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351025/commits/fc8beb4a6a025b7fceea8c2a597543c0cfcbac92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351025/commits/860924d70406ee12fb85edf08871c285a7a228ea
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/21/source.json | 4 ++--
+ pkgs/development/compilers/openjdk/23/source.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/21/source.json b/pkgs/development/compilers/openjdk/21/source.json
-index d0db28246a84..9808423ccff1 100644
---- a/pkgs/development/compilers/openjdk/21/source.json
-+++ b/pkgs/development/compilers/openjdk/21/source.json
+diff --git a/pkgs/development/compilers/openjdk/23/source.json b/pkgs/development/compilers/openjdk/23/source.json
+index b47426326ecd..d56aeb591498 100644
+--- a/pkgs/development/compilers/openjdk/23/source.json
++++ b/pkgs/development/compilers/openjdk/23/source.json
 @@ -1,6 +1,6 @@
  {
--  "hash": "sha256-+xpQtQ1IQ7btVWnENT9XS5A/2VP101/+XR3BMo8BqYI=",
-+  "hash": "sha256-H28Hp1SzANkrgnC6xdkiSEcRK6bm8BcT/lbJDEUvRYY=",
+-  "hash": "sha256-lcLnWAiskWindOqWmOWiIHiYKXGSJZK4d20k19QZfrE=",
++  "hash": "sha256-Sl0aEtndzlyuwMtcjOeDe2CVls89ONzicP5IXhAU2FA=",
    "owner": "openjdk",
-   "repo": "jdk21u",
--  "rev": "jdk-21.0.4+7"
-+  "rev": "refs/tags/jdk-21.0.5+11"
+   "repo": "jdk23u",
+-  "rev": "jdk-23-ga"
++  "rev": "refs/tags/jdk-23.0.1+11"
  }

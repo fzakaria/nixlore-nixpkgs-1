@@ -1,34 +1,24 @@
-From: "Jappie3" <jasper22034@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wayfreeze: add jappie3 as maintainer
-Date: Thu, 24 Oct 2024 11:13:57 +0000
-Message-ID: <350921.patch.6b270f042cd4@nixpkgs.nixlore.dev>
-In-Reply-To: <350921@nixpkgs.nixlore.dev>
-References: <350921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] difftastic: 0.60.0 -> 0.61.0
+Date: Thu, 24 Oct 2024 11:14:44 +0000
+Message-ID: <350907.c2434990268@nixpkgs.nixlore.dev>
+In-Reply-To: <350907@nixpkgs.nixlore.dev>
+References: <350907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350921/commits/6b270f042cd4ca23f55e5079e24d6c917c19a6bc
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350907#issuecomment-2434990268
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wayfreeze/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/wa/wayfreeze/package.nix b/pkgs/by-name/wa/wayfreeze/package.nix
-index b679bc6f1fde..bd497113d838 100644
---- a/pkgs/by-name/wa/wayfreeze/package.nix
-+++ b/pkgs/by-name/wa/wayfreeze/package.nix
-@@ -26,7 +26,10 @@ rustPlatform.buildRustPackage {
-     description = "Tool to freeze the screen of a Wayland compositor";
-     homepage = "https://github.com/Jappie3/wayfreeze";
-     license = licenses.agpl3Only;
--    maintainers = with lib.maintainers; [ purrpurrn ];
-+    maintainers = with lib.maintainers; [
-+      purrpurrn
-+      jappie3 /* upstream dev */
-+    ];
-     mainProgram = "wayfreeze";
-     platforms = platforms.linux;
-   };
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-350907-to-release-24.05 origin/release-24.05
+cd .worktree/backport-350907-to-release-24.05
+git switch --create backport-350907-to-release-24.05
+git cherry-pick -x 1def0b659601ec52f2afb58cd0e3fdeb3996b1ee
+```

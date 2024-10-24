@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k0sctl: 0.19.0 -> 0.19.1
-Date: Thu, 24 Oct 2024 07:16:03 +0000
-Message-ID: <350886.patch.e0f4d30be5d1@nixpkgs.nixlore.dev>
-In-Reply-To: <350886@nixpkgs.nixlore.dev>
-References: <350886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] open{jdk{8,11,17,21,23},jfx{17,21,23}}: deduplicate
+Date: Thu, 24 Oct 2024 07:17:34 +0000
+Message-ID: <350736.rc1814405022@nixpkgs.nixlore.dev>
+In-Reply-To: <350736.rc1814195904@nixpkgs.nixlore.dev>
+References: <350736@nixpkgs.nixlore.dev> <350736.rc1814195904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350886/commits/e0f4d30be5d1f1e50a7244b2d570aaced95da4ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736#discussion_r1814405022
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/k0sctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/openjdk/generic.nix b/pkgs/development/compilers/openjdk/generic.nix
+> @@ -0,0 +1,664 @@
+> [...]
+> +      libXrandr
+> +      fontconfig
+> +      jdk-bootstrap'
+> +    ]
+> +    ++ lib.optionals (!headless && enableGtk) [
+> +      (if atLeast11 then gtk3 else gtk2)
+> +      glib
+> +    ];
 
-diff --git a/pkgs/applications/networking/cluster/k0sctl/default.nix b/pkgs/applications/networking/cluster/k0sctl/default.nix
-index 9e437398315b..7c7fdbf248a4 100644
---- a/pkgs/applications/networking/cluster/k0sctl/default.nix
-+++ b/pkgs/applications/networking/cluster/k0sctl/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "k0sctl";
--  version = "0.19.0";
-+  version = "0.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "k0sproject";
-     repo = "k0sctl";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-86MLQdXc10bvDFeq3ImD19ytjVPVD19eJzicIo6oJZc=";
-+    hash = "sha256-6mvSVbSTPFiAIDxNQUmgFmS+3v3RUh10Y552u9bHOn0=";
-   };
- 
--  vendorHash = "sha256-eKim5F8bKC1UOY+lOo0NSHOzXuMOcnBjkjm3/vDkGEM=";
-+  vendorHash = "sha256-Hl/eSFbwFiuSaaPh5blWFfz6m4VNrS5mYL8ehQlb90I=";
- 
-   ldflags = [
-     "-s"
+BTW, the ordering is semantically meaningful when multiple packages contain the same libraries or similar.

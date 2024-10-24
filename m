@@ -1,29 +1,27 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sword: fix crossbuild
-Date: Thu, 24 Oct 2024 08:50:31 +0000
-Message-ID: <350817.rc1814556364@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2024 08:51:26 +0000
+Message-ID: <350817.rc1814557900@nixpkgs.nixlore.dev>
 In-Reply-To: <350817.patch.7fe6b3351aff@nixpkgs.nixlore.dev>
 References: <350817@nixpkgs.nixlore.dev> <350817.patch.7fe6b3351aff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350817#discussion_r1814556364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350817#discussion_r1814557900
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
-> @@ -33,18 +57,34 @@ stdenv.mkDerivation (finalAttrs: {
+> @@ -17,12 +24,29 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  # script doesn't allow the final linkage to happen with autotools
-> +  cmakeFlags = lib.optionals isWindows [
-> +    "-DLIBSWORD_LIBRARY_TYPE=Shared"
-> +    "-DCROSS_COMPILE_MINGW32=TRUE"
-> +    "-DICU_CONFIG_OPTS=\"--no-verify\""
->    ];
->  
-> +  CXXFLAGS =
+> -    curl
+> -  ];
+> +  nativeBuildInputs =
+> +    [
+> +      pkg-config
+> +    ]
+> +    ++ (lib.optionals isWindows [
+> +      cmake
 
-```suggestion
-  env.CXXFLAGS =
-```
+Why not to use cmake everywhere?

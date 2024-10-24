@@ -1,47 +1,84 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-tinymce: init at 4.1.0
-Date: Thu, 24 Oct 2024 06:08:39 +0000
-Message-ID: <350865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-tinymce: init at 4.1.0
+Date: Thu, 24 Oct 2024 06:08:40 +0000
+Message-ID: <350865.patch.72a2c4e51c1e@nixpkgs.nixlore.dev>
+In-Reply-To: <350865@nixpkgs.nixlore.dev>
+References: <350865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350865/commits/72a2c4e51c1e0de98f8dde3ccc08ba6fc80858fe
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addming module [django-tinymce](https://github.com/jazzband/django-tinymce), a „Django application that contains a widget to render a form field as a TinyMCE editor“.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/django-tinymce/default.nix | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-tinymce/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350865
-base-commit: e5f2dd9e3cdbeb99d59ef4291fb5000a74d3cd7d
+diff --git a/pkgs/development/python-modules/django-tinymce/default.nix b/pkgs/development/python-modules/django-tinymce/default.nix
+new file mode 100644
+index 000000000000..a0eb660c1da9
+--- /dev/null
++++ b/pkgs/development/python-modules/django-tinymce/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  django,
++  pythonOlder,
++  setuptools,
++  pytestCheckHook,
++  pytest-django,
++}:
++
++buildPythonPackage rec {
++  pname = "django-tinymce";
++  version = "4.1.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    inherit version;
++    pname = "django_tinymce";
++    hash = "sha256-AuO3DpQP0pnw++9DFa7lwYVmTh64zTlrF2ljlU5DV8k=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ django ];
++
++  DJANGO_SETTINGS_MODULE = "tests.settings";
++
++  checkInputs = [
++    pytest-django
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "tinymce" ];
++
++  meta = {
++    description = "Django application that contains a widget to render a form field as a TinyMCE editor";
++    homepage = "https://github.com/jazzband/django-tinymce";
++    changelog = "https://github.com/jazzband/django-tinymce/blob/${version}/CHANGELOG.rst";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.onny ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1222a3ddb722..7b24337d46fa 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3566,6 +3566,8 @@ self: super: with self; {
+ 
+   django-timezone-field = callPackage ../development/python-modules/django-timezone-field { };
+ 
++  django-tinymce = callPackage ../development/python-modules/django-tinymce { };
++
+   django-treebeard = callPackage ../development/python-modules/django-treebeard { };
+ 
+   django-two-factor-auth = callPackage ../development/python-modules/django-two-factor-auth { };

@@ -1,15 +1,17 @@
-From: "b-m-f" <b-m-f@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qiskit: 1.0.1 -> 1.1.1
-Date: Thu, 24 Oct 2024 18:33:51 +0000
-Message-ID: <322715.closed.1729794831@nixpkgs.nixlore.dev>
-In-Reply-To: <322715@nixpkgs.nixlore.dev>
-References: <322715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.jekyll-compose: init at 0.12.0
+Date: Thu, 24 Oct 2024 20:18:25 +0000
+Message-ID: <322694.r2393630463@nixpkgs.nixlore.dev>
+In-Reply-To: <322694@nixpkgs.nixlore.dev>
+References: <322694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322715
-X-GitHub-Login: b-m-f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322694#pullrequestreview-2393630463
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

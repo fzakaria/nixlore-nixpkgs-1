@@ -1,15 +1,15 @@
-From: "ChanceHarrison" <ChanceHarrison@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.librespot
-Date: Thu, 24 Oct 2024 12:31:37 +0000
-Message-ID: <350243.c2435167638@nixpkgs.nixlore.dev>
-In-Reply-To: <350243@nixpkgs.nixlore.dev>
-References: <350243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/transmission: improvements
+Date: Thu, 24 Oct 2024 13:18:28 +0000
+Message-ID: <350085.c2435276944@nixpkgs.nixlore.dev>
+In-Reply-To: <350085@nixpkgs.nixlore.dev>
+References: <350085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350243#issuecomment-2435167638
-X-GitHub-Login: ChanceHarrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350085#issuecomment-2435276944
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding the environment variable at build-time doesn't seem to be enough, and something feels very wrong about polluting the user environment variables to get `zotify` or other dependent programs to actually run. It isn't clear to me what the "right" fix is.
+And do you know why setting downloadDirPermissions to null makes it 755? I'll add a note about that to the description.

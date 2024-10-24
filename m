@@ -1,27 +1,20 @@
-From: "qixxer" <qixxer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: there is no game in the launcher
-Date: Thu, 24 Oct 2024 07:51:30 +0000
-Message-ID: <350892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum-grs: refactor
+Date: Thu, 24 Oct 2024 07:53:15 +0000
+Message-ID: <350889.c2434554546@nixpkgs.nixlore.dev>
+In-Reply-To: <350889@nixpkgs.nixlore.dev>
+References: <350889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350892
-X-GitHub-Login: qixxer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350889#issuecomment-2434554546
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Result of `nixpkgs-review pr 350889` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-why not add a game that hasn't been hacked yet?
-I have a steam game, let's say final fantasy 16, I have a third-party account that I use offline
+  2 packages built:
 
-### Steps to reproduce
-
-why not add this game to the launcher, I will add it there myself and it will be saved and record achievements
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/350892
+- electrum-grs
+- electrum-grs.dist

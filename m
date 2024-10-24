@@ -1,33 +1,40 @@
-From: "zi3m5f" <113244000+zi3m5f@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appimage-run: add xdg-user-dirs for flutter apps
-Date: Thu, 24 Oct 2024 15:08:02 +0000
-Message-ID: <350962.patch.375458eb1769@nixpkgs.nixlore.dev>
-In-Reply-To: <350962@nixpkgs.nixlore.dev>
-References: <350962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Pantheon updates 2024-10-24
+Date: Thu, 24 Oct 2024 15:11:10 +0000
+Message-ID: <350963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350962/commits/375458eb17697c4d332311f0af61e519675f0c92
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350963
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many flutter apps indirectly depend on `xdg-user-dir` being in PATH by using `path_provider` which in turn uses `xdg_directories`. See the flutter packages for more:
+/cc https://github.com/NixOS/nixpkgs/pull/312449
 
-https://github.com/flutter/packages/blob/a87eddf0c281d5d017093125c1a8d9161257741f/packages/xdg_directories/lib/xdg_directories.dart#L188
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/appimage/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
-index 2faf818d24ea..935387f670f6 100644
---- a/pkgs/build-support/appimage/default.nix
-+++ b/pkgs/build-support/appimage/default.nix
-@@ -121,6 +121,7 @@ rec {
-         xorg.xrandr
-         which
-         perl
-+        xdg-user-dirs # flutter desktop apps
-         xdg-utils
-         iana-etc
-         krb5
+GitHub: https://github.com/NixOS/nixpkgs/pull/350963
+base-commit: a2b446ef94906f6d738ffce0202090809bbcae26

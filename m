@@ -1,67 +1,47 @@
-From: "antipatico" <antipatico@users.noreply.github.com>
+From: "ttrssreal" <ttrssreal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkgs.vscode-extensions.ban.spellright: command 'spellright:*' not found
-Date: Thu, 24 Oct 2024 14:45:43 +0000
-Message-ID: <350960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] burpsuite: update libudev dependency for built-in browser
+Date: Thu, 24 Oct 2024 14:46:47 +0000
+Message-ID: <350961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350960
-X-GitHub-Login: antipatico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350961
+X-GitHub-Login: ttrssreal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The `vscode-extension.ban.spellright` does pkg not work, throwing `command not found` for any selection in the `CTRL+SHIFT+P` menu.
+It seems the inbuilt Chromium browser now links against a new version of libudev (`libudev.so.1`), meaning it fails to launch. Bumping package `libudev0-shim` -> `udev` seems to resolve the issue.
 
-### Steps To Reproduce
-1. Install `vscode-with-extension` and add  `vscode.ban.spellright` to your list of extensions.
-2. Open a file
-3. Select a `Spellright: ...` item in the `CTRL+SHIFT+P` menu
+## Things done
 
-### Expected behavior
-The extension should work and not throw any error.
-
-### Screenshots
-![image](https://github.com/user-attachments/assets/f6d7d687-6815-47f0-a25c-6d131e6a86d0)
-
-
-### Additional context
-This is how I installed vscode / vscodium (tested and not working on both):
-```nix
-environment.systemPackages = with pkgs; [
-      (vscode-with-extensions.override {
-        vscode = vscodium;
-        vscodeExtensions = with vscode-extensions; [
-          jnoortheen.nix-ide
-          mkhl.direnv
-          ms-python.python
-          llvm-vs-code-extensions.vscode-clangd
-          ban.spellright
-          # ms-python.vscode-pylance
-        ];
-      })
-];
-```
-
-### Notify maintainers
-@jackyliu16 
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.56, NixOS, 24.05 (Uakari), 24.05.20241019.a9b86fc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/350960
+GitHub: https://github.com/NixOS/nixpkgs/pull/350961
+base-commit: 23ca692e3683f5c098c3879f5c3609e773cfe030

@@ -1,41 +1,63 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-show-asm: 0.2.39 -> 0.2.41
-Date: Thu, 24 Oct 2024 06:14:09 +0000
-Message-ID: <350874.patch.75605cea3f8a@nixpkgs.nixlore.dev>
-In-Reply-To: <350874@nixpkgs.nixlore.dev>
-References: <350874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.parallel: init at 1.2.4
+Date: Thu, 24 Oct 2024 06:15:13 +0000
+Message-ID: <350771.c2434388388@nixpkgs.nixlore.dev>
+In-Reply-To: <350771@nixpkgs.nixlore.dev>
+References: <350771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350874/commits/75605cea3f8ac68b2465607590f6b2190a500186
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350771#issuecomment-2434388388
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/development/tools/rust/cargo-show-asm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hey thanks for the PR!
 
-diff --git a/pkgs/development/tools/rust/cargo-show-asm/default.nix b/pkgs/development/tools/rust/cargo-show-asm/default.nix
-index 80af89869c14..049ef9faf03a 100644
---- a/pkgs/development/tools/rust/cargo-show-asm/default.nix
-+++ b/pkgs/development/tools/rust/cargo-show-asm/default.nix
-@@ -9,14 +9,14 @@
+I've been reviewing it and here's a patch improving it:
+
+```diff
+❯ git diff
+diff --git i/pkgs/development/php-packages/parallel/default.nix w/pkgs/development/php-packages/parallel/default.nix
+index 74cdf222b95e..74296f1ec493 100644
+--- i/pkgs/development/php-packages/parallel/default.nix
++++ w/pkgs/development/php-packages/parallel/default.nix
+@@ -1,30 +1,22 @@
+ {
++  buildPecl,
+   lib,
+   pkgs,
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-show-asm";
--  version = "0.2.39";
-+  version = "0.2.41";
+ let
+-  versionData = {
+-    version = "1.2.4";
+-    hash = "sha256-s9W9aZpQsJLdzZ/d2E1iGDsMTAAjeWbOgWeKP6nNp0A=";
+-  };
+-
+   # parallel requires ZTS support
+   php = pkgs.php.override { ztsSupport = true; };
+-
+-  buildPecl = pkgs.callPackage ../../../build-support/php/build-pecl.nix {
+-    php = php.unwrapped;
+-  };
+-
+ in
+-buildPecl {
+-  inherit (versionData) version hash;
++(buildPecl.override { php = php.unwrapped; }) {
+   pname = "parallel";
++  version = "1.2.4";
++  hash = "sha256-s9W9aZpQsJLdzZ/d2E1iGDsMTAAjeWbOgWeKP6nNp0A=";
  
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-fGUx2SOgs5IF7KTr36fHktykrFkxqLWp4CWVGOZ+MeM=";
-+    hash = "sha256-U9i/xp9WxMYf4GMsZB7qYOpuuuEw4mWZp+ZEyguGtQQ=";
+-  meta = with lib; {
++  meta = {
+     description = "Parallel concurrency API";
+-    license = licenses.php301;
+     homepage = "https://pecl.php.net/package/parallel";
+-    maintainers = teams.php.members;
++    license = lib.licenses.php301;
++    maintainers = lib.teams.php.members;
    };
- 
--  cargoHash = "sha256-iCHf4/bqICZ0bTeFFeVopU0Yl8VbxRd+Cr4WucuptVk=";
-+  cargoHash = "sha256-eUaEpex9x9bdqPJ4p5QvkWKaxs3ih4Gb9+4deGBZgXU=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+ }
+```

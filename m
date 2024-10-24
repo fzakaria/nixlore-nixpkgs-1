@@ -1,27 +1,17 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sword: fix crossbuild
-Date: Thu, 24 Oct 2024 18:38:41 +0000
-Message-ID: <350817.rc1815544243@nixpkgs.nixlore.dev>
-In-Reply-To: <350817.rc1814557900@nixpkgs.nixlore.dev>
-References: <350817@nixpkgs.nixlore.dev> <350817.rc1814557900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-power: 1.2.1 -> 1.2.2
+Date: Thu, 24 Oct 2024 18:40:45 +0000
+Message-ID: <350954.rc1815546605@nixpkgs.nixlore.dev>
+In-Reply-To: <350954.rc1815258462@nixpkgs.nixlore.dev>
+References: <350954@nixpkgs.nixlore.dev> <350954.rc1815258462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350817#discussion_r1815544243
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350954#discussion_r1815546605
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
-> @@ -17,12 +24,29 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    curl
-> -  ];
-> +  nativeBuildInputs =
-> +    [
-> +      pkg-config
-> +    ]
-> +    ++ (lib.optionals isWindows [
-> +      cmake
+> diff --git a/pkgs/by-name/sy/system76-power/Cargo.lock b/pkgs/by-name/sy/system76-power/Cargo.lock
 
-Correct. Autotools is the first class citizen. Supporting Cmake is a "best effort only". And now that the autotools supports cross compiling, there isn't any reason we would need to pursue converting this derivation to Cmake. The only extra feature it offers at the moment is Python and Perl bindings through Swig, which we are not building.
+Upstream is open to it, I can make a PR or you can. Just let me know and I'll get it handled either way.

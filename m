@@ -1,15 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.wandb: 0.16.0 -> 0.18.5
-Date: Thu, 24 Oct 2024 10:02:51 +0000
-Message-ID: <350098.c2434840043@nixpkgs.nixlore.dev>
-In-Reply-To: <350098@nixpkgs.nixlore.dev>
-References: <350098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/transmission: improvements
+Date: Thu, 24 Oct 2024 10:19:07 +0000
+Message-ID: <350085.c2434877924@nixpkgs.nixlore.dev>
+In-Reply-To: <350085@nixpkgs.nixlore.dev>
+References: <350085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350098#issuecomment-2434840043
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350085#issuecomment-2434877924
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took the decision to merge it so we can move on, let's iterate on this later if @samuela has some other concerns.
+> How do I add a user to multiple groups declaratively though?
+
+```nix
+users.users."diniamo".extraGroups = [ config.transmission.group ];
+```
+Or:
+```nix
+users.groups.${config.transmission.group}.members = [ "diniamo" ];
+```

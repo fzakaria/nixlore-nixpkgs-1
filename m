@@ -1,15 +1,22 @@
-From: "RemcoSchrijver" <RemcoSchrijver@users.noreply.github.com>
+From: "moleculezz" <moleculezz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flutter can't detect built-in Android Studio JDK (JBR) and connected device
-Date: Wed, 23 Oct 2024 14:07:13 +0000
-Message-ID: <309467.closed.1729692433@nixpkgs.nixlore.dev>
-In-Reply-To: <309467@nixpkgs.nixlore.dev>
-References: <309467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfstudio: added version 2024.0.0
+Date: Thu, 24 Oct 2024 12:44:56 +0000
+Message-ID: <309526.c2435197092@nixpkgs.nixlore.dev>
+In-Reply-To: <309526@nixpkgs.nixlore.dev>
+References: <309526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309467
-X-GitHub-Login: RemcoSchrijver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309526#issuecomment-2435197092
+X-GitHub-Login: moleculezz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> ```
+> { pdfstudioFlake, ... }:
+> {
+>   environment.systemPackages = [ (import pdfstudio2024 { system = "x86_64-linux"; config.allowUnfree = true; }).pdfstudio2024 ];
+> }
+> ```
+
+Should be `[( import pdfstudioFlake { ....`

@@ -1,27 +1,30 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
-Date: Sun, 20 Oct 2024 19:45:50 +0000
-Message-ID: <265771.rc1807930172@nixpkgs.nixlore.dev>
-In-Reply-To: <265771.rc1807919374@nixpkgs.nixlore.dev>
-References: <265771@nixpkgs.nixlore.dev> <265771.rc1807919374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dyon: init at 0.49.1
+Date: Thu, 24 Oct 2024 07:32:03 +0000
+Message-ID: <265693.rc1814425419@nixpkgs.nixlore.dev>
+In-Reply-To: <265693.patch.495cd0e79715@nixpkgs.nixlore.dev>
+References: <265693@nixpkgs.nixlore.dev> <265693.patch.495cd0e79715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1807930172
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265693#discussion_r1814425419
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dorion/package.nix b/pkgs/by-name/do/dorion/package.nix
-> @@ -1,65 +1,192 @@
+> diff --git a/pkgs/by-name/dy/dyon/package.nix b/pkgs/by-name/dy/dyon/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> -  ];
-> +  frontend = stdenv.mkDerivation {
-> +    pname = "dorion-ui";
-> +    inherit version src;
+> +  cargoBuildFlags = [ "--examples" ];
 > +
-> +    pnpmDeps = pnpm.fetchDeps {
-> +      inherit pname version src;
-> +      hash = "sha256-Exl70+eeGpzn84Wt4RzEfA12fVASuJkVXYgR1dvXL3U=";
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    target=${rust.toRustTargetSpec stdenv.hostPlatform}
+> +    mkdir -p $out/bin
+> +    cp target/$target/release/examples/dyon target/$target/release/examples/dyonrun $out/bin
 
-Done package still broken though.
+```suggestion
+    mkdir -p $out/bin
+    cp target/*/release/examples/{dyon,dyonrun} $out/bin
+```

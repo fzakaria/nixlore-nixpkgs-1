@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: use lore URL for netfilter fix, remove linux 6.10 (EOL)
-Date: Thu, 24 Oct 2024 10:28:41 +0000
-Message-ID: <350757.c2434897738@nixpkgs.nixlore.dev>
-In-Reply-To: <350757@nixpkgs.nixlore.dev>
-References: <350757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] open{jdk{8,11,17,21,23},jfx{17,21,23}}: deduplicate
+Date: Thu, 24 Oct 2024 10:32:23 +0000
+Message-ID: <350736.c2434904981@nixpkgs.nixlore.dev>
+In-Reply-To: <350736@nixpkgs.nixlore.dev>
+References: <350736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350757#issuecomment-2434897738
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736#issuecomment-2434904981
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure if "shouldn't" is good enough if there's an alternative. @alyssais what's your opinion on this?
+Base branch eval error was fixed.
 
-Not fussed but lore is probably slightly better until it's in mainline as long as the diff is the same, especially since we could then use fetchurl.
+@ofborg eval

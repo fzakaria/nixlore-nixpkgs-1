@@ -1,39 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcc: 0.131.0 -> 0.131.1
-Date: Thu, 24 Oct 2024 13:37:58 +0000
-Message-ID: <350947.patch.b24921bc7c81@nixpkgs.nixlore.dev>
-In-Reply-To: <350947@nixpkgs.nixlore.dev>
-References: <350947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] open{jdk{8,11,17,21,23},jfx{17,21,23}}: deduplicate
+Date: Thu, 24 Oct 2024 13:38:50 +0000
+Message-ID: <350736.c2435326515@nixpkgs.nixlore.dev>
+In-Reply-To: <350736@nixpkgs.nixlore.dev>
+References: <350736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350947/commits/b24921bc7c8161907016ea43bcfe8e8e38835949
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736#issuecomment-2435326515
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.131.1
----
- pkgs/servers/home-automation/evcc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
-index fe8942c12bdc..ebce97dcc464 100644
---- a/pkgs/servers/home-automation/evcc/default.nix
-+++ b/pkgs/servers/home-automation/evcc/default.nix
-@@ -16,13 +16,13 @@
- 
- buildGoModule rec {
-   pname = "evcc";
--  version = "0.131.0";
-+  version = "0.131.1";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     rev = version;
--    hash = "sha256-iR+qBRaDmk39wGigz734kS5hn/grX+ulZvytNYQW4bo=";
-+    hash = "sha256-GEIiAjurbLLY+HMOxP40E3plZe2EsS82mxKSj9wheQI=";
-   };
- 
-   vendorHash = "sha256-T3SmFnGOw6AJaji4tR1uK+lQj8JNcUMJErUuhwdg3gA=";
+The rebuilds are from the fact that I do `openjfx ? …default…` to support the existing pattern of overriding `openjfx`, but of course `openjfx` is an existing alias and that results in the default never being used. Thinking about what to do here to hopefully maintain interface compatibility without compromising the ability to move OpenJDK into `by-name`. It may be that the best option is to break `by-name` compatibility for now and batch interface‐breaking changes when doing further refactors. Or just fix the few in‐tree users and accept a minor breaking change to the interface; there’s already technically some slight differences (e.g. the `openjdk21-bootstrap` argument is gone). Open to thoughts here.

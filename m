@@ -1,17 +1,15 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-klipper-exporter: init at v0.11.2
-Date: Wed, 23 Oct 2024 14:27:39 +0000
-Message-ID: <348187.c2432407740@nixpkgs.nixlore.dev>
-In-Reply-To: <348187@nixpkgs.nixlore.dev>
-References: <348187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/getty: add option to autologin once per boot, take 2
+Date: Thu, 24 Oct 2024 05:59:01 +0000
+Message-ID: <348236.c2434367983@nixpkgs.nixlore.dev>
+In-Reply-To: <348236@nixpkgs.nixlore.dev>
+References: <348236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348187#issuecomment-2432407740
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348236#issuecomment-2434367983
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- > We can make a follow-up PR to address the remaining issues.
-
-I can make a follow up when I have time in the next few days, to correct the plaintext API key.
+It seems Hydra has finally been update to Nix 2.24.8, which includes the fix.

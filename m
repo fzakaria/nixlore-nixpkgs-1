@@ -1,46 +1,38 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python312Packages.nipype: remove deprecated codecov dependency
-Date: Thu, 24 Oct 2024 06:02:16 +0000
-Message-ID: <350862.patch.fe20b932397c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python312Packages.slack-sdk: remove deprecated codecov dependency
+Date: Thu, 24 Oct 2024 06:02:17 +0000
+Message-ID: <350862.patch.e0ef6a6132c2@nixpkgs.nixlore.dev>
 In-Reply-To: <350862@nixpkgs.nixlore.dev>
 References: <350862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350862/commits/fe20b932397c734fcc9aa68d015a1845dd207670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350862/commits/e0ef6a6132c256eb40ae1ea742e0b92c6a149af0
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nipype/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/python-modules/slack-sdk/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
-index 6169a0f69da3..a6a7a45edef1 100644
---- a/pkgs/development/python-modules/nipype/default.nix
-+++ b/pkgs/development/python-modules/nipype/default.nix
-@@ -29,7 +29,6 @@
-   simplejson,
-   traits,
-   xvfbwrapper,
+diff --git a/pkgs/development/python-modules/slack-sdk/default.nix b/pkgs/development/python-modules/slack-sdk/default.nix
+index 2f4c2d0f0081..57544c7401b7 100644
+--- a/pkgs/development/python-modules/slack-sdk/default.nix
++++ b/pkgs/development/python-modules/slack-sdk/default.nix
+@@ -4,7 +4,6 @@
+   aiohttp,
+   boto3,
+   buildPythonPackage,
 -  codecov,
-   # other dependencies
-   which,
-   bash,
-@@ -56,7 +55,6 @@ buildPythonPackage rec {
-       --replace "/usr/bin/env bash" "${bash}/bin/bash"
-   '';
- 
--
-   pythonRelaxDeps = [ "traits" ];
- 
-   propagatedBuildInputs = [
-@@ -83,7 +81,6 @@ buildPythonPackage rec {
+   fetchFromGitHub,
+   flake8,
+   flask-sockets,
+@@ -50,7 +49,6 @@ buildPythonPackage rec {
+   ];
  
    nativeCheckInputs = [
-     pybids
 -    codecov
-     glibcLocales
-     mock
-     pytest
+     flake8
+     flask-sockets
+     moto

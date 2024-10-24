@@ -1,27 +1,17 @@
-From: "gusgibbon" <gusgibbon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Package openfoam-org and add openfoam NixOS module
-Date: Thu, 24 Oct 2024 17:23:52 +0000
-Message-ID: <329527.rc1815451035@nixpkgs.nixlore.dev>
-In-Reply-To: <329527.rc1815290487@nixpkgs.nixlore.dev>
-References: <329527@nixpkgs.nixlore.dev> <329527.rc1815290487@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2024 17:48:14 +0000
+Message-ID: <329527.c2435977112@nixpkgs.nixlore.dev>
+In-Reply-To: <329527@nixpkgs.nixlore.dev>
+References: <329527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329527#discussion_r1815451035
-X-GitHub-Login: gusgibbon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329527#issuecomment-2435977112
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openfoam-org/package.nix b/pkgs/by-name/op/openfoam-org/package.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +    bash
-> +    m4
-> +    flex
-> +    bison
-> +  ];
-> +  buildInputs = [
-> +    fftw
-> +    mpi
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I believe you are correct, I probably just left that in there when packaging this.
+https://discourse.nixos.org/t/package-openfoam-for-nixpkgs/47096/5

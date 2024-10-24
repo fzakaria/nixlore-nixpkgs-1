@@ -1,35 +1,15 @@
-From: "mobo" <morgan.bohn@pc-scol.fr>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add dotmobo
-Date: Thu, 24 Oct 2024 10:17:01 +0000
-Message-ID: <350911.patch.4acbb94bcc3a@nixpkgs.nixlore.dev>
-In-Reply-To: <350911@nixpkgs.nixlore.dev>
-References: <350911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
+Date: Thu, 24 Oct 2024 10:18:33 +0000
+Message-ID: <350751.c2434876662@nixpkgs.nixlore.dev>
+In-Reply-To: <350751@nixpkgs.nixlore.dev>
+References: <350751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350911/commits/4acbb94bcc3a52f0884ac0ed8a4fe0887846bd18
-X-GitHub-Login: dotmobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#issuecomment-2434876662
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 32e1faf84fa4..9d3b300aa66c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5673,6 +5673,12 @@
-     githubId = 6806011;
-     name = "Robert Schütz";
-   };
-+  dotmobo = {
-+    email = "morgan.bohn@gmail.com";
-+    github = "dotmobo";
-+    githubId = 1997638;
-+    name = ".mobo";
-+  };
-   dottedmag = {
-     email = "dottedmag@dottedmag.net";
-     github = "dottedmag";
+More like 13¾ hours, for what it’s worth. I agree that we should be okay for time (sorry that I can’t review properly myself, I have my own PRs to rush in before the freeze).

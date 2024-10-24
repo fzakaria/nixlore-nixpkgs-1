@@ -1,84 +1,15 @@
-From: "RaHoni" <honisuess@gmail.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factorio: 2.0.9 -> 2.0.10
-Date: Thu, 24 Oct 2024 17:21:26 +0000
-Message-ID: <350980.patch.6db8aafdc32b@nixpkgs.nixlore.dev>
-In-Reply-To: <350980@nixpkgs.nixlore.dev>
-References: <350980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotatogram-desktop: switch to qt5 build
+Date: Thu, 24 Oct 2024 17:23:17 +0000
+Message-ID: <350831.c2435902334@nixpkgs.nixlore.dev>
+In-Reply-To: <350831@nixpkgs.nixlore.dev>
+References: <350831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350980/commits/6db8aafdc32b2bb6d84cd5991d0e59e6f32dca37
-X-GitHub-Login: RaHoni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350831#issuecomment-2435902334
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/factorio/versions.json | 32 +++++++++++++-------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
-
-diff --git a/pkgs/by-name/fa/factorio/versions.json b/pkgs/by-name/fa/factorio/versions.json
-index 701052130b5d..12c9da35eecb 100644
---- a/pkgs/by-name/fa/factorio/versions.json
-+++ b/pkgs/by-name/fa/factorio/versions.json
-@@ -14,14 +14,14 @@
-       },
-       "stable": {
-         "candidateHashFilenames": [
--          "factorio_linux_2.0.9.tar.xz"
-+          "factorio_linux_2.0.10.tar.xz"
-         ],
--        "name": "factorio_alpha_x64-2.0.9.tar.xz",
-+        "name": "factorio_alpha_x64-2.0.10.tar.xz",
-         "needsAuth": true,
--        "sha256": "34c21cd3cbe91b65483786ccb4467b5d4766c748cbbddd2ce3b30d319d163e3b",
-+        "sha256": "07508fc5112f95ef5d5afedea66863ea326e039bd872b772b934ed08545c399b",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.9/alpha/linux64",
--        "version": "2.0.9"
-+        "url": "https://factorio.com/get-download/2.0.10/alpha/linux64",
-+        "version": "2.0.10"
-       }
-     },
-     "demo": {
-@@ -62,14 +62,14 @@
-       },
-       "stable": {
-         "candidateHashFilenames": [
--          "factorio-space-age_linux_2.0.9.tar.xz"
-+          "factorio-space-age_linux_2.0.10.tar.xz"
-         ],
--        "name": "factorio_expansion_x64-2.0.9.tar.xz",
-+        "name": "factorio_expansion_x64-2.0.10.tar.xz",
-         "needsAuth": true,
--        "sha256": "6369d23550a7a721d3de1d34253e8321ee601fa759d1fb5efac9abc28aa7509d",
-+        "sha256": "f7d346578c812314be8b72fbf6fd291c53d23ecc2dc6556a8948d26b3b95d71e",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.9/expansion/linux64",
--        "version": "2.0.9"
-+        "url": "https://factorio.com/get-download/2.0.10/expansion/linux64",
-+        "version": "2.0.10"
-       }
-     },
-     "headless": {
-@@ -87,15 +87,15 @@
-       },
-       "stable": {
-         "candidateHashFilenames": [
--          "factorio-headless_linux_2.0.9.tar.xz",
--          "factorio_headless_x64_2.0.9.tar.xz"
-+          "factorio-headless_linux_2.0.10.tar.xz",
-+          "factorio_headless_x64_2.0.10.tar.xz"
-         ],
--        "name": "factorio_headless_x64-2.0.9.tar.xz",
-+        "name": "factorio_headless_x64-2.0.10.tar.xz",
-         "needsAuth": false,
--        "sha256": "f499077b3e2c1313452c350f1faf17db31cae2a0fa738f69166e97c3caa3c86d",
-+        "sha256": "2d7dd212fa6f715218a5e33bad7d593af8998fa7bf7ce727343159ee1f8c23f4",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.9/headless/linux64",
--        "version": "2.0.9"
-+        "url": "https://factorio.com/get-download/2.0.10/headless/linux64",
-+        "version": "2.0.10"
-       }
-     }
-   }
+I bet it's going to be broken again after merging the current staging-next due to glib/gobject-introspection update

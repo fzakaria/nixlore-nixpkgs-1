@@ -1,47 +1,138 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] min: 0.43.0 -> 0.45.0
-Date: Thu, 24 Oct 2024 11:44:19 +0000
-Message-ID: <350927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] min: 0.43.0 -> 0.45.0
+Date: Thu, 24 Oct 2024 11:44:20 +0000
+Message-ID: <350927.patch.9e21db4a267e@nixpkgs.nixlore.dev>
+In-Reply-To: <350927@nixpkgs.nixlore.dev>
+References: <350927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350927/commits/9e21db4a267efdcf80edec912d896ed0acb5c2b8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The previous version did not build with Nim-2.2.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mi/min/lock.json   | 52 ++++++++++++++++-----------------
+ pkgs/by-name/mi/min/package.nix | 13 ++-------
+ 2 files changed, 28 insertions(+), 37 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350927
-base-commit: 8520de7146d844f5b7ba130900aaece924d4f46d
+diff --git a/pkgs/by-name/mi/min/lock.json b/pkgs/by-name/mi/min/lock.json
+index 262bfee0d538..c207506bc299 100644
+--- a/pkgs/by-name/mi/min/lock.json
++++ b/pkgs/by-name/mi/min/lock.json
+@@ -2,51 +2,51 @@
+   "depends": [
+     {
+       "method": "fetchzip",
++      "path": "/nix/store/6aph9sfwcws7pd2725fwjnibdfrv7qmw-source",
++      "rev": "f8f6bd34bfa3fe12c64b919059ad856a96efcba0",
++      "sha256": "11m1rb6rzk70kvskppf97ddzgf5fnh9crjziqc6hib0jgsm5d615",
++      "url": "https://github.com/nim-lang/checksums/archive/f8f6bd34bfa3fe12c64b919059ad856a96efcba0.tar.gz",
++      "ref": "v0.2.1",
+       "packages": [
+         "checksums"
+       ],
+-      "path": "/nix/store/z6799507gzbw46lzbi1i8mwm0nbvrvnx-source",
+-      "ref": "v0.1.0",
+-      "rev": "7ff0b762332d2591bbeb65df9bb86d52ea44ec01",
+-      "sha256": "11612prr2wwbx414ip0zjh1fv638dgfvzxfd6v2f432n0wfwhjhj",
+-      "srcDir": "src",
+-      "url": "https://github.com/nim-lang/checksums/archive/7ff0b762332d2591bbeb65df9bb86d52ea44ec01.tar.gz"
++      "srcDir": "src"
+     },
+     {
+       "method": "fetchzip",
++      "path": "/nix/store/9iz31kiizzg76vpcc5jq53rf0wzjvbh8-source",
++      "rev": "21c8e279e257b0bc2a063b34e2304ea3aade21ec",
++      "sha256": "05g7w61ql9kgrmnpm64y94lkiwj36i551c387gc71lz3dpllcn6q",
++      "url": "https://github.com/guzba/zippy/archive/21c8e279e257b0bc2a063b34e2304ea3aade21ec.tar.gz",
++      "ref": "0.5.14",
+       "packages": [
+-        "minline"
++        "zippy"
+       ],
+-      "path": "/nix/store/rirdlc80sn6pp5vmbw32xaaj56n1zxl8-source",
+-      "ref": "v0.1.1",
+-      "rev": "a1f11470316500dceb88d7d6c30979c35aab14ff",
+-      "sha256": "0wy8svpw0cldh1j6g5af4pxh6d6lac79sngg0i24dplh9pli7wb3",
+-      "srcDir": ".",
+-      "url": "https://github.com/h3rald/minline/archive/a1f11470316500dceb88d7d6c30979c35aab14ff.tar.gz"
++      "srcDir": "src"
+     },
+     {
+       "method": "fetchzip",
+-      "packages": [
+-        "nimquery"
+-      ],
+       "path": "/nix/store/mys0888vyyd12h0qhzg709jk9jb6rmxa-source",
+-      "ref": "v2.0.1",
+       "rev": "83e2866422788a1db1906734de056b410a49d047",
+       "sha256": "0g1mcpfx42wnv2sg551gbgfralp7bf9fv83l2inbv2bhb063fx0z",
+-      "srcDir": "",
+-      "url": "https://github.com/GULPF/nimquery/archive/83e2866422788a1db1906734de056b410a49d047.tar.gz"
++      "url": "https://github.com/GULPF/nimquery/archive/83e2866422788a1db1906734de056b410a49d047.tar.gz",
++      "ref": "v2.0.1",
++      "packages": [
++        "nimquery"
++      ],
++      "srcDir": ""
+     },
+     {
+       "method": "fetchzip",
++      "path": "/nix/store/bn7iv51yqbqi0h8z1r9v2vmpqnz46yfr-source",
++      "rev": "c138b34bf3c5198c26ecfad5e251fa5d56e5ad48",
++      "sha256": "0wwfhjhwpmanjv4vv9yl0a0mami9x8qzzb5nialcfp9iasbwiqgj",
++      "url": "https://github.com/h3rald/minline/archive/c138b34bf3c5198c26ecfad5e251fa5d56e5ad48.tar.gz",
++      "ref": "v0.1.2",
+       "packages": [
+-        "zippy"
++        "minline"
+       ],
+-      "path": "/nix/store/9iz31kiizzg76vpcc5jq53rf0wzjvbh8-source",
+-      "ref": "0.5.14",
+-      "rev": "21c8e279e257b0bc2a063b34e2304ea3aade21ec",
+-      "sha256": "05g7w61ql9kgrmnpm64y94lkiwj36i551c387gc71lz3dpllcn6q",
+-      "srcDir": "src",
+-      "url": "https://github.com/guzba/zippy/archive/21c8e279e257b0bc2a063b34e2304ea3aade21ec.tar.gz"
++      "srcDir": "."
+     }
+   ]
+ }
+diff --git a/pkgs/by-name/mi/min/package.nix b/pkgs/by-name/mi/min/package.nix
+index e39a82248542..9b2bfd34a749 100644
+--- a/pkgs/by-name/mi/min/package.nix
++++ b/pkgs/by-name/mi/min/package.nix
+@@ -2,13 +2,13 @@
+ 
+ buildNimPackage (finalAttrs: {
+   pname = "min";
+-  version = "0.43.0";
++  version = "0.45.0";
+ 
+   src = fetchFromGitHub {
+     owner = "h3rald";
+     repo = "min";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-4coeasFZrbwYQ6FM0ENkh/pPcvN3rCuheUpmHr1f3wM=";
++    hash = "sha256-Uw03aSFn3EV3H2SkYoYzM5S/WLhEmLV8s3mRF3oT8ro=";
+   };
+ 
+   lockFile = ./lock.json;
+@@ -16,15 +16,6 @@ buildNimPackage (finalAttrs: {
+   buildInputs = [ openssl pcre ];
+ 
+   prePatch = ''
+-    # substitude our code for their code for data
+-    substituteInPlace min.nimble \
+-      --replace-fail 'import' "" \
+-      --replace-warn 'minpkg/core/meta' "" \
+-      --replace-warn 'pkgVersion' '"${finalAttrs.version}"' \
+-      --replace-warn 'pkgAuthor' '""' \
+-      --replace-warn 'pkgDescription' '""' \
+-      --replace-warn 'pkgName' '"${finalAttrs.pname}"' \
+-
+     # remove vendorabilities
+     find . -name '*.a' -delete
+     find minpkg/lib -name '*.nim' \

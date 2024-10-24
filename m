@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: 4.17.4 -> 4.18.0
-Date: Thu, 24 Oct 2024 17:04:40 +0000
-Message-ID: <338625.closed.1729789480@nixpkgs.nixlore.dev>
-In-Reply-To: <338625@nixpkgs.nixlore.dev>
-References: <338625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waf: use nix*Log functions
+Date: Thu, 24 Oct 2024 20:46:12 +0000
+Message-ID: <338798.closed.1729802772@nixpkgs.nixlore.dev>
+In-Reply-To: <338798@nixpkgs.nixlore.dev>
+References: <338798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338625
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338798
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

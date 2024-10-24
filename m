@@ -1,21 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.158.1 -> 0.158.2
-Date: Thu, 24 Oct 2024 20:56:02 +0000
-Message-ID: <350993.r2393692176@nixpkgs.nixlore.dev>
-In-Reply-To: <350993@nixpkgs.nixlore.dev>
-References: <350993@nixpkgs.nixlore.dev>
+Subject: Re: GLMakie.jl fails to precompile / Graphics wont work
+Date: Thu, 24 Oct 2024 20:57:26 +0000
+Message-ID: <350790.c2436325216@nixpkgs.nixlore.dev>
+In-Reply-To: <350790@nixpkgs.nixlore.dev>
+References: <350790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350993#pullrequestreview-2393692176
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350790#issuecomment-2436325216
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> but still `glxinfo` throws `Error: unable to open display`
 
-Builds and runs fine on macOS (when rebased on #329653)
-
-https://github.com/user-attachments/assets/f3426bdc-3114-4b5e-8b5b-83acff67ae55
-
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+Are you running a wayland only desktop environment? Like niri.

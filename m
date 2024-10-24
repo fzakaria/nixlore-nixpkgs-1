@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
-Date: Thu, 24 Oct 2024 16:22:53 +0000
-Message-ID: <350751.r2393162600@nixpkgs.nixlore.dev>
-In-Reply-To: <350751@nixpkgs.nixlore.dev>
-References: <350751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/sway: workaround idle inhibit not working in Firefox
+Date: Thu, 24 Oct 2024 16:22:54 +0000
+Message-ID: <350955.r2393180814@nixpkgs.nixlore.dev>
+In-Reply-To: <350955@nixpkgs.nixlore.dev>
+References: <350955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#pullrequestreview-2393162600
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350955#pullrequestreview-2393180814
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good overall, small comments left. Haven't read other comments in the thread.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

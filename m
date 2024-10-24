@@ -1,47 +1,150 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] distrobuilder: update patch for distrobuilder's lxc.generator
-Date: Thu, 24 Oct 2024 15:35:40 +0000
-Message-ID: <350965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] distrobuilder: update patch for distrobuilder's lxc.generator
+Date: Thu, 24 Oct 2024 15:35:41 +0000
+Message-ID: <350965.patch.849d7bbbba6b@nixpkgs.nixlore.dev>
+In-Reply-To: <350965@nixpkgs.nixlore.dev>
+References: <350965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350965/commits/849d7bbbba6bc7c740db86c8b1b1bc5698b34da9
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Follow up to #350825 - I merged too soon having mistaken the output of the CI. This PR updates the patch carried against `lxc.generator` after changes were made in the 3.1 release. No change to functionality - just rebasing the patch.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../distrobuilder/nixos-generator.patch       | 62 ++++++++++---------
+ 1 file changed, 33 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350965
-base-commit: 4f8f9ff867ce2a2ab3e37bc2d416cc2ac81a479f
+diff --git a/pkgs/tools/virtualization/distrobuilder/nixos-generator.patch b/pkgs/tools/virtualization/distrobuilder/nixos-generator.patch
+index 3c0d726e610d..7379274fa072 100644
+--- a/pkgs/tools/virtualization/distrobuilder/nixos-generator.patch
++++ b/pkgs/tools/virtualization/distrobuilder/nixos-generator.patch
+@@ -1,8 +1,8 @@
+ diff --git a/distrobuilder/lxc.generator b/distrobuilder/lxc.generator
+-index 0ad81d1..21ddb39 100644
++index dc5b506..0265da8 100644
+ --- a/distrobuilder/lxc.generator
+ +++ b/distrobuilder/lxc.generator
+-@@ -25,16 +25,6 @@ is_incus_vm() {
++@@ -21,16 +21,6 @@ is_incus_vm() {
+  	[ -e /dev/virtio-ports/org.linuxcontainers.incus ]
+  }
+  
+@@ -19,8 +19,8 @@ index 0ad81d1..21ddb39 100644
+  ## Fix functions
+  # fix_ro_paths avoids udevd issues with /sys and /proc being writable
+  fix_ro_paths() {
+-@@ -45,35 +35,6 @@ BindReadOnlyPaths=/sys /proc
+- EOF
++@@ -42,38 +32,6 @@ fix_ro_paths() {
++ 		EOF
+  }
+  
+ -# fix_nm_link_state forces the network interface to a DOWN state ahead of NetworkManager starting up
+@@ -35,19 +35,22 @@ index 0ad81d1..21ddb39 100644
+ -		return 0
+ -	fi
+ -	cat <<-EOF > /run/systemd/system/network-device-down.service
+--[Unit]
+--Description=Turn off network device
+--Before=NetworkManager.service
+--Before=systemd-networkd.service
+--[Service]
+--# do not turn off if there is a default route to 169.254.0.1, i.e. the device is a routed nic
+--ExecCondition=/bin/sh -c '! /usr/bin/grep -qs 00000000.0100FEA9 /proc/net/route'
+--ExecStart=-${ip_path} link set $1 down
+--Type=oneshot
+--RemainAfterExit=true
+--[Install]
+--WantedBy=default.target
+--EOF
++-		# This file was created by distrobuilder
++-		[Unit]
++-		Description=Turn off network device
++-		Before=NetworkManager.service
++-		Before=systemd-networkd.service
++-
++-		[Service]
++-		# do not turn off if there is a default route to 169.254.0.1, i.e. the device is a routed nic
++-		ExecCondition=/bin/sh -c '! /usr/bin/grep -qs 00000000.0100FEA9 /proc/net/route'
++-		ExecStart=-${ip_path} link set $1 down
++-		Type=oneshot
++-		RemainAfterExit=true
++-
++-		[Install]
++-		WantedBy=default.target
++-		EOF
+ -	mkdir -p /run/systemd/system/default.target.wants
+ -	ln -sf /run/systemd/system/network-device-down.service /run/systemd/system/default.target.wants/network-device-down.service
+ -}
+@@ -55,7 +58,7 @@ index 0ad81d1..21ddb39 100644
+  # fix_systemd_override_unit generates a unit specific override
+  fix_systemd_override_unit() {
+  	dropin_dir="/run/systemd/${1}.d"
+-@@ -112,16 +73,7 @@ fix_systemd_mask() {
++@@ -113,16 +71,7 @@ fix_systemd_mask() {
+  # fix_systemd_udev_trigger overrides the systemd-udev-trigger.service to match the latest version
+  # of the file which uses "ExecStart=-" instead of "ExecStart=".
+  fix_systemd_udev_trigger() {
+@@ -73,8 +76,8 @@ index 0ad81d1..21ddb39 100644
+  
+  	mkdir -p /run/systemd/system/systemd-udev-trigger.service.d
+  	cat <<-EOF > /run/systemd/system/systemd-udev-trigger.service.d/zzz-lxc-override.conf
+-@@ -132,37 +84,13 @@ ExecStart=-${cmd} trigger --type=devices --action=add
+- EOF
++@@ -134,38 +83,13 @@ fix_systemd_udev_trigger() {
++ 		EOF
+  }
+  
+ -# fix_systemd_sysctl overrides the systemd-sysctl.service to use "ExecStart=-" instead of "ExecStart=".
+@@ -83,15 +86,16 @@ index 0ad81d1..21ddb39 100644
+ -	! [ -e "${cmd}" ] && cmd=/lib/systemd/systemd-sysctl
+ -	mkdir -p /run/systemd/system/systemd-sysctl.service.d
+ -	cat <<-EOF > /run/systemd/system/systemd-sysctl.service.d/zzz-lxc-override.conf
+--[Service]
+--ExecStart=
+--ExecStart=-${cmd}
+--EOF
++-		# This file was created by distrobuilder
++-		[Service]
++-		ExecStart=
++-		ExecStart=-${cmd}
++-		EOF
+ -}
+ -
+  ## Main logic
+ -# Nothing to do in Incus VM but deployed in case it is later converted to a container
+--is_incus_vm || is_lxd_vm && exit 0
++-is_incus_vm && exit 0
+  
+  # Exit immediately if not an Incus/LXC container
+  is_lxc_container || exit 0
+@@ -105,14 +109,14 @@ index 0ad81d1..21ddb39 100644
+ -for path in /usr/lib/systemd/systemd /lib/systemd/systemd; do
+ -	[ -x "${path}" ] || continue
+ -
+--	systemd_version="$("${path}" --version | head -n1 | cut -d' ' -f2)"
++-	systemd_version="$("${path}" --version | head -n1 | cut -d' ' -f2 | cut -d'~' -f1)"
+ -	break
+ -done
+ +systemd_version="$(systemd --version | head -n1 | cut -d' ' -f2)"
+  
+  # Determine distro name and release
+  ID=""
+-@@ -192,7 +120,6 @@ fi
++@@ -196,7 +120,6 @@ fi
+  
+  # Ignore failures on some units.
+  fix_systemd_udev_trigger
+@@ -120,8 +124,8 @@ index 0ad81d1..21ddb39 100644
+  
+  # Mask some units.
+  fix_systemd_mask dev-hugepages.mount
+-@@ -222,11 +149,6 @@ ACTION=="add|change|move", ENV{ID_NET_DRIVER}=="veth", ENV{INTERFACE}=="eth[0-9]
+- EOF
++@@ -226,11 +149,6 @@ if [ -d /etc/udev ]; then
++ 		EOF
+  fi
+  
+ -# Workarounds for NetworkManager in containers

@@ -1,17 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
-Date: Thu, 24 Oct 2024 05:08:41 +0000
-Message-ID: <350751.c2434311755@nixpkgs.nixlore.dev>
-In-Reply-To: <350751@nixpkgs.nixlore.dev>
-References: <350751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrobuilder: 3.0 -> 3.1
+Date: Thu, 24 Oct 2024 05:14:08 +0000
+Message-ID: <350825.r2391295238@nixpkgs.nixlore.dev>
+In-Reply-To: <350825@nixpkgs.nixlore.dev>
+References: <350825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#issuecomment-2434311755
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350825#pullrequestreview-2391295238
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My wisdom is to do `assert lib.throwIf … true;`, which formats nicely and is a somewhat pleasing “statement”. Also good for asserts.
+Approved.
 
-Fixed, a sanity check would be nice though just to double check the code actually makes sense. Evals properly on my machine, though.
+Diff looks good; test failure looks unrelated and a failure to build the test runner - not distrobuilder
+
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

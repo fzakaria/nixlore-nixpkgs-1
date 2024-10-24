@@ -1,47 +1,58 @@
-From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
+From: "Simon Hollingshead" <me@simonhollingshead.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtmpdump: unstable-2021-02-19 -> 2.6
-Date: Thu, 24 Oct 2024 06:11:14 +0000
-Message-ID: <350867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtmpdump: unstable-2021-02-19 -> 2.6
+Date: Thu, 24 Oct 2024 06:11:15 +0000
+Message-ID: <350867.patch.17ce0ee12fb9@nixpkgs.nixlore.dev>
+In-Reply-To: <350867@nixpkgs.nixlore.dev>
+References: <350867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350867/commits/17ce0ee12fb90e9874f6edfc4c90b357f6066883
 X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bumps the version of rtmpdump and removes a no-longer-needed patch.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rt/rtmpdump/package.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350867
-base-commit: d40056200610eb30d3bcf2c2a2c27014cef7b2b6
+diff --git a/pkgs/by-name/rt/rtmpdump/package.nix b/pkgs/by-name/rt/rtmpdump/package.nix
+index 4ecddd6b68af..3836c3462d26 100644
+--- a/pkgs/by-name/rt/rtmpdump/package.nix
++++ b/pkgs/by-name/rt/rtmpdump/package.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchgit
+-, fetchpatch
+ , zlib
+ , gnutlsSupport ? false
+ , gnutls
+@@ -14,23 +13,15 @@ assert (gnutlsSupport || opensslSupport);
+ 
+ stdenv.mkDerivation {
+   pname = "rtmpdump";
+-  version = "unstable-2021-02-19";
++  version = "2.6";
+ 
+   src = fetchgit {
+     url = "git://git.ffmpeg.org/rtmpdump";
+-    # Currently the latest commit is used (a release has not been made since 2011, i.e. '2.4')
+-    rev = "f1b83c10d8beb43fcc70a6e88cf4325499f25857";
+-    sha256 = "0vchr0f0d5fi0zaa16jywva5db3x9dyws7clqaq32gwh5drbkvs0";
++    # Releases are not tagged.
++    rev = "6f6bb1353fc84f4cc37138baa99f586750028a01";
++    hash = "sha256-rwMA9eougKnkpG+fe6vZIwOBt2CC1d9qI9a079EbE5o=";
+   };
+ 
+-  patches = [
+-    # Fix build with OpenSSL 1.1
+-    (fetchpatch {
+-      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-video/rtmpdump/files/rtmpdump-openssl-1.1.patch?id=1e7bef484f96e7647f5f0911d3c8caa48131c33b";
+-      sha256 = "1wds98pk8qr7shkfl8k49iirxiwd972h18w84bamiqln29wv6ql1";
+-    })
+-  ];
+-
+   preBuild = ''
+     makeFlagsArray+=(CC="$CC")
+   '';

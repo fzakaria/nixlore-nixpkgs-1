@@ -1,15 +1,27 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sword: fix crossbuild
-Date: Thu, 24 Oct 2024 01:55:33 +0000
-Message-ID: <350817.c2434065504@nixpkgs.nixlore.dev>
-In-Reply-To: <350817@nixpkgs.nixlore.dev>
-References: <350817@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2024 01:57:50 +0000
+Message-ID: <350817.rc1814130500@nixpkgs.nixlore.dev>
+In-Reply-To: <350817.patch.7fe6b3351aff@nixpkgs.nixlore.dev>
+References: <350817@nixpkgs.nixlore.dev> <350817.patch.7fe6b3351aff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350817#issuecomment-2434065504
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350817#discussion_r1814130500
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From my testing, it appears that no rebuilds of native packages are triggered by this. It solely affects cross-compilation.
+> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
+> @@ -5,9 +5,16 @@
+> [...]
+> +  bzip2,
+> +  cmake,
+>    curl,
+> +  xz,
+>  }:
+>  
+> +let
+> +  isWindows = stdenv.hostPlatform.isWindows;
+
+This actually goes better with `inherit`, but IMO I wouldn't use the alias, I would use it directly.

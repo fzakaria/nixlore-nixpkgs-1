@@ -1,40 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.flask-wtf: 1.2.1 -> 1.2.2
-Date: Thu, 24 Oct 2024 19:11:13 +0000
-Message-ID: <351000.patch.fcd84f099e2a@nixpkgs.nixlore.dev>
-In-Reply-To: <351000@nixpkgs.nixlore.dev>
-References: <351000@nixpkgs.nixlore.dev>
+Subject: nixos/octoprint: Default configuration disables IPv6
+Date: Thu, 24 Oct 2024 19:12:04 +0000
+Message-ID: <351001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351000/commits/fcd84f099e2a9f62f09c274c11294f9df2d3313c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351001
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flask-wtf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/flask-wtf/default.nix b/pkgs/development/python-modules/flask-wtf/default.nix
-index 09fa23575fa4..3a147b8f2a30 100644
---- a/pkgs/development/python-modules/flask-wtf/default.nix
-+++ b/pkgs/development/python-modules/flask-wtf/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "flask-wtf";
--  version = "1.2.1";
-+  version = "1.2.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "flask_wtf";
-     inherit version;
--    hash = "sha256-i7Jp65u0a4fnyCM9fn3r3x+LdL+QzBeJmIwps3qXtpU=";
-+    hash = "sha256-edLuHkNs9XC8y32RZTP6GHV6LxjCkKzP+rG5oLaEZms=";
-   };
- 
-   nativeBuildInputs = [
+The NixOS module for Octoprint disables IPv6 access to the web UI by default.
+
+### Steps To Reproduce
+
+1. `services.octoprint.enable = true;`
+2. Connect to web UI using IPv4 (works)
+3. Connect to web UI using IPv6 (broken)
+
+### Expected behavior
+Connections over IPv4 and IPv6 should both be enabled by default.
+
+### Additional context
+
+The default Octoprint config value for `server.host` used to be `0.0.0.0`, but it changed in Octoprint/Octoprint@085424f192d3b72b69375bf15ac6d9d78481f185 to be unset by default, which triggers some autodetection logic for IPv6 support. The NixOS module forces `server.host` to be configured via `services.octoprint.host`, which defaults to `0.0.0.0` and cannot be unset.
+
+I suggest making `services.octoprint.host` nullable and changing the default value to `null`.
+
+### Notify maintainers
+
+@Stunkymonkey 
+
+### Metadata
+
+```console
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.1.63, NixOS, 24.05 (Uakari), 24.05.20240725.a1cc729`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/351001

@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [release-24.05] Mass pings be gone
-Date: Thu, 24 Oct 2024 04:01:58 +0000
-Message-ID: <348642.merged.1729742518@nixpkgs.nixlore.dev>
-In-Reply-To: <348642@nixpkgs.nixlore.dev>
-References: <348642@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_zfs=5Funstable:_2.2.6_=E2=86=92_2.3.0-rc2?=
+Date: Thu, 24 Oct 2024 09:52:05 +0000
+Message-ID: <348703.c2434814678@nixpkgs.nixlore.dev>
+In-Reply-To: <348703@nixpkgs.nixlore.dev>
+References: <348703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348642
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348703#issuecomment-2434814678
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as f4602b7ed5f756364e98ae9bfa8eeedc70ca301e.
+I don’t have the energy to dig into the things that changed

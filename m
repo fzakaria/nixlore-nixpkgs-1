@@ -1,56 +1,22 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.gpapi: Fix build
-Date: Thu, 24 Oct 2024 22:29:45 +0000
-Message-ID: <351045.patch.83cdd624e425@nixpkgs.nixlore.dev>
-In-Reply-To: <351045@nixpkgs.nixlore.dev>
-References: <351045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] just: fix cross-compilation
+Date: Thu, 24 Oct 2024 22:29:46 +0000
+Message-ID: <351032.c2436451890@nixpkgs.nixlore.dev>
+In-Reply-To: <351032@nixpkgs.nixlore.dev>
+References: <351032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351045/commits/83cdd624e425c034b25f7baf4eb654fade97e1b3
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351032#issuecomment-2436451890
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gpapi/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+> An easier and more portable approach would probably be to just copy the documentation from buildPackages.just when cross compiling.
 
-diff --git a/pkgs/development/python-modules/gpapi/default.nix b/pkgs/development/python-modules/gpapi/default.nix
-index cd6ce736d2a6..a7e7ca5a3219 100644
---- a/pkgs/development/python-modules/gpapi/default.nix
-+++ b/pkgs/development/python-modules/gpapi/default.nix
-@@ -6,6 +6,7 @@
-   protobuf,
-   pycryptodome,
-   requests,
-+  protobuf_27,
- }:
- 
- buildPythonPackage rec {
-@@ -18,12 +19,25 @@ buildPythonPackage rec {
-     sha256 = "0ampvsv97r3hy1cakif4kmyk1ynf3scbvh4fbk02x7xrxn4kl38w";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail 'PROTOC_EXEC = "protoc"' 'PROTOC_EXEC = "${lib.getExe protobuf_27}"'
-+  '';
-+
-   # package doesn't contain unit tests
-   # scripts in ./test require networking
-   doCheck = false;
- 
-   pythonImportsCheck = [ "gpapi.googleplay" ];
- 
-+  preBuild = ''
-+    export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION="python"
-+  '';
-+
-+  buildInputs = [
-+    protobuf_27
-+  ];
-+
-   propagatedBuildInputs = [
-     cryptography
-     protobuf
+Thanks for the tip! I wasn't sure how to best handle it in this case. 
+In fact the docs were building fine when retargeting cargo for the host system, but that seemed fragile to me. I implemented it how you suggested: 
+
+For native compilation we buid the docs if `withDocs` is set, if we are cross-compiling then they get copied from `buildPackages.just`.
+
+It's a bit more work to compile `just` natively than only the docs, but a more general solution is preferable in this case.

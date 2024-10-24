@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vapoursynth: Simplify plugin loading
-Date: Thu, 24 Oct 2024 08:39:26 +0000
-Message-ID: <332800.merged.1729759166@nixpkgs.nixlore.dev>
-In-Reply-To: <332800@nixpkgs.nixlore.dev>
-References: <332800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ko: 0.15.4 -> 0.17.1
+Date: Thu, 24 Oct 2024 14:34:41 +0000
+Message-ID: <332712.r2392858996@nixpkgs.nixlore.dev>
+In-Reply-To: <332712@nixpkgs.nixlore.dev>
+References: <332712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332800
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332712#pullrequestreview-2392858996
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1071d00556d8b7615c30bd2435be6a36ccb8eda.
+Approved.
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

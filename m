@@ -1,38 +1,17 @@
-From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vorbis-tools: fix darwin build
-Date: Thu, 24 Oct 2024 07:45:01 +0000
-Message-ID: <350890.patch.ec930db8a96d@nixpkgs.nixlore.dev>
-In-Reply-To: <350890@nixpkgs.nixlore.dev>
-References: <350890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] open{jdk{8,11,17,21,23},jfx{17,21,23}}: deduplicate
+Date: Thu, 24 Oct 2024 07:45:53 +0000
+Message-ID: <350736.r2391528788@nixpkgs.nixlore.dev>
+In-Reply-To: <350736@nixpkgs.nixlore.dev>
+References: <350736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350890/commits/ec930db8a96d318777a370c2c5a5a3d3713570f7
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736#pullrequestreview-2391528788
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ld64 doesn't support linking with nested archives and as the nested
-archived isn't required to build leave it out.
----
- pkgs/applications/audio/vorbis-tools/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+The update script changes look good to me.
 
-diff --git a/pkgs/applications/audio/vorbis-tools/default.nix b/pkgs/applications/audio/vorbis-tools/default.nix
-index 4325d934e84b..54291ef25b9d 100644
---- a/pkgs/applications/audio/vorbis-tools/default.nix
-+++ b/pkgs/applications/audio/vorbis-tools/default.nix
-@@ -20,6 +20,13 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  # ld64 on darwin doesn't support nested archives and as the nested lib
-+  # (libbase64.a) is not required to build so leave it out
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace share/Makefile.am \
-+      --replace-fail libpicture_a_LIBADD '#libpicture_a_LIBADD'
-+  '';
-+
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
-   buildInputs = [ libogg libvorbis libao curl speex flac ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+Unfortunately, the logic does not translate to Nix 1:1 so we can probably only make it clearer by introducing comments.

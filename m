@@ -1,17 +1,17 @@
 From: "sjmonson" <sjmonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] system76-power: 1.2.1 -> 1.2.2
-Date: Thu, 24 Oct 2024 15:39:59 +0000
-Message-ID: <350954.rc1815258462@nixpkgs.nixlore.dev>
-In-Reply-To: <350954.patch.e4ffba5803ba@nixpkgs.nixlore.dev>
-References: <350954@nixpkgs.nixlore.dev> <350954.patch.e4ffba5803ba@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2024 15:40:12 +0000
+Message-ID: <350954.r2393078312@nixpkgs.nixlore.dev>
+In-Reply-To: <350954@nixpkgs.nixlore.dev>
+References: <350954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350954#discussion_r1815258462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350954#pullrequestreview-2393078312
 X-GitHub-Login: sjmonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/system76-power/Cargo.lock b/pkgs/by-name/sy/system76-power/Cargo.lock
+Approved.
 
-Is it feasible to have upstream add a checksum to the `sysfs-class` dependency? Then we could drop this file.
+Reviewed-by: sjmonson <sjmonson@users.noreply.github.com>

@@ -1,37 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zenity: 4.0.2 -> 4.0.3
-Date: Thu, 24 Oct 2024 05:41:22 +0000
-Message-ID: <350854.patch.5b0e7f9eff9a@nixpkgs.nixlore.dev>
-In-Reply-To: <350854@nixpkgs.nixlore.dev>
-References: <350854@nixpkgs.nixlore.dev>
+Subject: Update request: libxmlxx3 3.0.1 -> 3.2.5
+Date: Thu, 24 Oct 2024 05:46:08 +0000
+Message-ID: <350855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350854/commits/5b0e7f9eff9a931a13c8fee51baa6fa94e46c30d
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350855
+X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/GNOME/zenity/blob/4.0.3/NEWS
----
- pkgs/by-name/ze/zenity/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: libxmlxx3
+- Latest released version: 3.2.5
 
-diff --git a/pkgs/by-name/ze/zenity/package.nix b/pkgs/by-name/ze/zenity/package.nix
-index aa23342eebc2..2e907a48eb1f 100644
---- a/pkgs/by-name/ze/zenity/package.nix
-+++ b/pkgs/by-name/ze/zenity/package.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zenity";
--  version = "4.0.2";
-+  version = "4.0.3";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/zenity/${lib.versions.majorMinor finalAttrs.version}/zenity-${finalAttrs.version}.tar.xz";
--    hash = "sha256-wW3K5G4p4iwvoLlegOBslrKuyThAFhNpyVyF7Z8JMVM=";
-+    hash = "sha256-tCnZe4e9nOf7cqwLeN9TRyXYrTmBfdympMou5TgbCN4=";
-   };
- 
-   nativeBuildInputs = [
+- Current version on the unstable channel: 3.0.1
+- Current version on the stable/release channel: 3.0.1
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+I'm kind of confused by this one.  Is the intent of v3.nix to track 3.0.x, or to track 3.x?  3.2.0 was released in January of 2020 and 3.2.5 was released in January of 2024.  So either I'm misinterpreting the intent of 'version 3' and it just needs to be documented as '3.0' instead, or this package is four years stale.
+
+**Notify maintainers**
+
+@loskutov
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350855

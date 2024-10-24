@@ -1,47 +1,75 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.flask-wtf: 1.2.1 -> 1.2.2
-Date: Thu, 24 Oct 2024 18:22:32 +0000
-Message-ID: <350988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.flask-wtf: 1.2.1 -> 1.2.2
+Date: Thu, 24 Oct 2024 18:22:33 +0000
+Message-ID: <350988.patch.9d231970ab29@nixpkgs.nixlore.dev>
+In-Reply-To: <350988@nixpkgs.nixlore.dev>
+References: <350988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350988/commits/9d231970ab2919fc26f75e55cb578bdb42ecdcf6
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/pallets-eco/flask-wtf/compare/v1.2.1...v1.2.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/flask-wtf/default.nix      | 21 ++++++++-----------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350988
-base-commit: 206d8a85a9bd30ad23f6c8bdedb1055d85b7e560
+diff --git a/pkgs/development/python-modules/flask-wtf/default.nix b/pkgs/development/python-modules/flask-wtf/default.nix
+index 09fa23575fa4..adafdec67b2b 100644
+--- a/pkgs/development/python-modules/flask-wtf/default.nix
++++ b/pkgs/development/python-modules/flask-wtf/default.nix
+@@ -14,23 +14,23 @@
+ 
+ buildPythonPackage rec {
+   pname = "flask-wtf";
+-  version = "1.2.1";
+-  format = "pyproject";
++  version = "1.2.2";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchPypi {
+     pname = "flask_wtf";
+     inherit version;
+-    hash = "sha256-i7Jp65u0a4fnyCM9fn3r3x+LdL+QzBeJmIwps3qXtpU=";
++    hash = "sha256-edLuHkNs9XC8y32RZTP6GHV6LxjCkKzP+rG5oLaEZms=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     hatchling
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     flask
+     itsdangerous
+     wtforms
+@@ -42,10 +42,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  pytestFlagsArray = [
+-    "-W"
+-    "ignore::DeprecationWarning"
+-  ];
++  pythonImportsCheck = [ "flask_wtf" ];
+ 
+   meta = with lib; {
+     description = "Simple integration of Flask and WTForms";
+@@ -54,7 +51,7 @@ buildPythonPackage rec {
+       mic92
+       anthonyroussel
+     ];
+-    homepage = "https://github.com/lepture/flask-wtf/";
+-    changelog = "https://github.com/wtforms/flask-wtf/releases/tag/v${version}";
++    homepage = "https://github.com/pallets-eco/flask-wtf/";
++    changelog = "https://github.com/pallets-eco/flask-wtf/releases/tag/v${version}";
+   };
+ }

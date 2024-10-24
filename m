@@ -1,17 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.pillow: 10.4.0 -> 11.0.0; python312Packages.pillow-simd: drop
-Date: Thu, 24 Oct 2024 11:00:34 +0000
-Message-ID: <350832.c2434960220@nixpkgs.nixlore.dev>
-In-Reply-To: <350832@nixpkgs.nixlore.dev>
-References: <350832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.codecov: drop
+Date: Thu, 24 Oct 2024 11:02:54 +0000
+Message-ID: <350862.rc1814763480@nixpkgs.nixlore.dev>
+In-Reply-To: <350862.patch.2830c1b5a300@nixpkgs.nixlore.dev>
+References: <350862@nixpkgs.nixlore.dev> <350862.patch.2830c1b5a300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350832#issuecomment-2434960220
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350862#discussion_r1814763480
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No intention for this cycle. Was only using the cached builds to test.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -2434,8 +2434,6 @@ self: super: with self; {
+>  
+>    cocotb-bus = callPackage ../development/python-modules/cocotb-bus { };
+>  
+> -  codecov = callPackage ../development/python-modules/codecov { };
 
-Will rebase shortly.
+we should raise a trace output here which describes the reasoning. additionally it would be good to show up a migration path on how to patch package description to remove codecov as a dependency

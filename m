@@ -1,21 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
-Date: Thu, 24 Oct 2024 16:14:14 +0000
-Message-ID: <350751.rc1815326856@nixpkgs.nixlore.dev>
-In-Reply-To: <350751.patch.698f4accb3a8@nixpkgs.nixlore.dev>
-References: <350751@nixpkgs.nixlore.dev> <350751.patch.698f4accb3a8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/sway: workaround idle inhibit not working in Firefox
+Date: Thu, 24 Oct 2024 16:14:48 +0000
+Message-ID: <350955.c2435714180@nixpkgs.nixlore.dev>
+In-Reply-To: <350955@nixpkgs.nixlore.dev>
+References: <350955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#discussion_r1815326856
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350955#issuecomment-2435714180
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
-> @@ -74,6 +80,7 @@
->                  --force \
->                  --ignore-scripts \
->                  ${installFlags} \
-
-Should be removed? Or Perhaps kept above?
+@ofborg test sway

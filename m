@@ -1,30 +1,29 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vencord: add maintainer donteatoreo
-Date: Thu, 24 Oct 2024 15:20:28 +0000
-Message-ID: <350964.patch.71fc5743a87c@nixpkgs.nixlore.dev>
-In-Reply-To: <350964@nixpkgs.nixlore.dev>
-References: <350964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sword: fix crossbuild
+Date: Thu, 24 Oct 2024 15:21:25 +0000
+Message-ID: <350817.rc1815220483@nixpkgs.nixlore.dev>
+In-Reply-To: <350817.rc1814557900@nixpkgs.nixlore.dev>
+References: <350817@nixpkgs.nixlore.dev> <350817.rc1814557900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350964/commits/71fc5743a87cbbc0effb44764761205bed7bc5c7
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350817#discussion_r1815220483
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vencord/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
+> @@ -17,12 +24,29 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    curl
+> -  ];
+> +  nativeBuildInputs =
+> +    [
+> +      pkg-config
+> +    ]
+> +    ++ (lib.optionals isWindows [
+> +      cmake
 
-diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index c98129527775..981e5d08a4a9 100644
---- a/pkgs/by-name/ve/vencord/package.nix
-+++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -98,6 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
-       FlafyDev
-       NotAShelf
-       Scrumplex
-+      donteatoreo
-     ];
-   };
- })
+Autotools is the better supported build system for Sword (I'm the upstream maintainer of the CMake toolchain, and I've never been able to achieve 100% parity with the autotools setup). I only maintained it to do cross-builds for Windows rather than needing to maintain MSVC project files.
+
+However, I believe I've cracked the code and almost gotten to the point where I can cross build with autotools now. So I'm fixing up this PR to just use autotools instead of using CMake for Windows.

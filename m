@@ -1,15 +1,15 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: remove enum-compat
-Date: Thu, 24 Oct 2024 10:23:32 +0000
-Message-ID: <350778.c2434887729@nixpkgs.nixlore.dev>
-In-Reply-To: <350778@nixpkgs.nixlore.dev>
-References: <350778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc98.ghc-lib{,-parser}: 9.8.2.20240223 -> 9.8.3.20241022
+Date: Thu, 24 Oct 2024 10:24:33 +0000
+Message-ID: <350904.c2434889713@nixpkgs.nixlore.dev>
+In-Reply-To: <350904@nixpkgs.nixlore.dev>
+References: <350904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350778#issuecomment-2434887729
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350904#issuecomment-2434889713
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on x86-64 with an HP LaserJet 1000, after cherry-picking the commit on top of [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/2768c7d042a37de65bb1b5b3268fc987e534c49d): loads firmware into printer as soon as printer is connected via USB, prints beautiful test page.  I approve!
+As staging-next has not been merged into master yet, could we merge this PR into staging-next and then switch to GHC 9.8.3 in staging-next? This way we would get to use 9.83. faster :)

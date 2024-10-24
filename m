@@ -1,15 +1,15 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GraalVM Native Image is broken on Mac
-Date: Thu, 24 Oct 2024 10:39:35 +0000
-Message-ID: <350909.c2434918723@nixpkgs.nixlore.dev>
-In-Reply-To: <350909@nixpkgs.nixlore.dev>
-References: <350909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnuradio_3_8: fix build
+Date: Thu, 24 Oct 2024 10:39:41 +0000
+Message-ID: <350910.c2434918901@nixpkgs.nixlore.dev>
+In-Reply-To: <350910@nixpkgs.nixlore.dev>
+References: <350910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350909#issuecomment-2434918723
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350910#issuecomment-2434918901
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly relevant: https://github.com/oracle/graal/issues/7502
+@ofborg build gnuradio3_8

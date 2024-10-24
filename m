@@ -1,22 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimage-run: add xdg-user-dirs for flutter apps
-Date: Thu, 24 Oct 2024 21:57:34 +0000
-Message-ID: <350962.rc1815740209@nixpkgs.nixlore.dev>
-In-Reply-To: <350962.patch.375458eb1769@nixpkgs.nixlore.dev>
-References: <350962@nixpkgs.nixlore.dev> <350962.patch.375458eb1769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: remove unreferenced patch
+Date: Thu, 24 Oct 2024 21:58:18 +0000
+Message-ID: <351026.merged.1729807098@nixpkgs.nixlore.dev>
+In-Reply-To: <351026@nixpkgs.nixlore.dev>
+References: <351026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350962#discussion_r1815740209
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351026
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
-> @@ -205,6 +205,7 @@ rec {
->        at-spi2-core
->        pciutils # for FreeCAD
->        pipewire # immersed-vr wayland support
-> +      xdg-user-dirs # flutter desktop apps
-
-If this is a command line tool, it shouldn't be grouped with "libraries not on the upstream include list".
+Merged into staging-next as b075f35a316cca9a59cee79887eb9253d47136b2.

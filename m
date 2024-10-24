@@ -1,207 +1,48 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cava: move to by-name
-Date: Thu, 24 Oct 2024 02:50:42 +0000
-Message-ID: <350822.patch.1dfebceb6e98@nixpkgs.nixlore.dev>
-In-Reply-To: <350822@nixpkgs.nixlore.dev>
-References: <350822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.openslide: init at 1.3.1
+Date: Thu, 24 Oct 2024 02:51:34 +0000
+Message-ID: <350823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350822/commits/1dfebceb6e98e46cd24052f71207d66bc2e3ed82
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350823
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/cava/default.nix | 80 ------------------------
- pkgs/by-name/ca/cava/package.nix         | 80 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 -
- 3 files changed, 80 insertions(+), 82 deletions(-)
- delete mode 100644 pkgs/applications/audio/cava/default.nix
- create mode 100644 pkgs/by-name/ca/cava/package.nix
+Init python312Packages.openslide, official/first-party [Python bindings](https://github.com/openslide/openslide-python/tree/main) to the [openslide C library](https://github.com/openslide/openslide) for reading microscopy images.
 
-diff --git a/pkgs/applications/audio/cava/default.nix b/pkgs/applications/audio/cava/default.nix
-deleted file mode 100644
-index 7f09e13c9d17..000000000000
---- a/pkgs/applications/audio/cava/default.nix
-+++ /dev/null
-@@ -1,80 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  autoreconfHook,
--  autoconf-archive,
--  alsa-lib,
--  fftw,
--  iniparser,
--  libGL,
--  libpulseaudio,
--  libtool,
--  ncurses,
--  pipewire,
--  pkgconf,
--  portaudio,
--  SDL2,
--  versionCheckHook,
--  withSDL2 ? false,
--  withPipewire ? stdenv.hostPlatform.isLinux,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "cava";
--  version = "0.10.2";
--
--  src = fetchFromGitHub {
--    owner = "karlstav";
--    repo = "cava";
--    rev = version;
--    hash = "sha256-y6RslsU/zmr0Ai/rnr73N3OtjuBcWa3JCwh9P5GkNss=";
--  };
--
--  buildInputs =
--    [
--      fftw
--      iniparser
--      libpulseaudio
--      libtool
--      ncurses
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      alsa-lib
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      portaudio
--    ]
--    ++ lib.optionals withSDL2 [
--      libGL
--      SDL2
--    ]
--    ++ lib.optionals withPipewire [
--      pipewire
--    ];
--
--  nativeBuildInputs = [
--    autoreconfHook
--    autoconf-archive
--    pkgconf
--    versionCheckHook
--  ];
--  doInstallCheck = true;
--  versionCheckProgramArg = "-v";
--
--  preAutoreconf = ''
--    echo ${version} > version
--  '';
--
--  meta = with lib; {
--    description = "Console-based Audio Visualizer for Alsa";
--    homepage = "https://github.com/karlstav/cava";
--    license = licenses.mit;
--    maintainers = with maintainers; [
--      offline
--      mirrexagon
--    ];
--    platforms = platforms.unix;
--    mainProgram = "cava";
--  };
--}
-diff --git a/pkgs/by-name/ca/cava/package.nix b/pkgs/by-name/ca/cava/package.nix
-new file mode 100644
-index 000000000000..7f09e13c9d17
---- /dev/null
-+++ b/pkgs/by-name/ca/cava/package.nix
-@@ -0,0 +1,80 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+  autoconf-archive,
-+  alsa-lib,
-+  fftw,
-+  iniparser,
-+  libGL,
-+  libpulseaudio,
-+  libtool,
-+  ncurses,
-+  pipewire,
-+  pkgconf,
-+  portaudio,
-+  SDL2,
-+  versionCheckHook,
-+  withSDL2 ? false,
-+  withPipewire ? stdenv.hostPlatform.isLinux,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "cava";
-+  version = "0.10.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "karlstav";
-+    repo = "cava";
-+    rev = version;
-+    hash = "sha256-y6RslsU/zmr0Ai/rnr73N3OtjuBcWa3JCwh9P5GkNss=";
-+  };
-+
-+  buildInputs =
-+    [
-+      fftw
-+      iniparser
-+      libpulseaudio
-+      libtool
-+      ncurses
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      alsa-lib
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      portaudio
-+    ]
-+    ++ lib.optionals withSDL2 [
-+      libGL
-+      SDL2
-+    ]
-+    ++ lib.optionals withPipewire [
-+      pipewire
-+    ];
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    autoconf-archive
-+    pkgconf
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "-v";
-+
-+  preAutoreconf = ''
-+    echo ${version} > version
-+  '';
-+
-+  meta = with lib; {
-+    description = "Console-based Audio Visualizer for Alsa";
-+    homepage = "https://github.com/karlstav/cava";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [
-+      offline
-+      mirrexagon
-+    ];
-+    platforms = platforms.unix;
-+    mainProgram = "cava";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b68d1d177ca..76d7a62e6b8d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28400,8 +28400,6 @@ with pkgs;
- 
-   catt = callPackage ../applications/video/catt { };
- 
--  cava = callPackage ../applications/audio/cava { };
--
-   cb2bib = libsForQt5.callPackage ../applications/office/cb2bib { };
- 
-   cbatticon = callPackage ../applications/misc/cbatticon { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350823
+base-commit: 9198f1d6d92f2ee211bb651d8784cf9a2b1c4cae

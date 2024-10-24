@@ -1,22 +1,31 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sword: fix crossbuild
-Date: Thu, 24 Oct 2024 16:21:23 +0000
-Message-ID: <350817.rc1815338912@nixpkgs.nixlore.dev>
-In-Reply-To: <350817.rc1814126411@nixpkgs.nixlore.dev>
-References: <350817@nixpkgs.nixlore.dev> <350817.rc1814126411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
+Date: Thu, 24 Oct 2024 16:22:25 +0000
+Message-ID: <350751.rc1815340666@nixpkgs.nixlore.dev>
+In-Reply-To: <350751.patch.698f4accb3a8@nixpkgs.nixlore.dev>
+References: <350751@nixpkgs.nixlore.dev> <350751.patch.698f4accb3a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350817#discussion_r1815338912
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#discussion_r1815340666
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
-> @@ -59,6 +91,5 @@ stdenv.mkDerivation (finalAttrs: {
->      '';
->      license = lib.licenses.gpl2;
->      maintainers = with lib.maintainers; [ AndersonTorres greg ];
-> -    platforms = lib.platforms.unix;
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
+> @@ -32,8 +32,14 @@
+> [...]
+>              outputHashAlgo = "sha256";
+>            };
+> -      installFlags = lib.optionalString (pnpmWorkspace != "") "--filter=${pnpmWorkspace}";
+> +
+> +      filterFlags = lib.map (package: "--filter=${package}") pnpmWorkspaces;
+>      in
+> +    # pnpmWorkspace was deprecated, so throw if it's used.
+> +    assert (lib.throwIf (args ? pnpmWorkspace)
 
-Sword attempts to support building on every platform for which there is a C compiler available. If there's one it's still not succeeding on, I'd like to look into it before I set it as not supported on that platform.
+Nit: I think it would look and feel better if you'd use something like:
+
+```
+assert assertMsg ("foo" == "bar") "foo is not bar, silly"; ""
+```

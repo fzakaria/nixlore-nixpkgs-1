@@ -1,15 +1,82 @@
-From: "universish" <universish@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: I cannot run auth.appimage in NixOS. error while loading shared libraries: libepoxy.so.0
-Date: Thu, 24 Oct 2024 12:58:01 +0000
-Message-ID: <350383.c2435227694@nixpkgs.nixlore.dev>
-In-Reply-To: <350383@nixpkgs.nixlore.dev>
-References: <350383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron-source.electron_33: init at 33.0.0, electron: 32 -> 33
+Date: Thu, 24 Oct 2024 12:58:45 +0000
+Message-ID: <350348.c2435229284@nixpkgs.nixlore.dev>
+In-Reply-To: <350348@nixpkgs.nixlore.dev>
+References: <350348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350383#issuecomment-2435227694
-X-GitHub-Login: universish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350348#issuecomment-2435229284
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your answers. Thank you for giving proper answers without procrastinating and for writing working codes.
+Result of `nixpkgs-review pr 350348` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- yandex-music
+
+  60 packages built:
+
+- affine
+- antimatter-dimensions
+- bitwarden-directory-connector
+- blockbench
+- bruno
+- camunda-modeler
+- caprine
+- chatd
+- drawio
+- drawio-headless
+- electron (electron_33)
+- electron-bin
+- electron-chromedriver
+- equibop
+- fcast-receiver
+- follow
+- freetube
+- goofcord
+- headset
+- httptoolkit
+- itch
+- jitsi-meet-electron
+- koodo-reader
+- mattermost-desktop
+- mqtt-explorer
+- nix-tour
+- obsidian
+- open-stage-control
+- pandoc-drawio-filter
+- pandoc-drawio-filter.dist
+- podman-desktop
+- pritunl-client
+- proton-pass
+- protonmail-desktop
+- python311Packages.mkdocs-drawio-exporter
+- python311Packages.mkdocs-drawio-exporter.dist
+- python312Packages.mkdocs-drawio-exporter
+- python312Packages.mkdocs-drawio-exporter.dist
+- r2modman
+- redisinsight
+- revolt-desktop
+- ride
+- sharedown
+- sieve-editor-gui
+- siyuan
+- standardnotes
+- stretchly
+- super-productivity
+- terra-station
+- tetrio-desktop
+- thedesk
+- threema-desktop
+- uhk-agent
+- uhk-udev-rules
+- uivonim
+- vesktop
+- vieb
+- webtorrent_desktop
+- youtube-music
+- ytdownloader

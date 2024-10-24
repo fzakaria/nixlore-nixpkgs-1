@@ -1,28 +1,15 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GraalVM Native Image is broken on Mac
-Date: Thu, 24 Oct 2024 11:49:54 +0000
-Message-ID: <350909.c2435060907@nixpkgs.nixlore.dev>
-In-Reply-To: <350909@nixpkgs.nixlore.dev>
-References: <350909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayfreeze: add jappie3 as maintainer
+Date: Thu, 24 Oct 2024 11:50:39 +0000
+Message-ID: <350921.c2435062494@nixpkgs.nixlore.dev>
+In-Reply-To: <350921@nixpkgs.nixlore.dev>
+References: <350921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350909#issuecomment-2435060907
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350921#issuecomment-2435062494
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. If I invoke `cc` manually, it works:
-```
-# cat test.cpp
-
-#include <Foundation/Foundation.h>
-
-int main() {
-    return 0;
-}
-
-# nix-shell --pure shell-mac.nix --run "cc -Wall -Werror -Wno-tautological-compare -ObjC test.cpp" && echo ok
-ok
-```
-Probably, I need to modify `buildInputs` directly in graalvm derivation?
+I talked this over with @purrpurrn in private & they'll be adding me as a maintainer for Wayfreeze in #343515

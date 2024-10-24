@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration-ng: improve user experience
-Date: Thu, 24 Oct 2024 03:47:11 +0000
-Message-ID: <349834.merged.1729741631@nixpkgs.nixlore.dev>
-In-Reply-To: <349834@nixpkgs.nixlore.dev>
-References: <349834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makehuman: 1.2.0 -> 1.3.0
+Date: Thu, 24 Oct 2024 05:20:48 +0000
+Message-ID: <349997.merged.1729747248@nixpkgs.nixlore.dev>
+In-Reply-To: <349997@nixpkgs.nixlore.dev>
+References: <349997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349834
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349997
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13008b3cc1705fe222e2166f1660b3988b14a5c6.
+Merged into master as c912fc0786126c2b257a79a16b28af947d5a9981.

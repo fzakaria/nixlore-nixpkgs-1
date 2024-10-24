@@ -1,17 +1,17 @@
-From: "thtrf" <thtrf@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.continue.continue: 0.8.44 -> 0.8.54
-Date: Wed, 23 Oct 2024 20:55:33 +0000
-Message-ID: <342514.r2390623043@nixpkgs.nixlore.dev>
-In-Reply-To: <342514@nixpkgs.nixlore.dev>
-References: <342514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ninjabrain-bot: init at 1.5.1
+Date: Thu, 24 Oct 2024 05:49:47 +0000
+Message-ID: <342187.r2391358134@nixpkgs.nixlore.dev>
+In-Reply-To: <342187@nixpkgs.nixlore.dev>
+References: <342187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342514#pullrequestreview-2390623043
-X-GitHub-Login: thtrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342187#pullrequestreview-2391358134
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: thtrf <thtrf@users.noreply.github.com>
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

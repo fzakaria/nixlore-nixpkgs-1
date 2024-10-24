@@ -1,22 +1,39 @@
-From: "florian-sanders-cc" <florian-sanders-cc@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluetooth not working on latest nixos-unstable commit
-Date: Wed, 23 Oct 2024 20:26:02 +0000
-Message-ID: <346443.c2433370903@nixpkgs.nixlore.dev>
-In-Reply-To: <346443@nixpkgs.nixlore.dev>
-References: <346443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] odoo: fix tests and update to 18.0
+Date: Thu, 24 Oct 2024 10:29:02 +0000
+Message-ID: <346397.c2434898437@nixpkgs.nixlore.dev>
+In-Reply-To: <346397@nixpkgs.nixlore.dev>
+References: <346397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346443#issuecomment-2433370903
-X-GitHub-Login: florian-sanders-cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346397#issuecomment-2434898437
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright so I've realized I didn't have to rebuild everything and that I could just build `bluez` in a flake and `nix develop`. 
+## `nixpkgs-review` result
 
-Turns out it has nothing to do with any of the commits made to `bluez` (for my case, we may all have different issues of course).
-However, as stated in the issue I linked within voidlinux + some others I found (https://bbs.archlinux.org/viewtopic.php?id=300398), it turns out the issue is related to the latest linux kernel.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Moving back to the LTS kernel fixed my issues :wink:. If you're on the latest, it may be worth a try to see if it fixes your issues too?
+Command: `nixpkgs-review pr 346397`
 
-Edit: I've checked and generations that have issues with the bluetooth are all running on linux kernel `6.11.4`. Upgrading again to latest fixed my issue (`6.11.5`).
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- circus
+- circus.dist
+- odoo
+- odoo.dist
+- odoo15
+- odoo15.dist
+- odoo16
+- odoo16.dist
+- odoo17
+- odoo17.dist
+- pytrainer
+- pytrainer.dist
+- stig
+- stig.dist

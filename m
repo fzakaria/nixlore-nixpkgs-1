@@ -1,8 +1,8 @@
 From: "mrgiles" <mrgiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] k8sgpt: 0.3.30 -> 0.3.41; move to by-name
-Date: Thu, 24 Oct 2024 22:47:09 +0000
-Message-ID: <348479.closed.1729810029@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2024 23:18:27 +0000
+Message-ID: <348479.reopened.1729811907@nixpkgs.nixlore.dev>
 In-Reply-To: <348479@nixpkgs.nixlore.dev>
 References: <348479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

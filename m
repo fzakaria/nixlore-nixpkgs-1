@@ -1,34 +1,40 @@
-From: "Anthony ROUSSEL" <anthony@roussel.dev>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bundler: 2.5.21 -> 2.5.22
-Date: Thu, 24 Oct 2024 20:27:10 +0000
-Message-ID: <351018.patch.28b2c71b3686@nixpkgs.nixlore.dev>
-In-Reply-To: <351018@nixpkgs.nixlore.dev>
-References: <351018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sword: fix crossbuild
+Date: Thu, 24 Oct 2024 20:27:31 +0000
+Message-ID: <350817.rc1815657420@nixpkgs.nixlore.dev>
+In-Reply-To: <350817.rc1815566418@nixpkgs.nixlore.dev>
+References: <350817@nixpkgs.nixlore.dev> <350817.rc1815566418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351018/commits/28b2c71b3686e53990fe0bf5767ebb0831a9511f
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350817#discussion_r1815657420
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rubygems/rubygems/compare/v3.5.21...bundler-v2.5.22
----
- pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
+> @@ -17,12 +21,28 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  ];
+> +  nativeBuildInputs =
+> +    [
+> +      pkg-config
+> +    ]
+> +    ++ (lib.optionals stdenv.hostPlatform.isWindows [
+> +      autoreconfHook # The Windows patch modifies autotools files
+> +      (curl.override { pslSupport = false; }).dev # Provides curl-config
 
-diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
-index 0e5c71ba2da7..ac81e5b797bf 100644
---- a/pkgs/development/ruby-modules/bundler/default.nix
-+++ b/pkgs/development/ruby-modules/bundler/default.nix
-@@ -4,8 +4,8 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "bundler";
--  version = "2.5.21";
--  source.sha256 = "sha256-ID1kXl9tqmC7+0zMsafUq6gXFnTgC8KHJChHQPjZ7/s=";
-+  version = "2.5.22";
-+  source.sha256 = "sha256-dj8w1ZjuWHQu6ikoWHVDXqciIY1N8UneNbzjfALOlo4=";
-   dontPatchShebangs = true;
- 
-   postFixup = ''
+> So you mean things like `curl-config` shouldn't be used by SWORD's autotools scripts?
+> 
+> I don't believe we're checking it for `--protocols` at all. Only for the library's existence. This override to disable `pslSupport` is only because cross-compiling the curl package for MinGW is broken due to its dependency on libpsl which depends on python3. That package currently fails because it's pulling Windows specific patches and passing them incorrectly to the patches array. Although I've fixed that logic locally, the patch set it pulls is for Python 3.11 instead of 3.12 and won't apply cleanly. Until that patchset (from Fedora's MinGW team) is updated or python3 is dropped from MinGW libpsl builds, we're stuck with this override.
+> 
+> The only officially supported protocols for SWORD usage of libcurl is FTP, HTTP, and HTTPS, but SWORD just constructs the URL blindly and passes it to libcurl and if it supports the protocol, so be it.
+
+https://github.com/bibletime/crosswire-sword-mirror/blob/ec86f2bf9eb84f4a938637e07e2b81a769118c58/CMakeLists.txt#L214 https://github.com/bibletime/crosswire-sword-mirror/blob/ec86f2bf9eb84f4a938637e07e2b81a769118c58/configure.ac#L296 here's the `--protocols`
+
+For autotools you should add
+`"ac_cv_prog_CURL_CONFIG=${lib.getDev (curl.override { pslSupport = false; })}/bin/curl-config"` to `configureFlags`
+
+The reason for not adding to `nativeBuildInputs` is cleanliness
+
+The `-config` scripts are a leftover from the time when pkg-config(created in 2000) did not yet exist.

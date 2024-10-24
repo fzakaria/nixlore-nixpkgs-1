@@ -1,30 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
-Date: Thu, 24 Oct 2024 09:47:46 +0000
-Message-ID: <350751.rc1814657045@nixpkgs.nixlore.dev>
-In-Reply-To: <350751.patch.698f4accb3a8@nixpkgs.nixlore.dev>
-References: <350751@nixpkgs.nixlore.dev> <350751.patch.698f4accb3a8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsuae-launcher: fix build
+Date: Thu, 24 Oct 2024 09:49:42 +0000
+Message-ID: <350794.c2434809806@nixpkgs.nixlore.dev>
+In-Reply-To: <350794@nixpkgs.nixlore.dev>
+References: <350794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#discussion_r1814657045
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350794#issuecomment-2434809806
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
-> @@ -32,8 +33,14 @@
-> [...]
->              outputHashAlgo = "sha256";
->            };
-> -      installFlags = lib.optionalString (pnpmWorkspace != "") "--filter=${pnpmWorkspace}";
-> +
-> +      filterFlags = lib.map (package: "--filter=${package}") pnpmWorkspaces;
->      in
-> +    # pnpmWorkspace was deprecated, so throw if it's used.
-> +    assert (lib.throwIf (!args ? pnpmWorkspace)
-
-We want to throw when a user DID give a `pnpmWorkspace`
-```suggestion
-    assert (lib.throwIf (args ? pnpmWorkspace)
-```
+P.S.: send this patch to upstream.

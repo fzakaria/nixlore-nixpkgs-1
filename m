@@ -1,52 +1,60 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "Aaron Honeycutt" <aaronhoneycutt@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] system76-io-dkms: 1.0.2 -> 1.0.4
-Date: Thu, 24 Oct 2024 12:29:19 +0000
-Message-ID: <350933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] system76-io-dkms: 1.0.2 -> 1.0.4
+Date: Thu, 24 Oct 2024 12:29:20 +0000
+Message-ID: <350933.patch.416f93d21c47@nixpkgs.nixlore.dev>
+In-Reply-To: <350933@nixpkgs.nixlore.dev>
+References: <350933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350933/commits/416f93d21c47e17cb99c946cbe29576e3cd57a76
 X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does the following:
-
-- Adds support for thelio-io v2
-- Adds support for aarch64 (arm64 for Debian based)
-
-Replaces https://github.com/NixOS/nixpkgs/pull/349436
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/system76-io/default.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350933
-base-commit: 2aa5b5d837e7cabe4c6632c27f8b005465539f08
+diff --git a/pkgs/os-specific/linux/system76-io/default.nix b/pkgs/os-specific/linux/system76-io/default.nix
+index 54af222bc7d8..772ef9f06d09 100644
+--- a/pkgs/os-specific/linux/system76-io/default.nix
++++ b/pkgs/os-specific/linux/system76-io/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchFromGitHub, kernel }:
+ let
+-  version = "1.0.2";
+-  sha256 = "sha256-DWUjQmoojkzFv1p4Xyt0kOwwqQ216ocO5yR/ujhhMPA=";
++  version = "1.0.4";
++  hash = "sha256-VE6sCehjXlRuOVcK4EN2H+FhaVaBi/jrAYx4TZjbreA=";
+ in
+ stdenv.mkDerivation {
+   name = "system76-io-module-${version}-${kernel.version}";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation {
+     owner = "pop-os";
+     repo = "system76-io-dkms";
+     rev = version;
+-    inherit sha256;
++    inherit hash;
+   };
+ 
+   hardeningDisable = [ "pic" ];
+@@ -27,12 +27,12 @@ stdenv.mkDerivation {
+     install -D system76-io.ko $out/lib/modules/${kernel.modDirVersion}/misc/system76-io.ko
+   '';
+ 
+-  meta = with lib; {
+-    maintainers = [ maintainers.khumba ];
+-    license = [ licenses.gpl2Plus ];
+-    platforms = [ "i686-linux" "x86_64-linux" ];
+-    broken = versionOlder kernel.version "4.14";
+-    description = "DKMS module for controlling System76 I/O board";
++  meta = {
++    maintainers = with lib.maintainers; [ khumba ahoneybun ];
++    license = lib.licenses.gpl2Plus;
++    platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" ];
++    broken = lib.versionOlder kernel.version "5.10";
++    description = "DKMS module for controlling System76 Io board";
+     homepage = "https://github.com/pop-os/system76-io-dkms";
+   };
+ }

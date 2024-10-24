@@ -1,47 +1,78 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.packages.ghc98.ghc-lib{,-parser}: 9.8.2.20240223 -> 9.8.3.20241022
-Date: Thu, 24 Oct 2024 09:26:12 +0000
-Message-ID: <350904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.packages.ghc98.ghc-lib{,-parser}: 9.8.2.20240223 -> 9.8.3.20241022
+Date: Thu, 24 Oct 2024 09:26:13 +0000
+Message-ID: <350904.patch.3585f828806b@nixpkgs.nixlore.dev>
+In-Reply-To: <350904@nixpkgs.nixlore.dev>
+References: <350904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350904/commits/3585f828806bc08af39281a81e73f9db42c9fe5c
 X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new version of ghc-lib was released recently. With this we should be able to switch to ghc983 in nixpkgs
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-ghc-9.8.x.nix      |  4 ++--
+ .../development/haskell-modules/hackage-packages.nix | 12 ++++++------
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/350904
-base-commit: 3b9586426176329a4fdb69709e8bdd4dae6f034a
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+index fb7115d6bbd2..a34c2210e7df 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -54,9 +54,9 @@ self: super: {
+   # Version upgrades
+   #
+   th-abstraction = doDistribute self.th-abstraction_0_7_0_0;
+-  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_8_2_20240223;
++  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_8_3_20241022;
+   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_8_0_2;
+-  ghc-lib = doDistribute self.ghc-lib_9_8_2_20240223;
++  ghc-lib = doDistribute self.ghc-lib_9_8_3_20241022;
+   megaparsec = doDistribute self.megaparsec_9_6_1;
+   # aeson 2.2.3.0 seemingly unnecessesarily bumped the lower bound on hashable
+   # https://github.com/haskell/aeson/commit/1a666febd0775d8e88d315ece1b97cd20602fb5f
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 540563af0030..f8c4d934a9ea 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -121092,7 +121092,7 @@ self: {
+        license = lib.licenses.bsd3;
+      }) {};
+ 
+-  "ghc-lib_9_8_2_20240223" = callPackage
++  "ghc-lib_9_8_3_20241022" = callPackage
+     ({ mkDerivation, alex, array, base, binary, bytestring, containers
+      , deepseq, directory, exceptions, filepath, ghc-lib-parser
+      , ghc-prim, happy, hpc, parsec, pretty, process, rts
+@@ -121100,8 +121100,8 @@ self: {
+      }:
+      mkDerivation {
+        pname = "ghc-lib";
+-       version = "9.8.2.20240223";
+-       sha256 = "12lmk3ipd1pyiwzmnb0zgbw86yy7mhsy530dnackwidg3ww07nia";
++       version = "9.8.3.20241022";
++       sha256 = "sha256-K3BjWi4N95x4eUlsvVEOa3LWPLGiKvlevTqNsOakLUc";
+        enableSeparateDataOutput = true;
+        libraryHaskellDepends = [
+          array base binary bytestring containers deepseq directory
+@@ -121177,15 +121177,15 @@ self: {
+        license = lib.licenses.bsd3;
+      }) {};
+ 
+-  "ghc-lib-parser_9_8_2_20240223" = callPackage
++  "ghc-lib-parser_9_8_3_20241022" = callPackage
+     ({ mkDerivation, alex, array, base, binary, bytestring, containers
+      , deepseq, directory, exceptions, filepath, ghc-prim, happy, parsec
+      , pretty, process, time, transformers, unix
+      }:
+      mkDerivation {
+        pname = "ghc-lib-parser";
+-       version = "9.8.2.20240223";
+-       sha256 = "05k5grbh3s0ywm8y6cp9hqfj4bbq0nh1bx1ysgfv88df5hgg47r9";
++       version = "9.8.3.20241022";
++       sha256 = "sha256-67D3mQ3qNhPvQzXWlMZxCiyjferhmClf20nHJXdLzT4";
+        enableSeparateDataOutput = true;
+        libraryHaskellDepends = [
+          array base binary bytestring containers deepseq directory

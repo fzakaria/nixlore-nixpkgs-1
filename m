@@ -1,17 +1,17 @@
-From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-player: init at unstable-2024-03-13
-Date: Thu, 24 Oct 2024 17:52:09 +0000
-Message-ID: <350710.c2435991114@nixpkgs.nixlore.dev>
-In-Reply-To: <350710@nixpkgs.nixlore.dev>
-References: <350710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-power: 1.2.1 -> 1.2.2
+Date: Thu, 24 Oct 2024 17:52:25 +0000
+Message-ID: <350954.rc1815490690@nixpkgs.nixlore.dev>
+In-Reply-To: <350954.rc1815258462@nixpkgs.nixlore.dev>
+References: <350954@nixpkgs.nixlore.dev> <350954.rc1815258462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350710#issuecomment-2435991114
-X-GitHub-Login: sofiedotcafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350954#discussion_r1815490690
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You keep on removing the trailing newline. The trailing newline is a requirement of nixfmt (and of [unix in general](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html#tag_03_206)).
+> diff --git a/pkgs/by-name/sy/system76-power/Cargo.lock b/pkgs/by-name/sy/system76-power/Cargo.lock
 
-It's not my decision, it's nixfmt-rfc-style?
+I'm not sure either, this is how it is for the COSMIC packages that I have seen and maintain so it seems fine.

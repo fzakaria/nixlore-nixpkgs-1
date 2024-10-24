@@ -1,15 +1,29 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] insulator2: 2.12.2 -> 2.13.2
-Date: Wed, 23 Oct 2024 22:41:44 +0000
-Message-ID: <323882.c2433657358@nixpkgs.nixlore.dev>
-In-Reply-To: <323882@nixpkgs.nixlore.dev>
-References: <323882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] STC: init at 4.2
+Date: Thu, 24 Oct 2024 01:22:18 +0000
+Message-ID: <323686.rc1814089670@nixpkgs.nixlore.dev>
+In-Reply-To: <323686.patch.b741cbd05bb9@nixpkgs.nixlore.dev>
+References: <323686@nixpkgs.nixlore.dev> <323686.patch.b741cbd05bb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323882#issuecomment-2433657358
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323686#discussion_r1814089670
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping at reviewers
+> diff --git a/pkgs/by-name/st/STC/package.nix b/pkgs/by-name/st/STC/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  outputs = [
+> +    "out"
+> +    "dev"
+> +  ];
+> +
+> +  installPhase =
+> +    let
+> +      pc = rec {
+
+```suggestion
+      pc = {
+```

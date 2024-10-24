@@ -1,74 +1,51 @@
-From: "K900" <me@0upti.me>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] paperless-ngx: 2.12.1 -> 2.13.0-beta.rc1
-Date: Thu, 24 Oct 2024 14:42:58 +0000
-Message-ID: <350958.patch.11186438593e@nixpkgs.nixlore.dev>
-In-Reply-To: <350958@nixpkgs.nixlore.dev>
-References: <350958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prismlauncher-unwrapped: 9.0 -> 9.1
+Date: Thu, 24 Oct 2024 14:43:09 +0000
+Message-ID: <350959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350958/commits/11186438593eeeaddc04607ddb34868bc756ec66
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350959
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes whatever broke it on staging-next, upgrades to Django 5
----
- .../office/paperless-ngx/default.nix             | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+https://github.com/PrismLauncher/PrismLauncher/releases/tag/9.1
 
-diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-index b0e51f5a8e54..8ea01e3efb51 100644
---- a/pkgs/applications/office/paperless-ngx/default.nix
-+++ b/pkgs/applications/office/paperless-ngx/default.nix
-@@ -25,13 +25,13 @@
- }:
- 
- let
--  version = "2.12.1";
-+  version = "2.13.0-beta.rc1";
- 
-   src = fetchFromGitHub {
-     owner = "paperless-ngx";
-     repo = "paperless-ngx";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-txqwVGLUel74ObCqwMWSqa4Nd2eDRf0SqAIes5tlMDg=";
-+    hash = "sha256-WDDHNuq26nrBUZSPOB6s5Az81tk+lc9hJJ8EiHWlj2s=";
-   };
- 
-   # subpath installation is broken with uvicorn >= 0.26
-@@ -40,6 +40,14 @@ let
-   python = python3.override {
-     self = python;
-     packageOverrides = final: prev: {
-+      django = prev.django_5;
-+
-+      django-extensions = prev.django-extensions.overridePythonAttrs {
-+        # Compat issues with Django 5.1
-+        # https://github.com/django-extensions/django-extensions/issues/1885
-+        doCheck = false;
-+      };
-+
-       # tesseract5 may be overwritten in the paperless module and we need to propagate that to make the closure reduction effective
-       ocrmypdf = prev.ocrmypdf.override { tesseract = tesseract5; };
- 
-@@ -76,7 +84,7 @@ let
-       cd src-ui
-     '';
- 
--    npmDepsHash = "sha256-hb2z2cPMTN5bHtUldTR5Mvgo4nZL8/S+Uhfis37gF44=";
-+    npmDepsHash = "sha256-bPtm3me84QeJgn297d8pStJSwMXnZG1XL5rokhrXg9Q=";
- 
-     nativeBuildInputs = [
-       pkg-config
-@@ -155,8 +163,10 @@ python.pkgs.buildPythonApplication rec {
-     flower
-     gotenberg-client
-     gunicorn
-+    httpx-oauth
-     imap-tools
-     inotifyrecursive
-+    jinja2
-     langdetect
-     mysqlclient
-     nltk
+https://github.com/PrismLauncher/PrismLauncher/compare/9.0...9.1
+
+This release does not actually include any code changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350959
+base-commit: 23ca692e3683f5c098c3879f5c3609e773cfe030

@@ -1,25 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
-Date: Thu, 24 Oct 2024 18:58:19 +0000
-Message-ID: <350751.rc1815565826@nixpkgs.nixlore.dev>
-In-Reply-To: <350751.rc1815329850@nixpkgs.nixlore.dev>
-References: <350751@nixpkgs.nixlore.dev> <350751.rc1815329850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sword: fix crossbuild
+Date: Thu, 24 Oct 2024 18:58:53 +0000
+Message-ID: <350817.rc1815566418@nixpkgs.nixlore.dev>
+In-Reply-To: <350817.patch.7fe6b3351aff@nixpkgs.nixlore.dev>
+References: <350817@nixpkgs.nixlore.dev> <350817.patch.7fe6b3351aff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#discussion_r1815565826
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350817#discussion_r1815566418
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pnpm/fetch-deps/pnpm-config-hook.sh b/pkgs/development/tools/pnpm/fetch-deps/pnpm-config-hook.sh
-> @@ -23,10 +23,13 @@ pnpmConfigHook() {
->      pnpm config set store-dir "$STORE_PATH"
->  
->      echo "Installing dependencies"
-> -
-> -    if [[ -n "$pnpmWorkspace" ]]; then
+> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
+> @@ -17,12 +21,28 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  ];
+> +  nativeBuildInputs =
+> +    [
+> +      pkg-config
+> +    ]
+> +    ++ (lib.optionals stdenv.hostPlatform.isWindows [
+> +      autoreconfHook # The Windows patch modifies autotools files
+> +      (curl.override { pslSupport = false; }).dev # Provides curl-config
 
-> There's an assert to guard for it in the fetchdeps default.nix, so pnpmWorkspace should never reach the script.
+Since you're an upstream dev I'll say that you shouldn't use `-config` files, instead use pkg-config when possible, you're checking for `--protocols` which are available in the pc file as `supported_protocols`
 
-If I understand correctly, that assertion is only done for the `pnpmDeps` (fixed-output) derivation, and not the main derivation that uses these `pnpmDeps`.
+Also you should be substituting the path to `curl-config` where it's required when it's not complicated.

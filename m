@@ -1,19 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "qixxer" <qixxer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zenity: 4.0.2 -> 4.0.3
-Date: Thu, 24 Oct 2024 07:51:08 +0000
-Message-ID: <350854.r2391609478@nixpkgs.nixlore.dev>
-In-Reply-To: <350854@nixpkgs.nixlore.dev>
-References: <350854@nixpkgs.nixlore.dev>
+Subject: there is no game in the launcher
+Date: Thu, 24 Oct 2024 07:51:30 +0000
+Message-ID: <350892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350854#pullrequestreview-2391609478
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350892
+X-GitHub-Login: qixxer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
 
-Changes LGTM. Thanks.
+why not add a game that hasn't been hacked yet?
+I have a steam game, let's say final fantasy 16, I have a third-party account that I use offline
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+### Steps to reproduce
+
+why not add this game to the launcher, I will add it there myself and it will be saved and record achievements
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350892

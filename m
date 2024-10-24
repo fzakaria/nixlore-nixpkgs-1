@@ -1,21 +1,21 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edopro: Fixups
-Date: Thu, 24 Oct 2024 16:11:52 +0000
-Message-ID: <350820.rc1815321973@nixpkgs.nixlore.dev>
-In-Reply-To: <350820.rc1815314844@nixpkgs.nixlore.dev>
-References: <350820@nixpkgs.nixlore.dev> <350820.rc1815314844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
+Date: Thu, 24 Oct 2024 16:14:14 +0000
+Message-ID: <350751.rc1815326856@nixpkgs.nixlore.dev>
+In-Reply-To: <350751.patch.698f4accb3a8@nixpkgs.nixlore.dev>
+References: <350751@nixpkgs.nixlore.dev> <350751.patch.698f4accb3a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350820#discussion_r1815321973
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#discussion_r1815326856
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ed/edopro/update.py b/pkgs/by-name/ed/edopro/update.py
-> @@ -1,5 +1,5 @@
->  #!/usr/bin/env nix-shell
-> -#! nix-shell -i python -p nix-prefetch-github python3Packages.githubkit
-> +#! nix-shell -i python -p nix-prefetch-github nix-prefetch-scripts python3Packages.githubkit
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
+> @@ -74,6 +80,7 @@
+>                  --force \
+>                  --ignore-scripts \
+>                  ${installFlags} \
 
-While it seems `nix-prefetch-url` is a core part of nixos or apart of another core package. [We do not use any of the packages in this package.](https://search.nixos.org/packages?channel=unstable&show=nix-prefetch-scripts&from=0&size=50&sort=relevance&type=packages&query=nix-prefetch-script)
+Should be removed? Or Perhaps kept above?

@@ -1,17 +1,27 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] norisk-client: init at 0.5.10
-Date: Thu, 24 Oct 2024 09:23:00 +0000
-Message-ID: <349304.r2391863781@nixpkgs.nixlore.dev>
-In-Reply-To: <349304@nixpkgs.nixlore.dev>
-References: <349304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apkeditor: init at 1.4.1
+Date: Thu, 24 Oct 2024 09:28:00 +0000
+Message-ID: <349470.rc1814626775@nixpkgs.nixlore.dev>
+In-Reply-To: <349470.patch.f57456493ff7@nixpkgs.nixlore.dev>
+References: <349470@nixpkgs.nixlore.dev> <349470.patch.f57456493ff7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349304#pullrequestreview-2391863781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349470#discussion_r1814626775
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ap/apkeditor/package.nix b/pkgs/by-name/ap/apkeditor/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +in
+> +buildEnv {
+> +  name = "${pname}-${version}";
+> +
+> +  paths = [
+> +    (writeShellScriptBin "APKEditor" ''
+> +      exec ${lib.getExe jre} -jar ${jar} "$@"
+> +    '')
 
-Please rebase atop of the current master (at least a1071d00556d8b7615c30bd2435be6a36ccb8eda) and ensure it still works with the webkitgtk changes.
+Doesn't need to happen in this PR but a desktop file would probably be a good addition.

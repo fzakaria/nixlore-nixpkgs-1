@@ -1,27 +1,57 @@
-From: "TiwariMukul" <tiwarimukul353@gmail.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Create contact.html
-Date: Thu, 24 Oct 2024 12:00:55 +0000
-Message-ID: <350929.patch.9bd83c421092@nixpkgs.nixlore.dev>
-In-Reply-To: <350929@nixpkgs.nixlore.dev>
-References: <350929@nixpkgs.nixlore.dev>
+Subject: Re: GraalVM Native Image is broken on Mac
+Date: Thu, 24 Oct 2024 12:02:00 +0000
+Message-ID: <350909.c2435088718@nixpkgs.nixlore.dev>
+In-Reply-To: <350909@nixpkgs.nixlore.dev>
+References: <350909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350929/commits/9bd83c421092f204a0c46f864d66a3632b675fac
-X-GitHub-Login: TiwariMukul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350909#issuecomment-2435088718
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- contact.html | 2 ++
- 1 file changed, 2 insertions(+)
- create mode 100644 contact.html
+This didn't work:
 
-diff --git a/contact.html b/contact.html
-new file mode 100644
-index 000000000000..90531a4b3ed1
---- /dev/null
-+++ b/contact.html
-@@ -0,0 +1,2 @@
-+<html>
-+</html>
+```nix
+{ pkgs ? import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/24.05.tar.gz") { } }:
+
+pkgs.mkShell {
+  nativeBuildInputs = with pkgs.buildPackages; [
+    ncurses
+
+    (graalvm-ce.overrideDerivation (oldAttrs: {
+                name = "graalvm-customized";
+                buildInputs = oldAttrs.buildInputs ++ [ darwin.apple_sdk.frameworks.Foundation ];
+              }))
+
+    sbt
+    dotnet-sdk_7
+    darwin.apple_sdk.frameworks.Foundation
+  ];
+}
+```
+
+This didn't work either:
+
+```nix
+{ pkgs ? import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/24.05.tar.gz") { } }:
+
+pkgs.mkShell {
+  nativeBuildInputs = with pkgs.buildPackages; [
+    ncurses
+
+    (graalvm-ce.overrideDerivation (oldAttrs: {
+                name = "graalvm-customized";
+                nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ darwin.apple_sdk.frameworks.Foundation ];
+              }))
+
+    sbt
+    dotnet-sdk_7
+    darwin.apple_sdk.frameworks.Foundation
+  ];
+}
+```
+
+Regarding the sandbox - I've tried to run `nix-shell` with `--impure`, it doesn't change anything. Not sure if that's what you are talking about.

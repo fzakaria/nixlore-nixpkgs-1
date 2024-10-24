@@ -1,17 +1,31 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-cli: init at 0.2.2
-Date: Wed, 23 Oct 2024 19:30:19 +0000
-Message-ID: <343618.c2433268152@nixpkgs.nixlore.dev>
-In-Reply-To: <343618@nixpkgs.nixlore.dev>
-References: <343618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] emacsPackages: fix build for a few hundred packages
+Date: Thu, 24 Oct 2024 04:12:33 +0000
+Message-ID: <343925.rc1814217650@nixpkgs.nixlore.dev>
+In-Reply-To: <343925.rc1813331419@nixpkgs.nixlore.dev>
+References: <343925@nixpkgs.nixlore.dev> <343925.rc1813331419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343618#issuecomment-2433268152
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343925#discussion_r1814217650
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda @teto: I updated to 0.2.2 and simplified the code in hope of easing the review process.
-Switching from `versionCheckHook` to `testers.testVersion` allowed to remove the temporarily wrapping of the binary.
-Would you take a look again? :)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+> @@ -718,6 +733,812 @@ let
+> [...]
+> +
+> +        # https://github.com/brianc/jade-mode/issues/73
+> +        stylus-mode = addPackageRequires super.stylus-mode [ self.sws-mode ];
+> +
+> +        # missing optional dependencies
+> +        suggest = addPackageRequires super.suggest [ self.shut-up ];
+> +
+> +        symex = ignoreCompilationError super.symex; # elisp error
+
+> My theory is that the underlying error--which this ignores--was recently fixed.
+
+I do not think so.  Many errors reported in https://github.com/drym-org/symex.el/issues/130 are in the build [log].  Those errors are not specific to nix and should be fixed upstream. 
+
+[log]: https://hydra.nixos.org/build/273770270/nixlog/1

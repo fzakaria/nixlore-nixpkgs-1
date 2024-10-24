@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Support dynamically linked binaries on OpenBSD.
-Date: Thu, 24 Oct 2024 13:03:12 +0000
-Message-ID: <350814.merged.1729774992@nixpkgs.nixlore.dev>
-In-Reply-To: <350814@nixpkgs.nixlore.dev>
-References: <350814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnuradio_3_8: fix build
+Date: Thu, 24 Oct 2024 13:05:08 +0000
+Message-ID: <350910.c2435244313@nixpkgs.nixlore.dev>
+In-Reply-To: <350910@nixpkgs.nixlore.dev>
+References: <350910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350814
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350910#issuecomment-2435244313
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2cf76575cd1d7632537861a318c1e9b03b50497.
+@ofborg build gnuradio3_8

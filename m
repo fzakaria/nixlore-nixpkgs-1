@@ -1,18 +1,17 @@
-From: "gruve-p" <gruve-p@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum-grs: refactor
-Date: Thu, 24 Oct 2024 11:34:19 +0000
-Message-ID: <350889.c2435029445@nixpkgs.nixlore.dev>
-In-Reply-To: <350889@nixpkgs.nixlore.dev>
-References: <350889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-msrv: 0.15.1 -> 0.16.2
+Date: Thu, 24 Oct 2024 11:35:18 +0000
+Message-ID: <350873.r2392199356@nixpkgs.nixlore.dev>
+In-Reply-To: <350873@nixpkgs.nixlore.dev>
+References: <350873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350889#issuecomment-2435029445
-X-GitHub-Login: gruve-p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350873#pullrequestreview-2392199356
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is this refactoring needed?
-I would like to keep all the electrum forks unified as stated here: https://github.com/NixOS/nixpkgs/pull/207834 
+Approved.
 
-If you want to refactor upstream: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/electrum/default.nix and those gets accepted then we can merge it on electrum-grs also.
+Reviewed-by: otavio <otavio@users.noreply.github.com>

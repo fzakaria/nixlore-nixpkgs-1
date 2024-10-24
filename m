@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "guttermonk" <guttermonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windterm: init at 2.6.1
-Date: Thu, 24 Oct 2024 21:54:32 +0000
-Message-ID: <346369.c2436401806@nixpkgs.nixlore.dev>
-In-Reply-To: <346369@nixpkgs.nixlore.dev>
-References: <346369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libinput-gestures: 2.76 -> 2.77
+Date: Thu, 24 Oct 2024 23:36:17 +0000
+Message-ID: <346289.c2436518697@nixpkgs.nixlore.dev>
+In-Reply-To: <346289@nixpkgs.nixlore.dev>
+References: <346289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346369#issuecomment-2436401806
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346289#issuecomment-2436518697
+X-GitHub-Login: guttermonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Commit message should be just
+> 
+> `libinput-gestures: 2.76 -> 2.77`
+> 
+> Remove the `update default.nix` line and force push
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4741
+@JohnRTitor, I think I've correctly made the change you've requested. This was my first time doing a git amend so please let me know if I missed anything.
+
+I did the following:
+git checkout 2edcae5e5d198d2db37572db63a922cbff62d91f
+git commit --amend -m "libinput-gestures: 2.76 -> 2.77"
+git push --force origin HEAD:master

@@ -1,84 +1,53 @@
-From: "Greg Hellings" <greg.hellings@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpsl: enable Windows builds
-Date: Thu, 24 Oct 2024 02:07:02 +0000
-Message-ID: <350819.patch.28dff32e0e61@nixpkgs.nixlore.dev>
-In-Reply-To: <350819@nixpkgs.nixlore.dev>
-References: <350819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] edopro: Fixups
+Date: Thu, 24 Oct 2024 02:16:23 +0000
+Message-ID: <350820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350819/commits/28dff32e0e61ba611cc22f9992fca06dc1c55836
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350820
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bringing python3 into the mix breaks Windows builds, which in turn
-prevents curl from building on Windows in the default configuration for
-nixpkgs. Excluding python3 from the buildInputs on Windows prevents that
-problem
+- As discussed off-site, bundling an `ocgcore` causes more problems than it solves due to the auto-updating nature of the card scripts. Nuke it from the package, configure it to load downloaded solib instead.
+- We never use the `ocgcore` submodule from `edopro`, so don't fetch it.
+- Add `meta` information to relevant intermediary derivations. Mostly relevant for `meta.platforms` so Hydra plays along with providing prebuilt packages.
+- Install the custom Irrlicht's lib to `$out/lib`.
+- `xprop WM_CLASS` says the `WM_CLASS` is `edopro` in our case, so adjust the desktop file.
+- Generate more size variants of the icon. Some desktops have more or less of an affinity for certain sizes than others.
+- Fix the update script. `nix-prefetch-github` was erroring out about missing `nix-prefetch-git` / `nix-prefetch-url` / `nix-build`, adding `nix-prefetch-scripts` fixed it.
 
-The rest of the changes are nixfmt changes
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/libpsl/default.nix | 38 +++++++++++--------
- 1 file changed, 22 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpsl/default.nix b/pkgs/development/libraries/libpsl/default.nix
-index 1659a55cb4ef..15a8cef8b49f 100644
---- a/pkgs/development/libraries/libpsl/default.nix
-+++ b/pkgs/development/libraries/libpsl/default.nix
-@@ -1,17 +1,19 @@
--{ lib, stdenv
--, fetchurl
--, autoreconfHook
--, docbook_xsl
--, docbook_xml_dtd_43
--, gtk-doc
--, lzip
--, libidn2
--, libunistring
--, libxslt
--, pkg-config
--, python3
--, buildPackages
--, publicsuffix-list
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  autoreconfHook,
-+  docbook_xsl,
-+  docbook_xml_dtd_43,
-+  gtk-doc,
-+  lzip,
-+  libidn2,
-+  libunistring,
-+  libxslt,
-+  pkg-config,
-+  python3,
-+  buildPackages,
-+  publicsuffix-list,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -23,7 +25,11 @@ stdenv.mkDerivation rec {
-     hash = "sha256-mp9qjG7bplDPnqVUdc0XLdKEhzFoBOnHMgLZdXLNOi0=";
-   };
- 
--  outputs = [ "out" "dev" ]
-+  outputs =
-+    [
-+      "out"
-+      "dev"
-+    ]
-     # bin/psl-make-dafsa brings a large runtime closure through python3
-     ++ lib.optional (!stdenv.hostPlatform.isStatic) "bin";
- 
-@@ -41,7 +47,7 @@ stdenv.mkDerivation rec {
-     libidn2
-     libunistring
-     libxslt
--  ] ++ lib.optional (!stdenv.hostPlatform.isStatic) python3;
-+  ] ++ lib.optional (!stdenv.hostPlatform.isStatic && !stdenv.hostPlatform.isWindows) python3;
- 
-   propagatedBuildInputs = [
-     publicsuffix-list
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/350820
+base-commit: 4cec51499e66ed095bae41990023f2f3d7e80f05

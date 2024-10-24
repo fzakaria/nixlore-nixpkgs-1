@@ -1,15 +1,23 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: fix incorrect manual merge
-Date: Thu, 24 Oct 2024 09:11:09 +0000
-Message-ID: <350896.merged.1729761069@nixpkgs.nixlore.dev>
-In-Reply-To: <350896@nixpkgs.nixlore.dev>
-References: <350896@nixpkgs.nixlore.dev>
+Subject: Use containers for NixOS tests?
+Date: Thu, 24 Oct 2024 09:13:30 +0000
+Message-ID: <350899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350896
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350899
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as dd59bf493c1bce395a0b59e26aecea6f2f0555ce.
+## Issue description
+
+So this just occurred to me: Why do we use VMs to run NixOS tests when we could (in theory) start ourself a systemd with NixOS inside of a namespace? nixos-containers via systemd-nspawn is already a thing, we just need to do it without the nested systemd needing to interact with the host system's systemd which I believe systemd-nspawn requires. I've heard of systemd being ran inside of docker containers before, so it ought to be possible somehow.
+
+Containers should have all the features we need for NixOS tests: we can have multiple nodes via multiple containers and networking between containers has been a thing for many years.  
+They would be much lighter on resources, likely much quicker due to no emulation overhead or kernel boot times, and wouldn't require KVM. This could allow us to run most NixOS tests via a userspace emulator or in systems that do not allow nested VMs (i.e. macOS). 
+
+Of course things like bootloader, systemd, networking and installer tests should remain VMs but practically everything else could just be lightweight containers.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/350899

@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orchard: 0.24.0 -> 0.24.1
-Date: Thu, 24 Oct 2024 00:50:57 +0000
-Message-ID: <349952.c2433979610@nixpkgs.nixlore.dev>
-In-Reply-To: <349952@nixpkgs.nixlore.dev>
-References: <349952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-dyndns: 4.1 -> 5.0
+Date: Thu, 24 Oct 2024 00:52:24 +0000
+Message-ID: <349990.c2433980802@nixpkgs.nixlore.dev>
+In-Reply-To: <349990@nixpkgs.nixlore.dev>
+References: <349990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349952#issuecomment-2433979610
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349990#issuecomment-2433980802
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349990`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cloudflare-dyndns
+- cloudflare-dyndns.dist

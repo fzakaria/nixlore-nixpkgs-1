@@ -1,15 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] open{jdk{8,11,17,21,23},jfx{17,21,23}}: deduplicate
-Date: Thu, 24 Oct 2024 16:34:17 +0000
-Message-ID: <350736.c2435751622@nixpkgs.nixlore.dev>
-In-Reply-To: <350736@nixpkgs.nixlore.dev>
-References: <350736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
+Date: Thu, 24 Oct 2024 16:35:51 +0000
+Message-ID: <350751.rc1815363011@nixpkgs.nixlore.dev>
+In-Reply-To: <350751.rc1815326856@nixpkgs.nixlore.dev>
+References: <350751@nixpkgs.nixlore.dev> <350751.rc1815326856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736#issuecomment-2435751622
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#discussion_r1815363011
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the great work again @emilazy.
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
+> @@ -74,6 +80,7 @@
+>                  --force \
+>                  --ignore-scripts \
+>                  ${installFlags} \
+
+It is removed. Not sure where you're seeing that.

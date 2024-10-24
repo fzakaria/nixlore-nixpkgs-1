@@ -1,17 +1,15 @@
-From: "lromor" <lromor@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openslide: 3.4.1 -> 4.0.0
-Date: Thu, 24 Oct 2024 07:31:13 +0000
-Message-ID: <350830.r2391559155@nixpkgs.nixlore.dev>
-In-Reply-To: <350830@nixpkgs.nixlore.dev>
-References: <350830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-shell: fix error with qt 6.8
+Date: Thu, 24 Oct 2024 07:32:46 +0000
+Message-ID: <350852.merged.1729755166@nixpkgs.nixlore.dev>
+In-Reply-To: <350852@nixpkgs.nixlore.dev>
+References: <350852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350830#pullrequestreview-2391559155
-X-GitHub-Login: lromor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350852
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lromor <lromor@users.noreply.github.com>
+Merged into master as cabaf14d3e69c9921d7acedf5d7d60bb2b90be02.

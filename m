@@ -1,15 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rpiboot: Refactor and update to 20240926-102326
-Date: Thu, 24 Oct 2024 21:57:08 +0000
-Message-ID: <350985.merged.1729807028@nixpkgs.nixlore.dev>
-In-Reply-To: <350985@nixpkgs.nixlore.dev>
-References: <350985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appimage-run: add xdg-user-dirs for flutter apps
+Date: Thu, 24 Oct 2024 21:57:34 +0000
+Message-ID: <350962.rc1815740209@nixpkgs.nixlore.dev>
+In-Reply-To: <350962.patch.375458eb1769@nixpkgs.nixlore.dev>
+References: <350962@nixpkgs.nixlore.dev> <350962.patch.375458eb1769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350985
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350962#discussion_r1815740209
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c968b552b58d847f242516d3bad7acd76d04048b.
+> diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
+> @@ -205,6 +205,7 @@ rec {
+>        at-spi2-core
+>        pciutils # for FreeCAD
+>        pipewire # immersed-vr wayland support
+> +      xdg-user-dirs # flutter desktop apps
+
+If this is a command line tool, it shouldn't be grouped with "libraries not on the upstream include list".

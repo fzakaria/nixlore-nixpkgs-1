@@ -1,74 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] python312Packages.mypy-boto3-*: updates
-Date: Thu, 24 Oct 2024 19:46:32 +0000
-Message-ID: <350443.c2436212936@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2024 19:47:07 +0000
+Message-ID: <350443.merged.1729799227@nixpkgs.nixlore.dev>
 In-Reply-To: <350443@nixpkgs.nixlore.dev>
 References: <350443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350443#issuecomment-2436212936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350443
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 350443`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.dependency-injector
-- python311Packages.dependency-injector.dist
-- python312Packages.dependency-injector
-- python312Packages.dependency-injector.dist
-
-  :white_check_mark: 42 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.mypy-boto3-application-insights
-- python311Packages.mypy-boto3-application-insights.dist
-- python311Packages.mypy-boto3-athena
-- python311Packages.mypy-boto3-athena.dist
-- python311Packages.mypy-boto3-autoscaling
-- python311Packages.mypy-boto3-autoscaling.dist
-- python311Packages.mypy-boto3-dms
-- python311Packages.mypy-boto3-dms.dist
-- python311Packages.mypy-boto3-ec2
-- python311Packages.mypy-boto3-ec2.dist
-- python311Packages.mypy-boto3-eks
-- python311Packages.mypy-boto3-eks.dist
-- python311Packages.mypy-boto3-fms
-- python311Packages.mypy-boto3-fms.dist
-- python311Packages.mypy-boto3-payment-cryptography-data
-- python311Packages.mypy-boto3-payment-cryptography-data.dist
-- python311Packages.mypy-boto3-s3
-- python311Packages.mypy-boto3-s3.dist
-- python311Packages.mypy-boto3-wafv2
-- python311Packages.mypy-boto3-wafv2.dist
-- python312Packages.mypy-boto3-application-insights
-- python312Packages.mypy-boto3-application-insights.dist
-- python312Packages.mypy-boto3-athena
-- python312Packages.mypy-boto3-athena.dist
-- python312Packages.mypy-boto3-autoscaling
-- python312Packages.mypy-boto3-autoscaling.dist
-- python312Packages.mypy-boto3-dms
-- python312Packages.mypy-boto3-dms.dist
-- python312Packages.mypy-boto3-ec2
-- python312Packages.mypy-boto3-ec2.dist
-- python312Packages.mypy-boto3-eks
-- python312Packages.mypy-boto3-eks.dist
-- python312Packages.mypy-boto3-fms
-- python312Packages.mypy-boto3-fms.dist
-- python312Packages.mypy-boto3-payment-cryptography-data
-- python312Packages.mypy-boto3-payment-cryptography-data.dist
-- python312Packages.mypy-boto3-s3
-- python312Packages.mypy-boto3-s3.dist
-- python312Packages.mypy-boto3-wafv2
-- python312Packages.mypy-boto3-wafv2.dist
+Merged into master as 2eacb37fa30f518c27873b7c254d1d34859bad35.

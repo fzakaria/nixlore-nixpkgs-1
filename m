@@ -1,91 +1,74 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.httpx-oauth: init at 0.15.1
-Date: Thu, 24 Oct 2024 14:42:57 +0000
-Message-ID: <350958.patch.7c81cf5a1e27@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] paperless-ngx: 2.12.1 -> 2.13.0-beta.rc1
+Date: Thu, 24 Oct 2024 14:42:58 +0000
+Message-ID: <350958.patch.11186438593e@nixpkgs.nixlore.dev>
 In-Reply-To: <350958@nixpkgs.nixlore.dev>
 References: <350958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350958/commits/7c81cf5a1e27740fa89d8cb5e962e695721505af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350958/commits/11186438593eeeaddc04607ddb34868bc756ec66
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes whatever broke it on staging-next, upgrades to Django 5
 ---
- .../python-modules/httpx-oauth/default.nix    | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/httpx-oauth/default.nix
+ .../office/paperless-ngx/default.nix             | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/httpx-oauth/default.nix b/pkgs/development/python-modules/httpx-oauth/default.nix
-new file mode 100644
-index 000000000000..cf89a3c3d3b9
---- /dev/null
-+++ b/pkgs/development/python-modules/httpx-oauth/default.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatch,
-+  hatch-regex-commit,
-+  httpx,
-+  fastapi,
-+  pytestCheckHook,
-+  pytest-asyncio,
-+  pytest-cov-stub,
-+  pytest-mock,
-+  respx,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "httpx-oauth";
-+  version = "0.15.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "frankie567";
-+    repo = "httpx-oauth";
-+    rev = "v${version}";
-+    hash = "sha256-f3X3kSw7elTScCA3bNggwXyyHORre6Xzup/D0kgn4DQ=";
-+  };
-+
-+  build-system = [
-+    hatch
-+    hatch-regex-commit
-+  ];
-+
-+  dependencies = [
-+    httpx
-+  ];
-+
-+  nativeCheckInputs = [
-+    fastapi
-+    pytestCheckHook
-+    pytest-asyncio
-+    pytest-cov-stub
-+    pytest-mock
-+    respx
-+  ];
-+
-+  meta = with lib; {
-+    description = "Async OAuth client using HTTPX";
-+    homepage = "https://github.com/frankie567/httpx-oauth";
-+    changelog = "https://github.com/frankie567/httpx-oauth/releases/tag/v${version}";
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f9d2cdbd1995..44c80366d814 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5869,6 +5869,8 @@ self: super: with self; {
+diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
+index b0e51f5a8e54..8ea01e3efb51 100644
+--- a/pkgs/applications/office/paperless-ngx/default.nix
++++ b/pkgs/applications/office/paperless-ngx/default.nix
+@@ -25,13 +25,13 @@
+ }:
  
-   httpx-ntlm = callPackage ../development/python-modules/httpx-ntlm { };
+ let
+-  version = "2.12.1";
++  version = "2.13.0-beta.rc1";
  
-+  httpx-oauth = callPackage ../development/python-modules/httpx-oauth { };
+   src = fetchFromGitHub {
+     owner = "paperless-ngx";
+     repo = "paperless-ngx";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-txqwVGLUel74ObCqwMWSqa4Nd2eDRf0SqAIes5tlMDg=";
++    hash = "sha256-WDDHNuq26nrBUZSPOB6s5Az81tk+lc9hJJ8EiHWlj2s=";
+   };
+ 
+   # subpath installation is broken with uvicorn >= 0.26
+@@ -40,6 +40,14 @@ let
+   python = python3.override {
+     self = python;
+     packageOverrides = final: prev: {
++      django = prev.django_5;
 +
-   httpx-socks = callPackage ../development/python-modules/httpx-socks { };
++      django-extensions = prev.django-extensions.overridePythonAttrs {
++        # Compat issues with Django 5.1
++        # https://github.com/django-extensions/django-extensions/issues/1885
++        doCheck = false;
++      };
++
+       # tesseract5 may be overwritten in the paperless module and we need to propagate that to make the closure reduction effective
+       ocrmypdf = prev.ocrmypdf.override { tesseract = tesseract5; };
  
-   httpx-sse = callPackage ../development/python-modules/httpx-sse { };
+@@ -76,7 +84,7 @@ let
+       cd src-ui
+     '';
+ 
+-    npmDepsHash = "sha256-hb2z2cPMTN5bHtUldTR5Mvgo4nZL8/S+Uhfis37gF44=";
++    npmDepsHash = "sha256-bPtm3me84QeJgn297d8pStJSwMXnZG1XL5rokhrXg9Q=";
+ 
+     nativeBuildInputs = [
+       pkg-config
+@@ -155,8 +163,10 @@ python.pkgs.buildPythonApplication rec {
+     flower
+     gotenberg-client
+     gunicorn
++    httpx-oauth
+     imap-tools
+     inotifyrecursive
++    jinja2
+     langdetect
+     mysqlclient
+     nltk

@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra-extensions.ghidra-golanganalyzerextension: init at 1.2.4
-Date: Fri, 25 Oct 2024 05:59:58 +0000
-Message-ID: <350850.merged.1729835998@nixpkgs.nixlore.dev>
-In-Reply-To: <350850@nixpkgs.nixlore.dev>
-References: <350850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rusty-bash: init at 0.8.5
+Date: Fri, 25 Oct 2024 06:06:21 +0000
+Message-ID: <350897.merged.1729836381@nixpkgs.nixlore.dev>
+In-Reply-To: <350897@nixpkgs.nixlore.dev>
+References: <350897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350850
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350897
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b50e35f98df7f5458012b0d6601f213848322846.
+Merged into master as e4a128a45064fa5606a784b3de9b4820ea1c2890.

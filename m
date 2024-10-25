@@ -1,47 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dnsrecon: 1.2.0 -> 1.3.0
-Date: Fri, 25 Oct 2024 16:05:16 +0000
-Message-ID: <351215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnsrecon: 1.2.0 -> 1.3.0
+Date: Fri, 25 Oct 2024 16:05:17 +0000
+Message-ID: <351215.patch.024df64e378a@nixpkgs.nixlore.dev>
+In-Reply-To: <351215@nixpkgs.nixlore.dev>
+References: <351215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351215/commits/024df64e378ae5fc043deb1eacd9c9c2b6f1913b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/darkoperator/dnsrecon/releases/tag/1.3.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/dnsrecon/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351215
-base-commit: 4c1b2a1f81c1ac682d7a87ffb1a1ebe5802613c3
+diff --git a/pkgs/tools/security/dnsrecon/default.nix b/pkgs/tools/security/dnsrecon/default.nix
+index 3c7b66fcbf5e..458fe5789fed 100644
+--- a/pkgs/tools/security/dnsrecon/default.nix
++++ b/pkgs/tools/security/dnsrecon/default.nix
+@@ -6,22 +6,24 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "dnsrecon";
+-  version = "1.2.0";
++  version = "1.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "darkoperator";
+     repo = "dnsrecon";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-XboRxq3ZDIDtuECVSnncQ2Pa8YAvva4KUNm0O5ED6rc=";
++    hash = "sha256-h87sNorCKxUmXZAbF7FaOqruUCv84FepFwKMYrIl70M=";
+   };
+ 
+   build-system = with python3.pkgs; [ setuptools ];
+ 
+   dependencies = with python3.pkgs; [
+     dnspython
+-    netaddr
++    loguru
+     lxml
++    netaddr
++    requests
+     setuptools
+   ];
+ 

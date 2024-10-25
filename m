@@ -1,49 +1,64 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] `haskellPackages.mkDerivation`: Add support for `sourceRoot` and `setSourceRoot` arguments
-Date: Fri, 25 Oct 2024 16:44:47 +0000
-Message-ID: <351226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.mkDerivation: Support sourceRoot, setSourceRoot
+Date: Fri, 25 Oct 2024 16:44:48 +0000
+Message-ID: <351226.patch.ff9e35236c40@nixpkgs.nixlore.dev>
+In-Reply-To: <351226@nixpkgs.nixlore.dev>
+References: <351226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351226/commits/ff9e35236c407f623e6f0c7ec6e0937e7a6d0cb1
 X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow setting `sourceRoot` and `setSourceRoot` in the arguments to `haskellPackages.mkDerivation`. These arguments are passed directly to `stdenv.mkDerivation`.
+Allow setting `sourceRoot` and `setSourceRoot` in the arguments to
+`haskellPackages.mkDerivation`. These arguments are passed directly to
+`stdenv.mkDerivation`.
 
-It may be worth reading over `pkgs/stdenv/generic/setup.sh` and checking if there's other unsupported variables which may be useful. It may also be worth adding an argument like `extraAttrs` to be passed to `stdenv.mkDerivation` directly, as an escape hatch.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It may be worth reading over `pkgs/stdenv/generic/setup.sh` and checking
+if there's other unsupported variables which may be useful. It may also
+be worth adding an argument like `extraAttrs` to be passed to
+`stdenv.mkDerivation` directly, as an escape hatch.
 ---
+ doc/languages-frameworks/haskell.section.md          | 4 ++++
+ pkgs/development/haskell-modules/generic-builder.nix | 4 ++++
+ 2 files changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351226
-base-commit: b4346092ca78dff067983a5b285e1fdad8754d1a
+diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+index 247daf8d1dbe..3c2798c538d0 100644
+--- a/doc/languages-frameworks/haskell.section.md
++++ b/doc/languages-frameworks/haskell.section.md
+@@ -191,6 +191,10 @@ and `version` from Hackage.
+ `sha256`
+ : Hash to use for the default case of `src`.
+ 
++`sourceRoot`, `setSourceRoot`
++: Passed to `stdenv.mkDerivation`; see [“Variables controlling the unpack
++phase”](#variables-controlling-the-unpack-phase).
++
+ `revision`
+ : Revision number of the updated cabal file to fetch from Hackage.
+ If `null` (which is the default value), the one included in `src` is used.
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 92c2451a5df1..14afa3dfe6b4 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -34,6 +34,8 @@ in
+ , version, revision ? null
+ , sha256 ? null
+ , src ? fetchurl { url = "mirror://hackage/${pname}-${version}.tar.gz"; inherit sha256; }
++, sourceRoot ? null
++, setSourceRoot ? null
+ , buildDepends ? [], setupHaskellDepends ? [], libraryHaskellDepends ? [], executableHaskellDepends ? []
+ , buildTarget ? ""
+ , buildTools ? [], libraryToolDepends ? [], executableToolDepends ? [], testToolDepends ? [], benchmarkToolDepends ? []
+@@ -825,6 +827,8 @@ stdenv.mkDerivation ({
+          ;
+ 
+ }
++// optionalAttrs (args ? sourceRoot)             { inherit sourceRoot; }
++// optionalAttrs (args ? setSourceRoot)          { inherit setSourceRoot; }
+ // optionalAttrs (args ? preCompileBuildDriver)  { inherit preCompileBuildDriver; }
+ // optionalAttrs (args ? postCompileBuildDriver) { inherit postCompileBuildDriver; }
+ // optionalAttrs (args ? preUnpack)              { inherit preUnpack; }

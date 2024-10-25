@@ -1,169 +1,98 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] emacs.pkgs: refactor
-Date: Fri, 25 Oct 2024 00:47:45 +0000
-Message-ID: <351056.patch.f51b4cf90871@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] doc/languages-frameworks/elisp.section.md: init
+Date: Fri, 25 Oct 2024 00:47:46 +0000
+Message-ID: <351056.patch.35a78bf47961@nixpkgs.nixlore.dev>
 In-Reply-To: <351056@nixpkgs.nixlore.dev>
 References: <351056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351056/commits/f51b4cf90871583d18aa564fa8c0b34a203656cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351056/commits/35a78bf47961d738fb2d2661359a7c508a2127a4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+doc/redirects.json: add emacs lisp links
 ---
- .../emacs/elisp-packages/update-from-overlay  | 113 +++++++++---------
- 1 file changed, 56 insertions(+), 57 deletions(-)
+ doc/languages-frameworks/elisp.section.md | 41 +++++++++++++++++++++++
+ doc/languages-frameworks/index.md         |  1 +
+ doc/redirects.json                        |  6 ++++
+ 3 files changed, 48 insertions(+)
+ create mode 100644 doc/languages-frameworks/elisp.section.md
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay
-index 691457f8dbf7..5b5a21e8e911 100755
---- a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay
-+++ b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay
-@@ -19,41 +19,36 @@ JSON_ARCHIVE_TABLE="${SCRIPT_DIR}/elisp-archives-table.json"
- OVERLAY_URL_HEAD="https://raw.githubusercontent.com/nix-community/emacs-overlay"
- DEFAULT_COMMIT_ID="master"
- 
--function download_packagesets {
--    # Silent early-return when no argument is passed
-+function download_package_set {
-     if [[ "$#" == "0" ]]; then
--        return 0
-+        echo "${FUNCNAME[0]}: you must pass one or two arguments."
-+        return 1
-+    elif [[ "$#" == "1" ]]; then
-+        # second argument does not exist; use default commit id
-+        ARCHIVE_NAME="$1"
-+        COMMIT_ID="${DEFAULT_COMMIT_ID}"
-+    else
-+        ARCHIVE_NAME="$1"
-+        COMMIT_ID="$2"
-     fi
- 
--    declare -a ARCHIVE_LIST
--
--    COMMIT_ID="${DEFAULT_COMMIT_ID}"
-+    if [[ "$(jq "has(\"${ARCHIVE_NAME}\")" ${JSON_ARCHIVE_TABLE})" == "false" ]]; then
-+        echo "${FUNCNAME[0]}: unknown package archive: ${ARCHIVE_NAME}"
-+        return 1
-+    fi
- 
--    # collect the command line arguments, bailing out when any of them is not recognized
--    while (( "$#" )); do
--        ARCHIVE_NAME="$1"
--        if [[ "$(jq "has(\"${ARCHIVE_NAME}\")" ${JSON_ARCHIVE_TABLE})" == "false" ]]; then
--            echo "${FUNCNAME[0]}: unknown package archive: ${ARCHIVE_NAME}"
--            return 1
--        else
--            ARCHIVE_LIST+=( "${ARCHIVE_NAME}" )
--        fi
--        shift
--    done
-+    LOCATION=$(jq --raw-output ".\"${ARCHIVE_NAME}\".location" "${JSON_ARCHIVE_TABLE}")
-+    BASENAME=$(jq --raw-output ".\"${ARCHIVE_NAME}\".basename" "${JSON_ARCHIVE_TABLE}")
-+    URL="${OVERLAY_URL_HEAD}/${COMMIT_ID}/${LOCATION}/${BASENAME}"
- 
-     pushd "${SCRIPT_DIR}" > /dev/null
--    for ARCHIVE_NAME in "${ARCHIVE_LIST[@]}"; do
--        LOCATION=$(jq --raw-output ".\"${ARCHIVE_NAME}\".location" "${JSON_ARCHIVE_TABLE}")
--        BASENAME=$(jq --raw-output ".\"${ARCHIVE_NAME}\".basename" "${JSON_ARCHIVE_TABLE}")
--        URL="${OVERLAY_URL_HEAD}/${COMMIT_ID}/${LOCATION}/${BASENAME}"
--        echo "${FUNCNAME[0]}: ${ARCHIVE_NAME}..."
--        curl --silent --remote-name "${URL}"
--        echo "${FUNCNAME[0]}: ${ARCHIVE_NAME}: done!"
--    done
-+    echo "${FUNCNAME[0]}: ${ARCHIVE_NAME}..."
-+    curl --silent --remote-name "${URL}"
-+    echo "${FUNCNAME[0]}: ${ARCHIVE_NAME}: done!"
-     popd > /dev/null
- }
- 
--function test_packagesets {
-+function test_package_sets {
-     # Silent early-return when no argument is passed
-     if [[ "$#" == "0" ]]; then
-         return 0
-@@ -83,48 +78,52 @@ function test_packagesets {
-     popd > /dev/null
- }
- 
--function commit_packagesets {
--    # Silent early-return when no argument is passed
-+function commit_package_set {
-     if [[ "$#" == "0" ]]; then
--        return 0
-+        echo "${FUNCNAME[0]}: you must pass one or two arguments."
-+        return 1
-+    elif [[ "$#" == "1" ]]; then
-+        # second argument does not exist; use default commit id
-+        ARCHIVE_NAME="$1"
-+        COMMIT_ID="${DEFAULT_COMMIT_ID}"
-+    else
-+        ARCHIVE_NAME="$1"
-+        COMMIT_ID="$2"
-     fi
- 
--    declare -a ARCHIVE_LIST
-+    if [[ "$(jq "has(\"${ARCHIVE_NAME}\")" ${JSON_ARCHIVE_TABLE})" == "false" ]]; then
-+        echo "${FUNCNAME[0]}: unknown package archive: ${ARCHIVE_NAME}"
-+        return 1
-+    fi
- 
--    COMMIT_ID="${DEFAULT_COMMIT_ID}"
--
--    while (( "$#" )); do
--        ARCHIVE_NAME="$1"
--        if [[ "$(jq "has(\"${ARCHIVE_NAME}\")" ${JSON_ARCHIVE_TABLE})" == "false" ]]; then
--            echo "${FUNCNAME[0]}: unknown package archive: ${ARCHIVE_NAME}"
--            return 1
--        else
--            ARCHIVE_LIST+=( "${ARCHIVE_NAME}" )
--        fi
--        shift
--    done
-+    ATTRIBUTE=$(jq --raw-output ".\"${ARCHIVE_NAME}\".nix_attribute" "${JSON_ARCHIVE_TABLE}")
-+    FILE=$(jq --raw-output ".\"${ARCHIVE_NAME}\".basename" "${JSON_ARCHIVE_TABLE}")
- 
-     pushd "${SCRIPT_DIR}" > /dev/null
--    for ARCHIVE_NAME in "${ARCHIVE_LIST[@]}"; do
--        ATTRIBUTE=$(jq --raw-output ".\"${ARCHIVE_NAME}\".nix_attribute" "${JSON_ARCHIVE_TABLE}")
--        FILE=$(jq --raw-output ".\"${ARCHIVE_NAME}\".generated_file" "${JSON_ARCHIVE_TABLE}")
--        if [[ "$(git diff --exit-code "${FILE}" > /dev/null)" == "0" ]]; then
--            echo "${FUNCNAME[0]}: ${FILE}..."
--            git commit -m "${ATTRIBUTE}: updated at $(date --iso) (from emacs-overlay at ${COMMIT_ID})" -- "${FILE}"
--            echo "${FUNCNAME[0]}: ${FILE}: done!"
--        else
--            echo "${FUNCNAME[0]}: ${FILE} was not modified"
--        fi
--    done
-+    if [[ "$(git diff --exit-code "${FILE}" > /dev/null)" == "0" ]]; then
-+        echo "${FUNCNAME[0]}: ${FILE}..."
-+        git commit -m "${ATTRIBUTE}: updated at $(date --iso) (from emacs-overlay at ${COMMIT_ID})" -- "${FILE}"
-+        echo "${FUNCNAME[0]}: ${FILE}: done!"
-+    else
-+        echo "${FUNCNAME[0]}: ${FILE} was not modified; doing nothing"
-+    fi
-     popd > /dev/null
- }
- 
--# The loops are unrolled as follows because either all packagesets should be
-+# The loops are unrolled as follows because either all package_sets should be
- # updated, or none of them should. Therefore, if any of them fails, all the
- # process should be aborted as soon as possible.
- 
--download_packagesets "elpa" "elpa-devel" "melpa" "nongnu" "nongnu-devel"
-+download_package_set "elpa"
-+download_package_set "elpa-devel"
-+download_package_set "melpa"
-+download_package_set "nongnu"
-+download_package_set "nongnu-devel"
- 
--test_packagesets "elpa" "elpa-devel" "melpa" "melpa-stable" "nongnu" "nongnu-devel"
-+test_package_sets "elpa" "elpa-devel" "melpa" "melpa-stable" "nongnu" "nongnu-devel"
- 
--commit_packagesets "elpa" "elpa-devel" "melpa" "nongnu" "nongnu-devel"
-+commit_package_set "elpa"
-+commit_package_set "elpa-devel"
-+commit_package_set "melpa"
-+commit_package_set "nongnu"
-+commit_package_set "nongnu-devel"
+diff --git a/doc/languages-frameworks/elisp.section.md b/doc/languages-frameworks/elisp.section.md
+new file mode 100644
+index 000000000000..50129964a9e4
+--- /dev/null
++++ b/doc/languages-frameworks/elisp.section.md
+@@ -0,0 +1,41 @@
++# Emacs Lisp {#sec-emacs-lisp}
++
++Since at least version 24, Emacs has a native package manager, `package.el`. Since its inception, many Elisp packages were created by Emacs community at large, as well as package repositories.
++
++<!--
++TODO: add a chapter about melpaBuild and the general Elisp Nix framework
++-->
++
++## Bulk Update {#sec-emacs-lisp-packages-bulk-update}
++
++The chief Elisp package repositories are:
++
++- [GNU ELPA](https://elpa.gnu.org/),
++- [NonGNU ELPA](https://elpa.nongnu.org/), and
++- [MELPA](https://melpa.org/).
++
++Nixpkgs provides a comprehensive infrastucture that leverages the contents of these Elisp repositories as Nix packages. Here we will the bulk-updating automation tooling.
++
++Inside the `pkgs/applications/editors/emacs/elisp-packages` subdirectory we find the following scripts:
++
++- `update-package-sets`
++
++  This script updates the package sets passed to it as arguments.
++
++  It accepts multiple arguments.
++
++  The only acceptable arguments are: `elpa`, `elpa-devel`, `nongnu`, `nongnu-devel`.
++
++  When an argument is not recognized, the whole function bails out with an error message.
++
++- `update-melpa`
++
++  This script updates `recipes-archive-melpa.json`, a JSON file that describes the MELPA package set.
++
++  It ignores the arguments.
++
++- `update-from-overlay`
++
++  This script downloads all the packagesets from overlay, then tests and commits them.
++
++  It ignores the arguments.
+diff --git a/doc/languages-frameworks/index.md b/doc/languages-frameworks/index.md
+index 50c83ec939bc..4d71a369ab08 100644
+--- a/doc/languages-frameworks/index.md
++++ b/doc/languages-frameworks/index.md
+@@ -65,6 +65,7 @@ dart.section.md
+ dhall.section.md
+ dlang.section.md
+ dotnet.section.md
++elisp.section.md
+ emscripten.section.md
+ gnome.section.md
+ go.section.md
+diff --git a/doc/redirects.json b/doc/redirects.json
+index fe713d03384a..0d9e61350941 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -3899,6 +3899,12 @@
+   "sec-emacs-config": [
+     "index.html#sec-emacs-config"
+   ],
++  "sec-emacs-lisp": [
++    "index.html#sec-emacs-lisp"
++  ],
++  "sec-emacs-lisp-packages-bulk-update": [
++    "index.html#sec-emacs-lisp-packages-bulk-update"
++  ],
+   "sec-firefox": [
+     "index.html#sec-firefox"
+   ],

@@ -1,34 +1,41 @@
-From: "jukremer" <jukremer@users.noreply.github.com>
+From: "TheColorman" <TheColorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pinchflat
-Date: Fri, 25 Oct 2024 09:11:24 +0000
-Message-ID: <351127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] yafc-ce: init at 2.0.0
+Date: Fri, 25 Oct 2024 09:16:23 +0000
+Message-ID: <351128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351127
-X-GitHub-Login: jukremer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351128
+X-GitHub-Login: TheColorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> Advances Factorio calculator with mod support. Community Edition of YAFC.
+>
+> https://github.com/shpaass/yafc-ce
 
-> Pinchflat is a self-hosted app for downloading YouTube content built using [yt-dlp](https://github.com/yt-dlp/yt-dlp). It's designed to be lightweight, self-contained, and easy to use. You set up rules for how to download content from YouTube channels or playlists and it'll do the rest, periodically checking for new content. It's perfect for people who want to download content for use in with a media center app (Plex, Jellyfin, Kodi) or for those who want to archive media!
+Simple GUI program to calculate recipes in the game Factorio, supporting recursive/circular recipes and mods. This is the Community Edition, which was started as a fork due to upstream inactivity. Supports Factorio 2.0.
 
-Would also be awesome as a NixOS service.
+## Things done
 
-**Metadata**
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux (using `boot.binfmt.emulatedSystems` on an x86_64-linux host)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable (The package does contain DotNet tests, but I'm not sure how to run them. I've added a reference to the `testProjectFile` attribute, and `nugetDeps` includes test deps, so I assume it's run during the build?)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-* homepage URL: https://github.com/kieraneglin/pinchflat
-* source URL: https://github.com/kieraneglin/pinchflat
-* license: agpl3
-* platforms: unix, linux
+I've tried to test the `aarch64-linux` build using `boot.binfmt.emulatedSystems`, but the second windows after opening a project never showed up. Seems like it might have been an issue with qemu, but I'm not sure. Any way I can test this?
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/351127
+GitHub: https://github.com/NixOS/nixpkgs/pull/351128
+base-commit: e8c9bc6f0230700f20aec0e0109d93e97a92f0f5

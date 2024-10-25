@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libsidplayfp: 2.9.0 -> 2.10.1, modernise
-Date: Fri, 25 Oct 2024 18:09:40 +0000
-Message-ID: <349889.c2438513665@nixpkgs.nixlore.dev>
-In-Reply-To: <349889@nixpkgs.nixlore.dev>
-References: <349889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pdfarranger: Add macOS support
+Date: Fri, 25 Oct 2024 19:34:23 +0000
+Message-ID: <349832.merged.1729884863@nixpkgs.nixlore.dev>
+In-Reply-To: <349832@nixpkgs.nixlore.dev>
+References: <349832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349889#issuecomment-2438513665
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349832
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sidplayfp
+Merged into master as df221e19d76b5303171382abc670e6e24fff8962.

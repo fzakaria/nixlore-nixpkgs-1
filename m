@@ -1,33 +1,18 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_latest: 3.105 -> 3.106
-Date: Fri, 25 Oct 2024 19:29:12 +0000
-Message-ID: <351257.patch.234892a11c0f@nixpkgs.nixlore.dev>
-In-Reply-To: <351257@nixpkgs.nixlore.dev>
-References: <351257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betterbird{,-unwrapped}: drop
+Date: Fri, 25 Oct 2024 19:29:50 +0000
+Message-ID: <351205.r2396239364@nixpkgs.nixlore.dev>
+In-Reply-To: <351205@nixpkgs.nixlore.dev>
+References: <351205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351257/commits/234892a11c0f9443a01fd069a1c9ee3a19b2c615
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351205#pullrequestreview-2396239364
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/c1bFm1SR6hQ
-(cherry picked from commit 10ba3b431ac58117e1a2254279b9ac538040d71a)
----
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Not blocking, just a suggestion to clean up something that was specifically introduced for betterbird a few weeks ago:
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 143bb32a5677..a6c5e3dd4c2b 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,6 +5,6 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.105";
--  hash = "sha256-Nfd7u0sdGqUCznnUxEJQFs+QuRSb+b7rZrcvKryimOQ=";
-+  version = "3.106";
-+  hash = "sha256-j8B5RgEdBbtqPmIUniNF8ToGPIrPJ8gVTMplcv72fD0=";
- }
+We should probably revert b4a69dcb47db8026496ef128a2962dd17996f67f, which was needed for febd2e6c309275008c946c73d758398c84137844 as well.
+Both commits were part of #344071.

@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kresd: add link to upstream doc
-Date: Fri, 18 Oct 2024 08:29:39 +0000
-Message-ID: <311915.merged.1729240179@nixpkgs.nixlore.dev>
-In-Reply-To: <311915@nixpkgs.nixlore.dev>
-References: <311915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinx-multiversion: init at version 0.2.4
+Date: Fri, 25 Oct 2024 14:06:35 +0000
+Message-ID: <311589.rc1816754277@nixpkgs.nixlore.dev>
+In-Reply-To: <311589.rc1623658433@nixpkgs.nixlore.dev>
+References: <311589@nixpkgs.nixlore.dev> <311589.rc1623658433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311915
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311589#discussion_r1816754277
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8f84a9dffb7805a2668004e1a3e427bdbc48413.
+> diff --git a/pkgs/development/python-modules/sphinx-multiversion/default.nix b/pkgs/development/python-modules/sphinx-multiversion/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +, sphinx
+> +, unittestCheckHook
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "sphinx-multiversion";
+> +  version = "0.2.4";
+> +
+
+@SuperSandro2000  ping on this?

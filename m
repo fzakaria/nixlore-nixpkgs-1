@@ -1,47 +1,72 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "Samuel Tardieu" <sam@rfc1149.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.sphinx-lv2-theme: init at 1.4.2
-Date: Fri, 25 Oct 2024 16:27:50 +0000
-Message-ID: <351220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.sphinx-lv2-theme: init at 1.4.2
+Date: Fri, 25 Oct 2024 16:27:51 +0000
+Message-ID: <351220.patch.34fe58c3a134@nixpkgs.nixlore.dev>
+In-Reply-To: <351220@nixpkgs.nixlore.dev>
+References: <351220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351220/commits/34fe58c3a1345719727eb0443b3265d6bb615324
 X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When this PR and #351219 are merged, it will be possible to build the documentation for the `suil` package.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../sphinx-lv2-theme/default.nix              | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinx-lv2-theme/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351220
-base-commit: 838f2f70e0e44d957009bf5a4fc0aa9c931b680e
+diff --git a/pkgs/development/python-modules/sphinx-lv2-theme/default.nix b/pkgs/development/python-modules/sphinx-lv2-theme/default.nix
+new file mode 100644
+index 000000000000..47689da31158
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinx-lv2-theme/default.nix
+@@ -0,0 +1,33 @@
++{
++  buildPythonPackage,
++  lib,
++  fetchFromGitLab,
++  setuptools,
++  sphinx,
++}:
++
++buildPythonPackage rec {
++  pname = "sphinx-lv2-theme";
++  version = "1.4.2";
++  pyproject = true;
++
++  src = fetchFromGitLab {
++    owner = "LV2";
++    repo = "sphinx_lv2_theme";
++    rev = "v${version}";
++    hash = "sha256-x3h2hOQIyzOmnh58WMHjuOARdML1sDiVAf7m0YghhJ4=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ sphinx ];
++
++  pythonImportsCheck = [ "sphinx_lv2_theme" ];
++
++  meta = {
++    description = "Sphinx theme in the style of the LV2 plugin";
++    homepage = "https://gitlab.com/lv2/sphinx_lv2_theme";
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ samueltardieu ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2479af7f7fa0..cae561048c50 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14773,6 +14773,8 @@ self: super: with self; {
+ 
+   sphinx-jupyterbook-latex = callPackage ../development/python-modules/sphinx-jupyterbook-latex { };
+ 
++  sphinx-lv2-theme = callPackage ../development/python-modules/sphinx-lv2-theme { };
++
+   sphinx-multitoc-numbering = callPackage ../development/python-modules/sphinx-multitoc-numbering { };
+ 
+   sphinx-notfound-page = callPackage ../development/python-modules/sphinx-notfound-page { };

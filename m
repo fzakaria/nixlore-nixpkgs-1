@@ -1,49 +1,38 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "Dee Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cldr-annotations: 45.0 -> 46.0
-Date: Fri, 25 Oct 2024 19:05:42 +0000
-Message-ID: <351251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cldr-annotations: 45.0 -> 46.0
+Date: Fri, 25 Oct 2024 19:05:43 +0000
+Message-ID: <351251.patch.7e972055dc95@nixpkgs.nixlore.dev>
+In-Reply-To: <351251@nixpkgs.nixlore.dev>
+References: <351251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351251/commits/7e972055dc95faae002814798e915550d1307b33
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Release notes: https://cldr.unicode.org/downloads/cldr-46
-
-I also have an open PR updating `unicode-emoji` to Unicode 16 at #344773. While not strictly necessary, it might be a good idea to merge both PRs at the same time, since CLDR 46 annotations cover Unicode 16.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/data/misc/cldr-annotations/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351251
-base-commit: 29cdb4373e3d1e0ca17e9762dfe25d820353e918
+diff --git a/pkgs/data/misc/cldr-annotations/default.nix b/pkgs/data/misc/cldr-annotations/default.nix
+index e230382727d0..64c9a0793787 100644
+--- a/pkgs/data/misc/cldr-annotations/default.nix
++++ b/pkgs/data/misc/cldr-annotations/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "cldr-annotations";
+-  version = "45.0";
++  version = "46.0";
+ 
+   src = fetchzip {
+     url = "https://unicode.org/Public/cldr/${lib.versions.major version}/cldr-common-${version}.zip";
+     stripRoot = false;
+-    hash = "sha256-8Id9thc3LWSw87aNpuSjQuLmFsx+XvXcz8Ox1Ua3sJw=";
++    hash = "sha256-dXfbJTBlIg/+JXSrjdf8/iS4vHo7bt5YUwh+5dlsSiw=";
+   };
+ 
+   installPhase = ''

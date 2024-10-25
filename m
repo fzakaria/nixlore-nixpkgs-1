@@ -1,72 +1,47 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/40] haskellPackages.http-semantics: restrict to < 0.3.0
-Date: Fri, 25 Oct 2024 12:12:35 +0000
-Message-ID: <351154.patch.7f5fafc90094@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/40] haskell.packages.ghc9101.warp: 3.4.2 -> 3.4.3
+Date: Fri, 25 Oct 2024 12:12:36 +0000
+Message-ID: <351154.patch.ae929641efde@nixpkgs.nixlore.dev>
 In-Reply-To: <351154@nixpkgs.nixlore.dev>
 References: <351154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351154/commits/7f5fafc9009446a633573f48b73fdf10ff21f771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351154/commits/ae929641efde1f5826b9c202a5686bc18df94978
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http-semantics is a package implementing some logic common between http2
-and http3. There aren't matching releases of the latter packages for
-http-semantics == 0.3.* yet.
 ---
- .../configuration-hackage2nix/main.yaml        |  3 ++-
- .../haskell-modules/hackage-packages.nix       | 18 ++++++++++++++++++
- 2 files changed, 20 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 960d784c07df..bc205e2b2f9b 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -36,7 +36,8 @@ default-package-overrides:
-   - hnix-store-remote < 0.7
-   # 2024-09-12: match xmonad 0.17.* from Stackage LTS
-   - xmonad-contrib < 0.18.1
--
-+  # 2024-11-01: no release version of http2/3 supports http-semantics >= 0.3.0 at the moment
-+  - http-semantics < 0.3.0
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+index dcb91d08add0..6d0cd255ef9c 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+@@ -69,7 +69,7 @@ self: super: {
+   integer-conversion = doDistribute self.integer-conversion_0_1_1;
+   ghc-lib-parser = doDistribute self.ghc-lib-parser_9_10_1_20240511;
+   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_10_0_0;
+-  http2 = super.http2_5_3_4;
++  http2 = self.http2_5_3_4;
+   lens = doDistribute self.lens_5_3_2;
+   lukko = doDistribute self.lukko_0_1_2;
+   network-control = super.network-control_0_1_3;
+@@ -84,6 +84,7 @@ self: super: {
+   time-manager = super.time-manager_0_1_0;
+   th-abstraction = doDistribute self.th-abstraction_0_7_0_0;
+   uuid-types = doDistribute self.uuid-types_1_0_6;
++  warp = pkgs.haskell.lib.dontCheck super.warp_3_4_3; # test suite assumes it can freely call curl
  
- extra-packages:
-   - Cabal == 3.2.*                      # Used for packages needing newer Cabal on ghc 8.6 and 8.8
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index e424c08e3a2e..8299160e7373 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -167780,6 +167780,23 @@ self: {
-      }) {};
+   # A given major version of ghc-exactprint only supports one version of GHC.
+   ghc-exactprint = doDistribute self.ghc-exactprint_1_9_0_0;
+@@ -126,7 +127,6 @@ self: super: {
+   primitive-unlifted = dontCheck super.primitive-unlifted; # doesn't compile with primitive ==0.9.*
+   bsb-http-chunked = pkgs.haskell.lib.dontCheck super.bsb-http-chunked; # https://github.com/sjakobi/bsb-http-chunked/issues/45
+   hinotify = pkgs.haskell.lib.dontCheck super.hinotify; # https://github.com/kolmodin/hinotify/issues/38
+-  warp = pkgs.haskell.lib.dontCheck super.warp_3_4_2; # test suite assumes it can freely call curl
  
-   "http-semantics" = callPackage
-+    ({ mkDerivation, array, base, bytestring, case-insensitive
-+     , http-types, network, network-byte-order, time-manager
-+     , utf8-string
-+     }:
-+     mkDerivation {
-+       pname = "http-semantics";
-+       version = "0.2.1";
-+       sha256 = "1nzxqrlxmkld86msmdp1zaqvsw3jbbj63n7r0bpgmyq7nnxqxiks";
-+       libraryHaskellDepends = [
-+         array base bytestring case-insensitive http-types network
-+         network-byte-order time-manager utf8-string
-+       ];
-+       description = "HTTP senmatics libarry";
-+       license = lib.licenses.bsd3;
-+     }) {};
-+
-+  "http-semantics_0_3_0" = callPackage
-     ({ mkDerivation, array, base, bytestring, case-insensitive
-      , http-types, network, network-byte-order, time-manager
-      , utf8-string
-@@ -167794,6 +167811,7 @@ self: {
-        ];
-        description = "HTTP senmatics libarry";
-        license = lib.licenses.bsd3;
-+       hydraPlatforms = lib.platforms.none;
-      }) {};
+   haskell-language-server = disableCabalFlag "retrie" (disableCabalFlag "hlint" (disableCabalFlag "stylishhaskel" (super.haskell-language-server.override {stylish-haskell = null;retrie = null;apply-refact=null;hlint = null;})));
  
-   "http-server" = callPackage

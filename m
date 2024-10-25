@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitu: 0.25.0 -> 0.26.0
-Date: Fri, 25 Oct 2024 16:41:38 +0000
-Message-ID: <351105.c2438296195@nixpkgs.nixlore.dev>
-In-Reply-To: <351105@nixpkgs.nixlore.dev>
-References: <351105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytorch3d: init at 0.7.8
+Date: Fri, 25 Oct 2024 16:44:09 +0000
+Message-ID: <351186.rc1817031136@nixpkgs.nixlore.dev>
+In-Reply-To: <351186.rc1816906157@nixpkgs.nixlore.dev>
+References: <351186@nixpkgs.nixlore.dev> <351186.rc1816906157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351105#issuecomment-2438296195
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351186#discussion_r1817031136
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/development/python-modules/pytorch3d/default.nix b/pkgs/development/python-modules/pytorch3d/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    setuptools
+> +    wheel
+> +  ];
+> +  dependencies = [
+> +    torch
+> +    iopath
+> +  ];
+> +  buildInputs = [ (lib.getOutput "cxxdev" torch) ];
+
+Hopefully we can remove this once we switch to eval-time propagation of python `dependencies`...

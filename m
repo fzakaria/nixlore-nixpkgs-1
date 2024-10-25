@@ -1,47 +1,139 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "Emil Thorsoe" <jekarlson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libsForQt5.k3b: fix build
-Date: Fri, 25 Oct 2024 05:51:06 +0000
-Message-ID: <351083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] k3b: nixfmt
+Date: Fri, 25 Oct 2024 05:51:07 +0000
+Message-ID: <351083.patch.a4fe854b43d5@nixpkgs.nixlore.dev>
+In-Reply-To: <351083@nixpkgs.nixlore.dev>
+References: <351083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351083/commits/a4fe854b43d5fce3a62c0ff2eae26cb139da9fda
 X-GitHub-Login: ethorsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix k3b compile with ffmpeg-6 with upstream patches
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/kde/k3b.nix | 91 +++++++++++++++++++++++++++++------
+ 1 file changed, 75 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351083
-base-commit: ab900f2dbd305e5457f73081e65b99d2adf42c04
+diff --git a/pkgs/applications/kde/k3b.nix b/pkgs/applications/kde/k3b.nix
+index 643c5e80b10f..ba103101ab1a 100644
+--- a/pkgs/applications/kde/k3b.nix
++++ b/pkgs/applications/kde/k3b.nix
+@@ -1,10 +1,40 @@
+-{ mkDerivation, lib
+-, extra-cmake-modules, kdoctools, makeWrapper, shared-mime-info
+-, libkcddb, karchive, kcmutils, kfilemetadata, knewstuff, knotifyconfig, solid, kxmlgui
+-, flac, lame, libmad, libmpcdec, libvorbis
+-, libsamplerate, libsndfile, taglib
+-, cdparanoia, cdrdao, cdrtools, dvdplusrwtools, libburn, libdvdcss, libdvdread, vcdimager
+-, ffmpeg, libmusicbrainz3, normalize, sox, transcode, kinit
++{
++  mkDerivation,
++  lib,
++  extra-cmake-modules,
++  kdoctools,
++  makeWrapper,
++  shared-mime-info,
++  libkcddb,
++  karchive,
++  kcmutils,
++  kfilemetadata,
++  knewstuff,
++  knotifyconfig,
++  solid,
++  kxmlgui,
++  flac,
++  lame,
++  libmad,
++  libmpcdec,
++  libvorbis,
++  libsamplerate,
++  libsndfile,
++  taglib,
++  cdparanoia,
++  cdrdao,
++  cdrtools,
++  dvdplusrwtools,
++  libburn,
++  libdvdcss,
++  libdvdread,
++  vcdimager,
++  ffmpeg,
++  libmusicbrainz3,
++  normalize,
++  sox,
++  transcode,
++  kinit,
+ }:
+ 
+ mkDerivation {
+@@ -17,30 +47,59 @@ mkDerivation {
+     maintainers = with maintainers; [ sander ];
+     platforms = platforms.linux;
+   };
+-  nativeBuildInputs = [ extra-cmake-modules kdoctools makeWrapper ];
++  nativeBuildInputs = [
++    extra-cmake-modules
++    kdoctools
++    makeWrapper
++  ];
+   buildInputs = [
+     # kde
+-    libkcddb karchive kcmutils kfilemetadata knewstuff knotifyconfig solid kxmlgui
++    libkcddb
++    karchive
++    kcmutils
++    kfilemetadata
++    knewstuff
++    knotifyconfig
++    solid
++    kxmlgui
+     # formats
+-    flac lame libmad libmpcdec libvorbis
++    flac
++    lame
++    libmad
++    libmpcdec
++    libvorbis
+     # sound utilities
+-    libsamplerate libsndfile taglib
++    libsamplerate
++    libsndfile
++    taglib
+     # cd/dvd
+-    cdparanoia libdvdcss libdvdread
++    cdparanoia
++    libdvdcss
++    libdvdread
+     # others
+-    ffmpeg libmusicbrainz3 shared-mime-info
++    ffmpeg
++    libmusicbrainz3
++    shared-mime-info
+   ];
+   propagatedUserEnvPkgs = [ (lib.getBin kinit) ];
+   postFixup =
+     let
+       binPath = lib.makeBinPath [
+-        cdrdao cdrtools dvdplusrwtools libburn normalize sox transcode
+-        vcdimager flac
++        cdrdao
++        cdrtools
++        dvdplusrwtools
++        libburn
++        normalize
++        sox
++        transcode
++        vcdimager
++        flac
+       ];
+       libraryPath = lib.makeLibraryPath [
+         cdparanoia
+       ];
+-    in ''
++    in
++    ''
+       wrapProgram "$out/bin/k3b"     \
+         --prefix PATH : "${binPath}" \
+         --prefix LD_LIBRARY_PATH : ${libraryPath}

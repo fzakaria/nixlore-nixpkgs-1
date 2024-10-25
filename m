@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.netbox-bgp: init at 0.14.0
-Date: Fri, 18 Oct 2024 23:08:42 +0000
-Message-ID: <312861.rc1807084282@nixpkgs.nixlore.dev>
-In-Reply-To: <312861.patch.7fe0d237bf9a@nixpkgs.nixlore.dev>
-References: <312861@nixpkgs.nixlore.dev> <312861.patch.7fe0d237bf9a@nixpkgs.nixlore.dev>
+Date: Fri, 25 Oct 2024 11:15:17 +0000
+Message-ID: <312861.c2437519713@nixpkgs.nixlore.dev>
+In-Reply-To: <312861@nixpkgs.nixlore.dev>
+References: <312861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312861#discussion_r1807084282
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312861#issuecomment-2437519713
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/netbox-bgp/default.nix b/pkgs/development/python-modules/netbox-bgp/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    owner = "netbox-community";
-> +    repo = "netbox-bgp";
-> +    rev = "v${version}";
-> +    hash = "sha256-+F7Y+bmxVz/P1C8zG9Uev646zBKvlYOx/pENN1+4Dig=";
-> +  };
-> +
-> +  nativeBuildInputs = [ pytestCheckHook ];
-> +
-
-```suggestion
-```
+The NetBox 4.1 upgrade was merged, so I think this plugin needs to be updated to v0.14.0

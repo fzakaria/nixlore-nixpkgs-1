@@ -1,15 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "kraftnix" <kraftnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayrbar: 0.3.8 -> 0.4.0
-Date: Fri, 25 Oct 2024 14:12:29 +0000
-Message-ID: <348437.merged.1729865549@nixpkgs.nixlore.dev>
-In-Reply-To: <348437@nixpkgs.nixlore.dev>
-References: <348437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] usbipd: add usbipd service with autobind
+Date: Fri, 25 Oct 2024 16:18:24 +0000
+Message-ID: <348301.c2438245540@nixpkgs.nixlore.dev>
+In-Reply-To: <348301@nixpkgs.nixlore.dev>
+References: <348301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348437
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348301#issuecomment-2438245540
+X-GitHub-Login: kraftnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bc16aeb6e4d1228a778eee25ab532db37b10c6e.
+I have a similar module for running usbip in my internal repos, this implementation this looks fairly similar.
+
+One issue I can spot is that this setup does not work if you own or use more than 1 device with the same productId / vendorId, which is suprisingly common if you use more than 1 yubikey.
+
+You would be unable to bind more than 1 device, and only the first plugged in device would be bound (and the other ignored).

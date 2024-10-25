@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: move to buildPythonPackage
-Date: Fri, 25 Oct 2024 10:00:11 +0000
-Message-ID: <350654.r2394820865@nixpkgs.nixlore.dev>
-In-Reply-To: <350654@nixpkgs.nixlore.dev>
-References: <350654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: 2024.9.0 -> 2024.11.0
+Date: Fri, 25 Oct 2024 12:04:53 +0000
+Message-ID: <350601.c2437607588@nixpkgs.nixlore.dev>
+In-Reply-To: <350601@nixpkgs.nixlore.dev>
+References: <350601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350654#pullrequestreview-2394820865
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350601#issuecomment-2437607588
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+You may be aware (and maybe why you marked draft), but there’s currently some licensing issues with Bitwarden, see https://github.com/bitwarden/clients/issues/11611

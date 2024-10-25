@@ -1,23 +1,29 @@
-From: "PaulDance" <PaulDance@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_slint-lsp_1.5.1_=E2=86=92_1.8.0?=
-Date: Fri, 25 Oct 2024 09:36:51 +0000
-Message-ID: <350459.c2437337942@nixpkgs.nixlore.dev>
-In-Reply-To: <350459@nixpkgs.nixlore.dev>
-References: <350459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dirsearch: init at 0.4.3
+Date: Fri, 25 Oct 2024 10:19:56 +0000
+Message-ID: <350550.c2437421221@nixpkgs.nixlore.dev>
+In-Reply-To: <350550@nixpkgs.nixlore.dev>
+References: <350550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350459#issuecomment-2437337942
-X-GitHub-Login: PaulDance
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350550#issuecomment-2437421221
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick response!
+## `nixpkgs-review` result
 
-> Not sure why @r-ryantm didn't updated it automatically
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The build it automatically attempted at each update [previously failed](https://nixpkgs-update-logs.nix-community.org/slint-lsp/2024-10-14.log).
+Command: `nixpkgs-review pr 350550`
 
-> but see #351029
+---
+### `x86_64-linux`
 
-The `doCheck = false;` you added there is probably what should fix it, if I understand things correctly.
+  :white_check_mark: 4 packages built:
+
+- python311Packages.dirsearch
+- python311Packages.dirsearch.dist
+- python312Packages.dirsearch
+- python312Packages.dirsearch.dist

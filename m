@@ -1,47 +1,123 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qq: 3.2.12-2024.9.27 -> 3.2.13-2024.10.23
-Date: Fri, 25 Oct 2024 13:44:54 +0000
-Message-ID: <351174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qq: nixfmt
+Date: Fri, 25 Oct 2024 13:44:55 +0000
+Message-ID: <351174.patch.2f3847af4f82@nixpkgs.nixlore.dev>
+In-Reply-To: <351174@nixpkgs.nixlore.dev>
+References: <351174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351174/commits/2f3847af4f82d231e1ff6a4ff6a354c1c003db23
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-update doesn't update for so long.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qq/qq/package.nix | 75 ++++++++++++++++++++--------------
+ 1 file changed, 44 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351174
-base-commit: 09aa28c2b5512ccb72a86fc73b7058780b7c60d6
+diff --git a/pkgs/by-name/qq/qq/package.nix b/pkgs/by-name/qq/qq/package.nix
+index 6615c4133f8a..0678dd5a7eec 100644
+--- a/pkgs/by-name/qq/qq/package.nix
++++ b/pkgs/by-name/qq/qq/package.nix
+@@ -1,30 +1,31 @@
+-{ alsa-lib
+-, libuuid
+-, cups
+-, dpkg
+-, fetchurl
+-, glib
+-, libssh2
+-, gtk3
+-, lib
+-, libayatana-appindicator
+-, libdrm
+-, libgcrypt
+-, libkrb5
+-, libnotify
+-, mesa # for libgbm
+-, libpulseaudio
+-, libGL
+-, nss
+-, xorg
+-, systemd
+-, stdenv
+-, vips
+-, at-spi2-core
+-, autoPatchelfHook
+-, makeShellWrapper
+-, wrapGAppsHook3
+-, commandLineArgs ? ""
++{
++  alsa-lib,
++  libuuid,
++  cups,
++  dpkg,
++  fetchurl,
++  glib,
++  libssh2,
++  gtk3,
++  lib,
++  libayatana-appindicator,
++  libdrm,
++  libgcrypt,
++  libkrb5,
++  libnotify,
++  mesa, # for libgbm
++  libpulseaudio,
++  libGL,
++  nss,
++  xorg,
++  systemd,
++  stdenv,
++  vips,
++  at-spi2-core,
++  autoPatchelfHook,
++  makeShellWrapper,
++  wrapGAppsHook3,
++  commandLineArgs ? "",
+ }:
+ 
+ let
+@@ -39,7 +40,8 @@ let
+       hash = sources.arm64_hash;
+     };
+   };
+-  src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++  src =
++    srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ in
+ stdenv.mkDerivation {
+   pname = "qq";
+@@ -87,7 +89,12 @@ stdenv.mkDerivation {
+     makeShellWrapper $out/opt/QQ/qq $out/bin/qq \
+       --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
+       --prefix LD_PRELOAD : "${lib.makeLibraryPath [ libssh2 ]}/libssh2.so.1" \
+-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL libuuid ]}" \
++      --prefix LD_LIBRARY_PATH : "${
++        lib.makeLibraryPath [
++          libGL
++          libuuid
++        ]
++      }" \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime}}" \
+       --add-flags ${lib.escapeShellArg commandLineArgs} \
+       "''${gappsWrapperArgs[@]}"
+@@ -113,9 +120,15 @@ stdenv.mkDerivation {
+   meta = with lib; {
+     homepage = "https://im.qq.com/linuxqq/";
+     description = "Messaging app";
+-    platforms = [ "x86_64-linux" "aarch64-linux" ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
+     license = licenses.unfree;
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    maintainers = with lib.maintainers; [ fee1-dead bot-wxt1221 ];
++    maintainers = with lib.maintainers; [
++      fee1-dead
++      bot-wxt1221
++    ];
+   };
+ }

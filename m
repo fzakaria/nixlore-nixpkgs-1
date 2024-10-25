@@ -1,35 +1,30 @@
 From: "Hendrik Sokolowski" <hensoko@gssws.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add hensoko
-Date: Fri, 25 Oct 2024 20:00:56 +0000
-Message-ID: <351266.patch.08ac7de1d76e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sysstat: adopt
+Date: Fri, 25 Oct 2024 20:00:57 +0000
+Message-ID: <351266.patch.7dd85f03db3c@nixpkgs.nixlore.dev>
 In-Reply-To: <351266@nixpkgs.nixlore.dev>
 References: <351266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351266/commits/08ac7de1d76e138a4d3740506cc60dc0758664ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351266/commits/7dd85f03db3c4151a697075dbcadd201694ff2cd
 X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/os-specific/linux/sysstat/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fed81e98a0ff..19ab24360d23 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8625,6 +8625,12 @@
-     githubId = 6430643;
-     name = "Henry Till";
+diff --git a/pkgs/os-specific/linux/sysstat/default.nix b/pkgs/os-specific/linux/sysstat/default.nix
+index 2a5112e9fdd0..3d6e6528d2c5 100644
+--- a/pkgs/os-specific/linux/sysstat/default.nix
++++ b/pkgs/os-specific/linux/sysstat/default.nix
+@@ -36,6 +36,6 @@ stdenv.mkDerivation rec {
+     description = "Collection of performance monitoring tools for Linux (such as sar, iostat and pidstat)";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.linux;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.hensoko ];
    };
-+  hensoko = {
-+    email = "hensoko@pub.solar";
-+    github = "hensoko";
-+    githubId = 13552930;
-+    name = "hensoko";
-+  };
-   heph2 = {
-     email = "srht@mrkeebs.eu";
-     github = "heph2";
+ }

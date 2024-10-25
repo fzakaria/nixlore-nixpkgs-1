@@ -1,79 +1,96 @@
 From: "Soner Sayakci" <s.sayakci@shopware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tideways-daemon: init at 1.9.18
-Date: Fri, 25 Oct 2024 14:53:40 +0000
-Message-ID: <351192.patch.b59b8fc07bf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] php82Extensions.tideways: init at 5.13.0
+Date: Fri, 25 Oct 2024 14:53:41 +0000
+Message-ID: <351192.patch.c40002e9c86c@nixpkgs.nixlore.dev>
 In-Reply-To: <351192@nixpkgs.nixlore.dev>
 References: <351192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351192/commits/b59b8fc07bf551f34dee194f57013e647108567a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351192/commits/c40002e9c86c462a42323cc8f2ae6804c0eca423
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/tideways-daemon/package.nix | 75 +++++++++++++++++++++
- 1 file changed, 75 insertions(+)
- create mode 100644 pkgs/by-name/ti/tideways-daemon/package.nix
+ .../php-packages/tideways/default.nix         | 90 +++++++++++++++++++
+ pkgs/top-level/php-packages.nix               |  2 +
+ 2 files changed, 92 insertions(+)
+ create mode 100644 pkgs/development/php-packages/tideways/default.nix
 
-diff --git a/pkgs/by-name/ti/tideways-daemon/package.nix b/pkgs/by-name/ti/tideways-daemon/package.nix
+diff --git a/pkgs/development/php-packages/tideways/default.nix b/pkgs/development/php-packages/tideways/default.nix
 new file mode 100644
-index 000000000000..0a76c2dba528
+index 000000000000..6649d0194710
 --- /dev/null
-+++ b/pkgs/by-name/ti/tideways-daemon/package.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/development/php-packages/tideways/default.nix
+@@ -0,0 +1,90 @@
 +{
 +  stdenvNoCC,
 +  lib,
 +  fetchurl,
-+  curl,
-+  common-updater-scripts,
++  autoPatchelfHook,
++  php,
 +  writeShellApplication,
++  curl,
 +  gnugrep,
++  common-updater-scripts,
 +}:
 +
++let
++  soFile =
++    {
++      "8.0" = "tideways-php-8.0.so";
++      "8.1" = "tideways-php-8.1.so";
++      "8.2" = "tideways-php-8.2.so";
++      "8.3" = "tideways-php-8.3.so";
++    }
++    .${lib.versions.majorMinor php.version} or (throw "Unsupported PHP version.");
++in
 +stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "tideways-daemon";
-+  version = "1.9.18";
++  pname = "tideways-php";
++  extensionName = "tideways";
++  version = "5.13.0";
 +
 +  src =
 +    finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
-+      or (throw "Unsupported platform for tideways-cli: ${stdenvNoCC.hostPlatform.system}");
++      or (throw "Unsupported platform for tideways-php: ${stdenvNoCC.hostPlatform.system}");
++
++  nativeBuildInputs = lib.optionals stdenvNoCC.isLinux [
++    autoPatchelfHook
++  ];
 +
 +  installPhase = ''
 +    runHook preInstall
-+    mkdir -p $out/bin
-+    cp tideways-daemon $out/bin/tideways-daemon
-+    chmod +x $out/bin/tideways-daemon
++    install -D ${soFile} $out/lib/php/extensions/tideways.so
 +    runHook postInstall
 +  '';
 +
 +  passthru = {
 +    sources = {
 +      "x86_64-linux" = fetchurl {
-+        url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_linux_amd64-${finalAttrs.version}.tar.gz";
-+        hash = "sha256-CFVHD2CfY1yOP621PzkflvapCrIuqY0rtTgm20xW41E=";
++        url = "https://s3-eu-west-1.amazonaws.com/tideways/extension/${finalAttrs.version}/tideways-php-${finalAttrs.version}-x86_64.tar.gz";
++        hash = "sha256-HiH7EjAOqHIYaIRlp/cemhU+QX9Q66ZX8RpX1qcctZ0=";
 +      };
 +      "aarch64-linux" = fetchurl {
-+        url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_linux_aarch64-${finalAttrs.version}.tar.gz";
-+        hash = "sha256-59quxF5rClfw8xd8mT2jU1/DVatrZyJw7Rj6pikKXF0=";
++        url = "https://s3-eu-west-1.amazonaws.com/tideways/extension/${finalAttrs.version}/tideways-php-${finalAttrs.version}-arm64.tar.gz";
++        hash = "sha256-kntNr8KMrOBK2ZZT/EMTR7MCuRt3rJAqhpt5B0m5qVM=";
 +      };
 +      "aarch64-darwin" = fetchurl {
-+        url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_macos_arm64-${finalAttrs.version}.tar.gz";
-+        hash = "sha256-4h7Vn9s8Y63M1BnzwjcxSV8ydRqhNeJnFvG9Cs1Cq8Q=";
++        url = "https://s3-eu-west-1.amazonaws.com/tideways/extension/${finalAttrs.version}/tideways-php-${finalAttrs.version}-macos-arm.tar.gz";
++        hash = "sha256-zNVBTXKwCRLKmDlEUUUpP7feB/n2fMevEuKZrgdyAkw=";
 +      };
 +    };
++
 +    updateScript = "${
 +      writeShellApplication {
-+        name = "update-tideways-daemon";
++        name = "update-tideways-probe";
 +        runtimeInputs = [
 +          curl
 +          gnugrep
 +          common-updater-scripts
 +        ];
 +        text = ''
-+          NEW_VERSION=$(curl --fail -L -s https://tideways.com/profiler/downloads | grep -E 'https://tideways.s3.amazonaws.com/daemon/([0-9]+\.[0-9]+\.[0-9]+)/tideways-daemon_linux_amd64-\1.tar.gz' | grep -oP 'daemon/\K[0-9]+\.[0-9]+\.[0-9]+')
++          NEW_VERSION=$(curl --fail -L https://tideways.com/profiler/downloads | grep -E 'https://tideways.s3.amazonaws.com/extension/[0-9]+\.[0-9]+\.[0-9]+/tideways-php-[0-9]+\.[0-9]+\.[0-9]+-x86_64.tar.gz' | grep -oP 'extension/\K[0-9]+\.[0-9]+\.[0-9]+')
 +
 +          if [[ "${finalAttrs.version}" = "$NEW_VERSION" ]]; then
 +              echo "The new version same as the old version."
@@ -81,20 +98,32 @@ index 000000000000..0a76c2dba528
 +          fi
 +
 +          for platform in ${lib.escapeShellArgs finalAttrs.meta.platforms}; do
-+            update-source-version "tideways-daemon" "$NEW_VERSION" --ignore-same-version --source-key="sources.$platform"
++            update-source-version "php82Extensions.tideways" "$NEW_VERSION" --ignore-same-version --source-key="sources.$platform"
 +          done
 +        '';
 +      }
-+    }/bin/update-tideways-daemon";
++    }/bin/update-tideways-probe";
 +  };
 +
 +  meta = with lib; {
-+    description = "Tideways Daemon";
++    description = "Tideways PHP Probe";
 +    homepage = "https://tideways.com/";
 +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    mainProgram = "tideways-daemon";
 +    license = licenses.unfree;
 +    maintainers = with maintainers; [ shyim ];
 +    platforms = lib.attrNames finalAttrs.passthru.sources;
 +  };
 +})
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 74e290052b63..db854261d908 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -357,6 +357,8 @@ in {
+ 
+     swoole = callPackage ../development/php-packages/swoole { };
+ 
++    tideways = callPackage ../development/php-packages/tideways { };
++
+     uv = callPackage ../development/php-packages/uv { };
+ 
+     vld = callPackage ../development/php-packages/vld { };

@@ -1,12 +1,12 @@
 From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flyctl: 0.3.15 -> 0.3.29
-Date: Fri, 25 Oct 2024 16:34:22 +0000
-Message-ID: <351060.c2438279489@nixpkgs.nixlore.dev>
-In-Reply-To: <351060@nixpkgs.nixlore.dev>
-References: <351060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] railway: 3.15.1 -> 3.17.10
+Date: Fri, 25 Oct 2024 16:35:20 +0000
+Message-ID: <351061.c2438281098@nixpkgs.nixlore.dev>
+In-Reply-To: <351061@nixpkgs.nixlore.dev>
+References: <351061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351060#issuecomment-2438279489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351061#issuecomment-2438281098
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

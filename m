@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "PaulDance" <PaulDance@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-bridge-gui: patch source to support Qt 6.8
-Date: Fri, 25 Oct 2024 09:15:38 +0000
-Message-ID: <350283.c2437295310@nixpkgs.nixlore.dev>
-In-Reply-To: <350283@nixpkgs.nixlore.dev>
-References: <350283@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_slint-lsp_1.5.1_=E2=86=92_1.8.0?=
+Date: Fri, 25 Oct 2024 09:36:51 +0000
+Message-ID: <350459.c2437337942@nixpkgs.nixlore.dev>
+In-Reply-To: <350459@nixpkgs.nixlore.dev>
+References: <350459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350283#issuecomment-2437295310
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350459#issuecomment-2437337942
+X-GitHub-Login: PaulDance
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Thanks for the quick response!
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4744
+> Not sure why @r-ryantm didn't updated it automatically
+
+The build it automatically attempted at each update [previously failed](https://nixpkgs-update-logs.nix-community.org/slint-lsp/2024-10-14.log).
+
+> but see #351029
+
+The `doCheck = false;` you added there is probably what should fix it, if I understand things correctly.

@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "bakaq" <bakaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] odoo: fix tests and update to 18.0
-Date: Fri, 25 Oct 2024 23:21:05 +0000
-Message-ID: <346397.merged.1729898465@nixpkgs.nixlore.dev>
-In-Reply-To: <346397@nixpkgs.nixlore.dev>
-References: <346397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.mypy: disable
+Date: Fri, 25 Oct 2024 23:55:41 +0000
+Message-ID: <346175.c2439055402@nixpkgs.nixlore.dev>
+In-Reply-To: <346175@nixpkgs.nixlore.dev>
+References: <346175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346397
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346175#issuecomment-2439055402
+X-GitHub-Login: bakaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e907f6aa04d4b3095367f24b96e379d08511d7e8.
+I'm pretty sure what they mean in https://github.com/python/mypy/issues/17264 is that mypy still can't _analyse_ all features in Python 3.13, but it can still run under the Python 3.13 interpreter, which is what I think is relevant here. Feel free to correct me if that is not the case.
+
+I stumbled on this because I found out that I can't use Flask with Python 3.13 because it has a dependency on mypy 1.11.

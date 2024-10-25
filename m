@@ -1,91 +1,49 @@
-From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS test driver seems to always wait until all test VMs have exited on parallel builds
-Date: Fri, 25 Oct 2024 15:34:18 +0000
-Message-ID: <351200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openmolcas: 24.06 -> 24.10, make qcmaquis optional
+Date: Fri, 25 Oct 2024 15:34:33 +0000
+Message-ID: <351201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351200
-X-GitHub-Login: Zocker1999NET
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351201
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The nixos-test driver seems to have a bug where, in case of parallel test derivation "builds", all NixOS tests finish at the same time, even through a test should have finished way quicker than the other.
+Update of OpenMolcas to its latest release: https://gitlab.com/Molcas/OpenMolcas/-/releases
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Setup nixos tests with a notable expected difference in runtime (see flake example below)
-2. Run both tests in parallel (for better visualization, I chose: `nix flake check --log-format internal-json -v |& nom --json`)
-3. Check runtimes of tests
+This includes an update to the QCMaquis submodule, which now strictly requires MKL. Thus, I've made the QCMaquis support optional and assert MKL as blas provider in that case.
 
-### Expected behavior
-The short test should be finished way earlier than the long test.
+## Things done
 
-### Screenshots
-![image](https://github.com/user-attachments/assets/818f5074-aae1-48ce-85b3-a34fb0679616)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Both tests required 53 to 54 seconds, even through the short test only required, as visible in the log.
-
-### Additional context
-This is the flake I built as an example:
-```nix
-{
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-  };
-  outputs = { nixpkgs, self, ... }:
-    let
-      system = "x86_64-linux";
-      pkgs = import nixpkgs { inherit system; };
-    in
-    {
-      checks.${system} = {
-        short = pkgs.nixosTest {
-          name = "short";
-          nodes.tested = {};
-          testScript = ''
-            start_all()
-            tested.wait_for_unit("default.target");
-            tested.succeed("sleep 2");
-          '';
-        };
-        long = pkgs.nixosTest {
-          name = "long";
-          nodes.tested = {};
-          testScript = ''
-            start_all()
-            tested.wait_for_unit("default.target");
-            tested.succeed("sleep 40");
-          '';
-        };
-      };
-    };
-}
-```
-I decided to report this as this:
-- was not reported yet (at least I have not found another issue on GitHub already)
-- sometimes prevents tests from being "marked as successful" (i.e. nix caching the result of the derivation) if just one of many tests fails, even through the others were already finished, triggering an inefficient re-run of most tests later on
-
-### Notify maintainers
-
-@roberth @K900
-(as this is part of `nixos/lib`, without meta.maintainers, I chose the two top commiters per `git shortlog -s -n nixos/lib/testing`)
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.57, NixOS, 24.05 (Uakari), 24.05.20241019.a9b86fc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - nixpkgs: `/nix/store/lbqj1cndic4121whnx8xm0jgb1c8x4xx-source`
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/351200
+GitHub: https://github.com/NixOS/nixpkgs/pull/351201
+base-commit: e2a31995974022e04d736cfc37b5270f8c84a4ca

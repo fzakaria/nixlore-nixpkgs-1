@@ -1,27 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlfluff: 3.2.4 -> 3.2.5
-Date: Fri, 25 Oct 2024 20:46:27 +0000
-Message-ID: <351213.c2438765364@nixpkgs.nixlore.dev>
-In-Reply-To: <351213@nixpkgs.nixlore.dev>
-References: <351213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.slack-sdk: 3.33.1 -> 3.33.2
+Date: Fri, 25 Oct 2024 20:47:54 +0000
+Message-ID: <351217.merged.1729889274@nixpkgs.nixlore.dev>
+In-Reply-To: <351217@nixpkgs.nixlore.dev>
+References: <351217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351213#issuecomment-2438765364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351217
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 351213`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- sqlfluff
-- sqlfluff.dist
+Merged into master as b4f52e275b49c553825f4c0dd89821069da8c0eb.

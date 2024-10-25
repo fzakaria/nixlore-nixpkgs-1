@@ -1,15 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [enhancement] Cleanup Darwin-related stuff from Emacs derivation
-Date: Fri, 25 Oct 2024 04:11:44 +0000
-Message-ID: <351042.c2436785606@nixpkgs.nixlore.dev>
-In-Reply-To: <351042@nixpkgs.nixlore.dev>
-References: <351042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: add URL scheme
+Date: Fri, 25 Oct 2024 04:12:57 +0000
+Message-ID: <351047.r2394127318@nixpkgs.nixlore.dev>
+In-Reply-To: <351047@nixpkgs.nixlore.dev>
+References: <351047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351042#issuecomment-2436785606
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351047#pullrequestreview-2394127318
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As mentioned before, I don't have access to a mac currently. Please don't ping me about it. Thanks
+Approved.
+
+https://github.com/search?q=x-scheme-handler%2Fbitwarden&type=code
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>

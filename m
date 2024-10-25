@@ -1,17 +1,19 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "Vortriz" <Vortriz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system76-power: 1.2.1 -> 1.2.2
-Date: Fri, 25 Oct 2024 15:37:01 +0000
-Message-ID: <350954.rc1816935582@nixpkgs.nixlore.dev>
-In-Reply-To: <350954.rc1815258462@nixpkgs.nixlore.dev>
-References: <350954@nixpkgs.nixlore.dev> <350954.rc1815258462@nixpkgs.nixlore.dev>
+Subject: Re: GLMakie.jl fails to precompile / Graphics wont work
+Date: Fri, 25 Oct 2024 15:47:52 +0000
+Message-ID: <350790.c2438173736@nixpkgs.nixlore.dev>
+In-Reply-To: <350790@nixpkgs.nixlore.dev>
+References: <350790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350954#discussion_r1816935582
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350790#issuecomment-2438173736
+X-GitHub-Login: Vortriz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/system76-power/Cargo.lock b/pkgs/by-name/sy/system76-power/Cargo.lock
+> > but still `glxinfo` throws `Error: unable to open display`
+> 
+> Are you running a wayland only desktop environment? Like niri.
 
-If I had the steps to add it to upstream I'd be happy to do that and make another PR to remove it from this package!
+Yes, I am on niri.

@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-dyndns: 4.1 -> 5.0
-Date: Thu, 24 Oct 2024 21:59:42 +0000
-Message-ID: <349990.merged.1729807182@nixpkgs.nixlore.dev>
-In-Reply-To: <349990@nixpkgs.nixlore.dev>
-References: <349990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkdt: 0.7.0 -> 0.9.0
+Date: Fri, 25 Oct 2024 01:01:21 +0000
+Message-ID: <349979.c2436597468@nixpkgs.nixlore.dev>
+In-Reply-To: <349979@nixpkgs.nixlore.dev>
+References: <349979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349990
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349979#issuecomment-2436597468
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c53bacfb5975078cb4f01574c4d5ed20ce942d74.
+Alright, cool. Do we get this merged, since it seems to work if the GPU drivers work?

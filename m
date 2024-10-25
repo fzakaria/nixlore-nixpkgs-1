@@ -1,17 +1,15 @@
-From: "maxammann" <maxammann@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ondsel: init at 2024.2.2
-Date: Tue, 22 Oct 2024 11:47:51 +0000
-Message-ID: <341993.c2429063188@nixpkgs.nixlore.dev>
-In-Reply-To: <341993@nixpkgs.nixlore.dev>
-References: <341993@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-x11-550.78
+Date: Fri, 25 Oct 2024 22:53:13 +0000
+Message-ID: <341844.c2438998066@nixpkgs.nixlore.dev>
+In-Reply-To: <341844@nixpkgs.nixlore.dev>
+References: <341844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341993#issuecomment-2429063188
-X-GitHub-Login: maxammann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341844#issuecomment-2438998066
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> given that all they really do is package some addons on top of vanilla FreeCAD, as they are very involved in upstreaming their own changes back to FreeCAD. 🤔
-
-Which addons do you refer to specifically?
+For me, it builds with `boot.kernelPackages = pkgs.linuxPackages_6_6;`, but not with `_6_11`.

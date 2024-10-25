@@ -1,107 +1,48 @@
-From: "wxt" <3264117476@qq.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] flent: 2.1.1 -> 2.2.0
-Date: Fri, 25 Oct 2024 13:29:50 +0000
-Message-ID: <351169.patch.254ddffa98fe@nixpkgs.nixlore.dev>
-In-Reply-To: <351169@nixpkgs.nixlore.dev>
-References: <351169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gh: 2.59.0 -> 2.60.0
+Date: Fri, 25 Oct 2024 13:29:58 +0000
+Message-ID: <351170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351169/commits/254ddffa98fe46d00ef6a98ad0b3c7db24d45ce5
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351170
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flent/package.nix | 47 +++++++++++++++++++------------
- 1 file changed, 29 insertions(+), 18 deletions(-)
+https://github.com/cli/cli/releases/tag/v2.60.0
 
-diff --git a/pkgs/by-name/fl/flent/package.nix b/pkgs/by-name/fl/flent/package.nix
-index a94971aa91d0..5e78f6923f30 100644
---- a/pkgs/by-name/fl/flent/package.nix
-+++ b/pkgs/by-name/fl/flent/package.nix
-@@ -1,55 +1,66 @@
- {
-   lib,
--  buildPythonApplication,
-+  python3Packages,
-   fetchPypi,
-   procps,
--  python,
-   qt5,
-   xvfb-run,
- }:
--buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "flent";
--  version = "2.1.1";
-+  version = "2.2.0";
-+
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-21gd6sPYCZll3Q2O7kucTRhXvc5byXeQr50+1bZVT3M=";
-+    hash = "sha256-BPwh3oWIY1YEI+ecgi9AUiX4Ka/Y5dYikwmfvvNB+eg=";
-   };
- 
--  buildInputs = [ python.pkgs.sphinx ];
-+  build-system = [ python3Packages.sphinx ];
-+
-   nativeBuildInputs = [ qt5.wrapQtAppsHook ];
--  propagatedBuildInputs = [
--    procps
--    python.pkgs.matplotlib
--    python.pkgs.pyqt5
--    python.pkgs.qtpy
-+
-+  dependencies = with python3Packages; [
-+    matplotlib
-+    pyqt5
-+    qtpy
-   ];
-+
-   nativeCheckInputs = [
--    python.pkgs.mock
-+    python3Packages.mock
-     xvfb-run
-   ];
- 
-   checkPhase = ''
-+    runHook preCheck
-+
-     # we want the gui tests to always run
-     sed -i 's|self.skip|pass; #&|' unittests/test_gui.py
- 
-+    export XDG_RUNTIME_DIR=$(mktemp -d)
-+    export HOME=$(mktemp -d)
-     cat >test-runner <<EOF
-     #!/bin/sh
--    ${python.pythonOnBuildForHost.interpreter} nix_run_setup test
-+    ${python3Packages.python.interpreter} -m unittest discover
-     EOF
-     chmod +x test-runner
-     wrapQtApp test-runner --prefix PYTHONPATH : $PYTHONPATH
-     xvfb-run -s '-screen 0 800x600x24' ./test-runner
-+
-+    runHook postCheck
-   '';
- 
-   preFixup = ''
--    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+    makeWrapperArgs+=(
-+      "''${qtWrapperArgs[@]}"
-+      --prefix PATH : ${lib.makeBinPath [ procps ]}
-+    )
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "FLExible Network Tester";
-     homepage = "https://flent.org";
--    license = licenses.gpl3;
--
--    maintainers = [ maintainers.mmlb ];
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ mmlb ];
-+    mainProgram = "flent";
-   };
- }
+## Things done
+Closes https://github.com/NixOS/nixpkgs/issues/351167
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351170
+base-commit: d093415391ce81de01c7866a3a990e95519fc820

@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MELPA update fails
-Date: Fri, 25 Oct 2024 08:24:29 +0000
-Message-ID: <349791.c2437192478@nixpkgs.nixlore.dev>
-In-Reply-To: <349791@nixpkgs.nixlore.dev>
-References: <349791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnatcoll-python3: upgrade from Python 3.9 to Python 3.12
+Date: Fri, 25 Oct 2024 11:32:22 +0000
+Message-ID: <350003.c2437549763@nixpkgs.nixlore.dev>
+In-Reply-To: <350003@nixpkgs.nixlore.dev>
+References: <350003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349791#issuecomment-2437192478
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350003#issuecomment-2437549763
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is caused by a regression of nix 2.24: https://github.com/NixOS/nix/issues/11681.
+What do you know… <https://github.com/AdaCore/gnatcoll-bindings/releases/tag/v25.0.0>
+
+I'll try and do a `gnatPackages` bump soon.

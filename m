@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beekeeper-studio: 4.6.2 -> 4.6.8
-Date: Thu, 24 Oct 2024 21:14:44 +0000
-Message-ID: <343622.merged.1729804484@nixpkgs.nixlore.dev>
-In-Reply-To: <343622@nixpkgs.nixlore.dev>
-References: <343622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tflint: moved to by-name and modernized derivation
+Date: Fri, 25 Oct 2024 02:55:19 +0000
+Message-ID: <343856.r2394061426@nixpkgs.nixlore.dev>
+In-Reply-To: <343856@nixpkgs.nixlore.dev>
+References: <343856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343622
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343856#pullrequestreview-2394061426
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ce2e3838dd05163c82ff3732038fd1c0240c985.
+Approved.
+
+Lgtm and thanks for the package adoption, sorry for the wait!
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>

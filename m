@@ -1,17 +1,28 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitify: init at 5.16.1
-Date: Fri, 25 Oct 2024 07:22:53 +0000
-Message-ID: <338744.c2437079762@nixpkgs.nixlore.dev>
-In-Reply-To: <338744@nixpkgs.nixlore.dev>
-References: <338744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] watchyourlan: init at 2.0.4
+Date: Fri, 25 Oct 2024 10:47:21 +0000
+Message-ID: <338842.rc1816463982@nixpkgs.nixlore.dev>
+In-Reply-To: <338842.patch.4cf5ec3046b4@nixpkgs.nixlore.dev>
+References: <338842@nixpkgs.nixlore.dev> <338842.patch.4cf5ec3046b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338744#issuecomment-2437079762
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338842#discussion_r1816463982
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the package since
-- there was a new version available
-- the update to pnpm was causing the pnpmDeps hash to change
+> diff --git a/pkgs/by-name/wa/watchyourlan/package.nix b/pkgs/by-name/wa/watchyourlan/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  '';
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "aceberg";
+> +    repo = "WatchYourLAN";
+> +    rev = version;
+> +    hash = "sha256-nJYDGCkT8vCkxySLONG3OkWVkaBqXqSFgd7N1TTMAf4=";
+> +  };
+
+```suggestion
+```

@@ -1,229 +1,47 @@
-From: "wxt" <3264117476@qq.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] valent: move to by-name
+Subject: [PATCH 0/2] flyctl: 0.3.15 -> 0.3.29
 Date: Fri, 25 Oct 2024 01:15:03 +0000
-Message-ID: <351059.patch.22e2235561e4@nixpkgs.nixlore.dev>
-In-Reply-To: <351059@nixpkgs.nixlore.dev>
-References: <351059@nixpkgs.nixlore.dev>
+Message-ID: <351060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351059/commits/22e2235561e4e98c7aececa929f36c9e42c2c814
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351060
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/valent/default.nix | 91 -----------------------
- pkgs/by-name/va/valent/package.nix        | 91 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 -
- 3 files changed, 91 insertions(+), 93 deletions(-)
- delete mode 100644 pkgs/applications/misc/valent/default.nix
- create mode 100644 pkgs/by-name/va/valent/package.nix
+Diff: https://github.com/superfly/flyctl/compare/v0.3.15...v0.3.29
 
-diff --git a/pkgs/applications/misc/valent/default.nix b/pkgs/applications/misc/valent/default.nix
-deleted file mode 100644
-index a566cff08bdd..000000000000
---- a/pkgs/applications/misc/valent/default.nix
-+++ /dev/null
-@@ -1,91 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, desktop-file-utils
--, meson
--, ninja
--, pkg-config
--, wrapGAppsHook4
--, evolution-data-server-gtk4
--, glib
--, glib-networking
--, gnutls
--, gst_all_1
--, json-glib
--, libadwaita
--, libpeas2
--, libportal-gtk4
--, pipewire
--, pulseaudio
--, sqlite
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "valent";
--  version = "1.0.0.alpha.45";
--
--  src = fetchFromGitHub {
--    owner = "andyholmes";
--    repo = "valent";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-hOVWvk4U6VoWAvXNHK1vTm/am69EFqDmSb0NofWVQj8=";
--    fetchSubmodules = true;
--  };
--
--  nativeBuildInputs = [
--    desktop-file-utils
--    meson
--    ninja
--    pkg-config
--    wrapGAppsHook4
--  ];
--
--  buildInputs = [
--    evolution-data-server-gtk4
--    glib
--    glib-networking
--    gnutls
--    gst_all_1.gstreamer
--    gst_all_1.gst-plugins-base
--    json-glib
--    libadwaita
--    libpeas2
--    libportal-gtk4
--    pipewire
--    pulseaudio
--    sqlite
--  ];
--
--  mesonFlags = [
--    "-Dplugin_bluez=true"
--    # FIXME: libpeas2 (and libpeas) not compiled with -Dvapi=true
--#    "-Dvapi=false"
--  ];
--
--  meta = {
--    description = "Implementation of the KDE Connect protocol, built on GNOME platform libraries";
--    mainProgram = "valent";
--    longDescription = ''
--      Note that you have to open firewall ports for other devices
--      to connect to it. Use either:
--      ```nix
--      programs.kdeconnect = {
--        enable = true;
--        package = pkgs.valent;
--      }
--      ```
--      or open corresponding firewall ports directly:
--      ```nix
--      networking.firewall = rec {
--        allowedTCPPortRanges = [ { from = 1714; to = 1764; } ];
--        allowedUDPPortRanges = allowedTCPPortRanges;
--      }
--      ```
--    '';
--    homepage = "https://valent.andyholmes.ca";
--    changelog = "https://github.com/andyholmes/valent/blob/${finalAttrs.src.rev}/CHANGELOG.md";
--    license = with lib.licenses; [ gpl3Plus cc0 cc-by-sa-30 ];
--    maintainers = with lib.maintainers; [ aleksana ];
--    platforms = lib.platforms.linux;
--  };
--})
-diff --git a/pkgs/by-name/va/valent/package.nix b/pkgs/by-name/va/valent/package.nix
-new file mode 100644
-index 000000000000..a566cff08bdd
---- /dev/null
-+++ b/pkgs/by-name/va/valent/package.nix
-@@ -0,0 +1,91 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, desktop-file-utils
-+, meson
-+, ninja
-+, pkg-config
-+, wrapGAppsHook4
-+, evolution-data-server-gtk4
-+, glib
-+, glib-networking
-+, gnutls
-+, gst_all_1
-+, json-glib
-+, libadwaita
-+, libpeas2
-+, libportal-gtk4
-+, pipewire
-+, pulseaudio
-+, sqlite
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "valent";
-+  version = "1.0.0.alpha.45";
-+
-+  src = fetchFromGitHub {
-+    owner = "andyholmes";
-+    repo = "valent";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-hOVWvk4U6VoWAvXNHK1vTm/am69EFqDmSb0NofWVQj8=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    desktop-file-utils
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    evolution-data-server-gtk4
-+    glib
-+    glib-networking
-+    gnutls
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
-+    json-glib
-+    libadwaita
-+    libpeas2
-+    libportal-gtk4
-+    pipewire
-+    pulseaudio
-+    sqlite
-+  ];
-+
-+  mesonFlags = [
-+    "-Dplugin_bluez=true"
-+    # FIXME: libpeas2 (and libpeas) not compiled with -Dvapi=true
-+#    "-Dvapi=false"
-+  ];
-+
-+  meta = {
-+    description = "Implementation of the KDE Connect protocol, built on GNOME platform libraries";
-+    mainProgram = "valent";
-+    longDescription = ''
-+      Note that you have to open firewall ports for other devices
-+      to connect to it. Use either:
-+      ```nix
-+      programs.kdeconnect = {
-+        enable = true;
-+        package = pkgs.valent;
-+      }
-+      ```
-+      or open corresponding firewall ports directly:
-+      ```nix
-+      networking.firewall = rec {
-+        allowedTCPPortRanges = [ { from = 1714; to = 1764; } ];
-+        allowedUDPPortRanges = allowedTCPPortRanges;
-+      }
-+      ```
-+    '';
-+    homepage = "https://valent.andyholmes.ca";
-+    changelog = "https://github.com/andyholmes/valent/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = with lib.licenses; [ gpl3Plus cc0 cc-by-sa-30 ];
-+    maintainers = with lib.maintainers; [ aleksana ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a83767058ee7..0fc313875a93 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37925,8 +37925,6 @@ with pkgs;
- 
-   unixcw = libsForQt5.callPackage ../applications/radio/unixcw { };
- 
--  valent = callPackage ../applications/misc/valent { };
--
-   vault-medusa = callPackage ../tools/security/vault-medusa { };
- 
-   vault-ssh-plus = callPackage ../tools/security/vault-ssh-plus { };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351060
+base-commit: 999e344142ba00bc151cd2faee2771e53bf4ffba

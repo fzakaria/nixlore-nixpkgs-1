@@ -1,71 +1,47 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] goreleaser: nixfmt
-Date: Fri, 25 Oct 2024 01:44:40 +0000
-Message-ID: <351063.patch.c7a7caec6dee@nixpkgs.nixlore.dev>
-In-Reply-To: <351063@nixpkgs.nixlore.dev>
-References: <351063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes-helm: 3.16.1 -> 3.16.2
+Date: Fri, 25 Oct 2024 01:53:53 +0000
+Message-ID: <351064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351063/commits/c7a7caec6deea7e17c3f26146d6b8bb3d2afbc00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351064
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goreleaser/package.nix | 31 ++++++++++++++++----------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+Diff: https://github.com/helm/helm/compare/v3.16.1...v3.16.2
 
-diff --git a/pkgs/by-name/go/goreleaser/package.nix b/pkgs/by-name/go/goreleaser/package.nix
-index b450a68e9e8d..13742e1b8c4b 100644
---- a/pkgs/by-name/go/goreleaser/package.nix
-+++ b/pkgs/by-name/go/goreleaser/package.nix
-@@ -1,11 +1,12 @@
--{ stdenv
--, lib
--, buildGoModule
--, fetchFromGitHub
--, installShellFiles
--, buildPackages
--, testers
--, goreleaser
-+{
-+  stdenv,
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  buildPackages,
-+  testers,
-+  goreleaser,
- }:
- buildGoModule rec {
-   pname = "goreleaser";
-@@ -20,8 +21,12 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-3gC2wZz3t6ObqAJ2g80kTrW2OEAyBptdqmN7cQKqZ/w=";
- 
--  ldflags =
--    [ "-s" "-w" "-X main.version=${version}" "-X main.builtBy=nixpkgs" ];
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${version}"
-+    "-X main.builtBy=nixpkgs"
-+  ];
- 
-   # tests expect the source files to be a build repo
-   doCheck = false;
-@@ -29,8 +34,10 @@ buildGoModule rec {
-   nativeBuildInputs = [ installShellFiles ];
- 
-   postInstall =
--    let emulator = stdenv.hostPlatform.emulator buildPackages;
--    in ''
-+    let
-+      emulator = stdenv.hostPlatform.emulator buildPackages;
-+    in
-+    ''
-       ${emulator} $out/bin/goreleaser man > goreleaser.1
-       installManPage ./goreleaser.1
-       installShellCompletion --cmd goreleaser \
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351064
+base-commit: 062c4f59744fcffa2e5aa3ef443dc8b4d1674ed6

@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [enhancement] Cleanup Darwin-related stuff from Emacs derivation
-Date: Fri, 25 Oct 2024 07:18:39 +0000
-Message-ID: <351042.c2437073200@nixpkgs.nixlore.dev>
-In-Reply-To: <351042@nixpkgs.nixlore.dev>
-References: <351042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3altlayout: 0.3 -> 1.1.2
+Date: Fri, 25 Oct 2024 07:32:28 +0000
+Message-ID: <350970.c2437095270@nixpkgs.nixlore.dev>
+In-Reply-To: <350970@nixpkgs.nixlore.dev>
+References: <350970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351042#issuecomment-2437073200
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350970#issuecomment-2437095270
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not want to touch darwin-related work at all.  I only touched that system because I tried to not let my general improvements of Emacs infra break users on that system
+I tried to build a few times, but keep getting "error: cannot download i3altlayout-1.1.2.tar.gz from any mirror".

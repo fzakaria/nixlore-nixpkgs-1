@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/k3b: remove, refer users to k3b 24.08 (Qt 6)
-Date: Fri, 25 Oct 2024 08:44:23 +0000
-Message-ID: <351093.c2437231691@nixpkgs.nixlore.dev>
-In-Reply-To: <351093@nixpkgs.nixlore.dev>
-References: <351093@nixpkgs.nixlore.dev>
+Subject: datadog-agent: incompatible with Go > 1.21, needs update
+Date: Fri, 25 Oct 2024 08:52:31 +0000
+Message-ID: <351119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351093#issuecomment-2437231691
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351119
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I see, you replaced it with the throw directly in place. That's probably not a good idea, the throw should be conditional on `allowAliases`.
+> Heads up that this PR breaks datadog-agent as re-introduces the issue in https://github.com/NixOS/nixpkgs/issues/299469
+
+_Originally posted by @ryanrasti in https://github.com/NixOS/nixpkgs/issues/344622#issuecomment-2433332686_
+
+maintainers: @thoughtpolice @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/351119

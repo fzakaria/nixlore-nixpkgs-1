@@ -1,23 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk4: fix x64 darwin
-Date: Fri, 25 Oct 2024 00:08:46 +0000
-Message-ID: <351004.rc1815829470@nixpkgs.nixlore.dev>
-In-Reply-To: <351004.rc1815822169@nixpkgs.nixlore.dev>
-References: <351004@nixpkgs.nixlore.dev> <351004.rc1815822169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4: fix darwinMinVersionHook typo
+Date: Fri, 25 Oct 2024 00:08:47 +0000
+Message-ID: <351053.merged.1729814927@nixpkgs.nixlore.dev>
+In-Reply-To: <351053@nixpkgs.nixlore.dev>
+References: <351053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351004#discussion_r1815829470
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351053
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
-> @@ -165,6 +162,11 @@ stdenv.mkDerivation (finalAttrs: {
->      # Required for GSettings schemas at runtime.
->      # Will be picked up by wrapGAppsHook4.
->      gsettings-desktop-schemas
-> +  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    (darwinMinVersionHook "15.0")
-
-https://github.com/NixOS/nixpkgs/pull/351053
+Merged into staging-next as fd00e32347754e894b473404b33a60a63429d78a.

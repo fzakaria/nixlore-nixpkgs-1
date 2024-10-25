@@ -1,46 +1,63 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ffmpeg_{4,6,7}: build with `apple-sdk_15`
-Date: Fri, 25 Oct 2024 14:39:09 +0000
-Message-ID: <351188.patch.927d45eccfd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ffmpeg_7: remove obsolete macOS 10.12 SDK patch
+Date: Fri, 25 Oct 2024 14:39:10 +0000
+Message-ID: <351188.patch.2f31fd064f92@nixpkgs.nixlore.dev>
 In-Reply-To: <351188@nixpkgs.nixlore.dev>
 References: <351188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351188/commits/927d45eccfd8e5f922d7a35c273bad359f035b73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351188/commits/2f31fd064f926b1f6534fe9d1ac134fc243ec591
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream is pretty good about using availability checks, and there
-are runtime‐checked features for macOS 10.13, 11, and 12 that
-are only available if we build with a modern SDK. This impacts,
-e.g. hardware‐accelerated video decoding in mpv.
-
-FFmpeg should still continue to build and run on all our supported
-macOS releases, with runtime functionality being no worse than before
-on older versions.
 ---
- pkgs/development/libraries/ffmpeg/generic.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ ...tion.m-macOS-SDK-10.12-compatibility.patch | 25 -------------------
+ pkgs/development/libraries/ffmpeg/generic.nix |  1 -
+ 2 files changed, 26 deletions(-)
+ delete mode 100644 pkgs/development/libraries/ffmpeg/0001-avfoundation.m-macOS-SDK-10.12-compatibility.patch
 
+diff --git a/pkgs/development/libraries/ffmpeg/0001-avfoundation.m-macOS-SDK-10.12-compatibility.patch b/pkgs/development/libraries/ffmpeg/0001-avfoundation.m-macOS-SDK-10.12-compatibility.patch
+deleted file mode 100644
+index 60004b1766ca..000000000000
+--- a/pkgs/development/libraries/ffmpeg/0001-avfoundation.m-macOS-SDK-10.12-compatibility.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-From a804dd05351716b1fd9a7c2b7ed636613edd9c0f Mon Sep 17 00:00:00 2001
+-From: toonn <toonn@toonn.io>
+-Date: Fri, 21 Jun 2024 18:59:49 +0000
+-Subject: [PATCH] avfoundation.m: macOS SDK 10.12 compatibility
+-
+----
+- libavdevice/avfoundation.m | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/libavdevice/avfoundation.m b/libavdevice/avfoundation.m
+-index d9b17ccdae..2a1f66d751 100644
+---- a/libavdevice/avfoundation.m
+-+++ b/libavdevice/avfoundation.m
+-@@ -762,7 +762,7 @@ static int get_audio_config(AVFormatContext *s)
+-     return 0;
+- }
+- 
+--static NSArray* getDevicesWithMediaType(AVMediaType mediaType) {
+-+static NSArray* getDevicesWithMediaType(NSString * mediaType) {
+- #if ((TARGET_OS_IPHONE && __IPHONE_OS_VERSION_MIN_REQUIRED >= 100000) || (TARGET_OS_OSX && __MAC_OS_X_VERSION_MIN_REQUIRED >= 101500))
+-     NSMutableArray *deviceTypes = nil;
+-     if (mediaType == AVMediaTypeVideo) {
+--- 
+-2.44.0
+-
 diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 5259fb9df4aa..53d2c700317f 100644
+index 53d2c700317f..52104529e162 100644
 --- a/pkgs/development/libraries/ffmpeg/generic.nix
 +++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -330,6 +330,7 @@
- /*
-  *  Darwin
-  */
-+, apple-sdk_15
- , xcode # unfree contains metalcc and metallib
- /*
-  *  Cuda Packages
-@@ -716,6 +717,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ optionals withCudaNVCC [ cuda_nvcc ];
+@@ -455,7 +455,6 @@ stdenv.mkDerivation (finalAttrs: {
+       })
+     ]
+     ++ optionals (lib.versionAtLeast version "7.1") [
+-      ./0001-avfoundation.m-macOS-SDK-10.12-compatibility.patch
+       ./fix-fate-ffmpeg-spec-disposition-7.1.patch
  
-   buildInputs = []
-+  ++ optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ]
-   ++ optionals withAlsa [ alsa-lib ]
-   ++ optionals withAmf [ amf-headers ]
-   ++ optionals withAom [ libaom ]
+       # Expose a private API for Chromium / Qt WebEngine.

@@ -1,27 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] just: fix cross-compilation
-Date: Fri, 25 Oct 2024 13:48:58 +0000
-Message-ID: <351032.rc1816724053@nixpkgs.nixlore.dev>
-In-Reply-To: <351032.rc1816110381@nixpkgs.nixlore.dev>
-References: <351032@nixpkgs.nixlore.dev> <351032.rc1816110381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua: 0.13.0-dev.1 -> 0.13.0
+Date: Fri, 25 Oct 2024 14:08:03 +0000
+Message-ID: <350786.c2437896320@nixpkgs.nixlore.dev>
+In-Reply-To: <350786@nixpkgs.nixlore.dev>
+References: <350786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351032#discussion_r1816724053
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350786#issuecomment-2437896320
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
-> @@ -87,16 +83,31 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +        ''
-> +          mkdir -p $doc/share
-> +          cp -r ${buildPackages.just.doc}/share/doc $doc/share
-> +        ''
-> +    )
-> +    + lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
-> +      ${just} --man > ./just.1
-> +      installManPage ./just.1
+## `nixpkgs-review` result
 
-Emulation should really only be used where it's a last resort, because we don't have emulators for every platform we might want to cross compile to.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 350786`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uiua
+- uiua386
+- vscode-extensions.uiua-lang.uiua-vscode

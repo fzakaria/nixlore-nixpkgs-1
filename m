@@ -1,17 +1,17 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia: enable modesetting by default on driver versions >= 535
-Date: Fri, 25 Oct 2024 14:25:51 +0000
-Message-ID: <326369.c2437964243@nixpkgs.nixlore.dev>
-In-Reply-To: <326369@nixpkgs.nixlore.dev>
-References: <326369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: add rocm version
+Date: Fri, 25 Oct 2024 20:29:35 +0000
+Message-ID: <326273.c2438738295@nixpkgs.nixlore.dev>
+In-Reply-To: <326273@nixpkgs.nixlore.dev>
+References: <326273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326369#issuecomment-2437964243
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326273#issuecomment-2438738295
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also broke Xorg for me, but I'm on `nixos-unstable`. Took a few hours of bisecting to figure that out.
-Same fix, and same error message as @lucasew.
-My GPU is a `NVIDIA GeForce GTX 1050 Mobile`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4745

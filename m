@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] spicy-parser-generator: 1.11.2 -> 1.11.3
-Date: Fri, 25 Oct 2024 11:57:05 +0000
-Message-ID: <351153.patch.3db5cf0403d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] spicy-parser-generator: fix x86_64-darwin build
+Date: Fri, 25 Oct 2024 11:57:06 +0000
+Message-ID: <351153.patch.1a5d66c1d879@nixpkgs.nixlore.dev>
 In-Reply-To: <351153@nixpkgs.nixlore.dev>
 References: <351153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351153/commits/3db5cf0403d5c3a4c056496bd2893a3e10b12a21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351153/commits/1a5d66c1d8796bf86c2339b327ae5cd1841c9778
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parsing/spicy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/parsing/spicy/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/tools/parsing/spicy/default.nix b/pkgs/development/tools/parsing/spicy/default.nix
-index 6751e7db17d0..095e679f8ccd 100644
+index 095e679f8ccd..6199fad8e637 100644
 --- a/pkgs/development/tools/parsing/spicy/default.nix
 +++ b/pkgs/development/tools/parsing/spicy/default.nix
-@@ -11,7 +11,7 @@
+@@ -7,6 +7,7 @@
+ , bison
+ , flex
+ , zlib
++, apple-sdk_11
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "spicy";
--  version = "1.11.2";
-+  version = "1.11.3";
+@@ -34,6 +35,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     flex
+     zlib
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    apple-sdk_11
+   ];
  
-   strictDeps = true;
- 
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     owner = "zeek";
-     repo = "spicy";
-     rev = "v${version}";
--    hash = "sha256-cWK/LdV73VkiUpXyK+M7AotD7ucmNvh3HOzpxtCfGQM=";
-+    hash = "sha256-SKhNBqZRgeN2cZZ2lv/IsOqaa5LY666OlICewN/iPVA=";
-     fetchSubmodules = true;
+   postPatch = ''
+@@ -64,5 +67,6 @@ stdenv.mkDerivation rec {
+     '';
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ tobim ];
++    platforms = platforms.unix;
    };
- 
+ }

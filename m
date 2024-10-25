@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.rtfde: fix build
-Date: Fri, 25 Oct 2024 20:07:01 +0000
-Message-ID: <351110.r2396308412@nixpkgs.nixlore.dev>
-In-Reply-To: <351110@nixpkgs.nixlore.dev>
-References: <351110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xhtml2pdf: fix build
+Date: Fri, 25 Oct 2024 20:07:22 +0000
+Message-ID: <351113.rc1817285514@nixpkgs.nixlore.dev>
+In-Reply-To: <351113.rc1817279546@nixpkgs.nixlore.dev>
+References: <351113@nixpkgs.nixlore.dev> <351113.rc1817279546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351110#pullrequestreview-2396308412
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351113#discussion_r1817285514
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/xhtml2pdf/default.nix b/pkgs/development/python-modules/xhtml2pdf/default.nix
+> @@ -31,21 +30,10 @@ buildPythonPackage rec {
+> [...]
+> -
+>    nativeBuildInputs = [
+>      setuptools
+>    ];
+>  
+> -  pythonRelaxDeps = [ "reportlab" ];
+> -
+>    propagatedBuildInputs = [
 
-LGTM
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+fixed.

@@ -1,27 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "archer-65" <archer-65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pytorch3d: init at 0.7.8
-Date: Fri, 25 Oct 2024 16:46:14 +0000
-Message-ID: <351186.rc1817033480@nixpkgs.nixlore.dev>
-In-Reply-To: <351186.patch.08f5ff787f73@nixpkgs.nixlore.dev>
-References: <351186@nixpkgs.nixlore.dev> <351186.patch.08f5ff787f73@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lieer: 1.5 -> 1.6
+Date: Fri, 25 Oct 2024 16:46:51 +0000
+Message-ID: <351198.r2395857294@nixpkgs.nixlore.dev>
+In-Reply-To: <351198@nixpkgs.nixlore.dev>
+References: <351198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351186#discussion_r1817033480
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351198#pullrequestreview-2395857294
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytorch3d/default.nix b/pkgs/development/python-modules/pytorch3d/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +        import pytorch3d.transforms as p3dt
-> +
-> +        M = p3dt.random_rotations(n=10, device="cuda")
-> +        assert "cuda" in M.device.type
-> +        angles = p3dt.matrix_to_euler_angles(M, "XYZ")
-> +        assert "cuda" in angles.device.type
-> +        assert angles.shape == (10, 3), angles.shape
-> +        print(angles)
+Approved.
 
-So the test worked even without `FORCE_CUDA=1`. Pytorch3d must be falling back to pure python/pure pytorch mode without fused kernels or something like that?
+Reviewed-by: archer-65 <archer-65@users.noreply.github.com>

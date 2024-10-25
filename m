@@ -1,77 +1,47 @@
-From: "Lyn" <39234676+lynatic1337@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.tsme-test: init at 6.6.68-unstable-2022-12-07
-Date: Fri, 25 Oct 2024 01:37:21 +0000
-Message-ID: <351062.patch.e2bcbb198417@nixpkgs.nixlore.dev>
-In-Reply-To: <351062@nixpkgs.nixlore.dev>
-References: <351062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] goreleaser: 2.2.0 -> 2.3.2
+Date: Fri, 25 Oct 2024 01:44:37 +0000
+Message-ID: <351063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351062/commits/e2bcbb198417bee8492afc32f5773f1a737cf6db
-X-GitHub-Login: lynatic1337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351063
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/tsme-test/default.nix | 38 ++++++++++++++++++++
- pkgs/top-level/linux-kernels.nix             |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/os-specific/linux/tsme-test/default.nix
+Diff: https://github.com/goreleaser/goreleaser/compare/v2.2.0...v2.3.2
 
-diff --git a/pkgs/os-specific/linux/tsme-test/default.nix b/pkgs/os-specific/linux/tsme-test/default.nix
-new file mode 100644
-index 000000000000..fc35b49106cc
---- /dev/null
-+++ b/pkgs/os-specific/linux/tsme-test/default.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  kernel,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "tsme-test";
-+  version = "${kernel.version}-unstable-2022-12-07";
-+
-+  src = fetchFromGitHub {
-+    owner = "AMDESE";
-+    repo = "mem-encryption-tests";
-+    rev = "7abb072ffc50ceb0b4145ae84105ce6c91bd1ff4";
-+    hash = "sha256-v0KAGlo6ci0Ij1NAiMUK0vWDHBiFnpQG4Er6ArIKncQ=";
-+  };
-+
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
-+
-+  makeFlags = kernel.makeFlags ++ [
-+    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm644 -t $out/lib/modules/${kernel.modDirVersion}/extra tsme-test.ko
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Kernel driver to test the status of AMD TSME (Transparent Secure Memory Encryption)";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ lyn ];
-+    platforms = lib.platforms.linux;
-+    homepage = "https://github.com/AMDESE/mem-encryption-tests";
-+  };
-+}
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 0eed40c970a8..266909d4dedf 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -615,6 +615,8 @@ in {
- 
-     msi-ec = callPackage ../os-specific/linux/msi-ec { };
- 
-+    tsme-test = callPackage ../os-specific/linux/tsme-test { };
-+
-   } // lib.optionalAttrs config.allowAliases {
-     ati_drivers_x11 = throw "ati drivers are no longer supported by any kernel >=4.1"; # added 2021-05-18;
-     hid-nintendo = throw "hid-nintendo was added in mainline kernel version 5.16"; # Added 2023-07-30
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351063
+base-commit: 062c4f59744fcffa2e5aa3ef443dc8b4d1674ed6

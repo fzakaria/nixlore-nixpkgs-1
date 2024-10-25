@@ -1,15 +1,15 @@
-From: "cublae" <cublae@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: UpdateUI: skip show logodlmopen steamui.so failed: /lib32/libcairo.so.2: undefined symbol: pixman_image_set_dither
-Date: Fri, 25 Oct 2024 18:52:06 +0000
-Message-ID: <351023.closed.1729882326@nixpkgs.nixlore.dev>
-In-Reply-To: <351023@nixpkgs.nixlore.dev>
-References: <351023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqbit: 6.0.0 -> 7.0.1
+Date: Fri, 25 Oct 2024 19:02:27 +0000
+Message-ID: <350989.c2438606274@nixpkgs.nixlore.dev>
+In-Reply-To: <350989@nixpkgs.nixlore.dev>
+References: <350989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351023
-X-GitHub-Login: cublae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350989#issuecomment-2438606274
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Daru-san Does the rqbit-desktop application open for you? When I try to run it no window pops up for some reason.

@@ -1,37 +1,36 @@
-From: "delvinru" <delvinru@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_marp-cli_3.4.0_=E2=86=92_4.0.0?=
-Date: Fri, 25 Oct 2024 15:41:25 +0000
-Message-ID: <351203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytorch3d: init at 0.7.8
+Date: Fri, 25 Oct 2024 15:41:49 +0000
+Message-ID: <351186.r2395633217@nixpkgs.nixlore.dev>
+In-Reply-To: <351186@nixpkgs.nixlore.dev>
+References: <351186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351203
-X-GitHub-Login: delvinru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351186#pullrequestreview-2395633217
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: marp-cli
-- Latest released version: 4.0.0
+I don't have a nixos-unstable cuda host to test on, but i based this on `saxpy` which you showed me yesterday:
 
-- Current version on the unstable channel: 3.4.0
-- Current version on the stable/release channel: 3.2.0
+```nix
+  passthru.gpuCheck = pytorch3d.overrideAttrs (_: {
+    requiredSystemFeatures = [ "cuda" ];
+    doInstallCheck = true;
+    postInstallCheck = ''
+      python -c '
+        import pytorch3d.transforms as p3dt
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+        M = p3dt.random_rotations(n=10, device="cuda")
+        assert "cuda" in M.device.type
+        angles = p3dt.matrix_to_euler_angles(M, "XYZ")
+        assert "cuda" in angles.device.type
+        assert angles.shape == (10, 3), angles.shape
+        print(angles)
+      '
+    '';
+  });
+```
 
-**Notify maintainers**
-
-@GuillaumeDesforges @marcusramberg
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/351203
+I believe you also had a cuda python test runner, but i didn't find it with a grep.

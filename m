@@ -1,18 +1,17 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff-lsp: ruff is now a python package
-Date: Fri, 25 Oct 2024 16:28:10 +0000
-Message-ID: <350729.rc1817008684@nixpkgs.nixlore.dev>
-In-Reply-To: <350729.rc1813079422@nixpkgs.nixlore.dev>
-References: <350729@nixpkgs.nixlore.dev> <350729.rc1813079422@nixpkgs.nixlore.dev>
+Subject: Re: Steam: UpdateUI: skip show logodlmopen steamui.so failed: /lib32/libcairo.so.2: undefined symbol: pixman_image_set_dither
+Date: Fri, 25 Oct 2024 16:28:14 +0000
+Message-ID: <351023.c2438266843@nixpkgs.nixlore.dev>
+In-Reply-To: <351023@nixpkgs.nixlore.dev>
+References: <351023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350729#discussion_r1817008684
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351023#issuecomment-2438266843
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/ruff-lsp/package.nix b/pkgs/by-name/ru/ruff-lsp/package.nix
+my configuration has the same issue, all I do is `programs.steam.enable = true`.
 
-This is still required. Ruff is looked up from the PATH and it has to be present.
-Because tests don't run through the wrapper yet, we have to provide it in the checkInputs.
+My nixpkgs input to my flake is `github:nixos/nixpkgs/cabaf14d3e69c9921d7acedf5d7d60bb2b90be02`(a commit on nixpkgs-unstable, which is the branch I follow)

@@ -1,15 +1,17 @@
-From: "IceDBorn" <IceDBorn@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydralauncher: init at 3.2.3
-Date: Thu, 24 Oct 2024 19:45:54 +0000
-Message-ID: <347781.c2436211889@nixpkgs.nixlore.dev>
-In-Reply-To: <347781@nixpkgs.nixlore.dev>
-References: <347781@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: haskellPackages.postgrest on `aarch64-darwin`
+Date: Fri, 25 Oct 2024 05:38:27 +0000
+Message-ID: <347885.c2436880507@nixpkgs.nixlore.dev>
+In-Reply-To: <347885@nixpkgs.nixlore.dev>
+References: <347885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347781#issuecomment-2436211889
-X-GitHub-Login: IceDBorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347885#issuecomment-2436880507
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump? https://github.com/hydralauncher/hydra/releases/tag/v3.0.2
+> Is the removal of Paths_ modules from postgrest on the roadmap for the next postgrest release?
+
+It's in the devel release already, as mentioned above. That means that it will be part of the next minor/major version - whenever we come around to doing one. So, yes.

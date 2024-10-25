@@ -1,21 +1,17 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: update libudev dependency for built-in browser
-Date: Fri, 25 Oct 2024 05:24:38 +0000
-Message-ID: <350961.r2394199136@nixpkgs.nixlore.dev>
-In-Reply-To: <350961@nixpkgs.nixlore.dev>
-References: <350961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 17.2.9 -> 17.3.6
+Date: Fri, 25 Oct 2024 05:28:39 +0000
+Message-ID: <350915.c2436866465@nixpkgs.nixlore.dev>
+In-Reply-To: <350915@nixpkgs.nixlore.dev>
+References: <350915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350961#pullrequestreview-2394199136
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350915#issuecomment-2436866465
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Well, this appears to work, but it's definitely not the intended way to use the bundled git. I'm unsure how much we would need to change to get it to function, however. It would be good to have some more eyes on this.
 
-Just tested this. it brings chrome from not opening to opening and being able to browse. There's more work and [deps](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/go/google-chrome/package.nix) needed to bring chrome to a fully working state with all features (hardware acceleration etc).
-
-But we should merge this to get it running. And I'll open a separate issue documenting those.
-
-Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>
+(We're still using the `git` target and copying the binaries over for the gitaly binary to embed)

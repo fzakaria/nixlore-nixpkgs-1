@@ -1,198 +1,91 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] step-ca: move to pkgs/by-name
-Date: Fri, 25 Oct 2024 02:07:02 +0000
-Message-ID: <351065.patch.d47ff720e4fc@nixpkgs.nixlore.dev>
-In-Reply-To: <351065@nixpkgs.nixlore.dev>
-References: <351065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vector: stop overriding default features
+Date: Fri, 25 Oct 2024 02:37:31 +0000
+Message-ID: <351066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351065/commits/d47ff720e4fc8a8a00427b312fe53fbca2c150c4
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351066
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/step-ca/package.nix     | 74 ++++++++++++++++++++++++
- pkgs/tools/security/step-ca/default.nix | 75 -------------------------
- pkgs/top-level/all-packages.nix         |  4 --
- 3 files changed, 74 insertions(+), 79 deletions(-)
- create mode 100644 pkgs/by-name/st/step-ca/package.nix
- delete mode 100644 pkgs/tools/security/step-ca/default.nix
+## Things done
 
-diff --git a/pkgs/by-name/st/step-ca/package.nix b/pkgs/by-name/st/step-ca/package.nix
-new file mode 100644
-index 000000000000..911c479c7189
---- /dev/null
-+++ b/pkgs/by-name/st/step-ca/package.nix
-@@ -0,0 +1,74 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  coreutils,
-+  pcsclite,
-+  pkg-config,
-+  hsmSupport ? true,
-+  nixosTests,
-+  darwin,
-+}:
-+
-+buildGoModule rec {
-+  pname = "step-ca";
-+  version = "0.27.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "smallstep";
-+    repo = "certificates";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-0KIAO9KPP9Lrrw9IIaRdlmmfJ0mwQK0ne//Zofu3TfE=";
-+  };
-+
-+  vendorHash = "sha256-yi4mbuCaT6ydnZwhqqhqMI7bF6IwHm0UqfR5JM81/Ik=";
-+
-+  ldflags = [
-+    "-w"
-+    "-X main.Version=${version}"
-+  ];
-+
-+  nativeBuildInputs = lib.optionals hsmSupport [ pkg-config ];
-+
-+  buildInputs =
-+    lib.optionals (hsmSupport && stdenv.hostPlatform.isLinux) [ pcsclite ]
-+    ++ lib.optionals (hsmSupport && stdenv.hostPlatform.isDarwin) [ darwin.apple_sdk.frameworks.PCSC ];
-+  postPatch = ''
-+    substituteInPlace authority/http_client_test.go --replace-fail 't.Run("SystemCertPool", func(t *testing.T) {' 't.Skip("SystemCertPool", func(t *testing.T) {'
-+    substituteInPlace systemd/step-ca.service --replace "/bin/kill" "${coreutils}/bin/kill"
-+  '';
-+
-+  preBuild = ''
-+    ${lib.optionalString (!hsmSupport) "export CGO_ENABLED=0"}
-+  '';
-+
-+  postInstall = ''
-+    install -Dm444 -t $out/lib/systemd/system systemd/step-ca.service
-+  '';
-+
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  # Tests start http servers which need to bind to local addresses:
-+  # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
-+  __darwinAllowLocalNetworking = true;
-+
-+  # Tests need to run in a reproducible order, otherwise they run unreliably on
-+  # (at least) x86_64-linux.
-+  checkFlags = [ "-p 1" ];
-+
-+  passthru.tests.step-ca = nixosTests.step-ca;
-+
-+  meta = with lib; {
-+    description = "Private certificate authority (X.509 & SSH) & ACME server for secure automated certificate management, so you can use TLS everywhere & SSO for SSH";
-+    homepage = "https://smallstep.com/certificates/";
-+    changelog = "https://github.com/smallstep/certificates/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [
-+      cmcdragonkai
-+      techknowlogick
-+    ];
-+  };
-+}
-diff --git a/pkgs/tools/security/step-ca/default.nix b/pkgs/tools/security/step-ca/default.nix
-deleted file mode 100644
-index d03f4950816e..000000000000
---- a/pkgs/tools/security/step-ca/default.nix
-+++ /dev/null
-@@ -1,75 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  buildGoModule,
--  coreutils,
--  pcsclite,
--  PCSC,
--  pkg-config,
--  hsmSupport ? true,
--  nixosTests,
--}:
--
--buildGoModule rec {
--  pname = "step-ca";
--  version = "0.27.5";
--
--  src = fetchFromGitHub {
--    owner = "smallstep";
--    repo = "certificates";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-0KIAO9KPP9Lrrw9IIaRdlmmfJ0mwQK0ne//Zofu3TfE=";
--  };
--
--  vendorHash = "sha256-yi4mbuCaT6ydnZwhqqhqMI7bF6IwHm0UqfR5JM81/Ik=";
--
--  ldflags = [
--    "-w"
--    "-X main.Version=${version}"
--  ];
--
--  nativeBuildInputs = lib.optionals hsmSupport [ pkg-config ];
--
--  buildInputs =
--    lib.optionals (hsmSupport && stdenv.hostPlatform.isLinux) [ pcsclite ]
--    ++ lib.optionals (hsmSupport && stdenv.hostPlatform.isDarwin) [ PCSC ];
--
--  postPatch = ''
--    substituteInPlace authority/http_client_test.go --replace-fail 't.Run("SystemCertPool", func(t *testing.T) {' 't.Skip("SystemCertPool", func(t *testing.T) {'
--    substituteInPlace systemd/step-ca.service --replace "/bin/kill" "${coreutils}/bin/kill"
--  '';
--
--  preBuild = ''
--    ${lib.optionalString (!hsmSupport) "export CGO_ENABLED=0"}
--  '';
--
--  postInstall = ''
--    install -Dm444 -t $out/lib/systemd/system systemd/step-ca.service
--  '';
--
--  preCheck = ''
--    export HOME=$(mktemp -d)
--  '';
--
--  # Tests start http servers which need to bind to local addresses:
--  # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
--  __darwinAllowLocalNetworking = true;
--
--  # Tests need to run in a reproducible order, otherwise they run unreliably on
--  # (at least) x86_64-linux.
--  checkFlags = [ "-p 1" ];
--
--  passthru.tests.step-ca = nixosTests.step-ca;
--
--  meta = with lib; {
--    description = "Private certificate authority (X.509 & SSH) & ACME server for secure automated certificate management, so you can use TLS everywhere & SSO for SSH";
--    homepage = "https://smallstep.com/certificates/";
--    changelog = "https://github.com/smallstep/certificates/releases/tag/v${version}";
--    license = licenses.asl20;
--    maintainers = with maintainers; [
--      cmcdragonkai
--      techknowlogick
--    ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a83767058ee7..c5f476bd71ce 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5881,10 +5881,6 @@ with pkgs;
-     callPackage ../tools/misc/steampipe-packages { }
-   );
- 
--  step-ca = callPackage ../tools/security/step-ca {
--    inherit (darwin.apple_sdk.frameworks) PCSC;
--  };
--
-   step-kms-plugin = callPackage ../tools/security/step-kms-plugin { };
- 
-   string-machine = callPackage ../applications/audio/string-machine { };
+This removes the `buildFeatures` / `buildNoDefaultFeatures` overrides from vector.
+
+So far, I think features were overridden to remove unix from the default feature set. However, e.g. `oniguruma` is in the dependency tree and only works on `isUnix` platforms, so the feature was always on anyways.
+
+(Originally, I considered dealing with this by
+```diff
+diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
+index e2282008ce8e..43c7bfa18b85 100644
+--- a/pkgs/tools/misc/vector/default.nix
++++ b/pkgs/tools/misc/vector/default.nix
+@@ -20,12 +20,7 @@
+   cmake,
+   perl,
+   git,
+-  # nix has a problem with the `?` in the feature list
+-  # enabling kafka will produce a vector with no features at all
+-  enableKafka ? false,
+-  # TODO investigate adding various "vendor-*"
+-  # "disk-buffer" is using leveldb TODO: investigate how useful
+-  # it would be, perhaps only for massive scale?
++  # "unix" is in the default feature set which we don't want
+   features ? (
+     [
+       "api"
+@@ -36,10 +31,8 @@
+       "sources-dnstap"
+       "transforms"
+       "component-validation-runner"
++      "rdkafka/gssapi-vendored" # vector uses rdkafka?/…, but we know that rdkafka is enabled
+     ]
+-    # the second feature flag is passed to the rdkafka dependency
+-    # building on linux fails without this feature flag (both x86_64 and AArch64)
+-    ++ lib.optionals enableKafka [ "rdkafka?/gssapi-vendored" ]
+     ++ lib.optional stdenv.hostPlatform.isUnix "unix"
+   ),
+   nixosTests,
+```
+or by just setting `features ? [ "default" ]` in the package definition, but I think it's unnecessary. If you do want to mess with the features, you can just override:
+```nix
+vector.overrideAttrs {
+  cargoBuildFeatures = [ … ];
+  cargoBuildNoDefaultFeatures = true;
+};
+```
+However, I think leaving the current situation has more cost (e.g. what if upstream changes the default feature set) than it's worth.)
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351066
+base-commit: 12b2c139d47b49f127537876d67796f729a1633f

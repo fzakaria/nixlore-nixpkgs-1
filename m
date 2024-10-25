@@ -1,136 +1,45 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "longregen" <longregen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.password: use crypton, disable scrypt on non-x86
-Date: Fri, 25 Oct 2024 23:38:13 +0000
-Message-ID: <351305.patch.169b24df4179@nixpkgs.nixlore.dev>
-In-Reply-To: <351305@nixpkgs.nixlore.dev>
-References: <351305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql: plugin pg_embedding is no longer maintained
+Date: Fri, 25 Oct 2024 23:56:17 +0000
+Message-ID: <351306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351305/commits/169b24df4179a8ebc96258756e1dfe064da3ef1c
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351306
+X-GitHub-Login: longregen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- crypton is maintained, contrary to cryptonite
-- since the Hackage scrypt package uses SSE2, we can't build it on
-  non-x86 platforms (non x86_64 even probably). The best option
-  is to disable the Scrypt module. To prevent cabal from pulling
-  in scrypt in spite of that, we need to patch build-depends to
-  respect the flag.
----
- .../configuration-hackage2nix/main.yaml       |  2 --
- .../haskell-modules/configuration-nix.nix     | 29 +++++++++++++++++++
- .../haskell-modules/hackage-packages.nix      |  3 --
- .../password-3.0.4.0-scrypt-conditional.patch | 21 ++++++++++++++
- 4 files changed, 50 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/haskell-modules/patches/password-3.0.4.0-scrypt-conditional.patch
+## Things done
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 960d784c07df..c64f66df752c 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -829,8 +829,6 @@ supported-platforms:
-   midi-alsa:                                    [ platforms.linux ] # alsa-core only supported on linux
-   midisurface:                                  [ platforms.linux ] # alsa-core only supported on linux
-   OrderedBits:                                  [ platforms.x86 ] # lacks implementations for non-x86: https://github.com/choener/OrderedBits/blob/401cbbe933b1635aa33e8e9b29a4a570b0a8f044/lib/Data/Bits/Ordered.hs#L316
--  password:                                     [ platforms.x86 ] # uses scrypt, which requries x86
--  password-instances:                           [ platforms.x86 ] # uses scrypt, which requries x86
-   reactivity:                                   [ platforms.windows ]
-   reflex-libtelnet:                             [ platforms.linux ] # pkgs.libtelnet only supports linux
-   scat:                                         [ platforms.x86 ] # uses scrypt, which requries x86
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index df8173ec4f26..c58cf0af6570 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -113,6 +113,35 @@ self: super: builtins.intersectAttrs super {
-     '' + drv.preCheck or "";
-   }) super.agda2lagda;
- 
-+  # - Disable scrypt support since the library used only works on x86 due to SSE2:
-+  #   https://github.com/informatikr/scrypt/issues/8
-+  # - Use crypton as the encryption backend. That override becomes obsolete with
-+  #   3.1.* since cabal2nix picks crypton by default then.
-+  password =
-+    let
-+      scryptSupported = pkgs.stdenv.hostPlatform.isx86;
-+    in
-+
-+      lib.pipe
-+        (super.password.override ({
-+          cryptonite = self.crypton;
-+        } // lib.optionalAttrs (!scryptSupported) {
-+          scrypt = null;
-+        }))
-+        ([
-+          (enableCabalFlag "crypton")
-+          (disableCabalFlag "cryptonite")
-+          # https://github.com/cdepillabout/password/pull/84
-+          (appendPatch ./patches/password-3.0.4.0-scrypt-conditional.patch)
-+          (overrideCabal (drv: {
-+            # patch doesn't apply otherwise because of revisions
-+            prePatch = drv.prePatch or "" + ''
-+              ${pkgs.buildPackages.dos2unix}/bin/dos2unix *.cabal
-+            '';
-+          }))
-+        ] ++ lib.optionals (!scryptSupported) [
-+          (disableCabalFlag "scrypt")
-+        ]);
- 
-   audacity = enableCabalFlag "buildExamples" (overrideCabal (drv: {
-       executableHaskellDepends = [self.optparse-applicative self.soxlib];
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index e424c08e3a2e..1ec297a9ad39 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -234439,7 +234439,6 @@ self: {
-        ];
-        description = "Hashing and checking of passwords";
-        license = lib.licenses.bsd3;
--       platforms = lib.platforms.x86;
-        maintainers = [ lib.maintainers.cdepillabout ];
-      }) {};
- 
-@@ -234465,7 +234464,6 @@ self: {
-        ];
-        description = "Hashing and checking of passwords";
-        license = lib.licenses.bsd3;
--       platforms = lib.platforms.x86;
-        hydraPlatforms = lib.platforms.none;
-        maintainers = [ lib.maintainers.cdepillabout ];
-      }) {};
-@@ -234491,7 +234489,6 @@ self: {
-        ];
-        description = "typeclass instances for password package";
-        license = lib.licenses.bsd3;
--       platforms = lib.platforms.x86;
-        maintainers = [ lib.maintainers.cdepillabout ];
-      }) {};
- 
-diff --git a/pkgs/development/haskell-modules/patches/password-3.0.4.0-scrypt-conditional.patch b/pkgs/development/haskell-modules/patches/password-3.0.4.0-scrypt-conditional.patch
-new file mode 100644
-index 000000000000..1e9cc4c65ded
---- /dev/null
-+++ b/pkgs/development/haskell-modules/patches/password-3.0.4.0-scrypt-conditional.patch
-@@ -0,0 +1,21 @@
-+diff --git a/password/password.cabal b/password/password.cabal
-+index 506457e..8fa978b 100644
-+--- a/password.cabal
-++++ b/password.cabal
-+@@ -186,6 +186,8 @@ test-suite password-tasty
-+     other-modules:
-+       Scrypt
-+       Data.Password.Scrypt
-++    build-depends:
-++      scrypt
-+   ghc-options:
-+       -threaded -O2 -rtsopts -with-rtsopts=-N
-+   build-depends:
-+@@ -195,7 +197,6 @@ test-suite password-tasty
-+     , bytestring
-+     , memory
-+     , quickcheck-instances
-+-    , scrypt
-+     , tasty
-+     , tasty-hunit
-+     , tasty-quickcheck
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351306
+base-commit: 5002db8ec5c9e65cf8b7c58f1b6d91f429950a21

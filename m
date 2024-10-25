@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ducc0: 0.34.0 -> 0.35.0
-Date: Fri, 25 Oct 2024 20:04:17 +0000
-Message-ID: <350235.merged.1729886657@nixpkgs.nixlore.dev>
-In-Reply-To: <350235@nixpkgs.nixlore.dev>
-References: <350235@nixpkgs.nixlore.dev>
+Subject: Re: Postgresql commands no longer working inside dockerTools
+Date: Fri, 25 Oct 2024 20:21:16 +0000
+Message-ID: <350128.c2438725911@nixpkgs.nixlore.dev>
+In-Reply-To: <350128@nixpkgs.nixlore.dev>
+References: <350128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350235
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350128#issuecomment-2438725911
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6091dd406c1cfb4a95bd41855988f5c54e5bb36.
+Is this a duplicate of #102962? There's some discussion about `contents` not being the right tool for the job in there. I didn't go through that in detail, but maybe you want to see whether there are alternative ways to write your flake?

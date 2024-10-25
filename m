@@ -1,52 +1,45 @@
-From: "TheNightmanCodeth" <TheNightmanCodeth@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: Linux Kernel 6.12
-Date: Fri, 25 Oct 2024 23:10:27 +0000
-Message-ID: <351302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.cgal: 6.0.post202410011635 -> 6.0.1.post202410241521
+Date: Fri, 25 Oct 2024 23:12:22 +0000
+Message-ID: <351303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351302
-X-GitHub-Login: TheNightmanCodeth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351303
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Things done
 
-Steps to reproduce the behavior:
-1. Build linux kernel 6.12.0 on aarch64-linux
-
-### Build log
-```
-> /nix/store/wj7hxrvf8jqipkdry7x6ii1ds1ry2hd5-binutils-2.43.1/bin/ld: warning: -z relro ignored
-> /nix/store/wj7hxrvf8jqipkdry7x6ii1ds1ry2hd5-binutils-2.43.1/bin/ld: Unexpected GOT/PLT entries detected!
-> /nix/store/wj7hxrvf8jqipkdry7x6ii1ds1ry2hd5-binutils-2.43.1/bin/ld: Unexpected run-time procedure linkages detected!
-> /nix/store/wj7hxrvf8jqipkdry7x6ii1ds1ry2hd5-binutils-2.43.1/bin/ld: drivers/gpu/drm/drm_panic.o: in function `drm_panic_qr_init':
-> /build/source/build/../drivers/gpu/drm/drm_panic.c:678:(.init.text+0x9c): undefined reference to `zlib_deflate_workspacesize'
-> make[2]: *** [../scripts/Makefile.vmlinux:34: vmlinux] Error 1
-> make[1]: *** [/build/source/Makefile:1166: vmlinux] Error 2
-> make: *** [../Makefile:224: __sub-make] Error 2
-```
-### Additional context
-
-I'm not entirely sure what's going on here. I'm running on aarch64-linux using a custom kernel tree so it may well be my config that is the issue. However, after some light digging I noticed that `buildLinux` (somewhere along the way) is enabling DRM_PANIC if kernel version is >= 6.12. That combined with the fact that the same config builds fine on 6.11 and lower leads me to believe this may be a larger issue.
-
-### Notify maintainers
-
-### Metadata
-
- - system: `"aarch64-linux"`
- - host os: `Linux 6.11.0, NixOS, 24.11 (Vicuna), 24.11.20241023.2768c7d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - nixpkgs: `/nix/store/lsy6c2f9alj2gkjj36h754kk63x6701l-source`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/351302
+GitHub: https://github.com/NixOS/nixpkgs/pull/351303
+base-commit: 721cc4fcc0ee98fb69e93f37c93fbd65e00d7fb0

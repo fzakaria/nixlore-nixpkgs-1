@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] discourse: 3.2.5 -> 3.3.2
-Date: Fri, 25 Oct 2024 16:52:52 +0000
-Message-ID: <351096.merged.1729875172@nixpkgs.nixlore.dev>
-In-Reply-To: <351096@nixpkgs.nixlore.dev>
-References: <351096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perlPackages.AppSqitch: 1.4.0 -> 1.4.1
+Date: Fri, 25 Oct 2024 16:53:04 +0000
+Message-ID: <351171.c2438327568@nixpkgs.nixlore.dev>
+In-Reply-To: <351171@nixpkgs.nixlore.dev>
+References: <351171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351096
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351171#issuecomment-2438327568
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a3fd873b15c6c1147f1e22c1d1972cf623a066b.
+@ofborg build perl540Packages.AppSqitch

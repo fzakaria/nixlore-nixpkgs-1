@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hwinfo: 23.2 -> 23.3
-Date: Fri, 25 Oct 2024 10:20:49 +0000
-Message-ID: <351135.patch.970161ad3d08@nixpkgs.nixlore.dev>
-In-Reply-To: <351135@nixpkgs.nixlore.dev>
-References: <351135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] tor-browser: 13.5.7 -> 14.0
+Date: Fri, 25 Oct 2024 10:21:52 +0000
+Message-ID: <351136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351135/commits/970161ad3d08c0173e0d4db4725bf1bd944f32ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351136
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hw/hwinfo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #347698.
 
-diff --git a/pkgs/by-name/hw/hwinfo/package.nix b/pkgs/by-name/hw/hwinfo/package.nix
-index 14e922df1533..e097c86af316 100644
---- a/pkgs/by-name/hw/hwinfo/package.nix
-+++ b/pkgs/by-name/hw/hwinfo/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hwinfo";
--  version = "23.2";
-+  version = "23.3";
- 
-   src = fetchFromGitHub {
-     owner = "opensuse";
-     repo = "hwinfo";
-     rev = finalAttrs.version;
--    hash = "sha256-YAhsnE1DJ5UlYAuhDxS/5IpfIJB6DrhCT3E0YiKENjU=";
-+    hash = "sha256-TOW6jD7ZTA32H4oByaVkDAjUSwo9JSID7WSBYj7ZzBs=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351136
+base-commit: 50286248f2d7283682bdd47ba14af33a9233b88b

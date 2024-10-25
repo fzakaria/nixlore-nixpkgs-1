@@ -1,19 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dhcpcd: fix more permissions errors
-Date: Fri, 25 Oct 2024 17:57:41 +0000
-Message-ID: <351225.c2438454125@nixpkgs.nixlore.dev>
-In-Reply-To: <351225@nixpkgs.nixlore.dev>
-References: <351225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sphinxygen: init at 1.0.4
+Date: Fri, 25 Oct 2024 18:01:03 +0000
+Message-ID: <351219.c2438463575@nixpkgs.nixlore.dev>
+In-Reply-To: <351219@nixpkgs.nixlore.dev>
+References: <351219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351225#issuecomment-2438454125
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351219#issuecomment-2438463575
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That said, if we wanted to be really careful, I could use chgrp+chmod for the files in /etc and the ACLs only on /run/resolvconf. This is guaranteed to be on tmpfs, which does support them.
+> The serd library also uses the same isc license and that derivation containes the incorrect one as well
 
-I think if it can be done robustly with basic permissions, there's an argument for using them: ease of inspection with `ls`, compatibility with tar, etc.
-
-Using it on `/run/` seems fine.
+I've fixed this one in #351223 as well, I'll mark it as ready later when its dependencies are merged. I've also updated the license in #351220, from the same author.

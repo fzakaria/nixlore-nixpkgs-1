@@ -1,19 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "linux_testing: disable NFS_LOCALIO on aarch64-linux"
-Date: Fri, 25 Oct 2024 10:40:58 +0000
-Message-ID: <350946.r2394912519@nixpkgs.nixlore.dev>
+Date: Fri, 25 Oct 2024 10:41:16 +0000
+Message-ID: <350946.merged.1729852876@nixpkgs.nixlore.dev>
 In-Reply-To: <350946@nixpkgs.nixlore.dev>
 References: <350946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350946#pullrequestreview-2394912519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350946
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as 9801748d78845bda7f7b9d854edccef173a04c35.

@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldpd: build on macOS
-Date: Fri, 25 Oct 2024 05:59:28 +0000
-Message-ID: <350485.merged.1729835968@nixpkgs.nixlore.dev>
-In-Reply-To: <350485@nixpkgs.nixlore.dev>
-References: <350485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonmail-bridge-gui: patch source to support Qt 6.8
+Date: Fri, 25 Oct 2024 09:15:38 +0000
+Message-ID: <350283.c2437295310@nixpkgs.nixlore.dev>
+In-Reply-To: <350283@nixpkgs.nixlore.dev>
+References: <350283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350485
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350283#issuecomment-2437295310
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e176bec09248968861bc4d59297138553a47e3af.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4744

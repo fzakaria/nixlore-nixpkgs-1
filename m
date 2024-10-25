@@ -1,13 +1,13 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] softether: 4.38 -> 4.41
-Date: Fri, 25 Oct 2024 18:11:06 +0000
-Message-ID: <343981.rc1817163914@nixpkgs.nixlore.dev>
+Date: Fri, 25 Oct 2024 18:17:05 +0000
+Message-ID: <343981.rc1817170141@nixpkgs.nixlore.dev>
 In-Reply-To: <343981.rc1817111438@nixpkgs.nixlore.dev>
 References: <343981@nixpkgs.nixlore.dev> <343981.rc1817111438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343981#discussion_r1817163914
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343981#discussion_r1817170141
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "SoftEtherVPN_Stable";
 > +    rev = "v4.41-9782-beta";
 
-I dont mind to do so but the package version before also did not bother with that ... and upstream is kinda weard also
+It should be whatever version upstream says it is. Sometimes we'll diverge for non-tagged versions. But it makes it easier to have an updater script when the version matches.

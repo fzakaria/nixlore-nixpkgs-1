@@ -1,19 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterbird{,-unwrapped}: drop
-Date: Fri, 25 Oct 2024 16:24:30 +0000
-Message-ID: <351205.r2395801414@nixpkgs.nixlore.dev>
-In-Reply-To: <351205@nixpkgs.nixlore.dev>
-References: <351205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release 24.05] vencord: 1.10.2 -> 1.10.5
+Date: Fri, 25 Oct 2024 16:25:29 +0000
+Message-ID: <351216.c2438259866@nixpkgs.nixlore.dev>
+In-Reply-To: <351216@nixpkgs.nixlore.dev>
+References: <351216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351205#pullrequestreview-2395801414
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351216#issuecomment-2438259866
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-This is exactly the problem that I regularly point out with source built downstream forks. They have so much surface area, that they should ideally be updated within 48 hours, but also no later than 72 hours after a release, and that is clearly not happening here.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Command: `nixpkgs-review pr 351216`
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- vencord
+- vencord-web-extension
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- vencord
+- vencord-web-extension

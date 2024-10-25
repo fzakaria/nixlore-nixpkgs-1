@@ -1,15 +1,17 @@
-From: "jdev082" <jdev082@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] catalyst: init at 3.8.4
-Date: Tue, 22 Oct 2024 21:24:44 +0000
-Message-ID: <315462.closed.1729632284@nixpkgs.nixlore.dev>
-In-Reply-To: <315462@nixpkgs.nixlore.dev>
-References: <315462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsa-udev-rules: enable udev rules for keyboards with old firmware
+Date: Fri, 25 Oct 2024 11:15:17 +0000
+Message-ID: <315428.r2394982502@nixpkgs.nixlore.dev>
+In-Reply-To: <315428@nixpkgs.nixlore.dev>
+References: <315428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315462
-X-GitHub-Login: jdev082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315428#pullrequestreview-2394982502
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

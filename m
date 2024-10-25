@@ -1,12 +1,12 @@
 From: "caarlos0" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] goreleaser: 2.2.0 -> 2.3.2
-Date: Fri, 25 Oct 2024 14:14:19 +0000
-Message-ID: <351063.rc1816768998@nixpkgs.nixlore.dev>
-In-Reply-To: <351063.patch.ae2a0a82c09a@nixpkgs.nixlore.dev>
-References: <351063@nixpkgs.nixlore.dev> <351063.patch.ae2a0a82c09a@nixpkgs.nixlore.dev>
+Date: Fri, 25 Oct 2024 14:14:51 +0000
+Message-ID: <351063.rc1816769878@nixpkgs.nixlore.dev>
+In-Reply-To: <351063.rc1816768998@nixpkgs.nixlore.dev>
+References: <351063@nixpkgs.nixlore.dev> <351063.rc1816768998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351063#discussion_r1816768998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351063#discussion_r1816769878
 X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  goreleaser = callPackage ../tools/misc/goreleaser { };
 > -
 
-why?
+ah, just noticed it moved to by-name

@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "m1dugh" <m1dugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_ffmpeg=5F{4,6,7}:_Darwin_clean=E2=80=90ups_and_?= =?utf-8?q?improvements?=
-Date: Fri, 25 Oct 2024 14:47:25 +0000
-Message-ID: <351188.c2438019781@nixpkgs.nixlore.dev>
-In-Reply-To: <351188@nixpkgs.nixlore.dev>
-References: <351188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perlPackages.AppSqitch: 1.4.0 -> 1.4.1
+Date: Fri, 25 Oct 2024 14:51:45 +0000
+Message-ID: <351171.r2395535404@nixpkgs.nixlore.dev>
+In-Reply-To: <351171@nixpkgs.nixlore.dev>
+References: <351171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351188#issuecomment-2438019781
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351171#pullrequestreview-2395535404
+X-GitHub-Login: m1dugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually apparently we’re going based on anywhere‐on‐Earth time so the removals are totally okay.
+Approved.
+
+Reviewed-by: m1dugh <m1dugh@users.noreply.github.com>

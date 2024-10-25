@@ -1,63 +1,51 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flutter327: init; flutterPackages-source.v3_26: fix source; flutter324: 3.24.3 -> 3.24.4
-Date: Fri, 25 Oct 2024 19:17:58 +0000
-Message-ID: <351189.c2438628658@nixpkgs.nixlore.dev>
-In-Reply-To: <351189@nixpkgs.nixlore.dev>
-References: <351189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/send: init
+Date: Fri, 25 Oct 2024 19:18:44 +0000
+Message-ID: <351255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351189#issuecomment-2438628658
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351255
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-quickgui doesn't build in master https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.quickgui.x86_64-linux. so it's fine that it fails
+- **nixos/send: init**
 
-flutterPackages-source.* still fail in x86_64-linux. seems to be because of wrong hashes
+must be merged after https://github.com/NixOS/nixpkgs/pull/350931
 
-Result of `nixpkgs-review pr 351189` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Closes https://github.com/NixOS/nixpkgs/issues/350025
 
-  6 packages failed to build:
+## Things done
 
-- flutterPackages-source.beta
-- flutterPackages-source.stable
-- flutterPackages-source.v3_26
-- quickgui
-- quickgui.debug
-- quickgui.pubcache
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  32 packages built:
+---
 
-- ente-auth
-- ente-auth.debug
-- ente-auth.pubcache
-- finamp
-- finamp.debug
-- finamp.pubcache
-- firmware-updater
-- firmware-updater.debug
-- firmware-updater.pubcache
-- flet-client-flutter
-- flet-client-flutter.debug
-- flet-client-flutter.pubcache
-- flutter
-- flutter327
-- hover
-- localsend
-- localsend.debug
-- localsend.pubcache
-- musicpod
-- musicpod.debug
-- musicpod.pubcache
-- python311Packages.flet
-- python311Packages.flet-runtime
-- python311Packages.flet-runtime.dist
-- python311Packages.flet.dist
-- python312Packages.flet
-- python312Packages.flet-runtime
-- python312Packages.flet-runtime.dist
-- python312Packages.flet.dist
-- yubioath-flutter
-- yubioath-flutter.debug
-- yubioath-flutter.pubcache
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351255
+base-commit: 8756853aad6b2223eb1959fbb732836cef9ba6f7

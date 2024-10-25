@@ -1,165 +1,47 @@
-From: "tilpner" <git@tilpner.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/version: validate system.stateVersion
-Date: Fri, 25 Oct 2024 12:30:56 +0000
-Message-ID: <351158.patch.17d3052d4884@nixpkgs.nixlore.dev>
-In-Reply-To: <351158@nixpkgs.nixlore.dev>
-References: <351158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uv: 0.4.25 -> 0.4.26
+Date: Fri, 25 Oct 2024 12:33:19 +0000
+Message-ID: <351159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351158/commits/17d3052d48840c334fdd671c1d113571d4099155
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351159
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2505.section.md   |   4 +
- nixos/modules/misc/version.nix                | 106 +++++++++++++++++-
- 2 files changed, 108 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index ba79250c9d77..2cf06dc006dd 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -219,6 +219,10 @@
-   word-breaking. So you want to write `extraArgs = [ "--prefer" "spaced pat" ]`
-   rather than previous `extraArgs = [ "--prefer 'spaced pat'" ]`.
- 
-+- `system.stateVersion` is now validated. If you never changed this yourself, you don't need to do anything. If your `stateVersion` is not a valid NixOS release version (e.g. "25.05" is valid),
-+  your system was already at risk of experiencing silent incompatible state updates. If your previous value is a well-formed version but not a valid release (e.g. "23.12"),
-+  round down to the nearest actual release. If it wasn't a well-formed version (e.g. "nixos-unstable"), set it to the version of NixOS that you originally installed.
-+
- - `nodePackages."@commitlint/config-conventional"` has been removed, as it is a library, and projects should depend on it instead.
- 
- - `nodePackages.vls` has been deprecated, as the upstream consumer of it, vetur, has been deprecated by upstream. Upstream suggests migrating to Volar for Vue LSP tooling instead.
-diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-index b1a58be8ef4c..970d9feae0e7 100644
---- a/nixos/modules/misc/version.nix
-+++ b/nixos/modules/misc/version.nix
-@@ -65,6 +65,108 @@ let
-   };
-   initrdRelease = pkgs.writeText "initrd-release" (attrsToText initrdReleaseContents);
- 
-+  checkRelease =
-+    version:
-+    let
-+      parts = lib.versions.splitVersion version;
-+      isVersion = lib.length parts == 2 && lib.all (p: lib.stringLength p == 2) parts;
-+      majorVersion = lib.toIntBase10 (lib.elemAt parts 0);
-+      minorVersion = lib.elemAt parts 1;
-+
-+      # Refer to both https://channels.nixos.org/ and `git log --follow -p .version`.
-+      # Some of the early version have never been released as a channel, but are included
-+      # anyway for the benefit of nixos-unstable users who used these intermediate versions.
-+      # Versions prior to the introduction of the `stateVersion` option have been observed
-+      # in usage, so they can't be omitted.
-+      versionPatterns = [
-+        {
-+          fromMajor = 13;
-+          minor = [
-+            "07"
-+            "09"
-+            "10"
-+          ];
-+        }
-+        {
-+          fromMajor = 14;
-+          minor = [
-+            "02"
-+            "04"
-+            "10"
-+            "11"
-+            "12"
-+          ];
-+        }
-+        {
-+          fromMajor = 15;
-+          minor = [
-+            "04"
-+            "05"
-+            "06"
-+            "07"
-+            "08"
-+            "09"
-+          ];
-+        }
-+        {
-+          fromMajor = 16;
-+          minor = [
-+            "03"
-+            "09"
-+          ];
-+        }
-+        {
-+          fromMajor = 17;
-+          minor = [
-+            "03"
-+            "09"
-+            "10"
-+          ];
-+        }
-+        {
-+          fromMajor = 18;
-+          minor = [
-+            "03"
-+            "09"
-+          ];
-+        }
-+        {
-+          fromMajor = 21;
-+          minor = [
-+            "03"
-+            "05"
-+            "11"
-+          ];
-+        }
-+        {
-+          fromMajor = 22;
-+          minor = [
-+            "05"
-+            "11"
-+          ];
-+        }
-+      ];
-+
-+      # find the versioning pattern that applies by looking for the first
-+      # major version newer than `majorVersion`, and picking the previous pattern
-+      patternIndex = lib.lists.findFirstIndex (
-+        { fromMajor, ... }: fromMajor > majorVersion
-+      ) (lib.length versionPatterns) versionPatterns;
-+
-+      validMinorVersions =
-+        if patternIndex == 0 then [ ] else (lib.elemAt versionPatterns (patternIndex - 1)).minor;
-+
-+      correctMinorVersion = lib.elem minorVersion validMinorVersions;
-+      notNewerThanNixpkgs = lib.versionAtLeast trivial.release version;
-+    in
-+    isVersion && correctMinorVersion && notNewerThanNixpkgs;
-+
-+  regexType = types.strMatching "[[:digit:]]{2}\\.[[:digit:]]{2}";
-+  releaseType = types.addCheck regexType checkRelease // {
-+    name = "nixosRelease";
-+    description = "NixOS release version, e.g. \"${trivial.release}\"";
-+    descriptionClass = "nonRestrictiveClause";
-+  };
- in
- {
-   imports = [
-@@ -91,7 +193,7 @@ in
- 
-       release = mkOption {
-         readOnly = true;
--        type = types.str;
-+        type = releaseType;
-         default = trivial.release;
-         description = "The NixOS release (e.g. `16.03`).";
-       };
-@@ -213,7 +315,7 @@ in
-     };
- 
-     stateVersion = mkOption {
--      type = types.str;
-+      type = releaseType;
-       # TODO Remove this and drop the default of the option so people are forced to set it.
-       # Doing this also means fixing the comment in nixos/modules/testing/test-instrumentation.nix
-       apply =
+Changelog: https://github.com/astral-sh/uv/blob/refs/tags/0.4.26/CHANGELOG.md
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351159
+base-commit: 7eabf557d4fd5e7195cb3e372304ffdeb04170a9

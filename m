@@ -1,17 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum-grs: refactor
-Date: Fri, 25 Oct 2024 07:46:11 +0000
-Message-ID: <350889.c2437119572@nixpkgs.nixlore.dev>
-In-Reply-To: <350889@nixpkgs.nixlore.dev>
-References: <350889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spaceship-prompt: 4.16.2 -> 4.17.0
+Date: Fri, 25 Oct 2024 07:59:38 +0000
+Message-ID: <350905.merged.1729843178@nixpkgs.nixlore.dev>
+In-Reply-To: <350905@nixpkgs.nixlore.dev>
+References: <350905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350889#issuecomment-2437119572
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350905
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most of the refactoring was already done for `...electrum/default.nix` with [b3d9e85](https://github.com/NixOS/nixpkgs/commit/b3d9e85d5333e7c142cc6ef318b64994e72ce12d). `nixfmt` was applied to ensure that the build doesn't not fail in the CI.
-
-Sure, ordering, fixing warning (`--replace`vs. `--replace-fail`), using Python-related helpers (`pythonRelaxDeps` vs. `substituteInPlace`) or modernize the build-system can be considered opinionated.
+Merged into master as f705c4d38c186ed6264b5e2fe34c4bfdcca67f8a.

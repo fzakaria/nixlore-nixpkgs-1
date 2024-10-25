@@ -1,17 +1,19 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvproxy: 0.7.5 -> 0.8.0
-Date: Fri, 25 Oct 2024 07:55:53 +0000
-Message-ID: <351106.r2394494984@nixpkgs.nixlore.dev>
-In-Reply-To: <351106@nixpkgs.nixlore.dev>
-References: <351106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mkdocs-rss-plugin: 1.15.0 -> 1.16.0
+Date: Fri, 25 Oct 2024 07:57:33 +0000
+Message-ID: <351085.r2394498420@nixpkgs.nixlore.dev>
+In-Reply-To: <351085@nixpkgs.nixlore.dev>
+References: <351085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351106#pullrequestreview-2394494984
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351085#pullrequestreview-2394498420
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

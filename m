@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] globalprotect-openconnect_2: init at 2.3.9
-Date: Fri, 25 Oct 2024 14:53:02 +0000
-Message-ID: <350777.c2438036968@nixpkgs.nixlore.dev>
-In-Reply-To: <350777@nixpkgs.nixlore.dev>
-References: <350777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotatogram-desktop: switch to qt5 build
+Date: Fri, 25 Oct 2024 15:06:12 +0000
+Message-ID: <350831.c2438072940@nixpkgs.nixlore.dev>
+In-Reply-To: <350831@nixpkgs.nixlore.dev>
+References: <350831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350777#issuecomment-2438036968
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350831#issuecomment-2438072940
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@m1dugh merge not permitted (#305350): 
-pr author is not in restricted authors list, in the list are: r-ryantm
+It won't be enough... It also needs changes in cmake_helpers, lib_base, lib_ui and kotatogram-desktop itself. I was able to apply the relevant commits of upstream's (tdesktop's) cmake_helpers, codegen, lib_base and tdesktop itself but the commit from lib_ui conflicts due to a rewrite in the relevant code.

@@ -1,41 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-webrisk: 1.14.5 -> 1.15.0
-Date: Fri, 25 Oct 2024 22:28:07 +0000
-Message-ID: <351297.patch.8c441746388c@nixpkgs.nixlore.dev>
-In-Reply-To: <351297@nixpkgs.nixlore.dev>
-References: <351297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.censys: 2.2.15 -> 2.2.16
+Date: Fri, 25 Oct 2024 22:29:04 +0000
+Message-ID: <351283.c2438966892@nixpkgs.nixlore.dev>
+In-Reply-To: <351283@nixpkgs.nixlore.dev>
+References: <351283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351297/commits/8c441746388ce9502f317367f98af5ca2aa27af5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351283#issuecomment-2438966892
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-webrisk-v1.15.0/packages/google-cloud-webrisk/CHANGELOG.md
----
- .../python-modules/google-cloud-webrisk/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-cloud-webrisk/default.nix b/pkgs/development/python-modules/google-cloud-webrisk/default.nix
-index 0a11573eb682..97f5ced69221 100644
---- a/pkgs/development/python-modules/google-cloud-webrisk/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-webrisk/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-webrisk";
--  version = "1.14.5";
-+  version = "1.15.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_webrisk";
-     inherit version;
--    hash = "sha256-zlJhVcoqagtodRCVUVlWZODH+C7/H1KIj7vBYkZUs2A=";
-+    hash = "sha256-7nTkIgAfn7c9XGJFnq7fNRExNV4Kfdjv4Trrc+nRW6k=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 351283`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python311Packages.censys
+- python311Packages.censys.dist
+- python312Packages.censys
+- python312Packages.censys.dist
+- theharvester
+- theharvester.dist

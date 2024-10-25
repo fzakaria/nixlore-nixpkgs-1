@@ -1,29 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "j-a-m-l" <j-a-m-l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux-sessionizer: 0.4.3 -> 0.4.4
-Date: Fri, 25 Oct 2024 10:43:56 +0000
-Message-ID: <351112.rc1816460417@nixpkgs.nixlore.dev>
-In-Reply-To: <351112.patch.2b5e0949dec7@nixpkgs.nixlore.dev>
-References: <351112@nixpkgs.nixlore.dev> <351112.patch.2b5e0949dec7@nixpkgs.nixlore.dev>
+Subject: Allow setting `authUserPass.username` without the password (OpenVPN) or ask for both
+Date: Fri, 25 Oct 2024 10:53:00 +0000
+Message-ID: <351142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351112#discussion_r1816460417
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351142
+X-GitHub-Login: j-a-m-l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tmux-sessionizer/default.nix b/pkgs/tools/misc/tmux-sessionizer/default.nix
-> @@ -35,9 +36,16 @@ rustPlatform.buildRustPackage {
->    # Needed to get openssl-sys to use pkg-config.
->    OPENSSL_NO_VENDOR = 1;
->  
-> -  nativeBuildInputs = [ pkg-config ];
-> +  nativeBuildInputs = [ pkg-config installShellFiles ];
->    buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
->  
-> +  postInstall = ''
+### Describe the bug
+A clear and concise description of what the bug is.
 
-```suggestion
-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+```nix
+  services.openvpn.servers = {
+    myvpn = {
+      config = "config myvpn.opvn";
+
+      # This fails because the password is not included
+      authUserPass = {
+        username = "my-vpn-user";
+      };
+    };
+  };
 ```
-important for cross
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Configure the VPN client to use password (`auth-user-pass`)
+2. Set only the username
+3. Start the service (`systemctl start openvpn-myvpn.service`)
+
+### Expected behavior
+It should ask for the password, but instead it fails with
+```
+error: The option `services.openvpn.servers.myvpn.authUserPass.password' is used but not defined.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/351142

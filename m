@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.xhtml2pdf: fix build
-Date: Fri, 25 Oct 2024 20:07:28 +0000
-Message-ID: <351113.rc1817285594@nixpkgs.nixlore.dev>
+Date: Fri, 25 Oct 2024 20:08:47 +0000
+Message-ID: <351113.rc1817286696@nixpkgs.nixlore.dev>
 In-Reply-To: <351113.rc1817279656@nixpkgs.nixlore.dev>
 References: <351113@nixpkgs.nixlore.dev> <351113.rc1817279656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351113#discussion_r1817285594
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351113#discussion_r1817286696
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -
 >    nativeBuildInputs = [
 
-Fixed.
+not sure

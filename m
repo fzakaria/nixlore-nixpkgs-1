@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angryipscanner: Fix to patch swt error
-Date: Thu, 24 Oct 2024 17:05:41 +0000
-Message-ID: <338234.r2393275293@nixpkgs.nixlore.dev>
-In-Reply-To: <338234@nixpkgs.nixlore.dev>
-References: <338234@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_cling_1.0_=E2=86=92_1.1?=
+Date: Fri, 25 Oct 2024 01:36:44 +0000
+Message-ID: <338370.c2436631642@nixpkgs.nixlore.dev>
+In-Reply-To: <338370@nixpkgs.nixlore.dev>
+References: <338370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338234#pullrequestreview-2393275293
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338370#issuecomment-2436631642
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> [master...qwqawawow:nixpkgs:update-cling](https://github.com/NixOS/nixpkgs/compare/master...qwqawawow:nixpkgs:update-cling) I made a small commit.
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Any reason you used LLVM 18 @qwqawawow? Considering taking this on (and maybe adding myself as maintainer) and saw that the new Cling 1.1 version is using LLVM 16.

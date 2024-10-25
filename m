@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.slack-sdk: 3.33.1 -> 3.33.2
-Date: Fri, 25 Oct 2024 20:17:51 +0000
-Message-ID: <351217.c2438719001@nixpkgs.nixlore.dev>
-In-Reply-To: <351217@nixpkgs.nixlore.dev>
-References: <351217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pycrdt: 0.10.4 -> 0.10.6
+Date: Fri, 25 Oct 2024 20:23:49 +0000
+Message-ID: <351269.c2438729798@nixpkgs.nixlore.dev>
+In-Reply-To: <351269@nixpkgs.nixlore.dev>
+References: <351269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351217#issuecomment-2438719001
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351269#issuecomment-2438729798
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,27 +16,92 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 351217`
+Command: `nixpkgs-review pr 351269`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+  :white_check_mark: 16 packages built:
 
-- krr
-- krr.dist
-- opsdroid
-- opsdroid.dist
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python311Packages.jupyter-ydoc
+- python311Packages.jupyter-ydoc.dist
+- python311Packages.pycrdt
+- python311Packages.pycrdt-websocket
+- python311Packages.pycrdt-websocket.dist
+- python311Packages.pycrdt.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
 
-  :white_check_mark: 10 packages built:
+---
+### `aarch64-linux`
 
-- prowler
-- prowler.dist
-- python311Packages.slack-bolt
-- python311Packages.slack-bolt.dist
-- python311Packages.slack-sdk
-- python311Packages.slack-sdk.dist
-- python312Packages.slack-bolt
-- python312Packages.slack-bolt.dist
-- python312Packages.slack-sdk
-- python312Packages.slack-sdk.dist
+  :white_check_mark: 16 packages built:
+
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python311Packages.jupyter-ydoc
+- python311Packages.jupyter-ydoc.dist
+- python311Packages.pycrdt
+- python311Packages.pycrdt-websocket
+- python311Packages.pycrdt-websocket.dist
+- python311Packages.pycrdt.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python311Packages.jupyter-ydoc
+- python311Packages.jupyter-ydoc.dist
+- python311Packages.pycrdt
+- python311Packages.pycrdt-websocket
+- python311Packages.pycrdt-websocket.dist
+- python311Packages.pycrdt.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python311Packages.jupyter-ydoc
+- python311Packages.jupyter-ydoc.dist
+- python311Packages.pycrdt
+- python311Packages.pycrdt-websocket
+- python311Packages.pycrdt-websocket.dist
+- python311Packages.pycrdt.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist

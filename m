@@ -1,15 +1,36 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterbird{,-unwrapped}: drop
-Date: Fri, 25 Oct 2024 19:53:34 +0000
-Message-ID: <351205.c2438683113@nixpkgs.nixlore.dev>
-In-Reply-To: <351205@nixpkgs.nixlore.dev>
-References: <351205@nixpkgs.nixlore.dev>
+Subject: Package request: freedv (prerelease)
+Date: Fri, 25 Oct 2024 19:55:25 +0000
+Message-ID: <351264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351205#issuecomment-2438683113
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351264
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m happy to revert that if it’s desired. It seems mostly harmless to me to exposed the patched library (could be useful for testing?) and arguably it’s a semi‐public interface, but I also see the argument for removing it if it’s no longer necessary. Will leave the judgement call to the people who do the work on these packages whether I should include the revert in this PR.
+**Project description**
+
+FreeDV 1.9.9.2 is currently in nixpkgs as `freedv`. However the prerelease is not.
+
+@illdefined suggested that I assign this issue to them so I'm tagging them. Hope that's enough?
+
+**Metadata**
+
+* homepage URL: https://freedv.org/
+* source URL: https://github.com/drowe67/freedv-gui/releases/tag/v2.0.0-20241018
+* license: lgpl2.1
+* platforms: linux, darwin
+
+Thanks!
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/351264

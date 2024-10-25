@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] safety-cli: 3.2.8 -> 3.2.9
-Date: Fri, 25 Oct 2024 20:09:19 +0000
-Message-ID: <351088.c2438706849@nixpkgs.nixlore.dev>
-In-Reply-To: <351088@nixpkgs.nixlore.dev>
-References: <351088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xhtml2pdf: fix build
+Date: Fri, 25 Oct 2024 20:11:14 +0000
+Message-ID: <351113.rc1817288625@nixpkgs.nixlore.dev>
+In-Reply-To: <351113.rc1817279656@nixpkgs.nixlore.dev>
+References: <351113@nixpkgs.nixlore.dev> <351113.rc1817279656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351088#issuecomment-2438706849
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351113#discussion_r1817288625
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao You should have merged https://github.com/NixOS/nixpkgs/pull/351086 instead.
+> diff --git a/pkgs/development/python-modules/xhtml2pdf/default.nix b/pkgs/development/python-modules/xhtml2pdf/default.nix
+> @@ -31,21 +30,10 @@ buildPythonPackage rec {
+> [...]
+> -    (fetchpatch2 {
+> -      name = "reportlab-compat.patch";
+> -      url = "https://github.com/xhtml2pdf/xhtml2pdf/commit/1252510bd23b833b45b4d252aeac62c1eb51eeef.patch";
+> -      hash = "sha256-9Fkn086uh2biabmiChbBna8Q4lJV/604yX1ng9j5TGs=";
+> -    })
+> -  ];
+> -
+>    nativeBuildInputs = [
+
+Sorry it's late !

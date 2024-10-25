@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsop: init at 0.3.9
-Date: Fri, 25 Oct 2024 12:18:39 +0000
-Message-ID: <344650.c2437633632@nixpkgs.nixlore.dev>
-In-Reply-To: <344650@nixpkgs.nixlore.dev>
-References: <344650@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sby
+Date: Fri, 25 Oct 2024 18:40:23 +0000
+Message-ID: <344647.c2438570545@nixpkgs.nixlore.dev>
+In-Reply-To: <344647@nixpkgs.nixlore.dev>
+References: <344647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344650#issuecomment-2437633632
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344647#issuecomment-2438570545
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lassulus merge
+Looks like this is fixed, I can no longer reproduce the failure on aarch64-darwin on `master`

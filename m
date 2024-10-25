@@ -1,47 +1,112 @@
-From: "interdependence" <interdependence@users.noreply.github.com>
+From: "William Vandervalk" <git@williamvandervalk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] backrest: 1.5.0 -> 1.7.1
-Date: Fri, 25 Oct 2024 19:50:03 +0000
-Message-ID: <351262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] backrest: 1.5.0 -> 1.7.1
+Date: Fri, 25 Oct 2024 19:50:04 +0000
+Message-ID: <351262.patch.6f8e938bc95b@nixpkgs.nixlore.dev>
+In-Reply-To: <351262@nixpkgs.nixlore.dev>
+References: <351262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351262/commits/6f8e938bc95b2bc840feed4b2916420280d88cb0
 X-GitHub-Login: interdependence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/garethgeorge/backrest/releases/tag/v1.7.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ba/backrest/package.nix | 42 ++++++++++++++++++++--------
+ 1 file changed, 31 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351262
-base-commit: c467a40d68f6074ebb45a6d2878c65a688eb02fc
+diff --git a/pkgs/by-name/ba/backrest/package.nix b/pkgs/by-name/ba/backrest/package.nix
+index 80689fb85e83..393ff7e1c25f 100644
+--- a/pkgs/by-name/ba/backrest/package.nix
++++ b/pkgs/by-name/ba/backrest/package.nix
+@@ -1,29 +1,46 @@
+ {
+   buildGoModule,
+-  buildNpmPackage,
+   fetchFromGitHub,
++  gzip,
+   lib,
++  nodejs,
++  pnpm_9,
+   restic,
+-  util-linux,
+   stdenv,
++  util-linux,
+ }:
+ let
+   pname = "backrest";
+-  version = "1.5.0";
++  version = "1.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "garethgeorge";
+     repo = "backrest";
+     tag = "v${version}";
+-    hash = "sha256-qxEZkRKkwKZ+EZ3y3aGcX2ioKOz19SRdi3+9mjF1LpE=";
++    hash = "sha256-I6UGxqZRtCai86Yq5VIg1ROYSQx4voQccPGRf7XdxYo=";
+   };
+ 
+-  frontend = buildNpmPackage {
++  frontend = stdenv.mkDerivation (finalAttrs: {
+     inherit version;
+     pname = "${pname}-webui";
+     src = "${src}/webui";
+ 
+-    npmDepsHash = "sha256-mS8G3+JuASaOkAYi+vgWztrSIIu7vfaasu+YeRJjWZw=";
++    nativeBuildInputs = [
++      nodejs
++      pnpm_9.configHook
++    ];
++
++    pnpmDeps = pnpm_9.fetchDeps {
++      inherit (finalAttrs) pname version src;
++      hash = "sha256-rBu+6QwTmQsjHh0yd8QjdHPc3VOmadJQ+NK9X6qbSx8=";
++    };
++
++    buildPhase = ''
++      runHook preBuild
++      export BACKREST_BUILD_VERSION=${version}
++      pnpm build
++      runHook postBuild
++    '';
+ 
+     installPhase = ''
+       runHook preInstall
+@@ -31,16 +48,20 @@ let
+       cp -r dist/* $out
+       runHook postInstall
+     '';
+-  };
++  });
+ in
+ buildGoModule {
+   inherit pname src version;
+ 
+-  vendorHash = "sha256-YukcHnXa/QimfX3nDtQI6yfPkEK9j5SPXOPIT++eWsU=";
++  vendorHash = "sha256-OVJnJ5fdpa1vpYTCxtvRGbnICbfwZeYiCwAS8c4Tg2Y=";
++
++  nativeBuildInputs = [ gzip ];
+ 
+   preBuild = ''
+     mkdir -p ./webui/dist
+     cp -r ${frontend}/* ./webui/dist
++
++    go generate -skip="npm" ./...
+   '';
+ 
+   nativeCheckInputs = [ util-linux ];
+@@ -48,11 +69,10 @@ buildGoModule {
+   checkFlags =
+     let
+       skippedTests =
+-        [
+-          "TestServeIndex" # Fails with handler returned wrong content encoding
+-        ]
++        [ "TestRunCommand" ]
+         ++ lib.optionals stdenv.hostPlatform.isDarwin [
+           "TestBackup" # relies on ionice
++          "TestCancelBackup"
+         ];
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];

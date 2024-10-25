@@ -1,111 +1,48 @@
-From: "WojciechSadowski" <WojciechSadowski@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: flask-restful tests fail with pytz 2024.2
-Date: Fri, 25 Oct 2024 10:54:52 +0000
-Message-ID: <351143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flawz: fix cross-compilation
+Date: Fri, 25 Oct 2024 10:57:47 +0000
+Message-ID: <351144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351143
-X-GitHub-Login: WojciechSadowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351144
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Commit https://github.com/NixOS/nixpkgs/commit/15f9d09c26267c391b79a1be98e257a888731c03 has updated pytz from 2024.1 to 2024.2 which causes flask-restful tests to fail.
+Use emulation to build man pages and shell completions when cross-compiling. With this change I am able
+to build `pkgsCross.aarch64-multiplatform.flawz`, `pkgsCross.aarch64-multiplatform.pkgsStatic.flawz` as well as `pkgsCross.riscv64.flawz`.
 
-### Steps To Reproduce
-Build flask-restful after commit https://github.com/NixOS/nixpkgs/commit/15f9d09c26267c391b79a1be98e257a888731c03 (`nix-shell -p changedetection-io` using unstable channel)
-tests ``test_iso8601_date_field_with_offset`` and ``test_rfc822_date_field_with_offset`` fails.
+## Things done
 
-### Build log
-```
-=================================== FAILURES ===================================
-______________ FieldsTestCase.test_iso8601_date_field_with_offset ______________
-
-self = <tests.test_fields.FieldsTestCase testMethod=test_iso8601_date_field_with_offset>
-
-    def test_iso8601_date_field_with_offset(self):
-        obj = {"bar": datetime(2011, 8, 22, 20, 58, 45, tzinfo=pytz.timezone('CET'))}
-        field = fields.DateTime(dt_format='iso8601')
->       self.assertEqual("2011-08-22T20:58:45+01:00", field.output("bar", obj))
-E       AssertionError: '2011-08-22T20:58:45+01:00' != '2011-08-22T20:58:45+00:18'
-E       - 2011-08-22T20:58:45+01:00
-E       ?                       ^^^
-E       + 2011-08-22T20:58:45+00:18
-E       ?                      ++ ^
-
-tests/test_fields.py:378: AssertionError
-______________ FieldsTestCase.test_rfc822_date_field_with_offset _______________
-
-self = <tests.test_fields.FieldsTestCase testMethod=test_rfc822_date_field_with_offset>
-
-    def test_rfc822_date_field_with_offset(self):
-        obj = {"bar": datetime(2011, 8, 22, 20, 58, 45, tzinfo=pytz.timezone('CET'))}
-        field = fields.DateTime()
->       self.assertEqual("Mon, 22 Aug 2011 19:58:45 -0000", field.output("bar", obj))
-E       AssertionError: 'Mon, 22 Aug 2011 19:58:45 -0000' != 'Mon, 22 Aug 2011 20:40:45 -0000'
-E       - Mon, 22 Aug 2011 19:58:45 -0000
-E       ?                  ^^ ^^
-E       + Mon, 22 Aug 2011 20:40:45 -0000
-E       ?                  ^^ ^^
-
-tests/test_fields.py:368: AssertionError
-=============================== warnings summary ===============================
-tests/test_api.py:39
-  tests/test_api.py:39: PytestCollectionWarning: yield tests were removed in pytest 4.0 - test_unpack will be ignored
-    def test_unpack():
-
-tests/test_fields.py:28
-  tests/test_fields.py:28: PytestCollectionWarning: yield tests were removed in pytest 4.0 - test_float will be ignored
-    def test_float():
-
-tests/test_fields.py:38
-  tests/test_fields.py:38: PytestCollectionWarning: yield tests were removed in pytest 4.0 - test_boolean will be ignored
-    def test_boolean():
-
-tests/test_fields.py:50
-  tests/test_fields.py:50: PytestCollectionWarning: yield tests were removed in pytest 4.0 - test_rfc822_datetime_formatters will be ignored
-    def test_rfc822_datetime_formatters():
-
-tests/test_fields.py:64
-  tests/test_fields.py:64: PytestCollectionWarning: yield tests were removed in pytest 4.0 - test_iso8601_datetime_formatters will be ignored
-    def test_iso8601_datetime_formatters():
-
-tests/test_inputs.py:68
-  tests/test_inputs.py:68: PytestCollectionWarning: yield tests were removed in pytest 4.0 - test_bad_urls will be ignored
-    def test_bad_urls():
-
-tests/test_inputs.py:90
-  tests/test_inputs.py:90: PytestCollectionWarning: yield tests were removed in pytest 4.0 - test_bad_url_error_message will be ignored
-    def test_bad_url_error_message():
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_fields.py::FieldsTestCase::test_iso8601_date_field_with_offset - AssertionError: '2011-08-22T20:58:45+01:00' != '2011-08-22T20:58:45+00:18'
-FAILED tests/test_fields.py::FieldsTestCase::test_rfc822_date_field_with_offset - AssertionError: 'Mon, 22 Aug 2011 19:58:45 -0000' != 'Mon, 22 Aug 2011 20:4...
-====== 2 failed, 310 passed, 3 deselected, 7 xfailed, 7 warnings in 0.70s ======
-error: builder for '/nix/store/k2d2p1c7dvyasi4mycb7lc6ffzlmb509-python3.12-flask-restful-0.3.10.drv' failed with exit code 1
-error: 1 dependencies of derivation '/nix/store/q69py1dahagqkkz0yawr544znniwp1zf-changedetection-io-0.46.04.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/iqr6mqfmb5z90na3cdxg7c208a7b4kjz-system-path.drv' failed to build
-
-````
-
-### Metadata
-
-- system: `"x86_64-linux"`
- - host os: `Linux 6.6.58, NixOS, 24.11 (Vicuna), 24.11.20241023.2768c7d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - channels(root): `"home-manager, nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/351143
+GitHub: https://github.com/NixOS/nixpkgs/pull/351144
+base-commit: 9801748d78845bda7f7b9d854edccef173a04c35

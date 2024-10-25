@@ -1,51 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff-lsp: ruff is now a python package
-Date: Fri, 25 Oct 2024 20:52:08 +0000
-Message-ID: <350729.c2438784733@nixpkgs.nixlore.dev>
-In-Reply-To: <350729@nixpkgs.nixlore.dev>
-References: <350729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sword: fix crossbuild
+Date: Fri, 25 Oct 2024 21:13:39 +0000
+Message-ID: <350817.rc1817377183@nixpkgs.nixlore.dev>
+In-Reply-To: <350817.rc1814130500@nixpkgs.nixlore.dev>
+References: <350817@nixpkgs.nixlore.dev> <350817.rc1814130500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350729#issuecomment-2438784733
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350817#discussion_r1817377183
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
+> @@ -5,9 +5,16 @@
+> [...]
+> +  bzip2,
+> +  cmake,
+>    curl,
+> +  xz,
+>  }:
+>  
+> +let
+> +  isWindows = stdenv.hostPlatform.isWindows;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 350729`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ruff-lsp
-- ruff-lsp.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ruff-lsp
-- ruff-lsp.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- ruff-lsp
-- ruff-lsp.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- ruff-lsp
-- ruff-lsp.dist
+This was reverted to its long form throughout.

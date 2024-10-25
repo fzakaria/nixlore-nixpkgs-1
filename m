@@ -1,81 +1,45 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cvise: use current llvm-18, not pinned llvm-14
-Date: Fri, 25 Oct 2024 16:37:14 +0000
-Message-ID: <351224.patch.6f424b30831f@nixpkgs.nixlore.dev>
-In-Reply-To: <351224@nixpkgs.nixlore.dev>
-References: <351224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dhcpcd: fix more permissions errors
+Date: Fri, 25 Oct 2024 16:39:54 +0000
+Message-ID: <351225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351224/commits/6f424b30831fb585ecde0003c3a8bb0f90e7acd2
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351225
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pin is outdated. It matched the times when `nixpkgs` used very old
-`llvm` by default. Nowadays it should be fine to use something newer.
----
- pkgs/development/tools/misc/cvise/default.nix | 13 +++++--------
- pkgs/top-level/all-packages.nix               |  5 +----
- 2 files changed, 6 insertions(+), 12 deletions(-)
+Fixes for a couple more issues reported in https://github.com/NixOS/nixpkgs/pull/336988.
 
-diff --git a/pkgs/development/tools/misc/cvise/default.nix b/pkgs/development/tools/misc/cvise/default.nix
-index d74dfaa7e760..889027116c42 100644
---- a/pkgs/development/tools/misc/cvise/default.nix
-+++ b/pkgs/development/tools/misc/cvise/default.nix
-@@ -1,12 +1,10 @@
- { lib
- , buildPythonApplication
- , fetchFromGitHub
--, clang-tools
- , cmake
- , colordiff
- , flex
--, libclang
--, llvm
-+, llvmPackages
- , unifdef
- , chardet
- , pebble
-@@ -45,13 +43,12 @@ buildPythonApplication rec {
-   nativeBuildInputs = [
-     cmake
-     flex
--    llvm.dev
-   ];
- 
-   buildInputs = [
--    libclang
--    llvm
--    llvm.dev
-+    llvmPackages.clang-unwrapped
-+    llvmPackages.libclang
-+    llvmPackages.llvm
-     unifdef
-   ];
- 
-@@ -69,7 +66,7 @@ buildPythonApplication rec {
-   cmakeFlags = [
-     # By default `cvise` looks it up in `llvm` bin directory. But
-     # `nixpkgs` moves it into a separate derivation.
--    "-DCLANG_FORMAT_PATH=${clang-tools}/bin/clang-format"
-+    "-DCLANG_FORMAT_PATH=${llvmPackages.clang-tools}/bin/clang-format"
-   ];
- 
-   disabledTests = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 38019396a035..62527848f91f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8303,10 +8303,7 @@ with pkgs;
- 
-   css-html-js-minify = with python3Packages; toPythonApplication css-html-js-minify;
- 
--  cvise = python3Packages.callPackage ../development/tools/misc/cvise {
--    # cvise keeps up with fresh llvm releases and supports wide version range
--    inherit (llvmPackages_14) llvm libclang;
--  };
-+  cvise = python3Packages.callPackage ../development/tools/misc/cvise { };
- 
-   dbt = with python3Packages; toPythonApplication dbt-core;
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- Tested via
+  - [x] `dhcpcd.tests`
+  - [x] `nixosTests.simple`
+  - [ ] `nixosTests.networking.scripted`
+  - [ ] `nixosTests.networking.networkd`
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351225
+base-commit: f2a2246d50927a2196ca41192a9e872bced935f9

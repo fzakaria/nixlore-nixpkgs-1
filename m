@@ -1,27 +1,15 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3: proper syntax for Windows patches
-Date: Fri, 25 Oct 2024 14:47:24 +0000
-Message-ID: <351010.rc1816824455@nixpkgs.nixlore.dev>
-In-Reply-To: <351010.rc1815731289@nixpkgs.nixlore.dev>
-References: <351010@nixpkgs.nixlore.dev> <351010.rc1815731289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.codecov: drop
+Date: Fri, 25 Oct 2024 14:49:26 +0000
+Message-ID: <350862.c2438025725@nixpkgs.nixlore.dev>
+In-Reply-To: <350862@nixpkgs.nixlore.dev>
+References: <350862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351010#discussion_r1816824455
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350862#issuecomment-2438025725
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-> @@ -310,12 +310,25 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  in (
-> +    lib.filter
-> +      (
-> +        f:
-> +          (lib.hasSuffix ".patch" f) &&
-> +          (!(lib.any (s: lib.hasSuffix s f) skipped-patches))
-> +      )
-> +      (lib.filesystem.listFilesRecursive mingw-patch)
-
-OK, I've made it a whitelist of the patches rather than trying to read from the patch set. Hopefully this works better?
+(Apparently we’re going with anywhere‐on‐Earth rather than UTC so this was totally fine!)

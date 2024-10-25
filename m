@@ -1,49 +1,89 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "azahi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opengothic: init at 0.80-unstable-09-10-2024
-Date: Fri, 25 Oct 2024 13:58:42 +0000
-Message-ID: <351178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opengothic: init at 0.80-unstable-09-10-2024
+Date: Fri, 25 Oct 2024 13:58:43 +0000
+Message-ID: <351178.patch.6ab0d053bf20@nixpkgs.nixlore.dev>
+In-Reply-To: <351178@nixpkgs.nixlore.dev>
+References: <351178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351178/commits/6ab0d053bf201e338af4698030e6164a28d09424
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Open source re-implementation of Gothic 2: Night of the Raven.
-
-https://github.com/Try/OpenGothic
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/opengothic/package.nix | 64 ++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/op/opengothic/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351178
-base-commit: 09aa28c2b5512ccb72a86fc73b7058780b7c60d6
+diff --git a/pkgs/by-name/op/opengothic/package.nix b/pkgs/by-name/op/opengothic/package.nix
+new file mode 100644
+index 000000000000..3c61f32a9526
+--- /dev/null
++++ b/pkgs/by-name/op/opengothic/package.nix
+@@ -0,0 +1,64 @@
++{
++  alsa-lib,
++  cmake,
++  fetchFromGitHub,
++  glslang,
++  lib,
++  libX11,
++  libXcursor,
++  libglvnd,
++  makeWrapper,
++  ninja,
++  stdenv,
++  vulkan-headers,
++  vulkan-loader,
++  vulkan-validation-layers,
++}:
++stdenv.mkDerivation {
++  pname = "opengothic";
++  version = "0.80-unstable-09-10-2024";
++
++  src = fetchFromGitHub {
++    owner = "Try";
++    repo = "OpenGothic";
++    rev = "0db60b0a956e2a2f365aa3a8bdbe366be198e641";
++    fetchSubmodules = true;
++    hash = "sha256-Hf3B7B4CaW/GsTcYs0PChpPfA9aK41pPJkImtUDgoKc=";
++  };
++
++  outputs = [
++    "dev"
++    "out"
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    glslang
++    makeWrapper
++    ninja
++  ];
++
++  buildInputs = [
++    alsa-lib
++    libX11
++    libXcursor
++    libglvnd
++    vulkan-headers
++    vulkan-loader
++    vulkan-validation-layers
++  ];
++
++  postFixup = ''
++    wrapProgram $out/bin/Gothic2Notr \
++      --set LD_PRELOAD "${lib.getLib alsa-lib}/lib/libasound.so.2"
++  '';
++
++  meta = {
++    description = "Open source re-implementation of Gothic 2: Night of the Raven";
++    homepage = "https://github.com/Try/OpenGothic";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ azahi ];
++    platforms = lib.platforms.linux;
++    mainProgram = "Gothic2Notr";
++  };
++}

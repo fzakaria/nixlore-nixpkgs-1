@@ -1,112 +1,60 @@
-From: "William Vandervalk" <git@williamvandervalk.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] backrest: 1.5.0 -> 1.7.1
-Date: Fri, 25 Oct 2024 19:50:04 +0000
-Message-ID: <351262.patch.6f8e938bc95b@nixpkgs.nixlore.dev>
-In-Reply-To: <351262@nixpkgs.nixlore.dev>
-References: <351262@nixpkgs.nixlore.dev>
+Subject: Chafa: missing librsvg/librsvg2 - missing SVG support
+Date: Fri, 25 Oct 2024 19:50:47 +0000
+Message-ID: <351263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351262/commits/6f8e938bc95b2bc840feed4b2916420280d88cb0
-X-GitHub-Login: interdependence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351263
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/backrest/package.nix | 42 ++++++++++++++++++++--------
- 1 file changed, 31 insertions(+), 11 deletions(-)
+### Describe the bug
+Chafa is not built with SVG support.
 
-diff --git a/pkgs/by-name/ba/backrest/package.nix b/pkgs/by-name/ba/backrest/package.nix
-index 80689fb85e83..393ff7e1c25f 100644
---- a/pkgs/by-name/ba/backrest/package.nix
-+++ b/pkgs/by-name/ba/backrest/package.nix
-@@ -1,29 +1,46 @@
- {
-   buildGoModule,
--  buildNpmPackage,
-   fetchFromGitHub,
-+  gzip,
-   lib,
-+  nodejs,
-+  pnpm_9,
-   restic,
--  util-linux,
-   stdenv,
-+  util-linux,
- }:
- let
-   pname = "backrest";
--  version = "1.5.0";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "garethgeorge";
-     repo = "backrest";
-     tag = "v${version}";
--    hash = "sha256-qxEZkRKkwKZ+EZ3y3aGcX2ioKOz19SRdi3+9mjF1LpE=";
-+    hash = "sha256-I6UGxqZRtCai86Yq5VIg1ROYSQx4voQccPGRf7XdxYo=";
-   };
- 
--  frontend = buildNpmPackage {
-+  frontend = stdenv.mkDerivation (finalAttrs: {
-     inherit version;
-     pname = "${pname}-webui";
-     src = "${src}/webui";
- 
--    npmDepsHash = "sha256-mS8G3+JuASaOkAYi+vgWztrSIIu7vfaasu+YeRJjWZw=";
-+    nativeBuildInputs = [
-+      nodejs
-+      pnpm_9.configHook
-+    ];
-+
-+    pnpmDeps = pnpm_9.fetchDeps {
-+      inherit (finalAttrs) pname version src;
-+      hash = "sha256-rBu+6QwTmQsjHh0yd8QjdHPc3VOmadJQ+NK9X6qbSx8=";
-+    };
-+
-+    buildPhase = ''
-+      runHook preBuild
-+      export BACKREST_BUILD_VERSION=${version}
-+      pnpm build
-+      runHook postBuild
-+    '';
- 
-     installPhase = ''
-       runHook preInstall
-@@ -31,16 +48,20 @@ let
-       cp -r dist/* $out
-       runHook postInstall
-     '';
--  };
-+  });
- in
- buildGoModule {
-   inherit pname src version;
- 
--  vendorHash = "sha256-YukcHnXa/QimfX3nDtQI6yfPkEK9j5SPXOPIT++eWsU=";
-+  vendorHash = "sha256-OVJnJ5fdpa1vpYTCxtvRGbnICbfwZeYiCwAS8c4Tg2Y=";
-+
-+  nativeBuildInputs = [ gzip ];
- 
-   preBuild = ''
-     mkdir -p ./webui/dist
-     cp -r ${frontend}/* ./webui/dist
-+
-+    go generate -skip="npm" ./...
-   '';
- 
-   nativeCheckInputs = [ util-linux ];
-@@ -48,11 +69,10 @@ buildGoModule {
-   checkFlags =
-     let
-       skippedTests =
--        [
--          "TestServeIndex" # Fails with handler returned wrong content encoding
--        ]
-+        [ "TestRunCommand" ]
-         ++ lib.optionals stdenv.hostPlatform.isDarwin [
-           "TestBackup" # relies on ionice
-+          "TestCancelBackup"
-         ];
-     in
-     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run `chafa ./something.svg`
+2. Get error ("Unknown file format")
+
+### Expected behavior
+SVG is drawn in the terminal
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@r-ryantm (last commit)
+@mogorman (maintainer as per meta.maintainers)
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.2, NixOS, 24.11 (Vicuna), 24.11.20241009.5633bcf`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.0
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/Rory/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/Rory/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/Rory/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/Rory/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/cfl6rqw64ndbh2m0qapg410jf4xmycia-lix-2.91.0/share`
+ - nixpkgs: `/nix/store/60sn02zhawl3kwn0r515zff3h6hg6ydz-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/351263

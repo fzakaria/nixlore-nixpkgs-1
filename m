@@ -1,15 +1,15 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vencord: 1.10.4 -> 1.10.5
-Date: Fri, 25 Oct 2024 05:49:53 +0000
-Message-ID: <350964.merged.1729835393@nixpkgs.nixlore.dev>
-In-Reply-To: <350964@nixpkgs.nixlore.dev>
-References: <350964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qtstyleplugin-kvantum: 1.1.2 -> 1.1.3
+Date: Fri, 25 Oct 2024 05:56:53 +0000
+Message-ID: <351044.c2436905662@nixpkgs.nixlore.dev>
+In-Reply-To: <351044@nixpkgs.nixlore.dev>
+References: <351044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351044#issuecomment-2436905662
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab900f2dbd305e5457f73081e65b99d2adf42c04.
+Upstream got rid of KF5. This derivation should probably be updated

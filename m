@@ -1,46 +1,72 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "tko" <tko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] brave: 1.70.123 -> 1.71.118
-Date: Fri, 25 Oct 2024 17:40:44 +0000
-Message-ID: <351238.patch.37aa9c6a884e@nixpkgs.nixlore.dev>
-In-Reply-To: <351238@nixpkgs.nixlore.dev>
-References: <351238@nixpkgs.nixlore.dev>
+Subject: Build failure: scummvm
+Date: Fri, 25 Oct 2024 17:40:57 +0000
+Message-ID: <351239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351238/commits/37aa9c6a884e374486013464c1e16d5e62c52c28
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351239
+X-GitHub-Login: tko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-71-118/576979
-(cherry picked from commit 9922167c894149b4d5d4cc01c9468d3ccf121388)
----
- pkgs/by-name/br/brave/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/br/brave/package.nix b/pkgs/by-name/br/brave/package.nix
-index 51e85e0047a9..045195959a58 100644
---- a/pkgs/by-name/br/brave/package.nix
-+++ b/pkgs/by-name/br/brave/package.nix
-@@ -6,17 +6,17 @@ callPackage ./make-brave.nix (removeAttrs args [ "callPackage" ])
-     if stdenv.isAarch64 then
-       rec {
-         pname = "brave";
--        version = "1.70.123";
-+        version = "1.71.118";
-         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--        hash = "sha256-YqSZYQinNyQQQds5ACyDCeZA+D4sBxyMvMiOvD6CVeU=";
-+        hash = "sha256-6ERUWUb4GL+kuI0j8VI3vERR3HFfb1gYL4d+hBTcw5w=";
-         platform = "aarch64-linux";
-       }
-     else if stdenv.isx86_64 then
-       rec {
-         pname = "brave";
--        version = "1.70.123";
-+        version = "1.71.118";
-         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--        hash = "sha256-Hr7/Yry7fhSDe1gzpZqtjuIDrbB6HuC1PSeBQ3HlAdE=";
-+        hash = "sha256-SnpYAJmqBRfECQrlOvgxwQI1k7j0tfctJG7Tt93afe8=";
-         platform = "x86_64-linux";
-       }
-     else
+Steps to reproduce the behavior:
+1. build `scummvm`
+
+### Build log
+```
+error: builder for '/nix/store/gqvhfmy7d1rvh4ypzshh70i8h6q2qkk5-scummvm-2.8.1.drv' failed with exit code 2;
+       last 25 log lines:
+       >     C++      engines/ags/plugins/ags_wadjet_util/ags_wadjet_util.o
+       >     C++      engines/ags/plugins/ags_waves/ags_waves.o
+       >     C++      engines/ags/plugins/ags_waves/data.o
+       >     C++      engines/ags/plugins/ags_waves/draw.o
+       >     C++      engines/ags/plugins/ags_waves/sound.o
+       >     C++      engines/ags/plugins/ags_waves/warper.o
+       >     C++      engines/ags/plugins/ags_waves/weather.o
+       >     C++      engines/ags/lib/freetype-2.1.3/autohint/ahangles.o
+       >     C++      engines/ags/lib/freetype-2.1.3/autohint/ahglobal.o
+       >     C++      engines/ags/lib/freetype-2.1.3/autohint/ahglyph.o
+       >     C++      engines/ags/lib/freetype-2.1.3/autohint/ahhint.o
+       >     C++      engines/ags/lib/freetype-2.1.3/ftgloadr.o
+       >     C++      engines/ags/lib/freetype-2.1.3/ftutil.o
+       > engines/ags/lib/freetype-2.1.3/autohint/ahglyph.cpp:299:8: error: cannot initialize a variable of type 'char *' with an lvalue of type 'unsigned char *'
+       >         char *tag = gloader->current.outline.tags;
+       >               ^     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       > engines/ags/lib/freetype-2.1.3/autohint/ahglyph.cpp:411:10: error: cannot initialize a variable of type 'char *' with an lvalue of type 'unsigned char *'
+       >                         char *tag = source->tags;
+       >                               ^     ~~~~~~~~~~~~
+       > engines/ags/lib/freetype-2.1.3/autohint/ahglyph.cpp:460:11: error: cannot initialize a variable of type 'short *' with an lvalue of type 'unsigned short *'
+       >                         short *end = source->contours;
+       >                                ^     ~~~~~~~~~~~~~~~~
+       > 3 errors generated.
+```
+### Additional context
+
+N/A
+
+### Notify maintainers
+
+@peterhoeg
+
+### Metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.6.0, macOS 13.6.9`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.21.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/351239

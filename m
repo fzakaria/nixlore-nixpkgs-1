@@ -1,12 +1,12 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] postgresqlPackages.pg_ivm: 1.8 -> 1.9
-Date: Fri, 25 Oct 2024 19:11:26 +0000
-Message-ID: <351253.patch.f36c4e6bbff8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] postgresqlPackages.pg_cron: 1.6.2 -> 1.6.4
+Date: Fri, 25 Oct 2024 19:11:27 +0000
+Message-ID: <351253.patch.9fc6c9536f2e@nixpkgs.nixlore.dev>
 In-Reply-To: <351253@nixpkgs.nixlore.dev>
 References: <351253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351253/commits/f36c4e6bbff8c490bcc9db247e1d1ca4f33df6da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351253/commits/9fc6c9536f2eee558acbd6d1055f3e6b2e6b69fe
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,28 +15,40 @@ Content-Transfer-Encoding: 8bit
 Makes building with PostgreSQL 17 succeed.
 
 Changelog:
-https://github.com/sraoss/pg_ivm/releases/tag/v1.9
+https://github.com/citusdata/pg_cron/releases/tag/v1.6.3
+https://github.com/citusdata/pg_cron/releases/tag/v1.6.4
 ---
- pkgs/servers/sql/postgresql/ext/pg_ivm.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/postgresql/ext/pg_cron.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_ivm.nix b/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-index 46c01251d503..fcae540d1356 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_cron.nix b/pkgs/servers/sql/postgresql/ext/pg_cron.nix
+index 02c6e6435ae7..3dea36f7e740 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_cron.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_cron.nix
+@@ -2,7 +2,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "pg_ivm";
--  version = "1.8";
-+  version = "1.9";
- 
-   src = fetchFromGitHub {
-     owner = "sraoss";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-HncWX3jx9sEvxGGMMZ9QT4tDQ4JYbkNrFw2aZHgCVE8=";
-+    hash = "sha256-Qcie7sbXcMbQkMoFIYBfttmvlYooESdSk2DyebHKPlk=";
-   };
+   pname = "pg_cron";
+-  version = "1.6.2";
++  version = "1.6.4";
  
    buildInputs = [ postgresql ];
+ 
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     owner  = "citusdata";
+     repo   = pname;
+     rev    = "v${version}";
+-    hash   = "sha256-/dD1gX0+RRsBFIjSV9TVk+ppPw0Jrzssl+rRZ2qAp4w=";
++    hash   = "sha256-t1DpFkPiSfdoGG2NgNT7g1lkvSooZoRoUrix6cBID40=";
+   };
+ 
+   installPhase = ''
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Run Cron jobs through PostgreSQL";
+     homepage    = "https://github.com/citusdata/pg_cron";
+-    changelog   = "https://github.com/citusdata/pg_cron/raw/v${version}/CHANGELOG.md";
++    changelog   = "https://github.com/citusdata/pg_cron/releases/tag/v${version}";
+     maintainers = with maintainers; [ thoughtpolice ];
+     platforms   = postgresql.meta.platforms;
+     license     = licenses.postgresql;

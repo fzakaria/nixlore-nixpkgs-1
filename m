@@ -1,17 +1,15 @@
-From: "philipmw" <philipmw@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustic: 0.9.3 -> 0.9.4
-Date: Fri, 25 Oct 2024 03:53:06 +0000
-Message-ID: <351049.r2394108993@nixpkgs.nixlore.dev>
-In-Reply-To: <351049@nixpkgs.nixlore.dev>
-References: <351049@nixpkgs.nixlore.dev>
+Subject: Re: [enhancement] Cleanup Darwin-related stuff from Emacs derivation
+Date: Fri, 25 Oct 2024 04:11:44 +0000
+Message-ID: <351042.c2436785606@nixpkgs.nixlore.dev>
+In-Reply-To: <351042@nixpkgs.nixlore.dev>
+References: <351042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351049#pullrequestreview-2394108993
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351042#issuecomment-2436785606
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philipmw <philipmw@users.noreply.github.com>
+As mentioned before, I don't have access to a mac currently. Please don't ping me about it. Thanks

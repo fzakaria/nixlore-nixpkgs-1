@@ -1,45 +1,105 @@
-From: "rubenhoenle" <rubenhoenle@users.noreply.github.com>
+From: "Ruben Hoenle" <git@hoenle.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] container-structure-test: 1.19.1 -> 1.19.3 and build from source
-Date: Fri, 25 Oct 2024 19:55:59 +0000
-Message-ID: <351265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] container-structure-test: 1.19.1 -> 1.19.3 and build from source
+Date: Fri, 25 Oct 2024 19:56:00 +0000
+Message-ID: <351265.patch.3d9abebfc765@nixpkgs.nixlore.dev>
+In-Reply-To: <351265@nixpkgs.nixlore.dev>
+References: <351265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351265/commits/3d9abebfc765e3c9488705fda90142e42088c66f
 X-GitHub-Login: rubenhoenle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../co/container-structure-test/package.nix   | 66 +++++++++----------
+ 1 file changed, 33 insertions(+), 33 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351265
-base-commit: b29f7ed6cb490eba87a98a5a5a0134500e932c44
+diff --git a/pkgs/by-name/co/container-structure-test/package.nix b/pkgs/by-name/co/container-structure-test/package.nix
+index ad6b2a847890..c640369c381d 100644
+--- a/pkgs/by-name/co/container-structure-test/package.nix
++++ b/pkgs/by-name/co/container-structure-test/package.nix
+@@ -1,49 +1,49 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  testers,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  container-structure-test,
+ }:
+-let
+-  version = "v1.19.1";
+-
+-  sources = {
+-    x86_64-linux = {
+-      url = "https://github.com/GoogleContainerTools/container-structure-test/releases/download/${version}/container-structure-test-linux-amd64";
+-      hash = "sha256-7KScpej6Km4fuv6XJez4frLwXUm91lII2RLLT71YRrs=";
+-    };
+-    aarch64-linux = {
+-      url = "https://github.com/GoogleContainerTools/container-structure-test/releases/download/${version}/container-structure-test-linux-arm64";
+-      hash = "sha256-5MyjOzbDPrV5R3ldJCINipJPOILCzx8+xBVO4bxq9ic=";
+-    };
+-    x86_64-darwin = {
+-      url = "https://github.com/GoogleContainerTools/container-structure-test/releases/download/${version}/container-structure-test-darwin-amd64";
+-      hash = "sha256-2QwyKvgzOdGOEuZVwntCpBGBk0JnOLpYOoEYp48qB/I=";
+-    };
+-    aarch64-darwin = {
+-      url = "https://github.com/GoogleContainerTools/container-structure-test/releases/download/${version}/container-structure-test-darwin-arm64";
+-      hash = "sha256-x3RmVdDFmHoGOqX49OWeAab/6m1U0jq/g/30rNjj5aI=";
+-    };
+-  };
+-in
+-stdenv.mkDerivation {
+-  inherit version;
++buildGoModule rec {
++  version = "1.19.3";
+   pname = "container-structure-test";
+-  src = fetchurl { inherit (sources.${stdenv.system}) url hash; };
++  src = fetchFromGitHub {
++    owner = "GoogleContainerTools";
++    repo = "container-structure-test";
++    rev = "v${version}";
++    sha256 = "sha256-KLLACXUn6dtVCI+gCMHU9hoAJBOAVyhfwxtzsopWS4U=";
++  };
++  vendorHash = "sha256-pBq76HJ+nluOMOs9nqBKp1mr1LuX2NERXo48g8ezE9k=";
+ 
+-  dontUnpack = true;
++  subPackages = [ "cmd/container-structure-test" ];
++  ldflags = [
++    "-X github.com/${src.owner}/${src.repo}/pkg/version.version=${version}"
++    "-X github.com/${src.owner}/${src.repo}/pkg/version.buildDate=1970-01-01T00:00:00Z"
++  ];
+ 
+-  installPhase = ''
+-    runHook preInstall
+-    install -Dm755 $src $out/bin/container-structure-test
+-    runHook postInstall
++  nativeBuildInputs = [ installShellFiles ];
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    for shell in bash fish zsh; do
++      $out/bin/container-structure-test completion $shell > executor.$shell
++      installShellCompletion executor.$shell
++    done
+   '';
+ 
++  passthru.tests.version = testers.testVersion {
++    package = container-structure-test;
++    version = version;
++    command = "${lib.getExe container-structure-test} version";
++  };
++
+   meta = {
+     homepage = "https://github.com/GoogleContainerTools/container-structure-test";
+-    description = "The Container Structure Tests provide a powerful framework to validate the structure of a container image.";
++    description = "Framework to validate the structure of a container image";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ rubenhoenle ];
+-    platforms = builtins.attrNames sources;
++    platforms = lib.platforms.darwin ++ lib.platforms.linux;
+     mainProgram = "container-structure-test";
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };

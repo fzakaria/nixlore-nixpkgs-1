@@ -1,80 +1,43 @@
-From: "wxt" <3264117476@qq.com>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] valent: nixfmt
+Subject: [PATCH 1/2] flyctl: 0.3.15 -> 0.3.29
 Date: Fri, 25 Oct 2024 01:15:04 +0000
-Message-ID: <351059.patch.47292b9fb001@nixpkgs.nixlore.dev>
-In-Reply-To: <351059@nixpkgs.nixlore.dev>
-References: <351059@nixpkgs.nixlore.dev>
+Message-ID: <351060.patch.ce97ee47e9b2@nixpkgs.nixlore.dev>
+In-Reply-To: <351060@nixpkgs.nixlore.dev>
+References: <351060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351059/commits/47292b9fb001a92a6200622a74cb6328e771f0b0
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351060/commits/ce97ee47e9b209fda554e999b4a2b4c5db8d550e
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/superfly/flyctl/compare/v0.3.15...v0.3.29
 ---
- pkgs/by-name/va/valent/package.nix | 47 +++++++++++++++++-------------
- 1 file changed, 26 insertions(+), 21 deletions(-)
+ pkgs/development/web/flyctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/va/valent/package.nix b/pkgs/by-name/va/valent/package.nix
-index a566cff08bdd..c5f097f1dca8 100644
---- a/pkgs/by-name/va/valent/package.nix
-+++ b/pkgs/by-name/va/valent/package.nix
-@@ -1,23 +1,24 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, desktop-file-utils
--, meson
--, ninja
--, pkg-config
--, wrapGAppsHook4
--, evolution-data-server-gtk4
--, glib
--, glib-networking
--, gnutls
--, gst_all_1
--, json-glib
--, libadwaita
--, libpeas2
--, libportal-gtk4
--, pipewire
--, pulseaudio
--, sqlite
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  desktop-file-utils,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  wrapGAppsHook4,
-+  evolution-data-server-gtk4,
-+  glib,
-+  glib-networking,
-+  gnutls,
-+  gst_all_1,
-+  json-glib,
-+  libadwaita,
-+  libpeas2,
-+  libportal-gtk4,
-+  pipewire,
-+  pulseaudio,
-+  sqlite,
- }:
+diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+index 8faa35852e34..312230df0f20 100644
+--- a/pkgs/development/web/flyctl/default.nix
++++ b/pkgs/development/web/flyctl/default.nix
+@@ -2,16 +2,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -84,7 +85,11 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://valent.andyholmes.ca";
-     changelog = "https://github.com/andyholmes/valent/blob/${finalAttrs.src.rev}/CHANGELOG.md";
--    license = with lib.licenses; [ gpl3Plus cc0 cc-by-sa-30 ];
-+    license = with lib.licenses; [
-+      gpl3Plus
-+      cc0
-+      cc-by-sa-30
-+    ];
-     maintainers = with lib.maintainers; [ aleksana ];
-     platforms = lib.platforms.linux;
+ buildGoModule rec {
+   pname = "flyctl";
+-  version = "0.3.15";
++  version = "0.3.29";
+ 
+   src = fetchFromGitHub {
+     owner = "superfly";
+     repo = "flyctl";
+     rev = "v${version}";
+-    hash = "sha256-RM9R3o1NJYrw21SYx5whdR9kbopdOXUj3Uw5dVmo6Kk=";
++    hash = "sha256-gaDmgMJ87d8SosmXuO2arLS7w+3NBS8teKhdIRIXRnM=";
    };
+ 
+-  vendorHash = "sha256-0KVjg4gt0WOJgVaeugSGzJJE/MvKSPZP6MXCYIw0cxQ=";
++  vendorHash = "sha256-0GfbHCKzBE8dlf2ZtUZN5L6ZJK2/Jhd9HNnkCNTAgtk=";
+ 
+   subPackages = [ "." ];
+ 

@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libdigidoc: 3.17.1 -> 4.0.0, qdigidoc: 4.5.1 -> 4.6.0
-Date: Fri, 25 Oct 2024 22:27:12 +0000
-Message-ID: <350685.merged.1729895232@nixpkgs.nixlore.dev>
-In-Reply-To: <350685@nixpkgs.nixlore.dev>
-References: <350685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc98.ghc-lib{,-parser}: 9.8.2.20240223 -> 9.8.3.20241022
+Date: Fri, 25 Oct 2024 23:13:14 +0000
+Message-ID: <350904.c2439028953@nixpkgs.nixlore.dev>
+In-Reply-To: <350904@nixpkgs.nixlore.dev>
+References: <350904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350685
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350904#issuecomment-2439028953
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fe2b3d3bda2629c99de49bdbf4adf257dea424f.
+Now that I've done the proper bump independently, I've also discovered that this change wouldn't even be enough to successfully compile HLS with GHC 9.8.3.

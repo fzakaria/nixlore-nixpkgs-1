@@ -1,15 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-msrv: 0.15.1 -> 0.16.2
-Date: Fri, 25 Oct 2024 14:11:13 +0000
-Message-ID: <350873.merged.1729865473@nixpkgs.nixlore.dev>
-In-Reply-To: <350873@nixpkgs.nixlore.dev>
-References: <350873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3: proper syntax for Windows patches
+Date: Fri, 25 Oct 2024 14:11:54 +0000
+Message-ID: <351010.rc1816764093@nixpkgs.nixlore.dev>
+In-Reply-To: <351010.rc1815731289@nixpkgs.nixlore.dev>
+References: <351010@nixpkgs.nixlore.dev> <351010.rc1815731289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350873
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351010#discussion_r1816764093
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4f7a135a327ad6084a54d0740877f9dfd17e58c.
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -310,12 +310,25 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  in (
+> +    lib.filter
+> +      (
+> +        f:
+> +          (lib.hasSuffix ".patch" f) &&
+> +          (!(lib.any (s: lib.hasSuffix s f) skipped-patches))
+> +      )
+> +      (lib.filesystem.listFilesRecursive mingw-patch)
+
+I'm, so how do I do that? I've only ever applied patches through the patch argument to the derivation. I haven't seen any discussion of filtering them thusly. Do I need to just reference each file with a separate fetchpatch in the list? Or is there a way to do the dynamic filtering at build time?

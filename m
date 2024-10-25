@@ -1,37 +1,39 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/40] haskellPackages.vivid: drop obsolete overrides
-Date: Fri, 25 Oct 2024 12:12:32 +0000
-Message-ID: <351154.patch.001ff8665b8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/40] haskellPackages.Cabal_*: use process 1.6.25.0 for GHC < 9.2.5
+Date: Fri, 25 Oct 2024 12:12:33 +0000
+Message-ID: <351154.patch.ef3f24874084@nixpkgs.nixlore.dev>
 In-Reply-To: <351154@nixpkgs.nixlore.dev>
 References: <351154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351154/commits/001ff8665b8b08dd8e3a681c624fd8495e8b6a4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351154/commits/ef3f248740845fb118392d36a92326aa34653db7
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ab4df1defe7a..5a79e45bbf42 100644
+index 5a79e45bbf42..e4e1c2cb0e67 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2002,14 +2002,6 @@ self: super: {
-   # Test suite fails, upstream not reachable for simple fix (not responsive on github)
-   vivid-osc = dontCheck super.vivid-osc;
-   vivid-supercollider = dontCheck super.vivid-supercollider;
--  vivid = overrideCabal (drv: assert drv.version == "0.5.2.0"; {
--    # 2024-10-18: Some library dependency must have stopped
--    # re-exporting 'void', so now it needs an extra import line.
--    # Fixed in 0.5.2.1.
--    postPatch = ''
--      sed -i '/) where/a import Control.Monad (void)' Vivid/GlobalState.hs
--    '';
--  }) super.vivid;
+@@ -27,14 +27,14 @@ self: super: {
+     Cabal-syntax = self.Cabal-syntax_3_10_3_0;
+   } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.2.5") {
+     # Use process core package when possible
+-    process = self.process_1_6_24_0;
++    process = self.process_1_6_25_0;
+   }));
  
-   # Test suite does not compile.
-   feed = dontCheck super.feed;
+   Cabal_3_12_1_0 = doDistribute (super.Cabal_3_12_1_0.override ({
+     Cabal-syntax = self.Cabal-syntax_3_12_1_0;
+   } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.2.5") {
+     # Use process core package when possible
+-    process = self.process_1_6_24_0;
++    process = self.process_1_6_25_0;
+   }));
+ 
+   # hackage-security == 0.6.2.6 has a wider support range in theory, but it only

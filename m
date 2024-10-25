@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MatthieuBarthel" <MatthieuBarthel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-bridge-gui: patch source to support Qt 6.8
-Date: Fri, 25 Oct 2024 22:34:26 +0000
-Message-ID: <350283.rc1817425497@nixpkgs.nixlore.dev>
-In-Reply-To: <350283.patch.f78bd97f4c57@nixpkgs.nixlore.dev>
-References: <350283@nixpkgs.nixlore.dev> <350283.patch.f78bd97f4c57@nixpkgs.nixlore.dev>
+Subject: Re: Gitab registry: always using port 5000, ignoring the service config port
+Date: Fri, 25 Oct 2024 22:39:35 +0000
+Message-ID: <350428.c2438974595@nixpkgs.nixlore.dev>
+In-Reply-To: <350428@nixpkgs.nixlore.dev>
+References: <350428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350283#discussion_r1817425497
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350428#issuecomment-2438974595
+X-GitHub-Login: MatthieuBarthel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protonmail-bridge-gui/package.nix b/pkgs/by-name/pr/protonmail-bridge-gui/package.nix
-> @@ -60,6 +60,18 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    /import QtQuick.Controls/ {
-> +      n
-> +      /import QtQuick.Controls.impl/! {
-> +        i import QtQuick.Controls.impl
-> +      }
-> +    }' {} +
-> +    # fix "Cannot override FINAL property"
-> +    find . -name '*.qml' -type f -exec sed -i 's/\bpopupType\b/protonPopupType/g' {} +
+No because I use nginx as a proxy, but in the "steps to reproduce" I run the queries directly from the host:
 
-Wouldn't it be easier to maintain a patch?
+```sh
+$ curl -I http://localhost:4567
+curl: (7) Failed to connect to localhost port 4567 after 0 ms: Couldn't connect to server
+
+$ curl -I http://localhost:5000
+HTTP/1.1 200 OK
+```

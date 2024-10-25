@@ -1,59 +1,47 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: retroarchFull because of libretro citra core
-Date: Fri, 25 Oct 2024 12:42:50 +0000
-Message-ID: <351162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlive: remove use of `builtins.groupBy`
+Date: Fri, 25 Oct 2024 12:54:50 +0000
+Message-ID: <351163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351162
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351163
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+nixpkgs technically supports nix 2.3, but the `groupBy` builtin was only introduced in nix 2.5. This should ensure backwards compatibility
 
-Steps to reproduce the behavior:
-1. build *retroarchFull*
+## Things done
 
-### Build log
-```
-error: builder for '/nix/store/5656wcj8bwi6ziyjjrc94bj3c07x53vp-libretro-citra-unstable-2024-01-24.drv' failed with exit code 2;
-       last 10 log lines:
-       > ./src/common/assert.h:33:15: note: in definition of macro 'ASSERT'
-       >    33 |         if (!(_a_)) {                                                                              \
-       >       |               ^~~
-       > src/audio_core/hle/ffmpeg_decoder.cpp:215:56: error: 'struct AVFrame' has no member named 'channels'
-       >   215 |                 response.num_channels = decoded_frame->channels;
-       >       |                                                        ^~~~~~~~
-       > src/audio_core/hle/ffmpeg_decoder.cpp:222:75: error: 'struct AVFrame' has no member named 'channels'
-       >   222 |                     for (std::size_t channel(0); channel < decoded_frame->channels; channel++) {
-       >       |                                                                           ^~~~~~~~
-       > make: *** [Makefile:417: src/audio_core/hle/ffmpeg_decoder.o] Error 1
-```
-### Additional context
-
-When adding retroarchFull to your system packages it will fail to build because of the citra core.
-It seems like the citra core is incompatible with the latest ffmpeg module.
-
-### Notify maintainers
-
-@aanderse
-@edwtjo
-@thiagokokada
-@matthewbauer
-@kolbycrouch
-
-### Workaround
-Use ffmpeg_6 as build input: https://github.com/NixOS/nixpkgs/blob/9801748d78845bda7f7b9d854edccef173a04c35/pkgs/applications/emulators/retroarch/cores.nix#L321
-
-### Metadata
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/351162
+GitHub: https://github.com/NixOS/nixpkgs/pull/351163
+base-commit: 92dd419120d5f24a72d5214188fa897851fa44cb

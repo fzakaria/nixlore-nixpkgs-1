@@ -1,15 +1,15 @@
-From: "impl" <impl@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p4{,d,v}: upgrade, use GitHub as a mirror
-Date: Fri, 25 Oct 2024 21:25:50 +0000
-Message-ID: <350557.closed.1729891550@nixpkgs.nixlore.dev>
-In-Reply-To: <350557@nixpkgs.nixlore.dev>
-References: <350557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bfs: 4.0.2 -> 4.0.3
+Date: Fri, 25 Oct 2024 22:37:15 +0000
+Message-ID: <350615.c2438972894@nixpkgs.nixlore.dev>
+In-Reply-To: <350615@nixpkgs.nixlore.dev>
+References: <350615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350557
-X-GitHub-Login: impl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350615#issuecomment-2438972894
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+done in #351072

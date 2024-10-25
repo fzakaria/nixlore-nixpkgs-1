@@ -1,34 +1,25 @@
-From: "tko" <tko@users.noreply.github.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scummvm: fix building with Freetype 2.13.3
-Date: Fri, 25 Oct 2024 18:16:15 +0000
-Message-ID: <351240.c2438532516@nixpkgs.nixlore.dev>
-In-Reply-To: <351240@nixpkgs.nixlore.dev>
-References: <351240@nixpkgs.nixlore.dev>
+Date: Fri, 25 Oct 2024 18:16:22 +0000
+Message-ID: <351240.rc1817169501@nixpkgs.nixlore.dev>
+In-Reply-To: <351240.rc1817147480@nixpkgs.nixlore.dev>
+References: <351240@nixpkgs.nixlore.dev> <351240.rc1817147480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351240#issuecomment-2438532516
-X-GitHub-Login: tko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351240#discussion_r1817169501
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
+> @@ -14,6 +14,14 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-8/q16MwHhbbmUxiwJOHkjNxrnBB4grMa7qw/n3KLvRc=";
+>    };
+>  
+> +  patches = [
+> +    # Fix building with Freetype 2.13.3. Remove after next release.
+> +    (fetchpatch {
+> +      url = "https://github.com/scummvm/scummvm/commit/65977961b20ba97b1213b5267da0cb1efb49063b.patch";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 351240`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 7 packages built:
-
-- beneath-a-steel-sky
-- broken-sword-25
-- drascula-the-vampire-strikes-back
-- dreamweb
-- flight-of-the-amazon-queen
-- lure-of-the-temptress
-- scummvm
-
-(might've been before the force-push. shouldn't matter)
+Actually I am seeing something a bit odd going on. The hash didn't change (the one I've just pushed was from fetchurl which seems to be different/wrong).

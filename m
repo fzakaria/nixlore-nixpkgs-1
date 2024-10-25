@@ -1,50 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "hackerncoder" <hackerncoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] inkscape: 1.3.2 -> 1.4
-Date: Fri, 25 Oct 2024 09:46:45 +0000
-Message-ID: <348253.rc1816376220@nixpkgs.nixlore.dev>
-In-Reply-To: <348253.patch.5a072ae0ed1f@nixpkgs.nixlore.dev>
-References: <348253@nixpkgs.nixlore.dev> <348253.patch.5a072ae0ed1f@nixpkgs.nixlore.dev>
+Subject: Re: CUPS daemon is always started on boot when Avahi is enabled
+Date: Fri, 25 Oct 2024 12:34:47 +0000
+Message-ID: <348377.c2437663580@nixpkgs.nixlore.dev>
+In-Reply-To: <348377@nixpkgs.nixlore.dev>
+References: <348377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348253#discussion_r1816376220
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348377#issuecomment-2437663580
+X-GitHub-Login: hackerncoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
-> @@ -48,32 +47,36 @@
->  let
->    python3Env = python3.withPackages
->      (ps: with ps; [
-> -      appdirs
-> +      # Dependencies listed in CMakeScripts/ConfigCPack.cmake, line starts with set(CPACK_DEBIAN_INKSCAPE-EXTENSIONS_PACKAGE_DEPENDS
+The cups systemd service file comes from upstream (https://github.com/NixOS/nixpkgs/blob/nixos-24.05/nixos/modules/services/printing/cupsd.nix#L369) where WantedBy is set to `printer.target multi-user.target`. I believe when multi-user.target is reached cups.service is started.
 
-The relevant listing is https://gitlab.com/inkscape/extensions/-/blob/7e13b1b747ef01b240cf8c8581c48a87518370fe/pyproject.toml#L26-39 and in the other pyproject files:
-
-```ShellSession
-$ tomlq --slurp 'map(.tool.poetry.dependencies | to_entries | map(.key)) | flatten | unique' $(fd pyproject.toml ~/Projects/inkscape)
-[
-  "CacheControl",
-  "Pillow",
-  "PyGObject",
-  "appdirs",
-  "beautifulsoup4",
-  "cssselect",
-  "filelock",
-  "inkex",
-  "lxml",
-  "numpy",
-  "packaging",
-  "pillow",
-  "pySerial",
-  "pyparsing",
-  "python",
-  "requests",
-  "scour",
-  "tinycss2",
-  "zstandard"
-]
-```
-
-The cachecontrol optional dependencies were intentionally next to the cachecontrol.
+To fix this, https://github.com/NixOS/nixpkgs/blob/nixos-24.05/nixos/modules/services/printing/cupsd.nix#L378 should be `wantedBy = optionals (cfg.startWhenNeeded) [ "printer.target" ]` (even if this is not the correct way to fix it, this line is useless because of the above)

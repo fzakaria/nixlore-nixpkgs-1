@@ -1,162 +1,241 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] emacs.pkgs: remove update instructions from *-packages.nix files
-Date: Fri, 25 Oct 2024 00:47:43 +0000
-Message-ID: <351056.patch.3b614dd8d1f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] emacs.pkgs: refactor update-from-overlay script
+Date: Fri, 25 Oct 2024 00:47:44 +0000
+Message-ID: <351056.patch.c11ed93724c7@nixpkgs.nixlore.dev>
 In-Reply-To: <351056@nixpkgs.nixlore.dev>
 References: <351056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351056/commits/3b614dd8d1f6d52e543798d2af48a0e3dca557d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351056/commits/c11ed93724c7b8eef6796d9008542f5fadd99b3b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They will be gathered in a more fitting documentation.
----
- .../elisp-packages/elpa-devel-packages.nix    | 24 ------------------
- .../emacs/elisp-packages/elpa-packages.nix    | 24 ------------------
- .../emacs/elisp-packages/melpa-packages.nix   | 25 -------------------
- .../elisp-packages/nongnu-devel-packages.nix  | 12 ---------
- .../emacs/elisp-packages/nongnu-packages.nix  | 14 -----------
- 5 files changed, 99 deletions(-)
+The tasks executed by the update-from-overlay script are basically identical,
+changing only the package set being downloaded.
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
-index 535a8fde4e42..4ba4e46f8725 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
-@@ -1,27 +1,3 @@
--/*
--
--# Updating
--
--To update the list of packages from ELPA,
--
--1. Run `./update-elpa-devel`.
--2. Check for evaluation errors:
--     # "../../../../../" points to the default.nix from root of Nixpkgs tree
--     env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate ../../../../../ -A emacs.pkgs.elpaDevelPackages
--3. Run `git commit -m "elpa-devel-packages $(date -Idate)" -- elpa-devel-generated.nix`
--
--## Update from overlay
--
--Alternatively, run the following command:
--
--./update-from-overlay
--
--It will update both melpa and elpa packages using
--https://github.com/nix-community/emacs-overlay. It's almost instantaneous and
--formats commits for you.
--
--*/
--
- { lib, pkgs, buildPackages }:
+Thinking about it, I refactored the whole thing:
+
+- Specialized functions for each task
+
+- Since Bash lacks serious data structures, I am using a JSON file as a
+  descriptive database for the package sets.
+
+  - The associative array does not accept nesting, ane emulating it is too ugly
+    and cumbersome.
+
+- The update-from-overlay script was rewritten accordingly.
+---
+ .../elisp-packages/elisp-archives-table.json  |  32 ++++
+ .../emacs/elisp-packages/update-from-overlay  | 149 ++++++++++++++----
+ 2 files changed, 147 insertions(+), 34 deletions(-)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/elisp-archives-table.json
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elisp-archives-table.json b/pkgs/applications/editors/emacs/elisp-packages/elisp-archives-table.json
+new file mode 100644
+index 000000000000..94de39940f94
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/elisp-archives-table.json
+@@ -0,0 +1,32 @@
++{
++    "elpa": {
++        "location": "repos/elpa",
++        "basename": "elpa-generated.nix",
++        "nix_attribute": "emacs.pkgs.elpaPackages"
++    },
++    "elpa-devel": {
++        "location": "repos/elpa",
++        "basename": "elpa-devel-generated.nix",
++        "nix_attribute": "emacs.pkgs.elpaDevelPackages"
++    },
++    "melpa": {
++        "location": "repos/melpa",
++        "basename": "recipes-archive-melpa.json",
++        "nix_attribute": "emacs.pkgs.melpaPackages"
++    },
++    "melpa-stable": {
++        "location": "repos/melpa",
++        "basename": "recipes-archive-melpa.json",
++        "nix_attribute": "emacs.pkgs.melpaStablePackages"
++    },
++    "nongnu": {
++        "location": "repos/nongnu",
++        "basename": "nongnu-generated.nix",
++        "nix_attribute": "emacs.pkgs.nongnuPackages"
++    },
++    "nongnu-devel": {
++        "location": "repos/nongnu",
++        "basename": "nongnu-devel-generated.nix",
++        "nix_attribute": "emacs.pkgs.nongnuDevelPackages"
++    }
++}
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay
+index 5879f4e3eab5..691457f8dbf7 100755
+--- a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay
++++ b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay
+@@ -1,49 +1,130 @@
+ #!/usr/bin/env nix-shell
+-#! nix-shell -i bash -p curl nix coreutils
+-set -euxo pipefail
++#! nix-shell -i bash -p curl jq nix coreutils
++set -euo pipefail
  
- self: let
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-index df36f18cf4ce..a553cd00d88a 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-@@ -1,27 +1,3 @@
--/*
--
--# Updating
--
--To update the list of packages from ELPA,
--
--1. Run `./update-elpa`.
--2. Check for evaluation errors:
--     # "../../../../../" points to the default.nix from root of Nixpkgs tree
--     env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate ../../../../../ -A emacs.pkgs.elpaPackages
--3. Run `git commit -m "elpa-packages $(date -Idate)" -- elpa-generated.nix`
--
--## Update from overlay
--
--Alternatively, run the following command:
--
--./update-from-overlay
--
--It will update both melpa and elpa packages using
--https://github.com/nix-community/emacs-overlay. It's almost instantaneous and
--formats commits for you.
--
--*/
--
- { lib, pkgs, buildPackages }:
+-# This script piggybacks on the automatic code generation done by the nix-community emacs overlay
++# This script piggybacks on the code generated by
++# the nix-community emacs overlay
+ # You can use this to avoid running lengthy code generation jobs locally
  
- self: let
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index 2ed31090e106..1750cfabcfc0 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -1,28 +1,3 @@
--/*
--
--# Updating
--
--To update the list of packages from MELPA,
--
--1. Run `./update-melpa`
--2. Check for evaluation errors:
--     # "../../../../../" points to the default.nix from root of Nixpkgs tree
--     env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../../ -A emacs.pkgs.melpaStablePackages
--     env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../../ -A emacs.pkgs.melpaPackages
--3. Run `git commit -m "melpa-packages $(date -Idate)" recipes-archive-melpa.json`
--
--## Update from overlay
--
--Alternatively, run the following command:
--
--./update-from-overlay
--
--It will update both melpa and elpa packages using
--https://github.com/nix-community/emacs-overlay. It's almost instantenous and
--formats commits for you.
--
--*/
--
- let
-   # Read ./recipes-archive-melpa.json in an outer let to make sure we only do this once.
-   defaultArchive = builtins.fromJSON (builtins.readFile ./recipes-archive-melpa.json);
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-packages.nix
-index bba1f73f02af..d79fd78daa59 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-packages.nix
-@@ -1,15 +1,3 @@
--/*
--  # Updating
--
--  To update the list of packages from nongnu devel (ELPA),
--
--  1. Run `./update-nongnu-devel`.
--  2. Check for evaluation errors:
--       # "../../../../../" points to the default.nix from root of Nixpkgs tree
--       env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate ../../../../../ -A emacs.pkgs.nongnuDevelPackages
--  3. Run `git commit -m "nongnu-devel-packages $(date -Idate)" -- nongnu-devel-generated.nix`
--*/
--
- {
-   lib,
-   pkgs,
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
-index 139bdaf6260a..c37e1bf505ce 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
-@@ -1,17 +1,3 @@
--/*
--
--# Updating
--
--To update the list of packages from nongnu (ELPA),
--
--1. Run `./update-nongnu`.
--2. Check for evaluation errors:
--     # "../../../../../" points to the default.nix from root of Nixpkgs tree
--     env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate ../../../../../ -A emacs.pkgs.nongnuPackages
--3. Run `git commit -m "nongnu-packages $(date -Idate)" -- nongnu-generated.nix`
--
--*/
--
- { lib, pkgs, buildPackages }:
+-export NIXPKGS_ALLOW_BROKEN=1
++# Classic "where I am" block
++# https://www.binaryphile.com/bash/2020/01/12/determining-the-location-of-your-script-in-bash.html
++SCRIPT_DIR=$(cd $(dirname ${BASH_SOURCE[0]}); cd -P $(dirname $(readlink ${BASH_SOURCE[0]} || echo .)); pwd)
  
- self: let
+-download_change() {
+-    local FILE_LOCATION="$1"
++# Since Bash is meager on data structures, let's use a JSON file and jq!
++# The format is straightforward:
++# archive_name : { location, basename, nix_attribute }
+ 
+-    local BASEURL="https://raw.githubusercontent.com/nix-community/emacs-overlay/master/repos"
++JSON_ARCHIVE_TABLE="${SCRIPT_DIR}/elisp-archives-table.json"
+ 
+-    curl -s -O "${BASEURL}/${FILE_LOCATION}"
++OVERLAY_URL_HEAD="https://raw.githubusercontent.com/nix-community/emacs-overlay"
++DEFAULT_COMMIT_ID="master"
++
++function download_packagesets {
++    # Silent early-return when no argument is passed
++    if [[ "$#" == "0" ]]; then
++        return 0
++    fi
++
++    declare -a ARCHIVE_LIST
++
++    COMMIT_ID="${DEFAULT_COMMIT_ID}"
++
++    # collect the command line arguments, bailing out when any of them is not recognized
++    while (( "$#" )); do
++        ARCHIVE_NAME="$1"
++        if [[ "$(jq "has(\"${ARCHIVE_NAME}\")" ${JSON_ARCHIVE_TABLE})" == "false" ]]; then
++            echo "${FUNCNAME[0]}: unknown package archive: ${ARCHIVE_NAME}"
++            return 1
++        else
++            ARCHIVE_LIST+=( "${ARCHIVE_NAME}" )
++        fi
++        shift
++    done
++
++    pushd "${SCRIPT_DIR}" > /dev/null
++    for ARCHIVE_NAME in "${ARCHIVE_LIST[@]}"; do
++        LOCATION=$(jq --raw-output ".\"${ARCHIVE_NAME}\".location" "${JSON_ARCHIVE_TABLE}")
++        BASENAME=$(jq --raw-output ".\"${ARCHIVE_NAME}\".basename" "${JSON_ARCHIVE_TABLE}")
++        URL="${OVERLAY_URL_HEAD}/${COMMIT_ID}/${LOCATION}/${BASENAME}"
++        echo "${FUNCNAME[0]}: ${ARCHIVE_NAME}..."
++        curl --silent --remote-name "${URL}"
++        echo "${FUNCNAME[0]}: ${ARCHIVE_NAME}: done!"
++    done
++    popd > /dev/null
+ }
+ 
+-commit_change() {
+-    local MESSAGE="$1"
+-    local FILENAME="$2"
++function test_packagesets {
++    # Silent early-return when no argument is passed
++    if [[ "$#" == "0" ]]; then
++        return 0
++    fi
++
++    declare -a ARCHIVE_LIST
++
++    # collect the command line arguments, bailing out when any of them is not recognized
++    while (( "$#" )); do
++        ARCHIVE_NAME="$1"
++        if [[ "$(jq "has(\"${ARCHIVE_NAME}\")" ${JSON_ARCHIVE_TABLE})" == "false" ]]; then
++            echo "${FUNCNAME[0]}: unknown package archive: ${ARCHIVE_NAME}"
++            return 1
++        else
++            ARCHIVE_LIST+=( "${ARCHIVE_NAME}" )
++        fi
++        shift
++    done
+ 
+-    git diff --exit-code "${FILENAME}" > /dev/null || \
+-        git commit -m "${MESSAGE}: updated $(date --iso) (from overlay)" -- "${FILENAME}"
++    pushd "${SCRIPT_DIR}" > /dev/null
++    for ARCHIVE_NAME in "${ARCHIVE_LIST[@]}"; do
++        ATTRIBUTE=$(jq --raw-output ".\"${ARCHIVE_NAME}\".nix_attribute" "${JSON_ARCHIVE_TABLE}")
++        echo "${FUNCNAME[0]}: ${ATTRIBUTE}..."
++        NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../../ -A "${ATTRIBUTE}"
++        echo "${FUNCNAME[0]}: ${ATTRIBUTE}: done!"
++    done
++    popd > /dev/null
+ }
+ 
+-test_packageset(){
+-    local PKGSET="$1"
++function commit_packagesets {
++    # Silent early-return when no argument is passed
++    if [[ "$#" == "0" ]]; then
++        return 0
++    fi
+ 
+-    nix-instantiate --show-trace ../../../../../ -A "emacs.pkgs.$PKGSET"
++    declare -a ARCHIVE_LIST
++
++    COMMIT_ID="${DEFAULT_COMMIT_ID}"
++
++    while (( "$#" )); do
++        ARCHIVE_NAME="$1"
++        if [[ "$(jq "has(\"${ARCHIVE_NAME}\")" ${JSON_ARCHIVE_TABLE})" == "false" ]]; then
++            echo "${FUNCNAME[0]}: unknown package archive: ${ARCHIVE_NAME}"
++            return 1
++        else
++            ARCHIVE_LIST+=( "${ARCHIVE_NAME}" )
++        fi
++        shift
++    done
++
++    pushd "${SCRIPT_DIR}" > /dev/null
++    for ARCHIVE_NAME in "${ARCHIVE_LIST[@]}"; do
++        ATTRIBUTE=$(jq --raw-output ".\"${ARCHIVE_NAME}\".nix_attribute" "${JSON_ARCHIVE_TABLE}")
++        FILE=$(jq --raw-output ".\"${ARCHIVE_NAME}\".generated_file" "${JSON_ARCHIVE_TABLE}")
++        if [[ "$(git diff --exit-code "${FILE}" > /dev/null)" == "0" ]]; then
++            echo "${FUNCNAME[0]}: ${FILE}..."
++            git commit -m "${ATTRIBUTE}: updated at $(date --iso) (from emacs-overlay at ${COMMIT_ID})" -- "${FILE}"
++            echo "${FUNCNAME[0]}: ${FILE}: done!"
++        else
++            echo "${FUNCNAME[0]}: ${FILE} was not modified"
++        fi
++    done
++    popd > /dev/null
+ }
+ 
+-download_change "elpa/elpa-generated.nix"
+-download_change "elpa/elpa-devel-generated.nix"
+-download_change "melpa/recipes-archive-melpa.json"
+-download_change "nongnu/nongnu-generated.nix"
+-download_change "nongnu/nongnu-devel-generated.nix"
+-
+-test_packageset "nongnuPackages"
+-test_packageset "nongnuDevelPackages"
+-test_packageset "elpaPackages"
+-test_packageset "elpaDevelPackages"
+-test_packageset "melpaStablePackages"
+-test_packageset "melpaPackages"
+-
+-commit_change "elpa-packages" "elpa-generated.nix"
+-commit_change "elpa-devel-packages" "elpa-devel-generated.nix"
+-commit_change "melpa-packages" "recipes-archive-melpa.json"
+-commit_change "nongnu-packages" "nongnu-generated.nix"
+-commit_change "nongnu-devel-packages" "nongnu-devel-generated.nix"
++# The loops are unrolled as follows because either all packagesets should be
++# updated, or none of them should. Therefore, if any of them fails, all the
++# process should be aborted as soon as possible.
++
++download_packagesets "elpa" "elpa-devel" "melpa" "nongnu" "nongnu-devel"
++
++test_packagesets "elpa" "elpa-devel" "melpa" "melpa-stable" "nongnu" "nongnu-devel"
++
++commit_packagesets "elpa" "elpa-devel" "melpa" "nongnu" "nongnu-devel"

@@ -1,180 +1,131 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] postgresql_17: init at 17.0
-Date: Fri, 25 Oct 2024 19:11:33 +0000
-Message-ID: <351253.patch.4cc453429581@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] postgresql17Packages: mark remaining extensions as broken
+Date: Fri, 25 Oct 2024 19:11:34 +0000
+Message-ID: <351253.patch.203af243af46@nixpkgs.nixlore.dev>
 In-Reply-To: <351253@nixpkgs.nixlore.dev>
 References: <351253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351253/commits/4cc4534295812864ed8dab03537288fd3a3f3e5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351253/commits/203af243af4624cccc171fec49d672bf50d16616
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/17.nix                |  6 ++++++
- pkgs/servers/sql/postgresql/default.nix           |  1 +
- pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix  |  4 ++++
- pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix |  4 ++++
- pkgs/servers/sql/postgresql/ext/pgaudit.nix       |  4 ++++
- pkgs/servers/sql/postgresql/generic.nix           | 12 +++++++-----
- pkgs/top-level/all-packages.nix                   |  6 +++++-
- 7 files changed, 31 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/servers/sql/postgresql/17.nix
+Those extensions don't support building with PostgreSQL 17, yet.
 
-diff --git a/pkgs/servers/sql/postgresql/17.nix b/pkgs/servers/sql/postgresql/17.nix
-new file mode 100644
-index 000000000000..5d8d8cd693c2
---- /dev/null
-+++ b/pkgs/servers/sql/postgresql/17.nix
-@@ -0,0 +1,6 @@
-+import ./generic.nix {
-+  version = "17.0";
-+  hash = "sha256-fidhMcD91rYliNutmzuyS4w0mNUAkyjbpZrxboGRCd4=";
-+  # TODO: Add dont-use-locale-a-on-musl.patch once Alpine Linux has PostgreSQL 17.
-+  # MR in: https://gitlab.alpinelinux.org/alpine/aports/-/merge_requests/72853
-+}
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 3040e8074b32..8eb20188651f 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -14,6 +14,7 @@ let
-     postgresql_14 = ./14.nix;
-     postgresql_15 = ./15.nix;
-     postgresql_16 = ./16.nix;
-+    postgresql_17 = ./17.nix;
-   };
- 
-   mkAttributes = jitSupport:
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix b/pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix
-index afc5b9fe6506..8983acb3152a 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix
-@@ -2,6 +2,10 @@
+To make sure they will show up as build failures after the next package
+upgrade, they all have version checks for their own package version
+included.
+---
+ pkgs/servers/sql/postgresql/ext/age.nix                 | 2 ++
+ pkgs/servers/sql/postgresql/ext/citus.nix               | 5 ++++-
+ pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix    | 3 +++
+ pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix  | 5 ++++-
+ pkgs/servers/sql/postgresql/ext/repmgr.nix              | 3 +++
+ pkgs/servers/sql/postgresql/ext/timescaledb.nix         | 7 ++++++-
+ pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix | 3 +++
+ 7 files changed, 25 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/age.nix b/pkgs/servers/sql/postgresql/ext/age.nix
+index b80d1c203b2c..695a0093c225 100644
+--- a/pkgs/servers/sql/postgresql/ext/age.nix
++++ b/pkgs/servers/sql/postgresql/ext/age.nix
+@@ -2,6 +2,8 @@
  
  let
-   source = {
-+    "17" = {
-+      version = "1.7.0";
-+      hash = "sha256-MNQMePDmGxC8OFIJuVJrhfgU566vkng00+tjeGpGKvs=";
-+    };
-     "16" = {
-       version = "1.6.0";
-       hash = "sha256-lg7N0QblluTgtNo1tGZjirNJSyQXtcAEs9Jqd3zx0Sg=";
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-index 6637c98c9565..4aeec3e31f09 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-@@ -21,6 +21,10 @@ with {
-     version = "1.5";
-     sha256 = "sha256-RRSpkWLFuif+6RCncnsb1NnjKnIIRY9KgebKkjCN5cs=";
+   hashes = {
++    # Issue tracking PostgreSQL 17 support: https://github.com/apache/age/issues/2111
++    # "17" = "";
+     "16" = "sha256-sXh/vmGyYj00ALfFVdeql2DZ6nCJQDNKyNgzlOZnPAw=";
+     "15" = "sha256-webZWgWZGnSoXwTpk816tjbtHV1UIlXkogpBDAEL4gM=";
+     "14" = "sha256-jZXhcYBubpjIJ8M5JHXKV5f6VK/2BkypH3P7nLxZz3E=";
+diff --git a/pkgs/servers/sql/postgresql/ext/citus.nix b/pkgs/servers/sql/postgresql/ext/citus.nix
+index 28d6139f0a50..b4c08b4ceab1 100644
+--- a/pkgs/servers/sql/postgresql/ext/citus.nix
++++ b/pkgs/servers/sql/postgresql/ext/citus.nix
+@@ -41,7 +41,10 @@ stdenv.mkDerivation rec {
+     # "Our soft policy for Postgres version compatibility is to support Citus'
+     # latest release with Postgres' 3 latest releases."
+     # https://www.citusdata.com/updates/v12-0/#deprecated_features
+-    broken = versionOlder postgresql.version "14";
++    broken = versionOlder postgresql.version "14" ||
++      # PostgreSQL 17 support issue upstream: https://github.com/citusdata/citus/issues/7708
++      # Check after next package update.
++      (versionAtLeast postgresql.version "17" && version == "12.1.2");
+     description = "Distributed PostgreSQL as an extension";
+     homepage = "https://www.citusdata.com/";
+     changelog = "https://github.com/citusdata/citus/blob/${src.rev}/CHANGELOG.md";
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
+index 42d055a029ae..74bf0b8eda64 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
+@@ -28,5 +28,8 @@ stdenv.mkDerivation rec {
+     maintainers = [ ];
+     platforms = postgresql.meta.platforms;
+     license = licenses.postgresql;
++    # PostgreSQL 17 support issue upstream: https://github.com/hapostgres/pg_auto_failover/issues/1048
++    # Check after next package update.
++    broken = versionAtLeast postgresql.version "17" && version == "2.1";
    };
-+  "17" = {
-+    version = "1.5";
-+    sha256 = "sha256-RRSpkWLFuif+6RCncnsb1NnjKnIIRY9KgebKkjCN5cs=";
-+  };
- }."${lib.versions.major postgresql.version}" or (throw "pg_safeupdate: version specification for pg ${postgresql.version} missing.");
+ }
+diff --git a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
+index e8b3af416ca7..117319e606f0 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
+@@ -93,7 +93,10 @@ in
  
- stdenv.mkDerivation rec {
-diff --git a/pkgs/servers/sql/postgresql/ext/pgaudit.nix b/pkgs/servers/sql/postgresql/ext/pgaudit.nix
-index f4c03d611f50..1079a13b2dfc 100644
---- a/pkgs/servers/sql/postgresql/ext/pgaudit.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgaudit.nix
-@@ -2,6 +2,10 @@
+   meta = with lib; {
+     # Upstream removed support for PostgreSQL 12 and 13 on 0.3.0: https://github.com/tensorchord/pgvecto.rs/issues/343
+-    broken = stdenv.hostPlatform.isDarwin || (versionOlder postgresql.version "14");
++    broken = stdenv.hostPlatform.isDarwin || (versionOlder postgresql.version "14") ||
++      # PostgreSQL 17 support issue upstream: https://github.com/tensorchord/pgvecto.rs/issues/607
++      # Check after next package update.
++      versionAtLeast postgresql.version "17" && version == "0.3.0";
+     description = "Scalable, Low-latency and Hybrid-enabled Vector Search in Postgres";
+     homepage = "https://github.com/tensorchord/pgvecto.rs";
+     license = licenses.asl20;
+diff --git a/pkgs/servers/sql/postgresql/ext/repmgr.nix b/pkgs/servers/sql/postgresql/ext/repmgr.nix
+index 565f3fdaf60d..728f3b348c69 100644
+--- a/pkgs/servers/sql/postgresql/ext/repmgr.nix
++++ b/pkgs/servers/sql/postgresql/ext/repmgr.nix
+@@ -37,6 +37,9 @@ stdenv.mkDerivation rec {
+     license = licenses.postgresql;
+     platforms = postgresql.meta.platforms;
+     maintainers = with maintainers; [ zimbatm ];
++    # PostgreSQL 17 support issue upstream: https://github.com/EnterpriseDB/repmgr/issues/856
++    # Check after next package update.
++    broken = versionAtLeast postgresql.version "17" && version == "5.4.1";
+   };
+ }
  
- let
-   source = {
-+    "17" = {
-+      version = "17.0";
-+      hash = "sha256-3ksq09wiudQPuBQI3dhEQi8IkXKLVIsPFgBnwLiicro=";
-+    };
-     "16" = {
-       version = "16.0";
-       hash = "sha256-8+tGOl1U5y9Zgu+9O5UDDE4bec4B0JC/BQ6GLhHzQzc=";
-diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index 07cff1a1adae..4054d8adde1d 100644
---- a/pkgs/servers/sql/postgresql/generic.nix
-+++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -5,7 +5,7 @@ let
-       { stdenv, lib, fetchurl, fetchpatch, makeWrapper
-       , glibc, zlib, readline, openssl, icu, lz4, zstd, systemdLibs, libossp_uuid
-       , pkg-config, libxml2, tzdata, libkrb5, substituteAll, darwin
--      , linux-pam
-+      , linux-pam, bison, flex, perl, docbook_xml_dtd_45, docbook-xsl-nons, libxslt
- 
-       , removeReferencesTo, writeShellApplication
- 
-@@ -117,7 +117,8 @@ let
-       pkg-config
-       removeReferencesTo
-     ]
--      ++ lib.optionals jitSupport [ llvmPackages.llvm.dev nukeReferences ];
-+      ++ lib.optionals jitSupport [ llvmPackages.llvm.dev nukeReferences ]
-+      ++ lib.optionals (atLeast "17") [ bison flex perl docbook_xml_dtd_45 docbook-xsl-nons libxslt ];
- 
-     enableParallelBuilding = true;
- 
-@@ -153,7 +154,8 @@ let
-       ++ lib.optionals stdenv'.hostPlatform.isLinux [ "--with-pam" ]
-       # This could be removed once the upstream issue is resolved:
-       # https://postgr.es/m/flat/427c7c25-e8e1-4fc5-a1fb-01ceff185e5b%40technowledgy.de
--      ++ lib.optionals (stdenv'.hostPlatform.isDarwin && atLeast "16") [ "LDFLAGS_EX_BE=-Wl,-export_dynamic" ];
-+      ++ lib.optionals (stdenv'.hostPlatform.isDarwin && atLeast "16") [ "LDFLAGS_EX_BE=-Wl,-export_dynamic" ]
-+      ++ lib.optionals (atLeast "17") [ "--without-perl" ];
- 
-     patches = [
-       (if atLeast "16" then ./patches/relative-to-symlinks-16+.patch else ./patches/relative-to-symlinks.patch)
-@@ -166,7 +168,7 @@ let
-         src = ./patches/locale-binary-path.patch;
-         locale = "${if stdenv.hostPlatform.isDarwin then darwin.adv_cmds else lib.getBin stdenv.cc.libc}/bin/locale";
-       })
--
-+    ] ++ lib.optionals (olderThan "17") [
-       # TODO: Remove this with the next set of minor releases
-       (fetchpatch (
-         if atLeast "14" then {
-@@ -182,7 +184,7 @@ let
-           hash = "sha256-L8/ns/fxTh2ayfDQXtBIKaArFhMd+v86UxVFWQdmzUw=";
-           excludes = [ "doc/*" ];
-         })
--      )
-+        )
-     ] ++ lib.optionals stdenv'.hostPlatform.isMusl (
-       # Using fetchurl instead of fetchpatch on purpose: https://github.com/NixOS/nixpkgs/issues/240141
-       map fetchurl (lib.attrValues muslPatches)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b7d3dfb91154..435974b4cf08 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24867,12 +24867,14 @@ with pkgs;
-     postgresql_14
-     postgresql_15
-     postgresql_16
-+    postgresql_17
- 
-     postgresql_12_jit
-     postgresql_13_jit
-     postgresql_14_jit
-     postgresql_15_jit
-     postgresql_16_jit
-+    postgresql_17_jit
-   ;
-   postgresql = postgresql_16;
-   postgresql_jit = postgresql_16_jit;
-@@ -24882,12 +24884,14 @@ with pkgs;
-   postgresql13Packages = recurseIntoAttrs postgresql_13.pkgs;
-   postgresql14Packages = recurseIntoAttrs postgresql_14.pkgs;
-   postgresql15Packages = recurseIntoAttrs postgresql_15.pkgs;
-+  postgresql16Packages = recurseIntoAttrs postgresql_16.pkgs;
-+  postgresql17Packages = recurseIntoAttrs postgresql_17.pkgs;
-   postgresql12JitPackages = recurseIntoAttrs postgresql_12_jit.pkgs;
-   postgresql13JitPackages = recurseIntoAttrs postgresql_13_jit.pkgs;
-   postgresql14JitPackages = recurseIntoAttrs postgresql_14_jit.pkgs;
-   postgresql15JitPackages = recurseIntoAttrs postgresql_15_jit.pkgs;
-   postgresql16JitPackages = recurseIntoAttrs postgresql_16_jit.pkgs;
--  postgresql16Packages = postgresqlPackages;
-+  postgresql17JitPackages = recurseIntoAttrs postgresql_17_jit.pkgs;
- 
-   postgresql_jdbc = callPackage ../development/java-modules/postgresql_jdbc { };
- 
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+index bd2d2d3b74be..60e14e922835 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+@@ -41,6 +41,11 @@ stdenv.mkDerivation rec {
+     maintainers = [ ];
+     platforms = postgresql.meta.platforms;
+     license = with licenses; if enableUnfree then tsl else asl20;
+-    broken = versionOlder postgresql.version "13";
++    broken = versionOlder postgresql.version "13" ||
++      # timescaledb supports PostgreSQL 17 from 2.17.0 on:
++      # https://github.com/timescale/timescaledb/releases/tag/2.17.0
++      # We can't upgrade to it, yet, because this would imply dropping support for
++      # PostgreSQL 13, which is a breaking change.
++      (versionAtLeast postgresql.version "17" && version == "2.14.2");
+   };
+ }
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
+index 0776fcb4468a..ab414a400d29 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
+@@ -39,5 +39,8 @@
+     maintainers = with maintainers; [ typetetris ];
+     platforms = postgresql.meta.platforms;
+     license = licenses.tsl;
++    # PostgreSQL 17 support issue upstream: https://github.com/timescale/timescaledb-toolkit/issues/813
++    # Check after next package update.
++    broken = versionAtLeast postgresql.version "17" && version == "1.18.0";
+   };
+ }

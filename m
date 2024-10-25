@@ -1,34 +1,42 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/40] haskell.packages.ghc98*.ghc-lib{,-parser}: use 9.8.3 versions
-Date: Fri, 25 Oct 2024 12:12:28 +0000
-Message-ID: <351154.patch.a62d4fe49967@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/40] haskell.packages.ghc983.generic-arbitrary: disable broken test suite
+Date: Fri, 25 Oct 2024 12:12:29 +0000
+Message-ID: <351154.patch.a3532c957dcd@nixpkgs.nixlore.dev>
 In-Reply-To: <351154@nixpkgs.nixlore.dev>
 References: <351154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351154/commits/a62d4fe4996720888784d5b90f112cc088911143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351154/commits/a3532c957dcd5e75894302a3a4d1170713d8769b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fails to compile due to a newly exposed type in deepseq 1.5.10:
+<https://github.com/typeable/generic-arbitrary/issues/18>.
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../haskell-modules/configuration-ghc-9.8.x.nix            | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index fb7115d6bbd2..a34c2210e7df 100644
+index a34c2210e7df..91b24ebf9429 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -54,9 +54,9 @@ self: super: {
-   # Version upgrades
-   #
-   th-abstraction = doDistribute self.th-abstraction_0_7_0_0;
--  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_8_2_20240223;
-+  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_8_3_20241022;
-   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_8_0_2;
--  ghc-lib = doDistribute self.ghc-lib_9_8_2_20240223;
-+  ghc-lib = doDistribute self.ghc-lib_9_8_3_20241022;
-   megaparsec = doDistribute self.megaparsec_9_6_1;
-   # aeson 2.2.3.0 seemingly unnecessesarily bumped the lower bound on hashable
-   # https://github.com/haskell/aeson/commit/1a666febd0775d8e88d315ece1b97cd20602fb5f
+@@ -4,7 +4,7 @@ with haskellLib;
+ 
+ let
+   inherit (pkgs.stdenv.hostPlatform) isDarwin;
+-
++  inherit (pkgs) lib;
+ in
+ 
+ self: super: {
+@@ -147,3 +147,8 @@ self: super: {
+   }) super.reflex;
+ 
+ }
++// lib.optionalAttrs (lib.versionAtLeast super.ghc.version "9.8.3") {
++  # Breakage related to GHC 9.8.3 / deepseq 1.5.1.0
++  # https://github.com/typeable/generic-arbitrary/issues/18
++  generic-arbitrary = dontCheck super.generic-arbitrary;
++}

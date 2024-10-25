@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.ruff-api: 0.0.8 -> 0.1.0
-Date: Fri, 25 Oct 2024 21:23:06 +0000
-Message-ID: <351276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.ruff-api: 0.0.8 -> 0.1.0
+Date: Fri, 25 Oct 2024 21:23:07 +0000
+Message-ID: <351276.patch.b0a856c0fc80@nixpkgs.nixlore.dev>
+In-Reply-To: <351276@nixpkgs.nixlore.dev>
+References: <351276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351276/commits/b0a856c0fc8027db7d47bfba4596ef98966cd35b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,43 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/amyreese/ruff-api/compare/refs/tags/v0.0.8...v0.1.0
 
 Changelog: https://github.com/amyreese/ruff-api/blob/refs/tags/v0.1.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/ruff-api/Cargo.lock  | 2 +-
+ pkgs/development/python-modules/ruff-api/default.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351276
-base-commit: 92dd419120d5f24a72d5214188fa897851fa44cb
+diff --git a/pkgs/development/python-modules/ruff-api/Cargo.lock b/pkgs/development/python-modules/ruff-api/Cargo.lock
+index e6be1c5b10f6..e6aabc596990 100644
+--- a/pkgs/development/python-modules/ruff-api/Cargo.lock
++++ b/pkgs/development/python-modules/ruff-api/Cargo.lock
+@@ -1548,7 +1548,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "ruff-api"
+-version = "0.0.8"
++version = "0.1.0"
+ dependencies = [
+  "glob",
+  "pyo3",
+diff --git a/pkgs/development/python-modules/ruff-api/default.nix b/pkgs/development/python-modules/ruff-api/default.nix
+index a363c4c7d32a..eb4e1234a57b 100644
+--- a/pkgs/development/python-modules/ruff-api/default.nix
++++ b/pkgs/development/python-modules/ruff-api/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "ruff-api";
+-  version = "0.0.8";
++  version = "0.1.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "amyreese";
+     repo = "ruff-api";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-BW/qXq4HemqxhvjIKrrn07eqGJwAbYei7e+I+oHxujU=";
++    hash = "sha256-1XULyxu3XujhAcFnvqI5zMiXOc0axx1LS4EevjhoGDc=";
+   };
+ 
+   cargoDeps = rustPlatform.importCargoLock {

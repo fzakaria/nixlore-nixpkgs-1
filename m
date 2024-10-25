@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: add URL scheme
-Date: Fri, 25 Oct 2024 04:14:09 +0000
-Message-ID: <351047.merged.1729829649@nixpkgs.nixlore.dev>
-In-Reply-To: <351047@nixpkgs.nixlore.dev>
-References: <351047@nixpkgs.nixlore.dev>
+Subject: Re: Steam: UpdateUI: skip show logodlmopen steamui.so failed: /lib32/libcairo.so.2: undefined symbol: pixman_image_set_dither
+Date: Fri, 25 Oct 2024 05:00:03 +0000
+Message-ID: <351023.c2436835009@nixpkgs.nixlore.dev>
+In-Reply-To: <351023@nixpkgs.nixlore.dev>
+References: <351023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351047
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351023#issuecomment-2436835009
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 478d963e3c4d3742a3f6694bf4b11759600755ce.
+Please post your configuration.

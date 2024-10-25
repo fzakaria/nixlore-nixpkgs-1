@@ -1,19 +1,15 @@
-From: "pokon548" <pokon548@users.noreply.github.com>
+From: "Luk45135" <Luk45135@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todoist-electron: 8.10.1 -> 9.8.0
-Date: Fri, 25 Oct 2024 15:59:28 +0000
-Message-ID: <348835.r2395744738@nixpkgs.nixlore.dev>
-In-Reply-To: <348835@nixpkgs.nixlore.dev>
-References: <348835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lime3ds: fix build
+Date: Fri, 25 Oct 2024 16:35:24 +0000
+Message-ID: <348927.c2438281203@nixpkgs.nixlore.dev>
+In-Reply-To: <348927@nixpkgs.nixlore.dev>
+References: <348927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348835#pullrequestreview-2395744738
-X-GitHub-Login: pokon548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348927#issuecomment-2438281203
+X-GitHub-Login: Luk45135
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested with `nixpkgs-review` and tried to log in, works for me.
-
-Reviewed-by: pokon548 <pokon548@users.noreply.github.com>
+Can this be merged?

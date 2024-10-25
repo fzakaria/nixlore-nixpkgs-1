@@ -1,17 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: UpdateUI: skip show logodlmopen steamui.so failed: /lib32/libcairo.so.2: undefined symbol: pixman_image_set_dither
-Date: Fri, 25 Oct 2024 16:34:46 +0000
-Message-ID: <351023.c2438280127@nixpkgs.nixlore.dev>
-In-Reply-To: <351023@nixpkgs.nixlore.dev>
-References: <351023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff-lsp: ruff is now a python package
+Date: Fri, 25 Oct 2024 16:38:09 +0000
+Message-ID: <350729.c2438287270@nixpkgs.nixlore.dev>
+In-Reply-To: <350729@nixpkgs.nixlore.dev>
+References: <350729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351023#issuecomment-2438280127
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350729#issuecomment-2438287270
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can no longer find `~/.local/share/Steam/steamapps` or `~/.steam/steam/steamapps`, which is where games are installed.
-
-Edit: They're backed up to `~/.local/share/Steam/.save/steamapps/common`.
+Couldn't we simply patch the absolute path of the `ruff` binary [here](https://github.com/astral-sh/ruff-lsp/blob/5c30fb72a65594fcd29ad6918658cd5b417083df/ruff_lsp/server.py#L1755) instead ?

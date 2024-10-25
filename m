@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] softether: 4.38 -> 4.41
-Date: Fri, 25 Oct 2024 17:48:02 +0000
-Message-ID: <343981.rc1817111438@nixpkgs.nixlore.dev>
-In-Reply-To: <343981.patch.059f99c483b2@nixpkgs.nixlore.dev>
-References: <343981@nixpkgs.nixlore.dev> <343981.patch.059f99c483b2@nixpkgs.nixlore.dev>
+Date: Fri, 25 Oct 2024 17:49:42 +0000
+Message-ID: <343981.rc1817113029@nixpkgs.nixlore.dev>
+In-Reply-To: <343981.rc1817111438@nixpkgs.nixlore.dev>
+References: <343981@nixpkgs.nixlore.dev> <343981.rc1817111438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343981#discussion_r1817111438
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343981#discussion_r1817113029
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "SoftEtherVPN_Stable";
 > +    rev = "v4.41-9782-beta";
 
-Shouldn't the `version` attribute equal to that ?
+Yes, it should.

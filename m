@@ -1,47 +1,69 @@
-From: "jack-wines" <jack-wines@users.noreply.github.com>
+From: "Jack Wines" <jack@winesj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitwarden-desktop: add aarch64-linux support
-Date: Sat, 26 Oct 2024 06:42:54 +0000
-Message-ID: <351355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitwarden-desktop: add aarch64-linux support
+Date: Sat, 26 Oct 2024 06:42:55 +0000
+Message-ID: <351355.patch.1dd2806ccf8c@nixpkgs.nixlore.dev>
+In-Reply-To: <351355@nixpkgs.nixlore.dev>
+References: <351355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351355/commits/1dd2806ccf8c3d6bf69801d4b4449d0357869b53
 X-GitHub-Login: jack-wines
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added aarch64-linux for bitwarden's desktop client. I've tested it and it works without issue. The only changes required relate to two directory names that are platform dependent.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bi/bitwarden-desktop/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351355
-base-commit: 79ed655a8684bed9b433bf6eb679d886cf43ba56
+diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+index a45712bfe801..c85815387697 100644
+--- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
++++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+@@ -21,12 +21,19 @@
+ , runCommand
+ , rustc
+ , rustPlatform
++, stdenv
+ }:
+ 
+ let
+   description = "Secure and free password manager for all of your devices";
+   icon = "bitwarden";
+   electron = electron_32;
++
++  bitwardenDesktopNativeArch = {
++    aarch64 = "arm64";
++    x86_64  = "x64";
++  }.${stdenv.hostPlatform.parsed.cpu.name} or (throw "bitwarden-desktop: unsupported CPU family ${stdenv.hostPlatform.parsed.cpu.name}");
++
+ in buildNpmPackage rec {
+   pname = "bitwarden-desktop";
+   version = "2024.9.0";
+@@ -122,7 +129,7 @@ in buildNpmPackage rec {
+     pushd apps/desktop
+ 
+     # desktop_native/index.js loads a file of that name regarldess of the libc being used
+-    mv desktop_native/napi/desktop_napi.* desktop_native/napi/desktop_napi.linux-x64-musl.node
++    mv desktop_native/napi/desktop_napi.* desktop_native/napi/desktop_napi.linux-${bitwardenDesktopNativeArch}-musl.node
+ 
+     npm exec electron-builder -- \
+       --dir \
+@@ -163,7 +170,7 @@ in buildNpmPackage rec {
+ 
+     mkdir $out
+ 
+-    pushd apps/desktop/dist/linux-unpacked
++    pushd apps/desktop/dist/linux-${lib.optionalString stdenv.isAarch64 "arm64-"}unpacked
+     mkdir -p $out/opt/Bitwarden
+     cp -r locales resources{,.pak} $out/opt/Bitwarden
+     popd
+@@ -208,7 +215,7 @@ in buildNpmPackage rec {
+     homepage = "https://bitwarden.com";
+     license = lib.licenses.gpl3;
+     maintainers = with lib.maintainers; [ amarshall ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-linux" "aarch64-linux" ];
+     mainProgram = "bitwarden";
+   };
+ }

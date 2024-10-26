@@ -1,47 +1,187 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinygo: 0.33.0 -> 0.34.0
-Date: Sat, 26 Oct 2024 17:28:12 +0000
-Message-ID: <351493.patch.aa3230338220@nixpkgs.nixlore.dev>
-In-Reply-To: <351493@nixpkgs.nixlore.dev>
-References: <351493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.{mss,pyvirtualdisplay}: modernize, enable tests on linux
+Date: Sat, 26 Oct 2024 17:29:47 +0000
+Message-ID: <351482.c2439665172@nixpkgs.nixlore.dev>
+In-Reply-To: <351482@nixpkgs.nixlore.dev>
+References: <351482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351493/commits/aa3230338220ed91695dd2649d4568aea309d514
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351482#issuecomment-2439665172
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/tinygo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/tinygo/default.nix b/pkgs/development/compilers/tinygo/default.nix
-index 386322780cca..339a2abb7fa5 100644
---- a/pkgs/development/compilers/tinygo/default.nix
-+++ b/pkgs/development/compilers/tinygo/default.nix
-@@ -28,13 +28,13 @@ in
- 
- buildGoModule rec {
-   pname = "tinygo";
--  version = "0.33.0";
-+  version = "0.34.0";
- 
-   src = fetchFromGitHub {
-     owner = "tinygo-org";
-     repo = "tinygo";
-     rev = "v${version}";
--    hash = "sha256-YqjMk7EF/fyOhsMLcG56FGHfOZSdaFhUbiiHk+SXajY=";
-+    hash = "sha256-jntixwHGg9buWQuu9I47DHUxK1xJbDRHxRMEwKoOhHo=";
-     fetchSubmodules = true;
-     # The public hydra server on `hydra.nixos.org` is configured with
-     # `max_output_size` of 3GB. The purpose of this `postFetch` step
-@@ -45,7 +45,7 @@ buildGoModule rec {
-     '';
-   };
- 
--  vendorHash = "sha256-cTqrvh0w3KQg3P1lCfAez0kqAMBJHQbqS3sx8uqGvEs=";
-+  vendorHash = "sha256-aY1gX++Dc5/G6VFXnP7sBdekk2IKHlenOC0erlB/Quw=";
- 
-   patches = [
-     ./0001-GNUmakefile.patch
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 351482`
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- ledfx
+- ledfx.dist
+- yubioath-flutter
+- yubioath-flutter.debug
+- yubioath-flutter.pubcache
+
+  :white_check_mark: 70 packages built:
+
+- autotiling
+- autotiling.dist
+- eyewitness
+- flashfocus
+- flashfocus.dist
+- i3-balance-workspace
+- i3-balance-workspace.dist
+- i3-resurrect
+- i3-resurrect.dist
+- i3-swallow
+- i3-swallow.dist
+- i3-wk-switch
+- i3a
+- i3a.dist
+- i3altlayout
+- i3altlayout.dist
+- kitti3
+- kitti3.dist
+- normcap
+- normcap.dist
+- nwg-displays
+- nwg-displays.dist
+- nwg-panel
+- nwg-panel.dist
+- nwg-wrapper
+- nwg-wrapper.dist
+- powerline (python312Packages.powerline)
+- powerline.dist (python312Packages.powerline.dist)
+- python311Packages.i3ipc
+- python311Packages.i3ipc.dist
+- python311Packages.mss
+- python311Packages.mss.dist
+- python311Packages.nocturne
+- python311Packages.nocturne.dist
+- python311Packages.nodriver
+- python311Packages.nodriver.dist
+- python311Packages.powerline
+- python311Packages.powerline.dist
+- python311Packages.py3status
+- python311Packages.py3status.dist
+- python311Packages.pyscreenshot
+- python311Packages.pyscreenshot.dist
+- python311Packages.pytest-xvfb
+- python311Packages.pytest-xvfb.dist
+- python311Packages.pyvirtualdisplay
+- python311Packages.pyvirtualdisplay.dist
+- python311Packages.vncdo
+- python311Packages.vncdo.dist
+- python312Packages.i3ipc
+- python312Packages.i3ipc.dist
+- python312Packages.mss
+- python312Packages.mss.dist
+- python312Packages.nocturne
+- python312Packages.nocturne.dist
+- python312Packages.nodriver
+- python312Packages.nodriver.dist
+- python312Packages.py3status
+- python312Packages.py3status.dist
+- python312Packages.pyscreenshot
+- python312Packages.pyscreenshot.dist
+- python312Packages.pytest-xvfb
+- python312Packages.pytest-xvfb.dist
+- python312Packages.pyvirtualdisplay
+- python312Packages.pyvirtualdisplay.dist
+- vncdo (python312Packages.vncdo)
+- vncdo.dist (python312Packages.vncdo.dist)
+- raiseorlaunch
+- raiseorlaunch.dist
+- sway-assign-cgroups
+- sway-contrib.inactive-windows-transparency
+
+---
+### `aarch64-linux`
+
+  :x: 5 packages failed to build:
+
+- ledfx
+- ledfx.dist
+- yubioath-flutter
+- yubioath-flutter.debug
+- yubioath-flutter.pubcache
+
+  :white_check_mark: 70 packages built:
+
+- autotiling
+- autotiling.dist
+- eyewitness
+- flashfocus
+- flashfocus.dist
+- i3-balance-workspace
+- i3-balance-workspace.dist
+- i3-resurrect
+- i3-resurrect.dist
+- i3-swallow
+- i3-swallow.dist
+- i3-wk-switch
+- i3a
+- i3a.dist
+- i3altlayout
+- i3altlayout.dist
+- kitti3
+- kitti3.dist
+- normcap
+- normcap.dist
+- nwg-displays
+- nwg-displays.dist
+- nwg-panel
+- nwg-panel.dist
+- nwg-wrapper
+- nwg-wrapper.dist
+- powerline (python312Packages.powerline)
+- powerline.dist (python312Packages.powerline.dist)
+- python311Packages.i3ipc
+- python311Packages.i3ipc.dist
+- python311Packages.mss
+- python311Packages.mss.dist
+- python311Packages.nocturne
+- python311Packages.nocturne.dist
+- python311Packages.nodriver
+- python311Packages.nodriver.dist
+- python311Packages.powerline
+- python311Packages.powerline.dist
+- python311Packages.py3status
+- python311Packages.py3status.dist
+- python311Packages.pyscreenshot
+- python311Packages.pyscreenshot.dist
+- python311Packages.pytest-xvfb
+- python311Packages.pytest-xvfb.dist
+- python311Packages.pyvirtualdisplay
+- python311Packages.pyvirtualdisplay.dist
+- python311Packages.vncdo
+- python311Packages.vncdo.dist
+- python312Packages.i3ipc
+- python312Packages.i3ipc.dist
+- python312Packages.mss
+- python312Packages.mss.dist
+- python312Packages.nocturne
+- python312Packages.nocturne.dist
+- python312Packages.nodriver
+- python312Packages.nodriver.dist
+- python312Packages.py3status
+- python312Packages.py3status.dist
+- python312Packages.pyscreenshot
+- python312Packages.pyscreenshot.dist
+- python312Packages.pytest-xvfb
+- python312Packages.pytest-xvfb.dist
+- python312Packages.pyvirtualdisplay
+- python312Packages.pyvirtualdisplay.dist
+- vncdo (python312Packages.vncdo)
+- vncdo.dist (python312Packages.vncdo.dist)
+- raiseorlaunch
+- raiseorlaunch.dist
+- sway-assign-cgroups
+- sway-contrib.inactive-windows-transparency

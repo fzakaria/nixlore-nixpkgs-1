@@ -1,45 +1,117 @@
-From: "RudiOnTheAir" <RudiOnTheAir@users.noreply.github.com>
+From: "RudiOnTheAir" <47517341+RudiOnTheAir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stereotool: 10.30 -> 10.41
-Date: Sat, 26 Oct 2024 18:06:28 +0000
-Message-ID: <351498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stereotool: 10.30 -> 10.41
+Date: Sat, 26 Oct 2024 18:06:29 +0000
+Message-ID: <351498.patch.9e49cb2ad9d1@nixpkgs.nixlore.dev>
+In-Reply-To: <351498@nixpkgs.nixlore.dev>
+References: <351498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351498/commits/9e49cb2ad9d1c0d58837ad757a3c5a4af2b401ca
 X-GitHub-Login: RudiOnTheAir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/stereotool/package.nix | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351498
-base-commit: c9816fa0224a1f2f2216f77dcd2a5a8c8a44c8d5
+diff --git a/pkgs/by-name/st/stereotool/package.nix b/pkgs/by-name/st/stereotool/package.nix
+index dd562f3985f9..546ecd44068e 100644
+--- a/pkgs/by-name/st/stereotool/package.nix
++++ b/pkgs/by-name/st/stereotool/package.nix
+@@ -16,7 +16,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "stereotool";
+-  version = "10.30";
++  version = "10.41";
+ 
+   srcs =
+     let
+@@ -35,19 +35,19 @@ stdenv.mkDerivation rec {
+           (fetchurl {
+             name = "alsa";
+             url = "https://download.thimeo.com/stereo_tool_gui_64_${versionNoPoint}";
+-            hash = "sha256-sy1ps4knMlSKVapSQTJ6+8Q7x70/CpRUj7UkWWUkraI=";
++            hash = "sha256-v+e24IHcGBEu/jHw52tzxxb9F7V39N7XYQt0Ln5YAP8=";
+           })
+           # Jack version for 64bits.
+           (fetchurl {
+             name = "jack";
+             url = "https://download.thimeo.com/stereo_tool_gui_jack_64_${versionNoPoint}";
+-            hash = "sha256-sy1ps4knMlSKVapSQTJ6+8Q7x70/CpRUj7UkWWUkraI=";
++            hash = "sha256-v+e24IHcGBEu/jHw52tzxxb9F7V39N7XYQt0Ln5YAP8=";
+           })
+           # Cmd version for 64bits
+           (fetchurl {
+             name = "cmd";
+             url = "https://download.thimeo.com/stereo_tool_cmd_64_${versionNoPoint}";
+-            hash = "sha256-ncrMkuqNkdhfa1l5Ya+EMoeySDTkFshbpXVIvoJdEAc=";
++            hash = "sha256-jYxmwh7L4XCDnhj+hTAGTlm7rjanUk76CtXmhFS8vPU=";
+           })
+         ];
+         # Sources if the system is aarch64-linux
+@@ -55,17 +55,17 @@ stdenv.mkDerivation rec {
+           (fetchurl {
+             name = "alsa";
+             url = "https://download.thimeo.com/stereo_tool_gui_pi2_64_${versionNoPoint}";
+-            hash = "sha256-o4KW7oPPUYrFLKGo/Q+ISrga9EoA7FUZUzuGtYVVT+Y=";
++            hash = "sha256-zKRum8jU5tqgpDjs6ZY0aUnoRXi+tfyOi9ZZDUIGhi4=";
+           })
+           (fetchurl {
+             name = "jack";
+             url = "https://download.thimeo.com/stereo_tool_gui_jack_pi2_64_${versionNoPoint}";
+-            hash = "sha256-o4KW7oPPUYrFLKGo/Q+ISrga9EoA7FUZUzuGtYVVT+Y=";
++            hash = "sha256-zKRum8jU5tqgpDjs6ZY0aUnoRXi+tfyOi9ZZDUIGhi4=";
+           })
+           (fetchurl {
+             name = "cmd";
+             url = "https://download.thimeo.com/stereo_tool_pi2_64_${versionNoPoint}";
+-            hash = "sha256-kzzPh/l+ShvdFnFqTn6CGsj8MlMxikuhi7tThD3qFEk=";
++            hash = "sha256-Z/xfNKN8GxHJ+9OoHw76JWmTWClz0ZJxtwlmg+8wZ3A=";
+           })
+         ];
+         # Sources if the system is aarch32-linux
+@@ -73,17 +73,17 @@ stdenv.mkDerivation rec {
+           (fetchurl {
+             name = "alsa";
+             url = "https://download.thimeo.com/stereo_tool_gui_pi2_${versionNoPoint}";
+-            hash = "sha256-D5e72QabHJPaXhLa06pkS+Q/X6PiRzTn8jF2EpSf41k=";
++            hash = "sha256-DHsWEr7k+QVwkoKndkuDEGDKcH0jGikESfg/5qREjdE=";
+           })
+           (fetchurl {
+             name = "jack";
+             url = "https://download.thimeo.com/stereo_tool_gui_jack_pi2_${versionNoPoint}";
+-            hash = "sha256-D5e72QabHJPaXhLa06pkS+Q/X6PiRzTn8jF2EpSf41k=";
++            hash = "sha256-DHsWEr7k+QVwkoKndkuDEGDKcH0jGikESfg/5qREjdE=";
+           })
+           (fetchurl {
+             name = "cmd";
+             url = "https://download.thimeo.com/stereo_tool_pi2_${versionNoPoint}";
+-            hash = "sha256-RELyXszIVjsAl0qPufLbcqDTKFOTt4Hqp8CsAl56Ybo=";
++            hash = "sha256-fL8nlmp8ZFvcZL9KlH2zcOrDapXMGTdP6wIQ0TxRZZE=";
+           })
+         ];
+         # Sources if the system is 32bits i686
+@@ -92,17 +92,17 @@ stdenv.mkDerivation rec {
+             # The name is the name of this source in the build directory
+             name = "alsa";
+             url = "https://download.thimeo.com/stereo_tool_gui_${versionNoPoint}";
+-            hash = "sha256-JSy88rTlbqIclLIg1HT+OYltve5lw8Q2fH6MIQNouUk=";
++            hash = "sha256-IaLNl1a3IVjlCh566xeT9UlgzHA6NEwBacTuFLrEFxs=";
+           })
+           (fetchurl {
+             name = "jack";
+             url = "https://download.thimeo.com/stereo_tool_gui_jack_${versionNoPoint}";
+-            hash = "sha256-JSy88rTlbqIclLIg1HT+OYltve5lw8Q2fH6MIQNouUk=";
++            hash = "sha256-IaLNl1a3IVjlCh566xeT9UlgzHA6NEwBacTuFLrEFxs=";
+           })
+           (fetchurl {
+             name = "cmd";
+             url = "https://download.thimeo.com/stereo_tool_cmd_${versionNoPoint}";
+-            hash = "sha256-b6v0TJaCaJKZP6uwJmmHek4y51YsK8NoslysljYHcF0=";
++            hash = "sha256-oCGhxQkpT0jNwbWoBnC5nmvVrDjYmr75s3Qq+NftZy0=";
+           })
+         ];
+       }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}"));

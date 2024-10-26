@@ -1,19 +1,17 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlc: adopt
-Date: Sat, 26 Oct 2024 10:16:42 +0000
-Message-ID: <349728.c2439476188@nixpkgs.nixlore.dev>
-In-Reply-To: <349728@nixpkgs.nixlore.dev>
-References: <349728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] host-spawn: init at 1.6.0
+Date: Sat, 26 Oct 2024 11:16:54 +0000
+Message-ID: <349674.c2439511499@nixpkgs.nixlore.dev>
+In-Reply-To: <349674@nixpkgs.nixlore.dev>
+References: <349674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349728#issuecomment-2439476188
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349674#issuecomment-2439511499
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This PR is more like a rewrite. How about making the PR description more detailed?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-A detailed PR description is never a bad idea :)
-
-At least the reformatting should be getting a separate commit for easier review and one for moving to by-name would be great too.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4747

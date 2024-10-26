@@ -1,15 +1,17 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "jensbin" <jensbin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tailwindcss
-Date: Sat, 26 Oct 2024 17:30:13 +0000
-Message-ID: <351137.c2439665315@nixpkgs.nixlore.dev>
-In-Reply-To: <351137@nixpkgs.nixlore.dev>
-References: <351137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager_dmenu: 2.4.0 -> 2.5.0
+Date: Sat, 26 Oct 2024 17:30:31 +0000
+Message-ID: <351087.r2397309509@nixpkgs.nixlore.dev>
+In-Reply-To: <351087@nixpkgs.nixlore.dev>
+References: <351087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351137#issuecomment-2439665315
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351087#pullrequestreview-2397309509
+X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, that's right. I thought I was adding the typography myself, but it's actually already integrated in the bundle. Thanks!
+Approved.
+
+Reviewed-by: jensbin <jensbin@users.noreply.github.com>

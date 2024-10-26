@@ -1,50 +1,76 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] icloudpd: format with nixfmt-rfc-style
-Date: Sat, 26 Oct 2024 17:02:49 +0000
-Message-ID: <351484.patch.1fad6e48dcad@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] icloudpd: use `dependencies` and `build-system`
+Date: Sat, 26 Oct 2024 17:02:50 +0000
+Message-ID: <351484.patch.8cb288ce0481@nixpkgs.nixlore.dev>
 In-Reply-To: <351484@nixpkgs.nixlore.dev>
 References: <351484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351484/commits/1fad6e48dcad32e6791d547838c4556b20d4305f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351484/commits/8cb288ce0481ee13b969d60d86754fccb1fa2929
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ic/icloudpd/package.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/by-name/ic/icloudpd/package.nix | 37 ++++++++++++++--------------
+ 1 file changed, 19 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/by-name/ic/icloudpd/package.nix b/pkgs/by-name/ic/icloudpd/package.nix
-index 4a877b1f6d9c..0da758fc0fd3 100644
+index 0da758fc0fd3..868355dea3be 100644
 --- a/pkgs/by-name/ic/icloudpd/package.nix
 +++ b/pkgs/by-name/ic/icloudpd/package.nix
-@@ -1,9 +1,10 @@
--{ lib
--, python3Packages
--, fetchFromGitHub
--, nix-update-script
--, testers
--, icloudpd
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  testers,
-+  icloudpd,
- }:
+@@ -21,34 +21,35 @@ python3Packages.buildPythonApplication rec {
  
- python3Packages.buildPythonApplication rec {
-@@ -79,6 +80,9 @@ python3Packages.buildPythonApplication rec {
-     description = "iCloud Photos Downloader";
-     license = licenses.mit;
-     mainProgram = "icloudpd";
--    maintainers = with maintainers; [ anpin jnsgruk ];
-+    maintainers = with maintainers; [
-+      anpin
-+      jnsgruk
-+    ];
-   };
- }
+   pythonRelaxDeps = true;
+ 
+-  propagatedBuildInputs = with python3Packages; [
+-    wheel
+-    setuptools
+-    requests
+-    schema
+-    click
+-    python-dateutil
+-    tqdm
+-    piexif
+-    urllib3
+-    six
+-    tzlocal
+-    pytz
++  dependencies = with python3Packages; [
+     certifi
++    click
++    flask
+     keyring
+     keyrings-alt
++    piexif
++    python-dateutil
++    pytz
++    requests
++    schema
++    six
++    srp
++    tqdm
+     typing-extensions
+-    flask
++    tzlocal
++    urllib3
+     waitress
+-    srp
++    wheel
+   ];
+ 
++  build-system = with python3Packages; [ setuptools ];
++
+   nativeCheckInputs = with python3Packages; [
+-    pytestCheckHook
+-    mock
+     freezegun
+-    vcrpy
++    mock
+     pytest-timeout
++    pytestCheckHook
++    vcrpy
+   ];
+ 
+   disabledTests = [

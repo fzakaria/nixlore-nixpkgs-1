@@ -1,46 +1,44 @@
 From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] stfl: link with libiconv on darwin
-Date: Sat, 26 Oct 2024 18:14:48 +0000
-Message-ID: <351499.patch.a3600cc7abde@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] stfl: 0.24 -> 0.24-unstable-2021-11-29
+Date: Sat, 26 Oct 2024 18:14:49 +0000
+Message-ID: <351499.patch.bd6feec224fd@nixpkgs.nixlore.dev>
 In-Reply-To: <351499@nixpkgs.nixlore.dev>
 References: <351499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351499/commits/a3600cc7abde2e2cab2ddc683e784cfaf0c13e65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351499/commits/bd6feec224fdf2f44b99d33304905bc3c6a5aa15
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+update repo to https://github.com/newsboat/stfl as previous is no longer
+available
 ---
- pkgs/development/libraries/stfl/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/stfl/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/libraries/stfl/default.nix b/pkgs/development/libraries/stfl/default.nix
-index 91a41ac35298..fe6278a1d78b 100644
+index fe6278a1d78b..db1b0200cd91 100644
 --- a/pkgs/development/libraries/stfl/default.nix
 +++ b/pkgs/development/libraries/stfl/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, ncurses, libiconv }:
-+{ lib, stdenv, fetchurl, ncurses }:
+@@ -1,12 +1,14 @@
+-{ lib, stdenv, fetchurl, ncurses }:
++{ lib, stdenv, fetchFromGitHub, ncurses }:
  
  stdenv.mkDerivation rec {
    pname = "stfl";
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+-  version = "0.24";
++  version = "0.24-unstable-2021-11-29";
  
-   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
- 
--  buildInputs = [ ncurses libiconv ];
-+  buildInputs = [ ncurses ];
- 
-   # Silence warnings related to use of implicitly declared library functions and implicit ints.
-   # TODO: Remove and/or fix with patches the next time this package is updated.
-@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
-       "-Wno-error=implicit-function-declaration"
-       "-Wno-error=implicit-int"
-     ];
-+  } // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    NIX_LDFLAGS = "-liconv";
+-  src = fetchurl {
+-    url = "http://www.clifford.at/stfl/stfl-${version}.tar.gz";
+-    sha256 = "1460d5lc780p3q38l3wc9jfr2a7zlyrcra0li65aynj738cam9yl";
++  src = fetchFromGitHub {
++    owner ="newsboat";
++    repo = "stfl";
++    rev = "c2c10b8a50fef613c0aacdc5d06a0fa610bf79e9";
++    hash = "sha256-os1yQ6o4m7yBiEZQIPP64diRleIr7FtuQucUbWs4A6k=";
    };
  
-   preBuild = ''
+   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];

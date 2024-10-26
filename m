@@ -1,23 +1,26 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.10.15.08.02.stable_03 -> 0.2024.10.23.14.49.stable_00
-Date: Sat, 26 Oct 2024 14:20:12 +0000
-Message-ID: <350987.r2397262373@nixpkgs.nixlore.dev>
-In-Reply-To: <350987@nixpkgs.nixlore.dev>
-References: <350987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] your_spotify: 1.10.1 -> 1.11.0
+Date: Sat, 26 Oct 2024 14:56:26 +0000
+Message-ID: <350978.c2439609609@nixpkgs.nixlore.dev>
+In-Reply-To: <350978@nixpkgs.nixlore.dev>
+References: <350978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350987#pullrequestreview-2397262373
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350978#issuecomment-2439609609
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Result of `nixpkgs-review pr 350987` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-  1 package built:
+Command: `nixpkgs-review pr 350978`
 
-- warp-terminal
+---
+### `x86_64-linux`
 
-Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
+  :white_check_mark: 1 package built:
+
+- your_spotify

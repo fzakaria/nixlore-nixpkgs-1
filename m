@@ -1,37 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] ansible: 2.17.4 -> 2.17.5
-Date: Sat, 26 Oct 2024 00:15:55 +0000
-Message-ID: <351309.patch.3486ea133eff@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] audiobookshelf: 2.16.0 -> 2.16.1
+Date: Sat, 26 Oct 2024 00:15:56 +0000
+Message-ID: <351309.patch.35071f05d291@nixpkgs.nixlore.dev>
 In-Reply-To: <351309@nixpkgs.nixlore.dev>
 References: <351309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351309/commits/3486ea133eff63c1759a7f3f5328d68305f1e37c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351309/commits/35071f05d29159a4018d3a74af20fa635b56df42
 X-GitHub-Login: fbettag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/advplyr/audiobookshelf/releases/tag/v2.16.1
 ---
- pkgs/development/python-modules/ansible/core.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/au/audiobookshelf/source.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
-index fc0e5f9ab36e..42b60a1b59f3 100644
---- a/pkgs/development/python-modules/ansible/core.nix
-+++ b/pkgs/development/python-modules/ansible/core.nix
-@@ -30,12 +30,12 @@
- 
- buildPythonPackage rec {
-   pname = "ansible-core";
--  version = "2.17.4";
-+  version = "2.17.5";
- 
-   src = fetchPypi {
-     pname = "ansible_core";
-     inherit version;
--    hash = "sha256-RKHzAHZ5ZTa6JFXK0Y025ihw8E5jLjyi6+lw176s8k0=";
-+    hash = "sha256-rn9R/RPcnVfJvNQ+8j+cJVyo8Y9LXAARpPm3JNksWo4=";
-   };
- 
-   # ansible_connection is already wrapped, so don't pass it through
+diff --git a/pkgs/by-name/au/audiobookshelf/source.json b/pkgs/by-name/au/audiobookshelf/source.json
+index c478742a9876..9fd9317d4640 100644
+--- a/pkgs/by-name/au/audiobookshelf/source.json
++++ b/pkgs/by-name/au/audiobookshelf/source.json
+@@ -1,9 +1,9 @@
+ {
+   "owner": "advplyr",
+   "repo": "audiobookshelf",
+-  "rev": "fba9cce82ec1a94e002d34a6b012eadf34c759a0",
+-  "hash": "sha256-BoNveMooYfRPKUJK5aqzeKVmY4MNyH9FwO0/EON2cZY=",
+-  "version": "2.16.0",
+-  "depsHash": "sha256-yr5k151jGGT3O2CfDfdKfN7s2e8tUdrS8PWA5tX1BMA=",
+-  "clientDepsHash": "sha256-LJk+cbW3JTzUl6M0PqWj3tLWx29bGYgG+HohCiFoaME="
++  "rev": "50fd659749128a321ecc3284e128d014433145a9",
++  "hash": "sha256-lYzzzH2heSj0doPfAEWL+pTP9wTsTzLb3+Fu0DHD1w0=",
++  "version": "2.16.1",
++  "depsHash": "sha256-7kA1AusnF7iDMACd9lQ8wbdbtjtouh9qu1J8EzzYUrQ=",
++  "clientDepsHash": "sha256-NwOkMdlmh+tQCWKrbKBbf9XPA3mtz7S3VrGwvpBS0Rc="
+ }

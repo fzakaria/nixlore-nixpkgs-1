@@ -1,47 +1,38 @@
-From: "lucacome" <lucacome@users.noreply.github.com>
+From: "Luca Comellini" <luca.com@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-nginx-exporter: fix build info
-Date: Sat, 26 Oct 2024 00:14:24 +0000
-Message-ID: <351308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-nginx-exporter: fix build info
+Date: Sat, 26 Oct 2024 00:14:25 +0000
+Message-ID: <351308.patch.2aa2b0c423a3@nixpkgs.nixlore.dev>
+In-Reply-To: <351308@nixpkgs.nixlore.dev>
+References: <351308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351308/commits/2aa2b0c423a332e79950d7564fd8b7b8a70e3d81
 X-GitHub-Login: lucacome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated `ldflags` to use the correct variables.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/monitoring/prometheus/nginx-exporter.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351308
-base-commit: 9a415c28ae33047988090cf0af2dac3311f3e2a2
+diff --git a/pkgs/servers/monitoring/prometheus/nginx-exporter.nix b/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
+index 474067622453..6a5c9e0ae8cc 100644
+--- a/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
+@@ -13,7 +13,14 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-qmyqAbwQYgUFFQwCLakQGta2XMGCbCOvCB93S8/TWIs=";
+ 
+-  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
++  ldflags = let t = "github.com/prometheus/common/version"; in [
++    "-s"
++    "-w"
++    "-X ${t}.Version=${version}"
++    "-X ${t}.Branch=unknown"
++    "-X ${t}.BuildUser=nix@nixpkgs"
++    "-X ${t}.BuildDate=unknown"
++  ];
+ 
+   passthru.tests = { inherit (nixosTests.prometheus-exporters) nginx; };
+ 

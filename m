@@ -1,27 +1,17 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
-Date: Sat, 26 Oct 2024 19:37:00 +0000
-Message-ID: <338264.rc1817917705@nixpkgs.nixlore.dev>
-In-Reply-To: <338264.patch.097532a3ccd2@nixpkgs.nixlore.dev>
-References: <338264@nixpkgs.nixlore.dev> <338264.patch.097532a3ccd2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: browser login redirect
+Date: Sat, 26 Oct 2024 19:46:11 +0000
+Message-ID: <338413.r2397348117@nixpkgs.nixlore.dev>
+In-Reply-To: <338413@nixpkgs.nixlore.dev>
+References: <338413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#discussion_r1817917705
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338413#pullrequestreview-2397348117
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-> @@ -117,8 +101,161 @@ let
-> [...]
-> +      else if stdenv.hostPlatform.system == "x86_64-darwin" then
-> +        fetchurl {
-> +          url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-darwin-x86_64";
-> +          hash = "sha256-LraN6MSVJQ3NzkyeLl5LvGxf+VNDJiVo/dVJIkyF1jU=";
-> +        }
-> +      else
-> +        fetchurl {
-> +          # stdenv.hostPlatform.system == "aarch64-darwin"
+Hi, first things first, I would like to apologize for my **very long** response time. To be honest, I don't have much to say other that I was willing to give a proper test to your PR and as I couldn't succeed to, I just forgot about it 😶.
 
-also here it assumes there's only 4 possible platform combinations
+Now that's said, get back to the PR, shall we! Thanks for bringing back this nice QoL feature. It looks good, and appflowy is still running fine (for what I've tested, at least). However, from what I've come across online it will not be sufficient to implement a proper browser redirection as we would need the OS to be aware that appflowy is the default app to open for this given mime type (as you said on appflowy discord). As far as I'm aware, this will require creating a dedicated nixos module ([see the nixos option](https://search.nixos.org/options?channel=24.05&show=xdg.mime.defaultApplications&from=0&size=50&sort=relevance&type=packages&query=xdg)), this would be awesome if you could make a little one!

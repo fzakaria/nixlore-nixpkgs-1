@@ -1,68 +1,84 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Jordan Williams" <jordan@jwillikers.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] scx.full: init
-Date: Sat, 26 Oct 2024 00:16:48 +0000
-Message-ID: <351309.patch.e24aaf4f6390@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] nagiosPlugins.check_interfaces: init at 1.4.4 (#349568)
+Date: Sat, 26 Oct 2024 00:16:49 +0000
+Message-ID: <351309.patch.4dece45afd70@nixpkgs.nixlore.dev>
 In-Reply-To: <351309@nixpkgs.nixlore.dev>
 References: <351309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351309/commits/e24aaf4f6390a4719dbcbcec2f92debc249b1809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351309/commits/4dece45afd70bc24afe518ec5ce89c776ee57ba5
 X-GitHub-Login: fbettag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package combines the Rust and C based schedulers.
-This is likely to be the default in the upcoming nixos module.
 ---
- pkgs/os-specific/linux/scx/default.nix  |  1 +
- pkgs/os-specific/linux/scx/scx_full.nix | 28 +++++++++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/os-specific/linux/scx/scx_full.nix
+ .../check_interfaces/default.nix              | 46 +++++++++++++++++++
+ .../monitoring/nagios-plugins/plugins.nix     |  1 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/nagios-plugins/check_interfaces/default.nix
 
-diff --git a/pkgs/os-specific/linux/scx/default.nix b/pkgs/os-specific/linux/scx/default.nix
-index 807216ba1799..e064e45c50cb 100644
---- a/pkgs/os-specific/linux/scx/default.nix
-+++ b/pkgs/os-specific/linux/scx/default.nix
-@@ -70,6 +70,7 @@ let
-     { rustland = import ./scx_rustland; }
-     { rusty = import ./scx_rusty; }
-     { csheds = import ./scx_csheds.nix; }
-+    { full = import ./scx_full.nix; }
-   ];
- in
- (lib.mapAttrs (name: scheduler: callPackage scheduler { inherit mkScxScheduler; }) schedulers)
-diff --git a/pkgs/os-specific/linux/scx/scx_full.nix b/pkgs/os-specific/linux/scx/scx_full.nix
+diff --git a/pkgs/servers/monitoring/nagios-plugins/check_interfaces/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_interfaces/default.nix
 new file mode 100644
-index 000000000000..48254ee4c2c8
+index 000000000000..510e69702c5f
 --- /dev/null
-+++ b/pkgs/os-specific/linux/scx/scx_full.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/servers/monitoring/nagios-plugins/check_interfaces/default.nix
+@@ -0,0 +1,46 @@
 +{
-+  stdenv,
++  check_interfaces,
++  fetchurl,
 +  lib,
-+  scx,
-+  mkScxScheduler,
++  net-snmp,
++  nix-update-script,
++  stdenv,
++  testers,
 +}:
-+scx.csheds.overrideAttrs (oldAttrs: {
-+  pname = "scx_full";
-+  postInstall =
-+    (oldAttrs.postInstall or "")
-+    + ''
-+      cp ${lib.getExe scx.bpfland} $out/bin/
-+      cp ${lib.getExe scx.lavd} $out/bin/
-+      cp ${lib.getExe scx.layered} $out/bin/
-+      cp ${lib.getExe scx.rlfifo} $out/bin/
-+      cp ${lib.getExe scx.rustland} $out/bin/
-+      cp ${lib.getExe scx.rusty} $out/bin/
-+    '';
++stdenv.mkDerivation rec {
++  pname = "check_interfaces";
++  version = "1.4.4";
 +
-+  meta = oldAttrs.meta // {
-+    description = "Sched-ext C and Rust userspace schedulers";
-+    longDescription = ''
-+      This includes C based schedulers such as scx_central, scx_flatcg,
-+      scx_pair, scx_qmap, scx_simple, scx_userland and Rust based schedulers
-+      like scx_rustland, scx_bpfland, scx_lavd, scx_layered, scx_rlfifo.
-+    '';
++  src = fetchurl {
++    url = "https://github.com/NETWAYS/check_interfaces/releases/download/v${version}/check_interfaces-${version}.tar.gz";
++    hash = "sha256-sQ2lee2gxyrl455tumMJ4EbKc8mYEDXl18Wik6daf5Q=";
 +  };
-+})
++
++  buildInputs = [ net-snmp ];
++
++  configureFlags = [ "--libexecdir=${placeholder "out"}/bin" ];
++
++  enableParallelBuilding = true;
++
++  postInstall = ''
++    # Remove unnecessary header files
++    rm --recursive $out/include
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.version = testers.testVersion {
++      package = check_interfaces;
++    };
++  };
++
++  meta = with lib; {
++    changelog = "https://github.com/NETWAYS/check_interfaces/releases/tag/v${version}";
++    description = "Icinga check plugin for network hardware interfaces";
++    homepage = "https://github.com/NETWAYS/check_interfaces/";
++    license = with licenses; [ gpl2Only ];
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ jwillikers ];
++    mainProgram = "check_interfaces";
++  };
++}
+diff --git a/pkgs/servers/monitoring/nagios-plugins/plugins.nix b/pkgs/servers/monitoring/nagios-plugins/plugins.nix
+index e4adccaa10e0..4e6f41104eba 100644
+--- a/pkgs/servers/monitoring/nagios-plugins/plugins.nix
++++ b/pkgs/servers/monitoring/nagios-plugins/plugins.nix
+@@ -2,6 +2,7 @@
+ 
+ {
+   check_esxi_hardware = callPackage ./check_esxi_hardware { };
++  check_interfaces = callPackage ./check_interfaces { };
+   check_openvpn = callPackage ./check_openvpn { };
+   check_smartmon = callPackage ./check_smartmon { };
+   check_ssl_cert = callPackage ./check_ssl_cert { };

@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tclPackages: init
-Date: Sat, 26 Oct 2024 16:23:15 +0000
-Message-ID: <344716.merged.1729959795@nixpkgs.nixlore.dev>
-In-Reply-To: <344716@nixpkgs.nixlore.dev>
-References: <344716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsop: init at 0.3.9
+Date: Sat, 26 Oct 2024 19:06:05 +0000
+Message-ID: <344650.merged.1729969565@nixpkgs.nixlore.dev>
+In-Reply-To: <344650@nixpkgs.nixlore.dev>
+References: <344650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344716
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344650
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00d5b58b53527392abc282a6323941d508e558bd.
+Merged into master as e3b7ada41072d05116bb320a6364b3b7b00efb84.

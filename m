@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages.NetSNMP: add patch to support modern SHA algorithms for authentication
-Date: Sat, 26 Oct 2024 08:51:47 +0000
-Message-ID: <349861.c2439437123@nixpkgs.nixlore.dev>
-In-Reply-To: <349861@nixpkgs.nixlore.dev>
-References: <349861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packetry: init at 0.2.2
+Date: Sat, 26 Oct 2024 09:23:32 +0000
+Message-ID: <349828.c2439445709@nixpkgs.nixlore.dev>
+In-Reply-To: <349828@nixpkgs.nixlore.dev>
+References: <349828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349861#issuecomment-2439437123
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349828#issuecomment-2439445709
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build perlPackages.NetSNMP
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/351392

@@ -1,42 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.radios: 0.3.1 -> 0.3.2
-Date: Sat, 26 Oct 2024 03:37:41 +0000
-Message-ID: <351333.patch.6ad0478bbe6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.radios: modernize
+Date: Sat, 26 Oct 2024 03:37:42 +0000
+Message-ID: <351333.patch.b64a7822e9a6@nixpkgs.nixlore.dev>
 In-Reply-To: <351333@nixpkgs.nixlore.dev>
 References: <351333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351333/commits/6ad0478bbe6aca440f33aa06fcbed5f3059e2c19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351333/commits/b64a7822e9a6ffbf83c7a4a0b2b73f224f33086c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/radios/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/radios/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/radios/default.nix b/pkgs/development/python-modules/radios/default.nix
-index 241e95a18985..4bf3adde50b3 100644
+index 4bf3adde50b3..ee5d92533524 100644
 --- a/pkgs/development/python-modules/radios/default.nix
 +++ b/pkgs/development/python-modules/radios/default.nix
-@@ -20,7 +20,7 @@
+@@ -15,6 +15,7 @@
+   yarl,
+   aresponses,
+   pytest-asyncio,
++  pytest-cov-stub,
+   pytestCheckHook,
+ }:
  
- buildPythonPackage rec {
-   pname = "radios";
--  version = "0.3.1";
-+  version = "0.3.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -28,8 +28,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "frenck";
-     repo = "python-radios";
--    rev = "v${version}";
--    hash = "sha256-c0zfpfEdZvjvKtwGcNLLgEkBihhtz/wouHuYRLCxtBY=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-GXiLwwjZ/pN3HquzLLWq/2EfhmrJyCXq0sovIGRB3uQ=";
-   };
+@@ -34,17 +35,14 @@ buildPythonPackage rec {
  
    postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace "0.0.0" "${version}" \
+-      --replace "--cov" ""
++      --replace-fail 'version = "0.0.0"' 'version = "${version}"'
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+   ];
+ 
+-  pythonRelaxDeps = [ "pycountry" ];
+-
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiodns
+     aiohttp
+     awesomeversion
+@@ -59,6 +57,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     aresponses
+     pytest-asyncio
++    pytest-cov-stub
+     pytestCheckHook
+   ];
+ 

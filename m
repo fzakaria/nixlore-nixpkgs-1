@@ -1,47 +1,36 @@
-From: "LoCrealloc" <LoCrealloc@users.noreply.github.com>
+From: "LoC" <loc@locrealloc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ytdl-sub: init at 2024.10.26
-Date: Sat, 26 Oct 2024 19:31:05 +0000
-Message-ID: <351514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add loc
+Date: Sat, 26 Oct 2024 19:31:06 +0000
+Message-ID: <351514.patch.4e52baa7e2b1@nixpkgs.nixlore.dev>
+In-Reply-To: <351514@nixpkgs.nixlore.dev>
+References: <351514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351514/commits/4e52baa7e2b13b143bf4b22bb8b505b916c99785
 X-GitHub-Login: LoCrealloc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jmbannon/ytdl-sub
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351514
-base-commit: 0c98c85c8ce83d854cb8ccce3b0d691a75f0d21b
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 76d7164710bd..daf87dcea90d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12390,6 +12390,13 @@
+     githubId = 169170;
+     name = "Mathias Schreck";
+   };
++  loc = {
++    matrix = "@loc:locrealloc.de";
++    github = "LoCrealloc";
++    githubId = 64095253;
++    name = "LoC";
++    keys = [ { fingerprint = "DCCE F73B 209A 6024 CAE7  F926 5563 EB4A 8634 4F15"; } ];
++  };
+   locallycompact = {
+     email = "dan.firth@homotopic.tech";
+     github = "locallycompact";

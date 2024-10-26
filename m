@@ -1,66 +1,69 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] python312Packages.tenacity: 8.4.1 -> 9.0.0
-Date: Sat, 26 Oct 2024 00:04:41 +0000
-Message-ID: <351307.patch.dbda559896a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] python312Packages.doorbirdpy: 3.0.3 -> 3.0.5
+Date: Sat, 26 Oct 2024 00:04:42 +0000
+Message-ID: <351307.patch.0aa7b78120ef@nixpkgs.nixlore.dev>
 In-Reply-To: <351307@nixpkgs.nixlore.dev>
 References: <351307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351307/commits/dbda559896a98379319cf8f78d2d480e700b9b48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351307/commits/0aa7b78120ef1f155d7db6dd6df5d9fc12704f84
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jd/tenacity/releases/tag/8.4.2
-https://github.com/jd/tenacity/releases/tag/8.5.0
-https://github.com/jd/tenacity/releases/tag/9.0.0
+https://gitlab.com/klikini/doorbirdpy/-/tags/3.0.5
 ---
- .../development/python-modules/tenacity/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ .../python-modules/doorbirdpy/default.nix         | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tenacity/default.nix b/pkgs/development/python-modules/tenacity/default.nix
-index 5ac8b3e2c963..0def5a032243 100644
---- a/pkgs/development/python-modules/tenacity/default.nix
-+++ b/pkgs/development/python-modules/tenacity/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  pbr,
+diff --git a/pkgs/development/python-modules/doorbirdpy/default.nix b/pkgs/development/python-modules/doorbirdpy/default.nix
+index acb4fab9c31b..b0ae8cfcea08 100644
+--- a/pkgs/development/python-modules/doorbirdpy/default.nix
++++ b/pkgs/development/python-modules/doorbirdpy/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitLab,
+   setuptools,
+   aiohttp,
++  tenacity,
+   aioresponses,
    pytest-asyncio,
    pytestCheckHook,
-   pythonOlder,
-@@ -13,20 +12,17 @@
+@@ -11,19 +12,22 @@
  
  buildPythonPackage rec {
-   pname = "tenacity";
--  version = "8.4.1";
--  format = "pyproject";
-+  version = "9.0.0";
-+  pyproject = true;
+   pname = "doorbirdpy";
+-  version = "3.0.3";
++  version = "3.0.5";
+   pyproject = true;
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-VLFBK4eN334fFXfNSVJ7rYze8yQhvVmb6sDGw/EFgv0=";
-+    hash = "sha256-gH83ypfWKqNhJk1Jew4x6SuAJwRJQr+nVhYNkIMg1zs=";
+   src = fetchFromGitLab {
+     owner = "klikini";
+     repo = "doorbirdpy";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-0UvzMFYKM/Sb9B2XwZwl+a9v7lTxAc1H59vR88VwDww=";
++    hash = "sha256-SVkprX9fMy1uGixsxsE7gbUJndvl+V/kle3Rq34S6Hs=";
    };
  
--  nativeBuildInputs = [
--    pbr
--    setuptools-scm
--  ];
-+  build-system = [ setuptools-scm ];
+   build-system = [ setuptools ];
+ 
+-  dependencies = [ aiohttp ];
++  dependencies = [
++    aiohttp
++    tenacity
++  ];
  
    nativeCheckInputs = [
-     pytest-asyncio
-@@ -39,6 +35,7 @@ buildPythonPackage rec {
+     aioresponses
+@@ -31,6 +35,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  disabledTests = [
++    # connection error on mock host
++    "test_info_auth_fails"
++  ];
++
+   pythonImportsCheck = [ "doorbirdpy" ];
  
    meta = with lib; {
-     homepage = "https://github.com/jd/tenacity";
-+    changelog = "https://github.com/jd/tenacity/releases/tag/${version}";
-     description = "Retrying library for Python";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ jakewaksbaum ];

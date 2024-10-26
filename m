@@ -1,17 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "George-Miao" <George-Miao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update graylog
-Date: Sat, 26 Oct 2024 19:10:38 +0000
-Message-ID: <349057.r2397321961@nixpkgs.nixlore.dev>
-In-Reply-To: <349057@nixpkgs.nixlore.dev>
-References: <349057@nixpkgs.nixlore.dev>
+Subject: Re: Unable to open link in plex-desktop
+Date: Sat, 26 Oct 2024 19:31:44 +0000
+Message-ID: <349158.c2439712899@nixpkgs.nixlore.dev>
+In-Reply-To: <349158@nixpkgs.nixlore.dev>
+References: <349158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349057#pullrequestreview-2397321961
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349158#issuecomment-2439712899
+X-GitHub-Login: George-Miao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Generally I'm okay with removing the package, but not with the package default change.
+[Updated](https://github.com/George-Miao/nix-config/commit/d8e0c459c7c9ffe0c1d60d0f64077504b1826ace) lock, still no good unfortunately

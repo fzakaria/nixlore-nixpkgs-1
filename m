@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: 0.31.1 -> 0.31.2
-Date: Sat, 26 Oct 2024 18:33:12 +0000
-Message-ID: <350669.merged.1729967592@nixpkgs.nixlore.dev>
-In-Reply-To: <350669@nixpkgs.nixlore.dev>
-References: <350669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.py3to2: remove
+Date: Sat, 26 Oct 2024 21:04:34 +0000
+Message-ID: <350661.c2439735998@nixpkgs.nixlore.dev>
+In-Reply-To: <350661@nixpkgs.nixlore.dev>
+References: <350661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350669
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350661#issuecomment-2439735998
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df77812ee0bdd29c6c53822baafa414d8fc7ff12.
+> Let's go on with #337284. My changes were only focusing on getting `arelle` to build.
+
+Alright. I also improved the other PR a bit further.

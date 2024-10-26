@@ -1,39 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] python312Packages.linear-garage-door: relax tenacity constraint
-Date: Sat, 26 Oct 2024 00:04:46 +0000
-Message-ID: <351307.patch.9e75ee84b714@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] python312Packages.py-aosmith: relax tenacity constraint, modernize
+Date: Sat, 26 Oct 2024 00:04:47 +0000
+Message-ID: <351307.patch.8ec577c8e922@nixpkgs.nixlore.dev>
 In-Reply-To: <351307@nixpkgs.nixlore.dev>
 References: <351307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351307/commits/9e75ee84b71449b5d0d14cfd7e309a78fae0297d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351307/commits/8ec577c8e9224152b07a8b70396d505cbba6cfe7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/linear-garage-door/default.nix         | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/py-aosmith/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/linear-garage-door/default.nix b/pkgs/development/python-modules/linear-garage-door/default.nix
-index 1a8bfb796410..f3ea213b038b 100644
---- a/pkgs/development/python-modules/linear-garage-door/default.nix
-+++ b/pkgs/development/python-modules/linear-garage-door/default.nix
-@@ -23,14 +23,10 @@ buildPythonPackage rec {
-     hash = "sha256-ibOCqy7krIVC7N75SwEyUII3Tknb60nwA+zGbjOENv4=";
+diff --git a/pkgs/development/python-modules/py-aosmith/default.nix b/pkgs/development/python-modules/py-aosmith/default.nix
+index 5b504e647ea6..199011b934b1 100644
+--- a/pkgs/development/python-modules/py-aosmith/default.nix
++++ b/pkgs/development/python-modules/py-aosmith/default.nix
+@@ -22,9 +22,11 @@ buildPythonPackage rec {
+     hash = "sha256-TjBjyWxBPrZEY/o1DZ+GiFTHTW37WwFN0oyJSyGru28=";
    };
  
--  postPatch = ''
--    sed -i pyproject.toml \
--      -e "/--cov/d" \
--      -e "/--no-cov/d"
--  '';
--
-   build-system = [ poetry-core ];
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
  
+-  propagatedBuildInputs = [
 +  pythonRelaxDeps = [ "tenacity" ];
 +
-   dependencies = [
++  dependencies = [
      aiohttp
-     dnspython
+     tenacity
+   ];

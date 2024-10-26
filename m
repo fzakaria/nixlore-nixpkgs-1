@@ -1,15 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-go-grpc: mark as unmaintained
-Date: Thu, 24 Oct 2024 11:09:16 +0000
-Message-ID: <332177.merged.1729768156@nixpkgs.nixlore.dev>
-In-Reply-To: <332177@nixpkgs.nixlore.dev>
-References: <332177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openthread-border-router: init at unstable-2024-10-18
+Date: Sat, 26 Oct 2024 19:16:51 +0000
+Message-ID: <332296.c2439699973@nixpkgs.nixlore.dev>
+In-Reply-To: <332296@nixpkgs.nixlore.dev>
+References: <332296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332177
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#issuecomment-2439699973
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95ad045799e825646d3d5fb8950fb98b035af557.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2060

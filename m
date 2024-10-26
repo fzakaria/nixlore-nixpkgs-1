@@ -1,49 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.zeversolar: init at 0.3.2
-Date: Sat, 26 Oct 2024 11:07:41 +0000
-Message-ID: <351416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.retry2: init at 0.9.5
+Date: Sat, 26 Oct 2024 11:07:42 +0000
+Message-ID: <351416.patch.af559eccc7f9@nixpkgs.nixlore.dev>
+In-Reply-To: <351416@nixpkgs.nixlore.dev>
+References: <351416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351416/commits/af559eccc7f9ea80f2f32432840b2be45a35ce19
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to interact with the local CGI provided by ZeverSolar
+Retry decorator
 
-https://github.com/kvanzuijlen/zeversolar
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/eSAMTrade/retry
 ---
+ .../python-modules/retry2/default.nix         | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/retry2/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351416
-base-commit: c93e398e719021a9ad9da56af1589d23029f3cea
+diff --git a/pkgs/development/python-modules/retry2/default.nix b/pkgs/development/python-modules/retry2/default.nix
+new file mode 100644
+index 000000000000..f0724f472a3c
+--- /dev/null
++++ b/pkgs/development/python-modules/retry2/default.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildPythonPackage,
++  decorator,
++  fetchFromGitHub,
++  pbr,
++  pytestCheckHook,
++  pythonOlder,
++}:
++
++buildPythonPackage rec {
++  pname = "retry2";
++  version = "0.9.5";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "eSAMTrade";
++    repo = "retry";
++    rev = "refs/tags/${version}";
++    hash = "sha256-RxOEekkmMRl2OQW2scFWbMQiFXcH0sbd+k9R8uul0uY=";
++  };
++
++  env.PBR_VERSION = version;
++
++  build-system = [ pbr ];
++
++  dependencies = [ decorator ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "retry" ];
++
++  meta = {
++    description = "Retry decorator";
++    homepage = "https://github.com/eSAMTrade/retry";
++    changelog = "https://github.com/eSAMTrade/retry/blob/${src.rev}/ChangeLog";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c09180a5bd4b..9218ef9ea86d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13673,6 +13673,8 @@ self: super: with self; {
+ 
+   retry-decorator = callPackage ../development/python-modules/retry-decorator { };
+ 
++  retry2 = callPackage ../development/python-modules/retry2 { };
++
+   retrying = callPackage ../development/python-modules/retrying { };
+ 
+   returns = callPackage ../development/python-modules/returns { };

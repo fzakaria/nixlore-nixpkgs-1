@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: update platform documentation for the new Darwin SDK pattern
-Date: Sat, 26 Oct 2024 01:00:01 +0000
-Message-ID: <350395.rc1817489873@nixpkgs.nixlore.dev>
-In-Reply-To: <350395.rc1812334716@nixpkgs.nixlore.dev>
-References: <350395@nixpkgs.nixlore.dev> <350395.rc1812334716@nixpkgs.nixlore.dev>
+Date: Sat, 26 Oct 2024 01:01:40 +0000
+Message-ID: <350395.rc1817491838@nixpkgs.nixlore.dev>
+In-Reply-To: <350395.rc1812336161@nixpkgs.nixlore.dev>
+References: <350395@nixpkgs.nixlore.dev> <350395.rc1812336161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350395#discussion_r1817489873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350395#discussion_r1817491838
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
 > @@ -46,22 +46,195 @@ Some common issues when packaging software for Darwin:
 > [...]
-> +  stdenv.mkDerivation {
-> +    name = "baz-1.2.3";
-> +    # ...
-> +    buildInputs = [ apple-sdk_12 libfoo ]; # Builds with the 12.3 SDK
-> +  }
-> +  ```
+> +  - libsbuf
 > +
-> +- Many of the SDK libraries are built from source (typically corresponding to the source releases for the latest release of macOS). Several of these are propagated to your package automatically. They can be accessed via the `darwin` package set.
+> +  Other common libraries are available in Darwin-specific versions with modifications from Apple. Note that these packages may be made the default on Darwin in the future.
+> +
+> +  - ICU (compatible with the top-level icu package, but it also provides `libicucore.B.dylib` with an ABI compatible with the Darwin system version)
+> +  - libpcap (compatible with the top-level libpcap, but it includes Darwin-specific extensions)
+> +
+> +- The legacy SDKs packages are still available in the `darwin` package set under their existing names, but all packages in these SDKs (frameworks, libraries, etc) have been replaced with stubs containing a readme advising you to read this documentation for how to update your derivation to use the new pattern. Note that the new SDK pattern uses the name `apple-sdk` to better align with nixpkgs naming conventions.
 
-I added a call out in contrast to linking system libraries with text-based stubs.
+I wanted to make it clear these legacy frameworks do nothing, and that’s expected behavior.

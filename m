@@ -1,17 +1,26 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/transmission: improvements
-Date: Sat, 26 Oct 2024 07:03:10 +0000
-Message-ID: <350085.c2439406062@nixpkgs.nixlore.dev>
-In-Reply-To: <350085@nixpkgs.nixlore.dev>
-References: <350085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] n8n: 1.61.0 -> 1.64.0, drop maintainer freezeboy
+Date: Sat, 26 Oct 2024 08:00:46 +0000
+Message-ID: <350101.c2439423200@nixpkgs.nixlore.dev>
+In-Reply-To: <350101@nixpkgs.nixlore.dev>
+References: <350101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350085#issuecomment-2439406062
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350101#issuecomment-2439423200
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How is this?
+  ## `nixpkgs-review` result
 
-I did some minimal testing in a VM, and it seems to be working fine.
+  Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+  Command: `nixpkgs-review pr 350101`
+
+  ---
+  ### `x86_64-linux`
+
+    :white_check_mark: 1 package built:
+
+- n8n

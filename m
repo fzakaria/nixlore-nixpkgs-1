@@ -1,30 +1,132 @@
-From: "Benno Bielmeier" <nix@bbenno.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: Add matrix for bbenno
-Date: Sat, 26 Oct 2024 13:49:27 +0000
-Message-ID: <351443.patch.67d60a2bb8f2@nixpkgs.nixlore.dev>
-In-Reply-To: <351443@nixpkgs.nixlore.dev>
-References: <351443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.{magic-wormhole-transit-relay: 0.2.1 -> 0.3.1, magic-wormhole: 0.16.0 -> 0.17.0}
+Date: Sat, 26 Oct 2024 13:50:19 +0000
+Message-ID: <351444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351443/commits/67d60a2bb8f2468c30cc5dc19824b0e9e96a80e9
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351444
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 19ab24360d23..6d012607a55d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2480,6 +2480,7 @@
-   };
-   bbenno = {
-     email = "nix@bbenno.com";
-+    matrix = "@bbenno:matrix.org";
-     github = "bbenno";
-     githubId = 32938211;
-     name = "Benno Bielmeier";
+https://github.com/magic-wormhole/magic-wormhole-transit-relay/compare/refs/tags/0.2.1...refs/tags/0.3.1
+https://github.com/magic-wormhole/magic-wormhole/compare/refs/tags/0.16.0...refs/tags/0.17.0
+
+## `nixpkgs-review` result
+
+`tahoe-lafs` is already broken on master
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- tahoe-lafs
+- tahoe-lafs.dist
+- tahoe-lafs.doc
+- tahoe-lafs.info
+
+  :white_check_mark: 10 packages built:
+
+- gnome-keysign
+- gnome-keysign.dist
+- magic-wormhole (python312Packages.magic-wormhole)
+- magic-wormhole.dist (python312Packages.magic-wormhole.dist)
+- python311Packages.magic-wormhole
+- python311Packages.magic-wormhole-transit-relay
+- python311Packages.magic-wormhole-transit-relay.dist
+- python311Packages.magic-wormhole.dist
+- python312Packages.magic-wormhole-transit-relay
+- python312Packages.magic-wormhole-transit-relay.dist
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- tahoe-lafs
+- tahoe-lafs.dist
+- tahoe-lafs.doc
+- tahoe-lafs.info
+
+  :white_check_mark: 10 packages built:
+
+- gnome-keysign
+- gnome-keysign.dist
+- magic-wormhole (python312Packages.magic-wormhole)
+- magic-wormhole.dist (python312Packages.magic-wormhole.dist)
+- python311Packages.magic-wormhole
+- python311Packages.magic-wormhole-transit-relay
+- python311Packages.magic-wormhole-transit-relay.dist
+- python311Packages.magic-wormhole.dist
+- python312Packages.magic-wormhole-transit-relay
+- python312Packages.magic-wormhole-transit-relay.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- magic-wormhole (python312Packages.magic-wormhole)
+- magic-wormhole.dist (python312Packages.magic-wormhole.dist)
+- python311Packages.magic-wormhole
+- python311Packages.magic-wormhole-transit-relay
+- python311Packages.magic-wormhole-transit-relay.dist
+- python311Packages.magic-wormhole.dist
+- python312Packages.magic-wormhole-transit-relay
+- python312Packages.magic-wormhole-transit-relay.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- magic-wormhole (python312Packages.magic-wormhole)
+- magic-wormhole.dist (python312Packages.magic-wormhole.dist)
+- python311Packages.magic-wormhole
+- python311Packages.magic-wormhole-transit-relay
+- python311Packages.magic-wormhole-transit-relay.dist
+- python311Packages.magic-wormhole.dist
+- python312Packages.magic-wormhole-transit-relay
+- python312Packages.magic-wormhole-transit-relay.dist
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351444
+base-commit: 6ca3142c198bbd07fa5871749ea87c3518c699e7

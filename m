@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq2: init at 2.1.2
-Date: Fri, 25 Oct 2024 21:59:59 +0000
-Message-ID: <347160.rc1817408678@nixpkgs.nixlore.dev>
-In-Reply-To: <347160.patch.7367fb0f47cb@nixpkgs.nixlore.dev>
-References: <347160@nixpkgs.nixlore.dev> <347160.patch.7367fb0f47cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Sat, 26 Oct 2024 00:12:32 +0000
+Message-ID: <347222.c2439068536@nixpkgs.nixlore.dev>
+In-Reply-To: <347222@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347160#discussion_r1817408678
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2439068536
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bisq/package.nix b/pkgs/by-name/bi/bisq/package.nix
-> @@ -0,0 +1,157 @@
-> [...]
-> +  gnupg,
-> +}:
-> +
-> +let
-> +  bisq-launcher =
-> +    args:
-> +    writeScript "bisq-launcher" ''
-> +      #! ${bash}/bin/bash
-
-```suggestion
-      #! ${runtimeShell}
-```
+@simon-bueler Can you try cloning the repo and doing `nix-build -A zen-browser`?

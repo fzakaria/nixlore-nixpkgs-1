@@ -1,23 +1,15 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packetry: init at 0.4.0
-Date: Sat, 26 Oct 2024 13:31:01 +0000
-Message-ID: <351392.c2439585457@nixpkgs.nixlore.dev>
-In-Reply-To: <351392@nixpkgs.nixlore.dev>
-References: <351392@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_ffmpeg=5F{4,6,7}:_Darwin_clean=E2=80=90ups_and_?= =?utf-8?q?improvements?=
+Date: Sat, 26 Oct 2024 13:31:37 +0000
+Message-ID: <351188.merged.1729949497@nixpkgs.nixlore.dev>
+In-Reply-To: <351188@nixpkgs.nixlore.dev>
+References: <351188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351392#issuecomment-2439585457
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351188
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zi3m5f 
-
-> Is there a reason you are opening your third PR for the same package?
-
-I figured that would be more appropriate than bumping the existing pr without changing the version reference in my branch, but I could just name it with an agnostic name.
-
-> If it is for the version change please just change PR and commit.
-
-Sure, will do so in the future.
+Merged into staging as a162f7e57ffb26fc963a50af759928bdc0cf70b8.

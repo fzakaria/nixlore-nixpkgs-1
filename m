@@ -1,37 +1,27 @@
-From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qrupdate: fix darwin
-Date: Sat, 26 Oct 2024 04:16:11 +0000
-Message-ID: <351337.patch.c7a88d13a9f3@nixpkgs.nixlore.dev>
-In-Reply-To: <351337@nixpkgs.nixlore.dev>
-References: <351337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/send: init
+Date: Sat, 26 Oct 2024 04:25:32 +0000
+Message-ID: <351255.rc1817683705@nixpkgs.nixlore.dev>
+In-Reply-To: <351255.patch.c9086d88376e@nixpkgs.nixlore.dev>
+References: <351255@nixpkgs.nixlore.dev> <351255.patch.c9086d88376e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351337/commits/c7a88d13a9f3645638d5bee27e376f090a475de1
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351255#discussion_r1817683705
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-with the sdk refactor cmake will use Accelerate for the blas/lapack
-libs. Unfortunately, this breaks qrupdate and causes all test to fail,
-most of them by segfaulting. Set the Blas vendor to Generic to prevent
-cmake from using Accelerate and use the nixpkgs provided blas/lapack
-libraries
----
- pkgs/development/libraries/qrupdate/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/nixos/modules/services/web-servers/send.nix b/nixos/modules/services/web-servers/send.nix
+> @@ -0,0 +1,219 @@
+> [...]
+> +        assertion = cfg.redis.createLocally -> cfg.redis.host == "localhost";
+> +        message = "the redis host must be localhost if services.send.redis.createLocally is set to true";
+> +      }
+> +    ];
+> +
+> +    networking.firewall.allowedTCPPorts = lib.optional cfg.openFirewall cfg.port;
+> +
+> +    users.users.send = lib.optionalAttrs (cfg.user == null) {
 
-diff --git a/pkgs/development/libraries/qrupdate/default.nix b/pkgs/development/libraries/qrupdate/default.nix
-index a3ccff5c1093..27c569ccad39 100644
---- a/pkgs/development/libraries/qrupdate/default.nix
-+++ b/pkgs/development/libraries/qrupdate/default.nix
-@@ -28,6 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
-       # https://savannah.gnu.org/bugs/?50339
-       "-fdefault-integer-8"
-     ])}"
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # prevent cmake from using Accelerate, which causes all tests to segfault
-+    "-DBLA_VENDOR=Generic"
-   ];
- 
-   # https://github.com/mpimd-csc/qrupdate-ng/issues/4
+Is it possible to use `dynamicUser` instead ?

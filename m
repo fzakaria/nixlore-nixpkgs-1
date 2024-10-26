@@ -1,165 +1,38 @@
-From: "aucub" <78630225+aucub@users.noreply.github.com>
+From: "Joshua Trees" <me@jtrees.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] gui-for-clash: init at 1.8.9
-Date: Sat, 26 Oct 2024 00:15:53 +0000
-Message-ID: <351309.patch.1477a974e29e@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] next-ls: 0.23.1 -> 0.23.2
+Date: Sat, 26 Oct 2024 00:15:54 +0000
+Message-ID: <351309.patch.ba41beae23ca@nixpkgs.nixlore.dev>
 In-Reply-To: <351309@nixpkgs.nixlore.dev>
 References: <351309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351309/commits/1477a974e29e43ce424112ddff780b29122b8fcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351309/commits/ba41beae23cab3393f85612824188df59009d825
 X-GitHub-Login: fbettag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gu/gui-for-clash/package.nix | 140 ++++++++++++++++++++++
- 1 file changed, 140 insertions(+)
- create mode 100644 pkgs/by-name/gu/gui-for-clash/package.nix
+ pkgs/by-name/ne/next-ls/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gu/gui-for-clash/package.nix b/pkgs/by-name/gu/gui-for-clash/package.nix
-new file mode 100644
-index 000000000000..b4c5263a5d6d
---- /dev/null
-+++ b/pkgs/by-name/gu/gui-for-clash/package.nix
-@@ -0,0 +1,140 @@
-+{
-+  stdenv,
-+  nodejs,
-+  pnpm,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  lib,
-+  wails,
-+  webkitgtk_4_0,
-+  pkg-config,
-+  libsoup_3,
-+  wrapGAppsHook3,
-+  autoPatchelfHook,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+}:
-+let
-+  pname = "gui-for-clash";
-+  version = "1.8.9";
-+  src = fetchFromGitHub {
-+    owner = "GUI-for-Cores";
-+    repo = "GUI.for.Clash";
-+    rev = "v${version}";
-+    hash = "sha256-jNYMv3gPbZV2JlTV0v0NQ06HkXDzgHXuEdJrBgQ+p2g=";
-+  };
-+  frontend = stdenv.mkDerivation (finalAttrs: {
-+    inherit pname version src;
-+
-+    nativeBuildInputs = [
-+      nodejs
-+      pnpm.configHook
-+    ];
-+
-+    pnpmDeps = pnpm.fetchDeps {
-+      inherit (finalAttrs) pname version src;
-+      sourceRoot = "${finalAttrs.src.name}/frontend";
-+      hash = "sha256-RQtU61H1YklCgJrlyHALxUZp8OvVs2MgFThWBsYk2cs=";
-+    };
-+
-+    sourceRoot = "${finalAttrs.src.name}/frontend";
-+
-+    buildPhase = ''
-+      runHook preBuild
-+
-+      pnpm run build
-+
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir $out/
-+      cp -r ./dist/* $out/
-+
-+      runHook postInstall
-+    '';
-+
-+    meta = {
-+      description = "GUI program developed by vue3";
-+      license = with lib.licenses; [ gpl3Plus ];
-+      maintainers = with lib.maintainers; [ aucub ];
-+      platforms = lib.platforms.linux;
-+    };
-+  });
-+in
-+buildGoModule {
-+  inherit pname version src;
-+
-+  vendorHash = "sha256-rDbJOj8t/qu04Rd8J0LnXiBoIDmdzBQ9avAhImK7dFg=";
-+
-+  nativeBuildInputs = [
-+    wails
-+    pkg-config
-+    wrapGAppsHook3
-+    autoPatchelfHook
-+    copyDesktopItems
-+  ];
-+
-+  buildInputs = [
-+    webkitgtk_4_0
-+    libsoup_3
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "GUI.for.Clash";
-+      exec = "GUI.for.Clash";
-+      icon = "GUI.for.Clash";
-+      genericName = "GUI.for.Clash";
-+      desktopName = "GUI.for.Clash";
-+      categories = [
-+        "Network"
-+      ];
-+      keywords = [
-+        "Proxy"
-+      ];
-+    })
-+  ];
-+
-+  postUnpack = ''
-+    cp -r ${frontend} $sourceRoot/frontend/dist
-+  '';
-+
-+  postPatch = ''
-+    sed -i '/exePath, err := os.Executable()/,+3d' bridge/bridge.go
-+    substituteInPlace bridge/bridge.go \
-+      --replace-fail "Env.BasePath = filepath.Dir(exePath)" "" \
-+      --replace-fail "Env.AppName = filepath.Base(exePath)" "Env.AppName = \"GUI.for.Clash\"
-+        Env.BasePath = filepath.Join(os.Getenv(\"HOME\"), \".config\", Env.AppName)" \
-+      --replace-fail 'exePath := Env.BasePath' 'exePath := "${placeholder "out"}/bin"'
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    wails build -m -s -trimpath -skipbindings -devtools -tags webkit2_40 -o GUI.for.Clash
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/pixmaps
-+    cp -r ./build/bin $out/bin
-+    cp build/appicon.png $out/share/pixmaps/GUI.for.Clash.png
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Clash GUI program developed by vue3 + wails";
-+    homepage = "https://github.com/GUI-for-Cores/GUI.for.Clash";
-+    mainProgram = "GUI.for.Clash";
-+    license = with lib.licenses; [ gpl3Plus ];
-+    maintainers = with lib.maintainers; [ aucub ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+diff --git a/pkgs/by-name/ne/next-ls/package.nix b/pkgs/by-name/ne/next-ls/package.nix
+index 662c289d0a1a..07e4b8cb7b40 100644
+--- a/pkgs/by-name/ne/next-ls/package.nix
++++ b/pkgs/by-name/ne/next-ls/package.nix
+@@ -12,13 +12,13 @@ in
+ 
+ beamPackages.mixRelease rec {
+   pname = "next-ls";
+-  version = "0.23.1";
++  version = "0.23.2";
+ 
+   src = fetchFromGitHub {
+     owner = "elixir-tools";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-jI7/BcS9CimCQskXd7Cq3EGPuc9l4L7Gre8hor58ags=";
++    hash = "sha256-2KzBOzrfoQQIqjEtYufvhT9bBibfEjNDiC+d3l5eaUc=";
+   };
+ 
+   mixFodDeps = beamPackages.fetchMixDeps {

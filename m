@@ -1,28 +1,21 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rucola: init at 0.4.1
-Date: Sat, 26 Oct 2024 09:53:23 +0000
-Message-ID: <341286.rc1817733576@nixpkgs.nixlore.dev>
-In-Reply-To: <341286.patch.d9b684cda479@nixpkgs.nixlore.dev>
-References: <341286@nixpkgs.nixlore.dev> <341286.patch.d9b684cda479@nixpkgs.nixlore.dev>
+Date: Sat, 26 Oct 2024 09:55:05 +0000
+Message-ID: <341286.r2397094079@nixpkgs.nixlore.dev>
+In-Reply-To: <341286@nixpkgs.nixlore.dev>
+References: <341286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341286#discussion_r1817733576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341286#pullrequestreview-2397094079
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rucola/package.nix b/pkgs/by-name/ru/rucola/package.nix
-> @@ -0,0 +1,43 @@
-> +{
-> +  lib,
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +  pkg-config,
-> +  oniguruma,
+Changes requested.
 
-```suggestion
-  oniguruma,
-  darwin,
-  stdenv,
-```
+The following suggestions below are necessary in order to build rucola on darwin.
+
+Not sure why but the 
+`test io::file_tracker::tests::test_watcher_rename` test fails.
+Any ideas?

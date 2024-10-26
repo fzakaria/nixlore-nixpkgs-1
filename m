@@ -1,27 +1,17 @@
-From: "xgroleau" <xgroleau@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] slint-lsp: 1.5.1 -> 1.8.0
-Date: Sat, 26 Oct 2024 16:17:16 +0000
-Message-ID: <351029.rc1817879706@nixpkgs.nixlore.dev>
-In-Reply-To: <351029.rc1817876351@nixpkgs.nixlore.dev>
-References: <351029@nixpkgs.nixlore.dev> <351029.rc1817876351@nixpkgs.nixlore.dev>
+Date: Sat, 26 Oct 2024 16:20:59 +0000
+Message-ID: <351029.r2397289737@nixpkgs.nixlore.dev>
+In-Reply-To: <351029@nixpkgs.nixlore.dev>
+References: <351029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351029#discussion_r1817879706
-X-GitHub-Login: xgroleau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351029#pullrequestreview-2397289737
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slint-lsp/package.nix b/pkgs/by-name/sl/slint-lsp/package.nix
-> @@ -46,10 +46,13 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +  doCheck = false;
-> +
->    postInstall = lib.optionalString stdenv.hostPlatform.isLinux  ''
->      patchelf --set-rpath ${lib.makeLibraryPath rpathLibs} $out/bin/slint-lsp
->    '';
->  
-> +  # Tests requires `i_slint_backend_testing` which is only a dev dependency
->    dontPatchELF = true;
+Approved.
 
-woops, rough morning today!
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

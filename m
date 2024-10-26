@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python312Packages.niapy: 2.3.1 -> 2.5.1
-Date: Sat, 26 Oct 2024 00:16:19 +0000
-Message-ID: <351309.patch.66a24bc77a68@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] Fix coqPackages.mathcomp-altreals dependencies
+Date: Sat, 26 Oct 2024 00:16:20 +0000
+Message-ID: <351309.patch.46143dd712f3@nixpkgs.nixlore.dev>
 In-Reply-To: <351309@nixpkgs.nixlore.dev>
 References: <351309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351309/commits/66a24bc77a688b1d172be01a01a390de3b978ee3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351309/commits/46143dd712f3cd0c53ffd481becdfa38e05785cc
 X-GitHub-Login: fbettag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/niapy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/coq-modules/mathcomp-analysis/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/niapy/default.nix b/pkgs/development/python-modules/niapy/default.nix
-index f7cfecd8a5c1..575ee5043044 100644
---- a/pkgs/development/python-modules/niapy/default.nix
-+++ b/pkgs/development/python-modules/niapy/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/coq-modules/mathcomp-analysis/default.nix b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
+index 97f2add33aae..191972664b33 100644
+--- a/pkgs/development/coq-modules/mathcomp-analysis/default.nix
++++ b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
+@@ -62,6 +62,7 @@ let
  
- buildPythonPackage rec {
-   pname = "niapy";
--  version = "2.3.1";
-+  version = "2.5.1";
-   pyproject = true;
+   mathcomp_ = package: let
+       classical-deps = [ mathcomp.algebra mathcomp-finmap ];
++      altreals-deps = [ mathcomp-bigenough ];
+       analysis-deps = [ mathcomp.field mathcomp-bigenough ];
+       intra-deps = lib.optionals (package != "single") (map mathcomp_ packages.${package});
+       pkgpath = lib.switch package [
+@@ -80,6 +81,7 @@ let
+         propagatedBuildInputs =
+           intra-deps
+           ++ lib.optionals (lib.elem package [ "classical" "single" ]) classical-deps
++          ++ lib.optionals (lib.elem package [ "altreals" "single" ]) altreals-deps
+           ++ lib.optionals (lib.elem package [ "analysis" "single" ]) analysis-deps;
  
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "NiaOrg";
-     repo = "NiaPy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-cT5CU1r3LZ9ValJwRUA0PaISmF6kXAz40alXbWYogGA=";
-+    hash = "sha256-+5tXwubKdhkcv5NjO/DglK+WJfsJ3AzVx/Y/byDBmGo=";
-   };
- 
-   build-system = [ poetry-core ];
+         preBuild = ''

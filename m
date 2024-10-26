@@ -1,12 +1,12 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] scalapack: remove openssh from checkInputs
-Date: Sat, 26 Oct 2024 15:54:25 +0000
-Message-ID: <351473.patch.45aac60b24f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] sirius: remove openssh from checkInputs
+Date: Sat, 26 Oct 2024 15:54:26 +0000
+Message-ID: <351473.patch.de5f7b922b92@nixpkgs.nixlore.dev>
 In-Reply-To: <351473@nixpkgs.nixlore.dev>
 References: <351473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351473/commits/45aac60b24f1735340e9c776ba8559616510ad9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351473/commits/de5f7b922b92bb8188e44a387e5e244ba25baad4
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Is taken care of by mpiCheckPhaseHook
 ---
- pkgs/development/libraries/science/math/scalapack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/si/sirius/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/scalapack/default.nix b/pkgs/development/libraries/science/math/scalapack/default.nix
-index f7b4ba6738d1..3efd66dff395 100644
---- a/pkgs/development/libraries/science/math/scalapack/default.nix
-+++ b/pkgs/development/libraries/science/math/scalapack/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, fetchpatch, cmake
--, openssh, mpiCheckPhaseHook, mpi, blas, lapack
-+, mpiCheckPhaseHook, mpi, blas, lapack
- } :
+diff --git a/pkgs/by-name/si/sirius/package.nix b/pkgs/by-name/si/sirius/package.nix
+index d437eece8b21..58c6e6a6dd2e 100644
+--- a/pkgs/by-name/si/sirius/package.nix
++++ b/pkgs/by-name/si/sirius/package.nix
+@@ -5,7 +5,6 @@
+ , pkg-config
+ , mpi
+ , mpiCheckPhaseHook
+-, openssh
+ , gfortran
+ , blas
+ , lapack
+@@ -139,7 +138,6 @@ stdenv.mkDerivation rec {
  
- assert blas.isILP64 == lapack.isILP64;
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" ];
+   nativeCheckInputs = [
+     mpiCheckPhaseHook
+-    openssh
+   ];
  
-   nativeBuildInputs = [ cmake ];
--  nativeCheckInputs = [ openssh mpiCheckPhaseHook ];
-+  nativeCheckInputs = [ mpiCheckPhaseHook ];
-   buildInputs = [ blas lapack ];
-   propagatedBuildInputs = [ mpi ];
-   hardeningDisable = lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isDarwin) [ "stackprotector" ];
+   meta = with lib; {

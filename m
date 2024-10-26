@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Pantheon updates 2024-10-24
-Date: Sat, 26 Oct 2024 08:45:45 +0000
-Message-ID: <350963.merged.1729932345@nixpkgs.nixlore.dev>
-In-Reply-To: <350963@nixpkgs.nixlore.dev>
-References: <350963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff-lsp: ruff is now a python package
+Date: Sat, 26 Oct 2024 08:46:03 +0000
+Message-ID: <350729.r2397078766@nixpkgs.nixlore.dev>
+In-Reply-To: <350729@nixpkgs.nixlore.dev>
+References: <350729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350963
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350729#pullrequestreview-2397078766
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80705afe8b021b70d625563778fad0f8de47b660.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

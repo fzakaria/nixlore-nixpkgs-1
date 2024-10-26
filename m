@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gup: 0.9.1 -> 0.9.2
-Date: Sat, 26 Oct 2024 12:03:42 +0000
-Message-ID: <336413.merged.1729944222@nixpkgs.nixlore.dev>
-In-Reply-To: <336413@nixpkgs.nixlore.dev>
-References: <336413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] modrinth-app: 0.7.1 -> 0.8.2
+Date: Sat, 26 Oct 2024 22:01:19 +0000
+Message-ID: <336494.c2439749008@nixpkgs.nixlore.dev>
+In-Reply-To: <336494@nixpkgs.nixlore.dev>
+References: <336494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336413
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336494#issuecomment-2439749008
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 015d3eda459374b5395760df5b9c9239e4350c18.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 336494`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- modrinth-app
+- modrinth-app-unwrapped

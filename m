@@ -1,38 +1,37 @@
 From: "6543" <6543@obermui.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nodeinfo: adopt new package style
-Date: Sat, 26 Oct 2024 16:28:53 +0000
-Message-ID: <351480.patch.aa96873f08aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nodeinfo: strip and link static
+Date: Sat, 26 Oct 2024 16:28:54 +0000
+Message-ID: <351480.patch.7bbaef90300c@nixpkgs.nixlore.dev>
 In-Reply-To: <351480@nixpkgs.nixlore.dev>
 References: <351480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351480/commits/aa96873f08aacad32d7aaf1a815097c02646f638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351480/commits/7bbaef90300c3ca7db01226fb40d65063e213cc8
 X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/nodeinfo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/no/nodeinfo/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/no/nodeinfo/package.nix b/pkgs/by-name/no/nodeinfo/package.nix
-index 5842433e2ef0..1667a2eb618c 100644
+index 1667a2eb618c..76577fd154c9 100644
 --- a/pkgs/by-name/no/nodeinfo/package.nix
 +++ b/pkgs/by-name/no/nodeinfo/package.nix
-@@ -22,12 +22,12 @@ buildGoModule rec {
+@@ -16,9 +16,12 @@ buildGoModule rec {
+     hash = "sha256-NNrMv4AS7ybuJfTgs+p61btSIxo+iMvzH7Y5ct46Dag=";
+   };
+ 
++  modRoot = "./cli";
+   tags = "extension";
+-
+-  sourceRoot = "${src.name}/cli";
++  ldflags = [
++    "-s"
++    "-w"
++  ];
  
    CGO_ENABLED = 0;
  
--  meta = with lib; {
-+  meta = {
-     mainProgram = "nodeinfo";
-     description = "Command line tool to query nodeinfo based on a given domain";
-     homepage = "https://codeberg.org/thefederationinfo/nodeinfo-go";
-     changelog = "https://codeberg.org/thefederationinfo/nodeinfo-go/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ _6543 ];
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers._6543 ];
-   };
- }

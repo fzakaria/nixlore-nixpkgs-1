@@ -1,17 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPython*: Deprecate and remove (buildPython* { ... }).override
-Date: Fri, 25 Oct 2024 18:10:05 +0000
-Message-ID: <333670.c2438515500@nixpkgs.nixlore.dev>
-In-Reply-To: <333670@nixpkgs.nixlore.dev>
-References: <333670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dmenu-rs: refactor to add variant with enabled plugins
+Date: Sat, 26 Oct 2024 08:57:44 +0000
+Message-ID: <333837.c2439438415@nixpkgs.nixlore.dev>
+In-Reply-To: <333837@nixpkgs.nixlore.dev>
+References: <333837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333670#issuecomment-2438515500
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333837#issuecomment-2439438415
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In very particular, `pythonPackagesExtensions = [(py-fi: py-pre: { ${_1} = py-pre.${_1}.overridePythonAttrs _2; })]` should be a "supported" expression, but clearly always has been broken (only now visibly so).
+> Yeah, I think refactoring the packages so that they rely on the same underlying, parameterized nix build is a great idea! Let me do that -- and thank you for chiming in. I kind of just didn't know what the conventions were around that, so kept things simple and "copy-paste" until someone suggested a better way.
+> 
+> However, I think we'll need two `Cargo.lock` files regardless. The plugins are defined at build-time and the selection of plugins are used in the upstream `make` build to dynamically generate the proper `Cargo.lock` file (hence why I opted to check it in at all originally). There's probably a better, clever way to work with dynamic `Cargo.lock` files with nixpkgs' rust tooling, but I haven't been able to figure it out.
 
-It sounds like an obvious bug should `pythonPackagesExtensions` not support `overridePythonAttrs`.
+Looks good ! Feel free to ping me whenever this will be ready.

@@ -1,21 +1,16 @@
-From: "getreu" <getreu@users.noreply.github.com>
+From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can not sign with package `qdigidoc` and eID card
-Date: Thu, 24 Oct 2024 08:45:35 +0000
-Message-ID: <334397.c2434664018@nixpkgs.nixlore.dev>
-In-Reply-To: <334397@nixpkgs.nixlore.dev>
-References: <334397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2024-07-11 -> 0-unstable-2024-08-12
+Date: Sat, 26 Oct 2024 23:59:10 +0000
+Message-ID: <334149.c2439771758@nixpkgs.nixlore.dev>
+In-Reply-To: <334149@nixpkgs.nixlore.dev>
+References: <334149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334397#issuecomment-2434664018
-X-GitHub-Login: getreu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334149#issuecomment-2439771758
+X-GitHub-Login: YoshiRulz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deleted my config in `~/.digidocpp` then I compiled your patch, it did not help:
-
-![Screenshot_2024-10-24_11-38-04](https://github.com/user-attachments/assets/e3d2da4e-6e11-44ce-8036-32cb28844127)
-
-Please find attached all versions and the hashes of the dependencies in the diagnostics log:
-
-[qdigidoc4_4.6.0.0_diagnostics.txt](https://github.com/user-attachments/files/17504066/qdigidoc4_4.6.0.0_diagnostics.txt)
+A comment in the expression would be a good start...
+For future humans, the option in question is [`fonts.fontDir.enable`](https://search.nixos.org/options?channel=24.05&show=fonts.fontDir.enable).

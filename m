@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] netbox: 3.7.8 -> 4.1.3
-Date: Fri, 25 Oct 2024 09:09:09 +0000
-Message-ID: <331750.merged.1729847349@nixpkgs.nixlore.dev>
-In-Reply-To: <331750@nixpkgs.nixlore.dev>
-References: <331750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer, bambu-studio, prusa-slicer: fix segfault on start
+Date: Sat, 26 Oct 2024 08:38:57 +0000
+Message-ID: <331624.c2439433834@nixpkgs.nixlore.dev>
+In-Reply-To: <331624@nixpkgs.nixlore.dev>
+References: <331624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331750
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331624#issuecomment-2439433834
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0433962e5b73ab312b566b73a614955450f969de.
+After thinking about it for a bit I don't think this is the right way forward.

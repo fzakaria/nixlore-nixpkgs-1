@@ -1,15 +1,29 @@
-From: "fbettag" <fbettag@users.noreply.github.com>
+From: "Jappie3" <jasper22034@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] Mumps: add variant mumps_par with mpi support (#351476)
-Date: Sat, 26 Oct 2024 00:16:08 +0000
-Message-ID: <351309.patch.ec7caabec967@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] cfssl: add meta.mainProgram
+Date: Sat, 26 Oct 2024 00:16:09 +0000
+Message-ID: <351309.patch.8f1aaaaf0ca9@nixpkgs.nixlore.dev>
 In-Reply-To: <351309@nixpkgs.nixlore.dev>
 References: <351309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351309/commits/ec7caabec9679b1a9008e0cbcfa4b14a2b600774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351309/commits/8f1aaaaf0ca907d9da12d1749dc54445b3ab61c2
 X-GitHub-Login: fbettag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ec7caabec9679b1a9008e0cbcfa4b14a2b600774 is a merge and has no patch of its own.]
+---
+ pkgs/tools/security/cfssl/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/security/cfssl/default.nix b/pkgs/tools/security/cfssl/default.nix
+index cfc608820aaf..df13c004b1a7 100644
+--- a/pkgs/tools/security/cfssl/default.nix
++++ b/pkgs/tools/security/cfssl/default.nix
+@@ -38,5 +38,6 @@ buildGoModule rec {
+     description = "Cloudflare's PKI and TLS toolkit";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ mbrgm ];
++    mainProgram = "cfssl";
+   };
+ }

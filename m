@@ -1,15 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-x11-550.78
-Date: Fri, 25 Oct 2024 22:53:13 +0000
-Message-ID: <341844.c2438998066@nixpkgs.nixlore.dev>
-In-Reply-To: <341844@nixpkgs.nixlore.dev>
-References: <341844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: add `updateScript`
+Date: Sat, 26 Oct 2024 13:08:55 +0000
+Message-ID: <342041.merged.1729948135@nixpkgs.nixlore.dev>
+In-Reply-To: <342041@nixpkgs.nixlore.dev>
+References: <342041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341844#issuecomment-2438998066
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342041
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me, it builds with `boot.kernelPackages = pkgs.linuxPackages_6_6;`, but not with `_6_11`.
+Merged into master as 727891d028a24575b3fd7d1bde9e2b18b5548c03.

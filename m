@@ -1,53 +1,89 @@
-From: "sergv" <sergv@users.noreply.github.com>
+From: "Sergey Vinokurov" <serg.foo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtorrent-rasterbar-1_2_x: 1.2.11 -> 1.2.19
-Date: Sat, 26 Oct 2024 09:56:04 +0000
-Message-ID: <351401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtorrent-rasterbar-1_2_x: 1.2.11 -> 1.2.19
+Date: Sat, 26 Oct 2024 09:56:05 +0000
+Message-ID: <351401.patch.0f46acccf0cb@nixpkgs.nixlore.dev>
+In-Reply-To: <351401@nixpkgs.nixlore.dev>
+References: <351401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351401/commits/0f46acccf0cb63963d212cd4e089d7f9bba9412f
 X-GitHub-Login: sergv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that `tribler` wants `libtorrent==1.2.19` (https://github.com/Tribler/tribler/blob/main/requirements.txt) so decided to update even though it seems to work with the current version.
-
-Changelog: https://github.com/arvidn/libtorrent/blob/v1.2.19/ChangeLog.
-
-The build instructions are since the library now depends on boost-build and still uses AFAIU mostly deprecated as of now Python’s `setup.py`. It's because of `setup.py` I've added `PYTHON_INSTALL_PARAMS` so that it will install python module in a way that Python 3.10+ can find and use. I don't really know what I'm doing here but if I don't adjust  `PYTHON_INSTALL_PARAMS` then `setup.py` will install module as a Python egg which Python 3.10 cannot load. If someone more knowledgeable about Python packaging can review this that would be much appreciated.
-
-The `setup.py` will call Boost's `b2` build system and by default it will look for static `libboost_system`, 'libboos_python3.11`, `libcrypto`, and `libssl`. That can be changed to shared but on my machine the resulting Python `.so` module gets built with undefined symbols and cannot be loaded so static default seems like the best option.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Update build for newer build system that depends on boost-build and
+still uses AFAIU mostly deprecated as of now Python’s setup.py
 ---
+ .../li/libtorrent-rasterbar-1_2_x/package.nix | 41 +++++++++++++++----
+ 1 file changed, 33 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351401
-base-commit: 476460bfc747096e834513a124bf650b3e0b5fac
+diff --git a/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix b/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix
+index f5b388ea6270..9bc236b5ec3c 100644
+--- a/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix
++++ b/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix
+@@ -1,13 +1,26 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, automake, autoconf
+-, zlib, boost, openssl, libtool, python311, libiconv, ncurses, darwin
++{ lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook
++, zlib, boost, openssl, python311, libiconv, ncurses, darwin
++, boost-build
+ }:
+ 
+ let
+-  version = "1.2.11";
++  version = "1.2.19";
+ 
+   # Make sure we override python, so the correct version is chosen
+   # for the bindings, if overridden
+-  boostPython = boost.override { enablePython = true; python = python311; };
++  boostPython = boost.override (_: {
++    enablePython = true;
++    python = python311;
++    enableStatic = true;
++    enableShared = false;
++    enableSingleThreaded = false;
++    enableMultiThreaded = true;
++    # So that libraries will be named like 'libboost_system.a' instead
++    # of 'libboost_system-x64.a'.
++    taggedLayout = false;
++  });
++
++  opensslStatic = openssl.override (_: { static = true; });
+ 
+ in stdenv.mkDerivation {
+   pname = "libtorrent-rasterbar";
+@@ -17,17 +30,29 @@ in stdenv.mkDerivation {
+     owner = "arvidn";
+     repo = "libtorrent";
+     rev = "v${version}";
+-    hash = "sha256-KxyJmG7PdOjGPe18Dd3nzKI5X7B0MovWN8vq7llFFRc=";
++    hash = "sha256-HkpaOCBL+0Kc7M9DmnW2dUGC+b60a7n5n3i1SyRfkb4=";
+   };
+ 
+   enableParallelBuilding = true;
+ 
+-  nativeBuildInputs = [ automake autoconf libtool pkg-config ];
++  nativeBuildInputs = [
++    autoreconfHook
++    boost-build
++    pkg-config
++    python311.pkgs.setuptools
++  ];
+ 
+-  buildInputs = [ boostPython openssl zlib python311 libiconv ncurses ]
++  buildInputs = [ boostPython opensslStatic zlib python311 libiconv ncurses ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.SystemConfiguration ];
+ 
+-  preConfigure = "./autotool.sh";
++  preAutoreconf = ''
++    mkdir -p build-aux
++    cp m4/config.rpath build-aux
++  '';
++
++  preConfigure = ''
++    configureFlagsArray+=('PYTHON_INSTALL_PARAMS=--prefix=$(DESTDIR)$(prefix) --single-version-externally-managed --record=installed-files.txt')
++  '';
+ 
+   postInstall = ''
+     moveToOutput "include" "$dev"

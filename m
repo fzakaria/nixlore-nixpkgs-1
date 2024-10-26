@@ -1,43 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python312Packages.playwrightcapture: 1.26.2 -> 1.26.3
-Date: Sat, 26 Oct 2024 00:17:26 +0000
-Message-ID: <351309.patch.1a4e67abb7fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python312Packages.openrgb-python: 0.3.1 -> 0.3.2
+Date: Sat, 26 Oct 2024 00:17:27 +0000
+Message-ID: <351309.patch.bc5a9f5d2e89@nixpkgs.nixlore.dev>
 In-Reply-To: <351309@nixpkgs.nixlore.dev>
 References: <351309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351309/commits/1a4e67abb7fc6630805bbb95843fe6d6aebb8fce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351309/commits/bc5a9f5d2e89b6f9b8730765b6d8bbd90c90b7f4
 X-GitHub-Login: fbettag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Lookyloo/PlaywrightCapture/compare/refs/tags/v1.26.2...v1.26.3
-
-Changelog: https://github.com/Lookyloo/PlaywrightCapture/releases/tag/v1.26.3
+Changelog: https://github.com/jath03/openrgb-python/releases/tag/v0.3.2
 ---
- pkgs/development/python-modules/playwrightcapture/default.nix | 4 ++--
+ pkgs/development/python-modules/openrgb-python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/playwrightcapture/default.nix b/pkgs/development/python-modules/playwrightcapture/default.nix
-index 5cf06d322fd1..adcb9eec8d09 100644
---- a/pkgs/development/python-modules/playwrightcapture/default.nix
-+++ b/pkgs/development/python-modules/playwrightcapture/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/development/python-modules/openrgb-python/default.nix b/pkgs/development/python-modules/openrgb-python/default.nix
+index 8c0991ee7e4d..48ac9a55aedc 100644
+--- a/pkgs/development/python-modules/openrgb-python/default.nix
++++ b/pkgs/development/python-modules/openrgb-python/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "playwrightcapture";
--  version = "1.26.2";
-+  version = "1.26.3";
+   pname = "openrgb-python";
+-  version = "0.3.1";
++  version = "0.3.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "Lookyloo";
-     repo = "PlaywrightCapture";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-JSgWOHMwjxStwMxRe4sFYLeRRgOkfWXlIpqeDfGDSNQ=";
-+    hash = "sha256-lZ0zteLZFKSeFBXWxUnPwlC9VVjUPulUCUocPGOUmuI=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-hzuLNbMuF4LR8fkS6ByULdF37qYwL9smaVAP2G2E+Us=";
++    hash = "sha256-euWcot6OfGOSzueA3B4L3h+G2Gv97ZZUiSTABQh8kSc=";
    };
  
-   pythonRelaxDeps = [
+   build-system = [ setuptools ];

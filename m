@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-python-client: ruff is now a python library
-Date: Sat, 26 Oct 2024 12:08:23 +0000
-Message-ID: <350733.merged.1729944503@nixpkgs.nixlore.dev>
-In-Reply-To: <350733@nixpkgs.nixlore.dev>
-References: <350733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dysnomia: move into services
+Date: Sat, 26 Oct 2024 12:23:31 +0000
+Message-ID: <351046.c2439558233@nixpkgs.nixlore.dev>
+In-Reply-To: <351046@nixpkgs.nixlore.dev>
+References: <351046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350733
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351046#issuecomment-2439558233
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61380382e6c7bc0728dd1a360f6dd600b176b407.
+Neat! There seems to be a reference left over in `services/misc/disnix.nix`

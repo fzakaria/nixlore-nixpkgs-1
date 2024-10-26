@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "denisfalqueto" <denisfalqueto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waycheck: 1.3.1 -> 1.4.0
-Date: Sat, 26 Oct 2024 13:07:23 +0000
-Message-ID: <351350.merged.1729948043@nixpkgs.nixlore.dev>
-In-Reply-To: <351350@nixpkgs.nixlore.dev>
-References: <351350@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_snx-rs_2.2.3_=E2=86=92_2.6.0?=
+Date: Sat, 26 Oct 2024 13:07:26 +0000
+Message-ID: <351229.c2439577104@nixpkgs.nixlore.dev>
+In-Reply-To: <351229@nixpkgs.nixlore.dev>
+References: <351229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351350
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351229#issuecomment-2439577104
+X-GitHub-Login: denisfalqueto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c35f81facf234997243ad6803fbf251f61ee90ff.
+> Thanks for reporting, I'll try to update it on Sunday/Monday 🙂
+
+I have a flake for that update, because I need snx-rs for my job. https://github.com/denisfalqueto/snx-rs-flake

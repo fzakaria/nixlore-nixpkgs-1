@@ -1,15 +1,17 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packetry: init at 0.2.2
-Date: Sat, 26 Oct 2024 09:23:32 +0000
-Message-ID: <349828.closed.1729934612@nixpkgs.nixlore.dev>
-In-Reply-To: <349828@nixpkgs.nixlore.dev>
-References: <349828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obfs4: 0.1.0 -> 0.4.0
+Date: Sat, 26 Oct 2024 13:00:39 +0000
+Message-ID: <349898.r2397248953@nixpkgs.nixlore.dev>
+In-Reply-To: <349898@nixpkgs.nixlore.dev>
+References: <349898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349828
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349898#pullrequestreview-2397248953
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

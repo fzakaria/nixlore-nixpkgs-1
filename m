@@ -1,72 +1,47 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btrfs-list: init at 2.3
-Date: Sat, 26 Oct 2024 15:31:16 +0000
-Message-ID: <351468.patch.58893dc7e136@nixpkgs.nixlore.dev>
-In-Reply-To: <351468@nixpkgs.nixlore.dev>
-References: <351468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fim: unpin from gcc-9
+Date: Sat, 26 Oct 2024 15:31:42 +0000
+Message-ID: <351469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351468/commits/58893dc7e136465be25bc2551a2359603cb677fa
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351469
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bt/btrfs-list/package.nix | 47 ++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/bt/btrfs-list/package.nix
+At least on x86_64-linux the build suceeds with a default stdenv on gcc-13 without the changes.
 
-diff --git a/pkgs/by-name/bt/btrfs-list/package.nix b/pkgs/by-name/bt/btrfs-list/package.nix
-new file mode 100644
-index 000000000000..cbe4f01a4423
---- /dev/null
-+++ b/pkgs/by-name/bt/btrfs-list/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  btrfs-progs,
-+  coreutils,
-+  ncurses,
-+  perl,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "btrfs-list";
-+  version = "2.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "speed47";
-+    repo = "btrfs-list";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-cWzDRop0cyrjVIJzuZxTqELgec66GiPAUJY1xIBr3OY=";
-+  };
-+
-+  buildInputs = [ perl ];
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    install -D -t $out/bin btrfs-list
-+
-+    wrapProgram $out/bin/btrfs-list \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          coreutils # uses readlink
-+          ncurses # uses tput
-+          btrfs-progs
-+        ]
-+      }
-+  '';
-+
-+  meta = {
-+    description = "Get a nice tree-style view of your btrfs subvolumes/snapshots, including their size, à la 'zfs list'";
-+    homepage = "https://github.com/speed47/btrfs-list";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ asymmetric ];
-+    mainProgram = "btrfs-list";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351469
+base-commit: ad3e815dfa9181aaa48b9aa62a00cf9f5e4e3da7

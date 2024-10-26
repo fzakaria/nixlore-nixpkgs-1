@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-dash-n-grab: 0.6.0 -> 0.7.1
-Date: Sat, 26 Oct 2024 06:37:49 +0000
-Message-ID: <351352.patch.54e4dc067b08@nixpkgs.nixlore.dev>
-In-Reply-To: <351352@nixpkgs.nixlore.dev>
-References: <351352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.124 -> 9.2.125
+Date: Sat, 26 Oct 2024 06:37:56 +0000
+Message-ID: <351288.c2439393198@nixpkgs.nixlore.dev>
+In-Reply-To: <351288@nixpkgs.nixlore.dev>
+References: <351288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351352/commits/54e4dc067b08e61d296848651c0408c474cd49be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351288#issuecomment-2439393198
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafana-dash-n-grab/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/grafana-dash-n-grab/package.nix b/pkgs/by-name/gr/grafana-dash-n-grab/package.nix
-index 49e85ba7dac9..c97036f71bc8 100644
---- a/pkgs/by-name/gr/grafana-dash-n-grab/package.nix
-+++ b/pkgs/by-name/gr/grafana-dash-n-grab/package.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "grafana-dash-n-grab";
--  version = "0.6.0";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "esnet";
-     repo = "gdg";
--    sha256 = "sha256-47zKZnq7ADIAti4fjGj6ctoM5Qo6UzAX1aLf87TknkQ=";
-+    sha256 = "sha256-oJ0wXBfanpYS95ET+7lpKzLdQG5g/uKFs5+Qd+hPjHo=";
-   };
- 
--  vendorHash = "sha256-XJSi+p++1QFfGk57trfIgyv0nWUm38H0n/qbJgV8lEM=";
-+  vendorHash = "sha256-jnPnWcow5SiFHGfoAxBR8ncGHLyS7sFKNJT8YuUTg88=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 351288`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 32 packages built:
+
+- python311Packages.ailment
+- python311Packages.ailment.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.archinfo
+- python311Packages.archinfo.dist
+- python311Packages.claripy
+- python311Packages.claripy.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.pyvex
+- python311Packages.pyvex.dist
+- python312Packages.ailment
+- python312Packages.ailment.dist
+- python312Packages.angr
+- python312Packages.angr.dist
+- python312Packages.angrcli
+- python312Packages.angrcli.dist
+- python312Packages.angrop
+- python312Packages.angrop.dist
+- python312Packages.archinfo
+- python312Packages.archinfo.dist
+- python312Packages.claripy
+- python312Packages.claripy.dist
+- python312Packages.cle
+- python312Packages.cle.dist
+- python312Packages.pyvex
+- python312Packages.pyvex.dist

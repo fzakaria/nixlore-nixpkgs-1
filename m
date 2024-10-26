@@ -1,48 +1,51 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] arrow-cpp: 17.0.0 -> 18.0.0
-Date: Sat, 26 Oct 2024 10:27:34 +0000
-Message-ID: <351411.patch.69bc20eac1f9@nixpkgs.nixlore.dev>
-In-Reply-To: <351411@nixpkgs.nixlore.dev>
-References: <351411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 550.40.76 -> 550.40.79
+Date: Sat, 26 Oct 2024 10:29:42 +0000
+Message-ID: <351412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351411/commits/69bc20eac1f98e37d709fc32518c6f714920b239
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351412
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arrow-cpp/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+- October 25th, 2024 - Windows 553.31, Linux 550.40.79
+  - New:
+    - [VK_NV_cooperative_matrix2](https://www.khronos.org/registry/vulkan/specs/1.3-extensions/man/html/VK_NV_cooperative_matrix2.html)
+  - Fixes:
+    - Fixes and performance improvements for VK_EXT_device_generated_commands
 
-diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
-index d3d2c3262db5..61518f303569 100644
---- a/pkgs/by-name/ar/arrow-cpp/package.nix
-+++ b/pkgs/by-name/ar/arrow-cpp/package.nix
-@@ -73,20 +73,20 @@ let
-     name = "parquet-testing";
-     owner = "apache";
-     repo = "parquet-testing";
--    rev = "74278bc4a1122d74945969e6dec405abd1533ec3";
--    hash = "sha256-WbpndtAviph6+I/F2bevuMI9DkfSv4SMPgMaP98k6Qo=";
-+    rev = "cb7a9674142c137367bf75a01b79c6e214a73199";
-+    hash = "sha256-o1KvBZw4QQ4ivKFens0DD4N1rQSwzBsXGomVYKkBlsA=";
-   };
- 
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "arrow-cpp";
--  version = "17.0.0";
-+  version = "18.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "arrow";
--    rev = "apache-arrow-17.0.0";
--    hash = "sha256-ZQqi1RFb4Ey0A0UVCThuIxM7DoFfkLwaeRAc2z8u9so=";
-+    rev = "apache-arrow-18.0.0-rc0";
-+    hash = "sha256-V2lOYOUJwXSvPPk2G17uc1eZO88EATHKwwDnEroBrPw=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/cpp";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351412
+base-commit: 0fb80da7c10a5a97e4494ae10685db24d052b1f1

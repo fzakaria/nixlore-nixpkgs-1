@@ -1,49 +1,43 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomo" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/hooks/aws-c-common: init
-Date: Sat, 26 Oct 2024 09:25:50 +0000
-Message-ID: <351394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/hooks/aws-c-common: init
+Date: Sat, 26 Oct 2024 09:25:51 +0000
+Message-ID: <351394.patch.176eb0a3d99e@nixpkgs.nixlore.dev>
+In-Reply-To: <351394@nixpkgs.nixlore.dev>
+References: <351394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351394/commits/176eb0a3d99ec5ce40b465fb5358d4dd244a687b
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Part of #341479
-
-Requesting a review from @r-burns (creator of the hook and package maintainer) and @orivej (package maintainer).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/hooks/aws-c-common.section.md | 4 ++++
+ doc/hooks/index.md                | 1 +
+ 2 files changed, 5 insertions(+)
+ create mode 100644 doc/hooks/aws-c-common.section.md
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351394
-base-commit: 8df19efae58d8ee8ac6908f9f9d91ce5c948e026
+diff --git a/doc/hooks/aws-c-common.section.md b/doc/hooks/aws-c-common.section.md
+new file mode 100644
+index 000000000000..c631f61589df
+--- /dev/null
++++ b/doc/hooks/aws-c-common.section.md
+@@ -0,0 +1,4 @@
++# `aws-c-common` {#aws-c-common}
++
++This hook exposes its own [CMake](#cmake) modules by setting [`CMAKE_MODULE_PATH`](https://cmake.org/cmake/help/latest/variable/CMAKE_MODULE_PATH.html) through [the `cmakeFlags` variable](#cmake-flags)
++to the nonstandard `$out/lib/cmake` directory, as a workaround for [an upstream bug](https://github.com/awslabs/aws-c-common/issues/844).
+diff --git a/doc/hooks/index.md b/doc/hooks/index.md
+index aaa447373516..f55026622a21 100644
+--- a/doc/hooks/index.md
++++ b/doc/hooks/index.md
+@@ -8,6 +8,7 @@ The stdenv built-in hooks are documented in [](#ssec-setup-hooks).
+ autoconf.section.md
+ automake.section.md
+ autopatchelf.section.md
++aws-c-common.section.md
+ bmake.section.md
+ breakpoint.section.md
+ cernlib.section.md

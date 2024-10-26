@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] home-assistant: 2024.10.3 -> 2024.10.4
-Date: Sat, 26 Oct 2024 00:04:40 +0000
-Message-ID: <351307@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] python312Packages.tenacity: 8.4.1 -> 9.0.0
+Date: Sat, 26 Oct 2024 00:04:41 +0000
+Message-ID: <351307.patch.dbda559896a9@nixpkgs.nixlore.dev>
+In-Reply-To: <351307@nixpkgs.nixlore.dev>
+References: <351307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351307/commits/dbda559896a98379319cf8f78d2d480e700b9b48
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,44 +15,52 @@ Content-Transfer-Encoding: 8bit
 https://github.com/jd/tenacity/releases/tag/8.4.2
 https://github.com/jd/tenacity/releases/tag/8.5.0
 https://github.com/jd/tenacity/releases/tag/9.0.0
-
-https://gitlab.com/klikini/doorbirdpy/-/tags/3.0.4
-https://gitlab.com/klikini/doorbirdpy/-/tags/3.0.5
-
-https://github.com/Danielhiversen/pyTibber/releases/tag/0.30.3
-
-https://github.com/home-assistant/core/releases/tag/2024.10.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/python-modules/tenacity/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351307
-base-commit: 54830391487253422f0ccab55fc557b2e725ace0
+diff --git a/pkgs/development/python-modules/tenacity/default.nix b/pkgs/development/python-modules/tenacity/default.nix
+index 5ac8b3e2c963..0def5a032243 100644
+--- a/pkgs/development/python-modules/tenacity/default.nix
++++ b/pkgs/development/python-modules/tenacity/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  pbr,
+   pytest-asyncio,
+   pytestCheckHook,
+   pythonOlder,
+@@ -13,20 +12,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "tenacity";
+-  version = "8.4.1";
+-  format = "pyproject";
++  version = "9.0.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-VLFBK4eN334fFXfNSVJ7rYze8yQhvVmb6sDGw/EFgv0=";
++    hash = "sha256-gH83ypfWKqNhJk1Jew4x6SuAJwRJQr+nVhYNkIMg1zs=";
+   };
+ 
+-  nativeBuildInputs = [
+-    pbr
+-    setuptools-scm
+-  ];
++  build-system = [ setuptools-scm ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
+@@ -39,6 +35,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     homepage = "https://github.com/jd/tenacity";
++    changelog = "https://github.com/jd/tenacity/releases/tag/${version}";
+     description = "Retrying library for Python";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ jakewaksbaum ];

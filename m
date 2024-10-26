@@ -1,17 +1,19 @@
-From: "Moe1369" <Moe1369@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: klassy
-Date: Tue, 22 Oct 2024 14:30:14 +0000
-Message-ID: <272566.c2429451627@nixpkgs.nixlore.dev>
-In-Reply-To: <272566@nixpkgs.nixlore.dev>
-References: <272566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libtensorflow: 2.13.0 -> 2.14.0
+Date: Sat, 26 Oct 2024 20:35:29 +0000
+Message-ID: <272838.c2439729164@nixpkgs.nixlore.dev>
+In-Reply-To: <272838@nixpkgs.nixlore.dev>
+References: <272838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272566#issuecomment-2429451627
-X-GitHub-Login: Moe1369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272838#issuecomment-2439729164
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> any updates on klassy got updated for latest plasma versions recently.
+Hey @zeuner. Where are you at on this PR ?
+If I can do anything to help, please feel free to reach out.
+I can run test builds pretty easily if needed :)
 
-You can get it in the NUR repository for now.
+Thanks once again for tackling this very important work.

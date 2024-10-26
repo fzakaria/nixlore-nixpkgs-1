@@ -1,17 +1,19 @@
-From: "brahyerr" <brahyerr@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.el-easydraw: 1.2.0-unstable-2024-07-24 -> 1.2.0-unstable-2024-10-04
-Date: Sat, 26 Oct 2024 22:02:17 +0000
-Message-ID: <351134.r2397366523@nixpkgs.nixlore.dev>
-In-Reply-To: <351134@nixpkgs.nixlore.dev>
-References: <351134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libieee1284: fix building for non-x86 musl
+Date: Sat, 26 Oct 2024 22:03:57 +0000
+Message-ID: <351267.r2397366650@nixpkgs.nixlore.dev>
+In-Reply-To: <351267@nixpkgs.nixlore.dev>
+References: <351267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351134#pullrequestreview-2397366523
-X-GitHub-Login: brahyerr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351267#pullrequestreview-2397366650
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: brahyerr <brahyerr@users.noreply.github.com>
+LGTM
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>

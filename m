@@ -1,34 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.zeversolar: init at 0.3.2
-Date: Sat, 26 Oct 2024 11:32:15 +0000
-Message-ID: <351416.c2439542868@nixpkgs.nixlore.dev>
-In-Reply-To: <351416@nixpkgs.nixlore.dev>
-References: <351416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sysstat: adopt, set mainProgram
+Date: Sat, 26 Oct 2024 11:38:58 +0000
+Message-ID: <351266.r2397230782@nixpkgs.nixlore.dev>
+In-Reply-To: <351266@nixpkgs.nixlore.dev>
+References: <351266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351416#issuecomment-2439542868
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351266#pullrequestreview-2397230782
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 351416`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- home-assistant-component-tests.zeversolar
-- python311Packages.retry2
-- python311Packages.retry2.dist
-- python311Packages.zeversolar
-- python311Packages.zeversolar.dist
-- python312Packages.retry2
-- python312Packages.retry2.dist
-- python312Packages.zeversolar
-- python312Packages.zeversolar.dist
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

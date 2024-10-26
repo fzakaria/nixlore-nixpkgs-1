@@ -1,49 +1,74 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wolfssl: 5.7.2 -> 5.7.4
-Date: Sat, 26 Oct 2024 09:58:25 +0000
-Message-ID: <351402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wolfssl: 5.7.2 -> 5.7.4
+Date: Sat, 26 Oct 2024 09:58:26 +0000
+Message-ID: <351402.patch.61fd228ac959@nixpkgs.nixlore.dev>
+In-Reply-To: <351402@nixpkgs.nixlore.dev>
+References: <351402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351402/commits/61fd228ac959cd231b3aa768e26d15f6c3a01ac4
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/wolfSSL/wolfssl/releases/tag/v5.7.4-stable
-
-Lots of fixes, including making it fully functional on x86 hosts with only partial AVX2 support, like some VMs/VPSes or certain low-spec Intel CPUs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/wolfssl/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351402
-base-commit: 72a499c09e308e87fb2090fa8f6fb21c1bcc00ce
+diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
+index aeef5a8c4705..0a8202839c36 100644
+--- a/pkgs/development/libraries/wolfssl/default.nix
++++ b/pkgs/development/libraries/wolfssl/default.nix
+@@ -10,23 +10,22 @@
+ # requiring to build a special variant for that software. Example: 'haproxy'
+ , variant ? "all"
+ , extraConfigureFlags ? []
++, enableARMCryptoExtensions ? stdenv.hostPlatform.isAarch64 && ((builtins.match "^.*\\+crypto.*$" stdenv.hostPlatform.gcc.arch) != null)
+ , enableLto ? !(stdenv.hostPlatform.isStatic || stdenv.cc.isClang)
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wolfssl-${variant}";
+-  version = "5.7.2";
++  version = "5.7.4";
+ 
+   src = fetchFromGitHub {
+     owner = "wolfSSL";
+     repo = "wolfssl";
+     rev = "refs/tags/v${finalAttrs.version}-stable";
+-    hash = "sha256-VTMVgBSDL6pw1eEKnxGzTdyQYWVbMd3mAnOnpAOKVhk=";
++    hash = "sha256-/dtW1E1wYfQEuotclUEOK5+Vg4S7vt1xWhr1lEtu60w=";
+   };
+ 
+   postPatch = ''
+     patchShebangs ./scripts
+-    # ocsp stapling tests require network access, so skip them
+-    sed -i -e'2s/.*/exit 77/' scripts/ocsp-stapling.test
+     # ensure test detects musl-based systems too
+     substituteInPlace scripts/ocsp-stapling2.test \
+       --replace '"linux-gnu"' '"linux-"'
+@@ -54,10 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
+     # Enable AVX/AVX2/AES-NI instructions, gated by runtime detection via CPUID.
+     "--enable-intelasm"
+     "--enable-aesni"
+-  ] ++ lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isDarwin) [
++  ] ++ lib.optionals (stdenv.hostPlatform.isAarch64) [
+     # No runtime detection under ARM and no platform function checks like for X86.
+-    # However, all ARM macOS systems have the supported extensions autodetected in the configure script.
+-    "--enable-armasm=inline"
++    (if enableARMCryptoExtensions
++     then "--enable-armasm=inline"
++     else "--disable-armasm")
+   ] ++ extraConfigureFlags;
+ 
+   # Breaks tls13 tests on aarch64-darwin.
+@@ -67,6 +67,9 @@ stdenv.mkDerivation (finalAttrs: {
+   env.NIX_CFLAGS_COMPILE = lib.optionalString enableLto "-flto";
+   env.NIX_LDFLAGS_COMPILE = lib.optionalString enableLto "-flto";
+ 
++  # Don't attempt connections to external services in the test suite.
++  env.WOLFSSL_EXTERNAL_TEST = "0";
++
+   outputs = [
+     "dev"
+     "doc"

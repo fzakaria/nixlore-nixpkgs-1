@@ -1,28 +1,52 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/send: init
-Date: Sat, 26 Oct 2024 07:39:19 +0000
-Message-ID: <351255.rc1817708594@nixpkgs.nixlore.dev>
-In-Reply-To: <351255.rc1817683705@nixpkgs.nixlore.dev>
-References: <351255@nixpkgs.nixlore.dev> <351255.rc1817683705@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_pkgs/servers/gemini/molly-brown/default.nix:_use_fe?= =?utf-8?q?tchFromGitea,_add_=E2=80=A6?=
+Date: Sat, 26 Oct 2024 07:47:31 +0000
+Message-ID: <351359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351255#discussion_r1817708594
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351359
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/send.nix b/nixos/modules/services/web-servers/send.nix
-> @@ -0,0 +1,219 @@
-> [...]
-> +        assertion = cfg.redis.createLocally -> cfg.redis.host == "localhost";
-> +        message = "the redis host must be localhost if services.send.redis.createLocally is set to true";
-> +      }
-> +    ];
-> +
-> +    networking.firewall.allowedTCPPorts = lib.optional cfg.openFirewall cfg.port;
-> +
-> +    users.users.send = lib.optionalAttrs (cfg.user == null) {
+- Replace fetchgit with fetchFromGitea for better source fetching
+- Add longDescription to provide more package information
+- Enable test suite during build with doCheck
+- Add platforms attribute to specify supported systems
+- Add comments to explain ldflags
+- Improve code formatting and organization
 
-I'm not sure whether users should be given the right to freely choose `dataDir`. 
-Adding `DynamicUser` means that `dataDir` must be the `StateDirectory` created by systemd.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351359
+base-commit: a8a41134c89e5f42a422e7e1cb929f5d21e09caa

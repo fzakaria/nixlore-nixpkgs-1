@@ -1,15 +1,15 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qemu-utils is not reproducible
-Date: Sat, 26 Oct 2024 06:44:06 +0000
-Message-ID: <351351.closed.1729925046@nixpkgs.nixlore.dev>
-In-Reply-To: <351351@nixpkgs.nixlore.dev>
-References: <351351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiortm: 0.9.17 -> 0.9.21
+Date: Sat, 26 Oct 2024 06:44:30 +0000
+Message-ID: <351285.merged.1729925070@nixpkgs.nixlore.dev>
+In-Reply-To: <351285@nixpkgs.nixlore.dev>
+References: <351285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351351
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351285
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as f27ac93f9835ecbcf54884c69ab9761b59ae2359.

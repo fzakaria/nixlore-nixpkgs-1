@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Add missing debian12 attribute names
-Date: Fri, 25 Oct 2024 05:55:17 +0000
-Message-ID: <339780.merged.1729835717@nixpkgs.nixlore.dev>
-In-Reply-To: <339780@nixpkgs.nixlore.dev>
-References: <339780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iputils: 20240117 -> 20240905
+Date: Sat, 26 Oct 2024 14:47:40 +0000
+Message-ID: <339856.c2439607438@nixpkgs.nixlore.dev>
+In-Reply-To: <339856@nixpkgs.nixlore.dev>
+References: <339856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339780
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339856#issuecomment-2439607438
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c04462bf2d6ab3fe7efcf89e611b38debaf02225.
+A lot of lomiri packages are failing to be built. CC @OPNA2608

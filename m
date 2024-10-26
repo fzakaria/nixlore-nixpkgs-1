@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/dhcpcd: harden and run as unprivileged user
-Date: Fri, 25 Oct 2024 16:44:15 +0000
-Message-ID: <336988.c2438301312@nixpkgs.nixlore.dev>
-In-Reply-To: <336988@nixpkgs.nixlore.dev>
-References: <336988@nixpkgs.nixlore.dev>
+Subject: Re: Package request: QIDISlicer
+Date: Sat, 26 Oct 2024 10:01:52 +0000
+Message-ID: <336869.c2439466797@nixpkgs.nixlore.dev>
+In-Reply-To: <336869@nixpkgs.nixlore.dev>
+References: <336869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336988#issuecomment-2438301312
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336869#issuecomment-2439466797
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The /run/resolvconf/metrics directory has root as group, and also isn't group- or other-writeable, and dhcpcd doesn't run as root.
-
-The source of the incorrect permissions was the network-setup script invoking `resolvconf` as root. I have found a simple solution using POSIX ACLs, see #351225.
+@crabdancing Thanks for offering to help. I have a little more time now to experiment around myself. With V1.1.7 I'm actually getting a different error now (https://github.com/QIDITECH/QIDISlicer/issues/96), will keep trying to see how far I get in the next couple of days.

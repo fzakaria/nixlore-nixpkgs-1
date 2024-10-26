@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.tsme-test: init at 6.6.68-unstable-2022-12-07
-Date: Sat, 26 Oct 2024 10:23:13 +0000
-Message-ID: <351062.r2397140609@nixpkgs.nixlore.dev>
-In-Reply-To: <351062@nixpkgs.nixlore.dev>
-References: <351062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-os-config: 1.17.5 -> 1.18.0
+Date: Sat, 26 Oct 2024 10:23:36 +0000
+Message-ID: <351384.merged.1729938216@nixpkgs.nixlore.dev>
+In-Reply-To: <351384@nixpkgs.nixlore.dev>
+References: <351384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351062#pullrequestreview-2397140609
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351384
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Just some general suggestions. Unfortunately I can't test the module.
+Merged into master as c3c51c6a8ab4b483f6e56425a029302972ab763a.

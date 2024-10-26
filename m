@@ -1,47 +1,26 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pretalx: 2024.3.0 -> 2024.3.1
-Date: Sat, 26 Oct 2024 23:03:18 +0000
-Message-ID: <351539.patch.6b29ffe4861a@nixpkgs.nixlore.dev>
-In-Reply-To: <351539@nixpkgs.nixlore.dev>
-References: <351539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redocly: 1.25.5 -> 1.25.9
+Date: Sat, 26 Oct 2024 23:08:05 +0000
+Message-ID: <351491.c2439762952@nixpkgs.nixlore.dev>
+In-Reply-To: <351491@nixpkgs.nixlore.dev>
+References: <351491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351539/commits/6b29ffe4861a2e272e64250d491a51b9482369b2
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351491#issuecomment-2439762952
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.pretalx.org/changelog/#2024.3.1
----
- pkgs/by-name/pr/pretalx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
-index c0b5c56fbc23..9a87f52958b0 100644
---- a/pkgs/by-name/pr/pretalx/package.nix
-+++ b/pkgs/by-name/pr/pretalx/package.nix
-@@ -37,20 +37,20 @@ let
-     };
-   };
- 
--  version = "2024.3.0";
-+  version = "2024.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "pretalx";
-     repo = "pretalx";
-     rev = "v${version}";
--    hash = "sha256-Xv3VwYrwCGgOUf1ilD58ATj+bkehF9+im4124ivCaEU=";
-+    hash = "sha256-y3BsNmLh9M5NgDPURCjCGWYci40hYcQtDVqsu2HqPRU=";
-   };
- 
-   meta = with lib; {
-     description = "Conference planning tool: CfP, scheduling, speaker management";
-     mainProgram = "pretalx-manage";
-     homepage = "https://github.com/pretalx/pretalx";
--    changelog = "https://docs.pretalx.org/en/latest/changelog.html";
-+    changelog = "https://docs.pretalx.org/changelog/#${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ hexa] ++ teams.c3d2.members;
-     platforms = platforms.linux;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 351491`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- redocly

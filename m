@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qrupdate: fix darwin
-Date: Sat, 26 Oct 2024 11:15:19 +0000
-Message-ID: <351337.merged.1729941319@nixpkgs.nixlore.dev>
-In-Reply-To: <351337@nixpkgs.nixlore.dev>
-References: <351337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webhook: 2.8.1 -> 2.8.2
+Date: Sat, 26 Oct 2024 11:17:31 +0000
+Message-ID: <351340.merged.1729941451@nixpkgs.nixlore.dev>
+In-Reply-To: <351340@nixpkgs.nixlore.dev>
+References: <351340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351337
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351340
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 50adc1bf8336b44086506e379561ee0cd5502fd6.
+Merged into master as 1265502976c3893f2292d49c1d9f08dbcc94fc84.

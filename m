@@ -1,80 +1,47 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] postgresql_17: init at 17.0
-Date: Sat, 26 Oct 2024 11:58:16 +0000
-Message-ID: <351253.c2439550891@nixpkgs.nixlore.dev>
-In-Reply-To: <351253@nixpkgs.nixlore.dev>
-References: <351253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.django-json-widget: init at 2.0.1
+Date: Sat, 26 Oct 2024 11:59:52 +0000
+Message-ID: <351419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351253#issuecomment-2439550891
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351419
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/9q013zfhhsri1i0yiy2jvyjygbig5kgy-source
-       > source root is source
-       > Executing cargoSetupPostUnpackHook
-       > unpacking source archive /nix/store/idm3m7hwx194hcl9lk4ydf56w8v8lw1v-timescaledb_toolkit-1.18.0-vendor.tar.gz
-       > Finished cargoSetupPostUnpackHook
-       > Running phase: patchPhase
-       > Executing cargoSetupPostPatchHook
-       > Validating consistency between /build/source/Cargo.lock and /build/timescaledb_toolkit-1.18.0-vendor.tar.gz/Cargo.lock
-       > Finished cargoSetupPostPatchHook
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > Running phase: buildPhase
-       > Executing cargo-pgrx buildPhase
-       > error: unexpected argument '--pg17' found
-       >
-       >   tip: a similar argument exists: '--pg16'
-       >
-       > Usage: cargo pgrx init <--pg11 <PG11>|--pg12 <PG12>|--pg13 <PG13>|--pg14 <PG14>|--pg15 <PG15>|--pg16 <PG16>|--base-port <BASE_PORT>|--base-testing-port <BASE_TESTING_PORT>|--configu
-re-flag <CONFIGURE_FLAG>|--valgrind>
-       >
-       > For more information, try '--help'.
-       For full logs, run 'nix log /nix/store/m8c1zlmjbzylx1ci1x3fy5fivv3yx6d9-timescaledb_toolkit-1.18.0.drv'.
-```
-```
-       > [ 96%] Built target phony_always_runs                                                                                                                            13:43:18 [468/47203]
-       > [100%] Linking C shared module lantern.so
-       > ./third_party/usearch/include/usearch/index_plugins.hpp:1217:9: loop not vectorized: loop control flow is not understood by vectorizer
-       > ld: warning: ./third_party/usearch/include/usearch/index_plugins.hpp:1217:9: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformatio
-n might be disabled or specified as part of an unsupported transformation ordering
-       > ./third_party/usearch/include/usearch/index_plugins.hpp:1217:9: loop not vectorized: loop control flow is not understood by vectorizer
-       > ld: warning: ./third_party/usearch/include/usearch/index_plugins.hpp:1217:9: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformatio
-n might be disabled or specified as part of an unsupported transformation ordering
-       > ./third_party/usearch/include/usearch/index_plugins.hpp:1217:9: loop not vectorized: loop control flow is not understood by vectorizer
-       > ld: warning: ./third_party/usearch/include/usearch/index_plugins.hpp:1217:9: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformatio
-n might be disabled or specified as part of an unsupported transformation ordering
-       > [100%] Built target lantern
-       > /nix/store/717iy55ncqs0wmhdkwc5fg2vci5wbmq8-bash-5.2p32/bin/bash: line 1: /build/source/scripts/link_llvm_objects.sh: cannot execute: required file not found
-       > make[2]: *** [CMakeFiles/link_llvm_objects.dir/build.make:70: CMakeFiles/link_llvm_objects] Error 127
-       > make[1]: *** [CMakeFiles/Makefile2:124: CMakeFiles/link_llvm_objects.dir/all] Error 2
-       > make: *** [Makefile:156: all] Error 2
-       For full logs, run 'nix log /nix/store/ps7mih9n54kfbcixjrb35j548c8r1v9c-postgresql-lantern-0.3.3.drv'.
-```
-```
-       > Finished cargoSetupPostUnpackHook
-       > Running phase: patchPhase
-       > applying patch /nix/store/6aycak0abnwp2810409yll8280h5fb62-0001-read-clang-flags-from-environment.diff
-       > patching file crates/c/build.rs
-       > Executing cargoSetupPostPatchHook
-       > Validating consistency between /build/source/Cargo.lock and /build/cargo-vendor-dir/Cargo.lock
-       > Finished cargoSetupPostPatchHook
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > Running phase: buildPhase
-       > Executing cargo-pgrx buildPhase
-       > error: unexpected argument '--pg17' found
-       >
-       >   tip: a similar argument exists: '--pg16'
-       >
-       > Usage: cargo pgrx init <--pg12 <PG12>|--pg13 <PG13>|--pg14 <PG14>|--pg15 <PG15>|--pg16 <PG16>|--base-port <BASE_PORT>|--base-testing-port <BASE_TESTING_PORT>|--configure-flag <CONFI
-GURE_FLAG>|--valgrind|--jobs <JOBS>>
-       >
-       > For more information, try '--help'.
-       For full logs, run 'nix log /nix/store/8w349sanqwlnznag33c8bhnlm09gjsc4-pgvecto-rs-0.3.0.drv'.
-```
+Adding [django-json-widget](https://github.com/jmrivas86/django-json-widget), a „Alternative widget that makes it easy to edit the jsonfield field of Django“.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351419
+base-commit: 744000f1f7d39d33024ab5b985331441d00b1ec6

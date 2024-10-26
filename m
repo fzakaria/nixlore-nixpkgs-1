@@ -1,17 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slint-lsp: 1.5.1 -> 1.8.0
-Date: Sat, 26 Oct 2024 16:20:59 +0000
-Message-ID: <351029.r2397289737@nixpkgs.nixlore.dev>
-In-Reply-To: <351029@nixpkgs.nixlore.dev>
-References: <351029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] globalprotect-openconnect_2: init at 2.3.9
+Date: Sat, 26 Oct 2024 16:32:01 +0000
+Message-ID: <350777.c2439644505@nixpkgs.nixlore.dev>
+In-Reply-To: <350777@nixpkgs.nixlore.dev>
+References: <350777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351029#pullrequestreview-2397289737
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350777#issuecomment-2439644505
+X-GitHub-Login: Binary-Eater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+The license for the GUI component is not GPLv3 while the rest of the components are. That messiness is main reason why I avoided touching the GUI in packaging work for v2. Since v1 is unmaintained, I did not feel comfortable persisting it.

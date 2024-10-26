@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.apple-weatherkit: 1.1.2 -> 1.1.3
-Date: Sat, 26 Oct 2024 13:17:18 +0000
-Message-ID: <351331.closed.1729948638@nixpkgs.nixlore.dev>
-In-Reply-To: <351331@nixpkgs.nixlore.dev>
-References: <351331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zincsearch: 0.4.10 -> 0.4.10-unstable-2024-10-25, unbreak
+Date: Sat, 26 Oct 2024 13:17:32 +0000
+Message-ID: <351371.r2397253576@nixpkgs.nixlore.dev>
+In-Reply-To: <351371@nixpkgs.nixlore.dev>
+References: <351371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351331
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351371#pullrequestreview-2397253576
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Thanks for this, @katexochen 🙂👍
+
+Reviewed-by: afh <afh@users.noreply.github.com>

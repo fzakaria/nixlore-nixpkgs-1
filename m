@@ -1,19 +1,26 @@
-From: "felixdorn" <felixdorn@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: hyprpanel
-Date: Sat, 26 Oct 2024 15:26:10 +0000
-Message-ID: <350324.c2439621247@nixpkgs.nixlore.dev>
-In-Reply-To: <350324@nixpkgs.nixlore.dev>
-References: <350324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] _1password: modernize; 2.29.0 -> 2.30.0
+Date: Sat, 26 Oct 2024 16:04:24 +0000
+Message-ID: <350504.c2439633303@nixpkgs.nixlore.dev>
+In-Reply-To: <350504@nixpkgs.nixlore.dev>
+References: <350504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350324#issuecomment-2439621247
-X-GitHub-Login: felixdorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350504#issuecomment-2439633303
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey!
+## `nixpkgs-review` result
 
-HyprPanel provide a flake, a package, and an overlay themselves: <https://hyprpanel.com/getting_started/installation.html#nixos-home-manager>.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I've opened an [issue](https://github.com/Jas-SinghFSU/HyprPanel/issues/371) to see if they want to eventually upstream this into Nixpkgs, if they do, then there's not much point doing it now. Otherwise, it'd make sense, but we can probably collaborate with them!
+Command: `nixpkgs-review pr 350504`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password

@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release: build insecure packages
-Date: Sat, 26 Oct 2024 12:50:17 +0000
-Message-ID: <351429.c2439572234@nixpkgs.nixlore.dev>
-In-Reply-To: <351429@nixpkgs.nixlore.dev>
-References: <351429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nagiosPlugins.check_ssl_cert: 2.84.4 -> 2.84.5
+Date: Sat, 26 Oct 2024 12:51:12 +0000
+Message-ID: <351326.r2397247246@nixpkgs.nixlore.dev>
+In-Reply-To: <351326@nixpkgs.nixlore.dev>
+References: <351326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351429#issuecomment-2439572234
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351326#pullrequestreview-2397247246
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would result in Hydra running known‐insecure code with the protection of only the relatively porous Nix sandbox on Linux and no protection at all on Darwin. Given the huge potential for supply‐chain security attacks through a compromised builder, I don’t think that’s an acceptable risk.
+Approved.
+
+Reviewed-by: jwillikers <jwillikers@users.noreply.github.com>

@@ -1,71 +1,94 @@
-From: "nartsisss" <nartsiss+git@proton.me>
+From: "Pablo Fraile Alonso" <github@pablofraile.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] cargo-modules: 0.16.8 -> 0.19.1
-Date: Sat, 26 Oct 2024 00:16:02 +0000
-Message-ID: <351309.patch.6e6270a45ac2@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python312Packages.insightface: disable tests on aarch64 (#351917)
+Date: Sat, 26 Oct 2024 00:16:03 +0000
+Message-ID: <351309.patch.213114ad2348@nixpkgs.nixlore.dev>
 In-Reply-To: <351309@nixpkgs.nixlore.dev>
 References: <351309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351309/commits/6e6270a45ac294ec238031b7e725014f36c9b82e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351309/commits/213114ad2348506cbe29bcce79ca0a4c29a52bd5
 X-GitHub-Login: fbettag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/rust/cargo-modules/default.nix      | 21 ++++++++++---------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+* python312Packages.insightface: enable package for aarch64-linux
 
-diff --git a/pkgs/development/tools/rust/cargo-modules/default.nix b/pkgs/development/tools/rust/cargo-modules/default.nix
-index da236481f45d..b99b506c6111 100644
---- a/pkgs/development/tools/rust/cargo-modules/default.nix
-+++ b/pkgs/development/tools/rust/cargo-modules/default.nix
-@@ -2,26 +2,31 @@
+* python312Packages.insightface: disable passhtru tests for aarch64
+
+* python312Packages.insightface: refactor
+---
+ .../im/immich-machine-learning/package.nix    |  5 ++++
+ .../python-modules/insightface/default.nix    | 24 +++++++++++--------
+ 2 files changed, 19 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/im/immich-machine-learning/package.nix b/pkgs/by-name/im/immich-machine-learning/package.nix
+index e9f74898a776..1ca2fa06ed36 100644
+--- a/pkgs/by-name/im/immich-machine-learning/package.nix
++++ b/pkgs/by-name/im/immich-machine-learning/package.nix
+@@ -4,6 +4,7 @@
+   immich,
+   python3,
+   nixosTests,
++  stdenv,
+ }:
+ let
+   python = python3.override {
+@@ -58,6 +59,10 @@ python.pkgs.buildPythonApplication rec {
+     ]
+     ++ uvicorn.optional-dependencies.standard;
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-modules";
--  version = "0.16.8";
-+  version = "0.19.1";
++  # aarch64-linux tries to get cpu information from /sys, which isn't available
++  # inside the nix build sandbox.
++  doCheck = stdenv.buildPlatform.system != "aarch64-linux";
++
+   nativeCheckInputs = with python.pkgs; [
+     httpx
+     pytest-asyncio
+diff --git a/pkgs/development/python-modules/insightface/default.nix b/pkgs/development/python-modules/insightface/default.nix
+index 4b4787d0a418..534149a1dd97 100644
+--- a/pkgs/development/python-modules/insightface/default.nix
++++ b/pkgs/development/python-modules/insightface/default.nix
+@@ -58,20 +58,26 @@ buildPythonPackage rec {
+     tqdm
+   ];
  
-   src = fetchFromGitHub {
-     owner = "regexident";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-F1hVKktU9zhdxXWhpLgymehJQlOX6WbXL2cqQGB+Y5k=";
-+    repo = "cargo-modules";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-2wA34rQHHAvx+5NhmtugnGTMZ2Sj8MNpdkkIJhDK1HM=";
++  # aarch64-linux tries to get cpu information from /sys, which isn't available
++  # inside the nix build sandbox.
++  dontUsePythonImportsCheck = stdenv.buildPlatform.system == "aarch64-linux";
++
++  passthru.tests = lib.optionalAttrs (stdenv.buildPlatform.system != "aarch64-linux") {
++    version = testers.testVersion {
++      package = insightface;
++      command = "insightface-cli --help";
++      # Doesn't support --version but we still want to make sure the cli is executable
++      # and returns the help output
++      version = "help";
++    };
++  };
++
+   pythonImportsCheck = [
+     "insightface"
+     "insightface.app"
+     "insightface.data"
+   ];
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = insightface;
+-    command = "insightface-cli --help";
+-    # Doesn't support --version but we still want to make sure the cli is executable
+-    # and returns the help output
+-    version = "help";
+-  };
+-
+   doCheck = false; # Upstream has no tests
+ 
+   meta = {
+@@ -80,7 +86,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/deepinsight/insightface";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ oddlama ];
+-    # terminate called after throwing an instance of 'onnxruntime::OnnxRuntimeException'
+-    broken = stdenv.system == "aarch64-linux";
    };
- 
--  cargoHash = "sha256-j3AYWKq7SrlNlsY7A80iwcWKW8wi6hx0U9UwDIQkXZs=";
-+  cargoHash = "sha256-3R7rFkA2tObJZk5ypWPpMojEZvrDgKZsc1dN1wBJ63A=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk.frameworks.CoreServices
-   ];
- 
-   checkFlags = [
--    "--skip=cfg_test::smoke"
-+    "--skip=cfg_test::with_tests::smoke"
-+    "--skip=cfg_test::without_tests::smoke"
-     "--skip=colors::ansi::smoke"
-     "--skip=colors::plain::smoke"
-     "--skip=colors::truecolor::smoke"
-+    "--skip=fields::enum_fields"
-+    "--skip=fields::struct_fields"
-+    "--skip=fields::tuple_fields"
-+    "--skip=fields::union_fields"
-     "--skip=focus_on::glob_path::smoke"
-     "--skip=focus_on::self_path::smoke"
-     "--skip=focus_on::simple_path::smoke"
-@@ -34,10 +39,6 @@ rustPlatform.buildRustPackage rec {
-     "--skip=selection::no_modules::smoke"
-     "--skip=selection::no_traits::smoke"
-     "--skip=selection::no_types::smoke"
--    "--skip=fields::enum_fields"
--    "--skip=fields::struct_fields"
--    "--skip=fields::tuple_fields"
--    "--skip=fields::union_fields"
-   ];
- 
-   meta = with lib; {
+ }

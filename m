@@ -1,35 +1,27 @@
-From: "th3b1rdm2n" <th3b1rdm2n@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_glances_3.4.0.5_=E2=86=92_4.2.0?=
-Date: Sat, 26 Oct 2024 19:00:40 +0000
-Message-ID: <351507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm-ce: fix native-image standalone usage by wrapping Nix env variables
+Date: Sat, 26 Oct 2024 19:02:05 +0000
+Message-ID: <351494.rc1817907017@nixpkgs.nixlore.dev>
+In-Reply-To: <351494.rc1817898712@nixpkgs.nixlore.dev>
+References: <351494@nixpkgs.nixlore.dev> <351494.rc1817898712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351507
-X-GitHub-Login: th3b1rdm2n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351494#discussion_r1817907017
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: glances
-- Latest released version: 4.2.0
+> diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
+> @@ -120,27 +120,39 @@ let
+> [...]
+> -
+> -      wrapProgram $out/bin/native-image \
+> -        --prefix PATH : ${binPath} \
+> -        ${toString (map (l: "--add-flags '-H:CLibraryPath=${l}/lib'") cLibs)}
+> -    '';
+> +    postInstall =
+> +      let
+> +        darwinArgs = lib.optionals stdenv.hostPlatform.isDarwin [
 
-- Current version on the unstable channel: 4.1.2.1
-- Current version on the stable/release channel: 3.4.0.5
-
-- [ ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/351507
+Maybe. But for the reasons unknown it works for me on a variety of Linux machines, only Darwin is broken.

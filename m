@@ -1,17 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "PaulDance" <PaulDance@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] _1password: modernize; 2.29.0 -> 2.30.0
-Date: Sat, 26 Oct 2024 18:16:46 +0000
-Message-ID: <350504.c2439682123@nixpkgs.nixlore.dev>
-In-Reply-To: <350504@nixpkgs.nixlore.dev>
-References: <350504@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_slint-lsp_1.5.1_=E2=86=92_1.8.0?=
+Date: Sat, 26 Oct 2024 19:03:11 +0000
+Message-ID: <350459.c2439695967@nixpkgs.nixlore.dev>
+In-Reply-To: <350459@nixpkgs.nixlore.dev>
+References: <350459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350504#issuecomment-2439682123
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350459#issuecomment-2439695967
+X-GitHub-Login: PaulDance
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Was this part of NixCon's Commiter Date?
-
-I did this one when I was done debugging one of the Committer Date PRs for 3h ^^
+Since you didn't mention the current issue in the PR's description, it wasn't closed automatically: I guess it can now be closed?

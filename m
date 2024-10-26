@@ -1,47 +1,90 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-json-widget: init at 2.0.1
-Date: Sat, 26 Oct 2024 11:59:52 +0000
-Message-ID: <351419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-json-widget: init at 2.0.1
+Date: Sat, 26 Oct 2024 11:59:53 +0000
+Message-ID: <351419.patch.bf95ef2b59c8@nixpkgs.nixlore.dev>
+In-Reply-To: <351419@nixpkgs.nixlore.dev>
+References: <351419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351419/commits/bf95ef2b59c81f4f7beb40024263a86eae41ace2
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding [django-json-widget](https://github.com/jmrivas86/django-json-widget), a „Alternative widget that makes it easy to edit the jsonfield field of Django“.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../django-json-widget/default.nix            | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-json-widget/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351419
-base-commit: 744000f1f7d39d33024ab5b985331441d00b1ec6
+diff --git a/pkgs/development/python-modules/django-json-widget/default.nix b/pkgs/development/python-modules/django-json-widget/default.nix
+new file mode 100644
+index 000000000000..c42f778d61a6
+--- /dev/null
++++ b/pkgs/development/python-modules/django-json-widget/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  django,
++  pythonOlder,
++  setuptools,
++  python,
++  pytestCheckHook,
++  pytest-django,
++}:
++
++buildPythonPackage rec {
++  pname = "django-json-widget";
++  version = "2.0.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "jmrivas86";
++    repo = "django-json-widget";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-GY6rYY//n8kkWCJZk6OY+EOBv62ocNovNmE/ai8VCn4=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ django ];
++
++  nativeCheckInputs = [
++    pytest-django
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    export DJANGO_SETTINGS_MODULE=tests.settings
++  '';
++
++  pythonImportCheck = [ "django_json_widget" ];
++
++  meta = {
++    description = "Alternative widget that makes it easy to edit the jsonfield field of django";
++    homepage = "https://github.com/jmrivas86/django-json-widget";
++    changelog = "https://github.com/jmrivas86/django-json-widget/blob/v${version}/CHANGELOG.rst";
++    # Contradictory license specifications
++    # https://github.com/jmrivas86/django-json-widget/issues/93
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.onny ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 051fead9ec4d..a8285f204c66 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3424,6 +3424,8 @@ self: super: with self; {
+ 
+   django-jquery-js = callPackage ../development/python-modules/django-jquery-js { };
+ 
++  django-json-widget = callPackage ../development/python-modules/django-json-widget { };
++
+   django-js-asset = callPackage ../development/python-modules/django-js-asset { };
+ 
+   django-js-reverse = callPackage ../development/python-modules/django-js-reverse { };

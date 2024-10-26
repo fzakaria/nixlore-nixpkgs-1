@@ -1,17 +1,15 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nagiosPlugins.check_ssl_cert: 2.84.4 -> 2.84.5
-Date: Sat, 26 Oct 2024 12:51:12 +0000
-Message-ID: <351326.r2397247246@nixpkgs.nixlore.dev>
-In-Reply-To: <351326@nixpkgs.nixlore.dev>
-References: <351326@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_ffmpeg=5F{4,6,7}:_Darwin_clean=E2=80=90ups_and_?= =?utf-8?q?improvements?=
+Date: Sat, 26 Oct 2024 12:51:15 +0000
+Message-ID: <351188.c2439572510@nixpkgs.nixlore.dev>
+In-Reply-To: <351188@nixpkgs.nixlore.dev>
+References: <351188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351326#pullrequestreview-2397247246
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351188#issuecomment-2439572510
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jwillikers <jwillikers@users.noreply.github.com>
+Speaking of which, we use SDK 15 here, wouldn't that already exclude macOS < 15 from running the binaries?

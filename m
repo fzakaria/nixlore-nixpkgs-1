@@ -1,42 +1,39 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] mpiCheckPhaseHook: disable openmpi's ssh plugin
-Date: Sat, 26 Oct 2024 15:54:24 +0000
-Message-ID: <351473.patch.6b6b6c3837b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] scalapack: remove openssh from checkInputs
+Date: Sat, 26 Oct 2024 15:54:25 +0000
+Message-ID: <351473.patch.45aac60b24f1@nixpkgs.nixlore.dev>
 In-Reply-To: <351473@nixpkgs.nixlore.dev>
 References: <351473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351473/commits/6b6b6c3837b2481ea7f76442cf6371cd76ea929d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351473/commits/45aac60b24f1735340e9c776ba8559616510ad9b
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openmpi requires SSH to run. Set flags to run off SSH usage.
+Is taken care of by mpiCheckPhaseHook
 ---
- .../setup-hooks/mpi-check-hook/mpi-check-hook.sh             | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/science/math/scalapack/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/mpi-check-hook/mpi-check-hook.sh b/pkgs/build-support/setup-hooks/mpi-check-hook/mpi-check-hook.sh
-index d7275b62244d..d576df6489d6 100644
---- a/pkgs/build-support/setup-hooks/mpi-check-hook/mpi-check-hook.sh
-+++ b/pkgs/build-support/setup-hooks/mpi-check-hook/mpi-check-hook.sh
-@@ -6,7 +6,6 @@ setupMpiCheck() {
-   # Find out which MPI implementation we are using
-   # and set safe defaults that are guaranteed to run
-   # on any build machine
--
-   mpiType="NONE"
+diff --git a/pkgs/development/libraries/science/math/scalapack/default.nix b/pkgs/development/libraries/science/math/scalapack/default.nix
+index f7b4ba6738d1..3efd66dff395 100644
+--- a/pkgs/development/libraries/science/math/scalapack/default.nix
++++ b/pkgs/development/libraries/science/math/scalapack/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, fetchpatch, cmake
+-, openssh, mpiCheckPhaseHook, mpi, blas, lapack
++, mpiCheckPhaseHook, mpi, blas, lapack
+ } :
  
-   # OpenMPI signature
-@@ -41,6 +40,10 @@ setupMpiCheck() {
-       export OMPI_MCA_rmaps_base_oversubscribe=1
-       export PRTE_MCA_rmaps_default_mapping_policy=node:oversubscribe
+ assert blas.isILP64 == lapack.isILP64;
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ];
  
-+      # Make sure we do not need openssh in the checkPhase
-+      export OMPI_MCA_plm_ssh_agent=false
-+      export PRRTE_MCA_plm_ssh_agent=false
-+
-       # Disable CPU pinning
-       export OMPI_MCA_hwloc_base_binding_policy=none
-       export PRTE_MCA_hwloc_default_binding_policy=none
+   nativeBuildInputs = [ cmake ];
+-  nativeCheckInputs = [ openssh mpiCheckPhaseHook ];
++  nativeCheckInputs = [ mpiCheckPhaseHook ];
+   buildInputs = [ blas lapack ];
+   propagatedBuildInputs = [ mpi ];
+   hardeningDisable = lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isDarwin) [ "stackprotector" ];

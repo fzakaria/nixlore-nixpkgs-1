@@ -1,21 +1,25 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: curl: (77) error setting certificate file
-Date: Sat, 26 Oct 2024 10:32:43 +0000
-Message-ID: <351312.c2439483167@nixpkgs.nixlore.dev>
-In-Reply-To: <351312@nixpkgs.nixlore.dev>
-References: <351312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release 24.05] vencord: 1.10.2 -> 1.10.5
+Date: Sat, 26 Oct 2024 10:33:25 +0000
+Message-ID: <351216.c2439483335@nixpkgs.nixlore.dev>
+In-Reply-To: <351216@nixpkgs.nixlore.dev>
+References: <351216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351312#issuecomment-2439483167
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351216#issuecomment-2439483335
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I'm a bit surprised, `NIX_SSL_CERT_FILE` is also used by `fetchgit` which is widely used, I would have expected this sort of issues to have been spotted already :thinking: 
+> Just regenerate the hash for 24.05.
 
-For the macOS issue, what's the output of `ls -la /etc/ssl/certs/ca-certificates.crt`, it might be similar to https://discourse.nixos.org/t/ssl-ca-cert-error-on-macos/31171/5
+It already uses the correct hash, the hash before 9744efc3b0b81a8a71855869136d40820878662b works fine on `release-24.05`
 
-> I am on NixOS 24.04 x86_64-linux
+Setting hash to `lib.fakeHash` returns the current one:
 
-Does `/nix/store/pd56ggd50sxnaggw5c533na2w10sncg3-nss-cacert-3.104/etc/ssl/certs/ca-bundle.crt` exists and is not empty?
+```console
+error: hash mismatch in fixed-output derivation '/nix/store/42yp87h55wqhpm8zflv1s44s60d1al50-vencord-pnpm-deps.drv':
+         specified: sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+            got:    sha256-bosCE9gBFCcM3Ww6sJmhps/cl4lovXKMieYpkqAMst8=
+```

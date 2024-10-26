@@ -1,12 +1,12 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apkeditor: init at 1.4.1
-Date: Sat, 26 Oct 2024 18:54:23 +0000
-Message-ID: <349470.rc1817905930@nixpkgs.nixlore.dev>
+Date: Sat, 26 Oct 2024 19:09:19 +0000
+Message-ID: <349470.rc1817907887@nixpkgs.nixlore.dev>
 In-Reply-To: <349470.rc1817844059@nixpkgs.nixlore.dev>
 References: <349470@nixpkgs.nixlore.dev> <349470.rc1817844059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349470#discussion_r1817905930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349470#discussion_r1817907887
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      repo = "ARSCLib";
 > +      rev = "ed6ccf00e56d7cce13e8648ad46a2678a6093248";
 
-What I meant was documentation on how you decide which commit of each dep you used and which ones should be used in the future when updating.
+That's much more like it, thanks :)

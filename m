@@ -1,17 +1,27 @@
-From: "WoutSwinkels" <WoutSwinkels@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tpi: init at 1.0.6
-Date: Sat, 26 Oct 2024 10:47:17 +0000
-Message-ID: <349522.c2439487290@nixpkgs.nixlore.dev>
-In-Reply-To: <349522@nixpkgs.nixlore.dev>
-References: <349522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apkeditor: init at 1.4.1
+Date: Sat, 26 Oct 2024 12:33:27 +0000
+Message-ID: <349470.rc1817843748@nixpkgs.nixlore.dev>
+In-Reply-To: <349470.rc1816066456@nixpkgs.nixlore.dev>
+References: <349470@nixpkgs.nixlore.dev> <349470.rc1816066456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349522#issuecomment-2439487290
-X-GitHub-Login: WoutSwinkels
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349470#discussion_r1817843748
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I assume you tested that the package works.
+> diff --git a/pkgs/by-name/ap/apkeditor/package.nix b/pkgs/by-name/ap/apkeditor/package.nix
+> @@ -0,0 +1,164 @@
+> [...]
+> +        hash = "sha256-a72j9qGjJXnTFeqLez2rhBSArFVYCX+Xs7NQd8CY5Yk=";
+> +      };
+> +
+> +      nativeBuildInputs = [
+> +        gradle
+> +        arsclib
+> +        smali
+> +        jcommand
 
-Yes, I have tested it locally
+I'm not sure you replied to the correct comment here.

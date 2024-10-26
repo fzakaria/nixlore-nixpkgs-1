@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: fix passphrase retry with YubiKey and reusePassphrases
-Date: Fri, 25 Oct 2024 11:21:37 +0000
-Message-ID: <306351.c2437530949@nixpkgs.nixlore.dev>
-In-Reply-To: <306351@nixpkgs.nixlore.dev>
-References: <306351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma6: add qtimageformats to the requiredPackages
+Date: Sat, 26 Oct 2024 23:29:25 +0000
+Message-ID: <306227.c2439766768@nixpkgs.nixlore.dev>
+In-Reply-To: <306227@nixpkgs.nixlore.dev>
+References: <306227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306351#issuecomment-2437530949
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306227#issuecomment-2439766768
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#201908 is another approach
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4751

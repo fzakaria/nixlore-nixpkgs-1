@@ -1,15 +1,19 @@
-From: "notthebee" <notthebee@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/duckdns: init module
-Date: Sat, 26 Oct 2024 12:16:09 +0000
-Message-ID: <294489.c2439556347@nixpkgs.nixlore.dev>
+Date: Sat, 26 Oct 2024 12:45:43 +0000
+Message-ID: <294489.c2439571015@nixpkgs.nixlore.dev>
 In-Reply-To: <294489@nixpkgs.nixlore.dev>
 References: <294489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294489#issuecomment-2439556347
-X-GitHub-Login: notthebee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294489#issuecomment-2439571015
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Used the -K parameter and some shell redirection to hide the secrets in the process list
+> Used the -K parameter and some shell redirection to hide the secrets in the process list
+
+Thanks!
+
+Please rebase / squash the commits and I can take another look. (I think those 11 commits are just fixups to the one "init" commit?)

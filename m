@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-driver: 24.2.5 -> 24.3.4
-Date: Sat, 26 Oct 2024 08:38:55 +0000
-Message-ID: <351273.merged.1729931935@nixpkgs.nixlore.dev>
-In-Reply-To: <351273@nixpkgs.nixlore.dev>
-References: <351273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Package.{fabric,paramiko}: modernize and fix compilation
+Date: Sat, 26 Oct 2024 08:42:07 +0000
+Message-ID: <351372.r2397078274@nixpkgs.nixlore.dev>
+In-Reply-To: <351372@nixpkgs.nixlore.dev>
+References: <351372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351273
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351372#pullrequestreview-2397078274
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be77f97455fc7f17d3deabe790d7a7a1c3cdd899.
+This PR should be rebased. Some of the change for `paramiko` are already present in `staging-next`.

@@ -1,34 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <nca@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix codeowners backport
-Date: Sat, 26 Oct 2024 15:45:13 +0000
-Message-ID: <351472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/OWNERS: Remove removed path
+Date: Sat, 26 Oct 2024 15:45:14 +0000
+Message-ID: <351472.patch.9c45f8317492@nixpkgs.nixlore.dev>
+In-Reply-To: <351472@nixpkgs.nixlore.dev>
+References: <351472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351472/commits/9c45f8317492c5a2e74f0c2ce82c0e3ea454c8be
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since https://github.com/NixOS/nixpkgs/pull/348642, all release-24.05 PRs are failing due to
-
-```
-    [err] line 370: "pkgs/os-specific/linux/lxc/" does not match any files in repository
-```
-
-Because the file was removed since 7e73ead5d0ab1fce66c3122c5e8b9c5bc5bb608a
-
-This fixes that!
-
-Ping @philiptaron 
-
+Was removed in 7e73ead5d0ab1fce66c3122c5e8b9c5bc5bb608a, but only
+started failing once it actually started getting checked with https://github.com/NixOS/nixpkgs/pull/348642
 ---
+ ci/OWNERS | 1 -
+ 1 file changed, 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351472
-base-commit: d89c30c07c7c3f039d24f286f5d4e72c5b6c1633
+diff --git a/ci/OWNERS b/ci/OWNERS
+index ad39700dde7c..b90b8b7699b3 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -367,4 +367,3 @@ nixos/tests/lxd/                        @adamcstephens
+ pkgs/by-name/in/incus/                  @adamcstephens
+ pkgs/by-name/lx/lxc*                    @adamcstephens
+ pkgs/by-name/lx/lxd*                    @adamcstephens
+-pkgs/os-specific/linux/lxc/             @adamcstephens

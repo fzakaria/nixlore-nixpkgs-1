@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pymumble: 1.6.1 -> unstable-2024-10-2
-Date: Sat, 26 Oct 2024 16:01:53 +0000
-Message-ID: <350131.merged.1729958513@nixpkgs.nixlore.dev>
-In-Reply-To: <350131@nixpkgs.nixlore.dev>
-References: <350131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mpi4py: 3.1.6-unstable-2024-07-08 -> 4.0.1
+Date: Sat, 26 Oct 2024 17:35:16 +0000
+Message-ID: <350230.merged.1729964116@nixpkgs.nixlore.dev>
+In-Reply-To: <350230@nixpkgs.nixlore.dev>
+References: <350230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350131
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350230
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29d9786f303e32b9d3a35b2a21e82d9db5a5c217.
+Merged into master as c9816fa0224a1f2f2216f77dcd2a5a8c8a44c8d5.

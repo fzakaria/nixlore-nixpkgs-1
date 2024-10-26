@@ -1,82 +1,41 @@
-From: "Anthony ROUSSEL" <anthony@roussel.dev>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.pyvips: 2.2.1 -> 2.2.3
-Date: Sat, 26 Oct 2024 18:32:31 +0000
-Message-ID: <351503.patch.cf5ffc828c27@nixpkgs.nixlore.dev>
-In-Reply-To: <351503@nixpkgs.nixlore.dev>
-References: <351503@nixpkgs.nixlore.dev>
+Subject: gnomeExtensions.top-bar-organizer: Cannot enable
+Date: Sat, 26 Oct 2024 18:34:42 +0000
+Message-ID: <351504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351503/commits/cf5ffc828c279fe434ee6531773f36c1e21437ef
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351504
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libvips/pyvips/compare/v2.2.1...v2.2.3
----
- .../python-modules/pyvips/default.nix         | 29 +++++++++++--------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+### Describe the bug
+If the package `gnomeExtensions.top-bar-organizer` is installed, it cannot be enabled due to GNOME version incompatibility, but it works when installed from GNOME extensions website.
 
-diff --git a/pkgs/development/python-modules/pyvips/default.nix b/pkgs/development/python-modules/pyvips/default.nix
-index 7fc07f20a61a..8a428bce2e09 100644
---- a/pkgs/development/python-modules/pyvips/default.nix
-+++ b/pkgs/development/python-modules/pyvips/default.nix
-@@ -1,33 +1,33 @@
- {
-+  lib,
-   stdenv,
-   buildPythonPackage,
--  pythonOlder,
-+  cffi,
-   fetchFromGitHub,
--  pytestCheckHook,
-   glib,
--  vips,
--  cffi,
--  pkgconfig, # from pythonPackages
-   pkg-config, # from pkgs
--  lib,
-+  pkgconfig, # from pythonPackages
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
-+  vips,
- }:
- 
- buildPythonPackage rec {
-   pname = "pyvips";
--  version = "2.2.1";
--  format = "setuptools";
-+  version = "2.2.3";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "libvips";
-     repo = "pyvips";
--    rev = "v${version}";
--    hash = "sha256-9S7h3bkm+QP78cpemYS7l3c8t+wXsJ5MUAP2T50R/Mc=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-EGB1cOR1pVCXGjRj1NLj4Mk3kIy8luRqk3gGJqVNs7U=";
-   };
- 
-   nativeBuildInputs = [
--    pkgconfig
-     pkg-config
-   ];
- 
-@@ -36,7 +36,12 @@ buildPythonPackage rec {
-     vips
-   ];
- 
--  propagatedBuildInputs = [ cffi ];
-+  build-system = [
-+    pkgconfig
-+    setuptools
-+  ];
-+
-+  dependencies = [ cffi ];
- 
-   env = lib.optionalAttrs stdenv.cc.isClang {
-     NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-function-pointer-types";
+### Steps To Reproduce
+Install `gnomeExtensions.top-bar-organizer`.
+
+### Expected behavior
+Makes a GNOME extension available in the next boot.
+
+### Notify maintainers
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.58, NixOS, 24.05 (Uakari), 24.05.5919.32e940c7c420`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"nixos-24.05, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/351504

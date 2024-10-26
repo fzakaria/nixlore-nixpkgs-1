@@ -1,21 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rucola: init at 0.4.1
-Date: Sat, 26 Oct 2024 09:55:05 +0000
-Message-ID: <341286.r2397094079@nixpkgs.nixlore.dev>
-In-Reply-To: <341286@nixpkgs.nixlore.dev>
-References: <341286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upower: Upgrade to 1.90.6 and extend CriticalPowerActions
+Date: Sat, 26 Oct 2024 23:17:31 +0000
+Message-ID: <341086.c2439764736@nixpkgs.nixlore.dev>
+In-Reply-To: <341086@nixpkgs.nixlore.dev>
+References: <341086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341286#pullrequestreview-2397094079
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341086#issuecomment-2439764736
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-The following suggestions below are necessary in order to build rucola on darwin.
-
-Not sure why but the 
-`test io::file_tracker::tests::test_watcher_rename` test fails.
-Any ideas?
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2062

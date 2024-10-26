@@ -1,38 +1,29 @@
-From: "jthulhu" <adrien.lc.mathieu@gmail.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lean4: 4.12.0 -> 4.13.0
-Date: Sat, 26 Oct 2024 17:04:23 +0000
-Message-ID: <351485.patch.c2379e499ee6@nixpkgs.nixlore.dev>
-In-Reply-To: <351485@nixpkgs.nixlore.dev>
-References: <351485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localsend: 1.15.4-unstable-2024-09-25 -> 1.15.4-unstable-2024-10-26
+Date: Sat, 26 Oct 2024 17:06:35 +0000
+Message-ID: <351448.rc1817891326@nixpkgs.nixlore.dev>
+In-Reply-To: <351448.patch.45266ba25da0@nixpkgs.nixlore.dev>
+References: <351448@nixpkgs.nixlore.dev> <351448.patch.45266ba25da0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351485/commits/c2379e499ee61fca25f882c065c072f792201ca8
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351448#discussion_r1817891326
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/lean4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/lo/localsend/package.nix b/pkgs/by-name/lo/localsend/package.nix
+> @@ -43,16 +44,11 @@ let
+> [...]
+> -    '';
+> -
+>      postInstall = ''
+>        for s in 32 128 256 512; do
+>          d=$out/share/icons/hicolor/''${s}x''${s}/apps
+>          mkdir -p $d
+> -        ln -s $out/app/data/flutter_assets/assets/img/logo-''${s}.png $d/localsend.png
+> +        cp ./assets/img/logo-''${s}.png $d/localsend.png
 
-diff --git a/pkgs/applications/science/logic/lean4/default.nix b/pkgs/applications/science/logic/lean4/default.nix
-index 10cacb70c0a4..7d07f58a6b25 100644
---- a/pkgs/applications/science/logic/lean4/default.nix
-+++ b/pkgs/applications/science/logic/lean4/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lean4";
--  version = "4.12.0";
-+  version = "4.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "leanprover";
-     repo = "lean4";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-O2Egyh2D0TfQWzQKfHUeAh7qAjMfeLVwXwGUw5QqcvE=";
-+    hash = "sha256-UemA3H0YxdrXQ/6uG6YFphj/6ab2jb0zbRkDZaMSXok=";
-   };
- 
-   postPatch = ''
+```suggestion
+        ln -s ./assets/img/logo-''${s}.png $d/localsend.png
+```

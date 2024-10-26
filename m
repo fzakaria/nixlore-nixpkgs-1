@@ -1,25 +1,15 @@
 From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scummvm: fix building with Freetype 2.13.3
-Date: Sat, 26 Oct 2024 03:05:26 +0000
-Message-ID: <351240.rc1817626827@nixpkgs.nixlore.dev>
-In-Reply-To: <351240.rc1817147480@nixpkgs.nixlore.dev>
-References: <351240@nixpkgs.nixlore.dev> <351240.rc1817147480@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mosh
+Date: Sat, 26 Oct 2024 03:16:34 +0000
+Message-ID: <351301.c2439214377@nixpkgs.nixlore.dev>
+In-Reply-To: <351301@nixpkgs.nixlore.dev>
+References: <351301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351240#discussion_r1817626827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351301#issuecomment-2439214377
 X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
-> @@ -14,6 +14,14 @@ stdenv.mkDerivation rec {
->      hash = "sha256-8/q16MwHhbbmUxiwJOHkjNxrnBB4grMa7qw/n3KLvRc=";
->    };
->  
-> +  patches = [
-> +    # Fix building with Freetype 2.13.3. Remove after next release.
-> +    (fetchpatch {
-> +      url = "https://github.com/scummvm/scummvm/commit/65977961b20ba97b1213b5267da0cb1efb49063b.patch";
-
-Yeah it's not great. Seems like it's known: https://github.com/NixOS/nixpkgs/issues/257446
+This seems to be a duplicate of #349449 - the fix is #350035: https://nixpk.gs/pr-tracker.html?pr=350035

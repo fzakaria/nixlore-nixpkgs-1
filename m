@@ -1,26 +1,39 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-dnscollector: init package
+Subject: [PATCH 09/10] pythonPackages.meep: remove openssh from checkInputs
 Date: Sat, 26 Oct 2024 15:54:32 +0000
-Message-ID: <351194.c2439629551@nixpkgs.nixlore.dev>
-In-Reply-To: <351194@nixpkgs.nixlore.dev>
-References: <351194@nixpkgs.nixlore.dev>
+Message-ID: <351473.patch.b8b2c84dda84@nixpkgs.nixlore.dev>
+In-Reply-To: <351473@nixpkgs.nixlore.dev>
+References: <351473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351194#issuecomment-2439629551
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351473/commits/b8b2c84dda8499acd16fdd8010ebcf5173247238
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 351194`
-
+Is taken care of by mpiCheckPhaseHook
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/meep/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- go-dnscollector
+diff --git a/pkgs/development/python-modules/meep/default.nix b/pkgs/development/python-modules/meep/default.nix
+index d034595d03e4..8a64d2276c17 100644
+--- a/pkgs/development/python-modules/meep/default.nix
++++ b/pkgs/development/python-modules/meep/default.nix
+@@ -18,7 +18,6 @@
+   harminv,
+   libctl,
+   libGDSII,
+-  openssh,
+   guile,
+   python,
+   numpy,
+@@ -125,7 +124,6 @@ buildPythonPackage rec {
+   doCheck = true;
+   nativeCheckInputs = [
+     mpiCheckPhaseHook
+-    openssh
+   ];
+   checkPhase = ''
+     runHook preCheck

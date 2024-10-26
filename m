@@ -1,38 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.types-aiobotocore: 2.15.1 -> 2.15.2
-Date: Sat, 26 Oct 2024 22:11:26 +0000
-Message-ID: <351534.patch.65739f07c3ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.types-aiobotocore: use nix hash convert
+Date: Sat, 26 Oct 2024 22:11:27 +0000
+Message-ID: <351534.patch.7b391f6c515d@nixpkgs.nixlore.dev>
 In-Reply-To: <351534@nixpkgs.nixlore.dev>
 References: <351534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351534/commits/65739f07c3ea7509c80faf1586b93514dc96fed9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351534/commits/7b391f6c515dd0c3a6eb2c4c5aea5b74ee4ca814
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/types-aiobotocore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/types-aiobotocore/update.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/types-aiobotocore/default.nix b/pkgs/development/python-modules/types-aiobotocore/default.nix
-index 29fffba265bc..75215f8a8ee3 100644
---- a/pkgs/development/python-modules/types-aiobotocore/default.nix
-+++ b/pkgs/development/python-modules/types-aiobotocore/default.nix
-@@ -364,13 +364,13 @@
+diff --git a/pkgs/development/python-modules/types-aiobotocore/update.sh b/pkgs/development/python-modules/types-aiobotocore/update.sh
+index ea5b05fdaacd..a3449d2b4347 100755
+--- a/pkgs/development/python-modules/types-aiobotocore/update.sh
++++ b/pkgs/development/python-modules/types-aiobotocore/update.sh
+@@ -371,7 +371,7 @@ for package in "${packages[@]}"; do
  
- buildPythonPackage rec {
-   pname = "types-aiobotocore";
--  version = "2.15.1";
-+  version = "2.15.2";
-   pyproject = true;
+   url="https://pypi.io/packages/source/t/${package}/${package//-/_}-${version}.tar.gz"
+   hash=$(nix-prefetch-url --type sha256 $url)
+-  sri_hash="$(nix hash to-sri --type sha256 $hash)"
++  sri_hash="$(nix hash convert --hash-algo sha256 --to sri $hash)"
+   package_short="${package#types-aiobotocore-}"
  
-   src = fetchPypi {
-     pname = "types_aiobotocore";
-     inherit version;
--    hash = "sha256-DW7QyEVvvlnew0WqFCgA2wg3uYvKHtX2jPbvbVITd0U=";
-+    hash = "sha256-Y+akVszDPiyjUKrliM/bu5S97PNTPmqFePc2xbK4Vgc=";
-   };
- 
-   build-system = [ setuptools ];
+   awk -i inplace -v pkg="$package" -v pkg_short="$package_short" -v ver="$version" -v hash="$sri_hash" '

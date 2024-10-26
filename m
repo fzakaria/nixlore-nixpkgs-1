@@ -1,68 +1,47 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Mumps: add variant mumps_par with mpi support
-Date: Sat, 26 Oct 2024 21:20:28 +0000
-Message-ID: <351476.c2439739915@nixpkgs.nixlore.dev>
-In-Reply-To: <351476@nixpkgs.nixlore.dev>
-References: <351476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-blame-ignore-revs: add commit
+Date: Sat, 26 Oct 2024 21:21:06 +0000
+Message-ID: <351529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351476#issuecomment-2439739915
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351529
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 351476` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+makes blame more useful in make-derivation.nix
 
-  50 packages built:
+## Things done
 
-- aligator
-- aligator.doc
-- bonmin
-- casadi
-- crocoddyl
-- crocoddyl.doc
-- ipopt
-- openturns
-- pinocchio
-- pinocchio.doc
-- proxsuite-nlp
-- proxsuite-nlp.doc
-- python311Packages.aerosandbox
-- python311Packages.aerosandbox.dist
-- python311Packages.aligator
-- python311Packages.aligator.doc
-- python311Packages.casadi
-- python311Packages.crocoddyl
-- python311Packages.crocoddyl.doc
-- python311Packages.example-robot-data
-- python311Packages.example-robot-data.doc
-- python311Packages.neuralfoil
-- python311Packages.neuralfoil.dist
-- python311Packages.openturns
-- python311Packages.pinocchio
-- python311Packages.pinocchio.doc
-- python311Packages.proxsuite-nlp
-- python311Packages.proxsuite-nlp.doc
-- python311Packages.tsid
-- python311Packages.tsid.doc
-- python312Packages.aerosandbox
-- python312Packages.aerosandbox.dist
-- python312Packages.aligator
-- python312Packages.aligator.doc
-- python312Packages.casadi
-- python312Packages.crocoddyl
-- python312Packages.crocoddyl.doc
-- python312Packages.example-robot-data
-- python312Packages.example-robot-data.doc
-- python312Packages.neuralfoil
-- python312Packages.neuralfoil.dist
-- python312Packages.openturns
-- python312Packages.pinocchio
-- python312Packages.pinocchio.doc
-- python312Packages.proxsuite-nlp
-- python312Packages.proxsuite-nlp.doc
-- python312Packages.tsid
-- python312Packages.tsid.doc
-- tsid
-- tsid.doc
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351529
+base-commit: 8195804e5d6ae11e8b1f309f0347dc8115e44f32

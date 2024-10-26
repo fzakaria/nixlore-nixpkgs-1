@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-c-mqtt: 0.10.5 -> 0.11.0
-Date: Sat, 26 Oct 2024 06:38:55 +0000
-Message-ID: <351354.patch.9759ce0bca9e@nixpkgs.nixlore.dev>
-In-Reply-To: <351354@nixpkgs.nixlore.dev>
-References: <351354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-vpc-access: 1.10.5 -> 1.11.0
+Date: Sat, 26 Oct 2024 06:39:22 +0000
+Message-ID: <351296.c2439394018@nixpkgs.nixlore.dev>
+In-Reply-To: <351296@nixpkgs.nixlore.dev>
+References: <351296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351354/commits/9759ce0bca9e7feff689af698cc8a21928a03eac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351296#issuecomment-2439394018
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-c-mqtt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/aws-c-mqtt/default.nix b/pkgs/development/libraries/aws-c-mqtt/default.nix
-index 3eadad12ad03..a3a53bedd5ea 100644
---- a/pkgs/development/libraries/aws-c-mqtt/default.nix
-+++ b/pkgs/development/libraries/aws-c-mqtt/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-mqtt";
--  version = "0.10.5";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-c-mqtt";
-     rev = "v${version}";
--    hash = "sha256-PByF0P+4gwSQKk7qHc79p025TbWZ0QeFXqO2GOtuaII=";
-+    hash = "sha256-gIoC3OG6VFzNH9/DjuC42eCIuN+w1AikaGAbx6ao8qQ=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 351296`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.google-cloud-vpc-access
+- python311Packages.google-cloud-vpc-access.dist
+- python312Packages.google-cloud-vpc-access
+- python312Packages.google-cloud-vpc-access.dist

@@ -1,45 +1,129 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firedragon: init at 11.19.1
-Date: Sat, 26 Oct 2024 21:18:24 +0000
-Message-ID: <351527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firedragon: init at 11.19.1
+Date: Sat, 26 Oct 2024 21:18:25 +0000
+Message-ID: <351527.patch.02eac678666f@nixpkgs.nixlore.dev>
+In-Reply-To: <351527@nixpkgs.nixlore.dev>
+References: <351527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351527/commits/02eac678666f068f0eb13d07e86ffef3924f3d5a
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix                     |  1 +
+ .../browsers/firedragon/default.nix           | 75 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +
+ 3 files changed, 80 insertions(+)
+ create mode 100644 pkgs/applications/networking/browsers/firedragon/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351527
-base-commit: 8195804e5d6ae11e8b1f309f0347dc8115e44f32
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 77632ca4b33b..6d66bae4e643 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -330,6 +330,7 @@ in {
+   ferretdb = handleTest ./ferretdb.nix {};
+   filesender = handleTest ./filesender.nix {};
+   filesystems-overlayfs = runTest ./filesystems-overlayfs.nix;
++  firedragon = handleTest ./firefox.nix { firefoxPackage = pkgs.firedragon; };
+   firefly-iii = handleTest ./firefly-iii.nix {};
+   firefly-iii-data-importer = handleTest ./firefly-iii-data-importer.nix {};
+   firefox = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox; };
+diff --git a/pkgs/applications/networking/browsers/firedragon/default.nix b/pkgs/applications/networking/browsers/firedragon/default.nix
+new file mode 100644
+index 000000000000..acb4a604c411
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/firedragon/default.nix
+@@ -0,0 +1,75 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitLab,
++  buildMozillaMach,
++  nixosTests,
++}:
++
++(
++  (buildMozillaMach rec {
++    pname = "firedragon";
++    packageVersion = "11.19.1";
++    applicationName = "FireDragon";
++    binaryName = "firedragon";
++    branding = "browser/branding/official";
++    requireSigning = false;
++    allowAddonSideload = true;
++
++    # Must match the contents of `browser/config/version.txt` in the source tree
++    version = "128.4.0";
++
++    src = fetchFromGitLab {
++      owner = "garuda-linux";
++      repo = "firedragon";
++      fetchSubmodules = true;
++      rev = "v${packageVersion}";
++      hash = "";
++    };
++
++    extraConfigureFlags = [
++      "--with-app-name=${pname}"
++      "--with-app-basename=${applicationName}"
++      "--with-unsigned-addon-scopes=app,system"
++      "--enable-proxy-bypass-protection"
++    ];
++
++    meta = {
++      description = "FireDragon is a browser based on the excellent Floorp browser";
++      homepage = "https://firedragon.garudalinux.org/";
++      maintainers = with lib.maintainers; [ liberodark ];
++      platforms = lib.platforms.unix;
++      badPlatforms = lib.platforms.darwin;
++      broken = stdenv.buildPlatform.is32bit;
++      # since Firefox 60, build on 32-bit platforms fails with "out of memory".
++      # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
++      maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
++      license = lib.licenses.mpl20;
++      mainProgram = "firedragon";
++    };
++    tests = {
++      inherit (nixosTests) firedragon;
++    };
++  }).override
++  {
++    # Upstream build configuration can be found at
++    # .github/workflows/src/linux/shared/mozconfig_linux_base
++    privacySupport = true;
++    webrtcSupport = true;
++    enableOfficialBranding = false;
++    googleAPISupport = true;
++    mlsAPISupport = true;
++  }
++).overrideAttrs
++  (prev: {
++    MOZ_DATA_REPORTING = "";
++    MOZ_TELEMETRY_REPORTING = "";
++
++    # Upstream already includes some of the bugfix patches that are applied by
++    # `buildMozillaMach`. Pick out only the relevant ones for Floorp and override
++    # the list here.
++    patches = [
++      ../firefox/env_var_for_system_dir-ff111.patch
++      ../firefox/no-buildconfig-ffx121.patch
++    ];
++  })
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ea3f384bda6a..e0fe654febb4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29352,6 +29352,10 @@ with pkgs;
+ 
+   floorp = wrapFirefox floorp-unwrapped { };
+ 
++  firedragon-unwrapped = callPackage ../applications/networking/browsers/firedragon { };
++
++  firedragon = wrapFirefox firedragon-unwrapped { };
++
+   fomp = callPackage ../applications/audio/fomp { };
+ 
+   formatter = callPackage ../applications/misc/formatter { };

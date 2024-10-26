@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-features-manager: 0.8.0 -> 0.9.0
-Date: Sat, 26 Oct 2024 20:23:44 +0000
-Message-ID: <351436.merged.1729974224@nixpkgs.nixlore.dev>
-In-Reply-To: <351436@nixpkgs.nixlore.dev>
-References: <351436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spread: init at 0-unstable-2023-03-01
+Date: Sat, 26 Oct 2024 20:27:29 +0000
+Message-ID: <351434.merged.1729974449@nixpkgs.nixlore.dev>
+In-Reply-To: <351434@nixpkgs.nixlore.dev>
+References: <351434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351436
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351434
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a76cb040678483b9888857a17de39ed14e3236a9.
+Merged into master as 3a8cdca89bf6268a96feec684c09065c4d57f203.

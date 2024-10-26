@@ -1,30 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabby-agent: init at 0.18.0
-Date: Sat, 26 Oct 2024 08:47:15 +0000
-Message-ID: <351321.rc1817718172@nixpkgs.nixlore.dev>
-In-Reply-To: <351321.patch.5af3612ee5ec@nixpkgs.nixlore.dev>
-References: <351321@nixpkgs.nixlore.dev> <351321.patch.5af3612ee5ec@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_pkgs/servers/gemini/molly-brown/default.nix:_us?= =?utf-8?q?e_fetchFromGitea,_add_=E2=80=A6?=
+Date: Sat, 26 Oct 2024 08:47:40 +0000
+Message-ID: <351359.c2439436097@nixpkgs.nixlore.dev>
+In-Reply-To: <351359@nixpkgs.nixlore.dev>
+References: <351359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351321#discussion_r1817718172
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351359#issuecomment-2439436097
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tabby-agent/package.nix b/pkgs/by-name/ta/tabby-agent/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  passthru.updateScript = nix-update-script {
-> +    extraArgs = [
-> +      "--version-regex"
-> +      "^v([0-9.]+)$"
-> +    ];
-> +  };
-> +
-> +  meta = with lib; {
-
-```suggestion
-  meta = {
-```
-It is now discouraged to use the `with` pattern in nixpkgs.
+Is there nothing to update here? No newer version?

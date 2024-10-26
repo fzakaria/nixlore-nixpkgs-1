@@ -1,36 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python312Packages.py-aosmith: relax tenacity constraint, modernize
-Date: Sat, 26 Oct 2024 00:04:47 +0000
-Message-ID: <351307.patch.8ec577c8e922@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] offat: relax tenacity constraint
+Date: Sat, 26 Oct 2024 00:04:48 +0000
+Message-ID: <351307.patch.ef5574cd3ab2@nixpkgs.nixlore.dev>
 In-Reply-To: <351307@nixpkgs.nixlore.dev>
 References: <351307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351307/commits/8ec577c8e9224152b07a8b70396d505cbba6cfe7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351307/commits/ef5574cd3ab25161cfbe0b89dc43510666941392
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py-aosmith/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/of/offat/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/py-aosmith/default.nix b/pkgs/development/python-modules/py-aosmith/default.nix
-index 5b504e647ea6..199011b934b1 100644
---- a/pkgs/development/python-modules/py-aosmith/default.nix
-+++ b/pkgs/development/python-modules/py-aosmith/default.nix
-@@ -22,9 +22,11 @@ buildPythonPackage rec {
-     hash = "sha256-TjBjyWxBPrZEY/o1DZ+GiFTHTW37WwFN0oyJSyGru28=";
-   };
+diff --git a/pkgs/by-name/of/offat/package.nix b/pkgs/by-name/of/offat/package.nix
+index 46bbba00f771..83bb81df0fc8 100644
+--- a/pkgs/by-name/of/offat/package.nix
++++ b/pkgs/by-name/of/offat/package.nix
+@@ -18,7 +18,10 @@ python3.pkgs.buildPythonApplication rec {
  
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
+   sourceRoot = "${src.name}/src";
  
--  propagatedBuildInputs = [
-+  pythonRelaxDeps = [ "tenacity" ];
-+
-+  dependencies = [
-     aiohttp
-     tenacity
-   ];
+-  pythonRelaxDeps = [ "setuptools" ];
++  pythonRelaxDeps = [
++    "setuptools"
++    "tenacity"
++  ];
+ 
+   build-system = with python3.pkgs; [ poetry-core ];
+ 

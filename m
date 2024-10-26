@@ -1,17 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_bintools-wrapper:_fix_late=E2=80=90bound_comman?= =?utf-8?q?d_references?=
-Date: Sat, 26 Oct 2024 21:34:41 +0000
-Message-ID: <351531.r2397359182@nixpkgs.nixlore.dev>
-In-Reply-To: <351531@nixpkgs.nixlore.dev>
-References: <351531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] python3Packages.js2py: remove usage in other packages
+Date: Sat, 26 Oct 2024 21:39:07 +0000
+Message-ID: <351479.r2397360463@nixpkgs.nixlore.dev>
+In-Reply-To: <351479@nixpkgs.nixlore.dev>
+References: <351479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351531#pullrequestreview-2397359182
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351479#pullrequestreview-2397360463
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+See https://github.com/NixOS/nixpkgs/pull/351479#issuecomment-2439728773

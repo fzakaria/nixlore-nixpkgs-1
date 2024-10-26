@@ -1,34 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] offat: relax tenacity constraint
-Date: Sat, 26 Oct 2024 00:04:48 +0000
-Message-ID: <351307.patch.ef5574cd3ab2@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] luigi: relax tenacity constraint
+Date: Sat, 26 Oct 2024 00:04:49 +0000
+Message-ID: <351307.patch.c3017895fff2@nixpkgs.nixlore.dev>
 In-Reply-To: <351307@nixpkgs.nixlore.dev>
 References: <351307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351307/commits/ef5574cd3ab25161cfbe0b89dc43510666941392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351307/commits/c3017895fff266313a0365ffef1bfcf94b16d45c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/of/offat/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/cluster/luigi/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/of/offat/package.nix b/pkgs/by-name/of/offat/package.nix
-index 46bbba00f771..83bb81df0fc8 100644
---- a/pkgs/by-name/of/offat/package.nix
-+++ b/pkgs/by-name/of/offat/package.nix
-@@ -18,7 +18,10 @@ python3.pkgs.buildPythonApplication rec {
+diff --git a/pkgs/applications/networking/cluster/luigi/default.nix b/pkgs/applications/networking/cluster/luigi/default.nix
+index 8c145ef6393f..158c8ff8242e 100644
+--- a/pkgs/applications/networking/cluster/luigi/default.nix
++++ b/pkgs/applications/networking/cluster/luigi/default.nix
+@@ -12,6 +12,8 @@ python3.pkgs.buildPythonApplication rec {
  
-   sourceRoot = "${src.name}/src";
+   build-system = [ python3.pkgs.setuptools ];
  
--  pythonRelaxDeps = [ "setuptools" ];
-+  pythonRelaxDeps = [
-+    "setuptools"
-+    "tenacity"
-+  ];
++  pythonRelaxDeps = [ "tenacity" ];
++
+   dependencies = with python3.pkgs; [ python-dateutil tornado python-daemon tenacity ];
  
-   build-system = with python3.pkgs; [ poetry-core ];
- 
+   pythonImportsCheck = [ "luigi" ];

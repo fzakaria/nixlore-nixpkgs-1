@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.gradio: 4.44.1 -> 5.1.0
-Date: Sat, 26 Oct 2024 08:31:38 +0000
-Message-ID: <349625.r2397076842@nixpkgs.nixlore.dev>
-In-Reply-To: <349625@nixpkgs.nixlore.dev>
-References: <349625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: remove more unmaintained gtk2 packages
+Date: Sat, 26 Oct 2024 08:37:03 +0000
+Message-ID: <349744.merged.1729931823@nixpkgs.nixlore.dev>
+In-Reply-To: <349744@nixpkgs.nixlore.dev>
+References: <349744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349625#pullrequestreview-2397076842
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349744
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 30dd264dd813da261519fd316554e0decc2e336f.

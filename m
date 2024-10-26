@@ -1,15 +1,17 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextflow: When using docker and enabling tracing, processes fail within the docker containers due to paths to /nix/store/bash
-Date: Sat, 26 Oct 2024 06:40:40 +0000
-Message-ID: <350183.c2439394613@nixpkgs.nixlore.dev>
-In-Reply-To: <350183@nixpkgs.nixlore.dev>
-References: <350183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/transmission: improvements
+Date: Sat, 26 Oct 2024 07:03:10 +0000
+Message-ID: <350085.c2439406062@nixpkgs.nixlore.dev>
+In-Reply-To: <350085@nixpkgs.nixlore.dev>
+References: <350085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350183#issuecomment-2439394613
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350085#issuecomment-2439406062
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stianlagstad I have spent much more time now to improve both on the nextflow as well as on the Nixpkgs side and updated both branches / the upstream PR.
+How is this?
+
+I did some minimal testing in a VM, and it seems to be working fine.

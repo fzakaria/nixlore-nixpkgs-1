@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aioopenexchangerates: 0.6.7 -> 0.6.8
-Date: Sat, 26 Oct 2024 06:38:15 +0000
-Message-ID: <351287.c2439393372@nixpkgs.nixlore.dev>
-In-Reply-To: <351287@nixpkgs.nixlore.dev>
-References: <351287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiortm: 0.9.17 -> 0.9.21
+Date: Sat, 26 Oct 2024 06:38:24 +0000
+Message-ID: <351285.c2439393430@nixpkgs.nixlore.dev>
+In-Reply-To: <351285@nixpkgs.nixlore.dev>
+References: <351285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351287#issuecomment-2439393372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351285#issuecomment-2439393430
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 351287`
+Command: `nixpkgs-review pr 351285`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 2 packages built:
 
-- home-assistant-component-tests.openexchangerates
-- python311Packages.aioopenexchangerates
-- python311Packages.aioopenexchangerates.dist
-- python312Packages.aioopenexchangerates
-- python312Packages.aioopenexchangerates.dist
+- python312Packages.aiortm
+- python312Packages.aiortm.dist

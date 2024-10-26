@@ -1,13 +1,13 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpbm: 11.7.1 -> 11.8.1
-Date: Sat, 26 Oct 2024 18:41:16 +0000
-Message-ID: <345261.c2439689716@nixpkgs.nixlore.dev>
-In-Reply-To: <345261@nixpkgs.nixlore.dev>
-References: <345261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nutpie: init at 0.13.2
+Date: Sat, 26 Oct 2024 21:00:57 +0000
+Message-ID: <345451.c2439734981@nixpkgs.nixlore.dev>
+In-Reply-To: <345451@nixpkgs.nixlore.dev>
+References: <345451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345261#issuecomment-2439689716
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345451#issuecomment-2439734981
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,100 +16,44 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 345261`
+Command: `nixpkgs-review pr 345451`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :white_check_mark: 4 packages built:
 
-- spring
-- springLobby
+- python311Packages.nutpie
+- python311Packages.nutpie.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
 
-  :x: 2 packages failed to build:
+---
+### `aarch64-linux`
 
-- cqrlog
-- pynac
+  :white_check_mark: 4 packages built:
 
-  :white_check_mark: 80 packages built:
+- python311Packages.nutpie
+- python311Packages.nutpie.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
 
-- asciidoc-full
-- asciidoc-full-with-plugins
-- asciidoc-full-with-plugins.dist
-- asciidoc-full.dist
-- auto-multiple-choice
-- bicgl
-- bicpl
-- cantor
-- clevis
-- clevis.man
-- conglomerate
-- denemo
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-- disorderfs
-- dosbox-x
-- ezminc
-- fbcat
-- foomatic-db-ppds
-- foomatic-db-ppds-withNonfreeDb
-- fped
-- frescobaldi
-- frescobaldi.dist
-- geeqie
-- img2pdf (python312Packages.img2pdf)
-- img2pdf.dist (python312Packages.img2pdf.dist)
-- kakounePlugins.rep
-- kstars
-- labplot
-- latex2html
-- lilypond
-- lilypond-unstable
-- lilypond-unstable-with-fonts
-- lilypond-with-fonts
-- luksmeta
-- manga-cli
-- mpvScripts.convert
-- mup
-- netpbm
-- netpbm.bin
-- netpbm.dev
-- nhentai
-- nhentai.dist
-- ocrmypdf (python312Packages.ocrmypdf)
-- ocrmypdf.dist (python312Packages.ocrmypdf.dist)
-- oobicpl
-- paperless-ngx
-- pcb
-- pdfarranger
-- pdfarranger.dist
-- pnglatex (python312Packages.pnglatex)
-- pnglatex.dist (python312Packages.pnglatex.dist)
-- polymake
-- protontricks
-- protontricks.dist
-- python311Packages.abjad
-- python311Packages.abjad.dist
-- python311Packages.img2pdf
-- python311Packages.img2pdf.dist
-- python311Packages.ocrmypdf
-- python311Packages.ocrmypdf.dist
-- python311Packages.pnglatex
-- python311Packages.pnglatex.dist
-- sage
-- sageWithDoc
-- singular
-- sng
-- sng.man
-- solfege
-- steamtinkerlaunch
-- steamtinkerlaunch.steamcompattool
-- tang
-- tang.man
-- tuxpaint
-- xplanet
-- yad
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.nutpie
+- python311Packages.nutpie.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.nutpie
+- python311Packages.nutpie.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist

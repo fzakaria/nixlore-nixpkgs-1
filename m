@@ -1,49 +1,52 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "eymeric" <eymericdechelette@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] antares: fix desktop icon
-Date: Sat, 26 Oct 2024 19:28:16 +0000
-Message-ID: <351513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] antares: fix desktop icon
+Date: Sat, 26 Oct 2024 19:28:17 +0000
+Message-ID: <351513.patch.22073608236d@nixpkgs.nixlore.dev>
+In-Reply-To: <351513@nixpkgs.nixlore.dev>
+References: <351513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351513/commits/22073608236de87f89c28e03cac287303a0a73a3
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed the desktop icon of antares
-
-## Things done
-
-Convert the .ico icon into a png using icoutils to fix the icon loading using the .desktop file.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/an/antares/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351513
-base-commit: e3b7ada41072d05116bb320a6364b3b7b00efb84
+diff --git a/pkgs/by-name/an/antares/package.nix b/pkgs/by-name/an/antares/package.nix
+index e5cc1e500a47..b0ca28b01605 100644
+--- a/pkgs/by-name/an/antares/package.nix
++++ b/pkgs/by-name/an/antares/package.nix
+@@ -6,6 +6,7 @@
+   nodejs,
+   makeDesktopItem,
+   copyDesktopItems,
++  icoutils,
+ }:
+ 
+ buildNpmPackage rec {
+@@ -30,7 +31,10 @@ buildNpmPackage rec {
+ 
+   buildInputs = [ nodejs ];
+ 
+-  nativeBuildInputs = [ copyDesktopItems ];
++  nativeBuildInputs = [
++    copyDesktopItems
++    icoutils
++  ];
+ 
+   npmBuildScript = "compile";
+ 
+@@ -45,7 +49,8 @@ buildNpmPackage rec {
+ 
+     # Install icon files
+     mkdir -pv $out/share/icon/
+-    cp assets/icon.ico $out/share/icon/antares.ico
++    icotool -x assets/icon.ico
++    cp icon_1_256x256x32.png $out/share/icon/antares.png
+   '';
+ 
+   npmFlags = [ "--legacy-peer-deps" ];

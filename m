@@ -1,49 +1,89 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "Karolis Stasaitis" <contact@carlossless.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] packetry: init at 0.4.0
-Date: Sat, 26 Oct 2024 09:21:57 +0000
-Message-ID: <351392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] packetry: init at 0.4.0
+Date: Sat, 26 Oct 2024 09:21:58 +0000
+Message-ID: <351392.patch.d051f421fb8f@nixpkgs.nixlore.dev>
+In-Reply-To: <351392@nixpkgs.nixlore.dev>
+References: <351392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351392/commits/d051f421fb8f21dc591656a417a508afbf92bd5a
 X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A fast, intuitive USB 2.0 protocol analysis application for use with Cynthion. https://github.com/greatscottgadgets/packetry
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: zi3m5f <113244000+zi3m5f@users.noreply.github.com>
 ---
+ pkgs/by-name/pa/packetry/package.nix | 63 ++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/pa/packetry/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351392
-base-commit: 8982ce4c6eeba493aa90e1210b8fe76c67dfaa67
+diff --git a/pkgs/by-name/pa/packetry/package.nix b/pkgs/by-name/pa/packetry/package.nix
+new file mode 100644
+index 000000000000..f2766c3998d0
+--- /dev/null
++++ b/pkgs/by-name/pa/packetry/package.nix
+@@ -0,0 +1,63 @@
++{
++  fetchFromGitHub,
++  lib,
++  stdenv,
++  rustPlatform,
++  gtk4,
++  pkg-config,
++  pango,
++  wrapGAppsHook4,
++  apple-sdk_11,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "packetry";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "greatscottgadgets";
++    repo = "packetry";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-eDVom0kAL1QwO8BtrJS76VTvxtKs7CP6Ob5BWlE6wOM=";
++  };
++
++  cargoHash = "sha256-xz9PdVVB1u6s/anPBRonWS1kMN+4kfkK/gaOlF9Z3yk=";
++
++  nativeBuildInputs = [
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  buildInputs =
++    [
++      gtk4
++      pango
++    ]
++    ++ lib.optionals stdenv.isDarwin [
++      apple-sdk_11
++    ];
++
++  # Disable test_replay tests as they need a gui
++  preCheck = ''
++    sed -i 's:#\[test\]:#[test] #[ignore]:' src/test_replay.rs
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  # packetry-cli is only necessary on windows https://github.com/greatscottgadgets/packetry/pull/154
++  postInstall = ''
++    rm $out/bin/packetry-cli
++  '';
++
++  meta = {
++    description = "USB 2.0 protocol analysis application for use with Cynthion";
++    homepage = "https://github.com/greatscottgadgets/packetry";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ carlossless ];
++    mainProgram = "packetry";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++}

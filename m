@@ -1,55 +1,47 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim: improve lpeg patch for darwin
-Date: Sat, 26 Oct 2024 15:21:43 +0000
-Message-ID: <351423.rc1817869205@nixpkgs.nixlore.dev>
-In-Reply-To: <351423.rc1817859372@nixpkgs.nixlore.dev>
-References: <351423@nixpkgs.nixlore.dev> <351423.rc1817859372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] umoria: unpin from gcc-9
+Date: Sat, 26 Oct 2024 15:23:07 +0000
+Message-ID: <351467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351423#discussion_r1817869205
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351467
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-> @@ -1,70 +1,101 @@
-> [...]
-> +      if stdenv.hostPlatform.isDarwin then
-> +        let
-> +          luaLibDir = "$out/lib/lua/${lib.versions.majorMinor luapkgs.lua.luaversion}";
-> +        in
-> +        (luapkgs.lpeg.overrideAttrs (oa: {
-> +          preConfigure = ''
-> +            # neovim wants clang .dylib
-> +            sed -i makefile -e "s/CC = gcc/CC = clang/"
+Needed a small upstream patch to fix the build.
 
-This is the recursive diff between derivation A obtained with:
-```nix
-preConfigure = ''
-  sed -i makefile -e "s/CC = gcc/CC = clang/"
-  sed -i makefile -e "s/-bundle/-dynamiclib/"
-  sed -i makefile -e "s/lpeg.so/lpeg.dylib/"
-  sed -i makefile -e '/^linux:$/ {N; d;}'
-'';
-```
-and derivation B obtained with:
-```nix
-preConfigure = ''
-  substituteInPlace Makefile \
-    --replace-fail "CC = gcc" "CC = clang" \
-    --replace-fail "-bundle" "-dynamiclib" \
-    --replace-fail "lpeg.so" "lpeg.dylib"
-'';
-```
-```
-❮ diff -r /nix/store/xidrlc8ni9jmxaw95bvfr8rjh3ylc7p5-luajit2.1-lpeg-1.1.0-1 /nix/store/vsn8wlr6i6zgy7h41gb567xm0n187fzg-luajit2.1-lpeg-1.1.0-1
-Binary files /nix/store/xidrlc8ni9jmxaw95bvfr8rjh3ylc7p5-luajit2.1-lpeg-1.1.0-1/lib/lua/5.1/lpeg.dylib and /nix/store/vsn8wlr6i6zgy7h41gb567xm0n187fzg-luajit2.1-lpeg-1.1.0-1/lib/lua/5.1/lpeg.dylib differ
-diff '--color=auto' -r /nix/store/xidrlc8ni9jmxaw95bvfr8rjh3ylc7p5-luajit2.1-lpeg-1.1.0-1/nix-support/propagated-build-inputs /nix/store/vsn8wlr6i6zgy7h41gb567xm0n187fzg-luajit2.1-lpeg-1.1.0-1/nix-support/propagated-build-inputs
-1c1
-< /nix/store/m8nihfxqggb2zgvvd7nd7rmd8rb3y52h-luajit-2.1.1713773202 
-\ No newline at end of file
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
-> /nix/store/3y1m37q82iaqkbr02rp15a1ynxdrfvnw-luajit-2.1.1713773202 
-\ No newline at end of file
-```
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351467
+base-commit: 343b0a2225308ff6b8f2a1638f8664bc4bc7037b

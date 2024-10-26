@@ -1,41 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] python312Packages.homeassistant-stubs: 2024.10.2 -> 2024.10.4
-Date: Sat, 26 Oct 2024 00:04:45 +0000
-Message-ID: <351307.patch.fb6537280bb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] python312Packages.linear-garage-door: relax tenacity constraint
+Date: Sat, 26 Oct 2024 00:04:46 +0000
+Message-ID: <351307.patch.9e75ee84b714@nixpkgs.nixlore.dev>
 In-Reply-To: <351307@nixpkgs.nixlore.dev>
 References: <351307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351307/commits/fb6537280bb9493d126199806707a802163f0370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351307/commits/9e75ee84b71449b5d0d14cfd7e309a78fae0297d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2024.10.4
 ---
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/linear-garage-door/default.nix         | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index 25f33e9fb321..efd82a902f22 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2024.10.2";
-+  version = "2024.10.4";
-   pyproject = true;
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-6aFZiJKPuUdnC3YzSHyJgn2iTHfP8MCwx17I7uxVTNg=";
-+    hash = "sha256-MjHqX1OP1mEEypAxZ8Xc+ZWBsfj4yiFG9oItFnf/svk=";
+diff --git a/pkgs/development/python-modules/linear-garage-door/default.nix b/pkgs/development/python-modules/linear-garage-door/default.nix
+index 1a8bfb796410..f3ea213b038b 100644
+--- a/pkgs/development/python-modules/linear-garage-door/default.nix
++++ b/pkgs/development/python-modules/linear-garage-door/default.nix
+@@ -23,14 +23,10 @@ buildPythonPackage rec {
+     hash = "sha256-ibOCqy7krIVC7N75SwEyUII3Tknb60nwA+zGbjOENv4=";
    };
  
-   build-system = [
+-  postPatch = ''
+-    sed -i pyproject.toml \
+-      -e "/--cov/d" \
+-      -e "/--no-cov/d"
+-  '';
+-
+   build-system = [ poetry-core ];
+ 
++  pythonRelaxDeps = [ "tenacity" ];
++
+   dependencies = [
+     aiohttp
+     dnspython

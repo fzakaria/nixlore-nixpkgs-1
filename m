@@ -1,10 +1,12 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomo" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doc/hooks/xfce4-dev-tools: document hook
-Date: Sat, 26 Oct 2024 19:23:03 +0000
-Message-ID: <351512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doc/hooks/xfce4-dev-tools: document hook
+Date: Sat, 26 Oct 2024 19:23:04 +0000
+Message-ID: <351512.patch.1eeac533297e@nixpkgs.nixlore.dev>
+In-Reply-To: <351512@nixpkgs.nixlore.dev>
+References: <351512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351512/commits/1eeac533297e8774a97f507efebc251e0b79dc80
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,30 @@ Content-Transfer-Encoding: 8bit
 Part of #341479
 
 Related: https://github.com/orgs/NixOS/projects/67/views/1?pane=issue&itemId=84912848
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/hooks/index.md                   | 1 +
+ doc/hooks/xfce4-dev-tools.section.md | 5 +++++
+ 2 files changed, 6 insertions(+)
+ create mode 100644 doc/hooks/xfce4-dev-tools.section.md
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351512
-base-commit: 0df02a25acd4c5264a8ce55444ee989370c806ad
+diff --git a/doc/hooks/index.md b/doc/hooks/index.md
+index aaa447373516..f4e05c2262ca 100644
+--- a/doc/hooks/index.md
++++ b/doc/hooks/index.md
+@@ -39,4 +39,5 @@ versionCheckHook.section.md
+ waf.section.md
+ zig.section.md
+ xcbuild.section.md
++xfce4-dev-tools.section.md
+ ```
+diff --git a/doc/hooks/xfce4-dev-tools.section.md b/doc/hooks/xfce4-dev-tools.section.md
+new file mode 100644
+index 000000000000..6c0d54a0b005
+--- /dev/null
++++ b/doc/hooks/xfce4-dev-tools.section.md
+@@ -0,0 +1,5 @@
++# `xfce.xfce4-dev-tools` {#xfce4-dev-tools}
++
++This setup hook attempts to run `xdt-autogen` in `xdtAutogenPhase`, which is part of `preConfigurePhases`.
++
++[]{#dontUseXdtAutogenPhase} This behavior can be disabled by setting `dontUseXdtAutogenPhase` to `true`.

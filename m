@@ -1,47 +1,64 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "6543" <6543@obermui.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kin-openapi: init at 0.128.0
-Date: Sat, 26 Oct 2024 17:20:13 +0000
-Message-ID: <351487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kin-openapi: init at 0.128.0
+Date: Sat, 26 Oct 2024 17:20:14 +0000
+Message-ID: <351487.patch.a88de6ff8c7a@nixpkgs.nixlore.dev>
+In-Reply-To: <351487@nixpkgs.nixlore.dev>
+References: <351487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351487/commits/a88de6ff8c7a1fd07cafcffa76fba22b690a73ba
 X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package https://github.com/getkin/kin-openapi/blob/master/cmd/validate
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 ---
+ pkgs/by-name/ki/kin-openapi/package.nix | 38 +++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/ki/kin-openapi/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351487
-base-commit: b212abd53ad58d6150b569dc5f36087f4f900545
+diff --git a/pkgs/by-name/ki/kin-openapi/package.nix b/pkgs/by-name/ki/kin-openapi/package.nix
+new file mode 100644
+index 000000000000..6515189f95d2
+--- /dev/null
++++ b/pkgs/by-name/ki/kin-openapi/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++}:
++buildGoModule rec {
++  pname = "kin-openapi";
++  version = "0.128.0";
++  vendorHash = "sha256-yNS5Rtmxts4uOhMPTXCFRhe/dLPZZAtGKe/bNkOeIBw=";
++
++  src = fetchFromGitHub {
++    owner = "getkin";
++    repo = "kin-openapi";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-4pYrg75dFFdFS2SC1BvFoHcLFNGgBumXd3Vd7jHvUJg=";
++  };
++
++  checkFlags =
++    let
++      # Skip tests that require network access
++      skippedTests = [
++        "TestExtraSiblingsInRemoteRef"
++        "TestIssue495WithDraft04"
++      ];
++    in
++    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
++
++  subPackages = [ "cmd/validate" ];
++
++  meta = {
++    mainProgram = "validate";
++    description = "Command line tool to validation openapi3 documents";
++    homepage = "https://github.com/getkin/kin-openapi";
++    changelog = "https://github.com/getkin/kin-openapi/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers._6543 ];
++  };
++}

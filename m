@@ -1,67 +1,47 @@
-From: "Emily" <vcs@emily.moe>
+From: "joinemm" <joinemm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_bintools-wrapper:_fix_late=E2=80=90bound_command_re?= =?utf-8?q?ferences?=
-Date: Sat, 26 Oct 2024 21:26:53 +0000
-Message-ID: <351531.patch.04ba4d1a3bbd@nixpkgs.nixlore.dev>
-In-Reply-To: <351531@nixpkgs.nixlore.dev>
-References: <351531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sshified: init at 1.2.1
+Date: Sat, 26 Oct 2024 21:33:10 +0000
+Message-ID: <351532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351531/commits/04ba4d1a3bbde89a862a5cfd03277aba7a51ff0b
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351532
+X-GitHub-Login: joinemm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ports 985072e2ce4afa4201b49a20154fcc888aaccec5 to bintools-wrapper.
+https://github.com/hoffie/sshified is a http proxy that tunnels requests through ssh connections.
 
-Co-authored-by: Artturin <Artturin@artturin.com>
-Co-authored-by: IlyaNiklyaev <ilya.niklyaev@gmail.com>
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/bintools-wrapper/default.nix   | 2 ++
- pkgs/build-support/bintools-wrapper/ld-wrapper.sh | 4 ++--
- pkgs/test/cc-wrapper/default.nix                  | 4 ++--
- 3 files changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index a2a0736c2221..05d5f0d39664 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -403,6 +403,8 @@ stdenvNoCC.mkDerivation {
-     # TODO(@sternenseemann): rename env var via stdenv rebuild
-     shell = (getBin runtimeShell + runtimeShell.shellPath or "");
-     gnugrep_bin = optionalString (!nativeTools) gnugrep;
-+    rm = if nativeTools then "rm" else lib.getExe' coreutils "rm";
-+    mktemp = if nativeTools then "mktemp" else lib.getExe' coreutils "mktemp";
-     wrapperName = "BINTOOLS_WRAPPER";
-     inherit dynamicLinker targetPrefix suffixSalt coreutils_bin;
-     inherit bintools_bin libc_bin libc_dev libc_lib;
-diff --git a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
-index 7e00d02b0374..9b2f752af5fe 100644
---- a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
-+++ b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
-@@ -251,8 +251,8 @@ PATH="$path_backup"
- # Old bash workaround, see above.
- 
- if (( "${NIX_LD_USE_RESPONSE_FILE:-@use_response_file_by_default@}" >= 1 )); then
--    responseFile=$(mktemp "${TMPDIR:-/tmp}/ld-params.XXXXXX")
--    trap 'rm -f -- "$responseFile"' EXIT
-+    responseFile=$(@mktemp@ "${TMPDIR:-/tmp}/ld-params.XXXXXX")
-+    trap '@rm@ -f -- "$responseFile"' EXIT
-     printf "%q\n" \
-        ${extraBefore+"${extraBefore[@]}"} \
-        ${params+"${params[@]}"} \
-diff --git a/pkgs/test/cc-wrapper/default.nix b/pkgs/test/cc-wrapper/default.nix
-index 61d65784f5b9..22991e0dc07d 100644
---- a/pkgs/test/cc-wrapper/default.nix
-+++ b/pkgs/test/cc-wrapper/default.nix
-@@ -131,8 +131,8 @@ in stdenv.mkDerivation {
-       ASAN_OPTIONS=use_sigaltstack=0 ${emulator} ./sanitizers
-     ''}
- 
--    echo "Check whether CC with NIX_CC_USE_RESPONSE_FILE hardcodes all required binaries..." >&2
--    NIX_CC_USE_RESPONSE_FILE=1 ${CC} -v
-+    echo "Check whether CC and LD with NIX_X_USE_RESPONSE_FILE hardcodes all required binaries..." >&2
-+    NIX_CC_USE_RESPONSE_FILE=1 NIX_LD_USE_RESPONSE_FILE=1 ${CC} -v
- 
-     touch $out
-   '';
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351532
+base-commit: e34f2c09ee20d6244b7d7f93a3e468581e2d50cb

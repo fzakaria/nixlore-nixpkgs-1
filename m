@@ -1,32 +1,27 @@
-From: "GnRlLeclerc" <GnRlLeclerc@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python312Packages.triton` build failure on x86_64-linux as of `13bb3040`
-Date: Sat, 26 Oct 2024 09:57:55 +0000
-Message-ID: <350117.c2439462800@nixpkgs.nixlore.dev>
-In-Reply-To: <350117@nixpkgs.nixlore.dev>
-References: <350117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/transmission: improvements
+Date: Sat, 26 Oct 2024 11:29:39 +0000
+Message-ID: <350085.rc1817833673@nixpkgs.nixlore.dev>
+In-Reply-To: <350085.patch.38bc6ac8f9d1@nixpkgs.nixlore.dev>
+References: <350085@nixpkgs.nixlore.dev> <350085.patch.38bc6ac8f9d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350117#issuecomment-2439462800
-X-GitHub-Login: GnRlLeclerc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350085#discussion_r1817833673
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue with nixpkgs at revision 2768c7d042a37de65bb1b5b3268fc987e534c49d.
+> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+> @@ -351,14 +363,6 @@ in
+> [...]
+> -        StateDirectory = [
+> -          "transmission"
+> -          "transmission/${settingsDir}"
+> -          "transmission/${incompleteDir}"
+> -          "transmission/${downloadsDir}"
+> -          "transmission/${watchDir}"
+> -        ];
+> -        StateDirectoryMode = mkDefault 750;
 
-I tried inspecting the `torch-bin` derivation works, but I do not understand how `triton` is resolved in it:
-Building python triton succeeds (version 3.1.0):
-```
-nix build nixpkgs#python312Packages.triton
-# Produces /nix/store/m68xm8gyf282m79hf1phl6z4n6bz4xgd-python3.12-triton-3.1.0
-```
-
-However building `torch-bin` fails with the same error as above:
-```
-NIXPKGS_ALLOW_UNFREE=1 nix build nixpkgs#python312Packages.torch-bin --impure
-# The error comes from derivation /nix/store/p49mxpdb58j2vzjr9f4kk1jhjv8h7yxm-python3.12-triton-3.1.0.drv
-```
-
-I am a nixpkgs beginner, I don't really know how `torch-bin` alters the `triton` build config, here are pastebins of `nix derivation show` for these 2 derivations which seem to show some differences when diffing the 2:
-Working [`/nix/store/m68xm8gyf282m79hf1phl6z4n6bz4xgd-python3.12-triton-3.1.0`](https://pastebin.com/2cWVvEJP)
-Broken [`/nix/store/p49mxpdb58j2vzjr9f4kk1jhjv8h7yxm-python3.12-triton-3.1.0`](https://pastebin.com/b5Nr40GB)
+Please do not remove `StateDirectoryMode` nor `StateDirectory`, otherwise they will not be bound in the `RootDirectory`.

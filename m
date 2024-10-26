@@ -1,27 +1,25 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fcitx5-mozc: 2.26.4220.102 -> 2.30.5544.102
-Date: Sat, 26 Oct 2024 15:53:41 +0000
-Message-ID: <346680.rc1817875031@nixpkgs.nixlore.dev>
-In-Reply-To: <346680.rc1817771022@nixpkgs.nixlore.dev>
-References: <346680@nixpkgs.nixlore.dev> <346680.rc1817771022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add locations."name".uwsgiPass option and use it
+Date: Sat, 26 Oct 2024 20:24:47 +0000
+Message-ID: <346776.rc1817923801@nixpkgs.nixlore.dev>
+In-Reply-To: <346776.rc1797715822@nixpkgs.nixlore.dev>
+References: <346776@nixpkgs.nixlore.dev> <346776.rc1797715822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346680#discussion_r1817875031
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346776#discussion_r1817923801
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fc/fcitx5-mozc/package.nix b/pkgs/by-name/fc/fcitx5-mozc/package.nix
-> @@ -0,0 +1,147 @@
-> [...]
-> +
-> +      runHook postInstall
-> +    '';
-> +  };
-> +
-> +  passthru.tests = {
-> +    inherit (nixosTests) fcitx5;
-> +  };
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -442,6 +444,13 @@ let
+>          proxy_set_header Upgrade $http_upgrade;
+>          proxy_set_header Connection $connection_upgrade;
+>        ''}
+> +      ${optionalString (config.uwsgiPass != null && !cfg.proxyResolveWhileRunning)
+> +        "uwsgi_pass ${config.uwsgiPass};"
+> +      }
+> +      ${optionalString (config.uwsgiPass != null && cfg.proxyResolveWhileRunning) ''
 
-Ok, squashed it.
+Just done that :)

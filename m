@@ -1,49 +1,57 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] icloudpd: 1.19.1 -> 1.24.0
-Date: Sat, 26 Oct 2024 17:02:47 +0000
-Message-ID: <351484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] icloudpd: 1.19.1 -> 1.24.0
+Date: Sat, 26 Oct 2024 17:02:48 +0000
+Message-ID: <351484.patch.7f2fbdb09ea8@nixpkgs.nixlore.dev>
+In-Reply-To: <351484@nixpkgs.nixlore.dev>
+References: <351484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351484/commits/7f2fbdb09ea88806ae8364d18437ae02cb63b077
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Update to latest upstream release, which fixes an authentication issue: https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/tag/v1.24.0
-
-Driveby to format with `nixfmt-rfc-style` and use more modern packaging primitives from `nixpkgs`.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ic/icloudpd/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351484
-base-commit: f489e8a382ee5a2baeca8f9c5fd14216e6dd01d0
+diff --git a/pkgs/by-name/ic/icloudpd/package.nix b/pkgs/by-name/ic/icloudpd/package.nix
+index b67ef56b803b..4a877b1f6d9c 100644
+--- a/pkgs/by-name/ic/icloudpd/package.nix
++++ b/pkgs/by-name/ic/icloudpd/package.nix
+@@ -8,14 +8,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "icloudpd";
+-  version = "1.19.1";
++  version = "1.24.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "icloud-photos-downloader";
+     repo = "icloud_photos_downloader";
+     rev = "v${version}";
+-    hash = "sha256-0DbYbBs/8irj/55+WHyNj+iLWh7KqxReVWfmsWz43Xo=";
++    hash = "sha256-IP5bjRmHlVKYmcsR1g9B/p4KzVpCyBomwznPwjay4wA=";
+   };
+ 
+   pythonRelaxDeps = true;
+@@ -37,6 +37,9 @@ python3Packages.buildPythonApplication rec {
+     keyring
+     keyrings-alt
+     typing-extensions
++    flask
++    waitress
++    srp
+   ];
+ 
+   nativeCheckInputs = with python3Packages; [
+@@ -57,6 +60,7 @@ python3Packages.buildPythonApplication rec {
+     "test_autodelete_photos_dry_run"
+     "test_retry_fail_delete_after_download_internal_error"
+     "test_autodelete_invalid_creation_date"
++    "test_folder_structure_de_posix"
+   ];
+ 
+   passthru = {

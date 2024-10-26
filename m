@@ -1,27 +1,27 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apkeditor: init at 1.4.1
-Date: Sat, 26 Oct 2024 19:09:19 +0000
-Message-ID: <349470.rc1817907887@nixpkgs.nixlore.dev>
-In-Reply-To: <349470.rc1817844059@nixpkgs.nixlore.dev>
-References: <349470@nixpkgs.nixlore.dev> <349470.rc1817844059@nixpkgs.nixlore.dev>
+Date: Sat, 26 Oct 2024 19:33:47 +0000
+Message-ID: <349470.rc1817917375@nixpkgs.nixlore.dev>
+In-Reply-To: <349470.patch.f57456493ff7@nixpkgs.nixlore.dev>
+References: <349470@nixpkgs.nixlore.dev> <349470.patch.f57456493ff7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349470#discussion_r1817907887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349470#discussion_r1817917375
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ap/apkeditor/package.nix b/pkgs/by-name/ap/apkeditor/package.nix
-> @@ -0,0 +1,172 @@
+> @@ -0,0 +1,103 @@
 > [...]
-> +    pname = "arsclib";
-> +    version = "1.3.5-unstable-2024-10-21"; # 1.3.5 is not new enough for APKEditor
-> +    projectName = "ARSCLib";
+> +    in
+> +    REAndroidLibrary {
+> +      inherit pname version projectName;
 > +
-> +    src = fetchFromGitHub {
-> +      owner = "REAndroid";
-> +      repo = "ARSCLib";
-> +      rev = "ed6ccf00e56d7cce13e8648ad46a2678a6093248";
+> +      # When you need to update **/deps.json for the dependencies (e.g. for smali),
+> +      # uncomment the following line and run `nix build apkeditor.smali.mitmCache.updateScript`.
+> +
+> +      # inherit arsclib smali jcommand;
 
-That's much more like it, thanks :)
+You could just expose these via `passthru`.

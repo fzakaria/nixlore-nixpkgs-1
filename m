@@ -1,52 +1,57 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtkgreet: fix cross-compilation
-Date: Sat, 26 Oct 2024 16:31:55 +0000
-Message-ID: <351481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtkgreet: fix cross-compilation
+Date: Sat, 26 Oct 2024 16:31:56 +0000
+Message-ID: <351481.patch.5b5e9be6abe8@nixpkgs.nixlore.dev>
+In-Reply-To: <351481@nixpkgs.nixlore.dev>
+References: <351481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351481/commits/5b5e9be6abe8f61ff6bfe8f70b7160aad8a209f6
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A problem -- gtkgreet build against target scdoc, instead of build.
-~~I tried to modify `meson.build`, switch `scdoc` to be native dependency, but it didn't work, because meson need_build_ `pkg-config` to find it, and NixOS' meson provided with target configured pkg-config.~~
-
-~~So I decided disable manpage generation in case of cross, and build it "manually" in postInstall.~~
-
-Proper fix submitted
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Alexander V. Nikolaev <avn@avnik.info>
 ---
+ pkgs/applications/display-managers/greetd/gtkgreet.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351481
-base-commit: 8861e9642f01456145a8bdfb855b88c58662a57f
+diff --git a/pkgs/applications/display-managers/greetd/gtkgreet.nix b/pkgs/applications/display-managers/greetd/gtkgreet.nix
+index 10389c262742..652459e9715e 100644
+--- a/pkgs/applications/display-managers/greetd/gtkgreet.nix
++++ b/pkgs/applications/display-managers/greetd/gtkgreet.nix
+@@ -24,11 +24,13 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-GKBYql0hzqB6uY87SsAqHwf3qLAr7xznMnAjRtP4HS8=";
+   };
+ 
++  depsBuildBuild = [ pkg-config ];
+   nativeBuildInputs = [
+     pkg-config
+     meson
+     ninja
+     cmake
++    scdoc
+     wrapGAppsHook3
+   ];
+ 
+@@ -36,7 +38,6 @@ stdenv.mkDerivation rec {
+     gtk3
+     gtk-layer-shell
+     json_c
+-    scdoc
+     librsvg
+   ];
+ 
+@@ -44,6 +45,11 @@ stdenv.mkDerivation rec {
+     "-Dlayershell=enabled"
+   ];
+ 
++  postPatch = ''
++    substituteInPlace meson.build \
++      --replace "dependency('scdoc'," "dependency('scdoc', native:true,"
++  '';
++
+   # G_APPLICATION_FLAGS_NONE is deprecated in GLib 2.73.3+.
+   env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
+ 

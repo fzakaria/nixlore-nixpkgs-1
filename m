@@ -1,49 +1,52 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek@galowicz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos documentation: Suggest pkgs.testers.runNixOSTest
-Date: Sat, 26 Oct 2024 15:41:32 +0000
-Message-ID: <351471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos documentation: Suggest pkgs.testers.runNixOSTest
+Date: Sat, 26 Oct 2024 15:41:33 +0000
+Message-ID: <351471.patch.d2e4b94d8af8@nixpkgs.nixlore.dev>
+In-Reply-To: <351471@nixpkgs.nixlore.dev>
+References: <351471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351471/commits/d2e4b94d8af8e6a4b389a2ab6a824e4d628a51f5
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgs.testers.runNixOSTest` is the latest and greatest way to run NixOS Tests outside of nixpkgs.
-
-Let the documentation suggest to use it instead of the older variants and ways.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`pkgs.testers.runNixOSTest` is the latest and best way to run NixOS Tests
+outside of nixpkgs as it also improves evaluation performance by
+injecting the host pkgs into all the guests.
+It seems no one uses it because it is not mentioned at the right places.
 ---
+ .../manual/development/writing-nixos-tests.section.md  | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351471
-base-commit: 16a93552ed18dac8ed4facbffdc939fbf6923cc1
+diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+index 3ce12f41c60f..bd588e2ba80b 100644
+--- a/nixos/doc/manual/development/writing-nixos-tests.section.md
++++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
+@@ -71,20 +71,20 @@ nix-build -A nixosTests.hostname
+ 
+ ### Testing outside the NixOS project {#sec-call-nixos-test-outside-nixos}
+ 
+-Outside the `nixpkgs` repository, you can instantiate the test by first importing the NixOS library,
++Outside the `nixpkgs` repository, you can use the `runNixOSTest` function from
++`pkgs.testers`:
+ 
+ ```nix
+-let nixos-lib = import (nixpkgs + "/nixos/lib") { };
++let pkgs = import <nixpkgs> {};
+ in
+ 
+-nixos-lib.runTest {
++pkgs.testers.runNixOSTest {
+   imports = [ ./test.nix ];
+-  hostPkgs = pkgs;  # the Nixpkgs package set used outside the VMs
+   defaults.services.foo.package = mypkg;
+ }
+ ```
+ 
+-`runTest` returns a derivation that runs the test.
++`runNixOSTest` returns a derivation that runs the test.
+ 
+ ## Configuring the nodes {#sec-nixos-test-nodes}
+ 

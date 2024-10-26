@@ -1,19 +1,27 @@
-From: "ruby0b" <ruby0b@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] python3Packages.js2py: remove usage in other packages
-Date: Sat, 26 Oct 2024 20:06:25 +0000
-Message-ID: <351479.r2397350191@nixpkgs.nixlore.dev>
-In-Reply-To: <351479@nixpkgs.nixlore.dev>
-References: <351479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm-ce: fix native-image standalone usage by wrapping Nix env variables
+Date: Sat, 26 Oct 2024 20:10:00 +0000
+Message-ID: <351494.rc1817921935@nixpkgs.nixlore.dev>
+In-Reply-To: <351494.rc1817898712@nixpkgs.nixlore.dev>
+References: <351494@nixpkgs.nixlore.dev> <351494.rc1817898712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351479#pullrequestreview-2397350191
-X-GitHub-Login: ruby0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351494#discussion_r1817921935
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
+> @@ -120,27 +120,39 @@ let
+> [...]
+> -
+> -      wrapProgram $out/bin/native-image \
+> -        --prefix PATH : ${binPath} \
+> -        ${toString (map (l: "--add-flags '-H:CLibraryPath=${l}/lib'") cLibs)}
+> -    '';
+> +    postInstall =
+> +      let
+> +        darwinArgs = lib.optionals stdenv.hostPlatform.isDarwin [
 
-pyload-ng build failure now no longer tells you that the reason is the vulnerability but that's probably fine
-
-Reviewed-by: ruby0b <ruby0b@users.noreply.github.com>
+Ok, I've changed that.

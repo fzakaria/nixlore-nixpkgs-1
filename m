@@ -1,27 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-dnscollector: init package
-Date: Sat, 26 Oct 2024 20:51:39 +0000
-Message-ID: <351194.c2439732911@nixpkgs.nixlore.dev>
-In-Reply-To: <351194@nixpkgs.nixlore.dev>
-References: <351194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: add aarch64-linux support
+Date: Sat, 26 Oct 2024 20:55:25 +0000
+Message-ID: <351355.r2397354970@nixpkgs.nixlore.dev>
+In-Reply-To: <351355@nixpkgs.nixlore.dev>
+References: <351355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351194#issuecomment-2439732911
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351355#pullrequestreview-2397354970
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is missing some `ldflags` for embedding version info.
+Approved.
 
-https://github.com/dmachard/go-dnscollector/blob/v1.1.0/Makefile#L21-L24
-https://github.com/dmachard/go-dnscollector/blob/v1.1.0/.goreleaser.yml#L12-L15
+Code looks good. One thing I’ll note is that upstream doesn’t, afaik, officially support aarch64-linux (and I don’t have a dev env for it either), so support for the platform here will likely be limited.
 
-```bash
-# result/bin/go-dnscollector -version
-
-# (empty newline)
-```
-
-Is this something you feel confident fixing yourself @shift?
-And if you want you can add a version test as well.
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>

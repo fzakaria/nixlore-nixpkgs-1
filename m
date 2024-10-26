@@ -1,15 +1,19 @@
-From: "guttermonk" <guttermonk@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libinput-gestures: 2.76 -> 2.77
-Date: Sat, 26 Oct 2024 18:13:32 +0000
-Message-ID: <346289.c2439680916@nixpkgs.nixlore.dev>
-In-Reply-To: <346289@nixpkgs.nixlore.dev>
-References: <346289@nixpkgs.nixlore.dev>
+Subject: Re: Bluetooth not working on latest nixos-unstable commit
+Date: Sat, 26 Oct 2024 19:08:42 +0000
+Message-ID: <346443.c2439697626@nixpkgs.nixlore.dev>
+In-Reply-To: <346443@nixpkgs.nixlore.dev>
+References: <346443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346289#issuecomment-2439680916
-X-GitHub-Login: guttermonk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346443#issuecomment-2439697626
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the help. Is there any way to backport to 24.05 like I asked [above](https://github.com/NixOS/nixpkgs/pull/346289#issuecomment-2394853429)?
+> Edit: I've checked and generations that have issues with the bluetooth are all running on linux kernel `6.11.4`. Upgrading again to latest fixed my issue (`6.11.5`).
+
+That matches with the experiment I did. Switching nixpkgs+bluez during the same boot didn't change anything.
+
+With the latest version of nixpkgs-unstable it also seems to be resolved for me.

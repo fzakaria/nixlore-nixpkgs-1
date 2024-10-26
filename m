@@ -1,15 +1,15 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamcontroller: 1.5.0-beta.6-unstable-2024-08-13 -> 1.5.0-beta.7
-Date: Sat, 26 Oct 2024 21:14:44 +0000
-Message-ID: <351526.c2439738504@nixpkgs.nixlore.dev>
-In-Reply-To: <351526@nixpkgs.nixlore.dev>
-References: <351526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim: improve lpeg patch for darwin
+Date: Sat, 26 Oct 2024 21:17:23 +0000
+Message-ID: <351423.c2439739205@nixpkgs.nixlore.dev>
+In-Reply-To: <351423@nixpkgs.nixlore.dev>
+References: <351423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351526#issuecomment-2439738504
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351423#issuecomment-2439739205
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ciferkey FYI the new version now supports Streamdeck Neo buttons
+question: with this amount of rebuilds, should this PR target staging?

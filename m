@@ -1,20 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: add aarch64-linux support
-Date: Sat, 26 Oct 2024 17:38:32 +0000
-Message-ID: <351355.rc1817895598@nixpkgs.nixlore.dev>
-In-Reply-To: <351355.patch.1dd2806ccf8c@nixpkgs.nixlore.dev>
-References: <351355@nixpkgs.nixlore.dev> <351355.patch.1dd2806ccf8c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lowdown: 1.1.2 -> 1.2.0
+Date: Sat, 26 Oct 2024 17:40:11 +0000
+Message-ID: <351454.c2439669054@nixpkgs.nixlore.dev>
+In-Reply-To: <351454@nixpkgs.nixlore.dev>
+References: <351454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351355#discussion_r1817895598
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351454#issuecomment-2439669054
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-> @@ -1,4 +1,5 @@
-> -{ lib
-> +{ stdenv
-
-Please insert `stdenv` into sorted position (lib can remain at the top because it will always be needed).
+@ofborg build nix lowdown

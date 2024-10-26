@@ -1,19 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "m1dugh" <m1dugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zed editor ldconfig issue
-Date: Sat, 26 Oct 2024 22:36:33 +0000
-Message-ID: <350810.c2439756612@nixpkgs.nixlore.dev>
-In-Reply-To: <350810@nixpkgs.nixlore.dev>
-References: <350810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] globalprotect-openconnect_2: init at 2.3.9
+Date: Sat, 26 Oct 2024 22:47:46 +0000
+Message-ID: <350777.c2439759063@nixpkgs.nixlore.dev>
+In-Reply-To: <350777@nixpkgs.nixlore.dev>
+References: <350777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350810#issuecomment-2439756612
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350777#issuecomment-2439759063
+X-GitHub-Login: m1dugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @deng232 How did you solve this? i have the same issue
-
-![xkcd 979: Wisdom of the Ancients](https://imgs.xkcd.com/comics/wisdom_of_the_ancients.png)
-
-They were referring to our `zed-editor.fhs` wrapper which is already included in nixpkgs, instead of defining their own fhs wrapper.
+Seems good to me.

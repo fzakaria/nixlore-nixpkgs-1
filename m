@@ -1,21 +1,17 @@
-From: "ThePurox" <ThePurox@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Build_failure:_tandoor-recipes_due_to_CVE-2024-28397_in_pyt?= =?utf-8?q?hon3.11-js2py-0.74=E2=80=99?=
-Date: Sat, 26 Oct 2024 16:23:03 +0000
-Message-ID: <351433.c2439640147@nixpkgs.nixlore.dev>
-In-Reply-To: <351433@nixpkgs.nixlore.dev>
-References: <351433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/version: validate system.stateVersion
+Date: Sat, 26 Oct 2024 16:24:48 +0000
+Message-ID: <351158.r2397290743@nixpkgs.nixlore.dev>
+In-Reply-To: <351158@nixpkgs.nixlore.dev>
+References: <351158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351433#issuecomment-2439640147
-X-GitHub-Login: ThePurox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351158#pullrequestreview-2397290743
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ### Notify maintainers
-> > @SuperSandro2000 @dotlambda
-> 
-> Neither of us maintains js2py or tandoor-recipes.
-> 
+Approved.
 
-A sorry, I just saw, that you two were involved in the latest merges for tandoor-recipes
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>

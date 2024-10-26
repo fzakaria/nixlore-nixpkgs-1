@@ -1,81 +1,46 @@
 From: "DarkOnion0" <darkonion0@clapot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] appflowy: 0.7.2 -> 0.7.3
-Date: Sat, 26 Oct 2024 19:18:44 +0000
-Message-ID: <351509.patch.ba6a149bc1e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] appflowy: 0.7.3 -> 0.7.4
+Date: Sat, 26 Oct 2024 19:18:45 +0000
+Message-ID: <351509.patch.b67cb9c5fe54@nixpkgs.nixlore.dev>
 In-Reply-To: <351509@nixpkgs.nixlore.dev>
 References: <351509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351509/commits/ba6a149bc1e6beb480c1f608fbc9b4d3e9747022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351509/commits/b67cb9c5fe549c06e830cde8742847d5d664c3cc
 X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.7.3
+https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.7.4
 ---
- pkgs/by-name/ap/appflowy/package.nix | 20 +++++++-------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
+ pkgs/by-name/ap/appflowy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ap/appflowy/package.nix b/pkgs/by-name/ap/appflowy/package.nix
-index ed142eb48b15..a1f8fe6e239d 100644
+index a1f8fe6e239d..c297c49dc49c 100644
 --- a/pkgs/by-name/ap/appflowy/package.nix
 +++ b/pkgs/by-name/ap/appflowy/package.nix
-@@ -10,7 +10,6 @@
-   xdg-user-dirs,
-   keybinder3,
-   libnotify,
--  unzip,
- }:
- 
- let
-@@ -18,11 +17,11 @@ let
+@@ -17,11 +17,11 @@ let
      rec {
        x86_64-linux = {
          urlSuffix = "linux-x86_64.tar.gz";
--        hash = "sha256-z22sBq4VVqzbRm1MerhkN0Eegm1oZnZRI/qGlHwXaJo=";
-+        hash = "sha256-X+y8TcRXbNtKpCFiOX9iPzJnsCZbXYB3tNdiyQE00Ek=";
+-        hash = "sha256-X+y8TcRXbNtKpCFiOX9iPzJnsCZbXYB3tNdiyQE00Ek=";
++        hash = "sha256-+8uHp4YkW/G2C618QPcd28zidvY3cLJuhZoSyIHRlDE=";
        };
        x86_64-darwin = {
          urlSuffix = "macos-universal.zip";
--        hash = "sha256-ojbkNCwWmQOL96jBaUJsJyH2T6ZrOsml/xRuOR1216M=";
-+        hash = "sha256-B3CCYWWJoOVFFvjpeYjRqx9i+36+ZR7swyCjitkU3bg=";
+-        hash = "sha256-B3CCYWWJoOVFFvjpeYjRqx9i+36+ZR7swyCjitkU3bg=";
++        hash = "sha256-E4H6wLvb8ezxJaGxt9njvEjNY4jAJIx5agwVjqnTH1Y=";
        };
        aarch64-darwin = x86_64-darwin;
      }
-@@ -31,7 +30,7 @@ let
+@@ -30,7 +30,7 @@ let
  in
  stdenvNoCC.mkDerivation (finalAttrs: {
    pname = "appflowy";
--  version = "0.7.2";
-+  version = "0.7.3";
+-  version = "0.7.3";
++  version = "0.7.4";
  
    src = fetchzip {
      url = "https://github.com/AppFlowy-IO/appflowy/releases/download/${finalAttrs.version}/AppFlowy-${finalAttrs.version}-${dist.urlSuffix}";
-@@ -39,13 +38,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     stripRoot = false;
-   };
- 
--  nativeBuildInputs =
--    [
--      makeWrapper
--      copyDesktopItems
--    ]
--    ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [ autoPatchelfHook ]
--    ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [ unzip ];
-+  nativeBuildInputs = [
-+    makeWrapper
-+    copyDesktopItems
-+  ] ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [ autoPatchelfHook ];
- 
-   buildInputs = [
-     gtk3
-@@ -75,8 +71,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     + lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
-       runHook preInstall
- 
--      unzip AppFlowy-${finalAttrs.version}-${dist.urlSuffix}
--
-       mkdir -p $out/{Applications,bin}
-       cp -r ./AppFlowy.app $out/Applications/
- 

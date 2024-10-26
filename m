@@ -1,36 +1,17 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] i2pd: mark as broken on darwin
-Date: Sat, 26 Oct 2024 14:15:00 +0000
-Message-ID: <351445.patch.a178d8dd730a@nixpkgs.nixlore.dev>
-In-Reply-To: <351445@nixpkgs.nixlore.dev>
-References: <351445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release: build insecure packages
+Date: Sat, 26 Oct 2024 14:16:14 +0000
+Message-ID: <351429.c2439598432@nixpkgs.nixlore.dev>
+In-Reply-To: <351429@nixpkgs.nixlore.dev>
+References: <351429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351445/commits/a178d8dd730a0071573944226b6125aa1117492d
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351429#issuecomment-2439598432
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently fails with error:
+I am using the conventional metonym of Hydra to refer to the entire builder farm – which invariably has a high level of trust placed in it even if it’s not quite as high as the central coordinator node. It’s about systematic security posture rather than responding reactively to threats once it’s already too late. Admittedly, we should in any case work on significantly tightening the sandboxing of our trusted builds.
 
-```
-libi2pd/FS.h:21:10: error: 'TARGET_OS_SIMULATOR' is not defined, evaluates to 0 [-Werror,-Wundef-prefix=TARGET_OS_]
-               ^
-1 error generated.
-```
----
- pkgs/tools/networking/i2pd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/networking/i2pd/default.nix b/pkgs/tools/networking/i2pd/default.nix
-index 5debcf29896f..260ce8a79b14 100644
---- a/pkgs/tools/networking/i2pd/default.nix
-+++ b/pkgs/tools/networking/i2pd/default.nix
-@@ -44,5 +44,6 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ edwtjo ];
-     platforms = platforms.unix;
-     mainProgram = "i2pd";
-+    broken = stdenv.hostPlatform.isDarwin;
-   };
- }
+I also just don’t think it’s a good use of resources for us to spend CPU cycles, storage, and bandwidth on building old browser engines, end‐of‐life Node.js versions, insecure JDKs, and so on, just to make it easier for people to expose themselves to RCE vulnerabilities; the packages that are the biggest attack surfaces are also often the packages that take the longest to build and produce the largest cached outputs.

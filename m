@@ -1,40 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "akegalj" <akegalj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: update component-packages
-Date: Sat, 26 Oct 2024 11:07:44 +0000
-Message-ID: <351416.patch.55774dc57d9c@nixpkgs.nixlore.dev>
-In-Reply-To: <351416@nixpkgs.nixlore.dev>
-References: <351416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perlPackages.AppSqitch: 1.4.0 -> 1.4.1
+Date: Sat, 26 Oct 2024 11:09:48 +0000
+Message-ID: <351171.rc1817781582@nixpkgs.nixlore.dev>
+In-Reply-To: <351171.rc1817082604@nixpkgs.nixlore.dev>
+References: <351171@nixpkgs.nixlore.dev> <351171.rc1817082604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351416/commits/55774dc57d9c4ad9b92a81fee0c78cafd5074baf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351171#discussion_r1817781582
+X-GitHub-Login: akegalj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -992,11 +992,11 @@ with self; {
+> [...]
+>      src = fetchurl {
+> -      url = "mirror://cpan/authors/id/D/DW/DWHEELER/App-Sqitch-v1.4.0.tar.gz";
+> -      hash = "sha256-sNs4cDH3dWJmLgA7xV16EComOAtK1/25qKO61XaeUBw=";
+> +      url = "mirror://cpan/authors/id/D/DW/DWHEELER/App-Sqitch-v1.4.1.tar.gz";
+> +      hash = "sha256-yvMcyPdy46TJ1LP/Oo9oSm61sbPCYfTdwPkKiMNgB8Y=";
+>      };
+>      buildInputs = [ CaptureTiny TestDeep TestDir TestException TestFile TestFileContents TestMockModule TestMockObject TestNoWarnings TestWarn ];
+>      propagatedBuildInputs = [ Clone ConfigGitLike DBI DateTime EncodeLocale HashMerge IOPager IPCRun3 IPCSystemSimple ListMoreUtils PathClass PerlIOutf8_strict PodParser StringFormatter StringShellQuote TemplateTiny Throwable TypeTiny URIdb libintl-perl ];
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 8fe00f2433a4..ddc2fd269701 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -4958,7 +4958,8 @@
-       xmltodict
-     ];
-     "zeversolar" = ps: with ps; [
--    ]; # missing inputs: zeversolar
-+      zeversolar
-+    ];
-     "zha" = ps: with ps; [
-       aiohasupervisor
-       pillow
-@@ -5878,6 +5879,7 @@
-     "zamg"
-     "zeroconf"
-     "zerproc"
-+    "zeversolar"
-     "zha"
-     "zodiac"
-     "zone"
+> Apparently it also needs a dep on `AlgorithmBackoff`:
+> 
+> ```
+> Running phase: buildPhase
+> Checking prerequisites...
+>   requires:
+>     !  Algorithm::Backoff::Exponential is not installed
+> ```
+> 
+> (There's also a`test_requires` on Test-Exit, but doesn't seem to break anything in this case.)
+
+How did you get that info? From CI log? (trying to understand for future PRs)
+
+EDIT: aha, its in `logs/perl538Packages.AppSqitch*`

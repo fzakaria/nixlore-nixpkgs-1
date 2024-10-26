@@ -1,15 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.hledger*_1_40: wire up correctly
-Date: Sat, 26 Oct 2024 00:39:01 +0000
-Message-ID: <350473.c2439087369@nixpkgs.nixlore.dev>
+Date: Sat, 26 Oct 2024 00:39:31 +0000
+Message-ID: <350473.c2439087688@nixpkgs.nixlore.dev>
 In-Reply-To: <350473@nixpkgs.nixlore.dev>
 References: <350473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350473#issuecomment-2439087369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350473#issuecomment-2439087688
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build haskellPackages.hledger haskellPackages.hledger-web haskellPackages.hledger-ui
+@ofborg build build haskellPackages.hledger_1_40 haskellPackages.hledger-web_1_40 haskellPackages.hledger-ui_1_40

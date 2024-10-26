@@ -1,41 +1,82 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vips: 8.15.3 -> 8.15.5
-Date: Sat, 26 Oct 2024 18:32:30 +0000
-Message-ID: <351503.patch.60f3c0325f24@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.pyvips: 2.2.1 -> 2.2.3
+Date: Sat, 26 Oct 2024 18:32:31 +0000
+Message-ID: <351503.patch.cf5ffc828c27@nixpkgs.nixlore.dev>
 In-Reply-To: <351503@nixpkgs.nixlore.dev>
 References: <351503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351503/commits/60f3c0325f247a6b776efe9de3c260b5fe339ec3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351503/commits/cf5ffc828c279fe434ee6531773f36c1e21437ef
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libvips/libvips/compare/v8.15.3...v8.15.5
+https://github.com/libvips/pyvips/compare/v2.2.1...v2.2.3
 ---
- pkgs/by-name/vi/vips/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pyvips/default.nix         | 29 +++++++++++--------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
-index c179ca22ff92..ca866f148441 100644
---- a/pkgs/by-name/vi/vips/package.nix
-+++ b/pkgs/by-name/vi/vips/package.nix
-@@ -50,7 +50,7 @@
+diff --git a/pkgs/development/python-modules/pyvips/default.nix b/pkgs/development/python-modules/pyvips/default.nix
+index 7fc07f20a61a..8a428bce2e09 100644
+--- a/pkgs/development/python-modules/pyvips/default.nix
++++ b/pkgs/development/python-modules/pyvips/default.nix
+@@ -1,33 +1,33 @@
+ {
++  lib,
+   stdenv,
+   buildPythonPackage,
+-  pythonOlder,
++  cffi,
+   fetchFromGitHub,
+-  pytestCheckHook,
+   glib,
+-  vips,
+-  cffi,
+-  pkgconfig, # from pythonPackages
+   pkg-config, # from pkgs
+-  lib,
++  pkgconfig, # from pythonPackages
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
++  vips,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vips";
--  version = "8.15.3";
-+  version = "8.15.5";
+ buildPythonPackage rec {
+   pname = "pyvips";
+-  version = "2.2.1";
+-  format = "setuptools";
++  version = "2.2.3";
++  pyproject = true;
  
-   outputs = [
-     "bin"
-@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
      owner = "libvips";
-     repo = "libvips";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-VQtHHitEpxv63wC41TtRWLLCKHDAK7fbrS+cByeWxT0=";
-+    hash = "sha256-Lwe4lu3kS1WxgbM0eRfrMf/UIpDebvooHKvyVv7lq24=";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     postFetch = ''
+     repo = "pyvips";
+-    rev = "v${version}";
+-    hash = "sha256-9S7h3bkm+QP78cpemYS7l3c8t+wXsJ5MUAP2T50R/Mc=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-EGB1cOR1pVCXGjRj1NLj4Mk3kIy8luRqk3gGJqVNs7U=";
+   };
+ 
+   nativeBuildInputs = [
+-    pkgconfig
+     pkg-config
+   ];
+ 
+@@ -36,7 +36,12 @@ buildPythonPackage rec {
+     vips
+   ];
+ 
+-  propagatedBuildInputs = [ cffi ];
++  build-system = [
++    pkgconfig
++    setuptools
++  ];
++
++  dependencies = [ cffi ];
+ 
+   env = lib.optionalAttrs stdenv.cc.isClang {
+     NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-function-pointer-types";

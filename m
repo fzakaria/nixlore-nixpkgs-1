@@ -1,15 +1,26 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-conduit: 0.8.0 -> 0.9.0
-Date: Sat, 26 Oct 2024 07:07:28 +0000
-Message-ID: <349752.merged.1729926448@nixpkgs.nixlore.dev>
-In-Reply-To: <349752@nixpkgs.nixlore.dev>
-References: <349752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.gradio: 4.44.1 -> 5.1.0
+Date: Sat, 26 Oct 2024 08:30:47 +0000
+Message-ID: <349625.rc1817715683@nixpkgs.nixlore.dev>
+In-Reply-To: <349625.patch.bac107097b89@nixpkgs.nixlore.dev>
+References: <349625@nixpkgs.nixlore.dev> <349625.patch.bac107097b89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349752
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349625#discussion_r1817715683
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08c5673c9542c7f5d11f048f2b87dfe983716dd1.
+> diff --git a/pkgs/development/python-modules/gradio-pdf/default.nix b/pkgs/development/python-modules/gradio-pdf/default.nix
+> @@ -11,16 +11,16 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "gradio-pdf";
+> -  version = "0.0.15";
+> +  version = "0.0.17";
+>    format = "pyproject";
+
+```suggestion
+  pyproject = true;
+```

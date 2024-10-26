@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slint-lsp: 1.5.1 -> 1.8.0
-Date: Sat, 26 Oct 2024 07:15:04 +0000
-Message-ID: <351029.r2397066994@nixpkgs.nixlore.dev>
-In-Reply-To: <351029@nixpkgs.nixlore.dev>
-References: <351029@nixpkgs.nixlore.dev>
+Subject: Re: steamcmd/steam-run - bwrap: Can't chdir to ...: No such file or directory
+Date: Sat, 26 Oct 2024 07:38:57 +0000
+Message-ID: <350983.c2439417761@nixpkgs.nixlore.dev>
+In-Reply-To: <350983@nixpkgs.nixlore.dev>
+References: <350983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351029#pullrequestreview-2397066994
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350983#issuecomment-2439417761
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and runs. Tested by formatting a .slint file.
+Tested, closing.

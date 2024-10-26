@@ -1,47 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clouddrive2: init at 0.7.21
-Date: Sat, 26 Oct 2024 14:49:54 +0000
-Message-ID: <349204.c2439607989@nixpkgs.nixlore.dev>
-In-Reply-To: <349204@nixpkgs.nixlore.dev>
-References: <349204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update graylog
+Date: Sat, 26 Oct 2024 19:09:59 +0000
+Message-ID: <349057.rc1817907976@nixpkgs.nixlore.dev>
+In-Reply-To: <349057.patch.844512f9494a@nixpkgs.nixlore.dev>
+References: <349057@nixpkgs.nixlore.dev> <349057.patch.844512f9494a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349204#issuecomment-2439607989
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349057#discussion_r1817907976
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/logging/graylog.nix b/nixos/modules/services/logging/graylog.nix
+> @@ -35,8 +35,8 @@ in
+>  
+>        package = lib.mkOption {
+>          type = lib.types.package;
+> -        default = if lib.versionOlder config.system.stateVersion "23.05" then pkgs.graylog-3_3 else pkgs.graylog-5_1;
+> -        defaultText = lib.literalExpression (if lib.versionOlder config.system.stateVersion "23.05" then "pkgs.graylog-3_3" else "pkgs.graylog-5_1");
+> +        default = pkgs.graylog-6_0;
+> +        defaultText = lib.literalExpression "pkgs.graylog-6_0";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 349204`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clouddrive2
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clouddrive2
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- clouddrive2
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- clouddrive2
+I'm not so happy with silently changing the default for all state versions. It's probably the easiest to add an assertion for old state versions like in https://github.com/NixOS/nixpkgs/pull/345625/files#diff-5834a9cebfb2c9d2d6863e68be9c225f325f77d1c5a1a5e55f66fa3298995a93R90 or only set the default when the state version is >=25.05

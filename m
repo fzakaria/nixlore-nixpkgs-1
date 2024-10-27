@@ -1,17 +1,17 @@
-From: "TheNightmanCodeth" <TheNightmanCodeth@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Linux Kernel 6.12
-Date: Sun, 27 Oct 2024 18:06:26 +0000
-Message-ID: <351302.c2440121035@nixpkgs.nixlore.dev>
-In-Reply-To: <351302@nixpkgs.nixlore.dev>
-References: <351302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: plugin pg_embedding is no longer maintained
+Date: Sun, 27 Oct 2024 18:07:37 +0000
+Message-ID: <351306.r2397603074@nixpkgs.nixlore.dev>
+In-Reply-To: <351306@nixpkgs.nixlore.dev>
+References: <351306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351302#issuecomment-2440121035
-X-GitHub-Login: TheNightmanCodeth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351306#pullrequestreview-2397603074
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand, was just curious if you had seen anything like this or knew what might be causing it. 
+Approved.
 
-In that case, should I close the issue?
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>

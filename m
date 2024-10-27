@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chatblade: 0.6.4 -> 0.7.0
-Date: Sun, 27 Oct 2024 12:59:28 +0000
-Message-ID: <351575.r2397527711@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 12:59:35 +0000
+Message-ID: <351575.merged.1730033975@nixpkgs.nixlore.dev>
 In-Reply-To: <351575@nixpkgs.nixlore.dev>
 References: <351575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351575#pullrequestreview-2397527711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351575
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 5002db8ec5c9e65cf8b7c58f1b6d91f429950a21.

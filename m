@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pylint-venv: 3.0.3 -> 3.0.4
-Date: Sun, 27 Oct 2024 15:44:42 +0000
-Message-ID: <351688.patch.e6d024f186fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.pylint-venv: refactor
+Date: Sun, 27 Oct 2024 15:44:43 +0000
+Message-ID: <351688.patch.67aae7e576fd@nixpkgs.nixlore.dev>
 In-Reply-To: <351688@nixpkgs.nixlore.dev>
 References: <351688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351688/commits/e6d024f186fb7cde022764946f1a445c2d1a2a30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351688/commits/67aae7e576fdbbdf664cac748dec1a80f6337b48
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylint-venv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pylint-venv/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pylint-venv/default.nix b/pkgs/development/python-modules/pylint-venv/default.nix
-index 47d294f15317..40c5f3d98f1b 100644
+index 40c5f3d98f1b..de5daa466fdf 100644
 --- a/pkgs/development/python-modules/pylint-venv/default.nix
 +++ b/pkgs/development/python-modules/pylint-venv/default.nix
-@@ -8,7 +8,7 @@
- 
+@@ -9,18 +9,18 @@
  buildPythonPackage rec {
    pname = "pylint-venv";
--  version = "3.0.3";
-+  version = "3.0.4";
-   format = "pyproject";
+   version = "3.0.4";
+-  format = "pyproject";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
+ 
+   src = fetchFromGitHub {
      owner = "jgosmann";
-     repo = pname;
+-    repo = pname;
++    repo = "pylint-venv";
      rev = "refs/tags/v${version}";
--    hash = "sha256-dsVEHJawsTNKVCVmeOa61wOU5GPeyzAU/eUDFrK9PPg=";
-+    hash = "sha256-dJWVfltze4zT0CowBZSn3alqR2Y8obKUCmO8Nfw+ahs=";
+     hash = "sha256-dJWVfltze4zT0CowBZSn3alqR2Y8obKUCmO8Nfw+ahs=";
    };
  
-   nativeBuildInputs = [ poetry-core ];
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+   # Module has no tests
+   doCheck = false;
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+     description = "Module to make pylint respect virtual environments";
+     homepage = "https://github.com/jgosmann/pylint-venv/";
+     changelog = "https://github.com/jgosmann/pylint-venv/blob/v${version}/CHANGES.md";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "TheNightmanCodeth" <TheNightmanCodeth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {ungoogled-,}chromium,chromedriver: 130.0.6723.58 -> 130.0.6723.69
-Date: Sun, 27 Oct 2024 17:59:49 +0000
-Message-ID: <351519.c2440118652@nixpkgs.nixlore.dev>
-In-Reply-To: <351519@nixpkgs.nixlore.dev>
-References: <351519@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Linux Kernel 6.12
+Date: Sun, 27 Oct 2024 18:01:02 +0000
+Message-ID: <351302.c2440119060@nixpkgs.nixlore.dev>
+In-Reply-To: <351302@nixpkgs.nixlore.dev>
+References: <351302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351519#issuecomment-2440118652
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351302#issuecomment-2440119060
+X-GitHub-Login: TheNightmanCodeth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #351722
+@K900 sorry to bother, I saw you on the blame for [this comment](https://github.com/NixOS/nixpkgs/blob/6d320a908ecce9cbf285dcdea64d0744bd1fe75e/pkgs/os-specific/linux/kernel/common-config.nix#L505) and wondered if you might have some insight?

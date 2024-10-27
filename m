@@ -1,29 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] insulator2: 2.12.2 -> 2.13.2
-Date: Sun, 27 Oct 2024 04:52:33 +0000
-Message-ID: <323882.rc1817981475@nixpkgs.nixlore.dev>
-In-Reply-To: <323882.rc1799598996@nixpkgs.nixlore.dev>
-References: <323882@nixpkgs.nixlore.dev> <323882.rc1799598996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worldpainter: init at 2.23.2
+Date: Sun, 27 Oct 2024 09:08:40 +0000
+Message-ID: <323644.rc1818017676@nixpkgs.nixlore.dev>
+In-Reply-To: <323644.patch.e14a65219276@nixpkgs.nixlore.dev>
+References: <323644@nixpkgs.nixlore.dev> <323644.patch.e14a65219276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323882#discussion_r1817981475
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323644#discussion_r1818017676
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/insulator2/default.nix b/pkgs/applications/misc/insulator2/default.nix
-> @@ -20,50 +21,65 @@
+> diff --git a/pkgs/by-name/wo/worldpainter/package.nix b/pkgs/by-name/wo/worldpainter/package.nix
+> @@ -0,0 +1,71 @@
 > [...]
->  
-> +  patches = [
-> +    # see: https://github.com/andrewinci/insulator2/pull/733
-> +    (fetchpatch {
-> +      name = "fix-rust-1.80.0";
-> +      url = "https://github.com/andrewinci/insulator2/commit/7dbff0777c4364eec68cf90488d99f06b11dfa98.patch";
-> +      hash = "sha256-P8rBufYpREP5tOO9vSymvms4f2JbsUEjK7/yn9P7gYk=";
-> +    })
+> +    runHook preInstall
+> +    mkdir -p $out/{bin,lib,.install4j/user}
+> +
+> +    install -Dm644 bin/*        "$out/bin/"
+> +    install -Dm644 lib/*        "$out/lib/"
+> +    install -Dm644 *.vmoptions  "$out/"
+> +    install -Dm755 worldpainter "$out/"
+> +    install -Dm755 wpscript     "$out/"
 
-Commit from a GitHub PR isn't guaranteed to be stable. Upstream author may require you to do a force push which may break the visibility of this commit hash. Thus it would be better to add a patch in this repo instead.
-
-And since you already have Cargo.lock here, you can patch Cargo.toml only, and copy Cargo.lock
+Usually binaries are put in `$out/bin`

@@ -1,12 +1,12 @@
 From: "Anthony Rabbito" <hello@anthonyrabbito.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] Update pkgs/by-name/yu/yuki-iptv/package.nix
-Date: Sun, 27 Oct 2024 15:56:56 +0000
-Message-ID: <351691.patch.417cf6e80cbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] Update pkgs/by-name/yu/yuki-iptv/package.nix
+Date: Sun, 27 Oct 2024 15:56:57 +0000
+Message-ID: <351691.patch.3a3371baeb6c@nixpkgs.nixlore.dev>
 In-Reply-To: <351691@nixpkgs.nixlore.dev>
 References: <351691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351691/commits/417cf6e80cbdbeb28dc755e5b4370cb91cceb164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351691/commits/3a3371baeb6c80d0620cb35a9dd1676b9a5c900e
 X-GitHub-Login: anthr76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 ---
- pkgs/by-name/yu/yuki-iptv/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/yu/yuki-iptv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/yu/yuki-iptv/package.nix b/pkgs/by-name/yu/yuki-iptv/package.nix
-index bcab6d8e7c7d..3746aa7ee7c0 100644
+index 3746aa7ee7c0..09426b7e215e 100644
 --- a/pkgs/by-name/yu/yuki-iptv/package.nix
 +++ b/pkgs/by-name/yu/yuki-iptv/package.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
-       --replace __DEB_VERSION__ ${version}
- 
-     substituteInPlace usr/lib/yuki-iptv/thirdparty/mpv.py \
--      --replace "ctypes.util.find_library('mpv')" "'${lib.makeLibraryPath [ mpv-unwrapped ]}/libmpv.so'"
-+      --replace "ctypes.util.find_library('mpv')" "'${lib.getLib mpv-unwrapped}/lib/libmpv.so'"
+@@ -61,10 +61,10 @@ stdenv.mkDerivation rec {
+     runHook postInstall
    '';
  
-   installPhase = ''
+-  meta = with lib; {
++  meta = {
+     description = "IPTV player with EPG support";
+-    license = licenses.cc-by-40;
+-    platforms = platforms.linux;
++    license = lib.licenses.cc-by-40;
++    platforms = lib.platforms.linux;
+     homepage = "https://codeberg.org/liya/yuki-iptv";
+   };
+ }

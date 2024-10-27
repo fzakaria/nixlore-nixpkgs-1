@@ -1,29 +1,17 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packetry: init at 0.4.0
-Date: Sun, 27 Oct 2024 15:11:32 +0000
-Message-ID: <351392.rc1818121261@nixpkgs.nixlore.dev>
-In-Reply-To: <351392.rc1818059470@nixpkgs.nixlore.dev>
-References: <351392@nixpkgs.nixlore.dev> <351392.rc1818059470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdown-oxide: 0.23.1-unstable-2024-07-20 -> 0.24.2
+Date: Sun, 27 Oct 2024 15:15:52 +0000
+Message-ID: <351489.r2397573900@nixpkgs.nixlore.dev>
+In-Reply-To: <351489@nixpkgs.nixlore.dev>
+References: <351489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351392#discussion_r1818121261
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351489#pullrequestreview-2397573900
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/packetry/package.nix b/pkgs/by-name/pa/packetry/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    ]
-> +    ++ lib.optionals stdenv.isDarwin [
-> +      darwin.apple_sdk.frameworks.AppKit
-> +    ];
-> +
-> +  # Tests need a display to run
-> +  doCheck = false;
-> +
+Approved.
 
-I added this, but I am a little conflicted about adding the hostPlatform check when windows is not part of the supported platforms (in this package.nix).
-
-I am also unaware of how to approach testing the build on windows.
+Reviewed-by: linsui <linsui@users.noreply.github.com>

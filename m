@@ -1,27 +1,17 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stellarium: add passthru.updateScript
-Date: Sun, 27 Oct 2024 20:25:02 +0000
-Message-ID: <346147.rc1818175906@nixpkgs.nixlore.dev>
-In-Reply-To: <346147.rc1818130025@nixpkgs.nixlore.dev>
-References: <346147@nixpkgs.nixlore.dev> <346147.rc1818130025@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 21:26:34 +0000
+Message-ID: <346147.r2397631203@nixpkgs.nixlore.dev>
+In-Reply-To: <346147@nixpkgs.nixlore.dev>
+References: <346147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346147#discussion_r1818175906
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346147#pullrequestreview-2397631203
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
-> @@ -95,16 +96,19 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +        # error if it can't write some configuration files.
-> +        tmpdir=$(mktemp -d)
->  
-> -      # stellarium can't be run in headless mode, therefore we need xvfb-run.
-> -      HOME="$tmpdir" ${xvfb-run}/bin/xvfb-run stellarium --version
-> -    '';
-> +        # stellarium can't be run in headless mode, therefore we need xvfb-run.
-> +        HOME="$tmpdir" ${xvfb-run}/bin/xvfb-run stellarium --version
+Approved.
 
-Done
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

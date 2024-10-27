@@ -1,26 +1,15 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sway-unwrapped: 1.9 -> 1.10
-Date: Sun, 27 Oct 2024 23:36:46 +0000
-Message-ID: <351752.c2440220416@nixpkgs.nixlore.dev>
-In-Reply-To: <351752@nixpkgs.nixlore.dev>
-References: <351752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xppen_{3,4}: init at {3.4.9-240607,4.0.7-250117}; nixos/xppen: init
+Date: Sun, 27 Oct 2024 23:38:31 +0000
+Message-ID: <351647.c2440221007@nixpkgs.nixlore.dev>
+In-Reply-To: <351647@nixpkgs.nixlore.dev>
+References: <351647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351752#issuecomment-2440220416
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351647#issuecomment-2440221007
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 351752` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- nwg-panel
-- nwg-panel.dist
-- sway
-- sway-contrib.grimshot
-- sway-contrib.grimshot.man
-- sway-unwrapped
-- waybar
-- wlprop
+Hey! I wrote a commend encouraging you to pick my work up in my PR but got distracted and didn't send it :D So, thanks for picking it up! Glad my work was at least somewhat valuable, really hope you can get it through! :)

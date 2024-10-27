@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.albucore: 0.0.17 -> 0.0.19, python312Packages.albumentations: 1.4.18 -> 1.4.20
-Date: Sun, 27 Oct 2024 15:19:04 +0000
-Message-ID: <350066.merged.1730042344@nixpkgs.nixlore.dev>
-In-Reply-To: <350066@nixpkgs.nixlore.dev>
-References: <350066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 1.5.2 -> 1.6.0
+Date: Sun, 27 Oct 2024 15:48:23 +0000
+Message-ID: <350256.merged.1730044103@nixpkgs.nixlore.dev>
+In-Reply-To: <350256@nixpkgs.nixlore.dev>
+References: <350256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350066
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350256
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b192e6fe36857eae45c8605850d7fc5fc061aca.
+Merged into staging as 7916cf3912f942ea6f81e2b62ce9e7195361d7f5.

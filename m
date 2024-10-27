@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libass: remove unused rasterizerSupport option
-Date: Thu, 24 Oct 2024 05:33:00 +0000
-Message-ID: <318706.r2391327686@nixpkgs.nixlore.dev>
-In-Reply-To: <318706@nixpkgs.nixlore.dev>
-References: <318706@nixpkgs.nixlore.dev>
+Subject: Re: php-pdlib-1.1.0/lib/php/extensions/pdlib.so: undefined symbol: cblas_strsm when nextcloud-occ is used
+Date: Sun, 27 Oct 2024 12:58:27 +0000
+Message-ID: <318913.c2440006032@nixpkgs.nixlore.dev>
+In-Reply-To: <318913@nixpkgs.nixlore.dev>
+References: <318913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318706#pullrequestreview-2391327686
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318913#issuecomment-2440006032
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+CC @aanderse

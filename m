@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klipper: 0.12.0-unstable-2024-10-01 -> 0.12.0-unstable-2024-10-26
-Date: Sun, 27 Oct 2024 05:54:57 +0000
-Message-ID: <351572.patch.5203ba0cbb6b@nixpkgs.nixlore.dev>
-In-Reply-To: <351572@nixpkgs.nixlore.dev>
-References: <351572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: Fix the FindCURL module
+Date: Sun, 27 Oct 2024 05:55:42 +0000
+Message-ID: <351573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351572/commits/5203ba0cbb6bdac94314d2f4d49ac715142a0ff9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351573
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/klipper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This helps building `pkgsStatic` executables that link in `libcurl.a`. Before this patch linker options for curl's own dependencies were simply missing.
 
-diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-index 41f6ed04640e..30bf9464955c 100644
---- a/pkgs/servers/klipper/default.nix
-+++ b/pkgs/servers/klipper/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "klipper";
--  version = "0.12.0-unstable-2024-10-01";
-+  version = "0.12.0-unstable-2024-10-26";
- 
-   src = fetchFromGitHub {
-     owner = "KevinOConnor";
-     repo = "klipper";
--    rev = "96cceed23efc7a3759ecfba0a228cdcb4d5244d3";
--    sha256 = "sha256-rnbCtOlODPnpb5o6hG8QBdZnsmO8H5NhUeHkYIVYKoA=";
-+    rev = "31fe50ffa387ed4a45950c1043a3b214a9d554dd";
-+    sha256 = "sha256-szGAQ5ttT1Y0q3pf6m9xNHreNjdmdWU8k0hwcT/6MDA=";
-   };
- 
-   sourceRoot = "${src.name}/klippy";
+## Things done
+
+I tested this patch by creating a `cmakeWithPatch` attribute and used that to build `pkgsStatic.google-cloud-cpp`.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351573
+base-commit: b67a45959d7c613be20d37fdbab0f5351e077c11

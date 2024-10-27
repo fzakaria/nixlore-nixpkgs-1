@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faas-cli: 0.16.36 -> 0.16.37
-Date: Sun, 27 Oct 2024 19:44:18 +0000
-Message-ID: <351738.patch.da62d70a9769@nixpkgs.nixlore.dev>
-In-Reply-To: <351738@nixpkgs.nixlore.dev>
-References: <351738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages.*Hook: support `__structuredAttrs = true` (the easier ones)
+Date: Sun, 27 Oct 2024 19:44:29 +0000
+Message-ID: <351734.rc1818168395@nixpkgs.nixlore.dev>
+In-Reply-To: <351734.patch.e32457af0c9d@nixpkgs.nixlore.dev>
+References: <351734@nixpkgs.nixlore.dev> <351734.patch.e32457af0c9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351738/commits/da62d70a9769f7d03016b1454276709209486477
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734#discussion_r1818168395
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/faas-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/hooks/setuptools-rust-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-rust-hook.sh
+> @@ -15,4 +15,4 @@ setuptoolsRustSetup() {
+>      export CARGO_TARGET_@cargoLinkerVar@_LINKER=@targetLinker@
+>  }
+>  
+> -preConfigureHooks+=(setuptoolsRustSetup)
+> +appendToVar preConfigureHooks setuptoolsRustSetup
 
-diff --git a/pkgs/development/tools/faas-cli/default.nix b/pkgs/development/tools/faas-cli/default.nix
-index d9cd2d0cbbc5..f730b150e59f 100644
---- a/pkgs/development/tools/faas-cli/default.nix
-+++ b/pkgs/development/tools/faas-cli/default.nix
-@@ -18,13 +18,13 @@ let
- in
- buildGoModule rec {
-   pname = "faas-cli";
--  version = "0.16.36";
-+  version = "0.16.37";
- 
-   src = fetchFromGitHub {
-     owner = "openfaas";
-     repo = "faas-cli";
-     rev = version;
--    sha256 = "sha256-5wvVwUj4JqHHZ/Q7s65nlCYENgHENma3IuUsNwcNJ9M=";
-+    sha256 = "sha256-DGtIoX0cvhnHYD+xBV6lW703onupLpF/QYH75rt23Q4=";
-   };
- 
-   vendorHash = null;
+I don't think we should change any of the `*Hooks`. They use `+=(..)` across all nixpkgs:
+
+```
+% grep -r 'Hooks+=(' pkgs | wc -l
+175
+% grep -r 'Hooks+="' pkgs | wc -l
+0
+```
+
+So change `*Phases` yes, change `*Hooks` no.

@@ -1,47 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python312Packages.easyocr: use opencv-python-headless
-Date: Sun, 27 Oct 2024 17:31:24 +0000
-Message-ID: <351712.patch.a15122931b76@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python312Packages.labelbox: use opencv-python-headless
+Date: Sun, 27 Oct 2024 17:31:25 +0000
+Message-ID: <351712.patch.3c80dcf63a56@nixpkgs.nixlore.dev>
 In-Reply-To: <351712@nixpkgs.nixlore.dev>
 References: <351712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351712/commits/a15122931b76ea891ef0bbea289fbb2381f94a4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351712/commits/3c80dcf63a56f85c8ce88e7638d7f945af66dd9c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/easyocr/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/labelbox/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/easyocr/default.nix b/pkgs/development/python-modules/easyocr/default.nix
-index a1ff17f2b360..6babbe500e1c 100644
---- a/pkgs/development/python-modules/easyocr/default.nix
-+++ b/pkgs/development/python-modules/easyocr/default.nix
-@@ -5,7 +5,7 @@
-   hdf5,
+diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
+index 060b8d94441e..684880426f71 100644
+--- a/pkgs/development/python-modules/labelbox/default.nix
++++ b/pkgs/development/python-modules/labelbox/default.nix
+@@ -10,7 +10,7 @@
+   nbconvert,
+   nbformat,
    numpy,
-   onnx,
 -  opencv4,
 +  opencv-python-headless,
    pillow,
-   pyaml,
-   pyclipper,
-@@ -34,14 +34,13 @@ buildPythonPackage rec {
+   pydantic,
+   pyproj,
+@@ -47,8 +47,6 @@ buildPythonPackage rec {
  
-   postPatch = ''
-     substituteInPlace requirements.txt \
--      --replace "opencv-python-headless" "" \
-       --replace "ninja" ""
-   '';
+   pythonRelaxDeps = [ "python-dateutil" ];
  
-   propagatedBuildInputs = [
-     hdf5
-     numpy
--    opencv4
-+    opencv-python-headless
-     pillow
-     pyaml
-     pyclipper
+-  pythonRemoveDeps = [ "opencv-python-headless" ];
+-
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+@@ -67,7 +65,7 @@ buildPythonPackage rec {
+       shapely
+       numpy
+       pillow
+-      opencv4
++      opencv-python-headless
+       typeguard
+       imagesize
+       pyproj

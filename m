@@ -1,27 +1,44 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openctm: fix darwin support
-Date: Sun, 27 Oct 2024 12:52:06 +0000
-Message-ID: <351642.rc1818083474@nixpkgs.nixlore.dev>
-In-Reply-To: <351642.rc1818078973@nixpkgs.nixlore.dev>
-References: <351642@nixpkgs.nixlore.dev> <351642.rc1818078973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiocoap: 0.4.10 -> 0.4.11
+Date: Sun, 27 Oct 2024 12:53:49 +0000
+Message-ID: <351651.c2440004502@nixpkgs.nixlore.dev>
+In-Reply-To: <351651@nixpkgs.nixlore.dev>
+References: <351651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351642#discussion_r1818083474
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351651#issuecomment-2440004502
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openctm/package.nix b/pkgs/by-name/op/openctm/package.nix
-> @@ -32,12 +32,21 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      substituteInPlace "lib/Makefile.linux" "tools/Makefile.linux" \
-> +        --replace-warn "gcc" "${stdenv.cc.targetPrefix}cc"
-> +    ''
-> +    + lib.optionalString stdenv.isDarwin ''
-> +      substituteInPlace "lib/Makefile.macosx" "tools/Makefile.macosx" \
-> +        --replace-warn "gcc" "${stdenv.cc.targetPrefix}cc"
-> +      substituteInPlace "lib/Makefile.macosx" "tools/Makefile.macosx" "tools/tinyxml/Makefile.macosx" \
-> +        --replace-warn "g++" "${stdenv.cc.targetPrefix}c++"
+## `nixpkgs-review` result
 
-You may want to use `gccStdenv`, since we don't know whether the author write this for a particular reason or not, and whether they will test building with clang on macOS.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 351651`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.pytradfri
+- python311Packages.pytradfri.dist
+- python312Packages.pytradfri
+- python312Packages.pytradfri.dist
+
+  :white_check_mark: 12 packages built:
+
+- expliot
+- expliot.dist
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.tradfri
+- python311Packages.aiocoap
+- python311Packages.aiocoap.dist
+- python311Packages.aiohomekit
+- python311Packages.aiohomekit.dist
+- python312Packages.aiocoap
+- python312Packages.aiocoap.dist
+- python312Packages.aiohomekit
+- python312Packages.aiohomekit.dist

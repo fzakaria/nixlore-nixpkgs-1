@@ -1,17 +1,15 @@
-From: "zshipko" <zshipko@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extism-cli: 1.5.4 -> 1.6.0
-Date: Sun, 27 Oct 2024 12:46:15 +0000
-Message-ID: <351634.r2397524966@nixpkgs.nixlore.dev>
-In-Reply-To: <351634@nixpkgs.nixlore.dev>
-References: <351634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hello: Adopting package and refactor
+Date: Sun, 27 Oct 2024 12:46:31 +0000
+Message-ID: <351610.merged.1730033191@nixpkgs.nixlore.dev>
+In-Reply-To: <351610@nixpkgs.nixlore.dev>
+References: <351610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351634#pullrequestreview-2397524966
-X-GitHub-Login: zshipko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351610
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zshipko <zshipko@users.noreply.github.com>
+Merged into master as 59895163409d76906b31070768955845cffa30d8.

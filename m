@@ -1,17 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] buildPythonPackage, buildPythonApplication: support `__structuredAttrs = true`
-Date: Sun, 27 Oct 2024 18:27:10 +0000
-Message-ID: <347194.c2440127650@nixpkgs.nixlore.dev>
-In-Reply-To: <347194@nixpkgs.nixlore.dev>
-References: <347194@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 18:32:57 +0000
+Message-ID: <347194.rc1818156670@nixpkgs.nixlore.dev>
+In-Reply-To: <347194.rc1818065950@nixpkgs.nixlore.dev>
+References: <347194@nixpkgs.nixlore.dev> <347194.rc1818065950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#issuecomment-2440127650
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#discussion_r1818156670
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There used to be a lot of `*Phase+=" somePhase"` before #339117. #339117 also targets `*Phases+=(somePhase)`, but some were not caught up as they are more challenging to discover using regular expression search.
+> diff --git a/pkgs/development/interpreters/python/hooks/pypa-build-hook.sh b/pkgs/development/interpreters/python/hooks/pypa-build-hook.sh
+> @@ -1,14 +1,30 @@
+>  # Setup hook to use for pypa/build projects
+> +# shellcheck shell=bash
+> +
 
-I wasn't aware of that PR. I see that doing the same for the last remaining `*Phases` here makes sense. But in that case, this should be a commit doing all of the remaining ones together? (`grep -r 'Phases+=' pkgs` still shows me ~8 more on your branch)
+> Alternatively, split out the shellcheck related changes consistently in separate commits. But as long as the changes are basically just adding the `shellcheck shell=bash` and maybe a disable here and there, I think it's fine to put them in the same.
+
+I thought I had split them already, but `pipBuildHook` and `pipInstallHook` seem to have slipped off my radar.

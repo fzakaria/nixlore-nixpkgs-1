@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.bitsandbytes: 0.43.1 -> 0.43.3
-Date: Sun, 27 Oct 2024 22:48:50 +0000
-Message-ID: <343246.rc1818199880@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 22:50:16 +0000
+Message-ID: <343246.rc1818200153@nixpkgs.nixlore.dev>
 In-Reply-To: <343246.rc1818199630@nixpkgs.nixlore.dev>
 References: <343246@nixpkgs.nixlore.dev> <343246.rc1818199630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343246#discussion_r1818199880
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343246#discussion_r1818200153
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # `get_cuda_bnb_library_path(cuda_specs)` which relies on `torch.cuda` too.
 > +  #
 
-It was on purpose to make this long comment more readable. I can remove it if necessary.
+oh oops, github's diff viewer showed there being an empty line between this and line 69. i misunderstood -- sorry for the noise!

@@ -1,17 +1,19 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkgreet: fix cross-compilation
-Date: Sun, 27 Oct 2024 09:43:55 +0000
-Message-ID: <351481.r2397449710@nixpkgs.nixlore.dev>
-In-Reply-To: <351481@nixpkgs.nixlore.dev>
-References: <351481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: plugin pg_embedding is no longer maintained
+Date: Sun, 27 Oct 2024 09:43:57 +0000
+Message-ID: <351306.c2439929599@nixpkgs.nixlore.dev>
+In-Reply-To: <351306@nixpkgs.nixlore.dev>
+References: <351306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351481#pullrequestreview-2397449710
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351306#issuecomment-2439929599
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for contributing!
 
-Reviewed-by: name-snrl <name-snrl@users.noreply.github.com>
+Could you please [point this PR at the `master` branch](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) instead?
+
+Also the commit message should start with `postgresqlPackages.pg_embedding: ...` and could maybe contain a link to the upstream migration guidelines.

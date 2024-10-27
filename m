@@ -1,12 +1,12 @@
 From: "Anthony Rabbito" <hello@anthonyrabbito.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] yuki-iptv init at 0.0.15
-Date: Sun, 27 Oct 2024 15:56:48 +0000
-Message-ID: <351691.patch.1214083631f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] fix: nixfmt
+Date: Sun, 27 Oct 2024 15:56:49 +0000
+Message-ID: <351691.patch.769085b9790c@nixpkgs.nixlore.dev>
 In-Reply-To: <351691@nixpkgs.nixlore.dev>
 References: <351691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351691/commits/1214083631f6b9166a89bea12e4944489485e683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351691/commits/769085b9790cd004efa997df3f3a3a166c7f40c1
 X-GitHub-Login: anthr76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,92 +14,57 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anthony Rabbito <hello@anthonyrabbito.com>
 ---
- pkgs/by-name/yu/yuki-iptv/package.nix | 79 +++++++++++++++++++++++++++
- 1 file changed, 79 insertions(+)
- create mode 100644 pkgs/by-name/yu/yuki-iptv/package.nix
+ pkgs/by-name/yu/yuki-iptv/package.nix | 28 +++++++--------------------
+ 1 file changed, 7 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/by-name/yu/yuki-iptv/package.nix b/pkgs/by-name/yu/yuki-iptv/package.nix
-new file mode 100644
-index 000000000000..1148e1ae82f6
---- /dev/null
+index 1148e1ae82f6..59675081ab94 100644
+--- a/pkgs/by-name/yu/yuki-iptv/package.nix
 +++ b/pkgs/by-name/yu/yuki-iptv/package.nix
-@@ -0,0 +1,79 @@
-+{
-+  bash,
-+  fetchurl,
-+  ffmpeg,
-+  gettext,
-+  glib,
-+  gobject-introspection,
-+  lib,
-+  mpv-unwrapped,
-+  python3,
-+  stdenv
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "yuki-iptv";
-+  version = "0.0.15";
-+
-+  src = fetchurl {
-+    url = "https://codeberg.org/liya/yuki-iptv/archive/${version}.tar.gz";
-+    sha256 = "sha256-8u8KoabExVqyj8ohGUl28SqIJYGfNLNl/tyHM9gwX88=";
-+  };
-+
-+  buildInputs = [
-+    ffmpeg
-+    mpv-unwrapped
-+  ];
-+
-+  nativeBuildInputs = [
-+    gettext
-+    python3.pkgs.wrapPython
-+  ];
-+
-+  pythonPath = with python3.pkgs; [
-+    chardet
-+    pygobject3
-+    pyqt6
-+    pyqt6-sip
-+    requests
-+    setproctitle
-+    unidecode
-+    wand
-+  ];
-+
-+  preFixup = ''
-+    buildPythonPath "$out $pythonPath"
-+
-+    wrapProgram $out/bin/yuki-iptv \
-+      --prefix PYTHONPATH : "$program_PYTHONPATH" \
-+      --set GI_TYPELIB_PATH "${glib.out}/lib/girepository-1.0:${gobject-introspection.out}/lib/girepository-1.0" \
-+  '';
-+
-+  postPatch = ''
-+    substituteInPlace usr/lib/yuki-iptv/yuki-iptv.py \
-+      --replace __DEB_VERSION__ ${version}
-+
-+    substituteInPlace usr/bin/yuki-iptv \
-+      --replace "#!/bin/sh" "#!${bash}/bin/sh" \
-+      --replace "python3" "${python3}/bin/python3"
-+
-+    substituteInPlace usr/lib/yuki-iptv/thirdparty/mpv.py \
-+      --replace "ctypes.util.find_library('mpv')" "'${lib.makeLibraryPath [ mpv-unwrapped ]}/libmpv.so'"
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cp -r usr/* $out
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "IPTV player with EPG support";
-+    license = licenses.cc-by-40;
-+    platforms = platforms.linux;
-+    homepage = "https://codeberg.org/liya/yuki-iptv";
-+  };
-+}
+@@ -1,15 +1,5 @@
+-{
+-  bash,
+-  fetchurl,
+-  ffmpeg,
+-  gettext,
+-  glib,
+-  gobject-introspection,
+-  lib,
+-  mpv-unwrapped,
+-  python3,
+-  stdenv
+-}:
++{ bash, fetchurl, ffmpeg, gettext, glib, gobject-introspection, lib
++, mpv-unwrapped, python3, stdenv }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "yuki-iptv";
+@@ -20,15 +10,9 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-8u8KoabExVqyj8ohGUl28SqIJYGfNLNl/tyHM9gwX88=";
+   };
+ 
+-  buildInputs = [
+-    ffmpeg
+-    mpv-unwrapped
+-  ];
++  buildInputs = [ ffmpeg mpv-unwrapped ];
+ 
+-  nativeBuildInputs = [
+-    gettext
+-    python3.pkgs.wrapPython
+-  ];
++  nativeBuildInputs = [ gettext python3.pkgs.wrapPython ];
+ 
+   pythonPath = with python3.pkgs; [
+     chardet
+@@ -58,7 +42,9 @@ stdenv.mkDerivation rec {
+       --replace "python3" "${python3}/bin/python3"
+ 
+     substituteInPlace usr/lib/yuki-iptv/thirdparty/mpv.py \
+-      --replace "ctypes.util.find_library('mpv')" "'${lib.makeLibraryPath [ mpv-unwrapped ]}/libmpv.so'"
++      --replace "ctypes.util.find_library('mpv')" "'${
++        lib.makeLibraryPath [ mpv-unwrapped ]
++      }/libmpv.so'"
+   '';
+ 
+   installPhase = ''

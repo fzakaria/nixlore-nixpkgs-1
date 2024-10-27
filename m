@@ -1,27 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] decent-sampler: 1.10.0 -> 1.12.1
-Date: Sun, 27 Oct 2024 17:25:34 +0000
-Message-ID: <350026.rc1818145662@nixpkgs.nixlore.dev>
-In-Reply-To: <350026.rc1818116631@nixpkgs.nixlore.dev>
-References: <350026@nixpkgs.nixlore.dev> <350026.rc1818116631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manga-ocr: 0.1.12 -> 0.1.13
+Date: Sun, 27 Oct 2024 20:44:38 +0000
+Message-ID: <350050.r2397625831@nixpkgs.nixlore.dev>
+In-Reply-To: <350050@nixpkgs.nixlore.dev>
+References: <350050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350026#discussion_r1818145662
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350050#pullrequestreview-2397625831
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/decent-sampler/package.nix b/pkgs/by-name/de/decent-sampler/package.nix
-> @@ -1,32 +1,36 @@
-> [...]
->    pname = "decent-sampler";
-> -  version = "1.10.0";
-> +  version = "1.11.19";
->  
->    icon = fetchurl {
-> -    url = "https://archive.org/download/ds-256/DS256.png";
-> -    hash = "sha256-SV8zY5QJ6uRSrLuGTmT1zwGoIIXCV9GD2ZNiqK+i1Bc=";
-> +    url = "https://www.decentsamples.com/favicon.ico";
+Approved.
 
-Sounds good, 512px is good enough I'd say.
+lgtm
+
+Reviewed-by: DerDennisOP <DerDennisOP@users.noreply.github.com>

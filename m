@@ -1,21 +1,35 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.clang: Drop CLANG_DEFAULT_CXX_STDLIB
-Date: Sun, 27 Oct 2024 22:41:42 +0000
-Message-ID: <351685.c2440202108@nixpkgs.nixlore.dev>
-In-Reply-To: <351685@nixpkgs.nixlore.dev>
-References: <351685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Convert elm-review from node2nix to buildNpmPackage
+Date: Sun, 27 Oct 2024 22:42:08 +0000
+Message-ID: <351767.c2440202231@nixpkgs.nixlore.dev>
+In-Reply-To: <351767@nixpkgs.nixlore.dev>
+References: <351767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351685#issuecomment-2440202108
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351767#issuecomment-2440202231
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it is not obvious to me how it helps rebuilding clang. what scenarios does this cause additional rebuilds? I'd think that dropping the cc-wrapper duplicate would be preferable over dropping properly setting the default at compile time.
+@hsjobeki: here's the diff we worked on today. As I was preparing the commit I noticed some elm packages have already been ported to buildNpmPackage, so I have re-written our stuff to look like the existing packages. Funnily enough, now I get a different error: 
 
-The code removed here gets rid of the only place I can see where the clang derivation varies by targetPlatform.
+```
+error: builder for '/nix/store/n04nqsnyr1qmz37475bz4hxlmwqgvd5m-elm-review-2.12.0.drv' failed with exit code 1;
+       last 23 log lines:
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/ry807l4bg0s77ymsx01baw7rqvi6d2bc-source
+       > source root is source
+       > Running phase: patchPhase
+       > Executing npmConfigHook
+       > Configuring npm
+       > Validating consistency between /private/tmp/nix-build-elm-review-2.12.0.drv-0/source/package-lock.json and /nix/store/agijrxfmrmqcasr4aydq46m53cnqg3bs-elm-review-2.12.0-npm-deps/package-lock.json
+       > \Installing dependencies
+       > npm error code EJSONPARSE
+       > npm error path /private/tmp/nix-build-elm-review-2.12.0.drv-0/source/package.json
+       > npm error JSON.parse Expected double-quoted property name in JSON at position 879 while parsing near ".../run.sh record)\",\n  },\n  \"repository\": {..."
+       > npm error JSON.parse Failed to parse JSON data.
+       > npm error JSON.parse Note: package.json must be actual JSON, not just JavaScript.
+```
 
-Clang is a cross compiler by default. So in the best case you only need to build it once and then you can use it for various things by passing different parameters to it. What I want is to use the clang provided by the existing public build, so I don't need to rebuild it, but then use crossSystem to target something else.
-
-This can be arranged with `import <nixpkgs> { crossSystem = ...; config.replaceCrossStdenv = { buildPackages, baseStdenv }: somethingInvolving buildPackages.llvmPackages.clang-unwrapped; }` to substitute in the compiler from buildPackages, but because the build varies according to the targetPlatform, this requires a rebuild of clang for each one, even though they are functionally identical. This isn't necessary - the wrapper is incredibly cheap to rebuild compared with rebuilding the compiler, it is better if the flag lives there.
+Which is strange, as I don't see what the problem is with `package.json`, neither does my JSON validator.

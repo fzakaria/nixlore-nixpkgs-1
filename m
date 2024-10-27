@@ -1,34 +1,29 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ipe:7.2.27 -> 7.2.30
-Date: Sun, 27 Oct 2024 14:17:59 +0000
-Message-ID: <351533.rc1818110009@nixpkgs.nixlore.dev>
-In-Reply-To: <351533.patch.f2cee7be5ce1@nixpkgs.nixlore.dev>
-References: <351533@nixpkgs.nixlore.dev> <351533.patch.f2cee7be5ce1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kin-openapi: init at 0.128.0
+Date: Sun, 27 Oct 2024 14:21:47 +0000
+Message-ID: <351487.rc1818110831@nixpkgs.nixlore.dev>
+In-Reply-To: <351487.patch.a88de6ff8c7a@nixpkgs.nixlore.dev>
+References: <351487@nixpkgs.nixlore.dev> <351487.patch.a88de6ff8c7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351533#discussion_r1818110009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351487#discussion_r1818110831
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/ipe/default.nix b/pkgs/applications/graphics/ipe/default.nix
-> @@ -23,11 +23,11 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "ipe";
-> -  version = "7.2.27";
-> +  version = "7.2.30";
->  
->    src = fetchurl {
+> diff --git a/pkgs/by-name/ki/kin-openapi/package.nix b/pkgs/by-name/ki/kin-openapi/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +      skippedTests = [
+> +        "TestExtraSiblingsInRemoteRef"
+> +        "TestIssue495WithDraft04"
+> +      ];
+> +    in
+> +    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+> +
+> +  subPackage = "cmd/validate";
 
 ```suggestion
-  src = fetchFromGitHub {
-    owner = "otfried";
-    repo = "ipe";
-    rev = "refs/tags/v${version}";
-    hash = "";
-  };
+  subPackages = [ "cmd/validate" ];
 ```
-
-refetch the hash.

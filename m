@@ -1,15 +1,27 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] python3Packages.js2py: remove usage in other packages
-Date: Sun, 27 Oct 2024 06:33:45 +0000
-Message-ID: <351479.c2439874547@nixpkgs.nixlore.dev>
-In-Reply-To: <351479@nixpkgs.nixlore.dev>
-References: <351479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/send: init
+Date: Sun, 27 Oct 2024 07:05:22 +0000
+Message-ID: <351255.rc1817997398@nixpkgs.nixlore.dev>
+In-Reply-To: <351255.rc1817683705@nixpkgs.nixlore.dev>
+References: <351255@nixpkgs.nixlore.dev> <351255.rc1817683705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351479#issuecomment-2439874547
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351255#discussion_r1817997398
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> diff --git a/nixos/modules/services/web-servers/send.nix b/nixos/modules/services/web-servers/send.nix
+> @@ -0,0 +1,219 @@
+> [...]
+> +        assertion = cfg.redis.createLocally -> cfg.redis.host == "localhost";
+> +        message = "the redis host must be localhost if services.send.redis.createLocally is set to true";
+> +      }
+> +    ];
+> +
+> +    networking.firewall.allowedTCPPorts = lib.optional cfg.openFirewall cfg.port;
+> +
+> +    users.users.send = lib.optionalAttrs (cfg.user == null) {
+
+Have you checked some other services for inspiration ?

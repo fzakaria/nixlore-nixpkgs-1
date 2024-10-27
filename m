@@ -1,15 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libpwquality: fix build
-Date: Sun, 27 Oct 2024 15:14:56 +0000
-Message-ID: <346286.merged.1730042096@nixpkgs.nixlore.dev>
-In-Reply-To: <346286@nixpkgs.nixlore.dev>
-References: <346286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] choparp: init at 0-unstable-2021-04-23
+Date: Sun, 27 Oct 2024 15:42:25 +0000
+Message-ID: <346415.rc1818127231@nixpkgs.nixlore.dev>
+In-Reply-To: <346415.patch.0f3a58d8b80f@nixpkgs.nixlore.dev>
+References: <346415@nixpkgs.nixlore.dev> <346415.patch.0f3a58d8b80f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346286
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346415#discussion_r1818127231
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6db280cb6bbe4b401de1c67097435e4d507293e.
+> diff --git a/pkgs/by-name/ch/choparp/package.nix b/pkgs/by-name/ch/choparp/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    runHook postBuild
+> +  '';
+> +
+> +  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+> +
+> +  meta = {
+> +    homepage = "https://github.com/quinot/choparp";
+> +    description = "proxy ARP daemon";
+
+```suggestion
+    description = "Proxy ARP daemon";
+```

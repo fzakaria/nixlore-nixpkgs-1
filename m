@@ -1,49 +1,82 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pure-maps: 3.3.0 -> 3.4.0
-Date: Sun, 27 Oct 2024 03:48:20 +0000
-Message-ID: <351558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] qt6Packages.maplibre-native-qt: init at 3.0.0
+Date: Sun, 27 Oct 2024 03:48:21 +0000
+Message-ID: <351558.patch.1bbc9c2d23af@nixpkgs.nixlore.dev>
+In-Reply-To: <351558@nixpkgs.nixlore.dev>
+References: <351558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351558/commits/1bbc9c2d23af05b4875edabef7e997aab9eac866
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rinigus/pure-maps/compare/3.3.0...3.4.0
-
-Changelog: https://github.com/rinigus/pure-maps/blob/3.4.0/NEWS.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/maplibre-native-qt/default.nix  | 43 +++++++++++++++++++
+ pkgs/top-level/qt6-packages.nix               |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/libraries/maplibre-native-qt/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351558
-base-commit: 8c6ead6774e974a3f829b3e7e568ec90750293df
+diff --git a/pkgs/development/libraries/maplibre-native-qt/default.nix b/pkgs/development/libraries/maplibre-native-qt/default.nix
+new file mode 100644
+index 000000000000..26bc312d1338
+--- /dev/null
++++ b/pkgs/development/libraries/maplibre-native-qt/default.nix
+@@ -0,0 +1,43 @@
++{
++  cmake,
++  fetchFromGitHub,
++  lib,
++  qtlocation,
++  stdenv,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "maplibre-native-qt";
++  version = "3.0.0";
++
++  src = fetchFromGitHub {
++    owner = "maplibre";
++    repo = "maplibre-native-qt";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-h7PFoGJ5P+k5AEv+y0XReYnPdP/bD4nr/uW9jZ5DCy4=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    qtlocation
++  ];
++
++  dontWrapQtApps = true; # library only
++
++  meta = {
++    changelog = "https://github.com/maplibre/maplibre-native-qt/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    description = "MapLibre Native Qt Bindings and Qt Location Plugin";
++    homepage = "https://github.com/maplibre/maplibre-native-qt";
++    license = with lib.licenses; [
++      bsd2
++      gpl3
++      lgpl3
++    ];
++    maintainers = with lib.maintainers; [ dotlambda ];
++    platforms = lib.platforms.all;
++  };
++})
+diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
+index ebf433e667ee..6bd557864b0e 100644
+--- a/pkgs/top-level/qt6-packages.nix
++++ b/pkgs/top-level/qt6-packages.nix
+@@ -60,6 +60,8 @@ makeScopeWithSplicing' {
+     qt = qt6;
+   };
+ 
++  maplibre-native-qt = callPackage ../development/libraries/maplibre-native-qt { };
++
+   qca = pkgs.darwin.apple_sdk_11_0.callPackage ../development/libraries/qca {
+     inherit (qt6) qtbase qt5compat;
+   };

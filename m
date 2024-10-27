@@ -1,17 +1,28 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nim-2-0
-Date: Sun, 27 Oct 2024 13:48:22 +0000
-Message-ID: <350913.c2440031181@nixpkgs.nixlore.dev>
-In-Reply-To: <350913@nixpkgs.nixlore.dev>
-References: <350913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gower: init at 0.1.2
+Date: Sun, 27 Oct 2024 13:53:06 +0000
+Message-ID: <350747.rc1818104603@nixpkgs.nixlore.dev>
+In-Reply-To: <350747.patch.0af8b18cef1a@nixpkgs.nixlore.dev>
+References: <350747@nixpkgs.nixlore.dev> <350747.patch.0af8b18cef1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350913#issuecomment-2440031181
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350747#discussion_r1818104603
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And I would if I was you make an issue to `sigui` to tell them to update their types as there has been changes to types that they should be aware of.
+> diff --git a/pkgs/development/python-modules/gower/default.nix b/pkgs/development/python-modules/gower/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-NN21FY8Oi/ugk9yga5+Ie9okSZjRCvKjrYx0pu+htfY=";
+> +  };
+> +
+> +  patchPhase = ''
+> +    rm pyproject.toml
 
-I reported the issue with Sigui at Shady, because that is where the type that breaks for me originates: https://github.com/treeform/shady/issues/21
+Why do you need this ? 
+Setting `pyproject = true;` instead doesn't work ?

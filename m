@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxdoc-tools: 0.9.83 -> 0.9.85
-Date: Sun, 27 Oct 2024 04:23:36 +0000
-Message-ID: <348321.merged.1730003016@nixpkgs.nixlore.dev>
-In-Reply-To: <348321@nixpkgs.nixlore.dev>
-References: <348321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.bdftopcf: 1.1.1 -> 1.1.2
+Date: Sun, 27 Oct 2024 12:53:46 +0000
+Message-ID: <348350.r2397526549@nixpkgs.nixlore.dev>
+In-Reply-To: <348350@nixpkgs.nixlore.dev>
+References: <348350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348321
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348350#pullrequestreview-2397526549
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49aaa6639853a9e697e9c244f97dbdd01a63bb52.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

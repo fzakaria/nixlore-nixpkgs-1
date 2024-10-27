@@ -1,44 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gate: 0.41.0 -> 0.42.0
-Date: Sun, 27 Oct 2024 19:53:40 +0000
-Message-ID: <351741.patch.c04aa66d86a1@nixpkgs.nixlore.dev>
-In-Reply-To: <351741@nixpkgs.nixlore.dev>
-References: <351741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages.*Hook: support `__structuredAttrs = true` (the easier ones)
+Date: Sun, 27 Oct 2024 19:56:21 +0000
+Message-ID: <351734.rc1818170535@nixpkgs.nixlore.dev>
+In-Reply-To: <351734.patch.bab7ef307cb1@nixpkgs.nixlore.dev>
+References: <351734@nixpkgs.nixlore.dev> <351734.patch.bab7ef307cb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351741/commits/c04aa66d86a171bf20adee16e09398fd49aee6a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734#discussion_r1818170535
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh b/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh
+> @@ -1,18 +1,21 @@
+> [...]
+> +        if [ -n "${python-}" ]; then
+>              echo "Using python specific output \$python for imports check"
+> -            pythonImportsCheckOutput=$python
+> +            pythonImportsCheckOutput="$python"
+>          fi
+>          export PYTHONPATH="$pythonImportsCheckOutput/@pythonSitePackages@:$PYTHONPATH"
+> -        (cd $pythonImportsCheckOutput && @pythonCheckInterpreter@ -c 'import os; import importlib; list(map(lambda mod: importlib.import_module(mod), os.environ["pythonImportsCheck"].split()))')
+> +        (cd "$pythonImportsCheckOutput" && PYTHON_IMPORTS_CHECK="${pythonImportsCheck[*]}" @pythonCheckInterpreter@ -c 'import os; import importlib; list(map(lambda mod: importlib.import_module(mod), os.environ["PYTHON_IMPORTS_CHECK"].split()))')
 
-diff --git a/pkgs/by-name/ga/gate/package.nix b/pkgs/by-name/ga/gate/package.nix
-index da55f8db8769..bd91e2bf7864 100644
---- a/pkgs/by-name/ga/gate/package.nix
-+++ b/pkgs/by-name/ga/gate/package.nix
-@@ -5,7 +5,7 @@
- 
- let
-   pname = "gate";
--  version = "0.41.0";
-+  version = "0.42.0";
- in
- buildGoModule {
-   inherit pname version;
-@@ -14,10 +14,10 @@ buildGoModule {
-     owner = "minekube";
-     repo = "gate";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tQO1ClfZasRdnazFOMOWeqnXaEda84lQMQKw5640YCI=";
-+    hash = "sha256-a2rt+V6y8lyBMSG49eWLTPeLZKIjq+a5NBL+agIL1dg=";
-   };
- 
--  vendorHash = "sha256-Nl6NGz+sEdwcTzbL+OwHuaQzi2lHX/cN2lE6HNi1uJQ=";
-+  vendorHash = "sha256-5s96L9KWeiS//21mQMn8ka82Uk4rMbq/8I+l67HTSA8=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+How about something like this instead?
+
+```suggestion
+        (cd "$pythonImportsCheckOutput" && @pythonCheckInterpreter@ -c 'import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))' ${pythonImportsCheck[*]})
+```
+
+Maybe we can add a comment here about python identifiers and "no spaces for sure", too? Just to make us remember a few months down the road, why this is ok to unpack the array like that.

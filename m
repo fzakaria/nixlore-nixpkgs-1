@@ -1,45 +1,120 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs.wrapFish: document with doc-comments
-Date: Sun, 27 Oct 2024 12:30:58 +0000
-Message-ID: <351645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs.wrapFish: document with docstrings
+Date: Sun, 27 Oct 2024 12:30:59 +0000
+Message-ID: <351645.patch.940f8171191b@nixpkgs.nixlore.dev>
+In-Reply-To: <351645@nixpkgs.nixlore.dev>
+References: <351645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351645/commits/940f8171191b481f824c93eb45e0bca099566f26
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+it is also (a bit less verbosely) documented in the manual
+this documentation will eventually replace the one in the manual
 ---
+ pkgs/shells/fish/wrapper.nix | 89 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351645
-base-commit: 4b2437d29d67e2a904640927c2ceabc4b93de85e
+diff --git a/pkgs/shells/fish/wrapper.nix b/pkgs/shells/fish/wrapper.nix
+index 7831e861e2da..29a7a1ce9bdf 100644
+--- a/pkgs/shells/fish/wrapper.nix
++++ b/pkgs/shells/fish/wrapper.nix
+@@ -6,6 +6,95 @@
+ }:
+ 
+ lib.makeOverridable (
++  /**
++    Creates a wrapped fish shell binary with some plugins, completions,
++    configuration snippets and functions sourced from the function
++    arguments.
++
++    This can for example be used as a convenient way to test fish plugins
++    and scripts without having to alter the environment.
++
++    # Type
++
++    ```pseudocode
++    wrapFish :: {
++      completionDirs :: [Path] ?,
++      functionDirs :: [Path] ?,
++      confDirs :: [Path] ?,
++      pluginPkgs :: [Derivation] ?,
++      localConfig :: String ?,
++      shellAliases :: {
++        [ N :: T ] :: String
++      } ?,
++      runtimeInputs :: [Derivation] ?,
++    } -> Derivation
++    ```
++
++    # Example
++
++    ::: {.example}
++    ```nix
++    wrapFish {
++      pluginPkgs = with fishPlugins; [
++        pure
++        foreign-env
++      ];
++      completionDirs = [ ];
++      functionDirs = [ ];
++      confDirs = [ "/path/to/some/fish/init/dir/" ];
++      shellAliases = {
++        hello = "echo 'Hello World!'";
++        bye = "echo 'Bye World!'; exit";
++      };
++      runtimeInputs = with pkgs; [
++        curl
++        w3m
++      ];
++    }
++    ```
++    :::
++
++    # Arguments
++
++    All arguments are optional.
++
++    ## `completionDirs` (list of paths)
++
++    Directories containing fish completions which will be prepended to
++    {env}`fish_complete_paths` in the environment of the resulting wrapped
++    fish binary.
++
++    ## `functionDirs` (list of paths)
++
++    Directories containing fish functions which will be prepended to
++    {env}`fish_function_path` in the environment of the resulting wrapped
++    fish binary.
++
++    ## `confDirs` (list of paths)
++
++    Directories containing fish code which will be sourced by the resulting
++    wrapped fish binary.
++
++    ## `pluginPkgs` (list of derivations)
++
++    Derivations, usually from the package set `fishPlugins`, that will be
++    added to the resulting wrapped fish binary.
++
++    ## `localConfig` (string)
++
++    String containing a fish script which will be sourced by the resulting
++    wrapped fish binary.
++
++    ## `shellAliases` (attribute set of strings)
++
++    Shell aliases that will be made available in the resulting wrapped fish
++    binary.
++
++    ## `runtimeInputs` (list of derivations)
++
++    A list of Derivations that will be added to the {env}`PATH` of the
++    resulting wrapped fish binary.
++  */
+   {
+     completionDirs ? [ ],
+     functionDirs ? [ ],

@@ -1,15 +1,30 @@
 From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: 0.19 -> 0.22
-Date: Sun, 27 Oct 2024 00:28:26 +0000
-Message-ID: <350069.c2439780514@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 00:41:29 +0000
+Message-ID: <350069.c2439783863@nixpkgs.nixlore.dev>
 In-Reply-To: <350069@nixpkgs.nixlore.dev>
 References: <350069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#issuecomment-2439780514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#issuecomment-2439783863
 X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since its been like a week and there's been no response, I added the patch and a note about the automatic config defaults
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+  :white_check_mark: 1 package built:
+
+- wivrn

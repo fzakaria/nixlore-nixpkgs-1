@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "RTUnreal" <RTUnreal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fatrop: 0.0.1 -> 0.0.4, casadi: 3.6.6 -> 3.6.7
-Date: Sun, 27 Oct 2024 11:49:02 +0000
-Message-ID: <339110.merged.1730029742@nixpkgs.nixlore.dev>
-In-Reply-To: <339110@nixpkgs.nixlore.dev>
-References: <339110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mailhog: add setSendmail option
+Date: Sun, 27 Oct 2024 14:14:59 +0000
+Message-ID: <339283.c2440041158@nixpkgs.nixlore.dev>
+In-Reply-To: <339283@nixpkgs.nixlore.dev>
+References: <339283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339110
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339283#issuecomment-2440041158
+X-GitHub-Login: RTUnreal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80b560bc35832d1fbc43cbc3f57cf11b4fe6716f.
+Bump @SuperSandro2000

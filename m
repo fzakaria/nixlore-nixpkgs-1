@@ -1,25 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stravaweblib: init at 0.0.8
-Date: Sun, 27 Oct 2024 12:53:18 +0000
-Message-ID: <350041.rc1818083713@nixpkgs.nixlore.dev>
-In-Reply-To: <350041.rc1818077916@nixpkgs.nixlore.dev>
-References: <350041@nixpkgs.nixlore.dev> <350041.rc1818077916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuifimanager: 4.1.7 -> 5.0.0
+Date: Sun, 27 Oct 2024 13:58:51 +0000
+Message-ID: <349792.merged.1730037531@nixpkgs.nixlore.dev>
+In-Reply-To: <349792@nixpkgs.nixlore.dev>
+References: <349792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350041#discussion_r1818083713
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349792
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/stravaweblib/default.nix b/pkgs/development/python-modules/stravaweblib/default.nix
-> @@ -0,0 +1,45 @@
-> +{
-> +  lib,
-> +  arrow,
-
-> Fixed in [f12a377](https://github.com/NixOS/nixpkgs/commit/f12a3771ac270d1abb197936232061ddb0129301)
-> 
-> Thanks for the tip about nixd :) Maybe we should have a CI check testing such cases?
-
-I think I once saw a discourse post saying that similarly to how checking whether files are formatted in CI, people want to get such diagnostics as well, but I can't find a link to such a post / comment.
+Merged into master as 515a969735dfa6be2fb9d1973fcab489d4f236f6.

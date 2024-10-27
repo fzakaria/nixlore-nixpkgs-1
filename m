@@ -1,19 +1,15 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fwupd-refresh: sometimes causes activation to fail (probably on version upgrade
-Date: Sat, 19 Oct 2024 22:28:08 +0000
-Message-ID: <288598.c2424247974@nixpkgs.nixlore.dev>
-In-Reply-To: <288598@nixpkgs.nixlore.dev>
-References: <288598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: freenginx: init at 1.24.0
+Date: Sun, 27 Oct 2024 14:55:30 +0000
+Message-ID: <289006.c2440055363@nixpkgs.nixlore.dev>
+In-Reply-To: <289006@nixpkgs.nixlore.dev>
+References: <289006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288598#issuecomment-2424247974
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289006#issuecomment-2440055363
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've seen this happen quite often by now and I believe only in cases of rollbacks, when an upgrade failed.
-
-This is also the only scenario where it would make sense to me, to have an older client (`fwupd-refresh.service` - the one of the previous generation that's re-activated) talk to a newer server (`fwupd.service` - the one of the current generation still running).
-
-But then again the question is, why is `fwupd-refresh.service` restarted at all, since it's supposed to be timer activated through `fwupd-refresh.timer` and should be IMHO completely ignored by an upgrade/rollback?
+Sorry for closing, CI not passing and without proper fix for a long time. If you want to work on this again, you can reopen it.

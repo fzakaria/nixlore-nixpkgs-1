@@ -1,15 +1,17 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softether: 4.38 -> 4.41
-Date: Sun, 27 Oct 2024 16:59:46 +0000
-Message-ID: <343981.c2440099197@nixpkgs.nixlore.dev>
-In-Reply-To: <343981@nixpkgs.nixlore.dev>
-References: <343981@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] AMD GPUs and NixOS - 'Cannot find target for triple amdgcn-- Unable to find target for this triple (no targets are registered)'.
+Date: Sun, 27 Oct 2024 17:26:08 +0000
+Message-ID: <343806.c2440108031@nixpkgs.nixlore.dev>
+In-Reply-To: <343806@nixpkgs.nixlore.dev>
+References: <343806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343981#issuecomment-2440099197
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343806#issuecomment-2440108031
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:point_up: :heavy_check_mark:  that gif
+I don't think this is related to `libva`. The issue was [originally] due to mixing unstable Mesa and stable Mesa.
+
+If people are experiencing the same issue, even when overriding the `mesa` input, please update the issue. For `libva`, I believe that is a separate issue.

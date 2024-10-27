@@ -1,15 +1,27 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_python311Packages.triton_2.1.0_=E2=86=92_3.?= =?utf-8?q?1.0?=
-Date: Sun, 27 Oct 2024 09:46:26 +0000
-Message-ID: <343218.closed.1730022386@nixpkgs.nixlore.dev>
-In-Reply-To: <343218@nixpkgs.nixlore.dev>
-References: <343218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bitsandbytes: 0.43.1 -> 0.43.3
+Date: Sun, 27 Oct 2024 11:12:12 +0000
+Message-ID: <343246.rc1818064113@nixpkgs.nixlore.dev>
+In-Reply-To: <343246.patch.4c4b30e9556d@nixpkgs.nixlore.dev>
+References: <343246@nixpkgs.nixlore.dev> <343246.patch.4c4b30e9556d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343218
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343246#discussion_r1818064113
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/bitsandbytes/default.nix b/pkgs/development/python-modules/bitsandbytes/default.nix
+> @@ -1,39 +1,43 @@
+> [...]
+>      name = "cuda-native-redist-${cudaVersion}";
+>      paths =
+>        with cudaPackages;
+>        [
+> -        cuda_cudart # cuda_runtime.h cuda_runtime_api.h
+> +        cuda_cudart.dev # cuda_runtime.h cuda_runtime_api.h
+> +        cuda_cudart.lib
+> +        cuda_cudart.static
+
+getDev, etc.

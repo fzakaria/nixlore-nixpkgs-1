@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] buildPythonPackage, buildPythonApplication: support `__structuredAttrs = true`
-Date: Sun, 27 Oct 2024 18:14:56 +0000
-Message-ID: <347194.rc1818153858@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 18:17:45 +0000
+Message-ID: <347194.rc1818154333@nixpkgs.nixlore.dev>
 In-Reply-To: <347194.rc1818075013@nixpkgs.nixlore.dev>
 References: <347194@nixpkgs.nixlore.dev> <347194.rc1818075013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#discussion_r1818153858
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#discussion_r1818154333
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > -    for namespace in ${pythonNamespaces[@]}; do
 > +    # Assume the elemnts of pythonNamespaces do not contain spaces
 
-In that case we should change "Assume" to something that indicates that we **know** it can't happen.
+Changed to
+```
+    # Python namespaces names are Python identifiers, which must not contain spaces.
+    # See https://docs.python.org/3/reference/lexical_analysis.html
+```

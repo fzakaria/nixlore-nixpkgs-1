@@ -1,27 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gmt: fix build
-Date: Sun, 27 Oct 2024 04:48:05 +0000
-Message-ID: <343919.rc1817981116@nixpkgs.nixlore.dev>
-In-Reply-To: <343919.patch.fafffddcf966@nixpkgs.nixlore.dev>
-References: <343919@nixpkgs.nixlore.dev> <343919.patch.fafffddcf966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages: replace custom installPhase with buildPostgresqlExtension helper
+Date: Sun, 27 Oct 2024 08:27:40 +0000
+Message-ID: <344039.rc1818010361@nixpkgs.nixlore.dev>
+In-Reply-To: <344039.rc1781275285@nixpkgs.nixlore.dev>
+References: <344039@nixpkgs.nixlore.dev> <344039.rc1781275285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343919#discussion_r1817981116
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344039#discussion_r1818010361
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gm/gmt/package.nix b/pkgs/by-name/gm/gmt/package.nix
-> @@ -0,0 +1,110 @@
+> diff --git a/pkgs/servers/sql/postgresql/buildPostgresExtension.nix b/pkgs/servers/sql/postgresql/buildPostgresExtension.nix
+> @@ -0,0 +1,124 @@
 > [...]
-> +        [
-> +          Accelerate
-> +          CoreGraphics
-> +          CoreVideo
-> +        ]
-> +      else
-> +        [
-> +          glibc
+> +
+> +{
+> +  stdenv,
+> +  postgresql,
+> +}:
+> +
+> +args:
+> +(stdenv.mkDerivation args).overrideAttrs (prevAttrs: {
 
-not needed??
+Thanks, did that.

@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: adds support for libtpms backend
-Date: Sat, 26 Oct 2024 10:16:41 +0000
-Message-ID: <331676.rc1817768434@nixpkgs.nixlore.dev>
-In-Reply-To: <331676.rc1726952630@nixpkgs.nixlore.dev>
-References: <331676@nixpkgs.nixlore.dev> <331676.rc1726952630@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.pymupdf
+Date: Sun, 27 Oct 2024 02:18:37 +0000
+Message-ID: <331934.closed.1729995517@nixpkgs.nixlore.dev>
+In-Reply-To: <331934@nixpkgs.nixlore.dev>
+References: <331934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331676#discussion_r1817768434
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331934
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-> @@ -63,6 +63,11 @@ stdenv.mkDerivation rec {
->        --replace '@PREFIX@' $out/lib/
->      substituteInPlace ./bootstrap \
->        --replace 'git describe --tags --always --dirty' 'echo "${version}"'
-> +    for src in src/tss2-tcti/tcti-libtpms.c test/unit/tcti-libtpms.c; do
-> +      substituteInPlace "$src" \
-> +        --replace '"libtpms.so"' '"${libtpms.out}/lib/libtpms.so"' \
-> +        --replace '"libtpms.so.0"' '"${libtpms.out}/lib/libtpms.so.0"'
-
-We really should set this to notice when the shared objects no longer match.
+Closed.

@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] AMD GPUs and NixOS - 'Cannot find target for triple amdgcn-- Unable to find target for this triple (no targets are registered)'.
-Date: Sun, 27 Oct 2024 16:38:54 +0000
-Message-ID: <343806.c2440091712@nixpkgs.nixlore.dev>
-In-Reply-To: <343806@nixpkgs.nixlore.dev>
-References: <343806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softether: 4.38 -> 4.41
+Date: Sun, 27 Oct 2024 16:55:59 +0000
+Message-ID: <343981.rc1818140896@nixpkgs.nixlore.dev>
+In-Reply-To: <343981.rc1818125986@nixpkgs.nixlore.dev>
+References: <343981@nixpkgs.nixlore.dev> <343981.rc1818125986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343806#issuecomment-2440091712
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343981#discussion_r1818140896
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/so/softether/package.nix b/pkgs/by-name/so/softether/package.nix
+> @@ -40,11 +41,11 @@ stdenv.mkDerivation rec {
+> [...]
+> -  meta = with lib; {
+> +  meta = {
+>      description = "Open-Source Free Cross-platform Multi-protocol VPN Program";
+>      homepage = "https://www.softether.org/";
+> -    license = licenses.asl20;
+> -    maintainers = [ maintainers.rick68 ];
+> +    license = lib.licenses.asl20;
+> +    maintainers = [ lib.maintainers.rick68 ];
 
-https://discourse.nixos.org/t/cannot-run-chrome-nor-chromium/54373/5
+thanks! done

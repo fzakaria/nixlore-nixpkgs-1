@@ -1,17 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] corefreq: init at 1.98.4
-Date: Sat, 26 Oct 2024 20:37:19 +0000
-Message-ID: <330049.c2439729554@nixpkgs.nixlore.dev>
-In-Reply-To: <330049@nixpkgs.nixlore.dev>
-References: <330049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smlnj: 110.95 -> 110.99.6.1
+Date: Sun, 27 Oct 2024 20:56:38 +0000
+Message-ID: <329975.c2440172168@nixpkgs.nixlore.dev>
+In-Reply-To: <329975@nixpkgs.nixlore.dev>
+References: <329975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330049#issuecomment-2439729554
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329975#issuecomment-2440172168
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mrene no worries, this isn't your fault.
-
-If we had infinite CI resources and a merge queue, this could have prevented the merge from going through :)
+110.99.6.1 fixes a bug, but also changes removes the build-time dependency. This should fix the non-reproducibility issue.

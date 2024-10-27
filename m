@@ -1,15 +1,27 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flent: fix build
-Date: Sun, 27 Oct 2024 14:33:13 +0000
-Message-ID: <351169.c2440047958@nixpkgs.nixlore.dev>
-In-Reply-To: <351169@nixpkgs.nixlore.dev>
-References: <351169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noto-fonts-cjk-serif-static: init at Serif2.003
+Date: Sun, 27 Oct 2024 14:37:53 +0000
+Message-ID: <351316.rc1818114395@nixpkgs.nixlore.dev>
+In-Reply-To: <351316.rc1817888053@nixpkgs.nixlore.dev>
+References: <351316@nixpkgs.nixlore.dev> <351316.rc1817888053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351169#issuecomment-2440047958
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351316#discussion_r1818114395
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa Done.
+> diff --git a/pkgs/by-name/no/noto-fonts-cjk-serif/package.nix b/pkgs/by-name/no/noto-fonts-cjk-serif/package.nix
+> @@ -3,23 +3,44 @@
+> [...]
+> +        variable = fetchFromGitHub {
+> +          owner = "notofonts";
+> +          repo = "noto-cjk";
+> +          rev = "Serif${version}";
+> +          hash = "sha256-E+Ic7XhomI6cUa+q77gQvMlaLvy+vgTq4NJ58/nPZtk=";
+> +          sparseCheckout = [ "Serif/Variable/OTC" ];
+> +        };
+> +      };
+
+Indeed, I didn’t think about the cache. Thanks!

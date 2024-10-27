@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lurk: 0.3.8 -> 0.3.9
-Date: Sun, 27 Oct 2024 13:12:06 +0000
-Message-ID: <351658.patch.fd359349fd81@nixpkgs.nixlore.dev>
-In-Reply-To: <351658@nixpkgs.nixlore.dev>
-References: <351658@nixpkgs.nixlore.dev>
+Subject: Package request: easy-installer
+Date: Sun, 27 Oct 2024 13:12:09 +0000
+Message-ID: <351659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351658/commits/fd359349fd8195278f7776554f24674aa2d507ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351659
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/lurk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/tools/lurk/default.nix b/pkgs/development/tools/lurk/default.nix
-index 0f6f109899c3..3f72762eec95 100644
---- a/pkgs/development/tools/lurk/default.nix
-+++ b/pkgs/development/tools/lurk/default.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lurk";
--  version = "0.3.8";
-+  version = "0.3.9";
- 
-   src = fetchFromGitHub {
-     owner = "jakwai01";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-JY5MSjHN8/n5iILgqjo6EOzuQRuTovAptMPh6oiJ7Zw=";
-+    hash = "sha256-KiM5w0YPxEpJ4cR/8YfhWlTrffqf5Ak1eu0yxgOmqUs=";
-   };
- 
--  cargoHash = "sha256-cVGN5LZwjWijvVoAnz8LUyTImfT6KvgTGEg5JODGXHk=";
-+  cargoHash = "sha256-wccehO+zHKINMk9q7vZjUUl7puB6NzcYdl+meA5Bh/c=";
- 
-   postPatch = ''
-     substituteInPlace src/lib.rs \
+easy-installer is a project from e/os for install e/os on your phone.
+AUR Link : https://aur.archlinux.org/packages/easy-installer
+
+**Metadata**
+
+* homepage URL: https://doc.e.foundation/easy-installer-linux
+* source URL: https://gitlab.e.foundation/e/devices/easy-installer
+* license: GPL3
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/351659

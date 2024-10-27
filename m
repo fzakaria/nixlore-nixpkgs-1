@@ -1,35 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "simon-bueler" <simon-bueler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cider-2: init at 2.5.0
-Date: Sun, 27 Oct 2024 06:14:28 +0000
-Message-ID: <347363.rc1817990347@nixpkgs.nixlore.dev>
-In-Reply-To: <347363.patch.91821f61e5de@nixpkgs.nixlore.dev>
-References: <347363@nixpkgs.nixlore.dev> <347363.patch.91821f61e5de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Sun, 27 Oct 2024 11:09:43 +0000
+Message-ID: <347222.c2439970280@nixpkgs.nixlore.dev>
+In-Reply-To: <347222@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347363#discussion_r1817990347
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2439970280
+X-GitHub-Login: simon-bueler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ci/cider-2/package.nix b/pkgs/by-name/ci/cider-2/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Cider is a powerful music player that allows you listen to your favorite tracks with style";
-> +    homepage = "https://cider.sh";
-> +    license = licenses.unfree;
-> +    mainProgram = pname;
-> +    maintainers = [ maintainers.itsvic-dev ];
-> +    platforms = [ "x86_64-linux" ];
+> @simon-bueler @HeitorAugustoLN please try doing this with the firefox package, this may not be zen-browser specific. If it's not zen-browser specific, a separate issue can be opened for that. This may not be a convo that is suited for this PR if the issue isn't because of the PR.
 
-```suggestion
-  meta = {
-    description = "Powerful music player that allows you listen to your favorite tracks with style";
-    homepage = "https://cider.sh";
-    license = lib.licenses.unfree;
-    mainProgram = "cider-2";
-    maintainers = with lib.maintainers; [ itsvic-dev ];
-    platforms = [ "x86_64-linux" ];
-```
+Sorry, can you help me on how to do a build of a package already in store? I tried `nix-build --check -A firefox` but that did not do the trick.

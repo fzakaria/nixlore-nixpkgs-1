@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal-dock: 2.5 -> 2.7
-Date: Sun, 27 Oct 2024 14:43:20 +0000
-Message-ID: <351631.c2440051282@nixpkgs.nixlore.dev>
-In-Reply-To: <351631@nixpkgs.nixlore.dev>
-References: <351631@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_trayscale:_0.13.1_=E2=86=92_0.13.5?=
+Date: Sun, 27 Oct 2024 14:46:36 +0000
+Message-ID: <351632.c2440052491@nixpkgs.nixlore.dev>
+In-Reply-To: <351632@nixpkgs.nixlore.dev>
+References: <351632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351631#issuecomment-2440051282
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351632#issuecomment-2440052491
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> @sikmir The package is lacking a maintainer. Do you maybe want to volunteer maintaining it?
+
+Yes, I don't mind.

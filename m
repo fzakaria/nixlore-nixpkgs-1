@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.aiokafka: 0.11.0 -> 0.12.0
-Date: Sun, 27 Oct 2024 03:19:09 +0000
-Message-ID: <351552.patch.db9dc29fe395@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.aiokafka: update disabled
+Date: Sun, 27 Oct 2024 03:19:10 +0000
+Message-ID: <351552.patch.a29c74343fab@nixpkgs.nixlore.dev>
 In-Reply-To: <351552@nixpkgs.nixlore.dev>
 References: <351552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351552/commits/db9dc29fe39599203065fa40f98277fbb675db11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351552/commits/a29c74343fabdce93cbe06e47fd89edf16c825e4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiokafka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiokafka/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/aiokafka/default.nix b/pkgs/development/python-modules/aiokafka/default.nix
-index c44bf8e44468..085ad7eb2d10 100644
+index 085ad7eb2d10..131f0c041323 100644
 --- a/pkgs/development/python-modules/aiokafka/default.nix
 +++ b/pkgs/development/python-modules/aiokafka/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiokafka";
--  version = "0.11.0";
-+  version = "0.12.0";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   version = "0.12.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "aio-libs";
-     repo = "aiokafka";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-CeEPRCsf2SFI5J5FuQlCRRtlOPcCtRiGXJUIQOAbyCc=";
-+    hash = "sha256-OU/Kept3TvMfGvVCjSthfZnfTX6/T0Fy3PS/ynrV3Cg=";
-   };
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
  
-   build-system = [
+   src = fetchFromGitHub {
+     owner = "aio-libs";

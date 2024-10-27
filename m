@@ -1,21 +1,33 @@
-From: "eqfae" <eqfae@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: minimal with podman
-Date: Sun, 27 Oct 2024 09:16:15 +0000
-Message-ID: <349800.c2439920439@nixpkgs.nixlore.dev>
-In-Reply-To: <349800@nixpkgs.nixlore.dev>
-References: <349800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stravaweblib: init at 0.0.8
+Date: Sun, 27 Oct 2024 09:30:50 +0000
+Message-ID: <350041.rc1818022260@nixpkgs.nixlore.dev>
+In-Reply-To: <350041.patch.f12a3771ac27@nixpkgs.nixlore.dev>
+References: <350041@nixpkgs.nixlore.dev> <350041.patch.f12a3771ac27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349800#issuecomment-2439920439
-X-GitHub-Login: eqfae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350041#discussion_r1818022260
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-隔天vps就死机了  连接ssh花了5-10m 命令卡死 无法关机重启 就卡在那
-如今连不上了: Remote side unexpectedly closed network connection
-The next day the vps crashed, it took 5-10m to connect to ssh, commands died, couldn't shut down and reboot, just stuck there.
-Now :Remote side unexpectedly closed network connection.
+> diff --git a/pkgs/development/python-modules/stravaweblib/default.nix b/pkgs/development/python-modules/stravaweblib/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "stravaweblib" ];
+> +
+> +  meta = with lib; {
+> +    description = "Python library for extending the Strava v3 API using web scraping";
+> +    homepage = "https://github.com/pR0Ps/stravaweblib";
+> +    license = licenses.mpl20;
+> +    maintainers = with maintainers; [ stv0g ];
 
-现在用disko重装了luks btrfs 在本机 打算重装vps
-I've reinstalled luks btrfs with disko now, locally, and I'm going to reinstall the vps.
+```suggestion
+  meta = {
+    description = "Python library for extending the Strava v3 API using web scraping";
+    homepage = "https://github.com/pR0Ps/stravaweblib";
+    license = lib.licenses.mpl20;
+    maintainers = with lib.maintainers; [ stv0g ];
+```

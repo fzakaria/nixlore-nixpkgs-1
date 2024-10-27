@@ -1,96 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: 1.9.25 -> 2.0.1
-Date: Sun, 27 Oct 2024 23:32:33 +0000
-Message-ID: <351772.c2440219038@nixpkgs.nixlore.dev>
-In-Reply-To: <351772@nixpkgs.nixlore.dev>
-References: <351772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sway-unwrapped: 1.9 -> 1.10
+Date: Sun, 27 Oct 2024 23:36:46 +0000
+Message-ID: <351752.c2440220416@nixpkgs.nixlore.dev>
+In-Reply-To: <351752@nixpkgs.nixlore.dev>
+References: <351752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351772#issuecomment-2440219038
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351752#issuecomment-2440220416
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Result of `nixpkgs-review pr 351752` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+  8 packages built:
 
-Command: `nixpkgs-review pr 351772`
-
----
-### `x86_64-linux`
-
-  :x: 19 packages failed to build:
-
-- gnome-firmware
-- gnome-software
-- kdePackages.discover
-- kdePackages.discover.debug
-- kdePackages.discover.dev
-- kdePackages.discover.devtools
-- libsForQt5.discover
-- pantheon.elementary-greeter
-- pantheon.elementary-onboarding
-- pantheon.elementary-settings-daemon
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-quick-settings
-- pantheon.wingpanel-with-indicators
-
-  :white_check_mark: 8 packages built:
-
-- fwupd
-- fwupd.debug
-- fwupd.dev
-- fwupd.devdoc
-- fwupd.installedTests
-- fwupd.lib
-- fwupd.man
-- libsForQt5.kinfocenter
-
----
-### `aarch64-linux`
-
-  :x: 18 packages failed to build:
-
-- gnome-firmware
-- kdePackages.discover
-- kdePackages.discover.debug
-- kdePackages.discover.dev
-- kdePackages.discover.devtools
-- libsForQt5.discover
-- pantheon.elementary-greeter
-- pantheon.elementary-onboarding
-- pantheon.elementary-settings-daemon
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-quick-settings
-- pantheon.wingpanel-with-indicators
-
-  :white_check_mark: 8 packages built:
-
-- fwupd
-- fwupd.debug
-- fwupd.dev
-- fwupd.devdoc
-- fwupd.installedTests
-- fwupd.lib
-- fwupd.man
-- libsForQt5.kinfocenter
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+- nwg-panel
+- nwg-panel.dist
+- sway
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- sway-unwrapped
+- waybar
+- wlprop

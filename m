@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: php-pdlib-1.1.0/lib/php/extensions/pdlib.so: undefined symbol: cblas_strsm when nextcloud-occ is used
-Date: Sun, 27 Oct 2024 13:27:19 +0000
-Message-ID: <318913.c2440024279@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 14:06:28 +0000
+Message-ID: <318913.c2440037813@nixpkgs.nixlore.dev>
 In-Reply-To: <318913@nixpkgs.nixlore.dev>
 References: <318913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318913#issuecomment-2440024279
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318913#issuecomment-2440037813
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I'm currently on 18536bf04cd71abd345f9579158841376fdd0c5a)
+on nixos stable  'github:nixos/nixpkgs/cd3e8833d70618c4eea8df06f95b364b016d4950' (2024-10-26) it is still occuring for me. However, I can also confirm that it seems to be fixed on unstable.

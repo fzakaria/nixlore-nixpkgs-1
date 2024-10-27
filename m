@@ -1,74 +1,53 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] pipBuildHook: handle pipBuildFlags `__structuredAttrs`-agnostically
-Date: Sun, 27 Oct 2024 19:23:50 +0000
-Message-ID: <351734.patch.c4bc1a8bb603@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] pipInstallHook: handle pipInstallFlags `__structuredAttrs`-agnostically
+Date: Sun, 27 Oct 2024 19:23:51 +0000
+Message-ID: <351734.patch.3a0f6fabff15@nixpkgs.nixlore.dev>
 In-Reply-To: <351734@nixpkgs.nixlore.dev>
 References: <351734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734/commits/c4bc1a8bb6038a26ac3d18a84841428bdedbd711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734/commits/3a0f6fabff15e2e59847bfc6c9563cc37b21de0c
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python/hooks/pip-build-hook.sh            | 25 +++++++++++--------
- .../meson-python/add-build-flags.sh           |  2 +-
- 2 files changed, 16 insertions(+), 11 deletions(-)
+ .../python/hooks/pip-install-hook.sh             | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/hooks/pip-build-hook.sh b/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
-index 3d70de729f2d..430951bac7c9 100644
---- a/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
-@@ -1,22 +1,27 @@
- # Setup hook to use for pip projects
--echo "Sourcing pip-build-hook"
+diff --git a/pkgs/development/interpreters/python/hooks/pip-install-hook.sh b/pkgs/development/interpreters/python/hooks/pip-install-hook.sh
+index a4f08b8b14cb..0f718a6c4bb8 100644
+--- a/pkgs/development/interpreters/python/hooks/pip-install-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/pip-install-hook.sh
+@@ -1,17 +1,27 @@
+ # Setup hook for pip.
+-echo "Sourcing pip-install-hook"
 +# shellcheck shell=bash
  
--declare -a pipBuildFlags
-+echo "Sourcing pip-build-hook"
+-declare -a pipInstallFlags
++echo "Sourcing pip-install-hook"
  
- pipBuildPhase() {
-     echo "Executing pipBuildPhase"
-     runHook preBuild
+ pipInstallPhase() {
+     echo "Executing pipInstallPhase"
+     runHook preInstall
  
-     mkdir -p dist
-+
++    # shellcheck disable=SC2154
+     mkdir -p "$out/@pythonSitePackages@"
+     export PYTHONPATH="$out/@pythonSitePackages@:$PYTHONPATH"
+ 
 +    local -a flagsArray=(
-+        --verbose
 +        --no-index
-+        --no-deps
-+        --no-clean
-+        --no-build-isolation
-+        --wheel-dir dist
++        --no-warn-script-location
++        --prefix="$out"
++        --no-cache
 +    )
-+    concatTo flagsArray pipBuildFlags
++    concatTo flagsArray pipInstallFlags
 +
-     echo "Creating a wheel..."
--    @pythonInterpreter@ -m pip wheel \
--        --verbose \
--        --no-index \
--        --no-deps \
--        --no-clean \
--        --no-build-isolation \
--        --wheel-dir dist \
--        $pipBuildFlags .
-+    echoCmd 'pip build flags' "${flagsArray[@]}"
-+    @pythonInterpreter@ -m pip wheel "${flagsArray[@]}" .
-     echo "Finished creating a wheel..."
+     pushd dist || return 1
+-    @pythonInterpreter@ -m pip install ./*.whl --no-index --no-warn-script-location --prefix="$out" --no-cache $pipInstallFlags
++    echoCmd 'pip install flags' "${flagsArray[@]}"
++    @pythonInterpreter@ -m pip install ./*.whl "${flagsArray[@]}"
+     popd || return 1
  
-     runHook postBuild
-diff --git a/pkgs/development/python-modules/meson-python/add-build-flags.sh b/pkgs/development/python-modules/meson-python/add-build-flags.sh
-index d9327960eb1d..d781b1f966f6 100644
---- a/pkgs/development/python-modules/meson-python/add-build-flags.sh
-+++ b/pkgs/development/python-modules/meson-python/add-build-flags.sh
-@@ -3,7 +3,7 @@ mesonPythonBuildFlagsHook() {
-   for f in $mesonFlags; do
-     pypaBuildFlags+=" -Csetup-args=$f"
-     # This requires pip>23.0.1, see: https://meson-python.readthedocs.io/en/latest/how-to-guides/config-settings.html
--    pipBuildFlags+=" --config-settings=setup-args=$f"
-+    appendToVar pipBuildFlags "--config-settings=setup-args=$f"
-   done
- }
- 
+     runHook postInstall

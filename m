@@ -1,15 +1,15 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: paperless-ngx file permissions seem to be wrong
-Date: Sun, 27 Oct 2024 14:49:05 +0000
-Message-ID: <343961.c2440053242@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 14:49:11 +0000
+Message-ID: <343961.reopened.1730040551@nixpkgs.nixlore.dev>
 In-Reply-To: <343961@nixpkgs.nixlore.dev>
 References: <343961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343961#issuecomment-2440053242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343961
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TonyBostonTB could you explain why you closed this issue?
+Reopened.

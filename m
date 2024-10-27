@@ -1,15 +1,17 @@
-From: "L-Trump" <L-Trump@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clouddrive2: init at 0.7.21
-Date: Sun, 27 Oct 2024 05:57:41 +0000
-Message-ID: <349204.c2439866554@nixpkgs.nixlore.dev>
-In-Reply-To: <349204@nixpkgs.nixlore.dev>
-References: <349204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greetd.tuigreet: add man page
+Date: Sun, 27 Oct 2024 09:12:13 +0000
+Message-ID: <349180.r2397443194@nixpkgs.nixlore.dev>
+In-Reply-To: <349180@nixpkgs.nixlore.dev>
+References: <349180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349204#issuecomment-2439866554
-X-GitHub-Login: L-Trump
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349180#pullrequestreview-2397443194
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage Done. Looks working well. Thanks for your review!
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

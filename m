@@ -1,32 +1,19 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "dkorpel" <dkorpel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-files: 1.0.0-alpha.1 -> 1.0.0-alpha.2
-Date: Sun, 27 Oct 2024 23:07:09 +0000
-Message-ID: <350941.rc1818205385@nixpkgs.nixlore.dev>
-In-Reply-To: <350941.patch.fe3cfa05eaf4@nixpkgs.nixlore.dev>
-References: <350941@nixpkgs.nixlore.dev> <350941.patch.fe3cfa05eaf4@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dmd
+Date: Sun, 27 Oct 2024 23:09:24 +0000
+Message-ID: <350898.c2440211406@nixpkgs.nixlore.dev>
+In-Reply-To: <350898@nixpkgs.nixlore.dev>
+References: <350898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350941#discussion_r1818205385
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350898#issuecomment-2440211406
+X-GitHub-Login: dkorpel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-edit/package.nix b/pkgs/by-name/co/cosmic-edit/package.nix
-> @@ -1,32 +1,28 @@
-> [...]
-> +, libxkbcommon
-> +, wayland
-> +, xorg
->  }:
->  
->  rustPlatform.buildRustPackage rec {
-> -  pname = "cosmic-edit";
-> +  pname = "cosmic-files";
+> but we need to fix this at upstream by instructing the linker in the testsuite mode to not demangle the symbols.
 
-```suggestion
-```
-This isn't necessary for anything, right?
+That has been done already: https://github.com/dlang/dmd/pull/16833
 
-Related:
-- #277994
+Although honestly, I still think it's a bad test. DMD shouldn't be testing against linker output which depends on the environment.

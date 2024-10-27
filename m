@@ -1,46 +1,95 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.dmgbuild: init at 1.6.2
-Date: Sun, 27 Oct 2024 06:14:03 +0000
-Message-ID: <351577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.dmgbuild: init at 1.6.2
+Date: Sun, 27 Oct 2024 06:14:04 +0000
+Message-ID: <351577.patch.0a6a8cb750b3@nixpkgs.nixlore.dev>
+In-Reply-To: <351577@nixpkgs.nixlore.dev>
+References: <351577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351577/commits/0a6a8cb750b3a07c8ccbfc6f7b4700a661cda995
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/dmgbuild/default.nix       | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dmgbuild/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351577
-base-commit: 786eb00dab07083cedbfb51021eb861fb33d52c5
+diff --git a/pkgs/development/python-modules/dmgbuild/default.nix b/pkgs/development/python-modules/dmgbuild/default.nix
+new file mode 100644
+index 000000000000..e0a8f3ef1138
+--- /dev/null
++++ b/pkgs/development/python-modules/dmgbuild/default.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  ds-store,
++  importlib-resources,
++  mac-alias,
++}:
++
++buildPythonPackage rec {
++  pname = "dmgbuild";
++  version = "1.6.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "dmgbuild";
++    repo = "dmgbuild";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-PozYxmXumFnptIgb4FM4b/Q5tx0MIS2bVw2kCuGucA8=";
++  };
++
++  postPatch = ''
++    # relax all deps
++    substituteInPlace pyproject.toml \
++      --replace-fail "==" ">="
++  '';
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    ds-store
++    importlib-resources
++    mac-alias
++  ];
++
++  pythonImportsCheck = [
++    "dmgbuild"
++  ];
++
++  # require permissions to access TextEditor.app
++  # https://github.com/dmgbuild/dmgbuild/blob/refs/tags/v1.6.2/tests/examples/settings.py#L17
++  doCheck = false;
++
++  meta = {
++    description = "MacOS command line utility to build disk images";
++    homepage = "https://github.com/dmgbuild/dmgbuild";
++    changelog = "https://github.com/dmgbuild/dmgbuild/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ moraxyc ];
++    mainProgram = "dmgbuild";
++    platforms = lib.platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0e4926959ab1..23a88e910b64 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3616,6 +3616,8 @@ self: super: with self; {
+ 
+   dmenu-python = callPackage ../development/python-modules/dmenu { };
+ 
++  dmgbuild = callPackage ../development/python-modules/dmgbuild { };
++
+   dmt-core = callPackage ../development/python-modules/dmt-core { };
+ 
+   dm-control = callPackage ../development/python-modules/dm-control { };

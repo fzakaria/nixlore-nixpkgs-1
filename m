@@ -1,28 +1,23 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] candy-icons: unstable-2023-12-31 -> 0-unstable-2024-10-22
-Date: Sun, 27 Oct 2024 16:39:48 +0000
-Message-ID: <351624.rc1818137872@nixpkgs.nixlore.dev>
-In-Reply-To: <351624.rc1818133410@nixpkgs.nixlore.dev>
-References: <351624@nixpkgs.nixlore.dev> <351624.rc1818133410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: 0.17.1 -> 0.17.2
+Date: Sun, 27 Oct 2024 16:45:56 +0000
+Message-ID: <351695.c2440094206@nixpkgs.nixlore.dev>
+In-Reply-To: <351695@nixpkgs.nixlore.dev>
+References: <351695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351624#discussion_r1818137872
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351695#issuecomment-2440094206
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/candy-icons/package.nix b/pkgs/by-name/ca/candy-icons/package.nix
-> @@ -1,23 +1,22 @@
-> [...]
-> +  fetchFromGitHub,
-> +  gtk3,
->  }:
->  
->  stdenvNoCC.mkDerivation {
->    pname = "candy-icons";
-> -  version = "unstable-2023-12-31";
-> +  version = "2024-10-22";
+Result of `nixpkgs-review pr 351695` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for the heads up, I wlll note this down for the future!
-I corrected the version now :)
+  5 packages built:
+
+- backrest
+- prometheus-restic-exporter
+- restic
+- resticprofile
+- restique

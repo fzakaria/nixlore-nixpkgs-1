@@ -1,83 +1,47 @@
-From: "Moraxyc" <i@qaq.li>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bark-server: init at 2.1.5
-Date: Sun, 27 Oct 2024 20:12:22 +0000
-Message-ID: <351743.patch.e7d27dc05401@nixpkgs.nixlore.dev>
-In-Reply-To: <351743@nixpkgs.nixlore.dev>
-References: <351743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/README: add guidelines for committers
+Date: Sun, 27 Oct 2024 20:14:59 +0000
+Message-ID: <351744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351743/commits/e7d27dc05401dd8348226c1dac462e96114102f5
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351744
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bark-server/package.nix | 58 +++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/ba/bark-server/package.nix
+This PR adds some guidelines for (new) committers. Notably this tries to describe what a breaking change is.
 
-diff --git a/pkgs/by-name/ba/bark-server/package.nix b/pkgs/by-name/ba/bark-server/package.nix
-new file mode 100644
-index 000000000000..daf2843178ac
---- /dev/null
-+++ b/pkgs/by-name/ba/bark-server/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule rec {
-+  pname = "bark-server";
-+  version = "2.1.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "Finb";
-+    repo = "bark-server";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-lPhRWMR+gConFOxiSONBRrwPoARaGqzaIU3hd3wSO8E=";
-+    # populate values that require us to use git. By doing this in postFetch we
-+    # can delete .git afterwards and maintain better reproducibility of the src.
-+    leaveDotGit = true;
-+    postFetch = ''
-+      cd "$out"
-+      git rev-parse HEAD > $out/COMMIT
-+      # '0000-00-00T00:00:00Z'
-+      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
-+      find "$out" -name .git -print0 | xargs -0 rm -rf
-+    '';
-+  };
-+
-+  vendorHash = "sha256-GemXcU5nmMkZSNpuXoRt9EH5PrxMHWLJ56bNYHXOB9I=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${version}"
-+  ];
-+
-+  preBuild = ''
-+    ldflags+=" -X \"main.buildDate=$(cat SOURCE_DATE_EPOCH)\""
-+    ldflags+=" -X main.commitID==$(cat COMMIT)"
-+  '';
-+
-+  doInstallCheck = true;
-+
-+  versionCheckProgramArg = "-v";
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  meta = {
-+    description = "Backend of Bark, an iOS App which allows you to push customed notifications to your iPhone";
-+    homepage = "https://github.com/Finb/bark-server";
-+    changelog = "https://github.com/Finb/bark-server/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ moraxyc ];
-+    mainProgram = "bark-server";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351744
+base-commit: aebe249544837ce42588aa4b2e7972222ba12e8f

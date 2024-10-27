@@ -1,17 +1,15 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] webcord-vencord: switch to electron_31
-Date: Sun, 27 Oct 2024 14:24:21 +0000
-Message-ID: <350622.r2397564096@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 14:24:35 +0000
+Message-ID: <350622.merged.1730039075@nixpkgs.nixlore.dev>
 In-Reply-To: <350622@nixpkgs.nixlore.dev>
 References: <350622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350622#pullrequestreview-2397564096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350622
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+Merged into master as b5c2f18612a4590dbbe12af11a1c338b131ca77f.

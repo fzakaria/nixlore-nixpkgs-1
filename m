@@ -1,27 +1,15 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packetry: init at 0.4.0
-Date: Sun, 27 Oct 2024 17:36:18 +0000
-Message-ID: <351392.rc1818147546@nixpkgs.nixlore.dev>
-In-Reply-To: <351392.rc1818059470@nixpkgs.nixlore.dev>
-References: <351392@nixpkgs.nixlore.dev> <351392.rc1818059470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mollysocket: 1.4.1 -> 1.5.0
+Date: Sun, 27 Oct 2024 17:46:19 +0000
+Message-ID: <351328.closed.1730051179@nixpkgs.nixlore.dev>
+In-Reply-To: <351328@nixpkgs.nixlore.dev>
+References: <351328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351392#discussion_r1818147546
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351328
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/packetry/package.nix b/pkgs/by-name/pa/packetry/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    ]
-> +    ++ lib.optionals stdenv.isDarwin [
-> +      darwin.apple_sdk.frameworks.AppKit
-> +    ];
-> +
-> +  # Tests need a display to run
-> +  doCheck = false;
-> +
-
-Yep, I opted to do that instead.
+Closed without merging.

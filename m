@@ -1,21 +1,19 @@
-From: "jocelynthode" <jocelynthode@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] readarr: 0.3.32.2587 -> 0.4.1.2648
-Date: Sun, 27 Oct 2024 14:38:45 +0000
-Message-ID: <351483.r2397566911@nixpkgs.nixlore.dev>
-In-Reply-To: <351483@nixpkgs.nixlore.dev>
-References: <351483@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_bintools-wrapper:_fix_late=E2=80=90bound_comman?= =?utf-8?q?d_references?=
+Date: Sun, 27 Oct 2024 14:48:00 +0000
+Message-ID: <351531.r2397568713@nixpkgs.nixlore.dev>
+In-Reply-To: <351531@nixpkgs.nixlore.dev>
+References: <351531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351483#pullrequestreview-2397566911
-X-GitHub-Login: jocelynthode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351531#pullrequestreview-2397568713
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested with `nix run nixpkgs#nixpkgs-review -- pr 351483`
+Yeah, this looks right to fix the issues specified.
 
-LGTM
-
-Reviewed-by: jocelynthode <jocelynthode@users.noreply.github.com>
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

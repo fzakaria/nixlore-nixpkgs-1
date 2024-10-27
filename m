@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gersemi: 0.16.2 -> 0.17.0
-Date: Sun, 27 Oct 2024 05:16:33 +0000
-Message-ID: <351567.patch.14baf7f94c94@nixpkgs.nixlore.dev>
-In-Reply-To: <351567@nixpkgs.nixlore.dev>
-References: <351567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zip2hashcat: init at 1.0
+Date: Sun, 27 Oct 2024 05:25:37 +0000
+Message-ID: <351559.rc1817984849@nixpkgs.nixlore.dev>
+In-Reply-To: <351559.rc1817982737@nixpkgs.nixlore.dev>
+References: <351559@nixpkgs.nixlore.dev> <351559.rc1817982737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351567/commits/14baf7f94c9441f8b0be05d1674086e997ecdca6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351559#discussion_r1817984849
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gersemi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/zi/zip2hashcat/package.nix b/pkgs/by-name/zi/zip2hashcat/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Processes input ZIP files into a format suitable for use with hashcat.";
+> +    homepage = "https://github.com/hashstation/zip2hashcat";
+> +    license = lib.licenses.mit;
+> +    changelog = "https://github.com/hashstation/zip2hashcat/releases/tag/${version}";
+> +    maintainers = with lib.maintainers; [ pyrox0 ];
 
-diff --git a/pkgs/by-name/ge/gersemi/package.nix b/pkgs/by-name/ge/gersemi/package.nix
-index 0712846cc7fc..23168bead7b9 100644
---- a/pkgs/by-name/ge/gersemi/package.nix
-+++ b/pkgs/by-name/ge/gersemi/package.nix
-@@ -6,13 +6,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "gersemi";
--  version = "0.16.2";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "BlankSpruce";
-     repo = "gersemi";
--    rev = version;
--    hash = "sha256-B2mDtMLJTriSeeH0SLQ7qP/PyaNE5eTQ/mgm4S5B8g0=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-t9W27lwNKRFAraynAGEawFb1qCW9/b3RCm/jeb9zJXg=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+All requested changes added.

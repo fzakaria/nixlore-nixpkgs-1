@@ -1,29 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "damiankorcz" <damiankorcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python3Packages.*Hook: support `__structuredAttrs = true` (the easier ones)
-Date: Sun, 27 Oct 2024 19:47:49 +0000
-Message-ID: <351734.rc1818168970@nixpkgs.nixlore.dev>
-In-Reply-To: <351734.patch.3a0f6fabff15@nixpkgs.nixlore.dev>
-References: <351734@nixpkgs.nixlore.dev> <351734.patch.3a0f6fabff15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xppen_{3,4}: init at {3.4.9-240607,4.0.7-250117}; nixos/xppen: init
+Date: Sun, 27 Oct 2024 19:48:41 +0000
+Message-ID: <351647.c2440152725@nixpkgs.nixlore.dev>
+In-Reply-To: <351647@nixpkgs.nixlore.dev>
+References: <351647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734#discussion_r1818168970
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351647#issuecomment-2440152725
+X-GitHub-Login: damiankorcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/pip-install-hook.sh b/pkgs/development/interpreters/python/hooks/pip-install-hook.sh
-> @@ -1,17 +1,27 @@
-> [...]
-> -declare -a pipInstallFlags
-> +echo "Sourcing pip-install-hook"
->  
->  pipInstallPhase() {
->      echo "Executing pipInstallPhase"
->      runHook preInstall
->  
-> +    # shellcheck disable=2154
-
-```suggestion
-    # shellcheck disable=SC2154
-```
+Just rebuilt with the `xppen_4` package and it doesn't detect the tablet wired or wireless. Assuming that it's not listed on the XP Pen Deco LW page (yet) then this is probably intended and not supported.

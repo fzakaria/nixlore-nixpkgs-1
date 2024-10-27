@@ -1,161 +1,17 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] trayscale: migrate to by-name
-Date: Sun, 27 Oct 2024 11:37:51 +0000
-Message-ID: <351632.patch.5a224867a810@nixpkgs.nixlore.dev>
-In-Reply-To: <351632@nixpkgs.nixlore.dev>
-References: <351632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fixed retroarch wayland support
+Date: Sun, 27 Oct 2024 11:38:22 +0000
+Message-ID: <351597.r2397511746@nixpkgs.nixlore.dev>
+In-Reply-To: <351597@nixpkgs.nixlore.dev>
+References: <351597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351632/commits/5a224867a810da86760de28cadb518c53e589a0c
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351597#pullrequestreview-2397511746
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/trayscale/default.nix          | 57 -------------------
- pkgs/by-name/tr/trayscale/package.nix         | 57 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 57 insertions(+), 59 deletions(-)
- delete mode 100644 pkgs/applications/networking/trayscale/default.nix
- create mode 100644 pkgs/by-name/tr/trayscale/package.nix
+Approved.
 
-diff --git a/pkgs/applications/networking/trayscale/default.nix b/pkgs/applications/networking/trayscale/default.nix
-deleted file mode 100644
-index 9fa5c40e073f..000000000000
---- a/pkgs/applications/networking/trayscale/default.nix
-+++ /dev/null
-@@ -1,57 +0,0 @@
--{ lib
--, buildGoModule
--, fetchFromGitHub
--, pkg-config
--, wrapGAppsHook4
--, tailscale
--, gtk4
--, gobject-introspection
--, libadwaita
--}:
--
--buildGoModule rec {
--  pname = "trayscale";
--  version = "0.13.5";
--
--  src = fetchFromGitHub {
--    owner = "DeedleFake";
--    repo = "trayscale";
--    rev = "v${version}";
--    hash = "sha256-SBt9bK2fjxIEANjw+Gs+lHiWplzNMfporj+ZVtt50pw=";
--  };
--
--  vendorHash = "sha256-PPKrtvW0fwzCO+OqJ7S/Kd6WOwN1DqQDhpeQUPCSpUU=";
--
--  subPackages = [ "cmd/trayscale" ];
--
--  ldflags = [
--    "-s"
--    "-w"
--    "-X=deedles.dev/trayscale/internal/version.version=${version}"
--  ];
--
--  nativeBuildInputs = [ pkg-config gobject-introspection wrapGAppsHook4 ];
--  buildInputs = [ gtk4 libadwaita ];
--
--  # there are no actual tests, and it takes 20 minutes to rebuild
--  doCheck = false;
--
--  postInstall = ''
--    sh ./dist.sh install $out
--    glib-compile-schemas $out/share/glib-2.0/schemas
--  '';
--
--  preFixup = ''
--    gappsWrapperArgs+=(--prefix PATH : "${tailscale}/bin")
--  '';
--
--  meta = {
--    changelog = "https://github.com/DeedleFake/trayscale/releases/tag/${src.rev}";
--    description = "Unofficial GUI wrapper around the Tailscale CLI client";
--    homepage = "https://github.com/DeedleFake/trayscale";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ sikmir ];
--    mainProgram = "trayscale";
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/by-name/tr/trayscale/package.nix b/pkgs/by-name/tr/trayscale/package.nix
-new file mode 100644
-index 000000000000..9fa5c40e073f
---- /dev/null
-+++ b/pkgs/by-name/tr/trayscale/package.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, pkg-config
-+, wrapGAppsHook4
-+, tailscale
-+, gtk4
-+, gobject-introspection
-+, libadwaita
-+}:
-+
-+buildGoModule rec {
-+  pname = "trayscale";
-+  version = "0.13.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "DeedleFake";
-+    repo = "trayscale";
-+    rev = "v${version}";
-+    hash = "sha256-SBt9bK2fjxIEANjw+Gs+lHiWplzNMfporj+ZVtt50pw=";
-+  };
-+
-+  vendorHash = "sha256-PPKrtvW0fwzCO+OqJ7S/Kd6WOwN1DqQDhpeQUPCSpUU=";
-+
-+  subPackages = [ "cmd/trayscale" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=deedles.dev/trayscale/internal/version.version=${version}"
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config gobject-introspection wrapGAppsHook4 ];
-+  buildInputs = [ gtk4 libadwaita ];
-+
-+  # there are no actual tests, and it takes 20 minutes to rebuild
-+  doCheck = false;
-+
-+  postInstall = ''
-+    sh ./dist.sh install $out
-+    glib-compile-schemas $out/share/glib-2.0/schemas
-+  '';
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(--prefix PATH : "${tailscale}/bin")
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/DeedleFake/trayscale/releases/tag/${src.rev}";
-+    description = "Unofficial GUI wrapper around the Tailscale CLI client";
-+    homepage = "https://github.com/DeedleFake/trayscale";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ sikmir ];
-+    mainProgram = "trayscale";
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 46bc00824633..086db44f191d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12935,8 +12935,6 @@ with pkgs;
- 
-   tran = callPackage ../tools/networking/tran { };
- 
--  trayscale = callPackage ../applications/networking/trayscale { };
--
-   tpmmanager = libsForQt5.callPackage ../applications/misc/tpmmanager { };
- 
-   tpm-quote-tools = callPackage ../tools/security/tpm-quote-tools { };
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

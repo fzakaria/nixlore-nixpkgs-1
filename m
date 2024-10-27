@@ -1,30 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: improve lib.options reference documentation
-Date: Fri, 25 Oct 2024 12:38:04 +0000
-Message-ID: <316862.rc1816607072@nixpkgs.nixlore.dev>
-In-Reply-To: <316862.patch.2b222754b912@nixpkgs.nixlore.dev>
-References: <316862@nixpkgs.nixlore.dev> <316862.patch.2b222754b912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.toptica-lasersdk: init at 3.2.0
+Date: Sun, 27 Oct 2024 12:52:05 +0000
+Message-ID: <316948.merged.1730033525@nixpkgs.nixlore.dev>
+In-Reply-To: <316948@nixpkgs.nixlore.dev>
+References: <316948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316862#discussion_r1816607072
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316948
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -45,158 +47,263 @@ let
-> [...]
-> +      : Optional default value used when no definition is given in the configuration.
-> +      
-> +        _Default:_ None, when the option is evaluated an error is thrown.
-> +
-> +
-> +
-> +      `defaultText`
-> +      : Optional textual representation of the default, for the manual.
-
-```suggestion
-      : Substitute for documenting the `default`, if evaluating the default value during documentation rendering is not possible.
-      : Can be any nix value that evaluates.
-```
+Merged into master as 5dca7a3ccebac02f14313daff227ccec2531d2c1.

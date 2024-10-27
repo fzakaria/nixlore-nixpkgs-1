@@ -1,15 +1,19 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wrappers: add enable switch
-Date: Sun, 27 Oct 2024 10:16:40 +0000
-Message-ID: <350233.c2439941299@nixpkgs.nixlore.dev>
-In-Reply-To: <350233@nixpkgs.nixlore.dev>
-References: <350233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] remctl: init at 3.18
+Date: Sun, 27 Oct 2024 10:28:29 +0000
+Message-ID: <350206.r2397491121@nixpkgs.nixlore.dev>
+In-Reply-To: <350206@nixpkgs.nixlore.dev>
+References: <350206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350233#issuecomment-2439941299
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350206#pullrequestreview-2397491121
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test wrappers openssh
+Approved.
+
+LGTM
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>

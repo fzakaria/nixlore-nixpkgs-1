@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wrappers: add enable switch
-Date: Sun, 27 Oct 2024 04:13:36 +0000
-Message-ID: <350233.r2397398055@nixpkgs.nixlore.dev>
-In-Reply-To: <350233@nixpkgs.nixlore.dev>
-References: <350233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages: Fix and document the removal of the local `.overrideAttrs` attribute
+Date: Sun, 27 Oct 2024 04:24:56 +0000
+Message-ID: <350127.c2439839752@nixpkgs.nixlore.dev>
+In-Reply-To: <350127@nixpkgs.nixlore.dev>
+References: <350127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350233#pullrequestreview-2397398055
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350127#issuecomment-2439839752
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+@trofi, could you officially approve this PR using the GitHub Review? This would make the approval more visible.

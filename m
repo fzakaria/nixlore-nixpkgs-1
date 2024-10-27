@@ -1,25 +1,24 @@
-From: "sammypanda" <sammypanda@users.noreply.github.com>
+From: "oabdellatif" <oabdellatif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: signon-plugin-oauth2
-Date: Fri, 18 Oct 2024 00:16:12 +0000
-Message-ID: <263299.c2420909746@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 06:09:39 +0000
+Message-ID: <263299.c2439869507@nixpkgs.nixlore.dev>
 In-Reply-To: <263299@nixpkgs.nixlore.dev>
 References: <263299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263299#issuecomment-2420909746
-X-GitHub-Login: sammypanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263299#issuecomment-2439869507
+X-GitHub-Login: oabdellatif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > yikes
-> 
-> I've moved on to syncthing. It's better for my use case anyway. But I'd still like to see this packaged for others in case they need it.
+I'm also interested in this and was surprised to see that this issue had been open for almost a year (it just turned one a couple days ago). It turns out there are multiple required pieces missing for enabling KIO GDrive:
+- A wrapper for signond
+- signon-plugin-oauth2 (as mentioned by @niknetniko)
+- signon-ui (also inexplicitly missing)
 
-oh totally, afaik the integration doesn't work on kde at all without it xD 
+This is a known issue to some extent based on [this](https://github.com/NixOS/nixpkgs/blob/32e940c7c420600ef0d1ef396dc63b04ee9cad37/pkgs/kde/gear/signon-kwallet-extension/default.nix#L14C22-L14C72) comment in signon-kwallet-extensions. The package is effectively useless without a wrapped signond despite someone having gone through the effort of packaging it.
 
-im def surprised maintainers aren't fussed about it, maybe it's just not considered important. I would consider packaging it, but submitting stuff here is already intimidating to me even when it isn't a complex anti-patterny plugin/extension/module thing :P (as in it feels a bit impersonal and/or clinical. Maybe just me being sensitive and idealistic though).
+That being said, I've managed to hobble together some working derivations in this [gist](https://gist.github.com/oabdellatif/5b6f99a7c1d7e006fb046de485885339) and am now able to sign into my Drive! 🎉 This is based on what's working in Arch and my cursory understanding of Nix, so I'd appreciate any feedback. Note the withOAuth2 and withKWallet attributes need to be overridden.
 
-the only thing i've packaged for public use i just put in it's own repo (people can take it n submit it to nixpkg themselves if they are brave enough or wanna do that hehehe).
-
-🚨 ramble alert :3
+I would appreciate if someone more knowledgeable can use these changes as a base for a PR, as this is long overdue for being fixed in my opinion.

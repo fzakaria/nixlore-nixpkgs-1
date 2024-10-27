@@ -1,17 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] normcap: fix on GNOME wayland when used via keybind or alt-f2
-Date: Sun, 27 Oct 2024 22:07:23 +0000
-Message-ID: <351763.c2440191882@nixpkgs.nixlore.dev>
-In-Reply-To: <351763@nixpkgs.nixlore.dev>
-References: <351763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sway-unwrapped: 1.9 -> 1.10
+Date: Sun, 27 Oct 2024 22:15:19 +0000
+Message-ID: <351752.r2397638085@nixpkgs.nixlore.dev>
+In-Reply-To: <351752@nixpkgs.nixlore.dev>
+References: <351752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351763#issuecomment-2440191882
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351752#pullrequestreview-2397638085
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fix was enabled by extensive debugging with @jtojnar  <3
-
-_this nixcon has been a deep-dive_
+Should we include `grim`, `brightnessctl` + `pulseaudio` in the `default` of `programs.sway.extraPackages`? They are now part of the default sway config file.

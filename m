@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprpolkitagent: init at 0.1.1
-Date: Sun, 27 Oct 2024 05:17:52 +0000
-Message-ID: <351462.merged.1730006272@nixpkgs.nixlore.dev>
-In-Reply-To: <351462@nixpkgs.nixlore.dev>
-References: <351462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-signal: 0.7.1 -> 0.7.2 and fix media uploads
+Date: Sun, 27 Oct 2024 05:35:41 +0000
+Message-ID: <351247.c2439862421@nixpkgs.nixlore.dev>
+In-Reply-To: <351247@nixpkgs.nixlore.dev>
+References: <351247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351462
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351247#issuecomment-2439862421
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfadd0b94a9d821b59ffcb48718b75078109a27a.
+The fix is not in a release yet, the recommendation from https://github.com/mautrix/signal/issues/564#issuecomment-2427399352 is to use `main` instead

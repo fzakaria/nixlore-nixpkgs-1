@@ -1,17 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] broadcast-box: init at 0-unstable-2025-06-04
-Date: Mon, 21 Oct 2024 20:58:07 +0000
-Message-ID: <288443.c2427704890@nixpkgs.nixlore.dev>
-In-Reply-To: <288443@nixpkgs.nixlore.dev>
-References: <288443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpris-service: init at 2.1.2
+Date: Sun, 27 Oct 2024 14:56:12 +0000
+Message-ID: <288274.rc1818118259@nixpkgs.nixlore.dev>
+In-Reply-To: <288274.patch.66f960174376@nixpkgs.nixlore.dev>
+References: <288274@nixpkgs.nixlore.dev> <288274.patch.66f960174376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288443#issuecomment-2427704890
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288274#discussion_r1818118259
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've replaced the `HTTP_ADDRESS` variable with `address` and `port` options so that should make it a bit easier to run behind a reverse proxy.
+> diff --git a/pkgs/by-name/mp/mpris-service/package.nix b/pkgs/by-name/mp/mpris-service/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    owner = "dbusjs";
+> +    repo = "mpris-service";
+> +    rev = "v${version}";
+> +    hash = "sha256-pm2+nTtwRvB8OsMnPf4bB9c8Bnh+W4cBfTNbztPr2qI=";
+> +  };
+> +
+> +  yarnLock = ./yarn.lock;
+> +  packageJSON = ./package.json;
 
-Oh I probably wasn't quite clear. What I meant specifically was having an option that would determine if the HTTP port should be opened in the firewall. I think having the environment variable as before was totally fine, though I also don't mind `address` and `port` ^^
+Missing file

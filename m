@@ -1,47 +1,37 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] headache: add codesign for darwin
-Date: Sun, 27 Oct 2024 01:10:05 +0000
-Message-ID: <351545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] headache: add codesign for darwin
+Date: Sun, 27 Oct 2024 01:10:06 +0000
+Message-ID: <351545.patch.27f2eeb8699f@nixpkgs.nixlore.dev>
+In-Reply-To: <351545@nixpkgs.nixlore.dev>
+References: <351545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351545/commits/27f2eeb8699f25feb907e0ac20c7a21ed7f86bf5
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://hydra.nixos.org/build/276198891
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/headache/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351545
-base-commit: 89ece45c329e625fe9f1b3b0f12bed714cc9550e
+diff --git a/pkgs/development/tools/headache/default.nix b/pkgs/development/tools/headache/default.nix
+index b5f5e55f3f79..93077f31104d 100644
+--- a/pkgs/development/tools/headache/default.nix
++++ b/pkgs/development/tools/headache/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, nix-update-script, ocamlPackages }:
++{ lib, stdenv, fetchFromGitHub, nix-update-script, ocamlPackages, darwin }:
+ 
+ let
+   inherit (ocamlPackages) buildDunePackage camomile;
+@@ -15,6 +15,8 @@ buildDunePackage rec {
+     sha256 = "sha256-UXQIIsCyJZN4qos7Si7LLm9vQueOduUmLeYHuyT2GZo=";
+   };
+ 
++  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin darwin.sigtool;
++
+   propagatedBuildInputs = [
+     camomile
+   ];

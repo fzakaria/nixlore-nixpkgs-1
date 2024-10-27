@@ -1,17 +1,30 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grap: fix build
-Date: Sun, 27 Oct 2024 05:28:31 +0000
-Message-ID: <350401.r2397406564@nixpkgs.nixlore.dev>
-In-Reply-To: <350401@nixpkgs.nixlore.dev>
-References: <350401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] versatiles: init at 0.12.10
+Date: Sun, 27 Oct 2024 06:02:26 +0000
+Message-ID: <350343.rc1817989051@nixpkgs.nixlore.dev>
+In-Reply-To: <350343.rc1817947563@nixpkgs.nixlore.dev>
+References: <350343@nixpkgs.nixlore.dev> <350343.rc1817947563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350401#pullrequestreview-2397406564
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350343#discussion_r1817989051
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ve/versatiles/package.nix b/pkgs/by-name/ve/versatiles/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "versatiles";
+> +  version = "0.12.9"; # When updating: Replace with current version
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "versatiles-org";
+> +    repo = "versatiles-rs";
+> +    rev = "a1896bc1e639ec46bd00f89bffaba9181614515a"; # When updating: Replace with long commit hash of new version
 
-Reviewed-by: s1341 <s1341@users.noreply.github.com>
+Better
+```suggestion
+    rev = "refs/tags/v${version}";
+```

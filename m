@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages: Fix and document the removal of the local `.overrideAttrs` attribute
-Date: Sun, 27 Oct 2024 04:33:57 +0000
-Message-ID: <350127.c2439841583@nixpkgs.nixlore.dev>
-In-Reply-To: <350127@nixpkgs.nixlore.dev>
-References: <350127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.albumentations: don't check for updates
+Date: Sun, 27 Oct 2024 04:41:55 +0000
+Message-ID: <350060.c2439843079@nixpkgs.nixlore.dev>
+In-Reply-To: <350060@nixpkgs.nixlore.dev>
+References: <350060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350127#issuecomment-2439841583
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350060#issuecomment-2439843079
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 350060` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2063
+  10 packages built:
+
+- immich-machine-learning
+- immich-machine-learning.dist
+- python311Packages.albumentations
+- python311Packages.albumentations.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist

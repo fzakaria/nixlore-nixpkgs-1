@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-24.05] grafana-loki: 3.1.1 -> 3.1.2
-Date: Sun, 27 Oct 2024 13:36:06 +0000
-Message-ID: <351254.merged.1730036166@nixpkgs.nixlore.dev>
-In-Reply-To: <351254@nixpkgs.nixlore.dev>
-References: <351254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciigraph: 0.7.2 -> 0.7.3
+Date: Sun, 27 Oct 2024 13:36:37 +0000
+Message-ID: <351452.r2397554234@nixpkgs.nixlore.dev>
+In-Reply-To: <351452@nixpkgs.nixlore.dev>
+References: <351452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351254
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351452#pullrequestreview-2397554234
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 7a09e52da28585fd6fe3a4462c38b53225cbbb31.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

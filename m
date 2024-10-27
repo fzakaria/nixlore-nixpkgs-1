@@ -1,47 +1,52 @@
-From: "crimeminister" <crimeminister@users.noreply.github.com>
+From: "Robert Medeiros" <robert@crimeminister.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] container-structure-test: 1.19.1 -> 1.19.3
-Date: Sun, 27 Oct 2024 20:03:14 +0000
-Message-ID: <351742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] container-structure-test: 1.19.1 -> 1.19.3
+Date: Sun, 27 Oct 2024 20:03:15 +0000
+Message-ID: <351742.patch.bea6653c0f6e@nixpkgs.nixlore.dev>
+In-Reply-To: <351742@nixpkgs.nixlore.dev>
+References: <351742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351742/commits/bea6653c0f6eeee6c52683222ebef2b9e55da536
 X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates `container-structure-test` to version `1.19.3`. Please see the [release information](https://github.com/GoogleContainerTools/container-structure-test/releases/tag/v1.19.3) for more information.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/container-structure-test/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351742
-base-commit: e979914db464806bf71ae24908ddfa5c3caf8cca
+diff --git a/pkgs/by-name/co/container-structure-test/package.nix b/pkgs/by-name/co/container-structure-test/package.nix
+index ad6b2a847890..63d0b046d1d9 100644
+--- a/pkgs/by-name/co/container-structure-test/package.nix
++++ b/pkgs/by-name/co/container-structure-test/package.nix
+@@ -4,24 +4,24 @@
+   fetchurl,
+ }:
+ let
+-  version = "v1.19.1";
++  version = "v1.19.3";
+ 
+   sources = {
+     x86_64-linux = {
+       url = "https://github.com/GoogleContainerTools/container-structure-test/releases/download/${version}/container-structure-test-linux-amd64";
+-      hash = "sha256-7KScpej6Km4fuv6XJez4frLwXUm91lII2RLLT71YRrs=";
++      hash = "sha256-+g+jM7trpcFAZedGjSkE9cgtAh1+HHY8mkXF8vvp/18=";
+     };
+     aarch64-linux = {
+       url = "https://github.com/GoogleContainerTools/container-structure-test/releases/download/${version}/container-structure-test-linux-arm64";
+-      hash = "sha256-5MyjOzbDPrV5R3ldJCINipJPOILCzx8+xBVO4bxq9ic=";
++      hash = "sha256-h00EGDxBgq2pkTwfNObRcrhsIbzRh5dSgQe0n5ttvDE=";
+     };
+     x86_64-darwin = {
+       url = "https://github.com/GoogleContainerTools/container-structure-test/releases/download/${version}/container-structure-test-darwin-amd64";
+-      hash = "sha256-2QwyKvgzOdGOEuZVwntCpBGBk0JnOLpYOoEYp48qB/I=";
++      hash = "sha256-gnhSbbfgqE1pjpszHUvwh7DZasDtPlVX3bxl+nJz/6Q=";
+     };
+     aarch64-darwin = {
+       url = "https://github.com/GoogleContainerTools/container-structure-test/releases/download/${version}/container-structure-test-darwin-arm64";
+-      hash = "sha256-x3RmVdDFmHoGOqX49OWeAab/6m1U0jq/g/30rNjj5aI=";
++      hash = "sha256-IxCYdoIXw1lGZ8Uh6ZFXS/1DcLOz3pWSCNVAWWV/2VY=";
+     };
+   };
+ in

@@ -1,236 +1,107 @@
 From: "Niklas Gollenstede" <gollenstede@ibr.cs.tu-bs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/rkvm: refactor (deduplicate options)
-Date: Sun, 27 Oct 2024 15:40:02 +0000
-Message-ID: <351687.patch.47a069172763@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/rkvm: add server./client.passwordFile option
+Date: Sun, 27 Oct 2024 15:40:03 +0000
+Message-ID: <351687.patch.a262d40cfe25@nixpkgs.nixlore.dev>
 In-Reply-To: <351687@nixpkgs.nixlore.dev>
 References: <351687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351687/commits/47a069172763378567d20c6cf43c4d6750f604c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351687/commits/a262d40cfe251d2ac5f6f0b6d27bc29df84d7dd8
 X-GitHub-Login: NiklasGollenstede
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/rkvm.nix | 180 ++++++++++++---------------
- 1 file changed, 79 insertions(+), 101 deletions(-)
+ nixos/modules/services/misc/rkvm.nix | 26 ++++++++++++++++++++++++--
+ nixos/tests/rkvm/default.nix         |  4 ++--
+ nixos/tests/rkvm/password.txt        |  1 +
+ 3 files changed, 27 insertions(+), 4 deletions(-)
+ create mode 100644 nixos/tests/rkvm/password.txt
 
 diff --git a/nixos/modules/services/misc/rkvm.nix b/nixos/modules/services/misc/rkvm.nix
-index 8d962aa8649b..a85f8a77bf83 100644
+index a85f8a77bf83..137f43b6c3c1 100644
 --- a/nixos/modules/services/misc/rkvm.nix
 +++ b/nixos/modules/services/misc/rkvm.nix
-@@ -1,134 +1,112 @@
- { options, config, pkgs, lib, ... }:
--
--with lib;
- let
-   opt = options.services.rkvm;
-   cfg = config.services.rkvm;
-   toml = pkgs.formats.toml { };
-+  inherit (lib) mkOption mkEnableOption types mkIf;
+@@ -58,7 +58,15 @@ in
+ 
+           } // extraSettings);
+         };
++      };
++
++      passwordFile = mkOption {
++        description = ''
++          Path to a file whose contents will be substituted for {option}`.settings.password` at runtime, to avoid placing the password in the nix store.
+ 
++          The password (i.e., contents of this file) must natch between the server and all connecting clients.
++        '';
++        type = types.nullOr types.path; default = null;
+       };
+     };
+ 
+@@ -114,7 +122,11 @@ in
+ 
+     systemd.services =
+       let
+-        mkBase = component: {
++        mkBase = component:
++        let
++          ccfg = cfg.${component};
++        in
++        {
+           description = "RKVM ${component}";
+           wantedBy = [ "multi-user.target" ];
+           after = {
+@@ -126,11 +138,21 @@ in
+             client = [ "network-online.target" ];
+           }.${component};
+           serviceConfig = {
+-            ExecStart = "${cfg.package}/bin/rkvm-${component} ${toml.generate "rkvm-${component}.toml" cfg.${component}.settings}";
+             Restart = "always";
+             RestartSec = 5;
+             Type = "simple";
+           };
++          script = ''
++            ${cfg.package}/bin/rkvm-${component} ${if ccfg.passwordFile == null then (
++              toml.generate "rkvm-${component}.toml" ccfg.settings
++            ) else ''<(
++                settings=$( cat ${
++                  toml.generate "rkvm-${component}.toml" (ccfg.settings // { password = "REPLACE_PASSWORD"; })
++                } ) || exit
++                password=$( cat ${lib.escapeShellArg ccfg.passwordFile} ) || exit
++                printf '%s\n' "''${settings/REPLACE_PASSWORD/$password}"
++            )''}
++          '';
+         };
+       in
+       {
+diff --git a/nixos/tests/rkvm/default.nix b/nixos/tests/rkvm/default.nix
+index 045933b0fb01..50fdc5312a13 100644
+--- a/nixos/tests/rkvm/default.nix
++++ b/nixos/tests/rkvm/default.nix
+@@ -6,6 +6,7 @@ let
+   #
+   snakeoil-cert = ./cert.pem;
+   snakeoil-key = ./key.pem;
++  snakeoil-password = builtins.path { path = ./password.txt; };
  in
  {
-   meta.maintainers = [ lib.maintainers.NiklasGollenstede ];
- 
--  options.services.rkvm = {
-+  options.services.rkvm = let
-+
-     enable = mkOption {
-       default = cfg.server.enable || cfg.client.enable;
--      defaultText = literalExpression "config.${opt.server.enable} || config.${opt.client.enable}";
-+      defaultText = lib.literalExpression "config.${opt.server.enable} || config.${opt.client.enable}";
-       type = types.bool;
-       description = ''
-         Whether to enable rkvm, a Virtual KVM switch for Linux machines.
-       '';
-     };
- 
--    package = mkPackageOption pkgs "rkvm" { };
-+    package = lib.mkPackageOption pkgs "rkvm" { };
- 
--    server = {
--      enable = mkEnableOption "the rkvm server daemon (input transmitter)";
-+    mkCommonOptions = component: extraSettings: {
-+      enable = mkEnableOption "the rkvm ${component} daemon (input ${
-+        if component == "server" then "transmitter" else "receiver"
-+      })";
- 
-       settings = mkOption {
--        type = types.submodule
--          {
--            freeformType = toml.type;
--            options = {
--              listen = mkOption {
--                type = types.str;
--                default = "0.0.0.0:5258";
--                description = ''
--                  An internet socket address to listen on, either IPv4 or IPv6.
--                '';
--              };
--
--              switch-keys = mkOption {
--                type = types.listOf types.str;
--                default = [ "left-alt" "left-ctrl" ];
--                description = ''
--                  A key list specifying a host switch combination.
--
--                  _A list of key names is available in <https://github.com/htrefil/rkvm/blob/master/switch-keys.md>._
--                '';
--              };
--
--              certificate = mkOption {
--                type = types.path;
--                default = "/etc/rkvm/certificate.pem";
--                description = ''
--                  TLS certificate path.
--
--                  ::: {.note}
--                  This should be generated with {command}`rkvm-certificate-gen`.
--                  :::
--                '';
--              };
--
--              key = mkOption {
--                type = types.path;
--                default = "/etc/rkvm/key.pem";
--                description = ''
--                  TLS key path.
--
--                  ::: {.note}
--                  This should be generated with {command}`rkvm-certificate-gen`.
--                  :::
--                '';
--              };
--
--              password = mkOption {
--                type = types.str;
--                description = ''
--                  Shared secret token to authenticate the client.
--                  Make sure this matches your client's config.
--                '';
--              };
-+        description = "Structured ${component} daemon configuration";
-+        default = { };
-+        type = types.submodule {
-+          freeformType = toml.type;
-+          options = ({
-+
-+            certificate = mkOption {
-+              type = types.path; default = "/etc/rkvm/certificate.pem";
-+              description = ''
-+                Path to the TLS public certificate file.
-+
-+                ::: {.note}
-+                This can be generated with {command}`rkvm-certificate-gen`.
-+                :::
-+              '';
-             };
--          };
- 
--        default = { };
--        description = "Structured server daemon configuration";
-+            password = mkOption {
-+              type = types.nullOr types.str; default = null;
-+              description = ''
-+                Shared **secret** token to authenticate the client.
-+
-+                ::: {.warning}
-+                You should NOT set this option directly, since this is a secret and all options set in nix itself will be world-readable.
-+                Use {option}`..passwordFile` instead.
-+                :::
-+              '';
-+            };
-+
-+          } // extraSettings);
-+        };
-+
+   name = "rkvm";
+@@ -67,9 +68,8 @@ in
+         settings = {
+           server = "10.0.0.1:5258";
+           certificate = snakeoil-cert;
+-          key = snakeoil-key;
+-          password = "snakeoil";
+         };
++        passwordFile = snakeoil-password;
        };
      };
- 
--    client = {
--      enable = mkEnableOption "the rkvm client daemon (input receiver)";
-+  in {
-+    inherit enable package;
- 
--      settings = mkOption {
--        type = types.submodule
--          {
--            freeformType = toml.type;
--            options = {
--              server = mkOption {
--                type = types.str;
--                example = "192.168.0.123:5258";
--                description = ''
--                  An RKVM server's internet socket address, either IPv4 or IPv6.
--                '';
--              };
--
--              certificate = mkOption {
--                type = types.path;
--                default = "/etc/rkvm/certificate.pem";
--                description = ''
--                  TLS ceritficate path.
--
--                  ::: {.note}
--                  This should be generated with {command}`rkvm-certificate-gen`.
--                  :::
--                '';
--              };
--
--              password = mkOption {
--                type = types.str;
--                description = ''
--                  Shared secret token to authenticate the client.
--                  Make sure this matches your server's config.
--                '';
--              };
--            };
--          };
-+    server = mkCommonOptions "server" {
-+
-+      listen = mkOption {
-+        type = types.str;
-+        default = "0.0.0.0:5258";
-+        description = ''
-+          Hostname or IPv4/6 address and port number to listen on.
-+        '';
-+      };
-+
-+      key = mkOption {
-+        type = types.path; default = "/etc/rkvm/key.pem";
-+        description = ''
-+          Path to the TLS private key file (that matches the {option}`.certificate`).
- 
--        default = {};
--        description = "Structured client daemon configuration";
-+          ::: {.warning}
-+          As a secret, this should not be stored in the nix store. Do not add the (unencrypted) file to your repository, and do not use an unquoted path to reference it.
-+          :::
-+        '';
-       };
-+
-+      switch-keys = mkOption {
-+        type = types.listOf types.str;
-+        default = [ "left-alt" "left-ctrl" ];
-+        description = ''
-+          A list of keys that, when pressed simultaneously, switch between the clients registered at the server (for this, the server itself is considered a client).
-+
-+          _A list of available key names is available at <https://github.com/htrefil/rkvm/blob/${cfg.package.version}/switch-keys.md>._
-+        '';
-+      };
-+
-     };
- 
-+    client = mkCommonOptions "client" {
-+      server = mkOption {
-+        type = types.str;
-+        example = "192.168.0.123:5258";
-+        description = ''
-+          An RKVM server's internet socket address, either IPv4 or IPv6.
-+        '';
-+      };
-+    };
    };
- 
-   config = mkIf cfg.enable {
+diff --git a/nixos/tests/rkvm/password.txt b/nixos/tests/rkvm/password.txt
+new file mode 100644
+index 000000000000..583e374d24d2
+--- /dev/null
++++ b/nixos/tests/rkvm/password.txt
+@@ -0,0 +1 @@
++snakeoil

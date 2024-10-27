@@ -1,29 +1,25 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-list: init at 2.3
-Date: Sun, 27 Oct 2024 15:04:39 +0000
-Message-ID: <351468.rc1818119966@nixpkgs.nixlore.dev>
-In-Reply-To: <351468.patch.58893dc7e136@nixpkgs.nixlore.dev>
-References: <351468@nixpkgs.nixlore.dev> <351468.patch.58893dc7e136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: plugin pg_embedding is no longer maintained
+Date: Sun, 27 Oct 2024 15:08:14 +0000
+Message-ID: <351306.rc1818120545@nixpkgs.nixlore.dev>
+In-Reply-To: <351306.rc1818086818@nixpkgs.nixlore.dev>
+References: <351306@nixpkgs.nixlore.dev> <351306.rc1818086818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351468#discussion_r1818119966
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351306#discussion_r1818120545
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bt/btrfs-list/package.nix b/pkgs/by-name/bt/btrfs-list/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  patchPhase = ''
-> +    substituteInPlace btrfs-list --replace-fail /usr/bin/perl ${lib.getExe perl}
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp btrfs-list $out/bin/
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_embedding.nix b/pkgs/servers/sql/postgresql/ext/pg_embedding.nix
+> @@ -25,5 +25,6 @@ stdenv.mkDerivation rec {
+>      maintainers = with maintainers; [ ivan ];
+>      platforms = postgresql.meta.platforms;
+>      license = licenses.asl20;
+> +    knownVulnerabilities = [ "As of Sept 29, 2023, the authors have abandoned the project and strongly encourage using pgvector, which is faster, has more functionality, and is actively maintained: check out the author's instructions to migrate at https://neon.tech/docs/extensions/pg_embedding#migrate-from-pg_embedding-to-pgvector" ];
 
-```suggestion
-    install -Dm755 btrfs-list -t $out/bin
-```
+Eh, that's one of the cases where the RFC127 problems infrastructure would be super-useful.
+I do recall discussions where this approach was rejected since knownVulernabilities is supposed to be used for - well - vulnerabilities.
+
+What prevents us from removing the package entirely though? If it's dead and there's a documented migration path. If people need more time for updating, they can still pull in the extension from an older nixpkgs and override it to build against a newer postgresql.

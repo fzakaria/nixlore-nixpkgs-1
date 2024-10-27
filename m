@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mlflow: 2.16.2 -> 2.17.2
-Date: Sun, 27 Oct 2024 02:27:27 +0000
-Message-ID: <351550.patch.26b46c0cf611@nixpkgs.nixlore.dev>
-In-Reply-To: <351550@nixpkgs.nixlore.dev>
-References: <351550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Enable systemd-machine-id-commit.service
+Date: Sun, 27 Oct 2024 02:35:45 +0000
+Message-ID: <351151.c2439811304@nixpkgs.nixlore.dev>
+In-Reply-To: <351151@nixpkgs.nixlore.dev>
+References: <351151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351550/commits/26b46c0cf611e79655d7a65b03105326e98bd76f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351151#issuecomment-2439811304
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mlflow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
-index ab01d055627f..6e0b46f058eb 100644
---- a/pkgs/development/python-modules/mlflow/default.nix
-+++ b/pkgs/development/python-modules/mlflow/default.nix
-@@ -70,14 +70,14 @@
- 
- buildPythonPackage rec {
-   pname = "mlflow";
--  version = "2.16.2";
-+  version = "2.17.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mlflow";
-     repo = "mlflow";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7W1gpVgJSN/iXoW987eCHfcOeE3D/ZJ2W/eilDdzOww=";
-+    hash = "sha256-s3t6RAJh129d5XJKtMNxS0wgGO4mKbAfMCXDBXEKBxM=";
-   };
- 
-   # Remove currently broken dependency `shap`, a model explainability package.
+This does not work well with https://github.com/nix-community/impermanence (or more precisely, the other way around), since when `/etc/machine-id` is persisted by impermanence, it's created as a bind mount, unintentionally triggering `systemd-machine-id-commit.service`. Some workaround should be implemented on impermanence side.

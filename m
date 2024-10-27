@@ -1,38 +1,38 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] critcl: 3.2 -> 3.3.1
-Date: Sun, 27 Oct 2024 09:36:34 +0000
-Message-ID: <351609.patch.ca87f77f998c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tcllib: 1.21 -> 2.0
+Date: Sun, 27 Oct 2024 09:36:35 +0000
+Message-ID: <351609.patch.0a5ec4984cf4@nixpkgs.nixlore.dev>
 In-Reply-To: <351609@nixpkgs.nixlore.dev>
 References: <351609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351609/commits/ca87f77f998c51b6297b307f1a0bdf725c47b64e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351609/commits/0a5ec4984cf45f8e798700ff01e98f11f53dbfee
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Note: This update needs critcl>=3.3 (updated in the previous commit),
+otherwise accelerators won't be built.
 ---
- pkgs/development/tcl-modules/critcl/default.nix | 4 ++--
+ pkgs/development/tcl-modules/by-name/tc/tcllib/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tcl-modules/critcl/default.nix b/pkgs/development/tcl-modules/critcl/default.nix
-index 4dda4292eb64..a1d69dbe246c 100644
---- a/pkgs/development/tcl-modules/critcl/default.nix
-+++ b/pkgs/development/tcl-modules/critcl/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/tcl-modules/by-name/tc/tcllib/package.nix b/pkgs/development/tcl-modules/by-name/tc/tcllib/package.nix
+index 8ec83df8b6ed..bfccba88fa66 100644
+--- a/pkgs/development/tcl-modules/by-name/tc/tcllib/package.nix
++++ b/pkgs/development/tcl-modules/by-name/tc/tcllib/package.nix
+@@ -7,11 +7,11 @@
  
  mkTclDerivation rec {
-   pname = "critcl";
--  version = "3.2";
-+  version = "3.3.1";
+   pname = "tcllib";
+-  version = "1.21";
++  version = "2.0";
  
-   src = fetchFromGitHub {
-     owner = "andreas-kupries";
-     repo = "critcl";
-     rev = version;
--    hash = "sha256-IxScn9ZTlqD9mG9VJLG+TtplLFhhahOiFhQCjxp22Uk=";
-+    hash = "sha256-LBTAuwTrvwj42vo/TXVSUK8euxHgvSLai23e1jmhMso=";
+   src = fetchzip {
+     url = "mirror://sourceforge/tcllib/tcllib-${version}.tar.gz";
+-    hash = "sha256-p8thpRpC+9k/LvbBFaSOIpDXuhMlEWhs0qbrjtKcTzQ=";
++    hash = "sha256-LoY6y7p9n1dXk4eSa/HuyA4bIXa0rN7F2OGESk2tROI=";
    };
  
-   buildInputs = [
+   nativeBuildInputs = lib.optional withCritcl critcl;

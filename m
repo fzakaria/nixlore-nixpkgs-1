@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jtbl: init at 1.6.0
-Date: Sun, 27 Oct 2024 05:10:55 +0000
-Message-ID: <346699.merged.1730005855@nixpkgs.nixlore.dev>
-In-Reply-To: <346699@nixpkgs.nixlore.dev>
-References: <346699@nixpkgs.nixlore.dev>
+Subject: Re: Postgres service module blocks WAL restoration
+Date: Sun, 27 Oct 2024 10:18:59 +0000
+Message-ID: <346886.c2439943452@nixpkgs.nixlore.dev>
+In-Reply-To: <346886@nixpkgs.nixlore.dev>
+References: <346886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346699
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346886#issuecomment-2439943452
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b27470a8fdc9babf169c3c6bc0c23ceffa42e977.
+> The while loop before only checks for any connection. Imho, this is clearly wrong.
+
+Yeah, that's probably the culprit. That postgresql is up is guaranteed there anyways because ExecStartPost gets invoked _after_ psotgresql notified systemd about being able to accept connections.

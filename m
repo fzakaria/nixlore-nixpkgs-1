@@ -1,45 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python311Packages.langchain-openai: disable failing test
+Subject: Package request: planka
 Date: Sun, 27 Oct 2024 05:11:55 +0000
-Message-ID: <351565.patch.510f48f0b928@nixpkgs.nixlore.dev>
-In-Reply-To: <351565@nixpkgs.nixlore.dev>
-References: <351565@nixpkgs.nixlore.dev>
+Message-ID: <351566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351565/commits/510f48f0b9280c33863c0a0c032a7df60405490f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351566
+X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langchain-openai/default.nix          | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
-index e58b03a7d2cd..ee733d90523c 100644
---- a/pkgs/development/python-modules/langchain-openai/default.nix
-+++ b/pkgs/development/python-modules/langchain-openai/default.nix
-@@ -72,17 +72,18 @@ buildPythonPackage rec {
- 
-   disabledTests = [
-     # These tests require network access
-+    "test__convert_dict_to_message_tool_call"
-     "test__get_encoding_model"
--    "test_get_token_ids"
--    "test_azure_openai_secrets"
-     "test_azure_openai_api_key_is_secret_string"
--    "test_get_num_tokens_from_messages"
-     "test_azure_openai_api_key_masked_when_passed_from_env"
-     "test_azure_openai_api_key_masked_when_passed_via_constructor"
-+    "test_azure_openai_secrets"
-     "test_azure_openai_uses_actual_secret_value_from_secretstr"
-     "test_azure_serialized_secrets"
--    "test_openai_get_num_tokens"
-     "test_chat_openai_get_num_tokens"
-+    "test_get_num_tokens_from_messages"
-+    "test_get_token_ids"
-+    "test_openai_get_num_tokens"
-   ];
- 
-   pythonImportsCheck = [ "langchain_openai" ];
+The realtime kanban board for workgroups built with React and Redux
+
+**Metadata**
+
+* homepage URL: https://planka.app/
+* source URL: https://github.com/plankanban/planka
+* license: AGPL3+
+* platforms: linux
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/351566

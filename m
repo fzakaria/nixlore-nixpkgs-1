@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/swapspace: init module
-Date: Sat, 26 Oct 2024 14:42:04 +0000
-Message-ID: <348588.c2439606059@nixpkgs.nixlore.dev>
-In-Reply-To: <348588@nixpkgs.nixlore.dev>
-References: <348588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: fix cross build
+Date: Sun, 27 Oct 2024 03:51:05 +0000
+Message-ID: <348566.c2439830396@nixpkgs.nixlore.dev>
+In-Reply-To: <348566@nixpkgs.nixlore.dev>
+References: <348566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348588#issuecomment-2439606059
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348566#issuecomment-2439830396
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij maybe a nixos VM test would be useful? To check that everything starts correctly.
+This must target `staging` branch as it rebuilds too much

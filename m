@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mlbdd: 0.7.2 -> 0.7.3
-Date: Sun, 27 Oct 2024 13:15:23 +0000
-Message-ID: <348255.merged.1730034923@nixpkgs.nixlore.dev>
-In-Reply-To: <348255@nixpkgs.nixlore.dev>
-References: <348255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret: 0-unstable-2024-08-01 -> 67
+Date: Sun, 27 Oct 2024 18:50:06 +0000
+Message-ID: <348160.c2440134893@nixpkgs.nixlore.dev>
+In-Reply-To: <348160@nixpkgs.nixlore.dev>
+References: <348160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348255
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348160#issuecomment-2440134893
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f59db697ef71a9cbebd11cc81d87d184866382ff.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4756

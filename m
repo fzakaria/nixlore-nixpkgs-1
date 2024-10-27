@@ -1,27 +1,29 @@
-From: "Mx2uller" <Mx2uller@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sview: init at 20_08
-Date: Sun, 27 Oct 2024 16:16:19 +0000
-Message-ID: <344922.rc1818133703@nixpkgs.nixlore.dev>
-In-Reply-To: <344922.rc1818084977@nixpkgs.nixlore.dev>
-References: <344922@nixpkgs.nixlore.dev> <344922.rc1818084977@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 16:17:07 +0000
+Message-ID: <344922.rc1818133833@nixpkgs.nixlore.dev>
+In-Reply-To: <344922.patch.87055703b362@nixpkgs.nixlore.dev>
+References: <344922@nixpkgs.nixlore.dev> <344922.patch.87055703b362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344922#discussion_r1818133703
-X-GitHub-Login: Mx2uller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344922#discussion_r1818133833
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sv/sview/package.nix b/pkgs/by-name/sv/sview/package.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    homepage = "https://www.sview.ru/en/";
-> +    license = with licenses; [
-> +      cc-by-40
-> +      gpl3Only
-> +    ];
-> +    maintainers = with maintainers; [ mx2uller ];
-> +    mainProgram = "sview";
-> +    platforms = platforms.linux;
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -14508,6 +14508,12 @@
+>      githubId = 38578268;
+>      name = "Morgan Wolfe";
+>    };
+> +  mx2uller = {
+> +    email = "mx2uller@proton.me";
+> +    github = "mx2uller";
+> +    githubId = 93703653;
+> +    name = "Marko Muller";
 
-I can't test on windows or mac, so I only included linux.
+```suggestion
+    name = "Marko Müller";
+```
+I think we can handle unicode symbols here :)

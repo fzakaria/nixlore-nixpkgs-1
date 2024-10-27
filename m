@@ -1,15 +1,26 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.passlib: fix passlib.pwd
-Date: Sun, 27 Oct 2024 08:52:02 +0000
-Message-ID: <351332.c2439912735@nixpkgs.nixlore.dev>
-In-Reply-To: <351332@nixpkgs.nixlore.dev>
-References: <351332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnsmonster: 0.9.9 -> 1.0.0
+Date: Sun, 27 Oct 2024 08:52:44 +0000
+Message-ID: <351449.c2439912923@nixpkgs.nixlore.dev>
+In-Reply-To: <351449@nixpkgs.nixlore.dev>
+References: <351449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351332#issuecomment-2439912735
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351449#issuecomment-2439912923
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please target `staging` with this PR (to avoid notifying everyone in case of a wrong merge please mark it as a draft before pushing and undraft it afterwards)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 351449`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dnsmonster

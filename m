@@ -1,27 +1,29 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grap: fix build
-Date: Sun, 27 Oct 2024 09:28:20 +0000
-Message-ID: <350401.rc1818021787@nixpkgs.nixlore.dev>
-In-Reply-To: <350401.patch.017ff7e49610@nixpkgs.nixlore.dev>
-References: <350401@nixpkgs.nixlore.dev> <350401.patch.017ff7e49610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] versatiles: init at 0.12.10
+Date: Sun, 27 Oct 2024 09:40:44 +0000
+Message-ID: <350343.rc1818024108@nixpkgs.nixlore.dev>
+In-Reply-To: <350343.patch.caad3ec53067@nixpkgs.nixlore.dev>
+References: <350343@nixpkgs.nixlore.dev> <350343.patch.caad3ec53067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350401#discussion_r1818021787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350343#discussion_r1818024108
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grap/package.nix b/pkgs/by-name/gr/grap/package.nix
-> @@ -9,25 +9,29 @@
+> diff --git a/pkgs/by-name/ve/versatiles/package.nix b/pkgs/by-name/ve/versatiles/package.nix
+> @@ -0,0 +1,51 @@
 > [...]
->      repo = "grap";
-> -    rev = "v${version}";
-> -    sha256 = "1fkdi7adfffxg1k4h6r9i69i3wi93s44c1j4cvr69blxsfh0mcnc";
-> +    rev = "refs/tags/v${finalAttrs.version}";
-> +    hash = "sha256-zLIKoNOdrmTyZkQGRogeKfIRk4kpG0hmeN0519SJbbo=";
->    };
->  
-> +  python = (python3.withPackages (ps: with ps; [ setuptools ]));
+> +    "--skip tools::serve::tests::test_remote"
+> +    "--skip utils::io::data_reader_http"
+> +    "--skip utils::io::data_reader_http::tests::read_range_git"
+> +    "--skip utils::io::data_reader_http::tests::read_range_googleapis"
+> +  ];
+> +
+> +  meta = {
+> +    description = "A toolbox for converting, checking and serving map tiles in various formats.";
 
-Also this dumb workaround
+```suggestion
+    description = "Toolbox for converting, checking and serving map tiles in various formats";
+```

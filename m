@@ -1,17 +1,25 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alvr: build from source
-Date: Sat, 26 Oct 2024 15:24:20 +0000
-Message-ID: <308097.c2439619864@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 10:48:24 +0000
+Message-ID: <308097.c2439964100@nixpkgs.nixlore.dev>
 In-Reply-To: <308097@nixpkgs.nixlore.dev>
 References: <308097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2439619864
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2439964100
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm all in for merging this PR, and figuring something else out in another PR. The flatpack is very outdated as of now, and if people want to run that, they can either pin the nixpkgs version, OR just run the flatpack. This PR seems to be dragging out at this point, trying to make it perfect :)
+@DaRacci @NovaViper @michaelblakeman @Pandapip1 would any of you be opposed to merging this as-is (no CUDA support), and then doing the following (could just react with :+1:  or :-1: , I just want to get your feedback, since you're the ones it might affect :smile:  ):
 
-Agreed. We could open an issue to track the no hardware encoding on Nvidia thing perhaps, once this is merged? As well as a separate PR to update  to 20.11.1 maybe
+1. New PR which updates ALVR to 20.11.1
+2. Make a  new PR `alvr-bin` with the drv that @DaRacci wrote (cuda-support)
+3. Issue tracking that alvr from source does not have any CUDA support
+
+I don't think we can expect that that @jopejoe1 continue to work on this, as they might be time/energy/overhead/interest constrained. 
+
+Alternatives would be to open another PR with the changes from here + some alvr-bin.
+
+Also, I've tried adding cuda support, but 1. I know NOTHING about cuda 2. I don't have any nvidia GPU to try it out on. So I've basically just looked at other packages, and tried to make sense of it. Maybe someone could try these changes and play around with it? https://github.com/eyJhb/nixpkgs/commit/ff18c1bfa498c6a79fb3ea5207678bc79be44e45

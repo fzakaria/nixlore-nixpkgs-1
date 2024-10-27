@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytt: refactor
-Date: Sun, 27 Oct 2024 10:37:09 +0000
-Message-ID: <350668.merged.1730025429@nixpkgs.nixlore.dev>
-In-Reply-To: <350668@nixpkgs.nixlore.dev>
-References: <350668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recaf: init at 4.0-unstable-2024-12-11
+Date: Sun, 27 Oct 2024 12:05:45 +0000
+Message-ID: <350589.c2439987354@nixpkgs.nixlore.dev>
+In-Reply-To: <350589@nixpkgs.nixlore.dev>
+References: <350589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350668
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350589#issuecomment-2439987354
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aee33281ab2e0f951125ce362cfe61fcd62f9993.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4755

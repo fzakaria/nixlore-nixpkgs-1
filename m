@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] btop: add rocm version
-Date: Fri, 25 Oct 2024 20:29:35 +0000
-Message-ID: <326273.c2438738295@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 05:56:48 +0000
+Message-ID: <326273.merged.1730008608@nixpkgs.nixlore.dev>
 In-Reply-To: <326273@nixpkgs.nixlore.dev>
 References: <326273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326273#issuecomment-2438738295
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326273
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4745
+Merged into master as 0f070ffcfaf2234cf789226de12c951d135b63c1.

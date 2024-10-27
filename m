@@ -1,24 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytmdesktop: 2.0.5 -> 2.0.6
-Date: Sun, 27 Oct 2024 19:46:23 +0000
-Message-ID: <351671.c2440152026@nixpkgs.nixlore.dev>
-In-Reply-To: <351671@nixpkgs.nixlore.dev>
-References: <351671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages.*Hook: support `__structuredAttrs = true` (the easier ones)
+Date: Sun, 27 Oct 2024 19:47:00 +0000
+Message-ID: <351734.rc1818168836@nixpkgs.nixlore.dev>
+In-Reply-To: <351734.patch.69f4871514c0@nixpkgs.nixlore.dev>
+References: <351734@nixpkgs.nixlore.dev> <351734.patch.69f4871514c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351671#issuecomment-2440152026
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734#discussion_r1818168836
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/interpreters/python/hooks/pypa-build-hook.sh b/pkgs/development/interpreters/python/hooks/pypa-build-hook.sh
+> @@ -1,14 +1,26 @@
+> [...]
+>      echo "Creating a wheel..."
+> -    @build@/bin/pyproject-build --no-isolation --outdir dist/ --wheel $pypaBuildFlags
+> +    echoCmd 'pypa build flags' "${flagsArray[@]}"
+> +    @build@/bin/pyproject-build "${flagsArray[@]}"
+>      echo "Finished creating a wheel..."
+>  
+> +    unset flagsArray
+> +
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-351671-to-release-24.05 origin/release-24.05
-cd .worktree/backport-351671-to-release-24.05
-git switch --create backport-351671-to-release-24.05
-git cherry-pick -x fbd58d880ea9d906f582c6b73ca358608ee55eb1
+leftover
+
+```suggestion
 ```

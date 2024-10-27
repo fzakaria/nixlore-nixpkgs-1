@@ -1,27 +1,29 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "NiklasGollenstede" <NiklasGollenstede@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sioyek: fix typo in darwin build steps
-Date: Sun, 27 Oct 2024 10:57:25 +0000
-Message-ID: <348045.c2439966510@nixpkgs.nixlore.dev>
-In-Reply-To: <348045@nixpkgs.nixlore.dev>
-References: <348045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firefox: expose package
+Date: Sun, 27 Oct 2024 18:08:21 +0000
+Message-ID: <347748.rc1818152549@nixpkgs.nixlore.dev>
+In-Reply-To: <347748.patch.3e1702616341@nixpkgs.nixlore.dev>
+References: <347748@nixpkgs.nixlore.dev> <347748.patch.3e1702616341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348045#issuecomment-2439966510
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347748#discussion_r1818152549
+X-GitHub-Login: NiklasGollenstede
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 348045` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
+> @@ -81,14 +81,38 @@ in
+> [...]
+> +          extraPrefsFiles =
+> +            old.extraPrefsFiles or [ ]
+> +            ++ cfg.autoConfigFiles
+> +            ++ [ (pkgs.writeText "firefox-autoconfig.js" cfg.autoConfig) ];
+> +          nativeMessagingHosts = old.nativeMessagingHosts or [ ] ++ cfg.nativeMessagingHosts.packages;
+> +          cfg = (old.cfg or { }) // cfg.wrapperConfig;
+> +        });
+> +      '';
 
-  1 package failed to build:
+I think either in the `description` or instead or a repetition of the code (if I want the code, I look at the sources, no?) as `default`, there should be a prosa description of what the `finalPackage` is. E.g.:
 
-- sioyek
-
-Failing with:
-```
-  In file included from /nix/store/8hlj5zsx64mfj4l3889n94wdadp9s7fm-apple-framework-IOKit-12.3/Library/Frameworks/IOKit.framework/Headers/IOKitLib.h:52:
-* /nix/store/8hlj5zsx64mfj4l3889n94wdadp9s7fm-apple-framework-IOKit-12.3/Library/Frameworks/IOKit.framework/Headers/OSMessageNotification.h:120:53: error: expected ';' after top level declarator
-  typedef natural_t OSAsyncReference[kOSAsyncRefCount] __kernel_ptr_semantics;
-```
-Currently at NixCon I might have time later to have a closer l👀k…
+> The input `.package` with `.autoConfig`, `.nativeMessagingHosts`, `.wrapperConfig`, etc, applied to it.

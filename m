@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: curl: (77) error setting certificate file
-Date: Sun, 27 Oct 2024 16:38:37 +0000
-Message-ID: <351312.c2440091610@nixpkgs.nixlore.dev>
-In-Reply-To: <351312@nixpkgs.nixlore.dev>
-References: <351312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] structorizer: 3.32-22 -> 3.32-23
+Date: Sun, 27 Oct 2024 16:39:28 +0000
+Message-ID: <351322.c2440091886@nixpkgs.nixlore.dev>
+In-Reply-To: <351322@nixpkgs.nixlore.dev>
+References: <351322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351312#issuecomment-2440091610
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351322#issuecomment-2440091886
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-review` now works for me.
+oh well, superseded by #351701

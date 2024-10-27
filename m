@@ -1,29 +1,29 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parpd: init 2.3.0
-Date: Sun, 27 Oct 2024 15:49:44 +0000
-Message-ID: <346418.rc1818128666@nixpkgs.nixlore.dev>
-In-Reply-To: <346418.patch.b84c307eb05f@nixpkgs.nixlore.dev>
-References: <346418@nixpkgs.nixlore.dev> <346418.patch.b84c307eb05f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.smartskip: init at 0-unstable-2023-11-25
+Date: Sun, 27 Oct 2024 15:50:59 +0000
+Message-ID: <346294.rc1818128863@nixpkgs.nixlore.dev>
+In-Reply-To: <346294.patch.5dbb64eb043f@nixpkgs.nixlore.dev>
+References: <346294@nixpkgs.nixlore.dev> <346294.patch.5dbb64eb043f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346418#discussion_r1818128666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346294#discussion_r1818128863
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/parpd/package.nix b/pkgs/by-name/pa/parpd/package.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/applications/video/mpv/scripts/smartskip.nix b/pkgs/applications/video/mpv/scripts/smartskip.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +    rev = "refs/tags/v${finalAttrs.version}";
-> +    hash = "sha256-6qmoAW9jm7xMRHZUMQLpe0N+UeVnQP8dC4+Iq+d5Eaw=";
+> +    sha256 = "sha256-95CAKjBRELX2f7oWSHFWJnI0mikAoxhfUphe9k51Qf4=";
 > +  };
+> +  passthru.scriptName = "SmartSkip.lua";
 > +
-> +  passthru.updateScript = nix-update-script { };
+> +  passthru.updateScript = unstableGitUpdater { };
 > +
 > +  meta = {
-> +    homepage = "https://github.com/NetworkConfiguration/parpd";
+> +    description = "Automatically or manually skip opening, intro, outro, and preview, like never before. Jump to next file, previous file, and save your chapter changes!";
 
 ```suggestion
-    homepage = "https://roy.marples.name/projects/parpd";
+    description = "Automatically or manually skip opening, intro, outro, and preview";
 ```

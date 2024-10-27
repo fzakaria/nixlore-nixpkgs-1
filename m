@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "benjaminedwardwebb" <benjaminedwardwebb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dmenu-rs: refactor to add variant with enabled plugins
-Date: Sun, 27 Oct 2024 22:32:05 +0000
-Message-ID: <333837.rc1818196628@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 22:34:15 +0000
+Message-ID: <333837.rc1818197032@nixpkgs.nixlore.dev>
 In-Reply-To: <333837.rc1818186934@nixpkgs.nixlore.dev>
 References: <333837@nixpkgs.nixlore.dev> <333837.rc1818186934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333837#discussion_r1818196628
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333837#discussion_r1818197032
+X-GitHub-Login: benjaminedwardwebb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  enablePlugins ? false,
 > +}:
 
-> Do you prefer the sections to have a comment (e.g., `nativeBuildInputs`) as well?
-
-I tend to do so when I package things. Again, this is quite subjective.
+Well then I'll follow your lead, since you are the one here commenting on the PR. :)

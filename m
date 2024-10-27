@@ -1,65 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tinygrad: add optional-dependencies
-Date: Sun, 27 Oct 2024 16:56:36 +0000
-Message-ID: <351006.c2440098060@nixpkgs.nixlore.dev>
-In-Reply-To: <351006@nixpkgs.nixlore.dev>
-References: <351006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-mfa3: init at 0.13.0
+Date: Sun, 27 Oct 2024 16:59:03 +0000
+Message-ID: <350697.rc1818141518@nixpkgs.nixlore.dev>
+In-Reply-To: <350697.patch.0995809cca85@nixpkgs.nixlore.dev>
+References: <350697@nixpkgs.nixlore.dev> <350697.patch.0995809cca85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351006#issuecomment-2440098060
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350697#discussion_r1818141518
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/django-mfa3/default.nix b/pkgs/development/python-modules/django-mfa3/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  # qrcode 8.0 not supported yet
+> +  # See https://github.com/xi/django-mfa3/pull/14
+> +  pythonRelaxDeps = [ "qrcode" ];
+> +
+> +  nativeCheckInputs = [ coverage ];
+> +
+> +  checkPhase = ''
+> +    coverage run -m django test --settings tests.settings
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 351006`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- exo
-- exo.dist
-- python311Packages.tinygrad
-- python311Packages.tinygrad.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- exo
-- exo.dist
-- python311Packages.tinygrad
-- python311Packages.tinygrad.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.tinygrad
-- python311Packages.tinygrad.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- exo
-- exo.dist
-- python311Packages.tinygrad
-- python311Packages.tinygrad.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
+Do we must run coverage? Since we don't really do anything with it, it would be nicer to omit them.

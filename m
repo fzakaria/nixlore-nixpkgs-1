@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crystalline: 0.14.1 -> 0.15.0
-Date: Sun, 27 Oct 2024 11:54:13 +0000
-Message-ID: <351636.patch.5751539661ae@nixpkgs.nixlore.dev>
-In-Reply-To: <351636@nixpkgs.nixlore.dev>
-References: <351636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-poppler: init at 0.4.1
+Date: Sun, 27 Oct 2024 11:54:17 +0000
+Message-ID: <351620.rc1818072052@nixpkgs.nixlore.dev>
+In-Reply-To: <351620.patch.aa8854e169ac@nixpkgs.nixlore.dev>
+References: <351620@nixpkgs.nixlore.dev> <351620.patch.aa8854e169ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351636/commits/5751539661ae7b73415474ebea16932cb72dab54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351620#discussion_r1818072052
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/language-servers/crystalline/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/python-poppler/default.nix b/pkgs/development/python-modules/python-poppler/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  pythonImportCheck = [ "poppler" ];
+> +
+> +  meta = {
+> +    description = "Python binding to poppler-cpp";
+> +    homepage = "https://github.com/cbrunet/python-poppler";
+> +    changelog = "https://cbrunet.net/python-poppler/changelog.html";
+> +    license = lib.licenses.gpl2Only;
 
-diff --git a/pkgs/development/tools/language-servers/crystalline/default.nix b/pkgs/development/tools/language-servers/crystalline/default.nix
-index 6ffb002ca7a7..3f59e57bdb01 100644
---- a/pkgs/development/tools/language-servers/crystalline/default.nix
-+++ b/pkgs/development/tools/language-servers/crystalline/default.nix
-@@ -7,7 +7,7 @@
- }:
- 
- let
--  version = "0.14.1";
-+  version = "0.15.0";
- in
- crystal.buildCrystalPackage {
-   pname = "crystalline";
-@@ -17,7 +17,7 @@ crystal.buildCrystalPackage {
-     owner = "elbywan";
-     repo = "crystalline";
-     rev = "v${version}";
--    hash = "sha256-Z5gEuyK3MeFaIuzr+SdZ6dphSGEqL4fQ+cOwDW1Y3go=";
-+    hash = "sha256-6ZAogEuOJH1QQ6NSJ+8KZUSFSgQAcvd4U9vWNAGix/M=";
-   };
- 
-   format = "crystal";
+According to the file headers (e.g., https://github.com/cbrunet/python-poppler/blob/master/src/poppler/__init__.py) it looks like `GPLv2+`.
+
+```suggestion
+    license = lib.licenses.gpl2Plus;
+```

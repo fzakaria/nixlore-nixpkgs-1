@@ -1,39 +1,24 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blender: 4.2.2 -> 4.2.3
-Date: Sun, 27 Oct 2024 20:15:59 +0000
-Message-ID: <351745.patch.738a56dd072e@nixpkgs.nixlore.dev>
-In-Reply-To: <351745@nixpkgs.nixlore.dev>
-References: <351745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages.*Hook: support `__structuredAttrs = true` (the easier ones)
+Date: Sun, 27 Oct 2024 20:16:04 +0000
+Message-ID: <351734.r2397616519@nixpkgs.nixlore.dev>
+In-Reply-To: <351734@nixpkgs.nixlore.dev>
+References: <351734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351745/commits/738a56dd072ed7c7e701fb2eafd421704eca9bca
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734#pullrequestreview-2397616519
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assets repo is unchanged.
----
- pkgs/applications/misc/blender/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 1a9ea4fd5ea4..7d89339da102 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -108,13 +108,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "blender";
--  version = "4.2.2";
-+  version = "4.2.3";
- 
-   srcs = [
-     (fetchzip {
-       name = "source";
-       url = "https://download.blender.org/source/blender-${finalAttrs.version}.tar.xz";
--      hash = "sha256-wv9EwB4DXSVS5K+lb+7gU3pTrMDO/ELeV2eErivfsWU=";
-+      hash = "sha256-58wgduTHGfuYohaPjNuAnLFrpXOosEYOk5gJvbxTlQk=";
-     })
-     (fetchgit {
-       name = "assets";
+Just read through, so far. Now we need packages that actually make use of those flags and test them with structuredAttrs and without:
+
+- `pipBuildFlags`... is not used at all, so no useful package to test.
+- `pipInstallFlags`.. used 3 times, but only with a single flag. Not useful to test.
+- `pypaBuildFlags` could be tested with `pillow-jpls`. This should fail with structuredAttrs on master/staging, if I'm not mistaken, but pass with structuredAttrs in this PR.
+- `pythonImportsCheck` should be tested carefully with one of the many packages that has multiple items set. This would likely fail silently with structuredAttrs on master/staging, only testing the first list item, but would test all of them with this branch.
+- `pythonNamespaces` also needs to be checked manually, to confirm the cleanup was in fact broken when multiple namespaces were given with structuredAttrs, but is fixed now.
+- `pythonRelaxDeps` and `pythonRemoveDeps` should equally be tested manually - the build with structuredAttrs would probably not outright fail, yet, but the metadata file be subtly broken. Should be fixed with this branch.

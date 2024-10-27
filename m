@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apkeditor: init at 1.4.1
-Date: Sun, 27 Oct 2024 00:12:24 +0000
-Message-ID: <349470.rc1817953970@nixpkgs.nixlore.dev>
-In-Reply-To: <349470.rc1814636638@nixpkgs.nixlore.dev>
-References: <349470@nixpkgs.nixlore.dev> <349470.rc1814636638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tpi: init at 1.0.6
+Date: Sun, 27 Oct 2024 06:06:45 +0000
+Message-ID: <349522.r2397412643@nixpkgs.nixlore.dev>
+In-Reply-To: <349522@nixpkgs.nixlore.dev>
+References: <349522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349470#discussion_r1817953970
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349522#pullrequestreview-2397412643
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apkeditor/package.nix b/pkgs/by-name/ap/apkeditor/package.nix
+Approved.
 
-Since we are now packaging it from source, what's the reason to keep the bin variant?
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

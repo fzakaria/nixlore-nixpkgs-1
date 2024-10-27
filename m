@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] charge-lnd: fix build
-Date: Sun, 27 Oct 2024 03:55:28 +0000
-Message-ID: <351155.merged.1730001328@nixpkgs.nixlore.dev>
-In-Reply-To: <351155@nixpkgs.nixlore.dev>
-References: <351155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intiface-central: 2.6.0 -> 2.6.4
+Date: Sun, 27 Oct 2024 03:59:09 +0000
+Message-ID: <351191.merged.1730001549@nixpkgs.nixlore.dev>
+In-Reply-To: <351191@nixpkgs.nixlore.dev>
+References: <351191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351155
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351191
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cefb70fa51064cc914c9e0bd59fe60df11e2e319.
+Merged into master as faef69434eb57cd63420363ad84332a6b89463ae.

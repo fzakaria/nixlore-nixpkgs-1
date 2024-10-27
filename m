@@ -1,47 +1,54 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "Graham Bennett" <graham@grahambennett.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [wip] triton-bin: fix build
-Date: Sun, 27 Oct 2024 11:23:50 +0000
-Message-ID: <351627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] [wip] triton-bin: fix build
+Date: Sun, 27 Oct 2024 11:23:51 +0000
+Message-ID: <351627.patch.5b6f6282c8cc@nixpkgs.nixlore.dev>
+In-Reply-To: <351627@nixpkgs.nixlore.dev>
+References: <351627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351627/commits/5b6f6282c8ccb4c280faf6c69c311ebfc74e1162
 X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Potential fix for #350117
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/python-modules/triton/bin.nix | 25 ++-----------------
+ 1 file changed, 2 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351627
-base-commit: 23664a7358c599dd4f975f16cea0865bf423e83d
+diff --git a/pkgs/development/python-modules/triton/bin.nix b/pkgs/development/python-modules/triton/bin.nix
+index 98c8da68a4d1..b6c3fca66fdd 100644
+--- a/pkgs/development/python-modules/triton/bin.nix
++++ b/pkgs/development/python-modules/triton/bin.nix
+@@ -51,29 +51,8 @@ buildPythonPackage rec {
+   # If this breaks, consider replacing with "${cuda_nvcc}/bin/ptxas"
+   postFixup =
+     ''
+-      chmod +x "$out/${python.sitePackages}/triton/third_party/cuda/bin/ptxas"
+-    ''
+-    + (
+-      let
+-        # Bash was getting weird without linting,
+-        # but basically upstream contains [cc, ..., "-lcuda", ...]
+-        # and we replace it with [..., "-lcuda", "-L/run/opengl-driver/lib", "-L$stubs", ...]
+-        old = [ "-lcuda" ];
+-        new = [
+-          "-lcuda"
+-          "-L${addDriverRunpath.driverLink}"
+-          "-L${cudaPackages.cuda_cudart}/lib/stubs/"
+-        ];
+-
+-        quote = x: ''"${x}"'';
+-        oldStr = lib.concatMapStringsSep ", " quote old;
+-        newStr = lib.concatMapStringsSep ", " quote new;
+-      in
+-      ''
+-        substituteInPlace $out/${python.sitePackages}/triton/common/build.py \
+-          --replace '${oldStr}' '${newStr}'
+-      ''
+-    );
++      chmod +x "$out/${python.sitePackages}/triton/backends/nvidia/bin/ptxas"
++    '';
+ 
+   meta = with lib; {
+     description = "Language and compiler for custom Deep Learning operations";

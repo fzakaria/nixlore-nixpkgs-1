@@ -1,20 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ebr" <ebr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softether: 4.38 -> 4.41
-Date: Sat, 26 Oct 2024 09:15:50 +0000
-Message-ID: <343981.r2397082417@nixpkgs.nixlore.dev>
-In-Reply-To: <343981@nixpkgs.nixlore.dev>
-References: <343981@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] AMD GPUs and NixOS - 'Cannot find target for triple amdgcn-- Unable to find target for this triple (no targets are registered)'.
+Date: Sun, 27 Oct 2024 01:15:37 +0000
+Message-ID: <343806.c2439790943@nixpkgs.nixlore.dev>
+In-Reply-To: <343806@nixpkgs.nixlore.dev>
+References: <343806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343981#pullrequestreview-2397082417
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343806#issuecomment-2439790943
+X-GitHub-Login: ebr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The fix suggested in https://github.com/signalapp/Signal-Desktop/issues/6855 worked for me on Framework16, which has an integrated AMD Phoenix1 GPU.
 
-Looks good on my end.
-I will let @RossComputerGuy have a final look and merge if everything is fine.
+```
+export LIBVA_DRIVER_NAME="vdpau"
+```
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+downgrading or uninstalling `mesa-va-drivers` did _not_ work.
+same linked issue suggests this _might be_ also related to ROCm being installed. But I have not uninstalled it to verify.

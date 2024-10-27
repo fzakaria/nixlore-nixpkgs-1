@@ -1,15 +1,32 @@
-From: "emberdart" <emberdart@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freedv: 1.9.9.1 -> 1.9.9.2
-Date: Fri, 25 Oct 2024 19:57:57 +0000
-Message-ID: <318405.c2438690086@nixpkgs.nixlore.dev>
-In-Reply-To: <318405@nixpkgs.nixlore.dev>
-References: <318405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scienceplots: init at 2.1.1
+Date: Sun, 27 Oct 2024 08:53:07 +0000
+Message-ID: <318346.rc1818014756@nixpkgs.nixlore.dev>
+In-Reply-To: <318346.patch.37ffc6ef5dd5@nixpkgs.nixlore.dev>
+References: <318346@nixpkgs.nixlore.dev> <318346.patch.37ffc6ef5dd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318405#issuecomment-2438690086
-X-GitHub-Login: emberdart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318346#discussion_r1818014756
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I just added https://github.com/NixOS/nixpkgs/issues/351264 for you.
+> diff --git a/pkgs/development/python-modules/scienceplots/default.nix b/pkgs/development/python-modules/scienceplots/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    inherit pname version;
+> +    hash = "sha256-2NGX40EPh+va0LnCZeqrWWCU+wgtlxI+g19rwygAq1Q=";
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  dependencies = [ matplotlib ];
+> +
+
+```suggestion
+
+  pythonImportsCheck = [ "scienceplots" ];
+
+```
+This will ensure the package can be imported.

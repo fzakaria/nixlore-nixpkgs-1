@@ -1,17 +1,27 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] candy-icons: unstable-2023-12-31 -> 0-unstable-2024-10-22
-Date: Sun, 27 Oct 2024 12:37:51 +0000
-Message-ID: <351624.r2397523152@nixpkgs.nixlore.dev>
-In-Reply-To: <351624@nixpkgs.nixlore.dev>
-References: <351624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openctm: fix darwin support
+Date: Sun, 27 Oct 2024 12:38:47 +0000
+Message-ID: <351642.rc1818080549@nixpkgs.nixlore.dev>
+In-Reply-To: <351642.rc1818078973@nixpkgs.nixlore.dev>
+References: <351642@nixpkgs.nixlore.dev> <351642.rc1818078973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351624#pullrequestreview-2397523152
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351642#discussion_r1818080549
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, thanks for the PR and welcome to the community! 🎉 
+> diff --git a/pkgs/by-name/op/openctm/package.nix b/pkgs/by-name/op/openctm/package.nix
+> @@ -32,12 +32,21 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      substituteInPlace "lib/Makefile.linux" "tools/Makefile.linux" \
+> +        --replace-warn "gcc" "${stdenv.cc.targetPrefix}cc"
+> +    ''
+> +    + lib.optionalString stdenv.isDarwin ''
+> +      substituteInPlace "lib/Makefile.macosx" "tools/Makefile.macosx" \
+> +        --replace-warn "gcc" "${stdenv.cc.targetPrefix}cc"
+> +      substituteInPlace "lib/Makefile.macosx" "tools/Makefile.macosx" "tools/tinyxml/Makefile.macosx" \
+> +        --replace-warn "g++" "${stdenv.cc.targetPrefix}c++"
 
-I recall the `maintainer-list.nix` file having its own formatting rules, so please undo the formatting changes, other than the addition of your identity to the list.  Thank you! 🙇
+Hum, it is gated by isDarwin, so it should be fine I guess. But probably we want to use `stdenv.hostPlatform.is{Linux,Darwin}`, ref https://github.com/NixOS/nixpkgs/pull/341407

@@ -1,46 +1,59 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Odysee" <odyseecute@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kew: 1.5.2 -> 3.0.0
-Date: Sun, 27 Oct 2024 12:23:18 +0000
-Message-ID: <351641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kew: 1.5.2 -> 3.0.0
+Date: Sun, 27 Oct 2024 12:23:19 +0000
+Message-ID: <351641.patch.a45065b13c25@nixpkgs.nixlore.dev>
+In-Reply-To: <351641@nixpkgs.nixlore.dev>
+References: <351641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351641/commits/a45065b13c25b787cf0410e7472c4b9ed53cf762
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-update `kew` package from v1.5.2 to 3.0.0
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
 ---
+ pkgs/by-name/ke/kew/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351641
-base-commit: a2d8aeae5a806eb757859be7e6fe2f94b030cbcc
+diff --git a/pkgs/by-name/ke/kew/package.nix b/pkgs/by-name/ke/kew/package.nix
+index 7cab080e0fe4..d50694acfe27 100644
+--- a/pkgs/by-name/ke/kew/package.nix
++++ b/pkgs/by-name/ke/kew/package.nix
+@@ -1,27 +1,30 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, ffmpeg
+ , fftwFloat
+ , chafa
+-, freeimage
+ , glib
++, taglib
++, libogg
++, faad2
+ , pkg-config
++, opusfile
++, libvorbis
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "kew";
+-  version = "1.5.2";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ravachol";
+     repo = "kew";
+     rev = "v${version}";
+-    hash = "sha256-Om7v8eTlYxXQYf1MG+L0I5ICQ2LS7onouhPGosuK8NM=";
++    hash = "sha256-w0EenAgAw/7tSmMuAFSaPOdboHj4ox6lqFnAuuprYxE=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ ffmpeg freeimage fftwFloat chafa glib ];
++  buildInputs = [ libvorbis opusfile taglib libogg faad2 fftwFloat chafa glib ];
+ 
+   installFlags = [
+     "MAN_DIR=${placeholder "out"}/share/man"

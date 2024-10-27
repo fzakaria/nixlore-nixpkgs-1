@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.willow: 1.8.0 -> 1.9.0
-Date: Sun, 27 Oct 2024 10:39:08 +0000
-Message-ID: <351563.merged.1730025548@nixpkgs.nixlore.dev>
-In-Reply-To: <351563@nixpkgs.nixlore.dev>
-References: <351563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hello: Adopting package and refactor
+Date: Sun, 27 Oct 2024 10:43:37 +0000
+Message-ID: <351610.r2397502385@nixpkgs.nixlore.dev>
+In-Reply-To: <351610@nixpkgs.nixlore.dev>
+References: <351610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351563
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351610#pullrequestreview-2397502385
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3de6ab6d99defe21fc8cc22d1aa94a46500cad2c.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

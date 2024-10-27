@@ -1,31 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lora: init at v3.005
-Date: Sun, 27 Oct 2024 22:53:48 +0000
-Message-ID: <350536.rc1818200681@nixpkgs.nixlore.dev>
-In-Reply-To: <350536.patch.ffdf1ac76d44@nixpkgs.nixlore.dev>
-References: <350536@nixpkgs.nixlore.dev> <350536.patch.ffdf1ac76d44@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/auto-cpufreq: init vm test
+Date: Sun, 27 Oct 2024 23:05:42 +0000
+Message-ID: <350507.c2440209831@nixpkgs.nixlore.dev>
+In-Reply-To: <350507@nixpkgs.nixlore.dev>
+References: <350507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350536#discussion_r1818200681
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350507#issuecomment-2440209831
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/lora/package.nix b/pkgs/by-name/lo/lora/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Lora is a well-balanced contemporary serif with roots in calligraphy";
-> +    homepage = "https://github.com/cyrealtype/lora";
-> +    license = licenses.ofl;
-> +    platforms = platforms.all;
-> +    maintainers = with maintainers; [ ofalvai ];
+> You might want to add `passthru.tests = { inherit (nixosTests) auto-cpufreq; }` to `pkgs.auto-cpufreq`.
 
-```suggestion
-    maintainers = with lib.maintainers; [ ofalvai ];
-```
-- #208242
-- #293767
+@NiklasGollenstede https://github.com/NixOS/nixpkgs/pull/350511 is moving `auto-cpufreq` to `by-name` Ill wait until either this PR or  https://github.com/NixOS/nixpkgs/pull/350511 is merged then include the `passthru.tests` in a follow up PR.

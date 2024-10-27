@@ -1,27 +1,51 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [wip] triton-bin: fix build
-Date: Sun, 27 Oct 2024 11:24:56 +0000
-Message-ID: <351627.rc1818066700@nixpkgs.nixlore.dev>
-In-Reply-To: <351627.patch.585685ed261f@nixpkgs.nixlore.dev>
-References: <351627@nixpkgs.nixlore.dev> <351627.patch.585685ed261f@nixpkgs.nixlore.dev>
+Subject: Exodus 24.19.4
+Date: Sun, 27 Oct 2024 11:25:43 +0000
+Message-ID: <351628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351627#discussion_r1818066700
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351628
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/triton/bin.nix b/pkgs/development/python-modules/triton/bin.nix
-> @@ -51,29 +51,8 @@ buildPythonPackage rec {
-> [...]
-> -        newStr = lib.concatMapStringsSep ", " quote new;
-> -      in
-> -      ''
-> -        substituteInPlace $out/${python.sitePackages}/triton/common/build.py \
-> -          --replace '${oldStr}' '${newStr}'
-> -      ''
-> -    );
-> +      chmod +x "$out/${python.sitePackages}/triton/backends/nvidia/bin/ptxas"
+### Describe the bug
+This cannot work : (The start menu shortcut cannot launch exodus)
+`bash -c "cd \\`dirname %k\\` && ./Exodus %u"`
+But I can launch `exodus`
 
-There was a refactor which seems to have changed the pathing for the various backends.
+Other bug is black screen this happens at startup or when you do a restore or when you enter your password.
+```
+Error sending from webFrameMain: 
+Error: Render frame was disposed before WebFrameMain could be accessed
+    at s.send (node:electron/js2c/browser_init:2:83005)
+    at _.send (node:electron/js2c/browser_init:2:69166)
+    at f (/nix/store/yvly9w9p5nmfn90ix622s8agjhqhsgwf-exodus-24.19.4/resources/app.asar/src/app/main/index.js:1:180116)
+```
+### Steps To Reproduce
+Install Exodus
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@r-ryantm
+
+### Metadata
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/351628

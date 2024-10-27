@@ -1,15 +1,21 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.{etcd3,limits}: fix build
-Date: Sun, 27 Oct 2024 06:36:03 +0000
-Message-ID: <351570.c2439874993@nixpkgs.nixlore.dev>
-In-Reply-To: <351570@nixpkgs.nixlore.dev>
-References: <351570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: update dump_stack
+Date: Sun, 27 Oct 2024 06:38:00 +0000
+Message-ID: <351580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351570#issuecomment-2439874993
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351580
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tried directly replacing `protobuf>4,<5` in `aetcd` then the build succeeded, but I am not sure if this will affect the function
+Adds my new gpg key.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351580
+base-commit: 2f7b214e558446b12b287822a0f610e28aa0f866

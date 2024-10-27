@@ -1,24 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.{etcd3,limits}: fix build
-Date: Sun, 27 Oct 2024 08:41:33 +0000
-Message-ID: <351570.rc1818012663@nixpkgs.nixlore.dev>
-In-Reply-To: <351570@nixpkgs.nixlore.dev>
-References: <351570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowler: update dependencies
+Date: Sun, 27 Oct 2024 08:46:22 +0000
+Message-ID: <351590.r2397438190@nixpkgs.nixlore.dev>
+In-Reply-To: <351590@nixpkgs.nixlore.dev>
+References: <351590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351570#discussion_r1818012663
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351590#pullrequestreview-2397438190
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aetcd/default.nix b/pkgs/development/python-modules/aetcd/default.nix
-> @@ -28,7 +28,8 @@ buildPythonPackage rec {
-> 
->    postPatch = ''
->      substituteInPlace setup.py \
-> -      --replace-fail "setuptools_scm==6.3.2" "setuptools_scm"
-> +      --replace-fail "setuptools_scm==6.3.2" "setuptools_scm"\
-> +      --replace-fail "protobuf>4,<5" "protobuf"
+Approved.
 
-This was already fixed with https://github.com/NixOS/nixpkgs/commit/dcd5f162a6754db89a4a2db44094687cf97dcfac (currently in `staging-next`).
+Lgtm, thank you ❤️
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>

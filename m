@@ -1,16 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] inkscape-extensions.silhouette: 1.28 -> 1.29
-Date: Sun, 27 Oct 2024 22:00:01 +0000
-Message-ID: <342343.c2440189571@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 23:59:43 +0000
+Message-ID: <342343.c2440228702@nixpkgs.nixlore.dev>
 In-Reply-To: <342343@nixpkgs.nixlore.dev>
 References: <342343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342343#issuecomment-2440189571
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342343#issuecomment-2440228702
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jfly merge not permitted (#305350): 
-pkgs/applications/graphics/inkscape/extensions/silhouette/default.nix is not in pkgs/by-name/
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2064

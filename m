@@ -1,15 +1,17 @@
-From: "Lewenhaupt" <Lewenhaupt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Vim sqlite-lua] Insert of sqlite binary is not a string
-Date: Sun, 27 Oct 2024 22:06:27 +0000
-Message-ID: <351754.c2440191554@nixpkgs.nixlore.dev>
-In-Reply-To: <351754@nixpkgs.nixlore.dev>
-References: <351754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.sqlite-lua: fix sqlite_clib_path path; add nvimRequireCheck
+Date: Sun, 27 Oct 2024 22:06:52 +0000
+Message-ID: <351758.r2397636578@nixpkgs.nixlore.dev>
+In-Reply-To: <351758@nixpkgs.nixlore.dev>
+References: <351758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351754#issuecomment-2440191554
-X-GitHub-Login: Lewenhaupt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351758#pullrequestreview-2397636578
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah seems my build now works properly :) Thanks for the quick response!
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

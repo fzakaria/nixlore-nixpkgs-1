@@ -1,34 +1,20 @@
 From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.grpcio: 1.64.1 -> 1.66.1
-Date: Sun, 27 Oct 2024 19:28:09 +0000
-Message-ID: <351705.rc1818165887@nixpkgs.nixlore.dev>
-In-Reply-To: <351705.patch.241c75ed1c4d@nixpkgs.nixlore.dev>
-References: <351705@nixpkgs.nixlore.dev> <351705.patch.241c75ed1c4d@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 19:30:09 +0000
+Message-ID: <351705.r2397614652@nixpkgs.nixlore.dev>
+In-Reply-To: <351705@nixpkgs.nixlore.dev>
+References: <351705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351705#discussion_r1818165887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351705#pullrequestreview-2397614652
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
-> @@ -1,36 +1,49 @@
-> [...]
->    };
->  
->    outputs = [
->      "out"
->      "dev"
->    ];
->  
-> +  build-dependencies = [
+Changes requested.
 
-I don't think this is a thing. `build-system` is:
-```suggestion
-  build-system = [
-```
-Without this change, I'm not able to build `.#python312Packages.grpcio`, it fails pretty quickly with an error about setuptools missing:
+This doesn't seem to compile for me?
 ```
 $ nix build .#python312Packages.grpcio
 error: builder for '/nix/store/7kz6idym77sgv6xmvz7zf7fh2cl0dvmd-python3.12-grpcio-1.66.1.drv' failed with exit code 1;

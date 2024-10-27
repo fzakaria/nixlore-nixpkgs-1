@@ -1,49 +1,62 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ispc: drop impure Xcode dependency
-Date: Sun, 27 Oct 2024 00:35:32 +0000
-Message-ID: <351544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ispc: drop impure Xcode dependency
+Date: Sun, 27 Oct 2024 00:35:33 +0000
+Message-ID: <351544.patch.2fefc70f9c5e@nixpkgs.nixlore.dev>
+In-Reply-To: <351544@nixpkgs.nixlore.dev>
+References: <351544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351544/commits/2fefc70f9c5e8f65b1909c258cc00bad296adbd7
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new Darwin SDK pattern allows ispc to be built without requiring an impure Xcode.
-
-Technically, this fixes a build on staging-next https://github.com/NixOS/nixpkgs/pull/348827 because ispc doesn’t currently build on Hydra for Darwin at all, but it can wait for the merge to master if that’s too much of a stretch.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The new Darwin SDK pattern allows ispc to be built without requiring an
+impure Xcode.
 ---
+ pkgs/development/compilers/ispc/default.nix | 6 ++----
+ pkgs/top-level/all-packages.nix             | 1 -
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351544
-base-commit: f7650608a4f008568c8bf3df17dca124d4291acd
+diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
+index 2aa173fdde24..40d13c84e187 100644
+--- a/pkgs/development/compilers/ispc/default.nix
++++ b/pkgs/development/compilers/ispc/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub
+-, cmake, which, m4, python3, bison, flex, llvmPackages, ncurses, xcode, tbb
++, cmake, which, m4, python3, bison, flex, llvmPackages, ncurses, tbb
+   # the default test target is sse4, but that is not supported by all Hydra agents
+ , testedTargets ? if stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isAarch32 then [ "neon-i32x4" ] else [ "sse2-i32x4" ]
+ }:
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-1Ns8w34fXgYrSu3XE89uowjaVoW3MOgKYV1Jb/XRj1Q=";
+   };
+ 
+-  nativeBuildInputs = [ cmake which m4 bison flex python3 llvmPackages.libllvm.dev tbb ] ++ lib.lists.optionals stdenv.hostPlatform.isDarwin [ xcode ];
++  nativeBuildInputs = [ cmake which m4 bison flex python3 llvmPackages.libllvm.dev tbb ];
+ 
+   buildInputs = with llvmPackages; [
+     libllvm libclang openmp ncurses
+@@ -63,8 +63,6 @@ stdenv.mkDerivation rec {
+     "-DISPC_INCLUDE_UTILS=OFF"
+     ("-DARM_ENABLED=" + (if stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isAarch32 then "TRUE" else "FALSE"))
+     ("-DX86_ENABLED=" + (if stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isx86_32 then "TRUE" else "FALSE"))
+-  ] ++ lib.lists.optionals stdenv.hostPlatform.isDarwin [
+-    "-DISPC_MACOS_SDK_PATH=${xcode}/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c36684541f48..a900e6712c5c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20312,7 +20312,6 @@ with pkgs;
+   isort = with python3Packages; toPythonApplication isort;
+ 
+   ispc = callPackage ../development/compilers/ispc {
+-    xcode = darwin.xcode_14;
+     llvmPackages = llvmPackages_17;
+   };
+ 

@@ -1,27 +1,27 @@
-From: "benjaminedwardwebb" <benjaminedwardwebb@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dmenu-rs: refactor to add variant with enabled plugins
-Date: Sun, 27 Oct 2024 22:34:15 +0000
-Message-ID: <333837.rc1818197032@nixpkgs.nixlore.dev>
-In-Reply-To: <333837.rc1818186934@nixpkgs.nixlore.dev>
-References: <333837@nixpkgs.nixlore.dev> <333837.rc1818186934@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 22:35:16 +0000
+Message-ID: <333837.rc1818197248@nixpkgs.nixlore.dev>
+In-Reply-To: <333837.patch.79dd55af660f@nixpkgs.nixlore.dev>
+References: <333837@nixpkgs.nixlore.dev> <333837.patch.79dd55af660f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333837#discussion_r1818197032
-X-GitHub-Login: benjaminedwardwebb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333837#discussion_r1818197248
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/dm/dmenu-rs/package.nix b/pkgs/by-name/dm/dmenu-rs/package.nix
-> @@ -0,0 +1,109 @@
+> @@ -0,0 +1,114 @@
 > [...]
-> +  pkg-config,
-> +  python3,
-> +  rustPlatform,
-> +  stdenv,
-> +  xclip,
-> +  xdg-utils,
-> +  enablePlugins ? false,
-> +}:
+> +    description =
+> +      "Pixel perfect port of dmenu, rewritten in Rust with extensive plugin support"
+> +      + lib.optionalString enablePlugins ", with all upstream plugins enabled";
+> +    homepage = "https://github.com/Shizcow/dmenu-rs";
+> +    license = with lib.licenses; [ gpl3Only ];
+> +    maintainers = with lib.maintainers; [ benjaminedwardwebb ];
+> +    platforms = lib.platforms.linux;
+> +    broken = (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
 
-Well then I'll follow your lead, since you are the one here commenting on the PR. :)
+No need for the parentheses here.

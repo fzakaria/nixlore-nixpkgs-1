@@ -1,27 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/send: init
-Date: Sun, 27 Oct 2024 08:36:46 +0000
-Message-ID: <351255.rc1818011812@nixpkgs.nixlore.dev>
-In-Reply-To: <351255.rc1817683705@nixpkgs.nixlore.dev>
-References: <351255@nixpkgs.nixlore.dev> <351255.rc1817683705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.passlib: fix passlib.pwd
+Date: Sun, 27 Oct 2024 08:52:02 +0000
+Message-ID: <351332.c2439912735@nixpkgs.nixlore.dev>
+In-Reply-To: <351332@nixpkgs.nixlore.dev>
+References: <351332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351255#discussion_r1818011812
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351332#issuecomment-2439912735
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/send.nix b/nixos/modules/services/web-servers/send.nix
-> @@ -0,0 +1,219 @@
-> [...]
-> +        assertion = cfg.redis.createLocally -> cfg.redis.host == "localhost";
-> +        message = "the redis host must be localhost if services.send.redis.createLocally is set to true";
-> +      }
-> +    ];
-> +
-> +    networking.firewall.allowedTCPPorts = lib.optional cfg.openFirewall cfg.port;
-> +
-> +    users.users.send = lib.optionalAttrs (cfg.user == null) {
-
-`ExecStartPre=+` may be a solution
+Can you please target `staging` with this PR (to avoid notifying everyone in case of a wrong merge please mark it as a draft before pushing and undraft it afterwards)

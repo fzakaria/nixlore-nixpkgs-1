@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powershell: 7.4.5 -> 7.4.6
-Date: Sun, 27 Oct 2024 18:29:58 +0000
-Message-ID: <350787.merged.1730053798@nixpkgs.nixlore.dev>
-In-Reply-To: <350787@nixpkgs.nixlore.dev>
-References: <350787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gower: init at 0.1.2
+Date: Sun, 27 Oct 2024 19:08:11 +0000
+Message-ID: <350747.r2397611505@nixpkgs.nixlore.dev>
+In-Reply-To: <350747@nixpkgs.nixlore.dev>
+References: <350747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350787
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350747#pullrequestreview-2397611505
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33c05b8bc75dcfd7746f214c4c89cb2c8aa4d8d6.
+Approved.
+
+Neat, the example from the package website works for me on x86_64-linux.
+
+Reviewed-by: Kupac <Kupac@users.noreply.github.com>

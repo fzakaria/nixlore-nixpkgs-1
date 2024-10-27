@@ -1,15 +1,17 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pretalx: 2024.3.0 -> 2024.3.1
-Date: Sun, 27 Oct 2024 00:49:13 +0000
-Message-ID: <351539.merged.1729990153@nixpkgs.nixlore.dev>
-In-Reply-To: <351539@nixpkgs.nixlore.dev>
-References: <351539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: add aarch64-linux support
+Date: Sun, 27 Oct 2024 00:50:32 +0000
+Message-ID: <351355.r2397380243@nixpkgs.nixlore.dev>
+In-Reply-To: <351355@nixpkgs.nixlore.dev>
+References: <351355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351355#pullrequestreview-2397380243
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95b521926668b7317dcdd01612d00d75c131c630.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

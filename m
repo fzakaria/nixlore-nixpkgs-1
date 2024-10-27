@@ -1,15 +1,27 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages: switch to binary launcher
-Date: Sun, 27 Oct 2024 18:16:41 +0000
-Message-ID: <346502.closed.1730053001@nixpkgs.nixlore.dev>
-In-Reply-To: <346502@nixpkgs.nixlore.dev>
-References: <346502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stellarium: add passthru.updateScript
+Date: Sun, 27 Oct 2024 20:25:02 +0000
+Message-ID: <346147.rc1818175906@nixpkgs.nixlore.dev>
+In-Reply-To: <346147.rc1818130025@nixpkgs.nixlore.dev>
+References: <346147@nixpkgs.nixlore.dev> <346147.rc1818130025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346502
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346147#discussion_r1818175906
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
+> @@ -95,16 +96,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +        # error if it can't write some configuration files.
+> +        tmpdir=$(mktemp -d)
+>  
+> -      # stellarium can't be run in headless mode, therefore we need xvfb-run.
+> -      HOME="$tmpdir" ${xvfb-run}/bin/xvfb-run stellarium --version
+> -    '';
+> +        # stellarium can't be run in headless mode, therefore we need xvfb-run.
+> +        HOME="$tmpdir" ${xvfb-run}/bin/xvfb-run stellarium --version
+
+Done

@@ -1,66 +1,74 @@
-From: "arunoruto" <mirza.arnaut@tu-dortmund.de>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] candy-icons: unstable-2023-12-31 -> 0-unstable-2024-10-22
-Date: Sun, 27 Oct 2024 11:00:13 +0000
-Message-ID: <351624.patch.3611af436e4f@nixpkgs.nixlore.dev>
-In-Reply-To: <351624@nixpkgs.nixlore.dev>
-References: <351624@nixpkgs.nixlore.dev>
+Subject: Build failure: gbenchmark 32bit
+Date: Sun, 27 Oct 2024 11:05:00 +0000
+Message-ID: <351625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351624/commits/3611af436e4fe7327685f633ec1af9a9534dbf4b
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351625
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/candy-icons/package.nix | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/ca/candy-icons/package.nix b/pkgs/by-name/ca/candy-icons/package.nix
-index fb926197fa99..ab9bbd8a9244 100644
---- a/pkgs/by-name/ca/candy-icons/package.nix
-+++ b/pkgs/by-name/ca/candy-icons/package.nix
-@@ -1,23 +1,22 @@
--{ lib
--, stdenvNoCC
--, fetchFromGitHub
--, gtk3
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  gtk3,
- }:
- 
- stdenvNoCC.mkDerivation {
-   pname = "candy-icons";
--  version = "unstable-2023-12-31";
-+  version = "0-unstable-2024-10-22";
- 
-   src = fetchFromGitHub {
-     owner = "EliverLara";
-     repo = "candy-icons";
--    rev = "e4464d7b4d8e1821025447b2064b6a8f5c4c8c89";
--    hash = "sha256-XdYjxWf8R4b1GK2iFQnoEOWykc19ZT37ki83WeESQBM=";
-+    rev = "f8a4125d338d86a58723ab36f9f827248d07c85c";
-+    hash = "sha256-Bv91a5NglKWwddqx0kPgdCrik9SOPtcfQFJDWOdcQG4=";
-   };
- 
--  nativeBuildInputs = [
--    gtk3
--  ];
-+  nativeBuildInputs = [ gtk3 ];
- 
-   dontDropIconThemeCache = true;
- 
-@@ -36,6 +35,9 @@ stdenvNoCC.mkDerivation {
-     description = "Icon theme colored with sweet gradients";
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ clr-cera ];
-+    maintainers = with maintainers; [
-+      clr-cera
-+      arunoruto
-+    ];
-   };
- }
+Steps to reproduce the behavior:
+1. nix-build -A gbenchmark --argstr system i686-linux
+
+### Build log
+```
+-- Performing Test HAVE_PTHREAD_AFFINITY -- success
+CMake Error at CMakeLists.txt:343 (find_package):
+  Could not find a package configuration file provided by "GTest" with any of
+  the following names:
+
+    GTestConfig.cmake
+    gtest-config.cmake
+
+  Add the installation prefix of "GTest" to CMAKE_PREFIX_PATH or set
+  "GTest_DIR" to a directory containing one of the above files.  If "GTest"
+  provides a separate development package or SDK, be sure it has been
+  installed.
+
+
+-- Configuring incomplete, errors occurred!
+```
+### Additional context
+
+CMake requires gtest to configure even if test do not run.
+This is a combination of:
+- dd4290f5802fc4e7c96e93452dedfe4bf9b71321 by @K900 disabling checks for 32bit
+- 449f466945ccedb675c6e8060f4a2b03ef9d4766 by @emilazy devendoring gtest
+
+I guess the easy fix is to move `gtest` just into `nativeBuildInputs`.
+Or patch the find_package in case of a 32bit build.
+
+Or enable tests on 32bit? Maybe the newer version fixed the precision issues?
+I don't have a real 32bit system to test but at least the test run with
+`nix-build -A gbenchmark --argstr system i686-linux` on a 64bit system (see metadata).
+
+Mostly looking for advice i can propose a fix for all 3 scenarios if needed.
+@abbradar This pr should/could be closed right https://github.com/NixOS/nixpkgs/pull/335907 i was a bit confused by it, since the version on master is already 1.9.0.
+
+### Notify maintainers
+
+@K900, @emilazy, @abbradar
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.0-45-generic, Ubuntu, 22.04.4 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - nixpkgs: `/home/l33tname/.nix-defexpr/channels/nixpkgs`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/351625

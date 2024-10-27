@@ -1,33 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-list: init at 2.3
-Date: Sun, 27 Oct 2024 15:08:50 +0000
-Message-ID: <351468.rc1818120700@nixpkgs.nixlore.dev>
-In-Reply-To: <351468.patch.58893dc7e136@nixpkgs.nixlore.dev>
-References: <351468@nixpkgs.nixlore.dev> <351468.patch.58893dc7e136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packetry: init at 0.4.0
+Date: Sun, 27 Oct 2024 15:11:32 +0000
+Message-ID: <351392.rc1818121261@nixpkgs.nixlore.dev>
+In-Reply-To: <351392.rc1818059470@nixpkgs.nixlore.dev>
+References: <351392@nixpkgs.nixlore.dev> <351392.rc1818059470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351468#discussion_r1818120700
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351392#discussion_r1818121261
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bt/btrfs-list/package.nix b/pkgs/by-name/bt/btrfs-list/package.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/by-name/pa/packetry/package.nix b/pkgs/by-name/pa/packetry/package.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +    cp btrfs-list $out/bin/
-> +  '';
+> +    ]
+> +    ++ lib.optionals stdenv.isDarwin [
+> +      darwin.apple_sdk.frameworks.AppKit
+> +    ];
 > +
-> +  meta = with lib; {
-> +    description = "Get a nice tree-style view of your btrfs subvolumes/snapshots, including their size, à la 'zfs list'";
-> +    homepage = "https://github.com/speed47/btrfs-list";
-> +    license = licenses.gpl2Only;
-> +    maintainers = with maintainers; [ asymmetric ];
+> +  # Tests need a display to run
+> +  doCheck = false;
+> +
 
-```suggestion
-  meta = {
-    description = "Get a nice tree-style view of your btrfs subvolumes/snapshots, including their size, à la 'zfs list'";
-    homepage = "https://github.com/speed47/btrfs-list";
-    license = lib.licenses.gpl2Only;
-    maintainers = with lib.maintainers; [ asymmetric ];
-```
+I added this, but I am a little conflicted about adding the hostPlatform check when windows is not part of the supported platforms (in this package.nix).
+
+I am also unaware of how to approach testing the build on windows.

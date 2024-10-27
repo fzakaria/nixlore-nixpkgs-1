@@ -1,31 +1,27 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lora: init at v3.005
-Date: Sun, 27 Oct 2024 22:26:17 +0000
-Message-ID: <350536.rc1818195623@nixpkgs.nixlore.dev>
-In-Reply-To: <350536.patch.ffdf1ac76d44@nixpkgs.nixlore.dev>
-References: <350536@nixpkgs.nixlore.dev> <350536.patch.ffdf1ac76d44@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grap: fix build
+Date: Sun, 27 Oct 2024 22:46:48 +0000
+Message-ID: <350401.rc1818199471@nixpkgs.nixlore.dev>
+In-Reply-To: <350401.rc1818123464@nixpkgs.nixlore.dev>
+References: <350401@nixpkgs.nixlore.dev> <350401.rc1818123464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350536#discussion_r1818195623
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350401#discussion_r1818199471
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/lora/package.nix b/pkgs/by-name/lo/lora/package.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/by-name/gr/grap/package.nix b/pkgs/by-name/gr/grap/package.nix
+> @@ -0,0 +1,85 @@
 > [...]
-> +stdenvNoCC.mkDerivation rec {
-> +  pname = "lora";
-> +  version = "v3.005";
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "cyrealtype";
-> +    repo = "lora";
-> +    rev = version;
+> +    substituteInPlace src/tools/setup.py --replace-fail "distutils.core" "setuptools"
+> +  '';
+> +
+> +  postInstall = ''
+> +    substituteInPlace $out/bin/grap --replace-fail "/usr/bin/env python3" "${lib.getExe python3Packages.python}"
+> +    wrapProgram $out/bin/grap --prefix PYTHONPATH : "$out/${python3Packages.python.sitePackages}"
+> +
 
-```suggestion
-    rev = finalAttrs.version;
-```
-- #315337
-- https://nix.dev/guides/best-practices#recursive-attribute-set-rec
+Done.

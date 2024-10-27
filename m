@@ -1,19 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/victoriametrics: harden systemd unit, add more options.
-Date: Sun, 27 Oct 2024 17:11:45 +0000
-Message-ID: <350737.r2397594672@nixpkgs.nixlore.dev>
-In-Reply-To: <350737@nixpkgs.nixlore.dev>
-References: <350737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tinygrad: add optional-dependencies
+Date: Sun, 27 Oct 2024 17:13:48 +0000
+Message-ID: <351006.c2440103953@nixpkgs.nixlore.dev>
+In-Reply-To: <351006@nixpkgs.nixlore.dev>
+References: <351006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350737#pullrequestreview-2397594672
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351006#issuecomment-2440103953
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it would be a good idea to either shared a set of definitions, or remove used options from the copied file..
+## `nixpkgs-review` result
 
-Isn't the reason for the equivalent configuration that VM uses the prometheus libraries internally? If so, I'm inclined to agree.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Anyways, I'd like to defer to the VM maintainers, I'm only a user and don't use the scraping part (push agent). cc @leona-ya @yorickvP @Shawn8901 @ivan.
+Command: `nixpkgs-review pr 351006`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- exo
+- exo.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist

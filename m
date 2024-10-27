@@ -1,29 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabby-agent: init at 0.18.0
-Date: Sun, 27 Oct 2024 15:16:33 +0000
-Message-ID: <351321.rc1818122102@nixpkgs.nixlore.dev>
-In-Reply-To: <351321.patch.5af3612ee5ec@nixpkgs.nixlore.dev>
-References: <351321@nixpkgs.nixlore.dev> <351321.patch.5af3612ee5ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-list: init at 2.3
+Date: Sun, 27 Oct 2024 15:27:18 +0000
+Message-ID: <351468.rc1818124270@nixpkgs.nixlore.dev>
+In-Reply-To: <351468.rc1818119966@nixpkgs.nixlore.dev>
+References: <351468@nixpkgs.nixlore.dev> <351468.rc1818119966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351321#discussion_r1818122102
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351468#discussion_r1818124270
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tabby-agent/package.nix b/pkgs/by-name/ta/tabby-agent/package.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/by-name/bt/btrfs-list/package.nix b/pkgs/by-name/bt/btrfs-list/package.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +      "^v([0-9.]+)$"
-> +    ];
-> +  };
 > +
-> +  meta = {
-> +    homepage = "https://github.com/TabbyML/tabby";
-> +    changelog = "https://github.com/TabbyML/tabby/releases/tag/v${finalAttrs.version}";
-> +    description = "Language server used to communicate with Tabby server.";
+> +  patchPhase = ''
+> +    substituteInPlace btrfs-list --replace-fail /usr/bin/perl ${lib.getExe perl}
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp btrfs-list $out/bin/
 
-```suggestion
-    description = "Language server used to communicate with Tabby server";
-```
+What's the advantage of doing it this way? I had it that way initially thinking that `install` was atomic, but it actually isn't AFAICT.
+
+Also why do we need write permissions on the file we put in the store?

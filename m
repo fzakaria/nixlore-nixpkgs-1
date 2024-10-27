@@ -1,45 +1,118 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] factorio: use real instead of sample in download help; warn about credentials in store
-Date: Sun, 27 Oct 2024 03:36:55 +0000
-Message-ID: <351555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] factorio: use actual args instead of sample in download help
+Date: Sun, 27 Oct 2024 03:36:56 +0000
+Message-ID: <351555.patch.fff8abc77b4b@nixpkgs.nixlore.dev>
+In-Reply-To: <351555@nixpkgs.nixlore.dev>
+References: <351555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351555/commits/fff8abc77b4b73dbeed8c2fbc909c00a3f86ee70
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Makes it easier for the user since they should no longer have to
+manually replace things. Remove the note about the name as it may no
+longer be true, and the user now has to care less since the values are
+more easily copy-pastable.
 ---
+ pkgs/by-name/fa/factorio/package.nix | 73 ++++++++++++++--------------
+ 1 file changed, 37 insertions(+), 36 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351555
-base-commit: c807ed4f48d7055cad44555ced741d1651087156
+diff --git a/pkgs/by-name/fa/factorio/package.nix b/pkgs/by-name/fa/factorio/package.nix
+index 82952186d86e..665c9b729c38 100644
+--- a/pkgs/by-name/fa/factorio/package.nix
++++ b/pkgs/by-name/fa/factorio/package.nix
+@@ -40,46 +40,44 @@ let
+ 
+   mods = args.mods or [ ];
+ 
+-  helpMsg = ''
+-
+-    ===FETCH FAILED===
+-    Please ensure you have set the username and token with config.nix, or
+-    /etc/nix/nixpkgs-config.nix if on NixOS.
+-
+-    Your token can be seen at https://factorio.com/profile (after logging in). It is
+-    not as sensitive as your password, but should still be safeguarded. There is a
+-    link on that page to revoke/invalidate the token, if you believe it has been
+-    leaked or wish to take precautions.
+-
+-    Example:
+-    {
+-      packageOverrides = pkgs: {
+-        factorio = pkgs.factorio.override {
+-          username = "FactorioPlayer1654";
+-          token = "d5ad5a8971267c895c0da598688761";
++  helpMsg =
++    { dlName, storeName }:
++    ''
++
++      ===FETCH FAILED===
++      Please ensure you have set the username and token with config.nix, or
++      /etc/nix/nixpkgs-config.nix if on NixOS.
++
++      Your token can be seen at https://factorio.com/profile (after logging in). It is
++      not as sensitive as your password, but should still be safeguarded. There is a
++      link on that page to revoke/invalidate the token, if you believe it has been
++      leaked or wish to take precautions.
++
++      Example:
++      {
++        packageOverrides = pkgs: {
++          factorio = pkgs.factorio.override {
++            username = "FactorioPlayer1654";
++            token = "d5ad5a8971267c895c0da598688761";
++          };
+         };
+-      };
+-    }
++      }
+ 
+-    Alternatively, instead of providing the username+token, you may manually
+-    download the release through https://factorio.com/download , then add it to
+-    the store using e.g.:
++      Alternatively, instead of providing the username+token, you may manually
++      download the release through https://factorio.com/download , then add it to
++      the store using e.g.:
+ 
+-      releaseType=alpha
+-      version=0.17.74
+-      nix-prefetch-url file://\''$HOME/Downloads/factorio_\''${releaseType}_x64_\''${version}.tar.xz --name factorio_\''${releaseType}_x64-\''${version}.tar.xz
++        nix-prefetch-url file://\''$HOME/Downloads/${dlName} --name ${storeName}
+ 
+-    Note the ultimate "_" is replaced with "-" in the --name arg!
++      If you go this route you might want to tell Nix to explicitly hold on to the
++      source tarball. Otherwise it could get GC'd from the Nix store and you'd
++      have to redownload it next time the package wants to rebuild to use a newer
++      dependency. E.g. if you're using NixOS:
+ 
+-    If you go this route you might want to tell Nix to explicitly hold on to the
+-    source tarball. Otherwise it could get GC'd from the Nix store and you'd
+-    have to redownload it next time the package wants to rebuild to use a newer
+-    dependency. E.g. if you're using NixOS:
+-
+-      system.extraDependencies = [
+-        factorio.src
+-      ];
+-  '';
++        system.extraDependencies = [
++          factorio.src
++        ];
++    '';
+ 
+   desktopItem = makeDesktopItem {
+     name = "factorio";
+@@ -155,7 +153,10 @@ let
+                   '';
+               failureHook = ''
+                 cat <<EOF
+-                ${helpMsg}
++                ${helpMsg {
++                  dlName = if candidateHashFilenames != [ ] then builtins.head candidateHashFilenames else name;
++                  storeName = name;
++                }}
+                 EOF
+               '';
+             })

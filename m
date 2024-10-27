@@ -1,27 +1,29 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atproto-goat: init at 0-unstable-2024-10-08
-Date: Sun, 27 Oct 2024 05:52:52 +0000
-Message-ID: <351549.rc1817987936@nixpkgs.nixlore.dev>
-In-Reply-To: <351549.patch.6d28cc478c0b@nixpkgs.nixlore.dev>
-References: <351549@nixpkgs.nixlore.dev> <351549.patch.6d28cc478c0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sphinxygen: init at 1.0.4
+Date: Sun, 27 Oct 2024 05:57:36 +0000
+Message-ID: <351219.rc1817988612@nixpkgs.nixlore.dev>
+In-Reply-To: <351219.patch.4217d1a76f21@nixpkgs.nixlore.dev>
+References: <351219@nixpkgs.nixlore.dev> <351219.patch.4217d1a76f21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351549#discussion_r1817987936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351219#discussion_r1817988612
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atproto-goat/package.nix b/pkgs/by-name/at/atproto-goat/package.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/by-name/sp/sphinxygen/package.nix b/pkgs/by-name/sp/sphinxygen/package.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +  version = "0-unstable-2024-10-08";
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "sphinxygen";
+> +  version = "1.0.4";
+> +  pyproject = true;
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "bluesky-social";
-> +    repo = "indigo";
-> +    rev = "06bacb465af714feb77609566aba15ab1ed41e24";
-> +    # To get proper version information
-> +    leaveDotGit = true;
+> +  src = fetchFromGitLab {
+> +    owner = "drobilla";
+> +    repo = pname;
 
-You may want to patch the version script instead. `leaveDotGit` is sometimes unreproducible thus isn't preferred
+```suggestion
+    repo = "sphinxygen";
+```

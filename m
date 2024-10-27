@@ -1,27 +1,27 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packetry: init at 0.4.0
-Date: Sun, 27 Oct 2024 16:30:09 +0000
-Message-ID: <351392.rc1818136245@nixpkgs.nixlore.dev>
-In-Reply-To: <351392.rc1818059470@nixpkgs.nixlore.dev>
-References: <351392@nixpkgs.nixlore.dev> <351392.rc1818059470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpdirfs: 1.2.5 -> 1.2.6
+Date: Sun, 27 Oct 2024 16:33:47 +0000
+Message-ID: <351506.c2440090088@nixpkgs.nixlore.dev>
+In-Reply-To: <351506@nixpkgs.nixlore.dev>
+References: <351506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351392#discussion_r1818136245
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351506#issuecomment-2440090088
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/packetry/package.nix b/pkgs/by-name/pa/packetry/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    ]
-> +    ++ lib.optionals stdenv.isDarwin [
-> +      darwin.apple_sdk.frameworks.AppKit
-> +    ];
-> +
-> +  # Tests need a display to run
-> +  doCheck = false;
-> +
+> Intentionally or accidentally? Linking a issue/pr/commit in the commit msg would be good
 
-Maybe instead of the check a comment about it being needed only on windows with a link to the pr?
+@Artturin Support for other operating systems has been intentionally removed upstream:
+
+> I don't have the resources to test out compilation for Linux distributions
+other than Debian. I also do not have the resources to test out compilation for
+FreeBSD or macOS. Thereforce I have removed the instruction on how to compile
+for these operating systems in the README for now. Please feel free to send me a
+pull request to add them back in.
+
+See https://github.com/fangfufu/httpdirfs/compare/1.2.5...1.2.6 and https://github.com/fangfufu/httpdirfs?tab=readme-ov-file#other-operating-systems
+
+I'll add this to the commit message (EDIT: Done)

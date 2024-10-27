@@ -1,33 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "name-snrl" <name-snrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nagios: 4.5.4 -> 4.5.7
-Date: Thu, 24 Oct 2024 18:37:18 +0000
-Message-ID: <342602.c2436091682@nixpkgs.nixlore.dev>
-In-Reply-To: <342602@nixpkgs.nixlore.dev>
-References: <342602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-rebuild: fix for NIX_SSHOPTS
+Date: Sun, 27 Oct 2024 09:22:00 +0000
+Message-ID: <342596.c2439922263@nixpkgs.nixlore.dev>
+In-Reply-To: <342596@nixpkgs.nixlore.dev>
+References: <342596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342602#issuecomment-2436091682
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342596#issuecomment-2439922263
+X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 342602`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nagios
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nagios
+@SuperSandro2000 Sorry for the mention, but maybe you have time for a review? There are not as many changes as you might think at first glance. As I said, I tried to organize the code, these changes are in separate commits and can be removed if you think they are unnecessary.

@@ -1,15 +1,17 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: 1.102.1 -> 1.105.0
-Date: Sun, 27 Oct 2024 13:05:27 +0000
-Message-ID: <351616.c2440008489@nixpkgs.nixlore.dev>
-In-Reply-To: <351616@nixpkgs.nixlore.dev>
-References: <351616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.python-linkplay: 0.0.15 -> 0.0.16
+Date: Sun, 27 Oct 2024 13:05:32 +0000
+Message-ID: <351617.r2397528951@nixpkgs.nixlore.dev>
+In-Reply-To: <351617@nixpkgs.nixlore.dev>
+References: <351617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351616#issuecomment-2440008489
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351617#pullrequestreview-2397528951
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tests work for me
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

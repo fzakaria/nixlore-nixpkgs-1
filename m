@@ -1,48 +1,312 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fwupd: 1.9.25 -> 2.0.1
-Date: Sun, 27 Oct 2024 22:55:56 +0000
-Message-ID: <351772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fwupd: format
+Date: Sun, 27 Oct 2024 22:55:57 +0000
+Message-ID: <351772.patch.2c60d1d87999@nixpkgs.nixlore.dev>
+In-Reply-To: <351772@nixpkgs.nixlore.dev>
+References: <351772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351772/commits/2c60d1d87999924b09dae4d183b072221eb0f6e2
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **fwupd: format**
-- **fwupd: 1.9.25 -> 2.0.1**
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fw/fwupd/package.nix | 251 ++++++++++++++++--------------
+ 1 file changed, 134 insertions(+), 117 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351772
-base-commit: c26faf0c26de27cd38468fb25b2275765d78d087
+diff --git a/pkgs/by-name/fw/fwupd/package.nix b/pkgs/by-name/fw/fwupd/package.nix
+index 523253607e85..78f66d1ec540 100644
+--- a/pkgs/by-name/fw/fwupd/package.nix
++++ b/pkgs/by-name/fw/fwupd/package.nix
+@@ -1,65 +1,68 @@
+ # Updating? Keep $out/etc synchronized with passthru keys
+ 
+-{ stdenv
+-, lib
+-, fetchFromGitHub
+-, gi-docgen
+-, pkg-config
+-, gobject-introspection
+-, gettext
+-, libgudev
+-, libdrm
+-, polkit
+-, libxmlb
+-, gusb
+-, sqlite
+-, libarchive
+-, libredirect
+-, curl
+-, libjcat
+-, elfutils
+-, valgrind
+-, meson
+-, libuuid
+-, ninja
+-, gnutls
+-, protobufc
+-, python3
+-, wrapGAppsNoGuiHook
+-, ensureNewerSourcesForZipFilesHook
+-, json-glib
+-, bash-completion
+-, shared-mime-info
+-, umockdev
+-, vala
+-, makeFontsConf
+-, freefont_ttf
+-, pango
+-, tpm2-tss
+-, bubblewrap
+-, efibootmgr
+-, flashrom
+-, tpm2-tools
+-, fwupd-efi
+-, nixosTests
+-, runCommand
+-, unstableGitUpdater
+-, modemmanager
+-, libqmi
+-, libmbim
+-, libcbor
+-, xz
+-, nix-update-script
+-, enableFlashrom ? false
+-, enablePassim ? false
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  gi-docgen,
++  pkg-config,
++  gobject-introspection,
++  gettext,
++  libgudev,
++  libdrm,
++  polkit,
++  libxmlb,
++  gusb,
++  sqlite,
++  libarchive,
++  libredirect,
++  curl,
++  libjcat,
++  elfutils,
++  valgrind,
++  meson,
++  libuuid,
++  ninja,
++  gnutls,
++  protobufc,
++  python3,
++  wrapGAppsNoGuiHook,
++  ensureNewerSourcesForZipFilesHook,
++  json-glib,
++  bash-completion,
++  shared-mime-info,
++  umockdev,
++  vala,
++  makeFontsConf,
++  freefont_ttf,
++  pango,
++  tpm2-tss,
++  bubblewrap,
++  efibootmgr,
++  flashrom,
++  tpm2-tools,
++  fwupd-efi,
++  nixosTests,
++  runCommand,
++  unstableGitUpdater,
++  modemmanager,
++  libqmi,
++  libmbim,
++  libcbor,
++  xz,
++  nix-update-script,
++  enableFlashrom ? false,
++  enablePassim ? false,
+ }:
+ 
+ let
+-  python = python3.withPackages (p: with p; [
+-    jinja2
+-    pygobject3
+-    setuptools
+-  ]);
++  python = python3.withPackages (
++    p: with p; [
++      jinja2
++      pygobject3
++      setuptools
++    ]
++  );
+ 
+   isx86 = stdenv.hostPlatform.isx86;
+ 
+@@ -78,11 +81,9 @@ let
+   haveFlashrom = isx86 && enableFlashrom;
+ 
+   runPythonCommand =
+-    name:
+-    buildCommandPython:
++    name: buildCommandPython:
+ 
+-    runCommand
+-      name
++    runCommand name
+       {
+         nativeBuildInputs = [ python3 ];
+         inherit buildCommandPython;
+@@ -108,7 +109,8 @@ let
+         };
+       };
+     in
+-    src // {
++    src
++    // {
+       meta = src.meta // {
+         # For update script
+         position =
+@@ -126,7 +128,14 @@ stdenv.mkDerivation (finalAttrs: {
+   # libfwupd goes to lib
+   # daemon, plug-ins and libfwupdplugin go to out
+   # CLI programs go to out
+-  outputs = [ "out" "lib" "dev" "devdoc" "man" "installedTests" ];
++  outputs = [
++    "out"
++    "lib"
++    "dev"
++    "devdoc"
++    "man"
++    "installedTests"
++  ];
+ 
+   src = fetchFromGitHub {
+     owner = "fwupd";
+@@ -173,61 +182,69 @@ stdenv.mkDerivation (finalAttrs: {
+     vala
+   ];
+ 
+-  buildInputs = [
+-    polkit
+-    libxmlb
+-    gusb
+-    sqlite
+-    libarchive
+-    libdrm
+-    curl
+-    elfutils
+-    libgudev
+-    libjcat
+-    libuuid
+-    json-glib
+-    umockdev
+-    bash-completion
+-    pango
+-    tpm2-tss
+-    fwupd-efi
+-    protobufc
+-    modemmanager
+-    libmbim
+-    libcbor
+-    libqmi
+-    xz # for liblzma
+-  ] ++ lib.optionals haveFlashrom [
+-    flashrom
+-  ];
++  buildInputs =
++    [
++      polkit
++      libxmlb
++      gusb
++      sqlite
++      libarchive
++      libdrm
++      curl
++      elfutils
++      libgudev
++      libjcat
++      libuuid
++      json-glib
++      umockdev
++      bash-completion
++      pango
++      tpm2-tss
++      fwupd-efi
++      protobufc
++      modemmanager
++      libmbim
++      libcbor
++      libqmi
++      xz # for liblzma
++    ]
++    ++ lib.optionals haveFlashrom [
++      flashrom
++    ];
+ 
+-  mesonFlags = [
+-    "-Ddocs=enabled"
+-    # We are building the official releases.
+-    "-Dsupported_build=enabled"
+-    "-Dlaunchd=disabled"
+-    "-Dudevdir=lib/udev"
+-    "-Dsystemd_root_prefix=${placeholder "out"}"
+-    "-Dinstalled_test_prefix=${placeholder "installedTests"}"
+-    "--localstatedir=/var"
+-    "--sysconfdir=/etc"
+-    "-Dsysconfdir_install=${placeholder "out"}/etc"
+-    "-Defi_os_dir=nixos"
+-    "-Dplugin_modem_manager=enabled"
+-    "-Dvendor_metadata=true"
+-    # We do not want to place the daemon into lib (cyclic reference)
+-    "--libexecdir=${placeholder "out"}/libexec"
+-  ] ++ lib.optionals (!enablePassim) [
+-    "-Dpassim=disabled"
+-  ] ++ lib.optionals (!haveDell) [
+-    "-Dplugin_synaptics_mst=disabled"
+-  ] ++ lib.optionals (!haveRedfish) [
+-    "-Dplugin_redfish=disabled"
+-  ] ++ lib.optionals (!haveFlashrom) [
+-    "-Dplugin_flashrom=disabled"
+-  ] ++ lib.optionals (!haveMSR) [
+-    "-Dplugin_msr=disabled"
+-  ];
++  mesonFlags =
++    [
++      "-Ddocs=enabled"
++      # We are building the official releases.
++      "-Dsupported_build=enabled"
++      "-Dlaunchd=disabled"
++      "-Dudevdir=lib/udev"
++      "-Dsystemd_root_prefix=${placeholder "out"}"
++      "-Dinstalled_test_prefix=${placeholder "installedTests"}"
++      "--localstatedir=/var"
++      "--sysconfdir=/etc"
++      "-Dsysconfdir_install=${placeholder "out"}/etc"
++      "-Defi_os_dir=nixos"
++      "-Dplugin_modem_manager=enabled"
++      "-Dvendor_metadata=true"
++      # We do not want to place the daemon into lib (cyclic reference)
++      "--libexecdir=${placeholder "out"}/libexec"
++    ]
++    ++ lib.optionals (!enablePassim) [
++      "-Dpassim=disabled"
++    ]
++    ++ lib.optionals (!haveDell) [
++      "-Dplugin_synaptics_mst=disabled"
++    ]
++    ++ lib.optionals (!haveRedfish) [
++      "-Dplugin_redfish=disabled"
++    ]
++    ++ lib.optionals (!haveFlashrom) [
++      "-Dplugin_flashrom=disabled"
++    ]
++    ++ lib.optionals (!haveMSR) [
++      "-Dplugin_msr=disabled"
++    ];
+ 
+   # TODO: wrapGAppsHook3 wraps efi capsule even though it is not ELF
+   dontWrapGApps = true;

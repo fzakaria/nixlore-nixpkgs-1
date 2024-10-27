@@ -1,27 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FeliciousX" <FeliciousX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qodana-cli: init at 2024.1.8
-Date: Thu, 24 Oct 2024 07:55:26 +0000
-Message-ID: <331073.rc1814461249@nixpkgs.nixlore.dev>
-In-Reply-To: <331073.patch.d3ec53a6d040@nixpkgs.nixlore.dev>
-References: <331073@nixpkgs.nixlore.dev> <331073.patch.d3ec53a6d040@nixpkgs.nixlore.dev>
+Subject: Re: Can't set custom fonts in NixOS 24.05 / Gnome 46 because Gnome can't locate the fonts
+Date: Sun, 27 Oct 2024 09:14:07 +0000
+Message-ID: <331103.c2439919746@nixpkgs.nixlore.dev>
+In-Reply-To: <331103@nixpkgs.nixlore.dev>
+References: <331103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331073#discussion_r1814461249
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331103#issuecomment-2439919746
+X-GitHub-Login: FeliciousX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qo/qodana-cli/package.nix b/pkgs/by-name/qo/qodana-cli/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    install -DTm755 $src $out/bin/qodana-cli
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://github.com/JetBrains/qodana-cli";
-> +    description = "JetBrains Qodana’s official command line tool";
+> The `font-name` setting needs to include font size:
+> 
+> https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas/-/blob/af331306e60f8d3d15be7af7161f33e950f16787/schemas/org.gnome.desktop.interface.gschema.xml.in#L129
 
-Not really useful, but I can't come up with something better
+thank you for this @jtojnar , I have been debugging for weeks on why my GNOME UI breaks when I update.. it's missing the font size!

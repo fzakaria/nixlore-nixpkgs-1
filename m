@@ -1,27 +1,58 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] buildPythonPackage, buildPythonApplication: support `__structuredAttrs = true`
-Date: Sun, 27 Oct 2024 16:26:07 +0000
-Message-ID: <347194.rc1818135525@nixpkgs.nixlore.dev>
-In-Reply-To: <347194.rc1818063667@nixpkgs.nixlore.dev>
-References: <347194@nixpkgs.nixlore.dev> <347194.rc1818063667@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 16:39:29 +0000
+Message-ID: <347194.rc1818137815@nixpkgs.nixlore.dev>
+In-Reply-To: <347194.rc1818074620@nixpkgs.nixlore.dev>
+References: <347194@nixpkgs.nixlore.dev> <347194.rc1818074620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#discussion_r1818135525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#discussion_r1818137815
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/pip-build-hook.sh b/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
-> @@ -1,24 +1,34 @@
+> diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
+> @@ -32,25 +44,27 @@ function pytestCheckPhase() {
 > [...]
-> -        --no-build-isolation \
-> -        --wheel-dir dist \
-> -        $pipBuildFlags .
-> +    @pythonInterpreter@ -m pip wheel "${flagsArray[@]}" .
->      echo "Finished creating a wheel..."
->  
-> +    unset flagsArray
-> +
+> -    if [ -n "$disabledTests" ]; then
+> -        disabledTestsString=$(_pytestComputeDisabledTestsString "${disabledTests[@]}")
+> -        args+=" -k \""$disabledTestsString"\""
+> +    local -a defaultFlags=()
+> +    defaultFlags+=(-m pytest)
+> +    if [ -n "${disabledTests[*]-}" ]; then
+> +        local disabledTestsString
+> +        disabledTestsString=$(_pytestComputeDisabledTestsString disabledTests)
 
-Considering it is declared locally inside a Bash function, it is safe not to unset `flagsArray`. I'll remove the line.
+> IIRC "local" is the default scope for variables introduced like this.
+
+`local` is the default scope for `declare`-ing. The `local` keyword can be replaced with `declare` but not omitted.
+
+ Here is a small POC. The following scripts behave differently:
+
+```bash
+FOO=1
+f() {
+    FOO=2
+}
+f
+echo "$FOO" # 2
+```
+
+```bash
+FOO=1
+f() {
+    local FOO=2
+}
+f
+echo "$FOO" # 1
+```
+
+```bash
+FOO=1
+f() {
+    declare FOO=2
+}
+f
+echo "$FOO" # 1
+```

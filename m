@@ -1,15 +1,24 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] goreleaser: 2.2.0 -> 2.3.2
-Date: Sun, 27 Oct 2024 04:58:36 +0000
-Message-ID: <351063.merged.1730005116@nixpkgs.nixlore.dev>
-In-Reply-To: <351063@nixpkgs.nixlore.dev>
-References: <351063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-plus: init at 1.2.4
+Date: Sun, 27 Oct 2024 05:07:43 +0000
+Message-ID: <351439.rc1817983061@nixpkgs.nixlore.dev>
+In-Reply-To: <351439.patch.42a5e01057f3@nixpkgs.nixlore.dev>
+References: <351439@nixpkgs.nixlore.dev> <351439.patch.42a5e01057f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351439#discussion_r1817983061
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e551f0d82bfac338c45afe03072005372bcddb1.
+> diff --git a/pkgs/by-name/wa/warp-plus/package.nix b/pkgs/by-name/wa/warp-plus/package.nix
+> @@ -0,0 +1,52 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +
+
+```suggestion
+```

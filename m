@@ -1,15 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.okonomiyaki: 1.4.0 -> 2.0.0
-Date: Sun, 27 Oct 2024 13:29:31 +0000
-Message-ID: <336833.c2440025048@nixpkgs.nixlore.dev>
-In-Reply-To: <336833@nixpkgs.nixlore.dev>
-References: <336833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ffmpeg: add avs2/3 options
+Date: Sun, 27 Oct 2024 15:14:59 +0000
+Message-ID: <337010.rc1818121845@nixpkgs.nixlore.dev>
+In-Reply-To: <337010.patch.2d6d7a58d88b@nixpkgs.nixlore.dev>
+References: <337010@nixpkgs.nixlore.dev> <337010.patch.2d6d7a58d88b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336833#issuecomment-2440025048
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337010#discussion_r1818121845
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by https://github.com/NixOS/nixpkgs/pull/351662
+> diff --git a/pkgs/by-name/xa/xavs2/package.nix b/pkgs/by-name/xa/xavs2/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    "out"
+> +    "lib"
+> +    "dev"
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    nasm
+> +    validatePkgConfig
+
+```suggestion
+    validatePkgConfig
+    pkgsBuildBuild.binutils-unwrapped # for strings
+```

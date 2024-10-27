@@ -1,27 +1,44 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/victoriametrics: harden systemd unit, add more options.
-Date: Sun, 27 Oct 2024 18:22:04 +0000
-Message-ID: <350737.c2440126158@nixpkgs.nixlore.dev>
-In-Reply-To: <350737@nixpkgs.nixlore.dev>
-References: <350737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powershell: 7.4.5 -> 7.4.6
+Date: Sun, 27 Oct 2024 18:29:34 +0000
+Message-ID: <350787.c2440128367@nixpkgs.nixlore.dev>
+In-Reply-To: <350787@nixpkgs.nixlore.dev>
+References: <350787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350737#issuecomment-2440126158
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350787#issuecomment-2440128367
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I think it would be a good idea to either shared a set of definitions, or remove used options from the copied file..
-> 
-> Isn't the reason for the equivalent configuration that VM uses the prometheus libraries internally? If so, I'm inclined to agree.
+## `nixpkgs-review` result
 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-i also understood that we are trying to do that, so that we can share.
-When we blindly copy the file, i bet they will diverge over time.
+Command: `nixpkgs-review pr 350787`
 
-Is there actually any option that is currently supported by Prometheus but not by VM, so that there is actually a reason in having two files?
+---
+### `aarch64-darwin`
 
-Or we could import the prometheus one and remove unsupported options (if that is possible)?
+  :fast_forward: 14 packages marked as broken and skipped:
 
-About the rest of the PR, i did not yet had time to try it out (atm very time limited for coding around and id like to try migrate my config before giving more feedback).
+- atomic-operator
+- atomic-operator.dist
+- knowsmore
+- knowsmore.dist
+- netexec
+- netexec.dist
+- python311Packages.psrpcore
+- python311Packages.psrpcore.dist
+- python311Packages.pypsrp
+- python311Packages.pypsrp.dist
+- python312Packages.psrpcore
+- python312Packages.psrpcore.dist
+- python312Packages.pypsrp
+- python312Packages.pypsrp.dist
+
+  :white_check_mark: 2 packages built:
+
+- ilspycmd
+- powershell

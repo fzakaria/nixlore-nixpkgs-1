@@ -1,17 +1,27 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lime3ds: fix build
-Date: Sun, 27 Oct 2024 13:47:11 +0000
-Message-ID: <348927.c2440030812@nixpkgs.nixlore.dev>
-In-Reply-To: <348927@nixpkgs.nixlore.dev>
-References: <348927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] objfw: init at 1.1.7
+Date: Sun, 27 Oct 2024 21:43:58 +0000
+Message-ID: <348756.rc1818188352@nixpkgs.nixlore.dev>
+In-Reply-To: <348756.rc1817965352@nixpkgs.nixlore.dev>
+References: <348756@nixpkgs.nixlore.dev> <348756.rc1817965352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348927#issuecomment-2440030812
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348756#discussion_r1818188352
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, please check ofborg failure below
+> diff --git a/pkgs/by-name/ob/objfw/package.nix b/pkgs/by-name/ob/objfw/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    runHook preConfigure
+> +    ./autogen.sh
+> +    ./configure --prefix=$out --without-tls
+> +    runHook postConfigure
+> +  '';
+> +
+> +  doCheck = true;
+> +  checkPhase = "make check";
 
-This is due to an [upstream bug](https://github.com/Lime3DS/Lime3DS/commit/48447fc8c5ec6e87260665e97d65fd91306891fb) with a newer version of QT. I'll patch it with the PR until the new version is released.
+Thanks for the review. I've integrated these changes now, and am awaiting OfBorg!

@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.django-modelcluster: refactor
-Date: Sun, 27 Oct 2024 08:27:04 +0000
-Message-ID: <351595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.django-modelcluster: refactor
+Date: Sun, 27 Oct 2024 08:27:05 +0000
+Message-ID: <351595.patch.834d5b1ad365@nixpkgs.nixlore.dev>
+In-Reply-To: <351595@nixpkgs.nixlore.dev>
+References: <351595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351595/commits/834d5b1ad3654c53e2bbc904f2bed12d33d9ad1a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +16,74 @@ Content-Transfer-Encoding: 8bit
 - update disabled
 - enable all tests
 - remove superfluous commets
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../django-modelcluster/default.nix           | 29 ++++++++-----------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351595
-base-commit: c77dd94ccb8b3873505ef3d98dc9d3c6571f2d05
+diff --git a/pkgs/development/python-modules/django-modelcluster/default.nix b/pkgs/development/python-modules/django-modelcluster/default.nix
+index acb7fd370429..ed4f3a05a764 100644
+--- a/pkgs/development/python-modules/django-modelcluster/default.nix
++++ b/pkgs/development/python-modules/django-modelcluster/default.nix
+@@ -1,27 +1,22 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
+-  pythonOlder,
+-
+-  # dependencies
+-  django,
+-  pytz,
+-
+-  # optionals
+   django-taggit,
+-
+-  # tests
++  django,
++  fetchFromGitHub,
+   pytest-django,
+   pytestCheckHook,
++  pythonOlder,
++  pytz,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "django-modelcluster";
+   version = "6.3";
+-  format = "setuptools";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "wagtail";
+@@ -30,7 +25,9 @@ buildPythonPackage rec {
+     hash = "sha256-AUVl2aidjW7Uu//3HlAod7pxzj6Gs1Xd0uTt3NrrqAU=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     django
+     pytz
+   ];
+@@ -44,14 +41,12 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ] ++ optional-dependencies.taggit;
+ 
+-  # https://github.com/wagtail/django-modelcluster/issues/173
+-  disabledTests = lib.optionals (lib.versionAtLeast django.version "4.2") [
+-    "test_formfield_callback"
+-  ];
++  pythonImportsCheck = [ "modelcluster" ];
+ 
+   meta = with lib; {
+     description = "Django extension to allow working with 'clusters' of models as a single unit, independently of the database";
+     homepage = "https://github.com/torchbox/django-modelcluster/";
++    changelog = "https://github.com/wagtail/django-modelcluster/blob/v${version}/CHANGELOG.txt";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ desiderius ];
+   };

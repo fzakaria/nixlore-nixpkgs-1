@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libscfg: format, add updateScript
-Date: Sun, 27 Oct 2024 04:26:58 +0000
-Message-ID: <345668.merged.1730003218@nixpkgs.nixlore.dev>
-In-Reply-To: <345668@nixpkgs.nixlore.dev>
-References: <345668@nixpkgs.nixlore.dev>
+Subject: Re: Option `services.postgresql.enableTCPIP` is confusing, does not allow disabling TCP/IP on localhost
+Date: Sun, 27 Oct 2024 10:59:48 +0000
+Message-ID: <346013.c2439967169@nixpkgs.nixlore.dev>
+In-Reply-To: <346013@nixpkgs.nixlore.dev>
+References: <346013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345668
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346013#issuecomment-2439967169
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b1f5e9b7316d091627f3dfee53645a91bee31c7.
+I too thought this would disabled all TCP/IP connections, only localhost too by the option name until noticing that it does infact not while looking at `netstat -nltp`.
+
+This false assumption gives people a false sense of safety. They might configure other software with this false sense of safety in mind and then their security is broken.

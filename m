@@ -1,15 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.types-aiobotocore: 2.15.1 -> 2.15.2, python312Packages.types-aiobotocore-*: 2.15.1 -> 2.15.2
-Date: Sun, 27 Oct 2024 07:28:34 +0000
-Message-ID: <351534.merged.1730014114@nixpkgs.nixlore.dev>
-In-Reply-To: <351534@nixpkgs.nixlore.dev>
-References: <351534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] skypeforlinux: 8.130.0.205 -> 8.131.0.202
+Date: Sun, 27 Oct 2024 07:31:29 +0000
+Message-ID: <351554.r2397424821@nixpkgs.nixlore.dev>
+In-Reply-To: <351554@nixpkgs.nixlore.dev>
+References: <351554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351534
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351554#pullrequestreview-2397424821
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbb234f440e4bd123e9db8ae75714ad6a879fe66.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 351554`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- skypeforlinux
+
+Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stellarium: add passthru.updateScript
-Date: Sun, 27 Oct 2024 15:58:15 +0000
-Message-ID: <346147.r2397581553@nixpkgs.nixlore.dev>
-In-Reply-To: <346147@nixpkgs.nixlore.dev>
-References: <346147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages: switch to binary launcher
+Date: Sun, 27 Oct 2024 18:16:41 +0000
+Message-ID: <346502.c2440124519@nixpkgs.nixlore.dev>
+In-Reply-To: <346502@nixpkgs.nixlore.dev>
+References: <346502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346147#pullrequestreview-2397581553
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346502#issuecomment-2440124519
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Haven't been able to figure this out, will try again later.

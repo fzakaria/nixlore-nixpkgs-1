@@ -1,29 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.einx: init at 0.3.0
-Date: Sun, 27 Oct 2024 12:19:30 +0000
-Message-ID: <351638.c2439993019@nixpkgs.nixlore.dev>
-In-Reply-To: <351638@nixpkgs.nixlore.dev>
-References: <351638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] candy-icons: unstable-2023-12-31 -> 0-unstable-2024-10-22
+Date: Sun, 27 Oct 2024 12:20:07 +0000
+Message-ID: <351624.c2439993285@nixpkgs.nixlore.dev>
+In-Reply-To: <351624@nixpkgs.nixlore.dev>
+References: <351624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351638#issuecomment-2439993019
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351624#issuecomment-2439993285
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 351638`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.einx
-- python311Packages.einx.dist
-- python312Packages.einx
-- python312Packages.einx.dist
+@tomberek

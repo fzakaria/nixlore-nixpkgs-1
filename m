@@ -1,51 +1,38 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] normcap: fix on GNOME wayland when used via keybind or alt-f2
-Date: Sun, 27 Oct 2024 22:00:51 +0000
-Message-ID: <351763.patch.351ec8a9223a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] normcap: fix build when `doCheck=false;`
+Date: Sun, 27 Oct 2024 22:00:52 +0000
+Message-ID: <351763.patch.d11baac0c2ba@nixpkgs.nixlore.dev>
 In-Reply-To: <351763@nixpkgs.nixlore.dev>
 References: <351763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351763/commits/351ec8a9223a78c9970502459f5cfd4cc03b0b36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351763/commits/d11baac0c2ba9a0df59fb08c6b790156300ed0b3
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/normcap/package.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ pkgs/by-name/no/normcap/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/no/normcap/package.nix b/pkgs/by-name/no/normcap/package.nix
-index 8404231fa392..c58a0b540d94 100644
+index c58a0b540d94..6794faa5fecd 100644
 --- a/pkgs/by-name/no/normcap/package.nix
 +++ b/pkgs/by-name/no/normcap/package.nix
-@@ -69,6 +69,28 @@ ps.buildPythonApplication rec {
-       --set QT_QPA_PLATFORM xcb
-       --prefix PATH : ${lib.makeBinPath wrapperDeps}
-     )
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    # cursed fix on GNOME+wayland
-+    # this works because systemd-run runs the command as an ad-hoc service named run-1234567890.service
-+    # FIXME: make something like `--slice=app-com.github.dynobo.normcap.slice`
-+    #        work such that the "screenshot screenshot" permission in
-+    #        `flatpak permissions` is associated with the xdg app id
-+    #        "com.github.dynobo.normcap" and not ""
-+    makeWrapperArgs+=(
-+      --run '
-+        if command -v systemd-run >/dev/null; then
-+            exec -a "$0" systemd-run --wait --user \
-+              --setenv=PATH="$PATH" \
-+              --setenv=PYTHONNOUSERSITE="$PYTHONNOUSERSITE" \
-+              --setenv=QT_QPA_PLATFORM="$QT_QPA_PLATFORM" \
-+              ${placeholder "out"}/bin/.normcap-wrapped "$@"
-+        else
-+            exec -a "$0" ${placeholder "out"}/bin/.normcap-wrapped "$@"
-+        fi
-+        exit $?
-+      '
-+    )
-   '';
+@@ -61,6 +61,7 @@ ps.buildPythonApplication rec {
+   dependencies = [
+     ps.pyside6
+     ps.jeepney
++    ps.toml
+   ];
  
-   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+   preFixup = ''
+@@ -103,7 +104,6 @@ ps.buildPythonApplication rec {
+     ps.pytest-cov-stub
+     ps.pytest-instafail
+     ps.pytest-qt
+-    ps.toml
+   ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+     ps.pytest-xvfb
+     xorg.xvfb

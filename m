@@ -1,32 +1,15 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] numbat: 1.13.0 -> 1.14.0
-Date: Sun, 27 Oct 2024 23:55:01 +0000
-Message-ID: <351115.r2397669676@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 23:55:35 +0000
+Message-ID: <351115.merged.1730073335@nixpkgs.nixlore.dev>
 In-Reply-To: <351115@nixpkgs.nixlore.dev>
 References: <351115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351115#pullrequestreview-2397669676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351115
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM and it works in my limited testing
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 351115`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- numbat
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Merged into master as 31c4c6d1a685cc54a42b6acdeaaa46c181343875.

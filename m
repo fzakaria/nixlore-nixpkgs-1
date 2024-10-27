@@ -1,30 +1,17 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: 0.19 -> 0.22
-Date: Sun, 27 Oct 2024 00:41:29 +0000
-Message-ID: <350069.c2439783863@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2024 01:00:40 +0000
+Message-ID: <350069.r2397381008@nixpkgs.nixlore.dev>
 In-Reply-To: <350069@nixpkgs.nixlore.dev>
 References: <350069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#issuecomment-2439783863
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#pullrequestreview-2397381008
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :white_check_mark: 1 package built:
-
-- wivrn
+Reviewed-by: Titaniumtown <Titaniumtown@users.noreply.github.com>

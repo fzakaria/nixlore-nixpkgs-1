@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update Atemu's emails
-Date: Sat, 26 Oct 2024 13:37:55 +0000
-Message-ID: <332616.c2439587154@nixpkgs.nixlore.dev>
-In-Reply-To: <332616@nixpkgs.nixlore.dev>
-References: <332616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sbctl: 0.14 -> 0.16
+Date: Sun, 27 Oct 2024 02:16:34 +0000
+Message-ID: <332560.c2439807452@nixpkgs.nixlore.dev>
+In-Reply-To: <332560@nixpkgs.nixlore.dev>
+References: <332560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332616#issuecomment-2439587154
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332560#issuecomment-2439807452
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #351442
+[0.16](https://github.com/Foxboron/sbctl/releases/tag/0.16) released.

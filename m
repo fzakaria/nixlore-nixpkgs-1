@@ -1,22 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: split man into man output, add documentation as doc
-Date: Sun, 27 Oct 2024 18:12:10 +0000
-Message-ID: <351724.rc1818153452@nixpkgs.nixlore.dev>
-In-Reply-To: <351724.rc1818153103@nixpkgs.nixlore.dev>
-References: <351724@nixpkgs.nixlore.dev> <351724.rc1818153103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.05] teams-for-linux: 1.9.5 -> 1.11.2; electron 30 -> 32
+Date: Sun, 27 Oct 2024 18:13:45 +0000
+Message-ID: <351714.c2440123580@nixpkgs.nixlore.dev>
+In-Reply-To: <351714@nixpkgs.nixlore.dev>
+References: <351714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351724#discussion_r1818153452
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351714#issuecomment-2440123580
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-> @@ -58,6 +62,10 @@ stdenv.mkDerivation rec {
->  
->    # Test for features which may not be available at compile time
->    preBuild = ''
-> +    mkdir -p $doc/share/doc
-
-otoh question why not preload the extract stuff so it fails fast instead of after compilation
+Alright, builds and opens for me. Looks like cherry-pick check failure is just due to the conflict resolution of that electron commit.

@@ -1,49 +1,105 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.grpcio: 1.64.1 -> 1.66.1
-Date: Sun, 27 Oct 2024 16:57:14 +0000
-Message-ID: <351705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.grpcio: 1.64.1 -> 1.66.1
+Date: Sun, 27 Oct 2024 16:57:15 +0000
+Message-ID: <351705.patch.241c75ed1c4d@nixpkgs.nixlore.dev>
+In-Reply-To: <351705@nixpkgs.nixlore.dev>
+References: <351705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351705/commits/241c75ed1c4d5ca867656299fee8824c97671931
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-`python3Packages.grpcio` was out of synced w.r.t `grpc` package.
-
-Changelog: https://github.com/grpc/grpc/releases/tag/v1.66.1
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/grpcio/default.nix         | 40 +++++++++++++------
+ 1 file changed, 27 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351705
-base-commit: 1661ad68a41919d7ba148f8a137f0e09c320465d
+diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
+index 5dc26d50be2b..6316b9604f3b 100644
+--- a/pkgs/development/python-modules/grpcio/default.nix
++++ b/pkgs/development/python-modules/grpcio/default.nix
+@@ -1,29 +1,38 @@
+ {
+   lib,
+   stdenv,
++  grpc,
+   buildPythonPackage,
+   fetchPypi,
+-  grpc,
+-  six,
+-  protobuf,
+-  enum34 ? null,
+-  futures ? null,
+-  isPy27,
+-  pkg-config,
++
++  # build-system
++  setuptools,
++
++  # nativeBuildInputs
+   cython,
++  pkg-config,
++
++  # buildInputs
+   c-ares,
+   openssl,
+   zlib,
++
++  # dependencies
++  six,
++  protobuf,
++  isPy27,
++  enum34 ? null,
++  futures ? null,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "grpcio";
+-  format = "setuptools";
+-  version = "1.64.1";
++  version = "1.66.1";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-jVHdHFnV+g80JmuAo4BewpofJkJcKlRzYTP22H/Eloo=";
++    hash = "sha256-NTNPnJdFrdPjV+M3J1b9MtklvVLEHal/Tf2vveC/DuI=";
+   };
+ 
+   outputs = [
+@@ -31,6 +40,10 @@ buildPythonPackage rec {
+     "dev"
+   ];
+ 
++  build-system = [
++    setuptools
++  ];
++
+   nativeBuildInputs = [
+     cython
+     pkg-config
+@@ -41,7 +54,7 @@ buildPythonPackage rec {
+     openssl
+     zlib
+   ];
+-  propagatedBuildInputs =
++  dependencies =
+     [
+       six
+       protobuf
+@@ -74,10 +87,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "grpc" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "HTTP/2-based RPC framework";
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+     homepage = "https://grpc.io/grpc/python/";
++    changelog = "https://github.com/grpc/grpc/releases/tag/v${version}";
+     maintainers = [ ];
+   };
+ }

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatus: 5.12.1 -> 5.13.0
-Date: Sun, 27 Oct 2024 00:14:16 +0000
-Message-ID: <351502.c2439776111@nixpkgs.nixlore.dev>
-In-Reply-To: <351502@nixpkgs.nixlore.dev>
-References: <351502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glances: 4.1.2.1 -> 4.2.0
+Date: Sun, 27 Oct 2024 00:22:12 +0000
+Message-ID: <351278.c2439778444@nixpkgs.nixlore.dev>
+In-Reply-To: <351278@nixpkgs.nixlore.dev>
+References: <351278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351502#issuecomment-2439776111
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351278#issuecomment-2439778444
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Closes #351507

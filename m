@@ -1,36 +1,31 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] freetube: 0.21.3 -> 0.22.0
-Date: Sun, 27 Oct 2024 02:37:35 +0000
-Message-ID: <351551.patch.bdc088b6c85d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/freetube: fix OCR keyword
+Date: Sun, 27 Oct 2024 02:37:36 +0000
+Message-ID: <351551.patch.cbaccf94d43f@nixpkgs.nixlore.dev>
 In-Reply-To: <351551@nixpkgs.nixlore.dev>
 References: <351551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351551/commits/bdc088b6c85dfb65f774a9f44bbc5b627b498cc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351551/commits/cbaccf94d43fcba498195e8029491e8125a76087
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/freetube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/freetube.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/video/freetube/default.nix b/pkgs/applications/video/freetube/default.nix
-index 80192a9fa43d..77959f42af41 100644
---- a/pkgs/applications/video/freetube/default.nix
-+++ b/pkgs/applications/video/freetube/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "freetube";
--  version = "0.21.3";
-+  version = "0.22.0";
- 
-   src = fetchurl {
-     url = "https://github.com/FreeTubeApp/FreeTube/releases/download/v${version}-beta/freetube_${version}_amd64.AppImage";
--    hash = "sha256-sg/ycFo4roOJ2sW4naRCE6dwGXVQFzF8uwAZQkS2EY4=";
-+    hash = "sha256-YRXKL09XXX6HxC1lsk0iQnTGmPHFwfNL5XRA+u/crus=";
-   };
- 
-   passthru.tests = nixosTests.freetube;
+diff --git a/nixos/tests/freetube.nix b/nixos/tests/freetube.nix
+index 4b5b2ed343f1..c886f1ee116e 100644
+--- a/nixos/tests/freetube.nix
++++ b/nixos/tests/freetube.nix
+@@ -35,7 +35,7 @@ let
+         machine.wait_for_text('Your Subscription list is currently empty')
+         machine.screenshot("main.png")
+         machine.send_key("ctrl-comma")
+-        machine.wait_for_text('Data Settings', timeout=60)
++        machine.wait_for_text('Data', timeout=60)
+         machine.screenshot("preferences.png")
+       '';
+     });

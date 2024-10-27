@@ -1,15 +1,29 @@
-From: "snaar" <snaar@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam, xivlauncher: Time in game for FFXIV (XIVLauncher) and FFXI (steam) is incorrectly reported
-Date: Mon, 21 Oct 2024 03:31:08 +0000
-Message-ID: <279893.c2425494053@nixpkgs.nixlore.dev>
-In-Reply-To: <279893@nixpkgs.nixlore.dev>
-References: <279893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] v4l2-to-ndi: init at 0-unstable-2022-09-14
+Date: Sun, 27 Oct 2024 14:51:43 +0000
+Message-ID: <279586.rc1818117385@nixpkgs.nixlore.dev>
+In-Reply-To: <279586.patch.7c9ed8196298@nixpkgs.nixlore.dev>
+References: <279586@nixpkgs.nixlore.dev> <279586.patch.7c9ed8196298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279893#issuecomment-2425494053
-X-GitHub-Login: snaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279586#discussion_r1818117385
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, seems like this has possibly been fixed back in 2018 via #44602 but I can't seem to find this code anymore. Maybe it's time to put it back? Just "unset TZ" also seems to be okay in my case at least.
+> diff --git a/pkgs/by-name/v4/v4l2-to-ndi/package.nix b/pkgs/by-name/v4/v4l2-to-ndi/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    cp -r build $out/bin
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A video input (V4L2) to NDI converter";
+> +    homepage = "https://github.com/lplassman/V4L2-to-NDI";
+> +    license = licenses.mit;
+> +    maintainers = with pkgs; [ pinpox MayNiklas ];
+
+```suggestion
+    maintainers = with maintainers; [ pinpox MayNiklas ];
+```

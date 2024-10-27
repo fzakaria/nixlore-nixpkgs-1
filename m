@@ -1,85 +1,50 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/version: add extraOSReleaseArgs and extraLSBReleaseArgs
-Date: Sun, 27 Oct 2024 19:34:05 +0000
-Message-ID: <351736.patch.02e1f93cb4e7@nixpkgs.nixlore.dev>
-In-Reply-To: <351736@nixpkgs.nixlore.dev>
-References: <351736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.okta: refactor
+Date: Sun, 27 Oct 2024 19:35:43 +0000
+Message-ID: <351737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351736/commits/02e1f93cb4e713fd56f27445be69b6a6cf12860d
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351737
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A free-form `attrsOf str` option that is merged with the /etc/os-release
-builder, allowing downstreams to customise arbitrary os-release fields.
-This is separate from the variant option, as using an attribute set
-merge means one gets an infinte recursion when making extraOSReleaseArgs
-a recursive set, and the variant attribute is useful to define elsewhere
-or multiple times.
+- disable failing test
+- relax aenum
 
-Ditto for /etc/lsb-release.
+Fix build (https://hydra.nixos.org/build/274947714)
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/misc/version.nix | 27 +++++++++++++++++++++++----
- 1 file changed, 23 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-index 8b6f3b0bfe14..2a982b254def 100644
---- a/nixos/modules/misc/version.nix
-+++ b/nixos/modules/misc/version.nix
-@@ -42,8 +42,7 @@ let
-       VARIANT = optionalString (cfg.variantName != null) cfg.variantName;
-       VARIANT_ID = optionalString (cfg.variant_id != null) cfg.variant_id;
-       DEFAULT_HOSTNAME = config.system.nixos.distroId;
--      SUPPORT_END = "2025-06-30";
--    };
-+    } // cfg.extraOSReleaseArgs;
- 
-   initrdReleaseContents = (removeAttrs osReleaseContents [ "BUILD_ID" ]) // {
-     PRETTY_NAME = "${osReleaseContents.PRETTY_NAME} (Initrd)";
-@@ -143,6 +142,26 @@ in
-         default = "NixOS";
-         description = "The name of the operating system vendor";
-       };
-+
-+      extraOSReleaseArgs = mkOption {
-+        internal = true;
-+        type = types.attrsOf types.str;
-+        default = { };
-+        description = "Additional attributes to be merged with the /etc/os-release generator.";
-+        example = {
-+          ANSI_COLOR = "1;31";
-+        };
-+      };
-+
-+      extraLSBReleaseArgs = mkOption {
-+        internal = true;
-+        type = types.attrsOf types.str;
-+        default = { };
-+        description = "Additional attributes to be merged with the /etc/lsb-release generator.";
-+        example = {
-+          LSB_VERSION = "1.0";
-+        };
-+      };
-     };
- 
-     image = {
-@@ -237,13 +256,13 @@ in
-     # https://www.freedesktop.org/software/systemd/man/os-release.html for the
-     # format.
-     environment.etc = {
--      "lsb-release".text = attrsToText {
-+      "lsb-release".text = attrsToText ({
-         LSB_VERSION = "${cfg.release} (${cfg.codeName})";
-         DISTRIB_ID = "${cfg.distroId}";
-         DISTRIB_RELEASE = cfg.release;
-         DISTRIB_CODENAME = toLower cfg.codeName;
-         DISTRIB_DESCRIPTION = "${cfg.distroName} ${cfg.release} (${cfg.codeName})";
--      };
-+      } // cfg.extraLSBReleaseArgs);
- 
-       "os-release".text = attrsToText osReleaseContents;
-     };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351737
+base-commit: 1661ad68a41919d7ba148f8a137f0e09c320465d

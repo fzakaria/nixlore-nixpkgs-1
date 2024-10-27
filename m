@@ -1,54 +1,30 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "Steffen Vogel" <post@steffenvogel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] gortr: Adopting package and refactor
-Date: Sun, 27 Oct 2024 09:58:50 +0000
-Message-ID: <351612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gortr: adopt package by stv0g
+Date: Sun, 27 Oct 2024 09:58:51 +0000
+Message-ID: <351612.patch.acefd3eb3e2c@nixpkgs.nixlore.dev>
+In-Reply-To: <351612@nixpkgs.nixlore.dev>
+References: <351612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351612/commits/acefd3eb3e2c45aa78ba6b8f0550d1203346f0be
 X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gortr has been lacking a maintainer. I am volunteering to adopt the package maintainership as I am relying on it myself.
-
-Furthermore, I have:
-
-- Reformatted it with `nixfmt`
-- Migrated it to the by-name directory
-- Remove `with lib` usage
-- Replaced `sha256` attribute by `hash`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/gortr/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351612
-base-commit: e34f2c09ee20d6244b7d7f93a3e468581e2d50cb
+diff --git a/pkgs/servers/gortr/default.nix b/pkgs/servers/gortr/default.nix
+index f947e6b9bd37..5c91a6b2ce00 100644
+--- a/pkgs/servers/gortr/default.nix
++++ b/pkgs/servers/gortr/default.nix
+@@ -26,6 +26,6 @@ buildGoModule rec {
+     description = "RPKI-to-Router server used at Cloudflare";
+     homepage = "https://github.com/cloudflare/gortr/";
+     license = licenses.bsd3;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ stv0g ];
+   };
+ }

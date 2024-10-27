@@ -1,16 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib61850: remove 'with lib' usage
-Date: Sun, 27 Oct 2024 12:35:46 +0000
-Message-ID: <351603.c2439998793@nixpkgs.nixlore.dev>
-In-Reply-To: <351603@nixpkgs.nixlore.dev>
-References: <351603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] candy-icons: unstable-2023-12-31 -> 0-unstable-2024-10-22
+Date: Sun, 27 Oct 2024 12:37:51 +0000
+Message-ID: <351624.r2397523152@nixpkgs.nixlore.dev>
+In-Reply-To: <351624@nixpkgs.nixlore.dev>
+References: <351624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351603#issuecomment-2439998793
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351624#pullrequestreview-2397523152
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stv0g merge not permitted (#305350): 
-pr author is not in restricted authors list, in the list are: r-ryantm
+Hello, thanks for the PR and welcome to the community! 🎉 
+
+I recall the `maintainer-list.nix` file having its own formatting rules, so please undo the formatting changes, other than the addition of your identity to the list.  Thank you! 🙇

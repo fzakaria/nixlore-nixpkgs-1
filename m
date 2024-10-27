@@ -1,49 +1,105 @@
-From: "anthr76" <anthr76@users.noreply.github.com>
+From: "Anthony Rabbito" <hello@anthonyrabbito.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] yuki-iptv: init at 0.0.15
-Date: Sun, 27 Oct 2024 15:56:47 +0000
-Message-ID: <351691@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] yuki-iptv init at 0.0.15
+Date: Sun, 27 Oct 2024 15:56:48 +0000
+Message-ID: <351691.patch.1214083631f6@nixpkgs.nixlore.dev>
+In-Reply-To: <351691@nixpkgs.nixlore.dev>
+References: <351691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351691/commits/1214083631f6b9166a89bea12e4944489485e683
 X-GitHub-Login: anthr76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding yuki-iptv
-
-Closes: https://github.com/NixOS/nixpkgs/issues/269688
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anthony Rabbito <hello@anthonyrabbito.com>
 ---
+ pkgs/by-name/yu/yuki-iptv/package.nix | 79 +++++++++++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+ create mode 100644 pkgs/by-name/yu/yuki-iptv/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351691
-base-commit: bea39f85a16c99cbe8af6ea9dce9fa51c0a9d888
+diff --git a/pkgs/by-name/yu/yuki-iptv/package.nix b/pkgs/by-name/yu/yuki-iptv/package.nix
+new file mode 100644
+index 000000000000..1148e1ae82f6
+--- /dev/null
++++ b/pkgs/by-name/yu/yuki-iptv/package.nix
+@@ -0,0 +1,79 @@
++{
++  bash,
++  fetchurl,
++  ffmpeg,
++  gettext,
++  glib,
++  gobject-introspection,
++  lib,
++  mpv-unwrapped,
++  python3,
++  stdenv
++}:
++
++stdenv.mkDerivation rec {
++  pname = "yuki-iptv";
++  version = "0.0.15";
++
++  src = fetchurl {
++    url = "https://codeberg.org/liya/yuki-iptv/archive/${version}.tar.gz";
++    sha256 = "sha256-8u8KoabExVqyj8ohGUl28SqIJYGfNLNl/tyHM9gwX88=";
++  };
++
++  buildInputs = [
++    ffmpeg
++    mpv-unwrapped
++  ];
++
++  nativeBuildInputs = [
++    gettext
++    python3.pkgs.wrapPython
++  ];
++
++  pythonPath = with python3.pkgs; [
++    chardet
++    pygobject3
++    pyqt6
++    pyqt6-sip
++    requests
++    setproctitle
++    unidecode
++    wand
++  ];
++
++  preFixup = ''
++    buildPythonPath "$out $pythonPath"
++
++    wrapProgram $out/bin/yuki-iptv \
++      --prefix PYTHONPATH : "$program_PYTHONPATH" \
++      --set GI_TYPELIB_PATH "${glib.out}/lib/girepository-1.0:${gobject-introspection.out}/lib/girepository-1.0" \
++  '';
++
++  postPatch = ''
++    substituteInPlace usr/lib/yuki-iptv/yuki-iptv.py \
++      --replace __DEB_VERSION__ ${version}
++
++    substituteInPlace usr/bin/yuki-iptv \
++      --replace "#!/bin/sh" "#!${bash}/bin/sh" \
++      --replace "python3" "${python3}/bin/python3"
++
++    substituteInPlace usr/lib/yuki-iptv/thirdparty/mpv.py \
++      --replace "ctypes.util.find_library('mpv')" "'${lib.makeLibraryPath [ mpv-unwrapped ]}/libmpv.so'"
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp -r usr/* $out
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "IPTV player with EPG support";
++    license = licenses.cc-by-40;
++    platforms = platforms.linux;
++    homepage = "https://codeberg.org/liya/yuki-iptv";
++  };
++}

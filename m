@@ -1,29 +1,29 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [wip] triton-bin: fix build
-Date: Sun, 27 Oct 2024 14:51:26 +0000
-Message-ID: <351627.rc1818117311@nixpkgs.nixlore.dev>
-In-Reply-To: <351627.rc1818067147@nixpkgs.nixlore.dev>
-References: <351627@nixpkgs.nixlore.dev> <351627.rc1818067147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symcc: init at 1.0-unstable-2024-07-16
+Date: Sun, 27 Oct 2024 14:55:57 +0000
+Message-ID: <351654.rc1818118215@nixpkgs.nixlore.dev>
+In-Reply-To: <351654.patch.92dd7dbb617b@nixpkgs.nixlore.dev>
+References: <351654@nixpkgs.nixlore.dev> <351654.patch.92dd7dbb617b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351627#discussion_r1818117311
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351654#discussion_r1818118215
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/triton/bin.nix b/pkgs/development/python-modules/triton/bin.nix
-> @@ -51,29 +51,8 @@ buildPythonPackage rec {
+> diff --git a/pkgs/by-name/sy/symcc/package.nix b/pkgs/by-name/sy/symcc/package.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> -        # but basically upstream contains [cc, ..., "-lcuda", ...]
-> -        # and we replace it with [..., "-lcuda", "-L/run/opengl-driver/lib", "-L$stubs", ...]
-> -        old = [ "-lcuda" ];
-> -        new = [
-> -          "-lcuda"
-> -          "-L${addDriverRunpath.driverLink}"
-> -          "-L${cudaPackages.cuda_cudart}/lib/stubs/"
-> -        ];
+> +  '';
+> +
+> +  postInstall = ''
+> +    cp SymCCRuntime-prefix/src/SymCCRuntime-build/libsymcc-rt.{a,so} $out/lib/
+> +
+> +    mkdir -p $out/bin/
+> +    cp symcc $out/bin/
+> +    cp sym++ $out/bin/
 
-Thanks, I've pushed a fix. This one bypasses the fallback logic, since otherwise I'd have to start testing if the directories exist before invoking the fallback, which is a larger patch. I guess we could do that if we really care about falling back to ldconfig.
-
-Personally, when I use this type of thing on non-nixos, I just set up `/run/opengl-driver/lib` to point to my driver install.
+```suggestion
+    install -Dm755 symcc sym++ -t $out/bin
+```

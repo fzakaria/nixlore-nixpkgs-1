@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-ci-ls: 0.21.3 -> 0.22.0
-Date: Sun, 27 Oct 2024 10:17:26 +0000
-Message-ID: <351172.merged.1730024246@nixpkgs.nixlore.dev>
-In-Reply-To: <351172@nixpkgs.nixlore.dev>
-References: <351172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wealthfolio: init at 1.0.18
+Date: Sun, 27 Oct 2024 10:18:12 +0000
+Message-ID: <351459.c2439942783@nixpkgs.nixlore.dev>
+In-Reply-To: <351459@nixpkgs.nixlore.dev>
+References: <351459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351172
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351459#issuecomment-2439942783
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4219d7bc61199856714d0b090f3f8177593496cb.
+@kilianar i've checked with another machine and also ofborg has the same issue
+https://logs.ofborg.org/?key=nixos/nixpkgs.351459&attempt_id=4e1963ac-f489-4a41-850a-dee4add8ad49

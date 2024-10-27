@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flent: fix build
-Date: Sun, 27 Oct 2024 09:45:52 +0000
-Message-ID: <351169.rc1818025179@nixpkgs.nixlore.dev>
-In-Reply-To: <351169.patch.254ddffa98fe@nixpkgs.nixlore.dev>
-References: <351169@nixpkgs.nixlore.dev> <351169.patch.254ddffa98fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.el-easydraw: 1.2.0-unstable-2024-07-24 -> 1.2.0-unstable-2024-10-04
+Date: Sun, 27 Oct 2024 09:45:59 +0000
+Message-ID: <351134.merged.1730022359@nixpkgs.nixlore.dev>
+In-Reply-To: <351134@nixpkgs.nixlore.dev>
+References: <351134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351169#discussion_r1818025179
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351134
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flent/package.nix b/pkgs/by-name/fl/flent/package.nix
-> @@ -1,55 +1,65 @@
->  {
->    lib,
-> -  buildPythonApplication,
-> +  python3Packages,
->    fetchPypi,
->    procps,
-> -  python,
-> +  python3,
-
-```suggestion
-```
+Merged into master as acc14b862522cd1965a469a674e33f668a7bd129.

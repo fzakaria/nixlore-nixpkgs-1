@@ -1,17 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turnon: init at 1.6.1
-Date: Sun, 27 Oct 2024 09:23:15 +0000
-Message-ID: <350284.c2439922680@nixpkgs.nixlore.dev>
-In-Reply-To: <350284@nixpkgs.nixlore.dev>
-References: <350284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grap: fix build
+Date: Sun, 27 Oct 2024 09:28:02 +0000
+Message-ID: <350401.rc1818021704@nixpkgs.nixlore.dev>
+In-Reply-To: <350401.patch.017ff7e49610@nixpkgs.nixlore.dev>
+References: <350401@nixpkgs.nixlore.dev> <350401.patch.017ff7e49610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350284#issuecomment-2439922680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350401#discussion_r1818021704
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It expects `glib 2.81` but in nixpkgs the latest version is `2.80`
+> diff --git a/pkgs/by-name/gr/grap/package.nix b/pkgs/by-name/gr/grap/package.nix
+> @@ -38,25 +42,42 @@ stdenv.mkDerivation rec {
+> [...]
+> +    substituteInPlace src/bindings/python/CMakeLists.txt --replace-fail "distutils" "setuptools._distutils"
+> +
+> +    substituteInPlace src/tools/setup.py --replace-fail "distutils.core" "setuptools"
+> +  '';
+> +
+> +  postInstall = ''
+> +    substituteInPlace $out/bin/grap --replace-fail "/usr/bin/env python3" "${lib.getExe finalAttrs.python}"
+> +    wrapProgram $out/bin/grap --prefix PYTHONPATH : "$out/${finalAttrs.python.sitePackages}"
 
-I'm sure every good stuff you expect is now in `staging-next`, so just wait
+Can we just make this builder `python3Packages.buildPythonApplication`?

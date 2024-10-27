@@ -1,17 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ssh: disable `authorizedKeysInHomedir` by default
-Date: Sun, 20 Oct 2024 20:27:13 +0000
-Message-ID: <309025.c2425206185@nixpkgs.nixlore.dev>
-In-Reply-To: <309025@nixpkgs.nixlore.dev>
-References: <309025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: 1.16.3 -> 1.17.3
+Date: Sun, 27 Oct 2024 18:29:49 +0000
+Message-ID: <309015.c2440128425@nixpkgs.nixlore.dev>
+In-Reply-To: <309015@nixpkgs.nixlore.dev>
+References: <309015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309025#issuecomment-2425206185
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309015#issuecomment-2440128425
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting.  ofborg should have run that test, since it's linked in the openssh derivations' `passthru.tests`, so I hadn't manually rerun it.  (And when manually testing the warning, I didn't exercise the case where `AuthenticationMethods` is undefined)
-
-Sorry about that, I'll write a fixed version momentarily.
+Obsoleted.

@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add tuigreet manpage
-Date: Sun, 27 Oct 2024 09:12:22 +0000
-Message-ID: <349072.closed.1730020342@nixpkgs.nixlore.dev>
-In-Reply-To: <349072@nixpkgs.nixlore.dev>
-References: <349072@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fittrackee:_0.8.9_=E2=86=92_0.8.10?=
+Date: Sun, 27 Oct 2024 11:41:42 +0000
+Message-ID: <349074.c2439979721@nixpkgs.nixlore.dev>
+In-Reply-To: <349074@nixpkgs.nixlore.dev>
+References: <349074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349072
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349074#issuecomment-2439979721
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4754

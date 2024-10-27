@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvc: 1.14.0 -> 1.14.1
-Date: Sun, 27 Oct 2024 12:24:04 +0000
-Message-ID: <351505.merged.1730031844@nixpkgs.nixlore.dev>
-In-Reply-To: <351505@nixpkgs.nixlore.dev>
-References: <351505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] inkscape: 1.3.2 -> 1.4
+Date: Sun, 27 Oct 2024 12:24:05 +0000
+Message-ID: <351517.c2439994730@nixpkgs.nixlore.dev>
+In-Reply-To: <351517@nixpkgs.nixlore.dev>
+References: <351517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351505
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351517#issuecomment-2439994730
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c61d97aa12092c5cb73ebbe59ea461ca0f98419.
+> Hi, thanks for the PR but we already have #348253
+
+Ah, of course I should have searched first. Apologies for the noise, and clearly looks like I missed a few things. Will close this PR but hopefully something in it will be useful for getting #348253 over the line.

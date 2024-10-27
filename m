@@ -1,357 +1,284 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nim-unwrapped-1_0: move to pkgs/by-name from nim-unwrapped-1
-Date: Sun, 27 Oct 2024 21:28:06 +0000
-Message-ID: <351756.patch.c8343fb7171b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nim-1_0: move to pkgs/by-name from nim1
+Date: Sun, 27 Oct 2024 21:28:07 +0000
+Message-ID: <351756.patch.c61deeb9f57d@nixpkgs.nixlore.dev>
 In-Reply-To: <351756@nixpkgs.nixlore.dev>
 References: <351756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351756/commits/c8343fb7171be26a65d52b1689984086b23d9a30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351756/commits/c61deeb9f57dee8d542713267b1b6ea17ba50233
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ni/nim-unwrapped-1_0/extra-mangling.patch | 48 +++++++++++++++++++
- pkgs/by-name/ni/nim-unwrapped-1_0/package.nix | 30 ++++++++++++
- .../ni/nim-unwrapped-1_0/toLocation.patch     | 16 +++++++
- .../compilers/nim/NIM_CONFIG_DIR.patch        | 23 ---------
- pkgs/development/compilers/nim/default.nix    | 32 ++-----------
- .../compilers/nim/extra-mangling.patch        | 48 -------------------
- pkgs/development/compilers/nim/nixbuild.patch | 40 ----------------
- .../compilers/nim/toLocation.patch            | 16 -------
- pkgs/top-level/all-packages.nix               |  1 +
- 9 files changed, 100 insertions(+), 154 deletions(-)
- create mode 100644 pkgs/by-name/ni/nim-unwrapped-1_0/extra-mangling.patch
- create mode 100644 pkgs/by-name/ni/nim-unwrapped-1_0/package.nix
- create mode 100644 pkgs/by-name/ni/nim-unwrapped-1_0/toLocation.patch
- delete mode 100644 pkgs/development/compilers/nim/NIM_CONFIG_DIR.patch
- delete mode 100644 pkgs/development/compilers/nim/extra-mangling.patch
- delete mode 100644 pkgs/development/compilers/nim/nixbuild.patch
- delete mode 100644 pkgs/development/compilers/nim/toLocation.patch
+ pkgs/by-name/ni/nim-1_0/nim.cfg.patch        |  31 ++++
+ pkgs/by-name/ni/nim-1_0/package.nix          |  12 ++
+ pkgs/development/compilers/nim/default.nix   | 143 -------------------
+ pkgs/development/compilers/nim/nim.cfg.patch |  31 ----
+ pkgs/top-level/all-packages.nix              |   5 +-
+ 5 files changed, 44 insertions(+), 178 deletions(-)
+ create mode 100644 pkgs/by-name/ni/nim-1_0/nim.cfg.patch
+ create mode 100644 pkgs/by-name/ni/nim-1_0/package.nix
+ delete mode 100644 pkgs/development/compilers/nim/default.nix
+ delete mode 100644 pkgs/development/compilers/nim/nim.cfg.patch
 
-diff --git a/pkgs/by-name/ni/nim-unwrapped-1_0/extra-mangling.patch b/pkgs/by-name/ni/nim-unwrapped-1_0/extra-mangling.patch
+diff --git a/pkgs/by-name/ni/nim-1_0/nim.cfg.patch b/pkgs/by-name/ni/nim-1_0/nim.cfg.patch
 new file mode 100644
-index 000000000000..b68f7033994d
+index 000000000000..7195132e52f6
 --- /dev/null
-+++ b/pkgs/by-name/ni/nim-unwrapped-1_0/extra-mangling.patch
-@@ -0,0 +1,48 @@
-+diff --git a/compiler/modulepaths.nim b/compiler/modulepaths.nim
-+index e80ea3fa6..8ecf27a85 100644
-+--- a/compiler/modulepaths.nim
-++++ b/compiler/modulepaths.nim
-+@@ -70,6 +70,13 @@ proc checkModuleName*(conf: ConfigRef; n: PNode; doLocalError=true): FileIndex =
-+   else:
-+     result = fileInfoIdx(conf, fullPath)
++++ b/pkgs/by-name/ni/nim-1_0/nim.cfg.patch
+@@ -0,0 +1,31 @@
++diff --git a/config/nim.cfg b/config/nim.cfg
++index 3b964d124..850ed0ed9 100644
++--- a/config/nim.cfg
+++++ b/config/nim.cfg
++@@ -8,26 +8,12 @@
++ # Environment variables can be accessed like so:
++ #  gcc.path %= "$CC_PATH"
 + 
-++proc rot13(result: var string) =
-++  for i, c in result:
-++    case c
-++    of 'a'..'m', 'A'..'M': result[i] = char(c.uint8 + 13)
-++    of 'n'..'z', 'N'..'Z': result[i] = char(c.uint8 - 13)
-++    else: discard
-++
-+ proc mangleModuleName*(conf: ConfigRef; path: AbsoluteFile): string =
-+   ## Mangle a relative module path to avoid path and symbol collisions.
-+   ##
-+@@ -78,9 +85,11 @@ proc mangleModuleName*(conf: ConfigRef; path: AbsoluteFile): string =
-+   ##
-+   ## Example:
-+   ## `foo-#head/../bar` becomes `@foo-@hhead@s..@sbar`
-+-  "@m" & relativeTo(path, conf.projectPath).string.multiReplace(
-++  result = "@m" & relativeTo(path, conf.projectPath).string.multiReplace(
-+     {$os.DirSep: "@s", $os.AltSep: "@s", "#": "@h", "@": "@@", ":": "@c"})
-++  rot13(result)
++-cc = gcc
++-
++ # additional options always passed to the compiler:
++ --parallel_build: "0" # 0 to auto-detect number of processors
 + 
-+ proc demangleModuleName*(path: string): string =
-+   ## Demangle a relative module path.
-+   result = path.multiReplace({"@@": "@", "@h": "#", "@s": "/", "@m": "", "@c": ":"})
-++  rot13(result)
-+diff --git a/compiler/msgs.nim b/compiler/msgs.nim
-+index 3f386cc61..054f7f647 100644
-+--- a/compiler/msgs.nim
-++++ b/compiler/msgs.nim
-+@@ -659,8 +659,10 @@ proc uniqueModuleName*(conf: ConfigRef; fid: FileIndex): string =
-+   for i in 0..<trunc:
-+     let c = rel[i]
-+     case c
-+-    of 'a'..'z':
-+-      result.add c
-++    of 'a'..'m':
-++      result.add char(c.uint8 + 13)
-++    of 'n'..'z':
-++      result.add char(c.uint8 - 13)
-+     of {os.DirSep, os.AltSep}:
-+       result.add 'Z' # because it looks a bit like '/'
-+     of '.':
-diff --git a/pkgs/by-name/ni/nim-unwrapped-1_0/package.nix b/pkgs/by-name/ni/nim-unwrapped-1_0/package.nix
++ hint[LineTooLong]=off
++ #hint[XDeclaredButNotUsed]=off
++ 
++-# Examples of how to setup a cross-compiler:
++-
++-# Cross-compiling for Raspberry Pi.
++-# (This compiler is available in gcc-arm-linux-gnueabihf package on Ubuntu)
++-arm.linux.gcc.exe = "arm-linux-gnueabihf-gcc"
++-arm.linux.gcc.linkerexe = "arm-linux-gnueabihf-gcc"
++-
++-# For OpenWRT, you will also need to adjust PATH to point to your toolchain.
++-mips.linux.gcc.exe = "mips-openwrt-linux-gcc"
++-mips.linux.gcc.linkerexe = "mips-openwrt-linux-gcc"
++-
++-
++ path="$lib/deprecated/core"
++ path="$lib/deprecated/pure"
++ path="$lib/pure/collections"
+diff --git a/pkgs/by-name/ni/nim-1_0/package.nix b/pkgs/by-name/ni/nim-1_0/package.nix
 new file mode 100644
-index 000000000000..09b50753bcfe
+index 000000000000..48b067ef463b
 --- /dev/null
-+++ b/pkgs/by-name/ni/nim-unwrapped-1_0/package.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/by-name/ni/nim-1_0/package.nix
+@@ -0,0 +1,12 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
-+  nim-unwrapped-2,
++  nim-unwrapped-1,
++  nim,
 +}:
 +
-+nim-unwrapped-2.overrideAttrs (
-+  finalAttrs: prevAttrs: {
-+    version = "1.6.20";
-+    src = fetchurl {
-+      url = "https://nim-lang.org/download/nim-${finalAttrs.version}.tar.xz";
-+      hash = "sha256-/+0EdQTR/K9hDw3Xzz4Ce+kaKSsMnFEWFQTC87mE/7k=";
-+    };
-+
-+    patches =
-+      builtins.filter (
-+        p:
-+        builtins.elem (builtins.baseNameOf p) [
-+          "NIM_CONFIG_DIR.patch"
-+          "nixbuild.patch"
-+        ]
-+      ) nim-unwrapped-2.patches
-+      ++ [
-+        ./extra-mangling.patch
-+        # Mangle store paths of modules to prevent runtime dependence.
-+      ]
-+      ++ lib.optional (!stdenv.hostPlatform.isWindows) ./toLocation.patch;
-+  }
-+)
-diff --git a/pkgs/by-name/ni/nim-unwrapped-1_0/toLocation.patch b/pkgs/by-name/ni/nim-unwrapped-1_0/toLocation.patch
-new file mode 100644
-index 000000000000..a3db46044049
---- /dev/null
-+++ b/pkgs/by-name/ni/nim-unwrapped-1_0/toLocation.patch
-@@ -0,0 +1,16 @@
-+diff --git a/lib/std/private/miscdollars.nim b/lib/std/private/miscdollars.nim
-+index 840fedf54..6c3436308 100644
-+--- a/lib/std/private/miscdollars.nim
-++++ b/lib/std/private/miscdollars.nim
-+@@ -6,9 +6,8 @@ template toLocation*(result: var string, file: string | cstring, line: int, col:
-+   # it can be done in a single place.
-+   result.add file
-+   if line > 0:
-+-    result.add "("
-++    result.add ":"
-+     addInt(result, line)
-+     if col > 0:
-+-      result.add ", "
-++      result.add ":"
-+       addInt(result, col)
-+-    result.add ")"
-diff --git a/pkgs/development/compilers/nim/NIM_CONFIG_DIR.patch b/pkgs/development/compilers/nim/NIM_CONFIG_DIR.patch
-deleted file mode 100644
-index 61e05b791cf8..000000000000
---- a/pkgs/development/compilers/nim/NIM_CONFIG_DIR.patch
-+++ /dev/null
-@@ -1,23 +0,0 @@
--diff --git a/compiler/nimconf.nim b/compiler/nimconf.nim
--index a470179bd..73cfa1a23 100644
----- a/compiler/nimconf.nim
--+++ b/compiler/nimconf.nim
--@@ -225,10 +225,15 @@ proc getUserConfigPath*(filename: RelativeFile): AbsoluteFile =
-- proc getSystemConfigPath*(conf: ConfigRef; filename: RelativeFile): AbsoluteFile =
--   # try standard configuration file (installation did not distribute files
--   # the UNIX way)
---  let p = getPrefixDir(conf)
---  result = p / RelativeDir"config" / filename
--+  let
--+    prefix = getPrefixDir(conf)
--+    env = getEnv("NIM_CONFIG_PATH")
--+  if env != "":
--+    result = env.toAbsoluteDir / filename
--+  else:
--+    result = prefix / RelativeDir"config" / filename
--   when defined(unix):
---    if not fileExists(result): result = p / RelativeDir"etc/nim" / filename
--+    if not fileExists(result): result = prefix / RelativeDir"etc/nim" / filename
--     if not fileExists(result): result = AbsoluteDir"/etc/nim" / filename
--
-- proc loadConfigs*(cfg: RelativeFile; cache: IdentCache; conf: ConfigRef) =
++nim.passthru.wrapNim {
++  nimUnwrapped = nim-unwrapped-1;
++  patches = [ ./nim.cfg.patch ];
++}
 diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
-index cbef7efb1d19..5d9717d1bd2a 100644
+deleted file mode 100644
+index 5d9717d1bd2a..000000000000
 --- a/pkgs/development/compilers/nim/default.nix
-+++ b/pkgs/development/compilers/nim/default.nix
-@@ -1,34 +1,12 @@
- # https://nim-lang.github.io/Nim/packaging.html
- # https://nim-lang.org/docs/nimc.html
- 
--{ lib, callPackage, buildPackages, stdenv, fetchurl, fetchgit
--, makeWrapper, openssl, pcre, readline, boehmgc, sqlite, Security
--, nim-unwrapped-2, nim-unwrapped-1 }:
-+{ lib, callPackage, buildPackages, stdenv
-+, makeWrapper, openssl, pcre, Security
-+, nim-unwrapped-1 }:
- 
- let
--  inherit (nim-unwrapped-2.passthru) nimHost nimTarget;
++++ /dev/null
+@@ -1,143 +0,0 @@
+-# https://nim-lang.github.io/Nim/packaging.html
+-# https://nim-lang.org/docs/nimc.html
+-
+-{ lib, callPackage, buildPackages, stdenv
+-, makeWrapper, openssl, pcre, Security
+-, nim-unwrapped-1 }:
+-
+-let
+-  inherit (nim-unwrapped-1.passthru) nimHost nimTarget;
+-  wrapNim = { nim', patches }:
+-    let targetPlatformConfig = stdenv.targetPlatform.config;
+-    in stdenv.mkDerivation (finalAttrs: {
+-        name = "${targetPlatformConfig}-nim-wrapper-${nim'.version}";
+-        inherit (nim') version;
+-        preferLocalBuild = true;
+-        strictDeps = true;
+-
+-        nativeBuildInputs = [ makeWrapper ];
+-
+-        # Needed for any nim package that uses the standard library's
+-        # 'std/sysrand' module.
+-        depsTargetTargetPropagated = lib.optional stdenv.hostPlatform.isDarwin Security;
+-
+-        inherit patches;
+-
+-        unpackPhase = ''
+-          runHook preUnpack
+-          tar xf ${nim'.src} nim-$version/config
+-          cd nim-$version
+-          runHook postUnpack
+-        '';
+-
+-        dontConfigure = true;
+-
+-        buildPhase =
+-          # Configure the Nim compiler to use $CC and $CXX as backends
+-          # The compiler is configured by two configuration files, each with
+-          # a different DSL. The order of evaluation matters and that order
+-          # is not documented, so duplicate the configuration across both files.
+-          ''
+-            runHook preBuild
+-            cat >> config/config.nims << WTF
+-
+-            switch("os", "${nimTarget.os}")
+-            switch("cpu", "${nimTarget.cpu}")
+-            switch("define", "nixbuild")
+-
+-            # Configure the compiler using the $CC set by Nix at build time
+-            import strutils
+-            let cc = getEnv"CC"
+-            if cc.contains("gcc"):
+-              switch("cc", "gcc")
+-            elif cc.contains("clang"):
+-              switch("cc", "clang")
+-            WTF
+-
+-            mv config/nim.cfg config/nim.cfg.old
+-            cat > config/nim.cfg << WTF
+-            os = "${nimTarget.os}"
+-            cpu =  "${nimTarget.cpu}"
+-            define:"nixbuild"
+-            WTF
+-
+-            cat >> config/nim.cfg < config/nim.cfg.old
+-            rm config/nim.cfg.old
+-
+-            cat >> config/nim.cfg << WTF
+-
+-            clang.cpp.exe %= "\$CXX"
+-            clang.cpp.linkerexe %= "\$CXX"
+-            clang.exe %= "\$CC"
+-            clang.linkerexe %= "\$CC"
+-            gcc.cpp.exe %= "\$CXX"
+-            gcc.cpp.linkerexe %= "\$CXX"
+-            gcc.exe %= "\$CC"
+-            gcc.linkerexe %= "\$CC"
+-            WTF
+-
+-            runHook postBuild
+-          '';
+-
+-        wrapperArgs = lib.optionals (!(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)) [
+-          "--prefix PATH : ${lib.makeBinPath [ buildPackages.gdb ]}:${
+-            placeholder "out"
+-          }/bin"
+-          # Used by nim-gdb
+-
+-          "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ openssl pcre ]}"
+-          # These libraries may be referred to by the standard library.
+-          # This is broken for cross-compilation because the package
+-          # set will be shifted back by nativeBuildInputs.
+-
+-          "--set NIM_CONFIG_PATH ${placeholder "out"}/etc/nim"
+-          # Use the custom configuration
+-        ];
+-
+-        installPhase = ''
+-          runHook preInstall
+-
+-          mkdir -p $out/bin $out/etc
+-
+-          cp -r config $out/etc/nim
+-
+-          for binpath in ${nim'}/bin/nim?*; do
+-            local binname=`basename $binpath`
+-            makeWrapper \
+-              $binpath $out/bin/${targetPlatformConfig}-$binname \
+-              $wrapperArgs
+-            ln -s $out/bin/${targetPlatformConfig}-$binname $out/bin/$binname
+-          done
+-
+-          makeWrapper \
+-            ${nim'}/nim/bin/nim $out/bin/${targetPlatformConfig}-nim \
+-            --set-default CC $(command -v $CC) \
+-            --set-default CXX $(command -v $CXX) \
+-            $wrapperArgs
+-          ln -s $out/bin/${targetPlatformConfig}-nim $out/bin/nim
+-
+-          makeWrapper \
+-            ${nim'}/bin/testament $out/bin/${targetPlatformConfig}-testament \
+-            $wrapperArgs
+-          ln -s $out/bin/${targetPlatformConfig}-testament $out/bin/testament
+-
+-        '' + ''
+-          runHook postInstall
+-        '';
+-
+-        passthru = { nim = nim'; };
+-
+-        meta = nim'.meta // {
+-          description = nim'.meta.description
+-            + " (${targetPlatformConfig} wrapper)";
+-          platforms = with lib.platforms; unix ++ genode ++ windows;
+-        };
+-      });
 -in {
 -
--  nim-unwrapped-1 = nim-unwrapped-2.overrideAttrs (finalAttrs: prevAttrs: {
--    version = "1.6.20";
--    src = fetchurl {
--      url = "https://nim-lang.org/download/nim-${finalAttrs.version}.tar.xz";
--      hash = "sha256-/+0EdQTR/K9hDw3Xzz4Ce+kaKSsMnFEWFQTC87mE/7k=";
--    };
+-  nim1 = wrapNim {
+-    nim' = buildPackages.nim-unwrapped-1;
+-    patches = [ ./nim.cfg.patch ];
+-  };
 -
--    patches = [
--      ./NIM_CONFIG_DIR.patch
--      # Override compiler configuration via an environmental variable
--
--      ./nixbuild.patch
--      # Load libraries at runtime by absolute path
--
--      ./extra-mangling.patch
--      # Mangle store paths of modules to prevent runtime dependence.
--    ] ++ lib.optional (!stdenv.hostPlatform.isWindows) ./toLocation.patch;
--  });
--
--} // (let
-+  inherit (nim-unwrapped-1.passthru) nimHost nimTarget;
-   wrapNim = { nim', patches }:
-     let targetPlatformConfig = stdenv.targetPlatform.config;
-     in stdenv.mkDerivation (finalAttrs: {
-@@ -162,4 +140,4 @@ in {
-     patches = [ ./nim.cfg.patch ];
-   };
- 
--})
-+}
-diff --git a/pkgs/development/compilers/nim/extra-mangling.patch b/pkgs/development/compilers/nim/extra-mangling.patch
+-}
+diff --git a/pkgs/development/compilers/nim/nim.cfg.patch b/pkgs/development/compilers/nim/nim.cfg.patch
 deleted file mode 100644
-index b68f7033994d..000000000000
---- a/pkgs/development/compilers/nim/extra-mangling.patch
+index 7195132e52f6..000000000000
+--- a/pkgs/development/compilers/nim/nim.cfg.patch
 +++ /dev/null
-@@ -1,48 +0,0 @@
--diff --git a/compiler/modulepaths.nim b/compiler/modulepaths.nim
--index e80ea3fa6..8ecf27a85 100644
----- a/compiler/modulepaths.nim
--+++ b/compiler/modulepaths.nim
--@@ -70,6 +70,13 @@ proc checkModuleName*(conf: ConfigRef; n: PNode; doLocalError=true): FileIndex =
--   else:
--     result = fileInfoIdx(conf, fullPath)
+@@ -1,31 +0,0 @@
+-diff --git a/config/nim.cfg b/config/nim.cfg
+-index 3b964d124..850ed0ed9 100644
+---- a/config/nim.cfg
+-+++ b/config/nim.cfg
+-@@ -8,26 +8,12 @@
+- # Environment variables can be accessed like so:
+- #  gcc.path %= "$CC_PATH"
 - 
--+proc rot13(result: var string) =
--+  for i, c in result:
--+    case c
--+    of 'a'..'m', 'A'..'M': result[i] = char(c.uint8 + 13)
--+    of 'n'..'z', 'N'..'Z': result[i] = char(c.uint8 - 13)
--+    else: discard
--+
-- proc mangleModuleName*(conf: ConfigRef; path: AbsoluteFile): string =
--   ## Mangle a relative module path to avoid path and symbol collisions.
--   ##
--@@ -78,9 +85,11 @@ proc mangleModuleName*(conf: ConfigRef; path: AbsoluteFile): string =
--   ##
--   ## Example:
--   ## `foo-#head/../bar` becomes `@foo-@hhead@s..@sbar`
---  "@m" & relativeTo(path, conf.projectPath).string.multiReplace(
--+  result = "@m" & relativeTo(path, conf.projectPath).string.multiReplace(
--     {$os.DirSep: "@s", $os.AltSep: "@s", "#": "@h", "@": "@@", ":": "@c"})
--+  rot13(result)
+--cc = gcc
+--
+- # additional options always passed to the compiler:
+- --parallel_build: "0" # 0 to auto-detect number of processors
 - 
-- proc demangleModuleName*(path: string): string =
--   ## Demangle a relative module path.
--   result = path.multiReplace({"@@": "@", "@h": "#", "@s": "/", "@m": "", "@c": ":"})
--+  rot13(result)
--diff --git a/compiler/msgs.nim b/compiler/msgs.nim
--index 3f386cc61..054f7f647 100644
----- a/compiler/msgs.nim
--+++ b/compiler/msgs.nim
--@@ -659,8 +659,10 @@ proc uniqueModuleName*(conf: ConfigRef; fid: FileIndex): string =
--   for i in 0..<trunc:
--     let c = rel[i]
--     case c
---    of 'a'..'z':
---      result.add c
--+    of 'a'..'m':
--+      result.add char(c.uint8 + 13)
--+    of 'n'..'z':
--+      result.add char(c.uint8 - 13)
--     of {os.DirSep, os.AltSep}:
--       result.add 'Z' # because it looks a bit like '/'
--     of '.':
-diff --git a/pkgs/development/compilers/nim/nixbuild.patch b/pkgs/development/compilers/nim/nixbuild.patch
-deleted file mode 100644
-index 59e54ca780c6..000000000000
---- a/pkgs/development/compilers/nim/nixbuild.patch
-+++ /dev/null
-@@ -1,40 +0,0 @@
--diff --git a/lib/pure/dynlib.nim b/lib/pure/dynlib.nim
--index f31ae94dd..debed9c07 100644
----- a/lib/pure/dynlib.nim
--+++ b/lib/pure/dynlib.nim
--@@ -56,6 +56,9 @@
+- hint[LineTooLong]=off
+- #hint[XDeclaredButNotUsed]=off
 - 
-- import strutils
-- 
--+when defined(nixbuild) and not defined(windows):
--+  import os
--+
-- type
--   LibHandle* = pointer ## a handle to a dynamically loaded library
-- 
--@@ -95,6 +98,25 @@ proc libCandidates*(s: string, dest: var seq[string]) =
--       libCandidates(prefix & middle & suffix, dest)
--   else:
--     add(dest, s)
--+  when defined(nixbuild) and not defined(windows):
--+    # Nix doesn't have a global library directory so
--+    # load libraries using an absolute path if one
--+    # can be derived from NIX_LDFLAGS.
--+    #
--+    # During Nix/NixOS packaging the line "define:nixbuild"
--+    # should be appended to the ../../config/nim.cfg file
--+    # to enable this behavior by default.
--+    #
--+    var libDirs = split(getEnv("LD_LIBRARY_PATH"), ':')
--+    for flag in split(replace(getEnv("NIX_LDFLAGS"), "\\ ", " ")):
--+      if flag.startsWith("-L"):
--+        libDirs.add(flag[2..flag.high])
--+    for lib in dest:
--+      for dir in libDirs:
--+        let abs = dir / lib
--+        if existsFile(abs):
--+          dest = @[abs]
--+          return
-- 
-- proc loadLibPattern*(pattern: string, globalSymbols = false): LibHandle =
--   ## loads a library with name matching `pattern`, similar to what `dlimport`
-diff --git a/pkgs/development/compilers/nim/toLocation.patch b/pkgs/development/compilers/nim/toLocation.patch
-deleted file mode 100644
-index a3db46044049..000000000000
---- a/pkgs/development/compilers/nim/toLocation.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--diff --git a/lib/std/private/miscdollars.nim b/lib/std/private/miscdollars.nim
--index 840fedf54..6c3436308 100644
----- a/lib/std/private/miscdollars.nim
--+++ b/lib/std/private/miscdollars.nim
--@@ -6,9 +6,8 @@ template toLocation*(result: var string, file: string | cstring, line: int, col:
--   # it can be done in a single place.
--   result.add file
--   if line > 0:
---    result.add "("
--+    result.add ":"
--     addInt(result, line)
--     if col > 0:
---      result.add ", "
--+      result.add ":"
--       addInt(result, col)
---    result.add ")"
+--# Examples of how to setup a cross-compiler:
+--
+--# Cross-compiling for Raspberry Pi.
+--# (This compiler is available in gcc-arm-linux-gnueabihf package on Ubuntu)
+--arm.linux.gcc.exe = "arm-linux-gnueabihf-gcc"
+--arm.linux.gcc.linkerexe = "arm-linux-gnueabihf-gcc"
+--
+--# For OpenWRT, you will also need to adjust PATH to point to your toolchain.
+--mips.linux.gcc.exe = "mips-openwrt-linux-gcc"
+--mips.linux.gcc.linkerexe = "mips-openwrt-linux-gcc"
+--
+--
+- path="$lib/deprecated/core"
+- path="$lib/deprecated/pure"
+- path="$lib/pure/collections"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c49f40693fb5..5a66fc394fd2 100644
+index 5a66fc394fd2..c5cb8f04ca07 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15334,6 +15334,7 @@ with pkgs;
+@@ -15327,11 +15327,8 @@ with pkgs;
+ 
+   muonlang = callPackage ../development/compilers/muonlang { };
+ 
+-  inherit (callPackages ../development/compilers/nim
+-                        { inherit (darwin) Security;  }
+-          ) nim1;
+-
    nim = nim2;
++  nim1 = nim-1_0;
    nim2 = nim-2_2;
    nim-unwrapped = nim-unwrapped-2_2;
-+  nim-unwrapped-1 = nim-unwrapped-1_0;
-   nim-unwrapped-2 = nim-unwrapped-2_2;
- 
-   buildNimPackage = callPackage ../development/compilers/nim/build-nim-package.nix { };
+   nim-unwrapped-1 = nim-unwrapped-1_0;

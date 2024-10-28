@@ -1,34 +1,51 @@
 From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] gdal: apply upstream patch for arrow 18
-Date: Mon, 28 Oct 2024 11:49:20 +0000
-Message-ID: <351868.patch.8b47fb90fe88@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python3.pkgs.datafusion: add protoc
+Date: Mon, 28 Oct 2024 11:49:21 +0000
+Message-ID: <351868.patch.3bd5960a6cd5@nixpkgs.nixlore.dev>
 In-Reply-To: <351868@nixpkgs.nixlore.dev>
 References: <351868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868/commits/8b47fb90fe88b5379f07cf0a74d56cfd48643cc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868/commits/3bd5960a6cd57bbd3ea527dc8a5bc14088926f93
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gdal/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/datafusion/default.nix | 2 ++
+ pkgs/top-level/python-packages.nix                     | 1 +
+ 2 files changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index 841e0808d433..7743f1e9e98d 100644
---- a/pkgs/development/libraries/gdal/default.nix
-+++ b/pkgs/development/libraries/gdal/default.nix
-@@ -94,6 +94,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/OSGeo/gdal/commit/40c3212fe4ba93e5176df4cd8ae5e29e06bb6027.patch";
-       sha256 = "sha256-D55iT6E/YdpSyfN7KUDTh1gdmIDLHXW4VC5d6D9B7ls=";
-     })
-+    (fetchpatch {
-+      name = "arrow-18.patch";
-+      url = "https://github.com/OSGeo/gdal/commit/9a8c5c031404bbc81445291bad128bc13766cafa.patch";
-+      sha256 = "sha256-tF46DmF7ZReqY8ACTTPXohWLsRn8lVxhKF1s+r254KM=";
-+    })
+diff --git a/pkgs/development/python-modules/datafusion/default.nix b/pkgs/development/python-modules/datafusion/default.nix
+index 96ac76d17530..9badd981aed4 100644
+--- a/pkgs/development/python-modules/datafusion/default.nix
++++ b/pkgs/development/python-modules/datafusion/default.nix
+@@ -8,6 +8,7 @@
+   libiconv,
+   numpy,
+   protobuf,
++  protoc,
+   pyarrow,
+   Security,
+   SystemConfiguration,
+@@ -55,6 +56,7 @@ buildPythonPackage rec {
+   nativeBuildInputs = with rustPlatform; [
+     cargoSetupHook
+     maturinBuildHook
++    protoc
    ];
  
-   nativeBuildInputs = [
+   buildInputs =
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1cc47777528b..be108878449c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2920,6 +2920,7 @@ self: super: with self; {
+ 
+   datafusion = callPackage ../development/python-modules/datafusion {
+     inherit (pkgs.darwin.apple_sdk.frameworks) Security SystemConfiguration;
++    protoc = pkgs.protobuf;
+   };
+ 
+   datalad = callPackage ../development/python-modules/datalad { };

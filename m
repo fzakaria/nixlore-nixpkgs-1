@@ -1,30 +1,27 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: python3Packages.noisereduce
-Date: Mon, 28 Oct 2024 22:35:14 +0000
-Message-ID: <351989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsForQt5.qtbase: fix Darwin build by removing obsolete patches
+Date: Mon, 28 Oct 2024 22:37:43 +0000
+Message-ID: <351984.rc1819858813@nixpkgs.nixlore.dev>
+In-Reply-To: <351984.rc1819833111@nixpkgs.nixlore.dev>
+References: <351984@nixpkgs.nixlore.dev> <351984.rc1819833111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351989
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351984#discussion_r1819858813
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Noisereduce is a noise reduction algorithm in python that reduces noise in time-domain signals like speech, bioacoustics, and physiological signals. It relies on a method called "spectral gating" which is a form of [Noise Gate](https://en.wikipedia.org/wiki/Noise_gate). It works by computing a spectrogram of a signal (and optionally a noise signal) and estimating a noise threshold (or gate) for each frequency band of that signal/noise. That threshold is used to compute a mask, which gates noise below the frequency-varying threshold.
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+> @@ -146,13 +149,26 @@ stdenv.mkDerivation (finalAttrs: ({
+> [...]
+> +        mkspecs/features/mac/default_pre.prf \
+> +        mkspecs/features/mac/sdk.mk \
+> +        mkspecs/features/mac/sdk.prf
+> +      do
+> +        substituteInPlace "$file" \
+> +          --replace-quiet '/usr/bin/xcode-select' '${lib.getBin xcbuild}/bin/xcode-select' \
+> +          --replace-quiet '/usr/bin/xcrun' '${lib.getBin xcbuild}/bin/xcrun' \
+> +          --replace-quiet '/usr/libexec/PlistBuddy' '${lib.getBin xcbuild}/bin/PlistBuddy'
 
-**Metadata**
-* homepage URL: https://pypi.org/project/noisereduce/
-* source URL: https://github.com/timsainb/noisereduce
-* license: BSD License 
-* platforms: unix, linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/351989
+Sure, why not. (Pushed some miscellaneous other fixes and building again.)

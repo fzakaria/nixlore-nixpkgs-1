@@ -1,93 +1,49 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] CODEOWNERS: Fix non-matching patterns
-Date: Mon, 28 Oct 2024 19:50:53 +0000
-Message-ID: <351967.patch.2e923fb2f619@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] workflows/codeowners: Dry mode for now
+Date: Mon, 28 Oct 2024 19:50:54 +0000
+Message-ID: <351967.patch.bbd64b4b69c0@nixpkgs.nixlore.dev>
 In-Reply-To: <351967@nixpkgs.nixlore.dev>
 References: <351967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/2e923fb2f619e6e51f2f959853a6d61f3b23af08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/bbd64b4b69c028a44bd23203c98392daad76ff95
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since https://github.com/NixOS/nixpkgs/pull/336261 we have CI that
-checks that the codeowners file is valid:
+Apparently it started requesting reviews from code owners already
+because the DRY_MODE from the global env was overridden in the local job
+declaration: https://github.com/NixOS/nixpkgs/pull/347354#event-14570645380
 
-https://github.com/NixOS/nixpkgs/actions/runs/11243668280/job/31260095472#step:7:34
-
-Which files are correct (or whether they were removed) was determined
-using the Git history and some grepping
-
-(cherry picked from commit dd2808213c548c50720955fee3d79d13b10bd4a9)
+(cherry picked from commit c1710f234caaf10207e71baa6a9c7cd733c9e7d6)
 ---
- .github/CODEOWNERS | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ .github/workflows/codeowners.yml | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 862d9caf894a..a7ac5952bd49 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -29,7 +29,7 @@
- /lib/cli.nix                @infinisil @Profpatsch
- /lib/debug.nix              @infinisil @Profpatsch
- /lib/asserts.nix            @infinisil @Profpatsch
--/lib/path.*                 @infinisil
-+/lib/path/*                 @infinisil
- /lib/fileset                @infinisil
- ## Libraries / Module system
- /lib/modules.nix            @infinisil @roberth
-@@ -108,7 +108,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
- /nixos/lib/test-driver  @tfc
+diff --git a/.github/workflows/codeowners.yml b/.github/workflows/codeowners.yml
+index f4c6f23a0aef..01409dd57a66 100644
+--- a/.github/workflows/codeowners.yml
++++ b/.github/workflows/codeowners.yml
+@@ -15,11 +15,12 @@ on:
+ env:
+   # TODO: Once confirmed that this works by seeing that the action would request
+   # reviews from the same people (or refuse for wrong base branches),
+-  # move all entries from CODEOWNERS to OWNERS and change this value here
+-  # OWNERS_FILE: .github/OWNERS
++  # move all entries from CODEOWNERS to OWNERS, remove these two lines and uncomment the ones below
+   OWNERS_FILE: .github/CODEOWNERS
+-  # Also remove this
+   DRY_MODE: 1
++  # OWNERS_FILE: .github/OWNERS
++  # # Don't do anything on draft PRs
++  # DRY_MODE: ${{ github.event.pull_request.draft && '1' || '' }}
  
- # NixOS QEMU virtualisation
--/nixos/virtualisation/qemu-vm.nix           @raitobezarius
-+/nixos/modules/virtualisation/qemu-vm.nix           @raitobezarius
- 
- # Systemd
- /nixos/modules/system/boot/systemd.nix      @NixOS/systemd
-@@ -165,7 +165,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
- # Audio
- /nixos/modules/services/audio/botamusique.nix @mweinelt
- /nixos/modules/services/audio/snapserver.nix @mweinelt
--/nixos/tests/modules/services/audio/botamusique.nix @mweinelt
-+/nixos/tests/botamusique.nix @mweinelt
- /nixos/tests/snapcast.nix @mweinelt
- 
- # Browsers
-@@ -199,21 +199,20 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- 
- # PostgreSQL and related stuff
- /pkgs/servers/sql/postgresql @thoughtpolice
--/nixos/modules/services/databases/postgresql.xml @thoughtpolice
-+/nixos/modules/services/databases/postgresql.md @thoughtpolice
- /nixos/modules/services/databases/postgresql.nix @thoughtpolice
- /nixos/tests/postgresql.nix @thoughtpolice
- 
- # Hardened profile & related modules
- /nixos/modules/profiles/hardened.nix @joachifm
--/nixos/modules/security/hidepid.nix @joachifm
- /nixos/modules/security/lock-kernel-modules.nix @joachifm
- /nixos/modules/security/misc.nix @joachifm
- /nixos/tests/hardened.nix @joachifm
--/pkgs/os-specific/linux/kernel/hardened-config.nix @joachifm
-+/pkgs/os-specific/linux/kernel/hardened/config.nix @joachifm
- 
- # Home Automation
--/nixos/modules/services/misc/home-assistant.nix @mweinelt
--/nixos/modules/services/misc/zigbee2mqtt.nix @mweinelt
-+/nixos/modules/services/home-automation/home-assistant.nix @mweinelt
-+/nixos/modules/services/home-automation/zigbee2mqtt.nix @mweinelt
- /nixos/tests/home-assistant.nix @mweinelt
- /nixos/tests/zigbee2mqtt.nix @mweinelt
- /pkgs/servers/home-assistant @mweinelt
-@@ -306,8 +305,6 @@ nixos/modules/services/networking/networkmanager.nix @Janik-Haag
- 
- # nim
- /pkgs/development/compilers/nim   @ehmry
--/pkgs/development/nim-packages    @ehmry
--/pkgs/top-level/nim-packages.nix  @ehmry
- 
- # terraform providers
- /pkgs/applications/networking/cluster/terraform-providers @zowoq
+ jobs:
+   # Check that code owners is valid
+@@ -84,5 +85,3 @@ jobs:
+       run: result/bin/request-reviews.sh ${{ github.repository }} ${{ github.event.number }} "$OWNERS_FILE"
+       env:
+         GH_TOKEN: ${{ steps.app-token.outputs.token }}
+-        # Don't do anything on draft PRs
+-        DRY_MODE: ${{ github.event.pull_request.draft && '1' || '' }}

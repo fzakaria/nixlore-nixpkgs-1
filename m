@@ -1,15 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpdPackages.php: 8.2.24 -> 8.2.25
-Date: Mon, 28 Oct 2024 11:58:48 +0000
-Message-ID: <351777.merged.1730116728@nixpkgs.nixlore.dev>
-In-Reply-To: <351777@nixpkgs.nixlore.dev>
-References: <351777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.uvloop: use system libuv
+Date: Mon, 28 Oct 2024 11:59:00 +0000
+Message-ID: <351870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351777
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351870
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa2b1d21f4825f5159f8edbb0589d6c7a4dfdeec.
+Fixes #62970
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351870
+base-commit: bc553958ea03d28a3d5f77fe274c42f7f146242a

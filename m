@@ -1,24 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shaka-packager: 3.2.0 -> 3.3.0
-Date: Mon, 28 Oct 2024 19:49:39 +0000
-Message-ID: <351014.rc1819665129@nixpkgs.nixlore.dev>
-In-Reply-To: <351014.rc1819654187@nixpkgs.nixlore.dev>
-References: <351014@nixpkgs.nixlore.dev> <351014.rc1819654187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivyterm: init at 0-unstable-2024-10-23
+Date: Mon, 28 Oct 2024 19:50:44 +0000
+Message-ID: <350745.rc1819666224@nixpkgs.nixlore.dev>
+In-Reply-To: <350745.rc1819517475@nixpkgs.nixlore.dev>
+References: <350745@nixpkgs.nixlore.dev> <350745.rc1819517475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351014#discussion_r1819665129
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350745#discussion_r1819666224
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shaka-packager/0002-Unvendor-dependencies.patch b/pkgs/by-name/sh/shaka-packager/0002-Unvendor-dependencies.patch
-> @@ -1,12 +1,13 @@
-> -From 4c7743f4fd231648d7bd1513c9db71a651ef7553 Mon Sep 17 00:00:00 2001
-> +From a412a1cbce2b8f28e831aabe0c8d31832eb3f840 Mon Sep 17 00:00:00 2001
->  From: Niklas Korz <niklas@niklaskorz.de>
-> -Date: Wed, 4 Sep 2024 14:52:23 +0200
-> +Date: Thu, 24 Oct 2024 22:05:50 +0200
->  Subject: [PATCH 2/3] Unvendor dependencies
+> diff --git a/pkgs/by-name/iv/ivyterm/package.nix b/pkgs/by-name/iv/ivyterm/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    glib
+> +    gtk4
+> +    libadwaita
+> +    pango
+> +    vte-gtk4
+> +  ];
+> +
+> +  meta = {
 
-Removed the patch headers entirely so this isn't part of the diffs in future updates
+Version check fails since it has no command for checking it

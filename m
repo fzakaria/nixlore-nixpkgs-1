@@ -1,15 +1,21 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.tls:_1.0.1_=E2=86=92_1.0.2?=
-Date: Mon, 28 Oct 2024 08:16:30 +0000
-Message-ID: <351819.c2440833467@nixpkgs.nixlore.dev>
-In-Reply-To: <351819@nixpkgs.nixlore.dev>
-References: <351819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Convert elm-review from node2nix to buildNpmPackage
+Date: Mon, 28 Oct 2024 08:19:10 +0000
+Message-ID: <351767.rc1818551744@nixpkgs.nixlore.dev>
+In-Reply-To: <351767.rc1818294424@nixpkgs.nixlore.dev>
+References: <351767@nixpkgs.nixlore.dev> <351767.rc1818294424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351819#issuecomment-2440833467
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351767#discussion_r1818551744
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/development/compilers/elm/packages/elm-review/default.nix b/pkgs/development/compilers/elm/packages/elm-review/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib
+> +, buildNpmPackage
+> +, fetchFromGitHub
+
+The new version, right?

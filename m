@@ -1,17 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlite, sqlite-analyzer: 3.46.1 -> 3.47.0, sqlite-rsync: init at 3.47.0
-Date: Mon, 28 Oct 2024 11:58:08 +0000
-Message-ID: <350406.c2441382425@nixpkgs.nixlore.dev>
-In-Reply-To: <350406@nixpkgs.nixlore.dev>
-References: <350406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grap: fix build
+Date: Mon, 28 Oct 2024 12:15:53 +0000
+Message-ID: <350401.rc1818957191@nixpkgs.nixlore.dev>
+In-Reply-To: <350401.rc1818021704@nixpkgs.nixlore.dev>
+References: <350401@nixpkgs.nixlore.dev> <350401.rc1818021704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350406#issuecomment-2441382425
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350401#discussion_r1818957191
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There’s a conflict.
+> diff --git a/pkgs/by-name/gr/grap/package.nix b/pkgs/by-name/gr/grap/package.nix
+> @@ -38,25 +42,42 @@ stdenv.mkDerivation rec {
+> [...]
+> +    substituteInPlace src/bindings/python/CMakeLists.txt --replace-fail "distutils" "setuptools._distutils"
+> +
+> +    substituteInPlace src/tools/setup.py --replace-fail "distutils.core" "setuptools"
+> +  '';
+> +
+> +  postInstall = ''
+> +    substituteInPlace $out/bin/grap --replace-fail "/usr/bin/env python3" "${lib.getExe finalAttrs.python}"
+> +    wrapProgram $out/bin/grap --prefix PYTHONPATH : "$out/${finalAttrs.python.sitePackages}"
 
-Caused by a `tracker` -> `tinysparql` rename. Updated. Thank you!
+Not `python3Packages.buildPythonPackage`. Also have you tested functionality?

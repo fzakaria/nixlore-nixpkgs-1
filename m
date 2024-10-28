@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: enable options needed to use sched-ext schedulers
-Date: Mon, 28 Oct 2024 21:38:47 +0000
-Message-ID: <351977.c2442682330@nixpkgs.nixlore.dev>
-In-Reply-To: <351977@nixpkgs.nixlore.dev>
-References: <351977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiobookshelf: 2.15.1 -> 2.16.0
+Date: Mon, 28 Oct 2024 21:39:42 +0000
+Message-ID: <351934.merged.1730151582@nixpkgs.nixlore.dev>
+In-Reply-To: <351934@nixpkgs.nixlore.dev>
+References: <351934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351977#issuecomment-2442682330
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351934
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't guess.
+Merged into master as c19ae194f9ce4fc2868dfa6c3567e5c931a8fabb.

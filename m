@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "charlie-collard" <charlie-collard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xschem: 3.4.4 -> 3.4.5
-Date: Mon, 28 Oct 2024 10:54:11 +0000
-Message-ID: <350226.c2441249886@nixpkgs.nixlore.dev>
-In-Reply-To: <350226@nixpkgs.nixlore.dev>
-References: <350226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/services.factorio: add whitelist support
+Date: Mon, 28 Oct 2024 11:48:03 +0000
+Message-ID: <350188.c2441362290@nixpkgs.nixlore.dev>
+In-Reply-To: <350188@nixpkgs.nixlore.dev>
+References: <350188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350226#issuecomment-2441249886
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350188#issuecomment-2441362290
+X-GitHub-Login: charlie-collard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4761
+Looks like this has been implemented by https://github.com/NixOS/nixpkgs/pull/350769

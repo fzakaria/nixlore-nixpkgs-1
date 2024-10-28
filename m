@@ -1,15 +1,17 @@
-From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Angry IP Scanner fails to start
-Date: Mon, 28 Oct 2024 20:07:39 +0000
-Message-ID: <332320.closed.1730146059@nixpkgs.nixlore.dev>
-In-Reply-To: <332320@nixpkgs.nixlore.dev>
-References: <332320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcap: ship the optional 'captree' component
+Date: Mon, 28 Oct 2024 21:55:14 +0000
+Message-ID: <332399.r2400320025@nixpkgs.nixlore.dev>
+In-Reply-To: <332399@nixpkgs.nixlore.dev>
+References: <332399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332320
-X-GitHub-Login: kylesferrazza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332399#pullrequestreview-2400320025
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

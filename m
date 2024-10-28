@@ -1,23 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/k3b: remove, refer users to k3b 24.08 (Qt 6)
-Date: Mon, 28 Oct 2024 06:03:33 +0000
-Message-ID: <351093.rc1818420550@nixpkgs.nixlore.dev>
-In-Reply-To: <351093.rc1818402438@nixpkgs.nixlore.dev>
-References: <351093@nixpkgs.nixlore.dev> <351093.rc1818402438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] i2pd: remove unused USE_AVX flag, mark as broken on darwin
+Date: Mon, 28 Oct 2024 06:05:12 +0000
+Message-ID: <351445.merged.1730095512@nixpkgs.nixlore.dev>
+In-Reply-To: <351445@nixpkgs.nixlore.dev>
+References: <351445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351093#discussion_r1818420550
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351445
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-> @@ -96,7 +96,7 @@ let
->        incidenceeditor = callPackage ./incidenceeditor.nix {};
->        itinerary = callPackage ./itinerary.nix {};
->        juk = callPackage ./juk.nix {};
-> -      k3b = callPackage ./k3b.nix {};
-> +      k3b = if config.allowAliases then (callPackage ./k3b.nix {}) else (throw "libsForQt5.k3b no longer builds, use kdePackages.k3b instead");
-
-Yes it would. So you suggest it should point to the new Qt 6 build instead?
+Merged into master as 9d42cf201273ce3bb61d26eef85d4465472407b8.

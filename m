@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "vadim-su" <vadim-su@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cirrus-cli: 0.126.1 -> 0.130.2
-Date: Mon, 28 Oct 2024 07:24:36 +0000
-Message-ID: <345539.r2398136833@nixpkgs.nixlore.dev>
-In-Reply-To: <345539@nixpkgs.nixlore.dev>
-References: <345539@nixpkgs.nixlore.dev>
+Subject: Re: Microsoft Edge Sidebar and copilot doesn't work
+Date: Mon, 28 Oct 2024 09:13:19 +0000
+Message-ID: <345125.c2440981162@nixpkgs.nixlore.dev>
+In-Reply-To: <345125@nixpkgs.nixlore.dev>
+References: <345125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345539#pullrequestreview-2398136833
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345125#issuecomment-2440981162
+X-GitHub-Login: vadim-su
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Thank you! It works for me! Did you report to microsoft?

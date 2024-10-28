@@ -1,53 +1,36 @@
-From: "alexymantha" <alexymantha@users.noreply.github.com>
+From: "Alexy Mantha" <alexy@mantha.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tygo: init at 0.2.17
-Date: Mon, 28 Oct 2024 03:04:54 +0000
-Message-ID: <351800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add alexymantha
+Date: Mon, 28 Oct 2024 03:04:55 +0000
+Message-ID: <351800.patch.c32f3dcbc3ee@nixpkgs.nixlore.dev>
+In-Reply-To: <351800@nixpkgs.nixlore.dev>
+References: <351800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351800/commits/c32f3dcbc3ee4934a8657ddbaba4262a4d81391f
 X-GitHub-Login: alexymantha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tygo is a tool for generating Typescript typings from Golang source files.
-
-It preserves comments, understands constants and also supports non-struct type expressions. It's perfect for generating equivalent types for a Golang REST API to be used in your front-end codebase.
-
-Homepage: https://github.com/gzuidhof/tygo
-
-Note: I am not the maintainer of the tool, but I am willing to be the maintainer of this pkg.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Alexy Mantha <alexy@mantha.dev>
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351800
-base-commit: bbf16b8ea2f399d7f0efedb1659b364e91722ba1
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 73a33c907feb..daba678a8fca 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1070,6 +1070,12 @@
+     githubId = 50754358;
+     name = "Alex Winter";
+   };
++  alexymantha = {
++    email = "alexy@mantha.dev";
++    github = "alexymantha";
++    githubId = 1365231;
++    name = "Alexy Mantha";
++  };
+   alfarel = {
+     email = "alfarelcynthesis@proton.me";
+     github = "alfarelcynthesis";

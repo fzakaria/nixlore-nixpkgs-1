@@ -1,17 +1,27 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages: update
-Date: Mon, 28 Oct 2024 22:27:44 +0000
-Message-ID: <337870.r2400373356@nixpkgs.nixlore.dev>
-In-Reply-To: <337870@nixpkgs.nixlore.dev>
-References: <337870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.audiofs: init at 0.3
+Date: Mon, 28 Oct 2024 22:32:30 +0000
+Message-ID: <337568.rc1819854955@nixpkgs.nixlore.dev>
+In-Reply-To: <337568.patch.d61289fc0775@nixpkgs.nixlore.dev>
+References: <337568@nixpkgs.nixlore.dev> <337568.patch.d61289fc0775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337870#pullrequestreview-2400373356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337568#discussion_r1819854955
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/audiofs/default.nix b/pkgs/development/python-modules/audiofs/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    rev = "4fc4a5e432c9eae6b051918d62145236d8fbbd13";
+> +    hash = "sha256-DcLR3soQd/5iXEmqVtRMWFsQWl+MubRCx9IcucWNp7c=";
+> +  };
+> +
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "drop-python2-support.patch";
+> +      url = "https://patch-diff.githubusercontent.com/raw/steelcandy2/audiofs/pull/1.patch";
 
-Should target `staging`. Besides that, I'm not really sure we do mass-updates here.
+Not a good URL. Content will change if PR 1 changes.

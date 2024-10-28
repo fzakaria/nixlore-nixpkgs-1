@@ -1,49 +1,36 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "ShaddyDC" <shaddythefirst@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] Revert "python3Packages.materialx: 1.38.10 -> 1.39.1"
-Date: Mon, 28 Oct 2024 14:31:13 +0000
-Message-ID: <351902.patch.27810f101855@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python312Packages.openusd: apply upstream patch to fix build
+Date: Mon, 28 Oct 2024 14:31:14 +0000
+Message-ID: <351902.patch.3bea63b232b4@nixpkgs.nixlore.dev>
 In-Reply-To: <351902@nixpkgs.nixlore.dev>
 References: <351902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351902/commits/27810f1018550870092a55707bf4e31598cd4d85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351902/commits/3bea63b232b4715a1e9bc1077414fe46b76e3308
 X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 993ec329851b363c24ceac95034c6bc7111acb0b.
-MaterialX has some upstream issues which haven't been quite
-worked out, yet[1]. It is therefore reasonable to wait
-with an update in nixpkgs. It also breaks downstream packages
-like python312Packages.openusd as well as blender[2]
-
-[1]: https://github.com/PixarAnimationStudios/OpenUSD/pull/3159
-[2]: https://github.com/NixOS/nixpkgs/pull/326466#issuecomment-2293033805
-
+Co-authored-by: ShadyDC <shaddythefirst@gmail.com>
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- pkgs/development/python-modules/materialx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/openusd/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/materialx/default.nix b/pkgs/development/python-modules/materialx/default.nix
-index 77f857572340..2e7af7b89b1f 100644
---- a/pkgs/development/python-modules/materialx/default.nix
-+++ b/pkgs/development/python-modules/materialx/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/development/python-modules/openusd/default.nix b/pkgs/development/python-modules/openusd/default.nix
+index b9f88f3b5d51..9dd9e4531920 100644
+--- a/pkgs/development/python-modules/openusd/default.nix
++++ b/pkgs/development/python-modules/openusd/default.nix
+@@ -70,8 +70,9 @@ buildPythonPackage rec {
+   patches = [
+     (fetchpatch {
+       name = "port-to-embree-4.patch";
+-      url = "https://github.com/PixarAnimationStudios/OpenUSD/pull/2266/commits/4b6c23d459c602fdac5e0ebc9b7722cbd5475e86.patch";
+-      hash = "sha256-yjqdGAVqfEsOX1W/tG6c+GgQLYya5U9xgUe/sNIuDbw=";
++      # https://github.com/PixarAnimationStudios/OpenUSD/pull/2266
++      url = "https://github.com/PixarAnimationStudios/OpenUSD/commit/c8fec1342e05dca98a1afd4ea93c7a5f0b41e25b.patch?full_index=1";
++      hash = "sha256-pK1TUwmVv9zsZkOypq25pl+FJDxJJvozUtVP9ystGtI=";
+     })
+   ];
  
- buildPythonPackage rec {
-   pname = "materialx";
--  version = "1.39.1";
-+  version = "1.38.10";
- 
-   src = fetchFromGitHub {
-     owner = "AcademySoftwareFoundation";
-     repo = "MaterialX";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-WzzsY1hOWwJEqT/ZRLIoZDfKNvx1Yf6aFhA3ZcSPx+s=";
-+    rev = "v${version}";
-+    hash = "sha256-/kMHmW2dptZNtjuhE5s+jvPRIdtY+FRiVtMU+tiBgQo=";
-   };
- 
-   format = "other";

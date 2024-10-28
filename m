@@ -1,34 +1,34 @@
 From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] linux_xanmod: 6.6.54 -> 6.6.56
-Date: Mon, 28 Oct 2024 19:50:36 +0000
-Message-ID: <351967.patch.0af6c1b0d3d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] linux_xanmod_latest: 6.11.2 -> 6.11.3
+Date: Mon, 28 Oct 2024 19:50:37 +0000
+Message-ID: <351967.patch.892979209d2f@nixpkgs.nixlore.dev>
 In-Reply-To: <351967@nixpkgs.nixlore.dev>
 References: <351967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/0af6c1b0d3d3fcd9bddd68cddba9bac72c8fb0f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/892979209d2f05e2a7fa5e0a2fe6b97785b18961
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 35d91eb99212a856f07678647df76132383c9a47)
+(cherry picked from commit bd50ef4c5a982aeb09dfb102fbf817e8fccbee0c)
 ---
  pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 93306a9ff666..5312bd569f05 100644
+index 5312bd569f05..be7f46b37731 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -6,8 +6,8 @@ let
-   # NOTE: When updating these, please also take a look at the changes done to
-   # kernel config in the xanmod version commit
-   ltsVariant = {
--    version = "6.6.54";
--    hash = "sha256-i6Rm0Qasgxpw9XcK938IJ+qZ+V2z82zpuly2Au2J18Q=";
-+    version = "6.6.56";
-+    hash = "sha256-5EgCIMS6eZWPB8t6z6ts5sSHoeawja0diWuh/DNnvqw=";
-     variant = "lts";
+@@ -12,8 +12,8 @@ let
+   };
+ 
+   mainVariant = {
+-    version = "6.11.2";
+-    hash = "sha256-4BXPZs8lp/O/JGWFIO/J1HyOjByaqWQ9O6/jx76TIDs=";
++    version = "6.11.3";
++    hash = "sha256-Pb/7XToBFZstI1DFgWg4a2HiRuSzA9rEsMBLb6fRvYc=";
+     variant = "main";
    };
  

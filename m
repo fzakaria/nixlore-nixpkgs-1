@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.karousel: 0.9.4 -> 0.10
-Date: Mon, 28 Oct 2024 05:38:57 +0000
-Message-ID: <351797.merged.1730093937@nixpkgs.nixlore.dev>
-In-Reply-To: <351797@nixpkgs.nixlore.dev>
-References: <351797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwjs-ffmpeg-prebuilt: 0.92.0 -> 0.93.0
+Date: Mon, 28 Oct 2024 05:42:06 +0000
+Message-ID: <351749.c2440600058@nixpkgs.nixlore.dev>
+In-Reply-To: <351749@nixpkgs.nixlore.dev>
+References: <351749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351797
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351749#issuecomment-2440600058
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6349bf01bb36fa855a0daf8b35bdeb70302d94df.
+@NixOS/nixpkgs-merge-bot merge

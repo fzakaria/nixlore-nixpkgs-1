@@ -1,15 +1,29 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivyterm: init at 0-unstable-2024-10-23
-Date: Mon, 28 Oct 2024 21:18:15 +0000
-Message-ID: <350745.r2400253212@nixpkgs.nixlore.dev>
-In-Reply-To: <350745@nixpkgs.nixlore.dev>
-References: <350745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mud: init at 1.0.1
+Date: Mon, 28 Oct 2024 21:19:34 +0000
+Message-ID: <350895.rc1819778359@nixpkgs.nixlore.dev>
+In-Reply-To: <350895.r2400256010@nixpkgs.nixlore.dev>
+References: <350895@nixpkgs.nixlore.dev> <350895.r2400256010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350745#pullrequestreview-2400253212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350895#discussion_r1819778359
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/mu/mud-git/package.nix b/pkgs/by-name/mu/mud-git/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  nativeCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgramArg = [ "--version" ];
+> +
+> +  meta = {
+> +    description = "Mud is a multi-directory git runner which allows you to run git commands in a multiple repositories";
+> +    homepage = "https://pypi.org/project/mud-git/";
+
+```suggestion
+    homepage = "https://github.com/jasursadikov/mud";
+```

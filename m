@@ -1,16 +1,27 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: php-pdlib-1.1.0/lib/php/extensions/pdlib.so: undefined symbol: cblas_strsm when nextcloud-occ is used
-Date: Mon, 28 Oct 2024 14:53:32 +0000
-Message-ID: <318913.c2441818525@nixpkgs.nixlore.dev>
-In-Reply-To: <318913@nixpkgs.nixlore.dev>
-References: <318913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klassy: init at 6.4.breeze6.4.0
+Date: Mon, 28 Oct 2024 15:17:48 +0000
+Message-ID: <318772.rc1819260280@nixpkgs.nixlore.dev>
+In-Reply-To: <318772.patch.1162c28d3eef@nixpkgs.nixlore.dev>
+References: <318772@nixpkgs.nixlore.dev> <318772.patch.1162c28d3eef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318913#issuecomment-2441818525
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318772#discussion_r1819260280
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the work, I can indeed confirm that also on nixos-24.05 when overriding pdlib with the version from from unstable it works, i.e., the issue seems to not lie within php.
-I am not sure whether it is worth it this late in the cycle, but maybe the newer pdlib would be nice to be backportet to nixos-24.05, what do you think?
+> diff --git a/pkgs/by-name/kl/klassy/package.nix b/pkgs/by-name/kl/klassy/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +  fetchFromGitHub,
+> +  cmake,
+> +  ninja,
+> +  kdePackages,
+> +  libsForQt5,
+> +
+> +  # Could be either "5" or "6" for Qt 5 and 6 respectively.
+> +  qtMajorVersion ? "6",
+
+do we really need to support qt5 at this point?

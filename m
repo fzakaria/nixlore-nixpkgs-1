@@ -1,43 +1,50 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] element-desktop: 1.11.79 -> 1.11.81
-Date: Mon, 28 Oct 2024 19:51:17 +0000
-Message-ID: <351967.patch.1c7d1365c1db@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] nixos/resilio: add package option
+Date: Mon, 28 Oct 2024 19:51:18 +0000
+Message-ID: <351967.patch.6429b7b3228a@nixpkgs.nixlore.dev>
 In-Reply-To: <351967@nixpkgs.nixlore.dev>
 References: <351967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/1c7d1365c1db64fe9d9f5d7daaae0fc1a64eb88b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/6429b7b3228a9e593649679cb7073e8b74f48baa
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/element-desktop/releases/tag/v1.11.80
-https://github.com/element-hq/element-desktop/releases/tag/v1.11.81
-
-Fixes CVE-2024-47771 / GHSA-963w-49j9-gxj6
-
-(cherry picked from commit ad974fe189ece3931498cae218010eabed34e8a3)
+(cherry picked from commit f0ad87bdd7adeccb8a73ebfb310d5a566ef07a8c)
 ---
- .../networking/instant-messengers/element/pin.nix      | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/services/networking/resilio.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
-index 01a4d3c89ecf..97756395964e 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
-@@ -1,9 +1,9 @@
- {
--  "version" = "1.11.79";
-+  "version" = "1.11.81";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-w9JWrStxmiiffu8kKVxM5h8Frxig7v4Vul3YwTnJias=";
--    "desktopYarnHash" = "0fwkdrfhfl6knvx552q2lpp5pd54qbzkm4kx6jvcrdwjk3x4cgqd";
--    "webSrcHash" = "sha256-rla55a0SgeWddXpgaDfsvPcL00NP4DbMDgtc25TM4dw=";
--    "webYarnHash" = "084nm85y2fmzi27i0050hnxa4m2bqcbl7fn33zd1yini8dwr2n7s";
-+    "desktopSrcHash" = "sha256-Dr1Bu05UzfqXDceBC6GP3A3Actt5ycUZlJ+MSLYkDZ0=";
-+    "desktopYarnHash" = "19ly8as7y1a1vwaxzmziwia3idnndf1iyz0l160zc213pd3nzabz";
-+    "webSrcHash" = "sha256-NaoBGyoHyCfmcOOokkQL6DrLxVQufVdZP/pgVMY6CPA=";
-+    "webYarnHash" = "1ap2cjxz5332sm7b1fv0530pibgrfman90i7msyr6a1zfvvds0cc";
-   };
- }
+diff --git a/nixos/modules/services/networking/resilio.nix b/nixos/modules/services/networking/resilio.nix
+index 395796d39db8..9b200c38a8c2 100644
+--- a/nixos/modules/services/networking/resilio.nix
++++ b/nixos/modules/services/networking/resilio.nix
+@@ -5,8 +5,6 @@ with lib;
+ let
+   cfg = config.services.resilio;
+ 
+-  resilioSync = pkgs.resilio-sync;
+-
+   sharedFoldersRecord = map (entry: {
+     dir = entry.directory;
+ 
+@@ -83,6 +81,8 @@ in
+         '';
+       };
+ 
++      package = mkPackageOption pkgs "resilio-sync" { };
++
+       deviceName = mkOption {
+         type = types.str;
+         example = "Voltron";
+@@ -285,7 +285,7 @@ in
+         RuntimeDirectory = "rslsync";
+         ExecStartPre = "${createConfig}/bin/create-resilio-config";
+         ExecStart = ''
+-          ${resilioSync}/bin/rslsync --nodaemon --config ${runConfigPath}
++          ${lib.getExe cfg.package} --nodaemon --config ${runConfigPath}
+         '';
+       };
+     };

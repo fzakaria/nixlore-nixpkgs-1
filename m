@@ -1,17 +1,15 @@
-From: "duckunix" <duckunix@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: citrix_workspace
-Date: Mon, 28 Oct 2024 19:35:34 +0000
-Message-ID: <348868.c2442459037@nixpkgs.nixlore.dev>
-In-Reply-To: <348868@nixpkgs.nixlore.dev>
-References: <348868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_23: init at 23.1.0
+Date: Mon, 28 Oct 2024 21:04:36 +0000
+Message-ID: <349046.c2442626778@nixpkgs.nixlore.dev>
+In-Reply-To: <349046@nixpkgs.nixlore.dev>
+References: <349046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348868#issuecomment-2442459037
-X-GitHub-Login: duckunix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349046#issuecomment-2442626778
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0-a-9-5-6 Being a relatively new NixOS user, how would I use your code above?  In the same module where I include the citrix_workspace, just add it?
-
-Thanks!
+I think you can ignore that error.

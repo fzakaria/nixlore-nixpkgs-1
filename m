@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypy: fix darwin build after sdk rework
-Date: Mon, 28 Oct 2024 11:55:39 +0000
-Message-ID: <351823.r2398858473@nixpkgs.nixlore.dev>
-In-Reply-To: <351823@nixpkgs.nixlore.dev>
-References: <351823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] arrow-cpp: 17.0.0 -> 18.0.0
+Date: Mon, 28 Oct 2024 11:56:44 +0000
+Message-ID: <351868.c2441379566@nixpkgs.nixlore.dev>
+In-Reply-To: <351868@nixpkgs.nixlore.dev>
+References: <351868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351823#pullrequestreview-2398858473
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868#issuecomment-2441379566
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Btw, I'd like to enable support for the Azure Filesystem Integration. But someone needs to take a look at #348202.

@@ -1,24 +1,31 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frigate: Clear cache directory before start
-Date: Mon, 28 Oct 2024 22:35:47 +0000
-Message-ID: <337520.rc1819857286@nixpkgs.nixlore.dev>
-In-Reply-To: <337520.patch.d594ccbfd3b6@nixpkgs.nixlore.dev>
-References: <337520@nixpkgs.nixlore.dev> <337520.patch.d594ccbfd3b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] frigate: 0.13.2 -> 0.14.1
+Date: Mon, 28 Oct 2024 22:36:42 +0000
+Message-ID: <337388.rc1819857916@nixpkgs.nixlore.dev>
+In-Reply-To: <337388.rc1819835138@nixpkgs.nixlore.dev>
+References: <337388@nixpkgs.nixlore.dev> <337388.rc1819835138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337520#discussion_r1819857286
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337388#discussion_r1819857916
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -412,6 +412,7 @@ in
->          intel-gpu-tools
->        ];
->        serviceConfig = {
-> +        ExecStartPre = "-rm /var/cache/frigate/*.mp4";
+> diff --git a/pkgs/applications/video/frigate/default.nix b/pkgs/applications/video/frigate/default.nix
+> @@ -136,11 +113,12 @@ python.pkgs.buildPythonApplication rec {
+> [...]
+>      pyyaml
+> +    pyzmq
+>      requests
+>      ruamel-yaml
+>      scipy
+>      setproctitle
+> -    tensorflow
+> +    tensorflow-bin
 
-```suggestion
-        ExecStartPre = "rm /var/cache/frigate/*.mp4";
-```
+@mweinelt I see. That seems like a problem for all of `nixpkgs` (currently `frigate` seems to be the only one using `tensorflow-bin`).
+
+Do you know this one?
+
+> Does upstream document anywhere which version it needs?

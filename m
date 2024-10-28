@@ -1,15 +1,17 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.3.32 -> 0.3.35
-Date: Mon, 28 Oct 2024 17:23:05 +0000
-Message-ID: <351022.c2442191341@nixpkgs.nixlore.dev>
-In-Reply-To: <351022@nixpkgs.nixlore.dev>
-References: <351022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.{langgraph->0.2.39, langgraph-sdk->0.1.33,langgraph-checkpoint->2.0.1, langgraph-checkpoint-postgres->2.0.1}
+Date: Mon, 28 Oct 2024 17:25:45 +0000
+Message-ID: <350773.r2399739015@nixpkgs.nixlore.dev>
+In-Reply-To: <350773@nixpkgs.nixlore.dev>
+References: <350773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351022#issuecomment-2442191341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350773#pullrequestreview-2399739015
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat fixed in https://github.com/NixOS/nixpkgs/pull/351941
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

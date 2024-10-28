@@ -1,50 +1,76 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "zi3m5f" <113244000+zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsfdo: init at 0.1.3
-Date: Mon, 28 Oct 2024 22:32:17 +0000
-Message-ID: <351987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsfdo: init at 0.1.3
+Date: Mon, 28 Oct 2024 22:32:18 +0000
+Message-ID: <351987.patch.a4da81bfacf6@nixpkgs.nixlore.dev>
+In-Reply-To: <351987@nixpkgs.nixlore.dev>
+References: <351987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351987/commits/a4da81bfacf61703a178c37d70a4dbabf81db3d5
 X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating `labwc` to `0.8.1` (#351990) requires [libsfdo](https://gitlab.freedesktop.org/vyivel/libsfdo) see [labwc/NEWS.md](https://github.com/labwc/labwc/blob/master/NEWS.md#081) and:
-> Run-time dependency libsfdo-basedir found: NO (tried pkgconfig and cmake)
-
-Tested by building `labwc-0.8.1` with this.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libsfdo/package.nix | 51 +++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/li/libsfdo/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351987
-base-commit: f893ca2c64bc7c5e0da9a03a18d783a2ce7a0c69
+diff --git a/pkgs/by-name/li/libsfdo/package.nix b/pkgs/by-name/li/libsfdo/package.nix
+new file mode 100644
+index 000000000000..2095b8a4efce
+--- /dev/null
++++ b/pkgs/by-name/li/libsfdo/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  meson,
++  ninja,
++  pkg-config,
++  testers,
++  validatePkgConfig,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libsfdo";
++  version = "0.1.3";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "vyivel";
++    repo = "libsfdo";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-9jCfCIB07mmJ6aWQHvXaxYhEMNikUw/W1xrpmh6FKbo=";
++  };
++
++  strictDeps = true;
++  doCheck = true;
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    validatePkgConfig
++  ];
++
++  passthru.tests.pkg-config = testers.hasPkgConfigModules {
++    package = finalAttrs.finalPackage;
++    versionCheck = true;
++  };
++
++  meta = {
++    description = "Collection of libraries which implement some of the freedesktop.org specifications";
++    homepage = "https://gitlab.freedesktop.org/vyivel/libsfdo";
++    license = lib.licenses.bsd2;
++    maintainers = [ lib.maintainers.zi3m5f ];
++    pkgConfigModules = [
++      "libsfdo-basedir"
++      "libsfdo-desktop-file"
++      "libsfdo-desktop"
++      "libsfdo-icon"
++    ];
++    platforms = lib.platforms.all;
++  };
++})

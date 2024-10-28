@@ -1,13 +1,13 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] shaka-packager: 3.2.0 -> 3.3.0
-Date: Mon, 28 Oct 2024 19:42:31 +0000
-Message-ID: <351014.rc1819654187@nixpkgs.nixlore.dev>
-In-Reply-To: <351014.patch.04883e8f1c3e@nixpkgs.nixlore.dev>
-References: <351014@nixpkgs.nixlore.dev> <351014.patch.04883e8f1c3e@nixpkgs.nixlore.dev>
+Date: Mon, 28 Oct 2024 19:49:39 +0000
+Message-ID: <351014.rc1819665129@nixpkgs.nixlore.dev>
+In-Reply-To: <351014.rc1819654187@nixpkgs.nixlore.dev>
+References: <351014@nixpkgs.nixlore.dev> <351014.rc1819654187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351014#discussion_r1819654187
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351014#discussion_r1819665129
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,7 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +Date: Thu, 24 Oct 2024 22:05:50 +0200
 >  Subject: [PATCH 2/3] Unvendor dependencies
 
-```suggestion
-Subject: [PATCH 2/2] Unvendor dependencies
-```
-Same on the other patch, thanks :D
+Removed the patch headers entirely so this isn't part of the diffs in future updates

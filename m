@@ -1,17 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: add rustup and gcc to support nixpkgs-fmt pre-commit-hook support
-Date: Sat, 26 Oct 2024 13:05:02 +0000
-Message-ID: <340113.r2397249860@nixpkgs.nixlore.dev>
-In-Reply-To: <340113@nixpkgs.nixlore.dev>
-References: <340113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acme: add TLS ALPN challenge
+Date: Mon, 28 Oct 2024 23:23:48 +0000
+Message-ID: <340136.c2442857467@nixpkgs.nixlore.dev>
+In-Reply-To: <340136@nixpkgs.nixlore.dev>
+References: <340136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340113#pullrequestreview-2397249860
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340136#issuecomment-2442857467
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This looks good, but I just had one question..
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+`no built-in systemd mechanism to pause certain services for the time another one runs`
+
+This is by definition what `Before` and `After` do in the context of `Type=oneshot` services. Looking at the first iteration of the commit, I'm wondering did you get a chance to test one of those options before going in on `OnSuccess`/`OnFailure`?

@@ -1,37 +1,63 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update request: pnpm 9.12.2 -> 9.12.3
-Date: Mon, 28 Oct 2024 07:47:38 +0000
-Message-ID: <351830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pyditz: fix build
+Date: Mon, 28 Oct 2024 07:48:59 +0000
+Message-ID: <351822.rc1818516843@nixpkgs.nixlore.dev>
+In-Reply-To: <351822.rc1818513528@nixpkgs.nixlore.dev>
+References: <351822@nixpkgs.nixlore.dev> <351822.rc1818513528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351830
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351822#discussion_r1818516843
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: pnpm
-- Latest released version: 9.12.2
+> diff --git a/pkgs/by-name/py/pyditz/package.nix b/pkgs/by-name/py/pyditz/package.nix
+> @@ -12,21 +12,21 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>    propagatedBuildInputs = with python3Packages; [
+>      pyyaml
+>      six
+>      jinja2
+>      cerberus
+>    ];
+>  
+> -  nativeCheckInputs = with python3Packages; [ unittestCheckHook ];
 
-- Current version on the unstable channel: 9.12.2
-- Current version on the stable/release channel: 9.7.0
+```
+$ find -name "*.py"             
+./ditz/vcs.py
+./ditz/util.py
+./ditz/term.py
+./ditz/database.py
+./ditz/settings.py
+./ditz/docopt/doccmd.py
+./ditz/docopt/docoptions.py
+./ditz/docopt/__init__.py
+./ditz/docopt/docopt.py
+./ditz/__main__.py
+./ditz/flags.py
+./ditz/logger.py
+./ditz/schemas.py
+./ditz/commands.py
+./ditz/config.py
+./ditz/editor.py
+./ditz/files.py
+./ditz/plugin.py
+./ditz/exporter.py
+./ditz/__init__.py
+./ditz/display.py
+./ditz/objects.py
+./ditz/colorize.py
+./ditz/command/info.py
+./ditz/command/builtin.py
+./ditz/command/issue.py
+./ditz/command/project.py
+./ditz/command/utils.py
+./ditz/command/__init__.py
+./ditz/console.py
+./ditz/session.py
+./setup.py
+```
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-@Scrumplex @gepbird
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/351830
+@fabaff I didn't find any tests from pypi tarball.

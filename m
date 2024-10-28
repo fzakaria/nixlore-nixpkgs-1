@@ -1,27 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-poppler: init at 0.4.1
-Date: Mon, 28 Oct 2024 09:37:22 +0000
-Message-ID: <351620.rc1818716107@nixpkgs.nixlore.dev>
-In-Reply-To: <351620.rc1818072052@nixpkgs.nixlore.dev>
-References: <351620@nixpkgs.nixlore.dev> <351620.rc1818072052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.artifactory: 12.2.0 -> 12.3.1
+Date: Mon, 28 Oct 2024 09:37:41 +0000
+Message-ID: <351786.merged.1730108261@nixpkgs.nixlore.dev>
+In-Reply-To: <351786@nixpkgs.nixlore.dev>
+References: <351786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351620#discussion_r1818716107
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351786
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-poppler/default.nix b/pkgs/development/python-modules/python-poppler/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +
-> +  pythonImportCheck = [ "poppler" ];
-> +
-> +  meta = {
-> +    description = "Python binding to poppler-cpp";
-> +    homepage = "https://github.com/cbrunet/python-poppler";
-> +    changelog = "https://cbrunet.net/python-poppler/changelog.html";
-> +    license = lib.licenses.gpl2Only;
-
-Thank you, fixed it!
+Merged into master as 744000f1f7d39d33024ab5b985331441d00b1ec6.

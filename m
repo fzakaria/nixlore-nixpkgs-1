@@ -1,48 +1,34 @@
 From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] ceph: patch to pick up upstream arrow 18 s3select fix
-Date: Mon, 28 Oct 2024 11:49:19 +0000
-Message-ID: <351868.patch.eeff2e3d9b15@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] gdal: apply upstream patch for arrow 18
+Date: Mon, 28 Oct 2024 11:49:20 +0000
+Message-ID: <351868.patch.8b47fb90fe88@nixpkgs.nixlore.dev>
 In-Reply-To: <351868@nixpkgs.nixlore.dev>
 References: <351868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868/commits/eeff2e3d9b15cf525690c901e7f3de73c68b3468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868/commits/8b47fb90fe88b5379f07cf0a74d56cfd48643cc2
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/ceph/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/gdal/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index 25075f612df8..004d0bbca94b 100644
---- a/pkgs/tools/filesystems/ceph/default.nix
-+++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -4,7 +4,7 @@
- , fetchurl
- , fetchFromGitHub
- , fetchPypi
--, fetchpatch
-+, fetchpatch2
+diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+index 841e0808d433..7743f1e9e98d 100644
+--- a/pkgs/development/libraries/gdal/default.nix
++++ b/pkgs/development/libraries/gdal/default.nix
+@@ -94,6 +94,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/OSGeo/gdal/commit/40c3212fe4ba93e5176df4cd8ae5e29e06bb6027.patch";
+       sha256 = "sha256-D55iT6E/YdpSyfN7KUDTh1gdmIDLHXW4VC5d6D9B7ls=";
+     })
++    (fetchpatch {
++      name = "arrow-18.patch";
++      url = "https://github.com/OSGeo/gdal/commit/9a8c5c031404bbc81445291bad128bc13766cafa.patch";
++      sha256 = "sha256-tF46DmF7ZReqY8ACTTPXohWLsRn8lVxhKF1s+r254KM=";
++    })
+   ];
  
- # Build time
- , autoconf
-@@ -314,6 +314,16 @@ in rec {
-     pname = "ceph";
-     inherit src version;
- 
-+    patches = [
-+      (fetchpatch2 {
-+        name = "ceph-s3select-arrow-18-compat.patch";
-+        url = "https://github.com/ceph/s3select/commit/f333ec82e6e8a3f7eb9ba1041d1442b2c7cd0f05.patch";
-+        hash = "sha256-21fi5tMIs/JmuhwPYMWtampv/aqAe+EoPAXZLJlOvgo=";
-+        stripLen = 1;
-+        extraPrefix = "src/s3select/";
-+      })
-+    ];
-+
-     nativeBuildInputs = [
-       autoconf # `autoreconf` is called, e.g. for `qatlib_ext`
-       automake # `aclocal` is called, e.g. for `qatlib_ext`
+   nativeBuildInputs = [

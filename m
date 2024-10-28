@@ -1,27 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-list: init at 2.3
-Date: Mon, 28 Oct 2024 17:34:54 +0000
-Message-ID: <351468.rc1819478783@nixpkgs.nixlore.dev>
-In-Reply-To: <351468.rc1819303723@nixpkgs.nixlore.dev>
-References: <351468@nixpkgs.nixlore.dev> <351468.rc1819303723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xterm: 394 -> 395
+Date: Mon, 28 Oct 2024 17:41:46 +0000
+Message-ID: <351129.merged.1730137306@nixpkgs.nixlore.dev>
+In-Reply-To: <351129@nixpkgs.nixlore.dev>
+References: <351129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351468#discussion_r1819478783
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351129
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bt/btrfs-list/package.nix b/pkgs/by-name/bt/btrfs-list/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    install -D -t $out/bin btrfs-list
-> +
-> +    wrapProgram $out/bin/btrfs-list --prefix PATH : ${lib.makeBinPath [ btrfs-progs ]}
-> +  '';
-> +
-> +  meta = with lib; {
-
-😭 ok but why? Is there some consensus on when it’s a bad/good idea? Seems pretty fine to me in this case.
+Merged into staging as 593d771826649ec9a41b37315e9ef0ae1cb6c53b.

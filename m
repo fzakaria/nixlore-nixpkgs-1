@@ -1,20 +1,29 @@
-From: "rypervenche" <rypervenche@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: add zh-TW locale
-Date: Mon, 28 Oct 2024 15:23:23 +0000
-Message-ID: <344294.c2441898618@nixpkgs.nixlore.dev>
-In-Reply-To: <344294@nixpkgs.nixlore.dev>
-References: <344294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golem: init at 1.0.26
+Date: Mon, 28 Oct 2024 17:18:18 +0000
+Message-ID: <344289.rc1819452344@nixpkgs.nixlore.dev>
+In-Reply-To: <344289.patch.ed258c758cb4@nixpkgs.nixlore.dev>
+References: <344289@nixpkgs.nixlore.dev> <344289.patch.ed258c758cb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344294#issuecomment-2441898618
-X-GitHub-Login: rypervenche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344289#discussion_r1819452344
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`# du -sh /nix/store/gwb0d8vkgl3llmsvcyk3s63z27ydri77-libreoffice-24.2.5.2/lib/libreoffice/help/zh-CN`
-**33M**	/nix/store/gwb0d8vkgl3llmsvcyk3s63z27ydri77-libreoffice-24.2.5.2/lib/libreoffice/help/zh-CN
+> diff --git a/pkgs/by-name/go/golem/package.nix b/pkgs/by-name/go/golem/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "golem";
+> +  version = "1.0.23";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "golemcloud";
+> +    repo = pname;
 
-Would it be best to open a new PR for this then or simply update my commit if I wanted to get only zh-TW added?
-
-(also thank you for taking the time to discuss this and for taking my request seriously)
+```suggestion
+    repo = "golem";
+```

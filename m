@@ -1,27 +1,26 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-mfa3: init at 0.13.0
-Date: Mon, 28 Oct 2024 09:07:50 +0000
-Message-ID: <350697.rc1818628272@nixpkgs.nixlore.dev>
-In-Reply-To: <350697.rc1818141518@nixpkgs.nixlore.dev>
-References: <350697@nixpkgs.nixlore.dev> <350697.rc1818141518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nyxt: 3.11.8 -> 3.12.0
+Date: Mon, 28 Oct 2024 09:20:27 +0000
+Message-ID: <350881.c2441014336@nixpkgs.nixlore.dev>
+In-Reply-To: <350881@nixpkgs.nixlore.dev>
+References: <350881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350697#discussion_r1818628272
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350881#issuecomment-2441014336
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-mfa3/default.nix b/pkgs/development/python-modules/django-mfa3/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  # qrcode 8.0 not supported yet
-> +  # See https://github.com/xi/django-mfa3/pull/14
-> +  pythonRelaxDeps = [ "qrcode" ];
-> +
-> +  nativeCheckInputs = [ coverage ];
-> +
-> +  checkPhase = ''
-> +    coverage run -m django test --settings tests.settings
+## `nixpkgs-review` result
 
-Good point, fixed it!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 350881`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nyxt

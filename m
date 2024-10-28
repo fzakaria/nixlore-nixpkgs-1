@@ -1,15 +1,29 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svtplay-dl: 4.97.1 -> 4.101
-Date: Mon, 28 Oct 2024 06:45:27 +0000
-Message-ID: <351585.merged.1730097927@nixpkgs.nixlore.dev>
-In-Reply-To: <351585@nixpkgs.nixlore.dev>
-References: <351585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrpc: 3.4.0 -> 3.5.0; add systemd user service
+Date: Mon, 28 Oct 2024 06:48:05 +0000
+Message-ID: <351774.rc1818457772@nixpkgs.nixlore.dev>
+In-Reply-To: <351774.patch.a611045f3df0@nixpkgs.nixlore.dev>
+References: <351774@nixpkgs.nixlore.dev> <351774.patch.a611045f3df0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351585
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351774#discussion_r1818457772
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 865b69dd7a646316ca7b95578fa096ae1ccb0d5c.
+> diff --git a/pkgs/by-name/ar/arrpc/package.nix b/pkgs/by-name/ar/arrpc/package.nix
+> @@ -1,31 +1,39 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "OpenAsar";
+>      repo = "arrpc";
+> -    # Release commits are not tagged
+> -    # release: 3.4.0
+> -    rev = "cca93db585dedf8acc1423f5e2db215de95c4c3b";
+> -    hash = "sha256-SeegrCgbjfVxG/9xfOcdfbVdDssZOhjBRnDipu6L7Wg=";
+> +    rev = version;
+
+```suggestion
+    rev = "refs/tags/${version}";
+```

@@ -1,35 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocsinventory-agent: 2.10.1 -> 2.10.4
-Date: Mon, 28 Oct 2024 18:52:49 +0000
-Message-ID: <351733.c2442376654@nixpkgs.nixlore.dev>
-In-Reply-To: <351733@nixpkgs.nixlore.dev>
-References: <351733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: rewrite env building
+Date: Mon, 28 Oct 2024 18:53:02 +0000
+Message-ID: <351928.c2442377040@nixpkgs.nixlore.dev>
+In-Reply-To: <351928@nixpkgs.nixlore.dev>
+References: <351928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351733#issuecomment-2442376654
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351928#issuecomment-2442377040
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 351733`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ocsinventory-agent
-- ocsinventory-agent.devdoc
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- ocsinventory-agent
-- ocsinventory-agent.devdoc
+How do I test this?

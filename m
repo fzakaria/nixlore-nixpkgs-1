@@ -1,15 +1,27 @@
 From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Nim: move into pkgs/by-name, package Nim-2.0.10
-Date: Mon, 28 Oct 2024 22:25:54 +0000
-Message-ID: <351756.r2400371401@nixpkgs.nixlore.dev>
-In-Reply-To: <351756@nixpkgs.nixlore.dev>
-References: <351756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skeditor: init at 2.8.1
+Date: Mon, 28 Oct 2024 22:28:02 +0000
+Message-ID: <351582.rc1819851638@nixpkgs.nixlore.dev>
+In-Reply-To: <351582.rc1818960573@nixpkgs.nixlore.dev>
+References: <351582@nixpkgs.nixlore.dev> <351582.rc1818960573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351756#pullrequestreview-2400371401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351582#discussion_r1819851638
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+> diff --git a/pkgs/by-name/sk/skeditor/package.nix b/pkgs/by-name/sk/skeditor/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  passthru.updateScript = ./update.sh;
+> +
+> +  meta = {
+> +    description = "SkEditor is an app for editing Skript files";
+> +    homepage = "https://github.com/SkEditorTeam/SkEditor";
+> +    changelog = "https://github.com/SkEditorTeam/SkEditor/releases/tag/v${version}";
+> +    licence = lib.licenses.mit;
+
+Yeah I hadn't fix that eval error but yeah I will goahead and add this then squash this.

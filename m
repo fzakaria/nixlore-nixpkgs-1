@@ -1,23 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "selfuryon" <selfuryon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotbot: fix build
-Date: Mon, 28 Oct 2024 14:53:22 +0000
-Message-ID: <351656.rc1819217515@nixpkgs.nixlore.dev>
-In-Reply-To: <351656.patch.a36acd015126@nixpkgs.nixlore.dev>
-References: <351656@nixpkgs.nixlore.dev> <351656.patch.a36acd015126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenlayer: 0.10.6 -> 0.10.8
+Date: Mon, 28 Oct 2024 14:53:24 +0000
+Message-ID: <351856.r2399342978@nixpkgs.nixlore.dev>
+In-Reply-To: <351856@nixpkgs.nixlore.dev>
+References: <351856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351656#discussion_r1819217515
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351856#pullrequestreview-2399342978
+X-GitHub-Login: selfuryon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dotbot/package.nix b/pkgs/by-name/do/dotbot/package.nix
-> @@ -19,13 +20,17 @@ python3Packages.buildPythonApplication rec {
->      patchShebangs bin/dotbot
->    '';
->  
-> +  patches = [
-> +    ./0001-fix-build.patch
+Approved.
 
-Comment: The purpose of the patch, whether having tracking PR, and when to remove it
+LGTM
+
+Reviewed-by: selfuryon <selfuryon@users.noreply.github.com>

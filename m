@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add gnat14Packages
-Date: Fri, 25 Oct 2024 21:03:58 +0000
-Message-ID: <313763.merged.1729890238@nixpkgs.nixlore.dev>
-In-Reply-To: <313763@nixpkgs.nixlore.dev>
-References: <313763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcs: fix darwin build
+Date: Mon, 28 Oct 2024 18:19:27 +0000
+Message-ID: <313945.closed.1730139567@nixpkgs.nixlore.dev>
+In-Reply-To: <313945@nixpkgs.nixlore.dev>
+References: <313945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313763
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313945
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92dd419120d5f24a72d5214188fa897851fa44cb.
+Closed without merging.

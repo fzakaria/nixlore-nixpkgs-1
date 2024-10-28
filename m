@@ -1,8 +1,8 @@
 From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.black: increase file descriptor limit
-Date: Mon, 28 Oct 2024 01:39:11 +0000
-Message-ID: <351747.closed.1730079551@nixpkgs.nixlore.dev>
+Date: Mon, 28 Oct 2024 01:41:11 +0000
+Message-ID: <351747.reopened.1730079671@nixpkgs.nixlore.dev>
 In-Reply-To: <351747@nixpkgs.nixlore.dev>
 References: <351747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

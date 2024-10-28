@@ -1,38 +1,32 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] lib/licenses.nix: add tost
-Date: Mon, 28 Oct 2024 14:31:16 +0000
-Message-ID: <351902.patch.8f55121f7f79@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python312Packages.openusd: apply upsteam's new license
+Date: Mon, 28 Oct 2024 14:31:17 +0000
+Message-ID: <351902.patch.692457183faf@nixpkgs.nixlore.dev>
 In-Reply-To: <351902@nixpkgs.nixlore.dev>
 References: <351902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351902/commits/8f55121f7f7921b2ea7f601fa425d6b8266c6bd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351902/commits/692457183faf7d1ae8b61e9336ff2262564382a7
 X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this adds the license for OpenUSD which is explained
-here https://forum.aousd.org/t/upcoming-openusd-license-update/1561
-
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- lib/licenses.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/openusd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 291c66ea850e..9affe6a2d63c 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -1212,6 +1212,11 @@ lib.mapAttrs mkLicense ({
-     fullName = "TCL/TK License";
+diff --git a/pkgs/development/python-modules/openusd/default.nix b/pkgs/development/python-modules/openusd/default.nix
+index c8b7e41084ad..4af208f98f5e 100644
+--- a/pkgs/development/python-modules/openusd/default.nix
++++ b/pkgs/development/python-modules/openusd/default.nix
+@@ -175,7 +175,7 @@ buildPythonPackage rec {
+       for interchange between graphics applications.
+     '';
+     homepage = "https://openusd.org/";
+-    license = lib.licenses.asl20;
++    license = lib.licenses.tost;
+     maintainers = with lib.maintainers; [ shaddydc ];
    };
- 
-+  tost = {
-+    fullName = "Tomorrow Open Source Technology License 1.0";
-+    url = "https://github.com/PixarAnimationStudios/OpenUSD/blob/release/LICENSE.txt";
-+  };
-+
-   ucd = {
-     fullName = "Unicode Character Database License";
-     url = "https://fedoraproject.org/wiki/Licensing:UCD";
+ }

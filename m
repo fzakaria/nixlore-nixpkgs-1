@@ -1,46 +1,49 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] forgejo: 7.0.9 -> 7.0.10
-Date: Mon, 28 Oct 2024 17:51:35 +0000
-Message-ID: <351932.c2442252031@nixpkgs.nixlore.dev>
-In-Reply-To: <351932@nixpkgs.nixlore.dev>
-References: <351932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitleaks: 8.21.0 -> 8.21.2
+Date: Mon, 28 Oct 2024 17:53:00 +0000
+Message-ID: <351947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351932#issuecomment-2442252031
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351947
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs something like:
+Diff: https://github.com/zricethezav/gitleaks/compare/refs/tags/v8.21.0...v8.21.2
 
-```diff
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 86fc821111e2..7784ea70e472 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30693,6 +30693,10 @@ with pkgs;
- 
-   fontpreview = callPackage ../applications/misc/fontpreview { };
- 
-+  forgejo = callPackage ../by-name/fo/forgejo/package.nix {
-+    # buildGoModule = buildGo123Module;
-+  };
-+
-   fossil = callPackage ../applications/version-management/fossil {
-     sqlite = sqlite.override { enableDeserialize = true; };
-   };
-```
+Changelog: https://github.com/zricethezav/gitleaks/releases/tag/v8.21.2
 
-Just as a fyi:
-Even with by-name packages, we override stuff like that in `all-packages.nix` and not in the package definition itself so our override interfaces stays intact.
-See https://github.com/NixOS/nixpkgs/pull/348925#issuecomment-2418187539
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Also, please fix the commit message.
-The package is called `forgejo` in `24.05`, not `forgejo-lts`.
+Add a :+1: [reaction] to [pull requests you find important].
 
-But take your time. This isn't urgent.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Yes, this is a security release, but its severity isn't that high and it will take a fair time until this reaches our `nixos-24.05` `nixos-24.05-small` channels anyway.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351947
+base-commit: ff469b5a44ed29a938c965f3158929138b7af188

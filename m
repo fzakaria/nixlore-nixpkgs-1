@@ -1,68 +1,39 @@
 From: "Conroy Cheers" <conroy@dromeda.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] vllm: jetson things
-Date: Mon, 28 Oct 2024 03:32:01 +0000
-Message-ID: <351805.patch.4ce7c8065dfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] torch: enable autoAddCudaCompatRunpath on Jetsons
+Date: Mon, 28 Oct 2024 03:32:02 +0000
+Message-ID: <351805.patch.236590a1b6f3@nixpkgs.nixlore.dev>
 In-Reply-To: <351805@nixpkgs.nixlore.dev>
 References: <351805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351805/commits/4ce7c8065dfc18ef91d2bf6e5d4116e70a5f0698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351805/commits/236590a1b6f332ecefc0849b5b7c924d3d10600c
 X-GitHub-Login: conroy-cheers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cupy/default.nix |  4 ++++
- pkgs/development/python-modules/vllm/default.nix | 16 ++++++++++------
- 2 files changed, 14 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/torch/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
-index 27ebc7e13156..05bf4e15e1c5 100644
---- a/pkgs/development/python-modules/cupy/default.nix
-+++ b/pkgs/development/python-modules/cupy/default.nix
-@@ -19,6 +19,10 @@
+diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+index cd43c04d67d4..22876dfa808b 100644
+--- a/pkgs/development/python-modules/torch/default.nix
++++ b/pkgs/development/python-modules/torch/default.nix
+@@ -142,6 +142,8 @@ let
+   supportedCudaCapabilities = lists.intersectLists cudaFlags.cudaCapabilities supportedTorchCudaCapabilities;
+   unsupportedCudaCapabilities = lists.subtractLists supportedCudaCapabilities cudaFlags.cudaCapabilities;
  
- let
-   inherit (cudaPackages) cudnn cutensor nccl;
++  isCudaJetson = cudaSupport && cudaPackages.cudaFlags.isJetsonBuild;
 +
-+  # Some packages are not available on all platforms
-+  cuda_nvprof = cudaPackages.nvprof or null;
-+
-   outpaths = with cudaPackages; [
-       cuda_cccl # <nv/target>
-       cuda_cudart
-diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index 14554fb8a733..408aa64e40c5 100644
---- a/pkgs/development/python-modules/vllm/default.nix
-+++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -132,19 +132,23 @@ buildPythonPackage rec {
-     ./0002-setup.py-nix-support-respect-cmakeFlags.patch
-   ];
+   # Use trivial.warnIf to print a warning if any unsupported GPU targets are specified.
+   gpuArchWarner =
+     supported: unsupported:
+@@ -480,6 +482,7 @@ buildPythonPackage rec {
+         cuda_nvcc
+       ]
+     )
++    ++ lib.optionals isCudaJetson [ cudaPackages.autoAddCudaCompatRunpath ]
+     ++ lib.optionals rocmSupport [ rocmtoolkit_joined ];
  
--  # Ignore the python version check because it hard-codes minor versions and
--  # lags behind `ray`'s python interpreter support
--  # Relax torch dependency manually because the nonstandard requirements format
--  # is not caught by pythonRelaxDeps
-   postPatch = ''
-+    # Ignore the python version check because it hard-codes minor versions and
-+    # lags behind `ray`'s python interpreter support
-     substituteInPlace CMakeLists.txt \
-       --replace-fail \
-         'set(PYTHON_SUPPORTED_VERSIONS' \
-         'set(PYTHON_SUPPORTED_VERSIONS "${lib.versions.majorMinor python.version}"'
-+
-+    # Relax torch dependency manually because the nonstandard requirements format
-+    # is not caught by pythonRelaxDeps
-     substituteInPlace requirements*.txt pyproject.toml \
-       --replace-warn 'torch==2.4.0' 'torch==${lib.getVersion torch}' \
--      --replace-warn 'torch == 2.4.0' 'torch == ${lib.getVersion torch}' \
--    
-+      --replace-warn 'torch == 2.4.0' 'torch == ${lib.getVersion torch}'
-+
-+    # Use Gloo as Jetsons do not support NCCL.
-+    substituteInPlace vllm/distributed/parallel_state.py \
-+      --replace-fail '"nccl"' '"gloo"'
-   '';
- 
-   nativeBuildInputs = [
+   buildInputs =

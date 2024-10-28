@@ -1,15 +1,29 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minion: init at 3.0.12
-Date: Mon, 28 Oct 2024 16:58:32 +0000
-Message-ID: <350303.c2442136608@nixpkgs.nixlore.dev>
-In-Reply-To: <350303@nixpkgs.nixlore.dev>
-References: <350303@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs_22 on darwin
+Date: Mon, 28 Oct 2024 18:44:11 +0000
+Message-ID: <350410.c2442360386@nixpkgs.nixlore.dev>
+In-Reply-To: <350410@nixpkgs.nixlore.dev>
+References: <350410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350303#issuecomment-2442136608
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350410#issuecomment-2442360386
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out openjdk isn't actually a package, but an basically an [alias](https://github.com/NixOS/nixpkgs/blob/e87b505f5121ae4cd00f3c70987b690b737fc2b3/pkgs/top-level/java-packages.nix#L56) that on linux evaluates to a normal build of openjdk but on darwin it realizes as zulu package, which doesn't support overwriting the openjfx version at build time. This resulted in the eval fails we've been getting. I'm sure there is a way around that, or maybe the overwrite isn't even needed on those builds, but in absence of any apple hardware I can't really test it so I've had to disable darwin support for now.
+I am attaching the build log for Nodejs 22.10.0 on Nixpkgs commit ID `e87b505f5121ae4cd00f3c70987b690b737fc2b3`.
+[nodejs-22.10.0-build.log](https://github.com/user-attachments/files/17547433/nodejs-22.10.0-build.log)
+
+My system:
+
+```
+% nix-shell -p nix-info --run "nix-info -m" --extra-experimental-features flakes
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 24.0.0, macOS 10.16`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `not found`
+```

@@ -1,36 +1,15 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "m1-s" <m1-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] vintagestory: Fix cursor on wayland
-Date: Mon, 28 Oct 2024 19:51:59 +0000
-Message-ID: <351967.patch.f89556b83e00@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] [Backport release-24.05] vintagestory: Fix cursor on wayland (#349130)
+Date: Mon, 28 Oct 2024 19:52:00 +0000
+Message-ID: <351967.patch.a19ec2062d2f@nixpkgs.nixlore.dev>
 In-Reply-To: <351967@nixpkgs.nixlore.dev>
 References: <351967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/f89556b83e0090831144233639e7b024942d477a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/a19ec2062d2f8d06af6835d6537406041f0dcdbf
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Capturing and Texture.
-
-Doesn't need to use `LD_PRELOAD`, `LD_LIBRARY_PATH` works.
-
-https://www.github.com/NixOS/nixpkgs/issues/265817#issuecomment-2345008152
-(cherry picked from commit 200e2090c294864a878fae51a1811d05d972cfa9)
----
- pkgs/games/vintagestory/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/games/vintagestory/default.nix b/pkgs/games/vintagestory/default.nix
-index 7134139c6250..1135dd758708 100644
---- a/pkgs/games/vintagestory/default.nix
-+++ b/pkgs/games/vintagestory/default.nix
-@@ -46,6 +46,7 @@ stdenv.mkDerivation rec {
-   ] ++ (with xorg; [
-     libX11
-     libXi
-+    libXcursor
-   ]));
- 
-   desktopItems = makeDesktopItem {
+[nixlore: commit a19ec2062d2f8d06af6835d6537406041f0dcdbf is a merge and has no patch of its own.]

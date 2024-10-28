@@ -1,62 +1,74 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/meta: add wikiPages attribute
-Date: Mon, 28 Oct 2024 19:57:14 +0000
-Message-ID: <351969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/meta: add wikiPages attribute
+Date: Mon, 28 Oct 2024 19:57:15 +0000
+Message-ID: <351969.patch.45ce76c01015@nixpkgs.nixlore.dev>
+In-Reply-To: <351969@nixpkgs.nixlore.dev>
+References: <351969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351969/commits/45ce76c0101549701db21c43c3e1e3aed77e7ab3
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-During NixOS Wiki Meetup at NixCon 2024, we discussed ways to link NixOS modules (and perhaps packages) to the NixOS Wiki.
-
-This PR proposes a new meta attribute for NixOS modules to link to one or more wiki page for the purposes of documentation.
-
-## Design Decisions
-
-- Allow multiple wiki pages, as some modules might have multiple related pages.
-  - For example `hardware.graphics` might have links to https://wiki.nixos.org/wiki/OpenGL, https://wiki.nixos.org/wiki/Mesa and https://wiki.nixos.org/wiki/Graphics
-- We use full URLs instead of wiki paths, to allow for easy "greppability" and hyperlinking in the GitHub UI
-
-## Future work
-
-- The same attribute should be added to package meta attributes
-- NixOS search should parse this information and link to wiki pages
-- Write a bot/workflow that ensures that links exist and/or creates stub pages for missing pages
-- Add wiki pages to module sections in manual
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ nixos/modules/misc/meta.nix | 28 +++++++++++++++++++++++++---
+ 1 file changed, 25 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351969
-base-commit: ff6baefe887c35c6403784c30f79831bba512e3e
+diff --git a/nixos/modules/misc/meta.nix b/nixos/modules/misc/meta.nix
+index e5ab3a951537..9c550b654678 100644
+--- a/nixos/modules/misc/meta.nix
++++ b/nixos/modules/misc/meta.nix
+@@ -6,7 +6,16 @@ let
+   maintainer = mkOptionType {
+     name = "maintainer";
+     check = email: elem email (attrValues lib.maintainers);
+-    merge = loc: defs: listToAttrs (singleton (nameValuePair (last defs).file (last defs).value));
++    merge = _: defs: listToAttrs (singleton (nameValuePair (last defs).file (last defs).value));
++  };
++
++  moduleListOf = type: types.listOf type // {
++    # Returns list of
++    #   {
++    #     "module-file" = [ type.value ];
++    #   }
++    merge = loc: defs:
++      listToAttrs (map (def: nameValuePair def.file def.value) defs);
+   };
+ 
+   listOfMaintainers = types.listOf maintainer // {
+@@ -15,10 +24,10 @@ let
+     #        "maintainer1 <first@nixos.org>"
+     #        "maintainer2 <second@nixos.org>" ];
+     #   }
+-    merge = loc: defs:
++    merge = _: defs:
+       zipAttrs
+         (flatten (imap1 (n: def: imap1 (m: def':
+-          maintainer.merge (loc ++ ["[${toString n}-${toString m}]"])
++          maintainer.merge null
+             [{ inherit (def) file; value = def'; }]) def.value) defs));
+   };
+ 
+@@ -44,6 +53,19 @@ in
+         '';
+       };
+ 
++      wikiPages = mkOption {
++        type = moduleListOf types.str;
++        internal = true;
++        default = [];
++        example = [
++          "https://wiki.nixos.org/wiki/NixOS"
++        ];
++        # TODO better description!
++        description = ''
++          A link to a NixOS wiki page for this module.
++        '';
++      };
++
+       doc = mkOption {
+         type = docFile;
+         internal = true;

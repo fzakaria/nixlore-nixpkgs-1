@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Occasionally cuda stops working
-Date: Mon, 28 Oct 2024 06:33:13 +0000
-Message-ID: <348769.c2440668176@nixpkgs.nixlore.dev>
-In-Reply-To: <348769@nixpkgs.nixlore.dev>
-References: <348769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fyne: 2.5.1 -> 2.5.2
+Date: Mon, 28 Oct 2024 06:59:13 +0000
+Message-ID: <348805.merged.1730098753@nixpkgs.nixlore.dev>
+In-Reply-To: <348805@nixpkgs.nixlore.dev>
+References: <348805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348769#issuecomment-2440668176
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348805
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Potentially related (same workaround): https://github.com/NixOS/nixpkgs/issues/319303
+Merged into master as 369601464538ac0ddec00538fa2d3b5a8f2986c2.

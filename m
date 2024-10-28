@@ -1,27 +1,27 @@
 From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nagiosPlugins.manubulon-snmp-plugins: init at 2.1.0-unstable-2024-03-13
-Date: Mon, 28 Oct 2024 21:36:36 +0000
-Message-ID: <349583.rc1819797695@nixpkgs.nixlore.dev>
-In-Reply-To: <349583.rc1819700839@nixpkgs.nixlore.dev>
-References: <349583@nixpkgs.nixlore.dev> <349583.rc1819700839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nagiosPlugins.check_interfaces: init at 1.4.4
+Date: Mon, 28 Oct 2024 21:40:02 +0000
+Message-ID: <349568.rc1819801966@nixpkgs.nixlore.dev>
+In-Reply-To: <349568.rc1819651268@nixpkgs.nixlore.dev>
+References: <349568@nixpkgs.nixlore.dev> <349568.rc1819651268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349583#discussion_r1819797695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349568#discussion_r1819801966
 X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/nagios-plugins/manubulon-snmp-plugins/default.nix b/pkgs/servers/monitoring/nagios-plugins/manubulon-snmp-plugins/default.nix
-> @@ -0,0 +1,197 @@
+> diff --git a/pkgs/servers/monitoring/nagios-plugins/check_interfaces/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_interfaces/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +    owner = "SteScho";
-> +    repo = "manubulon-snmp";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-I4wKAy704ddoseb7NFBj7+O7l1Sy2JItoe6wrBUaJRQ=";
-> +  };
+> +  postInstall = ''
+> +    # Remove unnecessary header files
+> +    rm --recursive $out/include
+> +  '';
 > +
-> +  patches = [
-> +    (fetchDebianPatch {
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +    tests.version = testers.testVersion {
 
-Done.
+Thanks @RincewindsHat! I've updated to v1.4.4.

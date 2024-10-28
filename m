@@ -1,34 +1,32 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "utopiatopia" <utopiatopia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnatspec: fix darwin build after sdk rework
-Date: Mon, 28 Oct 2024 09:47:57 +0000
-Message-ID: <351847.patch.67bcc24659b7@nixpkgs.nixlore.dev>
-In-Reply-To: <351847@nixpkgs.nixlore.dev>
-References: <351847@nixpkgs.nixlore.dev>
+Subject: Package request: auto-editor
+Date: Mon, 28 Oct 2024 09:50:55 +0000
+Message-ID: <351848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351847/commits/67bcc24659b7a769ccbd8ae75da41986de59c798
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351848
+X-GitHub-Login: utopiatopia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/276173523/nixlog/5/tail
----
- pkgs/development/libraries/libnatspec/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+**Project description**
 
-diff --git a/pkgs/development/libraries/libnatspec/default.nix b/pkgs/development/libraries/libnatspec/default.nix
-index 1ec57144b1a0..65ea9086dce1 100644
---- a/pkgs/development/libraries/libnatspec/default.nix
-+++ b/pkgs/development/libraries/libnatspec/default.nix
-@@ -13,6 +13,10 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ popt ];
- 
-+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    NIX_LDFLAGS = "-liconv";
-+  };
-+
-   propagatedBuildInputs = [ libiconv ];
- 
-   meta = with lib; {
+Edits video/audio automatically, typically via audio loudness.
+
+**Metadata**
+
+* homepage URL: https://auto-editor.com/
+* source URL: https://github.com/WyattBlue/auto-editor
+* license: unlicense
+* platforms: unix
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/351848

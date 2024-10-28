@@ -1,29 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: add ifc support
-Date: Sun, 27 Oct 2024 22:57:33 +0000
-Message-ID: <330190.rc1818201432@nixpkgs.nixlore.dev>
-In-Reply-To: <330190.rc1817402370@nixpkgs.nixlore.dev>
-References: <330190@nixpkgs.nixlore.dev> <330190.rc1817402370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upgrading.chapter.md - Added NixOS-Nix version table
+Date: Mon, 28 Oct 2024 21:48:24 +0000
+Message-ID: <330293.rc1819813947@nixpkgs.nixlore.dev>
+In-Reply-To: <330293.patch.9af32ae5d514@nixpkgs.nixlore.dev>
+References: <330293@nixpkgs.nixlore.dev> <330293.patch.9af32ae5d514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330190#discussion_r1818201432
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330293#discussion_r1819813947
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-> @@ -210,6 +215,14 @@ stdenv.mkDerivation (finalAttrs: {
->        mechanical engineering and architecture. Whether you are a hobbyist, a
->        programmer, an experienced CAD user, a student or a teacher, you will feel
->        right at home with FreeCAD.
-> +
+> diff --git a/nixos/doc/manual/installation/upgrading.chapter.md b/nixos/doc/manual/installation/upgrading.chapter.md
+> @@ -95,6 +95,30 @@ easily, so in that case you will not be able to go back to your original
+>  channel.
+>  :::
+>  
+> +|  NixOS version  |  Nix version  |
+> +| --------------- | ------------- |
+> +|      24.05      |    2.18       |
 
-> so that it appears in search.nixos.org
-
-It looks like a deviation of purpose of `longDescription`.
-
-This field describes the software, not the input parameters of the build script.
-Further, it is not "a field to be shown in search.nixos.org engine".
-
-Further, the [discoverability of Nixpkgs is very problematic](https://github.com/NixOS/nixpkgs/issues/222431), and such workaround is far from helpful.
+```suggestion
+|      24.11      |    2.24       |
+|      24.05      |    2.18       |
+```

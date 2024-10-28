@@ -1,22 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flyway: 9.22.3 -> 10.20.1
-Date: Mon, 28 Oct 2024 07:32:20 +0000
-Message-ID: <346911.r2398148988@nixpkgs.nixlore.dev>
-In-Reply-To: <346911@nixpkgs.nixlore.dev>
-References: <346911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bleep: 0.0.7 -> 0.0.9
+Date: Mon, 28 Oct 2024 11:39:46 +0000
+Message-ID: <346909.c2441346579@nixpkgs.nixlore.dev>
+In-Reply-To: <346909@nixpkgs.nixlore.dev>
+References: <346909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346911#pullrequestreview-2398148988
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346909#issuecomment-2441346579
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you check this first?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-❯  flyway --version
-WARNING: No locations configured and default location 'sql' not found.
-ERROR: Directory for Java Migrations not found: /nix/store/4fga5dzq42l8r9w4djnxvm7j8ighyx2q-flyway-10.19.0/share/flyway/jars
-
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4762

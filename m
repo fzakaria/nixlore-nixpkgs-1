@@ -1,17 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Murazaki" <Murazaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgt-calc: init at 1.13.0
-Date: Mon, 28 Oct 2024 10:54:15 +0000
-Message-ID: <344471.r2398721697@nixpkgs.nixlore.dev>
-In-Reply-To: <344471@nixpkgs.nixlore.dev>
-References: <344471@nixpkgs.nixlore.dev>
+Subject: Re: KDE/SDDM fails to start on NVIDIA proprietary driver v560.35.03 + Kernel 6.11.0 (Could not initialize egl/EGL not available)
+Date: Mon, 28 Oct 2024 14:45:03 +0000
+Message-ID: <344167.c2441793832@nixpkgs.nixlore.dev>
+In-Reply-To: <344167@nixpkgs.nixlore.dev>
+References: <344167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344471#pullrequestreview-2398721697
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344167#issuecomment-2441793832
+X-GitHub-Login: Murazaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Confirming using nvidia 565.57.01 is much more stable than previous versions after several hours of running.
+Fixed SDDM not booting.
+Fixed KDE crash.
+No issues with Electron and Firefox (might be due to Firefox update to 131 though).
+Games building shaders and running properly on high perfs.

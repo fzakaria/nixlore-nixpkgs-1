@@ -1,17 +1,22 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ca: fix description formatting
-Date: Mon, 28 Oct 2024 21:56:11 +0000
-Message-ID: <351895.r2400323803@nixpkgs.nixlore.dev>
-In-Reply-To: <351895@nixpkgs.nixlore.dev>
-References: <351895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `recutils`: Encryption support, UUID support, Bash builtins
+Date: Mon, 28 Oct 2024 21:59:09 +0000
+Message-ID: <351773.rc1819826061@nixpkgs.nixlore.dev>
+In-Reply-To: <351773.rc1819759169@nixpkgs.nixlore.dev>
+References: <351773@nixpkgs.nixlore.dev> <351773.rc1819759169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351895#pullrequestreview-2400323803
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351773#discussion_r1819826061
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/recutils/package.nix b/pkgs/by-name/re/recutils/package.nix
+> @@ -1,9 +1,19 @@
+>  { lib
+>  , stdenv
+>  , fetchurl
+> +, curl
 
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+To group by dependency reason. `curl` is always required, `bc` and `check` for the check phase. I changed it to match the feature flags.

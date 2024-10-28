@@ -1,17 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] composer-require-checker: 4.8.0 -> 4.13.0
-Date: Mon, 28 Oct 2024 17:24:57 +0000
-Message-ID: <351907.r2399737206@nixpkgs.nixlore.dev>
-In-Reply-To: <351907@nixpkgs.nixlore.dev>
-References: <351907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paratest: 7.4.3 -> 7.6.0
+Date: Mon, 28 Oct 2024 17:25:28 +0000
+Message-ID: <351912.rc1819463695@nixpkgs.nixlore.dev>
+In-Reply-To: <351912.patch.d71b78597013@nixpkgs.nixlore.dev>
+References: <351912@nixpkgs.nixlore.dev> <351912.patch.d71b78597013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351907#pullrequestreview-2399737206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351912#discussion_r1819463695
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pa/paratest/package.nix b/pkgs/by-name/pa/paratest/package.nix
+> @@ -3,19 +3,19 @@
+> [...]
+>      owner = "paratestphp";
+>      repo = "paratest";
+>      rev = "v${finalAttrs.version}";
+> -    hash = "sha256-Shf/fsGhDmupFn/qERzXGg3ko7mBgUqYzafO/VPqmoU=";
+> +    hash = "sha256-p7m/MDHy+NOh+MnoIWy74Ipm/5hevp4x6Qwn4uPIEAM=";
+>    };
+>  
+>    composerLock = ./composer.lock;
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+The `composer.lock` file hasn't changed?

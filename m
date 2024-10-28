@@ -1,49 +1,34 @@
 From: "Oliver Schmidt" <os@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] percona-server_8_0: 8.0.36-28 -> 8.0.37-29
-Date: Mon, 28 Oct 2024 19:51:22 +0000
-Message-ID: <351967.patch.53caac336455@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] percona-xtrabackup_8_0: 8.0.36-30 -> 8.0.35-31
+Date: Mon, 28 Oct 2024 19:51:23 +0000
+Message-ID: <351967.patch.f258b58634c2@nixpkgs.nixlore.dev>
 In-Reply-To: <351967@nixpkgs.nixlore.dev>
 References: <351967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/53caac336455e9cf2e860dd461d808624a015ddf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/f258b58634c2f96dd309a9cacf1c8d1dff6c76f1
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a new LTS release as well.
-
-(cherry picked from commit b04c93f6f43e41006fe4578fcdf5a5300812d1b6)
+(cherry picked from commit a309521902bc8f80708a9ea08eb00989c276b6c8)
 ---
- pkgs/servers/sql/percona-server/8_0.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/backup/percona-xtrabackup/8_0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/percona-server/8_0.nix b/pkgs/servers/sql/percona-server/8_0.nix
-index f77c52691a71..ae9ddf24cfe8 100644
---- a/pkgs/servers/sql/percona-server/8_0.nix
-+++ b/pkgs/servers/sql/percona-server/8_0.nix
-@@ -7,12 +7,12 @@
- }:
+diff --git a/pkgs/tools/backup/percona-xtrabackup/8_0.nix b/pkgs/tools/backup/percona-xtrabackup/8_0.nix
+index fbb4c045d776..04d026ce87d2 100644
+--- a/pkgs/tools/backup/percona-xtrabackup/8_0.nix
++++ b/pkgs/tools/backup/percona-xtrabackup/8_0.nix
+@@ -1,8 +1,8 @@
+ { callPackage, ... } @ args:
  
- stdenv.mkDerivation (finalAttrs: {
--  pname = "percona-server_lts";
--  version = "8.0.36-28";
-+  pname = "percona-server";
-+  version = "8.0.37-29";
+ callPackage ./generic.nix (args // {
+-  version = "8.0.35-30";
+-  hash = "sha256-yagqBKU057Gk5pEyT2R3c5DtxNG/+TSPenFgbxUiHPo=";
++  version = "8.0.35-31";
++  hash = "sha256-KHfgSi9bQlqsi5aDRBlSpdZgMfOrAwHK51k8KhQ9Udg=";
  
-   src = fetchurl {
-     url = "https://www.percona.com/downloads/Percona-Server-8.0/Percona-Server-${finalAttrs.version}/source/tarball/percona-server-${finalAttrs.version}.tar.gz";
--    hash = "sha256-iktEvZz3mjjmJ16PX51OjSwwiFS3H9W/XRco//Q6aEQ=";
-+    hash = "sha256-zZgq3AxCRYdte3dTUJiuMvVGdl9U01s8jxcAqDxZiNM=";
-   };
- 
-   nativeBuildInputs = [
-@@ -98,6 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = ''
-       A free, fully compatible, enhanced, open source drop-in replacement for
-       MySQL® that provides superior performance, scalability and instrumentation.
-+      Long-term support release.
-     '';
-     license = licenses.gpl2;
-     maintainers = teams.flyingcircus.members;
+   # includes https://github.com/Percona-Lab/libkmip.git
+   fetchSubmodules = true;

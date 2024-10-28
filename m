@@ -1,93 +1,53 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "alexymantha" <alexymantha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hebi: init at 2.7.9
-Date: Mon, 28 Oct 2024 02:52:20 +0000
-Message-ID: <351799.patch.40e8e7a4671f@nixpkgs.nixlore.dev>
-In-Reply-To: <351799@nixpkgs.nixlore.dev>
-References: <351799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tygo: init at 0.2.17
+Date: Mon, 28 Oct 2024 03:04:54 +0000
+Message-ID: <351800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351799/commits/40e8e7a4671f3bdb9d7168d30c472f8c13b093b2
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351800
+X-GitHub-Login: alexymantha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/hebi-py/default.nix        | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/hebi-py/default.nix
+Tygo is a tool for generating Typescript typings from Golang source files.
 
-diff --git a/pkgs/development/python-modules/hebi-py/default.nix b/pkgs/development/python-modules/hebi-py/default.nix
-new file mode 100644
-index 000000000000..1a499724a11a
---- /dev/null
-+++ b/pkgs/development/python-modules/hebi-py/default.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  python,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  numpy,
-+  patchelfUnstable,
-+  pyyaml,
-+  nix-update-script,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "hebi-py";
-+  version = "2.7.9";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "hebi-py";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-7B0oxG1CVDTUVDFTJpuYvaCj+HnCL/2zmsD33W4nTLs=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+  build-system = [
-+    setuptools
-+    patchelfUnstable # Depends on --clear-execstack which is not in any tagged release yet
-+  ];
-+  dependencies = [
-+    numpy
-+    pyyaml
-+  ];
-+
-+  doCheck = false; # no tests
-+
-+  postFixup = ''
-+    for lib in $out/${python.sitePackages}/hebi/lib/linux_x86_64/libhebi.so*; do
-+      patchelf --clear-execstack "$lib"
-+    done
-+  '';
-+
-+  pythonImportsCheck = [ "hebi" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Python library for the Hebi Robotics API";
-+    homepage = "https://docs.hebi.us/";
-+    license = lib.licenses.unfree;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with lib.maintainers; [ pandapip1 ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 03d1906efcd4..a323a7f0c47a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7192,6 +7192,8 @@ self: super: with self; {
- 
-   hebg = callPackage ../development/python-modules/hebg { };
- 
-+  hebi-py = callPackage ../development/python-modules/hebi-py { };
-+
-   hegel-ip-client = callPackage ../development/python-modules/hegel-ip-client { };
- 
-   helion = callPackage ../development/python-modules/helion { };
+It preserves comments, understands constants and also supports non-struct type expressions. It's perfect for generating equivalent types for a Golang REST API to be used in your front-end codebase.
+
+Homepage: https://github.com/gzuidhof/tygo
+
+Note: I am not the maintainer of the tool, but I am willing to be the maintainer of this pkg.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351800
+base-commit: bbf16b8ea2f399d7f0efedb1659b364e91722ba1

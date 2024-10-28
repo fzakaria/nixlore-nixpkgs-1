@@ -1,21 +1,29 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Convert elm-review from node2nix to buildNpmPackage
-Date: Mon, 28 Oct 2024 08:19:10 +0000
-Message-ID: <351767.rc1818551744@nixpkgs.nixlore.dev>
-In-Reply-To: <351767.rc1818294424@nixpkgs.nixlore.dev>
-References: <351767@nixpkgs.nixlore.dev> <351767.rc1818294424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyexploitdb: 0.2.40 -> 0.2.41
+Date: Mon, 28 Oct 2024 08:20:19 +0000
+Message-ID: <351834.c2440841073@nixpkgs.nixlore.dev>
+In-Reply-To: <351834@nixpkgs.nixlore.dev>
+References: <351834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351767#discussion_r1818551744
-X-GitHub-Login: zupo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351834#issuecomment-2440841073
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/packages/elm-review/default.nix b/pkgs/development/compilers/elm/packages/elm-review/default.nix
-> @@ -0,0 +1,33 @@
-> +{ lib
-> +, buildNpmPackage
-> +, fetchFromGitHub
+## `nixpkgs-review` result
 
-The new version, right?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 351834`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.pyexploitdb
+- python311Packages.pyexploitdb.dist
+- python312Packages.pyexploitdb
+- python312Packages.pyexploitdb.dist

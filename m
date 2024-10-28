@@ -1,58 +1,93 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] OWNERS: placeholder init
-Date: Mon, 28 Oct 2024 19:50:52 +0000
-Message-ID: <351967.patch.2211c1011f29@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] CODEOWNERS: Fix non-matching patterns
+Date: Mon, 28 Oct 2024 19:50:53 +0000
+Message-ID: <351967.patch.2e923fb2f619@nixpkgs.nixlore.dev>
 In-Reply-To: <351967@nixpkgs.nixlore.dev>
 References: <351967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/2211c1011f29566746ecec0f6c9916908d4fafec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/2e923fb2f619e6e51f2f959853a6d61f3b23af08
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 93dcd42f2b208390491099ec5db481e31a47097e)
+Since https://github.com/NixOS/nixpkgs/pull/336261 we have CI that
+checks that the codeowners file is valid:
+
+https://github.com/NixOS/nixpkgs/actions/runs/11243668280/job/31260095472#step:7:34
+
+Which files are correct (or whether they were removed) was determined
+using the Git history and some grepping
+
+(cherry picked from commit dd2808213c548c50720955fee3d79d13b10bd4a9)
 ---
- .github/CODEOWNERS |  1 +
- .github/OWNERS     | 19 +++++++++++++++++++
- 2 files changed, 20 insertions(+)
- create mode 100644 .github/OWNERS
+ .github/CODEOWNERS | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
 diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index cbf7ecbb3385..862d9caf894a 100644
+index 862d9caf894a..a7ac5952bd49 100644
 --- a/.github/CODEOWNERS
 +++ b/.github/CODEOWNERS
-@@ -15,6 +15,7 @@
- /.github/workflows @NixOS/Security @Mic92 @zowoq
- /.github/workflows/check-nix-format.yml @infinisil
- /.github/workflows/codeowners.yml @infinisil
-+/.github/OWNERS @infinisil
- /ci @infinisil
+@@ -29,7 +29,7 @@
+ /lib/cli.nix                @infinisil @Profpatsch
+ /lib/debug.nix              @infinisil @Profpatsch
+ /lib/asserts.nix            @infinisil @Profpatsch
+-/lib/path.*                 @infinisil
++/lib/path/*                 @infinisil
+ /lib/fileset                @infinisil
+ ## Libraries / Module system
+ /lib/modules.nix            @infinisil @roberth
+@@ -108,7 +108,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
+ /nixos/lib/test-driver  @tfc
  
- # Develompent support
-diff --git a/.github/OWNERS b/.github/OWNERS
-new file mode 100644
-index 000000000000..94f0ef5b6934
---- /dev/null
-+++ b/.github/OWNERS
-@@ -0,0 +1,19 @@
-+#
-+# Currently unused! Use CODEOWNERS for now, see workflows/codeowners.yml
-+#
-+####################
-+#
-+# This file is used to describe who owns what in this repository.
-+# Users/teams will get review requests for PRs that change their files.
-+#
-+# This file does not replace `meta.maintainers`
-+# but is instead used for other things than derivations and modules,
-+# like documentation, package sets, and other assets.
-+#
-+# This file uses the same syntax as the natively supported CODEOWNERS file,
-+# see https://help.github.com/articles/about-codeowners/ for documentation.
-+# However it comes with some notable differences:
-+# - There is no need for user/team listed here to have write access.
-+# - No reviews will be requested for PRs that target the wrong base branch.
-+#
-+# Processing of this file is implemented in workflows/codeowners.yml
+ # NixOS QEMU virtualisation
+-/nixos/virtualisation/qemu-vm.nix           @raitobezarius
++/nixos/modules/virtualisation/qemu-vm.nix           @raitobezarius
+ 
+ # Systemd
+ /nixos/modules/system/boot/systemd.nix      @NixOS/systemd
+@@ -165,7 +165,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
+ # Audio
+ /nixos/modules/services/audio/botamusique.nix @mweinelt
+ /nixos/modules/services/audio/snapserver.nix @mweinelt
+-/nixos/tests/modules/services/audio/botamusique.nix @mweinelt
++/nixos/tests/botamusique.nix @mweinelt
+ /nixos/tests/snapcast.nix @mweinelt
+ 
+ # Browsers
+@@ -199,21 +199,20 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+ 
+ # PostgreSQL and related stuff
+ /pkgs/servers/sql/postgresql @thoughtpolice
+-/nixos/modules/services/databases/postgresql.xml @thoughtpolice
++/nixos/modules/services/databases/postgresql.md @thoughtpolice
+ /nixos/modules/services/databases/postgresql.nix @thoughtpolice
+ /nixos/tests/postgresql.nix @thoughtpolice
+ 
+ # Hardened profile & related modules
+ /nixos/modules/profiles/hardened.nix @joachifm
+-/nixos/modules/security/hidepid.nix @joachifm
+ /nixos/modules/security/lock-kernel-modules.nix @joachifm
+ /nixos/modules/security/misc.nix @joachifm
+ /nixos/tests/hardened.nix @joachifm
+-/pkgs/os-specific/linux/kernel/hardened-config.nix @joachifm
++/pkgs/os-specific/linux/kernel/hardened/config.nix @joachifm
+ 
+ # Home Automation
+-/nixos/modules/services/misc/home-assistant.nix @mweinelt
+-/nixos/modules/services/misc/zigbee2mqtt.nix @mweinelt
++/nixos/modules/services/home-automation/home-assistant.nix @mweinelt
++/nixos/modules/services/home-automation/zigbee2mqtt.nix @mweinelt
+ /nixos/tests/home-assistant.nix @mweinelt
+ /nixos/tests/zigbee2mqtt.nix @mweinelt
+ /pkgs/servers/home-assistant @mweinelt
+@@ -306,8 +305,6 @@ nixos/modules/services/networking/networkmanager.nix @Janik-Haag
+ 
+ # nim
+ /pkgs/development/compilers/nim   @ehmry
+-/pkgs/development/nim-packages    @ehmry
+-/pkgs/top-level/nim-packages.nix  @ehmry
+ 
+ # terraform providers
+ /pkgs/applications/networking/cluster/terraform-providers @zowoq

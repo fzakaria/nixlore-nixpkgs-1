@@ -1,27 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "duckunix" <duckunix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] objfw: init at 1.1.7
-Date: Mon, 28 Oct 2024 17:49:34 +0000
-Message-ID: <348756.rc1819499290@nixpkgs.nixlore.dev>
-In-Reply-To: <348756.rc1818428371@nixpkgs.nixlore.dev>
-References: <348756@nixpkgs.nixlore.dev> <348756.rc1818428371@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: citrix_workspace
+Date: Mon, 28 Oct 2024 19:35:34 +0000
+Message-ID: <348868.c2442459037@nixpkgs.nixlore.dev>
+In-Reply-To: <348868@nixpkgs.nixlore.dev>
+References: <348868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348756#discussion_r1819499290
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348868#issuecomment-2442459037
+X-GitHub-Login: duckunix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ob/objfw/package.nix b/pkgs/by-name/ob/objfw/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    owner = "ObjFW";
-> +    repo = "ObjFW";
-> +    rev = "refs/tags/1.1.7-release";
-> +    hash = "sha256-0ylG/2ZSO3b8zdh6W9QJH5OJW9V344CCik1DduV5mhI=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    clang
+@0-a-9-5-6 Being a relatively new NixOS user, how would I use your code above?  In the same module where I include the citrix_workspace, just add it?
 
-Open a new pr
+Thanks!

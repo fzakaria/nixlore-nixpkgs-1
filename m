@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minidsp: 0.1.9 -> 0.1.12
-Date: Mon, 28 Oct 2024 12:21:24 +0000
-Message-ID: <351780.merged.1730118084@nixpkgs.nixlore.dev>
-In-Reply-To: <351780@nixpkgs.nixlore.dev>
-References: <351780@nixpkgs.nixlore.dev>
+Subject: Re: libcamera: IPA modules do not have a valid signature
+Date: Mon, 28 Oct 2024 12:22:12 +0000
+Message-ID: <351842.c2441438954@nixpkgs.nixlore.dev>
+In-Reply-To: <351842@nixpkgs.nixlore.dev>
+References: <351842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351780
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351842#issuecomment-2441438954
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74bcd8c98bfbf3fac917eea928df48b7d4772075.
+Pinging @Mic92 as the author of the referenced commit.

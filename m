@@ -1,15 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrow-cpp: 17.0.0 -> 18.0.0
-Date: Mon, 28 Oct 2024 11:59:35 +0000
-Message-ID: <351411.closed.1730116775@nixpkgs.nixlore.dev>
-In-Reply-To: <351411@nixpkgs.nixlore.dev>
-References: <351411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micropython: 1.23.0 -> 1.24.0
+Date: Mon, 28 Oct 2024 11:59:41 +0000
+Message-ID: <351427.c2441385656@nixpkgs.nixlore.dev>
+In-Reply-To: <351427@nixpkgs.nixlore.dev>
+References: <351427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351411
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351427#issuecomment-2441385656
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+backport in https://github.com/NixOS/nixpkgs/pull/351871

@@ -1,17 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-intro-and-ref: init at 0.0-unstable-2024-08-31
-Date: Mon, 28 Oct 2024 10:01:36 +0000
-Message-ID: <349765.r2398515391@nixpkgs.nixlore.dev>
-In-Reply-To: <349765@nixpkgs.nixlore.dev>
-References: <349765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] desed: 1.2.1-unstable-2024-09-06 -> 1.2.2
+Date: Mon, 28 Oct 2024 11:24:04 +0000
+Message-ID: <349799.c2441314112@nixpkgs.nixlore.dev>
+In-Reply-To: <349799@nixpkgs.nixlore.dev>
+References: <349799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349765#pullrequestreview-2398515391
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349799#issuecomment-2441314112
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
-
-I left some suggestions which does not block the merge of this PR.
+Ah, thank you for the notification @vcunat!
+I think I know how the error happened.
+#351866 should address the issue.

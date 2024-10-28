@@ -1,27 +1,27 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctune: init at 1.3.2
-Date: Mon, 28 Oct 2024 23:42:33 +0000
-Message-ID: <346944.rc1819899103@nixpkgs.nixlore.dev>
-In-Reply-To: <346944.patch.dbd67057425c@nixpkgs.nixlore.dev>
-References: <346944@nixpkgs.nixlore.dev> <346944.patch.dbd67057425c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grip-grab: init at 0.3.0
+Date: Mon, 28 Oct 2024 23:54:36 +0000
+Message-ID: <346658.rc1819905941@nixpkgs.nixlore.dev>
+In-Reply-To: <346658.patch.c933df874ca0@nixpkgs.nixlore.dev>
+References: <346658@nixpkgs.nixlore.dev> <346658.patch.c933df874ca0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346944#discussion_r1819899103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346658#discussion_r1819905941
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ct/ctune/package.nix b/pkgs/by-name/ct/ctune/package.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/by-name/gr/grip-grab/package.nix b/pkgs/by-name/gr/grip-grab/package.nix
+> @@ -0,0 +1,30 @@
 > [...]
+> +
+> +  cargoHash = "sha256-NEoZYdZEhT4gPMm9fUn3WbFPIcjVhLLFxEvbQxVHV+k=";
+> +
 > +  meta = {
-> +    description = "A nice terminal nCurses (tui) internet radio player for Linux, browse and search from api.radio-browser.info";
-> +    homepage = " https://github.com/An7ar35/ctune";
-> +    changelog = "https://github.com/An7ar35/ctune/blob/master/CHANGELOG.md";
-> +    license = lib.licenses.agpl3Plus;
-> +    maintainers = with lib.maintainers; [ theobori ];
-> +    mainProgram = "ctune";
-> +    platforms = lib.platforms.linux;
+> +    description = "Fast, more lightweight ripgrep alternative for daily use cases";
+> +    homepage = "https://github.com/alexpasmantier/grip-grab";
+> +    changelog = "https://github.com/alexpasmantier/grip-grab/releases";
+> +    license = lib.licenses.unlicense;
 
-Is this truly an upstream constraint of this package? It sounds to me like it could work on pretty much anything that looks like unix such as Darwin or \*BSD.
+Where did this come from? It's Apache-2.0 AFAICT.

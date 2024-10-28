@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.05] micropython: 1.22.2 -> 1.24.0
-Date: Mon, 28 Oct 2024 16:02:51 +0000
-Message-ID: <351871.merged.1730131371@nixpkgs.nixlore.dev>
-In-Reply-To: <351871@nixpkgs.nixlore.dev>
-References: <351871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/swapspace: aarch64-debug ofborg draft pr [IGNORE]
+Date: Mon, 28 Oct 2024 16:02:57 +0000
+Message-ID: <351681.c2442001307@nixpkgs.nixlore.dev>
+In-Reply-To: <351681@nixpkgs.nixlore.dev>
+References: <351681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351871
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351681#issuecomment-2442001307
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 6e45ae4299b3b549177698591fca4d3bccde670c.
+@ofborg test swapspace

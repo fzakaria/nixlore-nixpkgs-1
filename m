@@ -1,52 +1,27 @@
-From: "corbinwunderlich" <corbinwunderlich@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xpra: gray bar on display larger than ~1200px
-Date: Mon, 28 Oct 2024 15:42:38 +0000
-Message-ID: <351922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrpc: 3.4.0 -> 3.5.0; add systemd user service
+Date: Mon, 28 Oct 2024 15:44:44 +0000
+Message-ID: <351774.rc1819305661@nixpkgs.nixlore.dev>
+In-Reply-To: <351774.rc1818457772@nixpkgs.nixlore.dev>
+References: <351774@nixpkgs.nixlore.dev> <351774.rc1818457772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351922
-X-GitHub-Login: corbinwunderlich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351774#discussion_r1819305661
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-On xpra, when connecting then resizing the window to above ~1200px, there is a gray bar that appears, and cursor inputs on the gray bar do not count. xrandr shows the right size. When windows are fullscreened, they go into the gray bar, but clicking on the gray bar where buttons should be does not work. It doesn't matter if I use the html5 viewer or the native viewer, it doesn't work.
+> diff --git a/pkgs/by-name/ar/arrpc/package.nix b/pkgs/by-name/ar/arrpc/package.nix
+> @@ -1,31 +1,39 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "OpenAsar";
+>      repo = "arrpc";
+> -    # Release commits are not tagged
+> -    # release: 3.4.0
+> -    rev = "cca93db585dedf8acc1423f5e2db215de95c4c3b";
+> -    hash = "sha256-SeegrCgbjfVxG/9xfOcdfbVdDssZOhjBRnDipu6L7Wg=";
+> +    rev = version;
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install xpra, xpra as the display manager is not necessary
-2. start-desktop and --start=startplasma-x11
-3. Connect/attach
-
-### Expected behavior
-A clear and concise description of what you expected to happen.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-I am trying to use plasma 6.
-
-### Notify maintainers
-
-@offlinehacker @numinit @mvnetbiz
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.54, NixOS, 24.11 (Vicuna), 24.11.20241009.5633bcf`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - nixpkgs: `/nix/store/60sn02zhawl3kwn0r515zff3h6hg6ydz-source`
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/351922
+Hm, but in the same documentation, it tells me to just use the tag name in `fetchFromGitHub`. I thought maybe the documentation at those places are written by different people, but no, they are introduced in the same commit (d7b62cb6).

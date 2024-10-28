@@ -1,48 +1,78 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maelstrom: remove register keyword; fix clang
-Date: Mon, 28 Oct 2024 08:23:06 +0000
-Message-ID: <351835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maelstrom: remove register keyword; fix clang
+Date: Mon, 28 Oct 2024 08:23:07 +0000
+Message-ID: <351835.patch.f1644ee95e79@nixpkgs.nixlore.dev>
+In-Reply-To: <351835@nixpkgs.nixlore.dev>
+References: <351835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351835/commits/f1644ee95e799784e221e4b37036af628af4c6a7
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 c++17 doesn't support register keyword. patch out the few uses of it.
-https://hydra.nixos.org/build/276114084
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/maelstrom/c++17-fixes.diff | 32 +++++++++++++++++++++++++++
+ pkgs/games/maelstrom/default.nix      |  8 +++++--
+ 2 files changed, 38 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/games/maelstrom/c++17-fixes.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351835
-base-commit: e268a38c56bced67e494120cd9b220082e3bd702
+diff --git a/pkgs/games/maelstrom/c++17-fixes.diff b/pkgs/games/maelstrom/c++17-fixes.diff
+new file mode 100644
+index 000000000000..fa43edfb6747
+--- /dev/null
++++ b/pkgs/games/maelstrom/c++17-fixes.diff
+@@ -0,0 +1,32 @@
++diff --git a/fastrand.cpp b/fastrand.cpp
++index 3714f02..d1cf224 100644
++--- a/fastrand.cpp
+++++ b/fastrand.cpp
++@@ -30,10 +30,10 @@ Uint32 GetRandSeed(void)
++ Uint16 FastRandom(Uint16 range)
++ {
++ 	Uint16 result;
++-	register Uint32 calc;
++-	register Uint32 regD0;
++-	register Uint32 regD1;
++-	register Uint32 regD2;
+++	Uint32 calc;
+++	Uint32 regD0;
+++	Uint32 regD1;
+++	Uint32 regD2;
++ 
++ #ifdef SERIOUS_DEBUG
++   fprintf(stderr, "FastRandom(%hd)  Seed in: %lu ", range, randomSeed);
++diff --git a/screenlib/SDL_FrameBuf.cpp b/screenlib/SDL_FrameBuf.cpp
++index 2f7b44c..c8e394b 100644
++--- a/screenlib/SDL_FrameBuf.cpp
+++++ b/screenlib/SDL_FrameBuf.cpp
++@@ -555,7 +555,7 @@ static inline void memswap(Uint8 *dst, Uint8 *src, Uint8 len)
++ 	}
++ #else
++ 	/* Swap two buffers using a temporary variable */
++-	register Uint8 tmp;
+++	Uint8 tmp;
++ 
++ 	while ( len-- ) {
++ 		tmp = *dst;
+diff --git a/pkgs/games/maelstrom/default.nix b/pkgs/games/maelstrom/default.nix
+index 45318987dca6..675a85dd8681 100644
+--- a/pkgs/games/maelstrom/default.nix
++++ b/pkgs/games/maelstrom/default.nix
+@@ -9,8 +9,12 @@ stdenv.mkDerivation rec {
+     sha256 = "0dm0m5wd7amrsa8wnrblkv34sq4v4lglc2wfx8klfkdhyhi06s4k";
+   };
+ 
+-  # this fixes a typedef compilation error with gcc-3.x
+-  patches = [ ./fix-compilation.patch ];
++  patches = [
++    # this fixes a typedef compilation error with gcc-3.x
++    ./fix-compilation.patch
++    # removes register keyword
++    ./c++17-fixes.diff
++  ];
+ 
+   buildInputs = [ SDL2 SDL2_net ];
+ 

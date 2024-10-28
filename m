@@ -1,48 +1,105 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libuv: 1.48.0 -> 1.49.1
-Date: Mon, 28 Oct 2024 19:30:12 +0000
-Message-ID: <351964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libuv: 1.48.0 -> 1.49.1
+Date: Mon, 28 Oct 2024 19:30:13 +0000
+Message-ID: <351964.patch.0220aa0d4f2b@nixpkgs.nixlore.dev>
+In-Reply-To: <351964@nixpkgs.nixlore.dev>
+References: <351964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351964/commits/0220aa0d4f2b4dfda961a2ae5885c3755674114e
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refs: https://github.com/libuv/libuv/releases/tag/v1.49.0
-Refs: https://github.com/libuv/libuv/releases/tag/v1.49.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libuv/default.nix |  4 ++--
+ pkgs/development/web/nodejs/v18.nix          | 11 +++++++++++
+ pkgs/development/web/nodejs/v20.nix          | 11 +++++++++++
+ pkgs/development/web/nodejs/v22.nix          | 11 +++++++++++
+ 4 files changed, 35 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351964
-base-commit: 549b778c4ee5e90f7eacbf2eaa734669d7ec662a
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index 7f9aac48e725..081794143976 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -23,14 +23,14 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.48.0";
++  version = "1.49.1";
+   pname = "libuv";
+ 
+   src = fetchFromGitHub {
+     owner = "libuv";
+     repo = "libuv";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-U68BmIQNpmIy3prS7LkYl+wvDJQNikoeFiKh50yQFoA=";
++    hash = "sha256-S1vHNLnGy5djEci7kPcfuIB7et1E6iTUkJy2U2OGZSE=";
+   };
+ 
+   outputs = [ "out" "dev" ];
+diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
+index 556e163e3ae9..9be1a2467f5d 100644
+--- a/pkgs/development/web/nodejs/v18.nix
++++ b/pkgs/development/web/nodejs/v18.nix
+@@ -146,5 +146,16 @@ buildNodejs {
+       url = "https://github.com/nodejs/node/commit/0f7bdcc17fbc7098b89f238f4bd8ecad9367887b.patch?full_index=1";
+       hash = "sha256-lXx6QyD2anlY9qAwjNMFM2VcHckBshghUF1NaMoaNl4=";
+     })
++
++    # Patches for libuv
++    # https://github.com/nodejs/node/pull/55114#issue-2547473141
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/node/commit/f97865fab436fba24b46dad14435ec4b482243a2.patch?full_index=1";
++      hash = "sha256-Av13UX6e21omJhHJrJCTOm/51yqcvQDng24dnkAjPqs=";
++    })
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/node/commit/54d55f2337ebe04451da770935ad453accb147f9.patch?full_index=1";
++      hash = "sha256-FGI6LiXw1WZGOEq3041wsd9XSuK6skLkZHqv6HhXC2k=";
++    })
+   ] ++ gypPatches;
+ }
+diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
+index 4b0be19dad77..d09b882b2c86 100644
+--- a/pkgs/development/web/nodejs/v20.nix
++++ b/pkgs/development/web/nodejs/v20.nix
+@@ -48,5 +48,16 @@ buildNodejs {
+       url = "https://github.com/nodejs/node/commit/0f7bdcc17fbc7098b89f238f4bd8ecad9367887b.patch?full_index=1";
+       hash = "sha256-lXx6QyD2anlY9qAwjNMFM2VcHckBshghUF1NaMoaNl4=";
+     })
++
++    # Patches for libuv
++    # https://github.com/nodejs/node/pull/55114#issue-2547473141
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/node/commit/f97865fab436fba24b46dad14435ec4b482243a2.patch?full_index=1";
++      hash = "sha256-Av13UX6e21omJhHJrJCTOm/51yqcvQDng24dnkAjPqs=";
++    })
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/node/commit/54d55f2337ebe04451da770935ad453accb147f9.patch?full_index=1";
++      hash = "sha256-FGI6LiXw1WZGOEq3041wsd9XSuK6skLkZHqv6HhXC2k=";
++    })
+   ] ++ gypPatches;
+ }
+diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
+index 6a71b0056bf7..1c7078a94d68 100644
+--- a/pkgs/development/web/nodejs/v22.nix
++++ b/pkgs/development/web/nodejs/v22.nix
+@@ -18,5 +18,16 @@ buildNodejs {
+     ./node-npm-build-npm-package-logic.patch
+     ./use-correct-env-in-tests.patch
+     ./bin-sh-node-run-v22.patch
++
++    # Patches for libuv
++    # https://github.com/nodejs/node/pull/55114#issue-2547473141
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/node/commit/f97865fab436fba24b46dad14435ec4b482243a2.patch?full_index=1";
++      hash = "sha256-Av13UX6e21omJhHJrJCTOm/51yqcvQDng24dnkAjPqs=";
++    })
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/node/commit/54d55f2337ebe04451da770935ad453accb147f9.patch?full_index=1";
++      hash = "sha256-FGI6LiXw1WZGOEq3041wsd9XSuK6skLkZHqv6HhXC2k=";
++    })
+   ];
+ }

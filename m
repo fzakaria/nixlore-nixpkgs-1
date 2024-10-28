@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] amazon-image: Support UEFI boot on x86
-Date: Mon, 28 Oct 2024 14:32:00 +0000
-Message-ID: <343939.rc1819179809@nixpkgs.nixlore.dev>
+Date: Mon, 28 Oct 2024 15:36:08 +0000
+Message-ID: <343939.rc1819291513@nixpkgs.nixlore.dev>
 In-Reply-To: <343939.rc1798519114@nixpkgs.nixlore.dev>
 References: <343939@nixpkgs.nixlore.dev> <343939.rc1798519114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343939#discussion_r1819179809
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343939#discussion_r1819291513
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -          Whether the EC2 instance is using EFI.
 > +          Whether the EC2 instance **only** supports EFI.
 
-It's not unused anymore.
+Yep. I'll resolve

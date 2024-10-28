@@ -1,49 +1,63 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pypy: fix darwin build after sdk rework
-Date: Mon, 28 Oct 2024 07:13:43 +0000
-Message-ID: <351823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pypy: fix darwin build after sdk rework
+Date: Mon, 28 Oct 2024 07:13:44 +0000
+Message-ID: <351823.patch.e6b926034f2a@nixpkgs.nixlore.dev>
+In-Reply-To: <351823@nixpkgs.nixlore.dev>
+References: <351823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351823/commits/e6b926034f2ab3e994bd382098e7d84e31fbe0ba
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://hydra.nixos.org/build/276111920/nixlog/6/tail
-
-ZHF: #352882
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/python/default.nix      | 4 ----
+ pkgs/development/interpreters/python/pypy/default.nix | 4 ++--
+ 2 files changed, 2 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351823
-base-commit: 12e21b4e3c658ec4a4c449b5803f0f2c60842627
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 5e67c8bd4a15..5fd049a9e964 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -135,8 +135,6 @@ in {
+     db = db.override { dbmSupport = !stdenv.hostPlatform.isDarwin; };
+     python = __splicedPackages.pythonInterpreters.pypy27_prebuilt;
+     inherit passthruFun;
+-    inherit (darwin) libunwind;
+-    inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
+   pypy39 = callPackage ./pypy {
+@@ -152,8 +150,6 @@ in {
+     db = db.override { dbmSupport = !stdenv.hostPlatform.isDarwin; };
+     python = __splicedPackages.pypy27;
+     inherit passthruFun;
+-    inherit (darwin) libunwind;
+-    inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
+   pypy310 = __splicedPackages.pypy39.override {
+diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
+index 4e8199af56b3..b850c79be87a 100644
+--- a/pkgs/development/interpreters/python/pypy/default.nix
++++ b/pkgs/development/interpreters/python/pypy/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, substituteAll, fetchurl
+ , zlibSupport ? true, zlib
+-, bzip2, pkg-config, libffi, libunwind, Security
++, bzip2, pkg-config, libffi, darwin
+ , sqlite, openssl, ncurses, python, expat, tcl, tk, tclPackages, libX11
+ , gdbm, db, xz, python-setup-hook
+ , optimizationLevel ? "jit", boehmgc
+@@ -64,7 +64,7 @@ in with passthru; stdenv.mkDerivation rec {
+   ] ++ lib.optionals (lib.any (l: l == optimizationLevel) [ "0" "1" "2" "3"]) [
+     boehmgc
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    libunwind Security
++   darwin.libutil
+   ];
+ 
+   # Remove bootstrap python from closure

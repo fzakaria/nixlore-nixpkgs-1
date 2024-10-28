@@ -1,27 +1,22 @@
-From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paratest: 7.4.3 -> 7.6.0
-Date: Mon, 28 Oct 2024 17:27:58 +0000
-Message-ID: <351912.rc1819468225@nixpkgs.nixlore.dev>
-In-Reply-To: <351912.rc1819463695@nixpkgs.nixlore.dev>
-References: <351912@nixpkgs.nixlore.dev> <351912.rc1819463695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 9.0.0 -> 9.0.1, forgejo-lts: 7.0.9 -> 7.0.10
+Date: Mon, 28 Oct 2024 17:29:10 +0000
+Message-ID: <351929.c2442204709@nixpkgs.nixlore.dev>
+In-Reply-To: <351929@nixpkgs.nixlore.dev>
+References: <351929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351912#discussion_r1819468225
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351929#issuecomment-2442204709
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paratest/package.nix b/pkgs/by-name/pa/paratest/package.nix
-> @@ -3,19 +3,19 @@
-> [...]
->      owner = "paratestphp";
->      repo = "paratest";
->      rev = "v${finalAttrs.version}";
-> -    hash = "sha256-Shf/fsGhDmupFn/qERzXGg3ko7mBgUqYzafO/VPqmoU=";
-> +    hash = "sha256-p7m/MDHy+NOh+MnoIWy74Ipm/5hevp4x6Qwn4uPIEAM=";
->    };
->  
->    composerLock = ./composer.lock;
+Please don't open multiple PRs for bumping `forgejo` and `forgejo-lts` if they were released in sync. Group them instead, just like you did in #340151 and #338212.
 
-It changed but it's the same filename
+Also, please don't open a backport PR before the unstable/master PR has been merged.
+
+This really shouldn't have been 3 PRs:
+- #351929
+- #351930
+- #351932

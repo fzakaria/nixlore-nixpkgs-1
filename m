@@ -1,17 +1,23 @@
-From: "RafaelKr" <RafaelKr@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.20.4 -> 1.21.0
-Date: Mon, 28 Oct 2024 14:12:06 +0000
-Message-ID: <351837.c2441706762@nixpkgs.nixlore.dev>
-In-Reply-To: <351837@nixpkgs.nixlore.dev>
-References: <351837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages.*Hook: support `__structuredAttrs = true` (the easier ones)
+Date: Mon, 28 Oct 2024 14:12:11 +0000
+Message-ID: <351734.rc1819145279@nixpkgs.nixlore.dev>
+In-Reply-To: <351734.rc1818168496@nixpkgs.nixlore.dev>
+References: <351734@nixpkgs.nixlore.dev> <351734.rc1818168496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351837#issuecomment-2441706762
-X-GitHub-Login: RafaelKr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734#discussion_r1819145279
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossComputerGuy could we get this into 24.11?
+> diff --git a/pkgs/development/python-modules/meson-python/add-build-flags.sh b/pkgs/development/python-modules/meson-python/add-build-flags.sh
+> @@ -3,7 +3,7 @@ mesonPythonBuildFlagsHook() {
+>    for f in $mesonFlags; do
+>      pypaBuildFlags+=" -Csetup-args=$f"
+>      # This requires pip>23.0.1, see: https://meson-python.readthedocs.io/en/latest/how-to-guides/config-settings.html
+> -    pipBuildFlags+=" --config-settings=setup-args=$f"
+> +    appendToVar pipBuildFlags "--config-settings=setup-args=$f"
 
-That release adds support for socket based communication which is very useful for running multiple instances without Port conflicts required to manage multiple hostings on the same server. See https://github.com/axllent/mailpit/issues/373
+Ahh! That line slipped off my eyes. Thank you for reminding me.

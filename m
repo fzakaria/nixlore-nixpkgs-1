@@ -1,24 +1,27 @@
-From: "KristianAN" <KristianAN@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bleep: 0.0.7 -> 0.0.9
-Date: Mon, 28 Oct 2024 14:13:38 +0000
-Message-ID: <346909.rc1819147739@nixpkgs.nixlore.dev>
-In-Reply-To: <346909.rc1819095387@nixpkgs.nixlore.dev>
-References: <346909@nixpkgs.nixlore.dev> <346909.rc1819095387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blobdrop: init at 2.1
+Date: Mon, 28 Oct 2024 15:22:29 +0000
+Message-ID: <346632.rc1819268158@nixpkgs.nixlore.dev>
+In-Reply-To: <346632.patch.8d082b97abfb@nixpkgs.nixlore.dev>
+References: <346632@nixpkgs.nixlore.dev> <346632.patch.8d082b97abfb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346909#discussion_r1819147739
-X-GitHub-Login: KristianAN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346632#discussion_r1819268158
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/bleep/package.nix b/pkgs/by-name/bl/bleep/package.nix
-> @@ -59,6 +60,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->          --zsh <(bleep install-tab-completions-zsh --stdout) \
->      '';
-> 
-> +  passthru.tests.version = testers.testVersion {
-> +    package = finalAttrs.finalPackage;
-> +    command = "bleep --help | grep \"Bleeping\" | awk '{print $5}' | tr -d ')'";
+> diff --git a/pkgs/by-name/bl/blobdrop/package.nix b/pkgs/by-name/bl/blobdrop/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  cmakeFlags = [
+> +    (lib.cmakeBool "BUILD_TESTING" finalAttrs.doCheck)
+> +  ];
+> +
+> +  doCheck = true;
+> +
+> +  preCheck = ''
+> +    export QT_QPA_PLATFORM=offscreen
 
-Will this still trigger passthru tests on ofborg? That is the main reason I added it. Without the passthru it hangs for several days on the passthru testing.
+Good to know

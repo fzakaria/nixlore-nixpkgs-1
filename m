@@ -1,15 +1,74 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _1password-cli: rename from _1password
-Date: Mon, 28 Oct 2024 07:36:21 +0000
-Message-ID: <351281.merged.1730100981@nixpkgs.nixlore.dev>
-In-Reply-To: <351281@nixpkgs.nixlore.dev>
-References: <351281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: 8.10 -> 8.10.2
+Date: Mon, 28 Oct 2024 07:56:46 +0000
+Message-ID: <351437.c2440795229@nixpkgs.nixlore.dev>
+In-Reply-To: <351437@nixpkgs.nixlore.dev>
+References: <351437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351281
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351437#issuecomment-2440795229
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11aa8bead93c24d3a9b69cc47c8b051e68f40da6.
+Result of `nixpkgs-review pr 351437` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- jabref
+- keyguard
+
+  51 packages built:
+
+- apkleaks
+- apkleaks.dist
+- apksigcopier
+- apksigcopier.dist
+- apksigner
+- atlauncher
+- cie-middleware-linux
+- cryptomator
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- experienced-pixel-dungeon
+- fdroidserver
+- fdroidserver.dist
+- ghidra
+- ghidra-extensions.findcrypt
+- ghidra-extensions.ghidra-delinker-extension
+- ghidra-extensions.ghidra-golanganalyzerextension
+- ghidra-extensions.gnudisassembler
+- ghidra-extensions.lightkeeper
+- ghidra-extensions.machinelearning
+- ghidra-extensions.ret-sync
+- ghidra-extensions.sleighdevtools
+- gotenberg
+- gradle (gradle_8)
+- gradle-unwrapped (gradle_8-unwrapped)
+- gscan2pdf
+- gscan2pdf.man
+- jadx
+- openjfx22 (javaPackages.openjfx22)
+- jextract
+- jextract-21
+- kotlin-language-server
+- libeufin
+- mindustry
+- mindustry-server
+- mindustry-wayland
+- moneydance
+- nextflow
+- nf-test
+- pdfchain
+- pdftk
+- pidginPackages.purple-signald
+- rat-king-adventure
+- rkpd2
+- shattered-pixel-dungeon
+- shorter-pixel-dungeon
+- signald
+- signaturepdf
+- sparrow
+- sparrow-unwrapped

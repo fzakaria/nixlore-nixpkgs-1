@@ -1,42 +1,57 @@
-From: "iosmanthus" <myosmanthustree@gmail.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] make env VITE_FIREBASE_CONFIG more readable
-Date: Mon, 28 Oct 2024 07:49:59 +0000
-Message-ID: <351831.patch.2c1ccda6a6a4@nixpkgs.nixlore.dev>
-In-Reply-To: <351831@nixpkgs.nixlore.dev>
-References: <351831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cdparanoia: fix darwin
+Date: Mon, 28 Oct 2024 07:55:55 +0000
+Message-ID: <351832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351831/commits/2c1ccda6a6a4567d2982afb6df29f52efb3541b6
-X-GitHub-Login: iosmanthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351832
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: iosmanthus <myosmanthustree@gmail.com>
----
- pkgs/by-name/fo/follow/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+patches are from macports and debian:
+https://github.com/macports/macports-ports/tree/master/audio/cdparanoia/files
+https://salsa.debian.org/optical-media-team/cdparanoia/-/tree/master/debian/patches?ref_type=heads
 
-diff --git a/pkgs/by-name/fo/follow/package.nix b/pkgs/by-name/fo/follow/package.nix
-index 586d407871f8..e59bc1015a07 100644
---- a/pkgs/by-name/fo/follow/package.nix
-+++ b/pkgs/by-name/fo/follow/package.nix
-@@ -46,9 +46,15 @@ stdenv.mkDerivation rec {
-     VITE_SENTRY_DSN = "https://e5bccf7428aa4e881ed5cb713fdff181@o4507542488023040.ingest.us.sentry.io/4507570439979008";
-     VITE_OPENPANEL_CLIENT_ID = "0e477ab4-d92d-4d6e-b889-b09d86ab908e";
-     VITE_OPENPANEL_API_URL = "https://openpanel.follow.is/api";
--    VITE_FIREBASE_CONFIG = ''
--      {"apiKey":"AIzaSyDuM93019tp8VI7wsszJv8ChOs7b1EE5Hk","authDomain":"follow-428106.firebaseapp.com","projectId":"follow-428106","storageBucket":"follow-428106.appspot.com","messagingSenderId":"194977404578","appId"":"1:194977404578:web:1920bb0c9ea5e2373669fb","measurementId":"G-SJE57D4F14"}
--    '';
-+    VITE_FIREBASE_CONFIG = builtins.toJSON {
-+      apiKey = "AIzaSyDuM93019tp8VI7wsszJv8ChOs7b1EE5Hk";
-+      authDomain = "follow-428106.firebaseapp.com";
-+      projectId = "follow-428106";
-+      storageBucket = "follow-428106.appspot.com";
-+      messagingSenderId = "194977404578";
-+      appId = "1:194977404578:web:1920bb0c9ea5e2373669fb";
-+      measurementId = "G-SJE57D4F14";
-+    };
-   };
- 
-   desktopItem = makeDesktopItem {
+- add patches to include files containing function prototypes on darwin
+- fix fprintf format error -- use "%s" buffer
+- check buffer for null before dereferencing
+- use labs for long
+- scan additional ides 4-9
+
+https://hydra.nixos.org/build/276138155
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] pkgsCross.aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351832
+base-commit: c47f21ce939d10decf4078e3f5af58af7a10e6a7

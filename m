@@ -1,98 +1,334 @@
 From: "Oliver Schmidt" <os@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] percona-xtrabackup_8_4: init at 8.4.0-1
-Date: Mon, 28 Oct 2024 19:51:24 +0000
-Message-ID: <351967.patch.57c9def7653d@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] percona: apply nixfmt
+Date: Mon, 28 Oct 2024 19:51:25 +0000
+Message-ID: <351967.patch.369350afcba8@nixpkgs.nixlore.dev>
 In-Reply-To: <351967@nixpkgs.nixlore.dev>
 References: <351967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/57c9def7653de4172603b26a9b4a0aea86379c79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/369350afcba8e6a231dd25b6a010c4e9dec713b9
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1e514dc39015085ba433e82138d535c07941f8d6)
+(cherry picked from commit 8d14fa2886fec877690c6d28cfcdba4503dbbcea)
 ---
- pkgs/tools/backup/percona-xtrabackup/8_3.nix   | 15 ---------------
- pkgs/tools/backup/percona-xtrabackup/8_4.nix   | 18 ++++++++++++++++++
- .../backup/percona-xtrabackup/default.nix      |  2 +-
- pkgs/top-level/all-packages.nix                |  7 ++++---
- 4 files changed, 23 insertions(+), 19 deletions(-)
- delete mode 100644 pkgs/tools/backup/percona-xtrabackup/8_3.nix
- create mode 100644 pkgs/tools/backup/percona-xtrabackup/8_4.nix
+ pkgs/servers/sql/percona-server/8_0.nix       | 136 +++++++++++++++---
+ pkgs/tools/backup/percona-xtrabackup/8_0.nix  |  29 ++--
+ .../backup/percona-xtrabackup/generic.nix     |  85 +++++++++--
+ 3 files changed, 201 insertions(+), 49 deletions(-)
 
-diff --git a/pkgs/tools/backup/percona-xtrabackup/8_3.nix b/pkgs/tools/backup/percona-xtrabackup/8_3.nix
-deleted file mode 100644
-index 003df8aa6b50..000000000000
---- a/pkgs/tools/backup/percona-xtrabackup/8_3.nix
-+++ /dev/null
-@@ -1,15 +0,0 @@
--{ callPackage, ... } @ args:
--
--callPackage ./generic.nix (args // {
--  version = "8.3.0-1";
--  hash = "sha256-qZM2AFhpwrN0BR+DdozYn7s2I+c1tWpD5QvppTEfGEY=";
--
--  # includes https://github.com/Percona-Lab/libkmip.git
--  fetchSubmodules = true;
--
--  extraPatches = [
+diff --git a/pkgs/servers/sql/percona-server/8_0.nix b/pkgs/servers/sql/percona-server/8_0.nix
+index ae9ddf24cfe8..8ac5d69d7d89 100644
+--- a/pkgs/servers/sql/percona-server/8_0.nix
++++ b/pkgs/servers/sql/percona-server/8_0.nix
+@@ -1,9 +1,43 @@
+-{ lib, stdenv, fetchurl, bison, cmake, pkg-config
+-, boost, icu, libedit, libevent, lz4, ncurses, openssl, perl, protobuf, re2, readline, zlib, zstd, libfido2
+-, numactl, cctools, CoreServices, developer_cmds, libtirpc, rpcsvc-proto, curl, DarwinTools, nixosTests
+-, coreutils, procps, gnused, gnugrep, hostname, makeWrapper
+-# Percona-specific deps
+-, cyrus_sasl, gnumake, openldap
++{
++  lib,
++  stdenv,
++  fetchurl,
++  bison,
++  cmake,
++  pkg-config,
++  boost,
++  icu,
++  libedit,
++  libevent,
++  lz4,
++  ncurses,
++  openssl,
++  perl,
++  protobuf,
++  re2,
++  readline,
++  zlib,
++  zstd,
++  libfido2,
++  numactl,
++  cctools,
++  CoreServices,
++  developer_cmds,
++  libtirpc,
++  rpcsvc-proto,
++  curl,
++  DarwinTools,
++  nixosTests,
++  coreutils,
++  procps,
++  gnused,
++  gnugrep,
++  hostname,
++  makeWrapper,
++  # Percona-specific deps
++  cyrus_sasl,
++  gnumake,
++  openldap,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -16,9 +50,14 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   nativeBuildInputs = [
+-    bison cmake pkg-config makeWrapper
++    bison
++    cmake
++    pkg-config
++    makeWrapper
+     # required for scripts/CMakeLists.txt
+-    coreutils gnugrep procps
++    coreutils
++    gnugrep
++    procps
+   ] ++ lib.optionals (!stdenv.isDarwin) [ rpcsvc-proto ];
+ 
+   patches = [
+@@ -36,16 +75,41 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace storage/rocksdb/get_rocksdb_files.sh --replace "make --" "${gnumake}/bin/make --"
+   '';
+ 
+-  buildInputs = [
+-    boost (curl.override { inherit openssl; }) icu libedit libevent lz4 ncurses openssl protobuf re2 readline zlib
+-    zstd libfido2 openldap perl cyrus_sasl
+-  ] ++ lib.optionals stdenv.isLinux [
+-    numactl libtirpc
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    cctools CoreServices developer_cmds DarwinTools
 -  ];
--
--  extraPostInstall = ''
--  '';
--})
-diff --git a/pkgs/tools/backup/percona-xtrabackup/8_4.nix b/pkgs/tools/backup/percona-xtrabackup/8_4.nix
-new file mode 100644
-index 000000000000..0bfcbb12e236
---- /dev/null
-+++ b/pkgs/tools/backup/percona-xtrabackup/8_4.nix
-@@ -0,0 +1,18 @@
++  buildInputs =
++    [
++      boost
++      (curl.override { inherit openssl; })
++      icu
++      libedit
++      libevent
++      lz4
++      ncurses
++      openssl
++      protobuf
++      re2
++      readline
++      zlib
++      zstd
++      libfido2
++      openldap
++      perl
++      cyrus_sasl
++    ]
++    ++ lib.optionals stdenv.isLinux [
++      numactl
++      libtirpc
++    ]
++    ++ lib.optionals stdenv.isDarwin [
++      cctools
++      CoreServices
++      developer_cmds
++      DarwinTools
++    ];
+ 
+-  outputs = [ "out" "static" ];
++  outputs = [
++    "out"
++    "static"
++  ];
+ 
+   cmakeFlags = [
+     # Percona-specific flags.
+@@ -78,11 +142,39 @@ stdenv.mkDerivation (finalAttrs: {
+     so=${stdenv.hostPlatform.extensions.sharedLibrary}
+     ln -s libmysqlclient$so $out/lib/libmysqlclient_r$so
+ 
+-    wrapProgram $out/bin/mysqld_safe --prefix PATH : ${lib.makeBinPath [ coreutils procps gnugrep gnused hostname ]}
+-    wrapProgram $out/bin/mysql_config --prefix PATH : ${lib.makeBinPath [ coreutils gnused ]}
+-    wrapProgram $out/bin/ps_mysqld_helper --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep ]}
+-    wrapProgram $out/bin/ps-admin --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep ]}
+-    wrapProgram $out/bin/mysqld_multi --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep ]}
++    wrapProgram $out/bin/mysqld_safe --prefix PATH : ${
++      lib.makeBinPath [
++        coreutils
++        procps
++        gnugrep
++        gnused
++        hostname
++      ]
++    }
++    wrapProgram $out/bin/mysql_config --prefix PATH : ${
++      lib.makeBinPath [
++        coreutils
++        gnused
++      ]
++    }
++    wrapProgram $out/bin/ps_mysqld_helper --prefix PATH : ${
++      lib.makeBinPath [
++        coreutils
++        gnugrep
++      ]
++    }
++    wrapProgram $out/bin/ps-admin --prefix PATH : ${
++      lib.makeBinPath [
++        coreutils
++        gnugrep
++      ]
++    }
++    wrapProgram $out/bin/mysqld_multi --prefix PATH : ${
++      lib.makeBinPath [
++        coreutils
++        gnugrep
++      ]
++    }
+   '';
+ 
+   passthru = {
+diff --git a/pkgs/tools/backup/percona-xtrabackup/8_0.nix b/pkgs/tools/backup/percona-xtrabackup/8_0.nix
+index 04d026ce87d2..c9822f1ec84c 100644
+--- a/pkgs/tools/backup/percona-xtrabackup/8_0.nix
++++ b/pkgs/tools/backup/percona-xtrabackup/8_0.nix
+@@ -1,17 +1,20 @@
+-{ callPackage, ... } @ args:
 +{ callPackage, ... }@args:
-+
+ 
+-callPackage ./generic.nix (args // {
+-  version = "8.0.35-31";
+-  hash = "sha256-KHfgSi9bQlqsi5aDRBlSpdZgMfOrAwHK51k8KhQ9Udg=";
 +callPackage ./generic.nix (
 +  args
 +  // {
-+    version = "8.4.0-1";
-+    hash = "sha256-2tWRRYH0P0HZsWTxeuvDeVWvDwqjjdv6J7YiZwoTKtM=";
-+
++    version = "8.0.35-31";
++    hash = "sha256-KHfgSi9bQlqsi5aDRBlSpdZgMfOrAwHK51k8KhQ9Udg=";
+ 
+-  # includes https://github.com/Percona-Lab/libkmip.git
+-  fetchSubmodules = true;
 +    # includes https://github.com/Percona-Lab/libkmip.git
 +    fetchSubmodules = true;
-+
-+    extraPatches =
-+      [
-+      ];
-+
-+    extraPostInstall = '''';
+ 
+-  extraPatches = [
+-    ./abi-check.patch
+-  ];
++    extraPatches = [
++      ./abi-check.patch
++    ];
+ 
+-  extraPostInstall = ''
+-    rm -r "$out"/docs
+-  '';
+-})
++    extraPostInstall = ''
++      rm -r "$out"/docs
++    '';
 +  }
 +)
-diff --git a/pkgs/tools/backup/percona-xtrabackup/default.nix b/pkgs/tools/backup/percona-xtrabackup/default.nix
-index 0cf044ff51c7..8ff666574b4c 100644
---- a/pkgs/tools/backup/percona-xtrabackup/default.nix
-+++ b/pkgs/tools/backup/percona-xtrabackup/default.nix
-@@ -2,5 +2,5 @@ pkgs: {
-   percona-xtrabackup_8_0 = pkgs.callPackage ./8_0.nix {
-     boost = pkgs.boost177;
-   };
--  percona-xtrabackup_8_3 = pkgs.callPackage ./8_3.nix { };
-+  percona-xtrabackup_8_4 = pkgs.callPackage ./8_4.nix { };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 831151e3d10b..8e943166eede 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11607,9 +11607,10 @@ with pkgs;
-   # temporarily, latest LTS and Innovation release are equal
-   percona-server_innovation = percona-server_8_4;
-   percona-server = percona-server_lts;
--  inherit (import ../tools/backup/percona-xtrabackup pkgs) percona-xtrabackup_8_0 percona-xtrabackup_8_3;
--  percona-xtrabackup_lts = percona-xtrabackup_8_0;
--  percona-xtrabackup_innovation = percona-xtrabackup_8_3;
-+  inherit (import ../tools/backup/percona-xtrabackup pkgs) percona-xtrabackup_8_0 percona-xtrabackup_8_4;
-+  percona-xtrabackup_lts = percona-xtrabackup_8_4;
-+  # temporarily, latest LTS and Innovation release are equal
-+  percona-xtrabackup_innovation = percona-xtrabackup_8_4;
-   percona-xtrabackup = percona-xtrabackup_lts;
+diff --git a/pkgs/tools/backup/percona-xtrabackup/generic.nix b/pkgs/tools/backup/percona-xtrabackup/generic.nix
+index 6a6906cba33c..62589264d26f 100644
+--- a/pkgs/tools/backup/percona-xtrabackup/generic.nix
++++ b/pkgs/tools/backup/percona-xtrabackup/generic.nix
+@@ -1,8 +1,36 @@
+-{ lib, stdenv, fetchFromGitHub, bison, boost, cmake, makeWrapper, pkg-config
+-, curl, cyrus_sasl, libaio, libedit, libev, libevent, libgcrypt, libgpg-error, lz4
+-, ncurses, numactl, openssl, procps, protobuf, valgrind, xxd, zlib
+-, perlPackages
+-, version, hash, fetchSubmodules ? false, extraPatches ? [], extraPostInstall ? "", ...
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  bison,
++  boost,
++  cmake,
++  makeWrapper,
++  pkg-config,
++  curl,
++  cyrus_sasl,
++  libaio,
++  libedit,
++  libev,
++  libevent,
++  libgcrypt,
++  libgpg-error,
++  lz4,
++  ncurses,
++  numactl,
++  openssl,
++  procps,
++  protobuf,
++  valgrind,
++  xxd,
++  zlib,
++  perlPackages,
++  version,
++  hash,
++  fetchSubmodules ? false,
++  extraPatches ? [ ],
++  extraPostInstall ? "",
++  ...
+ }:
  
-   pick = callPackage ../tools/misc/pick { };
+ stdenv.mkDerivation (finalAttrs: {
+@@ -16,12 +44,39 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit hash fetchSubmodules;
+   };
+ 
+-  nativeBuildInputs = [ bison boost cmake makeWrapper pkg-config ];
++  nativeBuildInputs = [
++    bison
++    boost
++    cmake
++    makeWrapper
++    pkg-config
++  ];
+ 
+-  buildInputs = [
+-    (curl.override { inherit openssl; }) cyrus_sasl libaio libedit libevent libev libgcrypt libgpg-error lz4
+-    ncurses numactl openssl procps protobuf valgrind xxd zlib
+-  ] ++ (with perlPackages; [ perl DBI DBDmysql ]);
++  buildInputs =
++    [
++      (curl.override { inherit openssl; })
++      cyrus_sasl
++      libaio
++      libedit
++      libevent
++      libev
++      libgcrypt
++      libgpg-error
++      lz4
++      ncurses
++      numactl
++      openssl
++      procps
++      protobuf
++      valgrind
++      xxd
++      zlib
++    ]
++    ++ (with perlPackages; [
++      perl
++      DBI
++      DBDmysql
++    ]);
+ 
+   patches = extraPatches;
+ 
+@@ -42,10 +97,12 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DWITH_MAN_PAGES=OFF"
+   ];
+ 
+-  postInstall = ''
+-    wrapProgram "$out"/bin/xtrabackup --prefix PERL5LIB : $PERL5LIB
+-    rm -r "$out"/lib/plugin/debug
+-  '' + extraPostInstall;
++  postInstall =
++    ''
++      wrapProgram "$out"/bin/xtrabackup --prefix PERL5LIB : $PERL5LIB
++      rm -r "$out"/lib/plugin/debug
++    ''
++    + extraPostInstall;
+ 
+   passthru.mysqlVersion = lib.versions.majorMinor finalAttrs.version;
+ 

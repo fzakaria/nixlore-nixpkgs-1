@@ -1,48 +1,165 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gui-for-clash: init at 1.8.9
-Date: Mon, 28 Oct 2024 15:47:26 +0000
-Message-ID: <351924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gui-for-clash: init at 1.8.9
+Date: Mon, 28 Oct 2024 15:47:27 +0000
+Message-ID: <351924.patch.1477a974e29e@nixpkgs.nixlore.dev>
+In-Reply-To: <351924@nixpkgs.nixlore.dev>
+References: <351924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351924/commits/1477a974e29e43ce424112ddff780b29122b8fcb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- GUI.for.Clash, A GUI program developed by vue3 + wails. https://github.com/GUI-for-Cores/GUI.for.Clash
-- Related https://github.com/NixOS/nixpkgs/issues/287770
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gu/gui-for-clash/package.nix | 140 ++++++++++++++++++++++
+ 1 file changed, 140 insertions(+)
+ create mode 100644 pkgs/by-name/gu/gui-for-clash/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351924
-base-commit: 684a8fe32d4b7973974e543eed82942d2521b738
+diff --git a/pkgs/by-name/gu/gui-for-clash/package.nix b/pkgs/by-name/gu/gui-for-clash/package.nix
+new file mode 100644
+index 000000000000..b4c5263a5d6d
+--- /dev/null
++++ b/pkgs/by-name/gu/gui-for-clash/package.nix
+@@ -0,0 +1,140 @@
++{
++  stdenv,
++  nodejs,
++  pnpm,
++  fetchFromGitHub,
++  buildGoModule,
++  lib,
++  wails,
++  webkitgtk_4_0,
++  pkg-config,
++  libsoup_3,
++  wrapGAppsHook3,
++  autoPatchelfHook,
++  makeDesktopItem,
++  copyDesktopItems,
++}:
++let
++  pname = "gui-for-clash";
++  version = "1.8.9";
++  src = fetchFromGitHub {
++    owner = "GUI-for-Cores";
++    repo = "GUI.for.Clash";
++    rev = "v${version}";
++    hash = "sha256-jNYMv3gPbZV2JlTV0v0NQ06HkXDzgHXuEdJrBgQ+p2g=";
++  };
++  frontend = stdenv.mkDerivation (finalAttrs: {
++    inherit pname version src;
++
++    nativeBuildInputs = [
++      nodejs
++      pnpm.configHook
++    ];
++
++    pnpmDeps = pnpm.fetchDeps {
++      inherit (finalAttrs) pname version src;
++      sourceRoot = "${finalAttrs.src.name}/frontend";
++      hash = "sha256-RQtU61H1YklCgJrlyHALxUZp8OvVs2MgFThWBsYk2cs=";
++    };
++
++    sourceRoot = "${finalAttrs.src.name}/frontend";
++
++    buildPhase = ''
++      runHook preBuild
++
++      pnpm run build
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir $out/
++      cp -r ./dist/* $out/
++
++      runHook postInstall
++    '';
++
++    meta = {
++      description = "GUI program developed by vue3";
++      license = with lib.licenses; [ gpl3Plus ];
++      maintainers = with lib.maintainers; [ aucub ];
++      platforms = lib.platforms.linux;
++    };
++  });
++in
++buildGoModule {
++  inherit pname version src;
++
++  vendorHash = "sha256-rDbJOj8t/qu04Rd8J0LnXiBoIDmdzBQ9avAhImK7dFg=";
++
++  nativeBuildInputs = [
++    wails
++    pkg-config
++    wrapGAppsHook3
++    autoPatchelfHook
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    webkitgtk_4_0
++    libsoup_3
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "GUI.for.Clash";
++      exec = "GUI.for.Clash";
++      icon = "GUI.for.Clash";
++      genericName = "GUI.for.Clash";
++      desktopName = "GUI.for.Clash";
++      categories = [
++        "Network"
++      ];
++      keywords = [
++        "Proxy"
++      ];
++    })
++  ];
++
++  postUnpack = ''
++    cp -r ${frontend} $sourceRoot/frontend/dist
++  '';
++
++  postPatch = ''
++    sed -i '/exePath, err := os.Executable()/,+3d' bridge/bridge.go
++    substituteInPlace bridge/bridge.go \
++      --replace-fail "Env.BasePath = filepath.Dir(exePath)" "" \
++      --replace-fail "Env.AppName = filepath.Base(exePath)" "Env.AppName = \"GUI.for.Clash\"
++        Env.BasePath = filepath.Join(os.Getenv(\"HOME\"), \".config\", Env.AppName)" \
++      --replace-fail 'exePath := Env.BasePath' 'exePath := "${placeholder "out"}/bin"'
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    wails build -m -s -trimpath -skipbindings -devtools -tags webkit2_40 -o GUI.for.Clash
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/pixmaps
++    cp -r ./build/bin $out/bin
++    cp build/appicon.png $out/share/pixmaps/GUI.for.Clash.png
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Clash GUI program developed by vue3 + wails";
++    homepage = "https://github.com/GUI-for-Cores/GUI.for.Clash";
++    mainProgram = "GUI.for.Clash";
++    license = with lib.licenses; [ gpl3Plus ];
++    maintainers = with lib.maintainers; [ aucub ];
++    platforms = lib.platforms.linux;
++  };
++}

@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smlnj: add skyesoss as maintainer
-Date: Mon, 28 Oct 2024 12:34:47 +0000
-Message-ID: <351750.merged.1730118887@nixpkgs.nixlore.dev>
-In-Reply-To: <351750@nixpkgs.nixlore.dev>
-References: <351750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drogon: 1.9.7 -> 1.9.8
+Date: Mon, 28 Oct 2024 12:37:07 +0000
+Message-ID: <351708.r2398956044@nixpkgs.nixlore.dev>
+In-Reply-To: <351708@nixpkgs.nixlore.dev>
+References: <351708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351750
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351708#pullrequestreview-2398956044
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2382fe283be4d07557a3415844b1a5dfbea3485.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

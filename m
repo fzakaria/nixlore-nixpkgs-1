@@ -1,21 +1,15 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stravaweblib: init at 0.0.8
-Date: Mon, 28 Oct 2024 14:15:52 +0000
-Message-ID: <350041.rc1819151642@nixpkgs.nixlore.dev>
-In-Reply-To: <350041.rc1818077916@nixpkgs.nixlore.dev>
-References: <350041@nixpkgs.nixlore.dev> <350041.rc1818077916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autoraise: init at 5.3
+Date: Mon, 28 Oct 2024 14:35:04 +0000
+Message-ID: <349777.merged.1730126104@nixpkgs.nixlore.dev>
+In-Reply-To: <349777@nixpkgs.nixlore.dev>
+References: <349777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350041#discussion_r1819151642
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349777
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/stravaweblib/default.nix b/pkgs/development/python-modules/stravaweblib/default.nix
-> @@ -0,0 +1,45 @@
-> +{
-> +  lib,
-> +  arrow,
-
-It was previously introduced in nixpkgs, but currrently disabled in [this issue](https://github.com/NixOS/nixpkgs/issues/332695) because some people want to use a CLI frontend.
+Merged into master as 0595d469c752f2ad068df2f9977c2aad91d93a1e.

@@ -1,20 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veilid: 0.4.0 -> 0.4.1
-Date: Mon, 28 Oct 2024 20:47:57 +0000
-Message-ID: <351270.c2442598002@nixpkgs.nixlore.dev>
-In-Reply-To: <351270@nixpkgs.nixlore.dev>
-References: <351270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Enable systemd-machine-id-commit.service
+Date: Mon, 28 Oct 2024 21:38:50 +0000
+Message-ID: <351151.c2442682427@nixpkgs.nixlore.dev>
+In-Reply-To: <351151@nixpkgs.nixlore.dev>
+References: <351151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351270#issuecomment-2442598002
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351151#issuecomment-2442682427
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The backport failed because there's another one that needs to be merged first.
-
-quoting myself:
-> We can't update Veilid >= 0.4.0 for 24.05 because of the rust version
-
-so let's not worry about backports.
+We should add the `uninitialized\n` thing to nixpkgs though

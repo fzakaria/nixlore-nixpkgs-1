@@ -1,15 +1,27 @@
-From: "Golbinex" <Golbinex@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] fdroidserver: Add libvirt
-Date: Mon, 28 Oct 2024 15:15:41 +0000
-Message-ID: <351909.c2441877938@nixpkgs.nixlore.dev>
-In-Reply-To: <351909@nixpkgs.nixlore.dev>
-References: <351909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bark-server: init at 2.1.5
+Date: Mon, 28 Oct 2024 15:15:45 +0000
+Message-ID: <351743.rc1819256840@nixpkgs.nixlore.dev>
+In-Reply-To: <351743.rc1819229126@nixpkgs.nixlore.dev>
+References: <351743@nixpkgs.nixlore.dev> <351743.rc1819229126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351909#issuecomment-2441877938
-X-GitHub-Login: Golbinex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351743#discussion_r1819256840
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexandru0-dev Done. By the way this error is most probably present in unstable fdroidserver package as well. Should I prepare a seperate PR for that?
+> diff --git a/pkgs/by-name/ba/bark-server/package.nix b/pkgs/by-name/ba/bark-server/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    leaveDotGit = true;
+> +    postFetch = ''
+> +      cd "$out"
+> +      git rev-parse HEAD > $out/COMMIT
+> +      # '0000-00-00T00:00:00Z'
+> +      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
+> +      find "$out" -name .git -print0 | xargs -0 rm -rf
+> +    '';
+
+It may be beneficial to add some hooks to it. There seems to be a r13y standard.

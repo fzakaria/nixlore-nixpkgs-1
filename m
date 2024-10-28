@@ -1,19 +1,15 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angular-language-server: init at 18.2.0
-Date: Mon, 28 Oct 2024 01:43:28 +0000
-Message-ID: <350257.c2440329393@nixpkgs.nixlore.dev>
-In-Reply-To: <350257@nixpkgs.nixlore.dev>
-References: <350257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wired: init at 0.10.6
+Date: Mon, 28 Oct 2024 02:25:35 +0000
+Message-ID: <350270.c2440405905@nixpkgs.nixlore.dev>
+In-Reply-To: <350270@nixpkgs.nixlore.dev>
+References: <350270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350257#issuecomment-2440329393
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350270#issuecomment-2440405905
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 350257` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- angular-language-server
+@fccapria would you be willing to also contribute a relating home-manager module? If not I might have a try in a couple weeks, or so.

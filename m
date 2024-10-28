@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty-theme: 0-unstable-2024-09-27 -> 0-unstable-2024-10-24
-Date: Mon, 28 Oct 2024 12:32:04 +0000
-Message-ID: <351726.merged.1730118724@nixpkgs.nixlore.dev>
-In-Reply-To: <351726@nixpkgs.nixlore.dev>
-References: <351726@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_docs:_fix_typo_"derivaton"_=E2=86=92_"derivatio?= =?utf-8?q?n"_(=C3=973)?=
+Date: Mon, 28 Oct 2024 12:33:19 +0000
+Message-ID: <351874.r2398947750@nixpkgs.nixlore.dev>
+In-Reply-To: <351874@nixpkgs.nixlore.dev>
+References: <351874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351726
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351874#pullrequestreview-2398947750
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ca0264bf5fe26d0c9d13f4f18256ad8b0254865.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

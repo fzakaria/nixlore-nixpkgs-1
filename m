@@ -1,15 +1,16 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nf-test: 0.9.0 -> 0.9.1
-Date: Mon, 28 Oct 2024 09:33:44 +0000
-Message-ID: <350837.c2441054615@nixpkgs.nixlore.dev>
-In-Reply-To: <350837@nixpkgs.nixlore.dev>
-References: <350837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.3.32 -> 0.3.35
+Date: Mon, 28 Oct 2024 09:38:00 +0000
+Message-ID: <351022.c2441064928@nixpkgs.nixlore.dev>
+In-Reply-To: <351022@nixpkgs.nixlore.dev>
+References: <351022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350837#issuecomment-2441054615
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351022#issuecomment-2441064928
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Blocked by `.langchain-community` now:
+https://hydra.nixos.org/build/276433639#tabs-buildsteps

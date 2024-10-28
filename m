@@ -1,25 +1,23 @@
-From: "dezren39" <dezren39@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
-Date: Mon, 28 Oct 2024 04:52:44 +0000
-Message-ID: <347222.c2440549339@nixpkgs.nixlore.dev>
-In-Reply-To: <347222@nixpkgs.nixlore.dev>
-References: <347222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] buildPythonPackage, buildPythonApplication: support `__structuredAttrs = true`
+Date: Mon, 28 Oct 2024 04:56:53 +0000
+Message-ID: <347194.rc1818375730@nixpkgs.nixlore.dev>
+In-Reply-To: <347194.rc1818179248@nixpkgs.nixlore.dev>
+References: <347194@nixpkgs.nixlore.dev> <347194.rc1818179248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2440549339
-X-GitHub-Login: dezren39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#discussion_r1818375730
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > On another topic: why not repackage the binary provided by the github-project of zen browser instead of building the whole thing from scratch?
-> 
-> Building from source aligns with Nix's reproducibility idea: if it can be built in some environment, then it should work fine in that environment. For Zen, finding an efficient way to build it might take a while. In the meantime, you can use a flatpack version
-> 
-> ```
-> flatpak install flathub io.github.zen_browser.zen
-> ```
-> 
-> I tried and it's working fine (the generic version is expected to be slower than building it from the source) just need to [enable flatpak on NixOS](https://nixos.org/manual/nixos/stable/index.html#module-services-flatpak)
+> diff --git a/pkgs/development/python-modules/cmsdials/default.nix b/pkgs/development/python-modules/cmsdials/default.nix
+> @@ -11,6 +11,8 @@
+>  }:
+>  
+>  buildPythonPackage rec {
+> +  __structuredAttrs = true;
+> +
 
-flatpak does work but presents a few other flatpak-related issues that running natively doesn't present.
+The choice is nearly arbitrary :sweat_smile:  -- it is a package I maintain that uses `pythonRelaxDepsHook`, and I don't have to ask the maintainers if they agree to switch `__structucredAttrs = true`.

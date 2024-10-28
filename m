@@ -1,45 +1,47 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "Samuel Tardieu" <sam@rfc1149.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_docs:_fix_typo_"derivaton"_=E2=86=92_"derivation"_(?= =?utf-8?q?=C3=973)?=
-Date: Mon, 28 Oct 2024 12:31:02 +0000
-Message-ID: <351874@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_docs:_fix_typo_"derivaton"_=E2=86=92_"derivation"_(?= =?utf-8?q?=C3=973)?=
+Date: Mon, 28 Oct 2024 12:31:03 +0000
+Message-ID: <351874.patch.1e4395e76901@nixpkgs.nixlore.dev>
+In-Reply-To: <351874@nixpkgs.nixlore.dev>
+References: <351874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351874/commits/1e4395e76901e7f4fa854a455d6d4916b3903bc9
 X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/doc-support/lib-function-docs.nix | 2 +-
+ pkgs/README.md                        | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351874
-base-commit: 00cabeee41fca6009579ea5b58c38e910a019f5f
+diff --git a/doc/doc-support/lib-function-docs.nix b/doc/doc-support/lib-function-docs.nix
+index 4306fa926278..61671bd39059 100644
+--- a/doc/doc-support/lib-function-docs.nix
++++ b/doc/doc-support/lib-function-docs.nix
+@@ -74,7 +74,7 @@
+     }
+     {
+       name = "customisation";
+-      description = "Functions to customise (derivation-related) functions, derivatons, or attribute sets";
++      description = "Functions to customise (derivation-related) functions, derivations, or attribute sets";
+     }
+     {
+       name = "meta";
+diff --git a/pkgs/README.md b/pkgs/README.md
+index 052120faa089..3a4b8b3cb67f 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -628,8 +628,8 @@ buildGoModule rec {
+ }
+ ```
+ 
+-Any derivaton can be specified as a test, even if it's in a different file.
+-Such a derivaton that implements a test can depend on the package under test, even in the presence of `overrideAttrs`.
++Any derivation can be specified as a test, even if it's in a different file.
++Such a derivation that implements a test can depend on the package under test, even in the presence of `overrideAttrs`.
+ 
+ In the following example, `(my-package.overrideAttrs f).passthru.tests` will work as expected, as long as the definition of `tests` does not rely on the original `my-package` or overrides all occurrences of `my-package`:
+ 

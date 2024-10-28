@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django-auth-ldap: add darwin to platforms
-Date: Mon, 28 Oct 2024 03:40:08 +0000
-Message-ID: <348203.merged.1730086808@nixpkgs.nixlore.dev>
-In-Reply-To: <348203@nixpkgs.nixlore.dev>
-References: <348203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] azure-sdk-for-cpp: init at various versions
+Date: Mon, 28 Oct 2024 12:03:20 +0000
+Message-ID: <348202.rc1818940959@nixpkgs.nixlore.dev>
+In-Reply-To: <348202.patch.651d15c226bd@nixpkgs.nixlore.dev>
+References: <348202@nixpkgs.nixlore.dev> <348202.patch.651d15c226bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348203
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348202#discussion_r1818940959
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c062f4fdc12ae57aa7a339a196dcc77dc5baa14.
+> diff --git a/pkgs/development/libraries/azure-sdk-for-cpp/security-attestation.nix b/pkgs/development/libraries/azure-sdk-for-cpp/security-attestation.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    "-DWARNINGS_AS_ERRORS=OFF"
+> +  ];
+> +
+> +  postInstall = ''
+> +    moveToOutput "share" $dev
+> +  '';
+> +
+> +  doCheck = false;
+
+Is there no hope for running tests for any of these?

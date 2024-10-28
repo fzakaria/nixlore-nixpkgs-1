@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 130.0.6723.{58,59} -> 130.0.6723.{69,70}
-Date: Mon, 28 Oct 2024 16:16:12 +0000
-Message-ID: <351882.merged.1730132172@nixpkgs.nixlore.dev>
-In-Reply-To: <351882@nixpkgs.nixlore.dev>
-References: <351882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gui-for-clash: init at 1.8.9
+Date: Mon, 28 Oct 2024 16:16:38 +0000
+Message-ID: <351924.rc1819358842@nixpkgs.nixlore.dev>
+In-Reply-To: <351924.patch.1477a974e29e@nixpkgs.nixlore.dev>
+References: <351924@nixpkgs.nixlore.dev> <351924.patch.1477a974e29e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351882
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351924#discussion_r1819358842
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcd144a1124d64285ba7e7cfacdad8aee7a66917.
+> diff --git a/pkgs/by-name/gu/gui-for-clash/package.nix b/pkgs/by-name/gu/gui-for-clash/package.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +    })
+> +  ];
+> +
+> +  postUnpack = ''
+> +    cp -r ${frontend} $sourceRoot/frontend/dist
+> +  '';
+> +
+> +  patchPhase = ''
+
+Move this to `postPatch`, as overriding `patchPhase` will invalidate `patches`

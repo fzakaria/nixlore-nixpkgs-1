@@ -1,13 +1,13 @@
-From: "aware70" <aware70@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] supercell-wx: init at 0.4.8
-Date: Mon, 28 Oct 2024 01:49:58 +0000
-Message-ID: <316266.rc1818274456@nixpkgs.nixlore.dev>
+Date: Mon, 28 Oct 2024 07:25:07 +0000
+Message-ID: <316266.rc1818492738@nixpkgs.nixlore.dev>
 In-Reply-To: <316266.rc1818016671@nixpkgs.nixlore.dev>
 References: <316266@nixpkgs.nixlore.dev> <316266.rc1818016671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316266#discussion_r1818274456
-X-GitHub-Login: aware70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316266#discussion_r1818492738
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++    commitString = "@rev@"
 > ++    copyrightYear = datetime.date.today().year
 
-I could also modify this script to read it from the LICENSE file. What do you think?
+If it's not too much effort, then yes.

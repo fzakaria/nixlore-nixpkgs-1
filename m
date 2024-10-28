@@ -1,65 +1,29 @@
-From: "amalgame21" <amalgame21@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: openai-whisper-cpp with VULKAN support
-Date: Mon, 28 Oct 2024 16:04:24 +0000
-Message-ID: <349669.c2442004939@nixpkgs.nixlore.dev>
-In-Reply-To: <349669@nixpkgs.nixlore.dev>
-References: <349669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nagiosPlugins.check_interfaces: init at 1.4.4
+Date: Mon, 28 Oct 2024 19:40:11 +0000
+Message-ID: <349568.rc1819651268@nixpkgs.nixlore.dev>
+In-Reply-To: <349568.patch.8cb3e2adf522@nixpkgs.nixlore.dev>
+References: <349568@nixpkgs.nixlore.dev> <349568.patch.8cb3e2adf522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349669#issuecomment-2442004939
-X-GitHub-Login: amalgame21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349568#discussion_r1819651268
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rodfersou try this
-``` diff
-@@ -15,6 +15,12 @@
- , autoAddDriverRunpath
- , cudaSupport ? config.cudaSupport
- , cudaPackages ? {}
-+
-+, vulkanSupport ? false
-+, shaderc
-+, vulkan-headers
-+, vulkan-loader
-+, pkg-config
- }:
- 
- let
-@@ -43,6 +49,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-       which
-       makeWrapper
-+      pkg-config
-     ] ++ lib.optionals cudaSupport [
-       cudaPackages.cuda_nvcc
-       autoAddDriverRunpath
-@@ -60,7 +67,11 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-       cuda_cccl # provides nv/target
-       cuda_cudart
-       libcublas
--    ]);
-+    ]) ++ lib.optionals vulkanSupport  [
-+      shaderc
-+      vulkan-headers
-+      vulkan-loader
-+  ];
- 
-   postPatch = let
-     cudaOldStr = "-lcuda ";
-@@ -76,6 +87,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     WHISPER_METAL_EMBED_LIBRARY = "1";
-   } // lib.optionalAttrs cudaSupport {
-     GGML_CUDA = "1";
-+  } // lib.optionalAttrs vulkanSupport {
-+    GGML_VULKAN = "1";
-   };
- 
-   installPhase = ''
+> diff --git a/pkgs/servers/monitoring/nagios-plugins/check_interfaces/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_interfaces/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  postInstall = ''
+> +    # Remove unnecessary header files
+> +    rm --recursive $out/include
+> +  '';
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +    tests.version = testers.testVersion {
 
-```
-I tested it is working for [the latest commit](https://github.com/ggerganov/whisper.cpp/commit/c0ea41f6b2acdff034872ef39fe42b4e4da19a59). 
-It does not work for v1.7.1 because of build issue, but [already fixed](https://github.com/ggerganov/whisper.cpp/pull/2485) in master branch.
-I don't know how to make a pull request in this case because of the problematic latest version v1.7.1.
-Maybe wait for v1.7.2, I don't know.
+I don't really understand why, but the testVersion test does not work and is failing with:
+
+> check_interfaces --version returned a non-zero exit code.

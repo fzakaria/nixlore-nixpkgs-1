@@ -1,91 +1,57 @@
-From: "Conroy Cheers" <conroy@dromeda.com.au>
+From: "conroy-cheers" <conroy@corncheese.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] vllm: pass CUDA archs to build
-Date: Mon, 28 Oct 2024 03:32:06 +0000
-Message-ID: <351805.patch.14d9724edd24@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] vllm: add autoAddDriverRunpath
+Date: Mon, 28 Oct 2024 03:32:07 +0000
+Message-ID: <351805.patch.dc278468c8a3@nixpkgs.nixlore.dev>
 In-Reply-To: <351805@nixpkgs.nixlore.dev>
 References: <351805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351805/commits/14d9724edd24e7e412eff38bf2c55abf86f8a9a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351805/commits/dc278468c8a34dd081acb33084c051312dc9d8e8
 X-GitHub-Login: conroy-cheers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/torch/default.nix |  1 +
- pkgs/development/python-modules/vllm/default.nix  | 14 +++++++++++---
- 2 files changed, 12 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/vllm/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-index 22876dfa808b..7822479ed4f6 100644
---- a/pkgs/development/python-modules/torch/default.nix
-+++ b/pkgs/development/python-modules/torch/default.nix
-@@ -678,6 +678,7 @@ buildPythonPackage rec {
-     blasProvider = blas.provider;
-     # To help debug when a package is broken due to CUDA support
-     inherit brokenConditions;
-+    inherit gpuTargetString;
-     tests = callPackage ./tests.nix { };
-   };
- 
 diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index 408aa64e40c5..85b977f90a5d 100644
+index 85b977f90a5d..0bd6e99387b4 100644
 --- a/pkgs/development/python-modules/vllm/default.nix
 +++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -62,6 +62,8 @@
- }@args:
+@@ -6,6 +6,7 @@
+   pythonRelaxDepsHook,
+   fetchFromGitHub,
+   symlinkJoin,
++  autoAddDriverRunpath,
  
- let
-+  shouldUsePkg = pkg: if pkg != null && lib.meta.availableOn stdenv.hostPlatform pkg then pkg else null;
+   # build system
+   packaging,
+@@ -97,6 +98,8 @@ let
+ 
+   cpuSupport = !cudaSupport && !rocmSupport;
+ 
++  isCudaJetson = cudaSupport && cudaPackages.cudaFlags.isJetsonBuild;
 +
-   cutlass = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "cutlass";
-@@ -105,6 +107,9 @@ let
-     libcublas
-   ];
- 
-+  # Some packages are not available on all platforms
-+  nccl = shouldUsePkg (cudaPackages.nccl or null);
+   mergedCudaLibraries = with cudaPackages; [
+     cuda_cudart # cuda_runtime.h, -lcudart
+     cuda_cccl
+@@ -161,8 +164,15 @@ buildPythonPackage rec {
+     ninja
+     pythonRelaxDepsHook
+     which
+-  ] ++ lib.optionals rocmSupport [ rocmPackages.hipcc ]
+-  ++ lib.optionals cudaSupport [ cudaPackages.cuda_nvcc ];
++  ] ++ lib.optionals rocmSupport [
++    rocmPackages.hipcc
++  ] ++ lib.optionals cudaSupport [
++    cudaPackages.cuda_nvcc
++    autoAddDriverRunpath
++  ] ++ lib.optionals isCudaJetson [
++    cudaPackages.autoAddCudaCompatRunpath
++  ];
 +
-   getAllOutputs = p: [
-     (lib.getBin p)
-     (lib.getLib p)
-@@ -145,8 +150,8 @@ buildPythonPackage rec {
-     substituteInPlace requirements*.txt pyproject.toml \
-       --replace-warn 'torch==2.4.0' 'torch==${lib.getVersion torch}' \
-       --replace-warn 'torch == 2.4.0' 'torch == ${lib.getVersion torch}'
--
--    # Use Gloo as Jetsons do not support NCCL.
-+  '' + lib.optionalString (nccl == null) ''
-+    # On platforms where NCCL is not supported (e.g. Jetson), substitute Gloo (provided by Torch)
-     substituteInPlace vllm/distributed/parallel_state.py \
-       --replace-fail '"nccl"' '"gloo"'
-   '';
-@@ -175,6 +180,7 @@ buildPythonPackage rec {
-       oneDNN
-     ]))
-     ++ (lib.optionals cudaSupport mergedCudaLibraries ++ (with cudaPackages; [
-+      nccl
-       cudnn
-       libcufile
-     ]))
-@@ -233,6 +239,8 @@ buildPythonPackage rec {
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CUTLASS" "${lib.getDev cutlass}")
-     (lib.cmakeFeature "VLLM_FLASH_ATTN_SRC_DIR" "${lib.getDev vllm-flash-attn}")
-   ] ++ lib.optionals cudaSupport [
-+    (lib.cmakeFeature "TORCH_CUDA_ARCH_LIST" "${torch.gpuTargetString}")
-+    (lib.cmakeFeature "CUTLASS_NVCC_ARCHS_ENABLED" "${cudaPackages.cudaFlags.cmakeCudaArchitecturesString}")
-     (lib.cmakeFeature "CUDA_TOOLKIT_ROOT_DIR" "${symlinkJoin {
-       name = "cuda-merged-${cudaPackages.cudaVersion}";
-       paths = builtins.concatMap getAllOutputs mergedCudaLibraries;
-@@ -261,7 +269,7 @@ buildPythonPackage rec {
  
-   pythonRelaxDeps = true;
- 
--  pythonImportsCheck = [ "vllm" ];
-+  # pythonImportsCheck = [ "vllm" ];
- 
-   meta = with lib; {
-     description = "High-throughput and memory-efficient inference and serving engine for LLMs";
+   build-system = [
+     packaging

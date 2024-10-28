@@ -1,23 +1,17 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/stdenv/generic/setup.sh: lint with ShellCheck
-Date: Mon, 28 Oct 2024 12:40:27 +0000
-Message-ID: <351849.rc1818989972@nixpkgs.nixlore.dev>
-In-Reply-To: <351849.patch.34ebbd650cba@nixpkgs.nixlore.dev>
-References: <351849@nixpkgs.nixlore.dev> <351849.patch.34ebbd650cba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.peft: 0.13.0 -> 0.13.2
+Date: Mon, 28 Oct 2024 12:42:14 +0000
+Message-ID: <351764.r2398967243@nixpkgs.nixlore.dev>
+In-Reply-To: <351764@nixpkgs.nixlore.dev>
+References: <351764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351849#discussion_r1818989972
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351764#pullrequestreview-2398967243
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -396,7 +397,7 @@ concatTo() {
->      for arg in "$@"; do
->          IFS="=" read -r name default <<< "$arg"
->          local -n nameref="$name"
-> -        if [[ ! -n "${nameref[@]}" && -n "$default" ]]; then
-> +        if [[ -z "${nameref[*]-}" && -n "${default-}" ]]; then
+Approved.
 
-What is the purpose of these trailing dashes?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

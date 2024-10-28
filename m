@@ -1,21 +1,21 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_9: 9.12.2 -> 9.12.3
-Date: Mon, 28 Oct 2024 08:34:05 +0000
-Message-ID: <351836.c2440870090@nixpkgs.nixlore.dev>
-In-Reply-To: <351836@nixpkgs.nixlore.dev>
-References: <351836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages.*Hook: support `__structuredAttrs = true` (the easier ones)
+Date: Mon, 28 Oct 2024 08:41:52 +0000
+Message-ID: <351734.c2440886170@nixpkgs.nixlore.dev>
+In-Reply-To: <351734@nixpkgs.nixlore.dev>
+References: <351734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351836#issuecomment-2440870090
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734#issuecomment-2440886170
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll start nixpkgs-review on this about 5 hours later.
-Edit: it takes a long time because nodejs needs to be rebuilt due to an unrelated merge.
+> Now we need packages that actually make use of those flags and test them with structuredAttrs and without:
 
-pnpm 10 is coming soon, we already have an alpha release: https://github.com/pnpm/pnpm/releases/tag/v10.0.0-alpha.0. It will change `pnpm.fetchDeps` hashes as the store layout is different.
-I think we can wait for a stable release with packaging unless some people want to use it earlier.
+How about adding some packages to the `passthru.tests` of the hooks and checking others manually?
 
-Also I'll look into bumping pnpm 8 to 9/10 after the nixpkgs release cycle and dropping 8 if it's not required by any package.
+> * `pythonImportsCheck` should be tested carefully with one of the many packages with multiple items set. This would likely fail silently with structuredAttrs on master/staging, testing only the first list item, but would test all of them with this branch.
+
+In my experience, `pythonImportsCheckHook` is what most Python packages on `master` would stumble upon switching `__structuredAttrs = true`. Fixing `pythonImportsChceckHook` alone would make most packages pass the build.

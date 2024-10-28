@@ -1,28 +1,21 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] globalprotect-openconnect_2: init at 2.3.9
-Date: Mon, 28 Oct 2024 02:46:12 +0000
-Message-ID: <350777.c2440425924@nixpkgs.nixlore.dev>
-In-Reply-To: <350777@nixpkgs.nixlore.dev>
-References: <350777@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_texlive_2023_=E2=86=92_texlive_2024?=
+Date: Mon, 28 Oct 2024 02:57:36 +0000
+Message-ID: <350953.c2440436425@nixpkgs.nixlore.dev>
+In-Reply-To: <350953@nixpkgs.nixlore.dev>
+References: <350953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350777#issuecomment-2440425924
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350953#issuecomment-2440436425
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I feel like, if the gui is used, it makes sense to have all the binaries in one package since `gpclient` relies on the rest of the binaries to work properly with the gui:
-> 
->     * gpclient calls gpservice
->     * which calls gpgui in turn
->     * and so on
+@mirkolenz 
+Using -final distributions had origins in availability of tarballs that need to be downloaded. We have only "recently" started using texlive.info and haven't tried to rely on it for release yet. (During update to 2024 it temporarily banned me, possibly because of some request rate restriction.) As far as bugs go, there probably won't be a snapshot that is bug free. If we want to ensure good user experience, moving slower and fixing bugs in individual packages is the way to go. So, if you have a problem with `acro`, please file an issue for that. Having said that, there is no "rule" why we can not do what you propose. Ideally, that would come with some extra maintainer hands to help with that.
 
-Yeah, I see what you're saying.  I think we should provide both a gpl-only no-gui option and an unfree gui-included option, though:
-
-1. add an argument like `includeUnfreeGui ? false` in `default.nix`
-2. set `meta.license = if includeUnfreeGui then [ unfree ] else [ gpl3 ];`
-3. in `all-packages.nix` add a line like `globalprotect-openconnect_2_withGui = callPackage ../by-name/gl/globalprotect-openconnect_2 { includeUnfreeGui = true; };`
-4. and of course don't reference `gpgui` when `includeUnfreeGui` is false.
-
-Declaring a single package with both licenses, like you've done here, just seems odd to me.
+Also, feel free to test #351790, you can pin it as (replace `pr/texlive_2024` with commit hash, if you prefer):
+```nix
+(import (builtins.fetchTarball https://github.com/NixOS/nixpkgs/archive/pr/texlive_2024.tar.gz) {}).texliveFull
+```

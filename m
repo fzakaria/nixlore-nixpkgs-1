@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] azure-cli: 2.64.0 -> 2.65.0
-Date: Mon, 28 Oct 2024 17:47:15 +0000
-Message-ID: <347241.c2442243173@nixpkgs.nixlore.dev>
-In-Reply-To: <347241@nixpkgs.nixlore.dev>
-References: <347241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rss-bridge: Run update checker on it
+Date: Mon, 28 Oct 2024 21:53:35 +0000
+Message-ID: <347146.r2400315668@nixpkgs.nixlore.dev>
+In-Reply-To: <347146@nixpkgs.nixlore.dev>
+References: <347146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347241#issuecomment-2442243173
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347146#pullrequestreview-2400315668
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess in principle we could, but I'm unsure whether we have the required python dependencies in stable to get this working.
+Approved.
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>

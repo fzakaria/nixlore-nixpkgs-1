@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wealthfolio: init at 1.0.18
-Date: Mon, 28 Oct 2024 14:50:59 +0000
-Message-ID: <351459.merged.1730127059@nixpkgs.nixlore.dev>
-In-Reply-To: <351459@nixpkgs.nixlore.dev>
-References: <351459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umoria: unpin from gcc-9
+Date: Mon, 28 Oct 2024 14:58:07 +0000
+Message-ID: <351467.r2399358429@nixpkgs.nixlore.dev>
+In-Reply-To: <351467@nixpkgs.nixlore.dev>
+References: <351467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351459
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351467#pullrequestreview-2399358429
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 304d6bf2eb7b1a2589d8a474bbd18b83c6ac62be.
+Approved.
+
+Reviewed-by: aciceri <aciceri@users.noreply.github.com>

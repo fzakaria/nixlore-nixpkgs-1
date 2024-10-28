@@ -1,15 +1,15 @@
-From: "dotmobo" <dotmobo@users.noreply.github.com>
+From: "m1dugh" <m1dugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.PollywogGames.pico8-ls: init at 0.5.5
-Date: Mon, 28 Oct 2024 08:36:38 +0000
-Message-ID: <350911.c2440875357@nixpkgs.nixlore.dev>
-In-Reply-To: <350911@nixpkgs.nixlore.dev>
-References: <350911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] globalprotect-openconnect_2: init at 2.3.9
+Date: Mon, 28 Oct 2024 09:06:16 +0000
+Message-ID: <350777.c2440949930@nixpkgs.nixlore.dev>
+In-Reply-To: <350777@nixpkgs.nixlore.dev>
+References: <350777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350911#issuecomment-2440875357
-X-GitHub-Login: dotmobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350777#issuecomment-2440949930
+X-GitHub-Login: m1dugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi thanks, yes the extension works
+@jerith666 Should be good.

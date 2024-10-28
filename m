@@ -1,50 +1,61 @@
-From: "Golbinex" <2061409-Golbinex@users.noreply.gitlab.com>
+From: "SchahinRohani" <SchahinRohani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ubootRock5ITX: init
-Date: Mon, 28 Oct 2024 18:36:27 +0000
-Message-ID: <351954.patch.90412bdc8f33@nixpkgs.nixlore.dev>
-In-Reply-To: <351954@nixpkgs.nixlore.dev>
-References: <351954@nixpkgs.nixlore.dev>
+Subject: Build failure: pkgs.pulumi
+Date: Mon, 28 Oct 2024 18:37:31 +0000
+Message-ID: <351955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351954/commits/90412bdc8f33f750d39aa72e456799189b08a72c
-X-GitHub-Login: Golbinex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351955
+X-GitHub-Login: SchahinRohani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/uboot/default.nix     | 8 ++++++++
- pkgs/top-level/all-packages.nix | 1 +
- 2 files changed, 9 insertions(+)
+### Steps To Reproduce
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 24d37b78c5fc..33a670f28360 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -576,6 +576,14 @@ in {
-     filesToInstall = [ "u-boot.itb" "idbloader.img" ];
-   };
- 
-+  ubootRock5ITX = buildUBoot {
-+    defconfig = "rock-5-itx-rk3588_defconfig";
-+    extraMeta.platforms = ["aarch64-linux"];
-+    BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
-+    ROCKCHIP_TPL = rkbin.TPL_RK3588;
-+    filesToInstall = [ "u-boot.itb" "idbloader.img" "u-boot-rockchip.bin" "u-boot-rockchip-spi.bin" ];
-+  };
-+
-   ubootRock5ModelB = buildUBoot {
-     defconfig = "rock5b-rk3588_defconfig";
-     extraMeta.platforms = ["aarch64-linux"];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 406f7b239157..e8c6ba38272b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26448,6 +26448,7 @@ with pkgs;
-     ubootRaspberryPi4_64bit
-     ubootRaspberryPiZero
-     ubootRock4CPlus
-+    ubootRock5ITX
-     ubootRock5ModelB
-     ubootRock64
-     ubootRock64v2
+Steps to reproduce the behavior:
+1. build pkgs.pulumi with a flake.nix for a devshell
+
+### Build log
+```
+error: builder for '/nix/store/fq64fs96qq7lscd3p5sdxpf00gh76zdn-pulumi-3.122.0.drv' failed with exit code 1;
+       last 20 log lines:
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/8ivlsqblr4r2z3317r7lscxvbp9hbmmv-pulumi
+       > source root is pulumi/pkg
+       > Running phase: patchPhase
+       > applying patch /nix/store/928ny7w2l22jva8i0wpfjpckjijzx5dm-6dba7192d134d3b6f7e26dee9205711ccc736fa7.patch
+       > patching file cmd/pulumi/new_ai_test.go
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > Running phase: buildPhase
+       > Building subPackage ./authhelpers
+       > Building subPackage ./backend
+       > Building subPackage ./backend/display
+       > Building subPackage ./backend/display/internal/terminal
+       > Building subPackage ./backend/filestate
+       > Building subPackage ./backend/httpstate
+       > Building subPackage ./backend/httpstate/client
+       > Building subPackage ./backend/state
+       > Building subPackage ./cmd/pulumi
+       > # github.com/pulumi/pulumi/pkg/v3/cmd/pulumi
+       > link: github.com/pgavlin/text/internal/bytealg: invalid reference to internal/bytealg.MaxLen
+       For full logs, run 'nix log /nix/store/fq64fs96qq7lscd3p5sdxpf00gh76zdn-pulumi-3.122.0.drv'.
+error: 1 dependencies of derivation '/nix/store/qyrld8i53bh7biqcnb91jzrwd70c5djm-nix-shell-env.drv' failed to build
+```
+### Notify maintainers
+
+@trundle @veehaitch
+
+### Metadata
+
+Might be related to this: https://github.com/pulumi/pulumi/issues/17003
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/351955

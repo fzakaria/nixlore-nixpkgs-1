@@ -1,23 +1,20 @@
-From: "Murazaki" <Murazaki@users.noreply.github.com>
+From: "rypervenche" <rypervenche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE/SDDM fails to start on NVIDIA proprietary driver v560.35.03 + Kernel 6.11.0 (Could not initialize egl/EGL not available)
-Date: Mon, 28 Oct 2024 14:58:00 +0000
-Message-ID: <344167.c2441831057@nixpkgs.nixlore.dev>
-In-Reply-To: <344167@nixpkgs.nixlore.dev>
-References: <344167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: add zh-TW locale
+Date: Mon, 28 Oct 2024 15:23:23 +0000
+Message-ID: <344294.c2441898618@nixpkgs.nixlore.dev>
+In-Reply-To: <344294@nixpkgs.nixlore.dev>
+References: <344294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344167#issuecomment-2441831057
-X-GitHub-Login: Murazaki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344294#issuecomment-2441898618
+X-GitHub-Login: rypervenche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Great 👍
-> Is that with kernel >6.11 ?
+`# du -sh /nix/store/gwb0d8vkgl3llmsvcyk3s63z27ydri77-libreoffice-24.2.5.2/lib/libreoffice/help/zh-CN`
+**33M**	/nix/store/gwb0d8vkgl3llmsvcyk3s63z27ydri77-libreoffice-24.2.5.2/lib/libreoffice/help/zh-CN
 
-Yes, this is on latest :
+Would it be best to open a new PR for this then or simply update my commit if I wanted to get only zh-TW added?
 
-```
-$ uname -r
-6.11.5
-```
+(also thank you for taking the time to discuss this and for taking my request seriously)

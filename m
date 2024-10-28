@@ -1,15 +1,17 @@
-From: "DaniD3v" <DaniD3v@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_libtorch-bin_2.3.0_=E2=86=92_2.4.1?=
-Date: Fri, 25 Oct 2024 16:03:40 +0000
-Message-ID: <347512.closed.1729872220@nixpkgs.nixlore.dev>
-In-Reply-To: <347512@nixpkgs.nixlore.dev>
-References: <347512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fido2-manage: init at 0-unstable-2024-09-24
+Date: Mon, 28 Oct 2024 08:52:20 +0000
+Message-ID: <347516.c2440908335@nixpkgs.nixlore.dev>
+In-Reply-To: <347516@nixpkgs.nixlore.dev>
+References: <347516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347512
-X-GitHub-Login: DaniD3v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347516#issuecomment-2440908335
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4760

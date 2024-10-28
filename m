@@ -1,125 +1,47 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/marytts: add tests
-Date: Mon, 28 Oct 2024 16:50:53 +0000
-Message-ID: <351933.patch.3783c146cc14@nixpkgs.nixlore.dev>
-In-Reply-To: <351933@nixpkgs.nixlore.dev>
-References: <351933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audiobookshelf: 2.15.1 -> 2.16.0
+Date: Mon, 28 Oct 2024 16:53:41 +0000
+Message-ID: <351934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351933/commits/3783c146cc1418524f293cede92221bf9490ec91
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351934
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/marytts.nix   | 87 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 88 insertions(+)
- create mode 100644 nixos/tests/marytts.nix
+https://github.com/advplyr/audiobookshelf/releases/tag/v2.16.0
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index fae441d28e20..3fb4413bda34 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -577,6 +577,7 @@ in {
-   mailman = handleTest ./mailman.nix {};
-   man = handleTest ./man.nix {};
-   mariadb-galera = handleTest ./mysql/mariadb-galera.nix {};
-+  marytts = handleTest ./marytts.nix {};
-   mastodon = pkgs.recurseIntoAttrs (handleTest ./web-apps/mastodon { inherit handleTestOn; });
-   pixelfed = discoverTests (import ./web-apps/pixelfed { inherit handleTestOn; });
-   mate = handleTest ./mate.nix {};
-diff --git a/nixos/tests/marytts.nix b/nixos/tests/marytts.nix
-new file mode 100644
-index 000000000000..4c80cf5cc4e1
---- /dev/null
-+++ b/nixos/tests/marytts.nix
-@@ -0,0 +1,87 @@
-+import ./make-test-python.nix (
-+  { lib, ... }:
-+  let
-+    port = 59126;
-+  in
-+  {
-+    name = "marytts";
-+    meta.maintainers = with lib.maintainers; [ pluiedev ];
-+
-+    nodes.machine =
-+      { pkgs, ... }:
-+      {
-+        networking.firewall.enable = false;
-+        networking.useDHCP = false;
-+
-+        services.marytts = {
-+          enable = true;
-+          inherit port;
-+
-+          voices = [
-+            (pkgs.fetchzip {
-+              url = "https://github.com/marytts/voice-bits1-hsmm/releases/download/v5.2/voice-bits1-hsmm-5.2.zip";
-+              hash = "sha256-1nK+qZxjumMev7z5lgKr660NCKH5FDwvZ9sw/YYYeaA=";
-+            })
-+          ];
-+
-+          userDictionaries = [
-+            (pkgs.writeTextFile {
-+              name = "userdict-en_US.txt";
-+              destination = "/userdict-en_US.txt";
-+              text = ''
-+                amogus | @ - ' m @U - g @ s
-+                Nixpkgs | n I k s - ' p { - k @ - dZ @ s
-+              '';
-+            })
-+          ];
-+        };
-+      };
-+
-+    testScript = ''
-+      from xml.etree import ElementTree
-+      from urllib.parse import urlencode
-+
-+      machine.wait_for_unit("marytts.service")
-+
-+      with subtest("Checking health of MaryTTS server"):
-+        machine.wait_for_open_port(${toString port})
-+        assert 'Mary TTS server' in machine.succeed("curl 'localhost:${toString port}/version'")
-+
-+      with subtest("Generating example MaryXML"):
-+        query = urlencode({
-+          'datatype': 'RAWMARYXML',
-+          'locale': 'en_US',
-+        })
-+        xml = machine.succeed(f"curl 'localhost:${toString port}/exampletext?{query}'")
-+        root = ElementTree.fromstring(xml)
-+        text = " ".join(root.itertext()).strip()
-+        assert text == "Welcome to the world of speech synthesis!"
-+
-+      with subtest("Detecting custom voice"):
-+        assert "bits1-hsmm" in machine.succeed("curl 'localhost:${toString port}/voices'")
-+
-+      with subtest("Finding user dictionary"):
-+        query = urlencode({
-+          'INPUT_TEXT': 'amogus',
-+          'INPUT_TYPE': 'TEXT',
-+          'OUTPUT_TYPE': 'PHONEMES',
-+          'LOCALE': 'en_US',
-+        })
-+        phonemes = machine.succeed(f"curl 'localhost:${toString port}/process?{query}'")
-+        phonemes_tree = ElementTree.fromstring(phonemes)
-+        print([i.get('ph') for i in phonemes_tree.iter('{http://mary.dfki.de/2002/MaryXML}t')])
-+        assert ["@ - ' m @U - g @ s"] == [i.get('ph') for i in phonemes_tree.iter('{http://mary.dfki.de/2002/MaryXML}t')]
-+
-+      with subtest("Synthesizing"):
-+        query = urlencode({
-+          'INPUT_TEXT': 'Nixpkgs is a collection of over 100,000 software packages that can be installed with the Nix package manager.',
-+          'INPUT_TYPE': 'TEXT',
-+          'OUTPUT_TYPE': 'AUDIO',
-+          'AUDIO': 'WAVE_FILE',
-+          'LOCALE': 'en_US',
-+        })
-+        machine.succeed(f"curl 'localhost:${toString port}/process?{query}' -o ./audio.wav")
-+        machine.copy_from_vm("./audio.wav")
-+    '';
-+  }
-+)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351934
+base-commit: ee336c0a4b7f6a83528a0186513cb9cb3c635c08

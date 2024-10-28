@@ -1,15 +1,23 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gamescope cannot be used to launch Steam games
-Date: Mon, 28 Oct 2024 05:23:50 +0000
-Message-ID: <351516.c2440580746@nixpkgs.nixlore.dev>
-In-Reply-To: <351516@nixpkgs.nixlore.dev>
-References: <351516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/k3b: remove, refer users to k3b 24.08 (Qt 6)
+Date: Mon, 28 Oct 2024 05:39:45 +0000
+Message-ID: <351093.rc1818402438@nixpkgs.nixlore.dev>
+In-Reply-To: <351093.patch.747f20bccf04@nixpkgs.nixlore.dev>
+References: <351093@nixpkgs.nixlore.dev> <351093.patch.747f20bccf04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351516#issuecomment-2440580746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351093#discussion_r1818402438
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, one of those issues is known and I'm looking into a proper fix in the next few days. For now, try removing mangohud and/or gamemode from your `extraPkgs`.
+> diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+> @@ -96,7 +96,7 @@ let
+>        incidenceeditor = callPackage ./incidenceeditor.nix {};
+>        itinerary = callPackage ./itinerary.nix {};
+>        juk = callPackage ./juk.nix {};
+> -      k3b = callPackage ./k3b.nix {};
+> +      k3b = if config.allowAliases then (callPackage ./k3b.nix {}) else (throw "libsForQt5.k3b no longer builds, use kdePackages.k3b instead");
+
+Wouldn't that just call the _old_ k3b package if `allowAliases`?

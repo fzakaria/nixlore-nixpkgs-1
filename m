@@ -1,39 +1,22 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] stats: 2.11.7 -> 2.11.11
-Date: Mon, 28 Oct 2024 19:51:36 +0000
-Message-ID: <351967.patch.e63a72f93e5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Postgresql: Fix `passthru` when using `postgresqlWithPackages`
+Date: Mon, 28 Oct 2024 19:51:37 +0000
+Message-ID: <351967.c2442489321@nixpkgs.nixlore.dev>
 In-Reply-To: <351967@nixpkgs.nixlore.dev>
 References: <351967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/e63a72f93e5cc68fc387bb7b463336bb7cebdbee
-X-GitHub-Login: m1-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967#issuecomment-2442489321
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/exelban/stats/releases/tag/v2.11.11
-Diff: https://github.com/exelban/stats/compare/v2.11.7...v2.11.11
-(cherry picked from commit cbb3d6d9b716757243eb78bfdf943bfa7762d881)
----
- pkgs/by-name/st/stats/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index a476ce5cfa39..69c14a45abcd 100644
---- a/pkgs/by-name/st/stats/package.nix
-+++ b/pkgs/by-name/st/stats/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stats";
--  version = "2.11.7";
-+  version = "2.11.11";
- 
-   src = fetchurl {
-     url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
--    hash = "sha256-UppO7Cky+9xYg292t/78GPJ822kJ0RMG9yvetxRMVsU=";
-+    hash = "sha256-6USopfRy+ffxXYNAp14RcO/uKZa1yfnz2S3RP8HmCWw=";
-   };
- 
-   sourceRoot = ".";
+The PR's base branch is set to master, but 5993 commits from the release-24.05 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the release-24.05 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-24.05
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-24.05 HEAD)
+  git rebase --onto 0b49ef697b3e5cff1e6f18033de2b422e2fe1f43 cd3e8833d70618c4eea8df06f95b364b016d4950
+  git push --force-with-lease
+  ```

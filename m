@@ -1,53 +1,23 @@
-From: "Patka" <patka@patka.dev>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] composer-require-checker: 4.8.0 -> 4.13.0
-Date: Mon, 28 Oct 2024 14:50:54 +0000
-Message-ID: <351907.patch.5a4825397521@nixpkgs.nixlore.dev>
-In-Reply-To: <351907@nixpkgs.nixlore.dev>
-References: <351907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotbot: fix build
+Date: Mon, 28 Oct 2024 14:53:22 +0000
+Message-ID: <351656.rc1819217515@nixpkgs.nixlore.dev>
+In-Reply-To: <351656.patch.a36acd015126@nixpkgs.nixlore.dev>
+References: <351656@nixpkgs.nixlore.dev> <351656.patch.a36acd015126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351907/commits/5a4825397521b588ddadee8553f1b9a73339b686
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351656#discussion_r1819217515
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream decided to no longer provide the composer.lock in their release artifacts, so use fetchgit to take it from there
----
- .../co/composer-require-checker/package.nix    | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/by-name/do/dotbot/package.nix b/pkgs/by-name/do/dotbot/package.nix
+> @@ -19,13 +20,17 @@ python3Packages.buildPythonApplication rec {
+>      patchShebangs bin/dotbot
+>    '';
+>  
+> +  patches = [
+> +    ./0001-fix-build.patch
 
-diff --git a/pkgs/by-name/co/composer-require-checker/package.nix b/pkgs/by-name/co/composer-require-checker/package.nix
-index 1a42cbd200e5..4e83f0fc8d9f 100644
---- a/pkgs/by-name/co/composer-require-checker/package.nix
-+++ b/pkgs/by-name/co/composer-require-checker/package.nix
-@@ -1,20 +1,20 @@
- { lib
--, fetchFromGitHub
-+, fetchgit
- , php
- }:
- 
--php.buildComposerProject (finalAttrs: {
-+php.buildComposerProject2 (finalAttrs: {
-   pname = "composer-require-checker";
--  version = "4.8.0";
-+  version = "4.13.0";
- 
--  src = fetchFromGitHub {
--    owner = "maglnet";
--    repo = "ComposerRequireChecker";
--    rev = finalAttrs.version;
--    hash = "sha256-qCHUNaPunCPuWax/YUbYXaVh1JlJEwYvG/NmaSc1VpA=";
-+  # Upstream no longer provides the composer.lock in their release artifact
-+  src = fetchgit {
-+    url = "https://github.com/maglnet/ComposerRequireChecker";
-+    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-xq8W5SXwtmJ3uu5g26/rxL02jqBuxvEEQpwazPdCE5Y=";
-   };
- 
--  vendorHash = "sha256-B5w5n2S/mTF7vpsLuHtf2DGR5aPBfO9QGmodYGXE+Cg=";
-+  vendorHash = "sha256-GGT/9kBpd7PU/pMJFWw1rrEW2QFUlrp3lljUCyo+/bw=";
- 
-   meta = {
-     description = "CLI tool to check whether a specific composer package uses imported symbols that aren't part of its direct composer dependencies";
+Comment: The purpose of the patch, whether having tracking PR, and when to remove it

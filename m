@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "DADA30000" <DADA30000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swapspace: add passthru.binlore
-Date: Mon, 28 Oct 2024 03:28:03 +0000
-Message-ID: <332351.merged.1730086083@nixpkgs.nixlore.dev>
-In-Reply-To: <332351@nixpkgs.nixlore.dev>
-References: <332351@nixpkgs.nixlore.dev>
+Subject: Re: firefox: discord tab crashes, but not in firefox-bin
+Date: Mon, 28 Oct 2024 09:21:16 +0000
+Message-ID: <332540.c2441017812@nixpkgs.nixlore.dev>
+In-Reply-To: <332540@nixpkgs.nixlore.dev>
+References: <332540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332351
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332540#issuecomment-2441017812
+X-GitHub-Login: DADA30000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad987c21d78faaae453b0f91ef251d828477cc20.
+well it's half fixed for now at least
+edit: no it's not, for some reason I thought it was working in a call

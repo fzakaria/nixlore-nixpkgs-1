@@ -1,15 +1,33 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] release-lib: build packages without `meta.platforms` on all platforms
-Date: Mon, 28 Oct 2024 16:11:45 +0000
-Message-ID: <351919.c2442023279@nixpkgs.nixlore.dev>
-In-Reply-To: <351919@nixpkgs.nixlore.dev>
-References: <351919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.insightface: disable tests on aarch64
+Date: Mon, 28 Oct 2024 16:14:50 +0000
+Message-ID: <351917.rc1819356100@nixpkgs.nixlore.dev>
+In-Reply-To: <351917.patch.f3048326c03b@nixpkgs.nixlore.dev>
+References: <351917@nixpkgs.nixlore.dev> <351917.patch.f3048326c03b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351919#issuecomment-2442023279
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351917#discussion_r1819356100
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(For posterity: I talked myself into the more radical version of this after seeing that the `[ "x86-64-linux" ]` default was not, as I had assumed, “we’re expanding platform support but old derivations without anything set will assume they only run on the default platform” but instead “these things aren’t building on Hydra at *all* and we should fix that”.)
+> diff --git a/pkgs/by-name/im/immich-machine-learning/package.nix b/pkgs/by-name/im/immich-machine-learning/package.nix
+> @@ -56,12 +57,14 @@ python.pkgs.buildPythonApplication rec {
+> [...]
+> +  nativeCheckInputs =
+> +    with python.pkgs;
+> +    [
+> +      httpx
+> +      pytest-asyncio
+> +      pytest-mock
+> +    ]
+> +    ++ (if stdenv.system == "aarch64-linux" then [ ] else [ pytestCheckHook ]);
+
+I'd appreciate using `lib.optionals` here:
+
+```
+lib.optionals (stdenv.system != "aarch64-linux") [ pytestCheckHook ]
+```
+
+But generally it might be better to set `doCheck = false` for aarch64-linux. See main comment.

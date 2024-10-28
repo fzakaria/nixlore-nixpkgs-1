@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "unhitched9271" <unhitched9271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape-extensions.silhouette: 1.28 -> 1.29
-Date: Sun, 27 Oct 2024 23:59:43 +0000
-Message-ID: <342343.c2440228702@nixpkgs.nixlore.dev>
-In-Reply-To: <342343@nixpkgs.nixlore.dev>
-References: <342343@nixpkgs.nixlore.dev>
+Subject: Re: rename `openzfs_unstable` to `openzfs_staging`
+Date: Mon, 28 Oct 2024 11:14:04 +0000
+Message-ID: <342339.c2441293651@nixpkgs.nixlore.dev>
+In-Reply-To: <342339@nixpkgs.nixlore.dev>
+References: <342339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342343#issuecomment-2440228702
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342339#issuecomment-2441293651
+X-GitHub-Login: unhitched9271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Is this package likely to be updated soon? Currently this package is at 2.2.6 (which is actually the current stable version)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2064
+This version [zfs-2.3.0-rc2](https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0-rc2) is the only version that supports the current kernel version (now that 6_10 kernel is EOL).

@@ -1,46 +1,200 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dr56ekgbb" <dr56ekgbb@mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gui-for-singbox: init at 1.8.9
-Date: Mon, 28 Oct 2024 15:16:17 +0000
-Message-ID: <351914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gui-for-singbox: init at 1.8.9
+Date: Mon, 28 Oct 2024 15:16:18 +0000
+Message-ID: <351914.patch.3ed37b77a591@nixpkgs.nixlore.dev>
+In-Reply-To: <351914@nixpkgs.nixlore.dev>
+References: <351914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351914/commits/3ed37b77a5917beac417f49f7e72ec55c9c96fb9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- GUI.for.SingBox, A GUI program developed by vue3 + wails. https://github.com/GUI-for-Cores/GUI.for.SingBox
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gu/gui-for-singbox/bridge.patch |  34 +++++
+ pkgs/by-name/gu/gui-for-singbox/package.nix  | 133 +++++++++++++++++++
+ 2 files changed, 167 insertions(+)
+ create mode 100644 pkgs/by-name/gu/gui-for-singbox/bridge.patch
+ create mode 100644 pkgs/by-name/gu/gui-for-singbox/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351914
-base-commit: fe83fcfbe825d1afa5a316e4021d0aeb4f3772fa
+diff --git a/pkgs/by-name/gu/gui-for-singbox/bridge.patch b/pkgs/by-name/gu/gui-for-singbox/bridge.patch
+new file mode 100644
+index 000000000000..d919c8b57ce9
+--- /dev/null
++++ b/pkgs/by-name/gu/gui-for-singbox/bridge.patch
+@@ -0,0 +1,34 @@
++--- old/bridge/bridge.go	2024-11-03 02:07:33.553972040 +0800
+++++ new/bridge/bridge.go	2024-11-03 02:10:09.239584378 +0800
++@@ -38,11 +38,6 @@
++ 
++ func InitBridge(fs embed.FS) {
++ 	// step1: Set Env
++-	exePath, err := os.Executable()
++-	if err != nil {
++-		panic(err)
++-	}
++-
++ 	for _, v := range os.Args {
++ 		if v == "tasksch" {
++ 			Env.FromTaskSch = true
++@@ -50,8 +45,8 @@
++ 		}
++ 	}
++ 
++-	Env.BasePath = filepath.Dir(exePath)
++-	Env.AppName = filepath.Base(exePath)
+++	Env.AppName = "GUI.for.SingBox"
+++	Env.BasePath = filepath.Join(os.Getenv("HOME"), ".config", Env.AppName)
++ 
++ 	// step2: Create a persistent data symlink
++ 	if Env.OS == "darwin" {
++@@ -128,7 +123,7 @@
++ }
++ 
++ func (a *App) RestartApp() FlagResult {
++-	exePath := Env.BasePath + "/" + Env.AppName
+++	exePath := Env.AppName
++ 
++ 	cmd := exec.Command(exePath)
++ 	HideExecWindow(cmd)
+diff --git a/pkgs/by-name/gu/gui-for-singbox/package.nix b/pkgs/by-name/gu/gui-for-singbox/package.nix
+new file mode 100644
+index 000000000000..9531875fb418
+--- /dev/null
++++ b/pkgs/by-name/gu/gui-for-singbox/package.nix
+@@ -0,0 +1,133 @@
++{
++  stdenv,
++  nodejs,
++  pnpm,
++  fetchFromGitHub,
++  buildGoModule,
++  lib,
++  wails,
++  webkitgtk_4_0,
++  pkg-config,
++  libsoup_3,
++  wrapGAppsHook3,
++  autoPatchelfHook,
++  makeDesktopItem,
++  copyDesktopItems,
++}:
++let
++  pname = "gui-for-singbox";
++  version = "1.8.9";
++  src = fetchFromGitHub {
++    owner = "GUI-for-Cores";
++    repo = "GUI.for.SingBox";
++    rev = "v${version}";
++    hash = "sha256-mN+j2O/pM+kblmxZjVWvHXLHJSxydxLRh/Fol2+WALE=";
++  };
++  frontend = stdenv.mkDerivation (finalAttrs: {
++    inherit pname version src;
++
++    nativeBuildInputs = [
++      nodejs
++      pnpm.configHook
++    ];
++
++    pnpmDeps = pnpm.fetchDeps {
++      inherit (finalAttrs) pname version src;
++      sourceRoot = "${finalAttrs.src.name}/frontend";
++      hash = "sha256-bAgyGZLmEr8tMunoeQHl+B2IDGr4Gw3by1lC811lqio=";
++    };
++
++    sourceRoot = "${finalAttrs.src.name}/frontend";
++
++    buildPhase = ''
++      runHook preBuild
++
++      pnpm run build
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir $out/
++      cp -r ./dist/* $out/
++
++      runHook postInstall
++    '';
++
++    meta = {
++      description = "GUI program developed by vue3";
++      license = with lib.licenses; [ gpl3Plus ];
++      maintainers = with lib.maintainers; [ aucub ];
++      platforms = lib.platforms.linux;
++    };
++  });
++in
++buildGoModule {
++  inherit pname version src;
++
++  vendorHash = "sha256-rDbJOj8t/qu04Rd8J0LnXiBoIDmdzBQ9avAhImK7dFg=";
++
++  nativeBuildInputs = [
++    wails
++    pkg-config
++    wrapGAppsHook3
++    autoPatchelfHook
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    webkitgtk_4_0
++    libsoup_3
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "GUI.for.SingBox";
++      exec = "GUI.for.SingBox";
++      icon = "GUI.for.SingBox";
++      genericName = "GUI.for.SingBox";
++      desktopName = "GUI.for.SingBox";
++      categories = [
++        "Network"
++      ];
++      keywords = [
++        "Proxy"
++      ];
++    })
++  ];
++
++  postUnpack = ''
++    cp -r ${frontend} $sourceRoot/frontend/dist
++  '';
++
++  patches = [ ./bridge.patch ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    wails build -m -s -trimpath -skipbindings -devtools -tags webkit2_40 -o GUI.for.SingBox
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/pixmaps
++    cp -r ./build/bin $out/bin
++    cp build/appicon.png $out/share/pixmaps/GUI.for.SingBox.png
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "SingBox GUI program developed by vue3 + wails";
++    homepage = "https://github.com/GUI-for-Cores/GUI.for.SingBox";
++    mainProgram = "GUI.for.SingBox";
++    license = with lib.licenses; [ gpl3Plus ];
++    maintainers = with lib.maintainers; [ aucub ];
++    platforms = lib.platforms.linux;
++  };
++}

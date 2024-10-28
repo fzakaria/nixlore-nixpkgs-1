@@ -1,40 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.umap-learn: 0.5.6 -> 0.5.7
-Date: Mon, 28 Oct 2024 21:35:33 +0000
-Message-ID: <351983.patch.1f3d72501564@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.umap-learn: switch to pypa builder
+Date: Mon, 28 Oct 2024 21:35:34 +0000
+Message-ID: <351983.patch.a0909d29beb0@nixpkgs.nixlore.dev>
 In-Reply-To: <351983@nixpkgs.nixlore.dev>
 References: <351983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351983/commits/1f3d725015646281577e906bc4b1ce4de533e675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351983/commits/a0909d29beb089b54ac7e3eec7f8f3ebc2114a4e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/umap-learn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/umap-learn/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/umap-learn/default.nix b/pkgs/development/python-modules/umap-learn/default.nix
-index 9fbe57c250e9..d78850f1c675 100644
+index d78850f1c675..9d91c6d94ffa 100644
 --- a/pkgs/development/python-modules/umap-learn/default.nix
 +++ b/pkgs/development/python-modules/umap-learn/default.nix
-@@ -24,7 +24,7 @@
- 
+@@ -5,6 +5,7 @@
+   colorcet,
+   datashader,
+   fetchFromGitHub,
++  setuptools,
+   holoviews,
+   matplotlib,
+   numba,
+@@ -12,7 +13,6 @@
+   pandas,
+   pynndescent,
+   pytestCheckHook,
+-  pythonOlder,
+   scikit-image,
+   scikit-learn,
+   scipy,
+@@ -25,9 +25,7 @@
  buildPythonPackage rec {
    pname = "umap-learn";
--  version = "0.5.6";
-+  version = "0.5.7";
-   format = "setuptools";
+   version = "0.5.7";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.6";
++  pyproject = true;
  
-   disabled = pythonOlder "3.6";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "lmcinnes";
-     repo = "umap";
-     rev = "refs/tags/release-${version}";
--    hash = "sha256-fqYl8T53BgCqsquY6RJHqpDFsdZA0Ihja69E/kG3YGU=";
-+    hash = "sha256-hPYmRDSeDa4JWGekUVq3CWf5NthHTpMpyuUQ1yIkVAE=";
+@@ -36,7 +34,9 @@ buildPythonPackage rec {
+     hash = "sha256-hPYmRDSeDa4JWGekUVq3CWf5NthHTpMpyuUQ1yIkVAE=";
    };
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     numba
+     numpy
+     pynndescent
+@@ -91,6 +91,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Uniform Manifold Approximation and Projection";
+     homepage = "https://github.com/lmcinnes/umap";
++    changelog = "https://github.com/lmcinnes/umap/releases/tag/release-${version}";
+     license = licenses.bsd3;
+     maintainers = [ ];
+   };

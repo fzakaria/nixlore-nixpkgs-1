@@ -1,47 +1,59 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] arrow-cpp: 17.0.0 -> 18.0.0
-Date: Mon, 28 Oct 2024 11:49:16 +0000
-Message-ID: <351868@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] arrow-cpp: 17.0.0 -> 18.0.0
+Date: Mon, 28 Oct 2024 11:49:17 +0000
+Message-ID: <351868.patch.1ea6a6308867@nixpkgs.nixlore.dev>
+In-Reply-To: <351868@nixpkgs.nixlore.dev>
+References: <351868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868/commits/1ea6a63088673f307b94c59c13a1827575d1e075
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump `arrow-cpp` to the latest release, 18.0.0.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ar/arrow-cpp/package.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/351868
-base-commit: 99c9b629d440417e8454b7988da8e07253e5fdfe
+diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
+index 04a5678f38f1..453b068adde1 100644
+--- a/pkgs/by-name/ar/arrow-cpp/package.nix
++++ b/pkgs/by-name/ar/arrow-cpp/package.nix
+@@ -65,28 +65,29 @@ let
+     name = "arrow-testing";
+     owner = "apache";
+     repo = "arrow-testing";
+-    rev = "735ae7128d571398dd798d7ff004adebeb342883";
+-    hash = "sha256-67KwnSt+EeEDvk+9kxR51tErL2wJqEPRITKb/dN+HMQ=";
++    rev = "4d209492d514c2d3cb2d392681b9aa00e6d8da1c";
++    hash = "sha256-IkiCbuy0bWyClPZ4ZEdkEP7jFYLhM7RCuNLd6Lazd4o=";
+   };
+ 
+   parquet-testing = fetchFromGitHub {
+     name = "parquet-testing";
+     owner = "apache";
+     repo = "parquet-testing";
+-    rev = "74278bc4a1122d74945969e6dec405abd1533ec3";
+-    hash = "sha256-WbpndtAviph6+I/F2bevuMI9DkfSv4SMPgMaP98k6Qo=";
++    rev = "a7f1d288e693dbb08e3199851c4eb2140ff8dff2";
++    hash = "sha256-zLWJOWcW7OYL32OwBm9VFtHbmG+ibhteRfHlKr9G3CQ=";
+   };
+ 
++  version = "18.0.0";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "arrow-cpp";
+-  version = "17.0.0";
++  inherit version;
+ 
+   src = fetchFromGitHub {
+     owner = "apache";
+     repo = "arrow";
+-    rev = "apache-arrow-17.0.0";
+-    hash = "sha256-ZQqi1RFb4Ey0A0UVCThuIxM7DoFfkLwaeRAc2z8u9so=";
++    rev = "apache-arrow-${version}";
++    hash = "sha256-V2lOYOUJwXSvPPk2G17uc1eZO88EATHKwwDnEroBrPw=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/cpp";

@@ -1,15 +1,17 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.ChemmineOB: fix compile error
-Date: Sun, 27 Oct 2024 23:37:49 +0000
-Message-ID: <351013.c2440220798@nixpkgs.nixlore.dev>
-In-Reply-To: <351013@nixpkgs.nixlore.dev>
-References: <351013@nixpkgs.nixlore.dev>
+Subject: Re: Opensnitch runtime error due to Python package not currently in nixpkg repo
+Date: Mon, 28 Oct 2024 00:41:03 +0000
+Message-ID: <350923.c2440265956@nixpkgs.nixlore.dev>
+In-Reply-To: <350923@nixpkgs.nixlore.dev>
+References: <350923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351013#issuecomment-2440220798
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350923#issuecomment-2440265956
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They all seem to be warnings, can you search the log for the error?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/installing-the-latest-master-hyprland-on-24-05/54985/6

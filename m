@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] veilid: 0.3.4 -> 0.4.0
-Date: Mon, 28 Oct 2024 22:17:13 +0000
-Message-ID: <350106.closed.1730153833@nixpkgs.nixlore.dev>
-In-Reply-To: <350106@nixpkgs.nixlore.dev>
-References: <350106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ssh: disable `authorizedKeysInHomedir` by default (v2)
+Date: Mon, 28 Oct 2024 22:41:20 +0000
+Message-ID: <350097.c2442808442@nixpkgs.nixlore.dev>
+In-Reply-To: <350097@nixpkgs.nixlore.dev>
+References: <350097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350106
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350097#issuecomment-2442808442
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+breaking change, will have to wait until after stable release

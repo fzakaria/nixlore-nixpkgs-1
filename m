@@ -1,71 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.azure-mgmt-resource: 23.1.1 -> 23.2.0
-Date: Mon, 28 Oct 2024 15:47:06 +0000
-Message-ID: <351923.patch.0e68835e06e3@nixpkgs.nixlore.dev>
-In-Reply-To: <351923@nixpkgs.nixlore.dev>
-References: <351923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gui-for-clash: init at 1.8.9
+Date: Mon, 28 Oct 2024 15:47:26 +0000
+Message-ID: <351924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351923/commits/0e68835e06e3cd5fdee34f0ef7076cc2120e7848
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351924
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-resource_23.2.0/sdk/resources/azure-mgmt-resource/CHANGELOG.md
----
- .../azure-mgmt-resource/default.nix              | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+- GUI.for.Clash, A GUI program developed by vue3 + wails. https://github.com/GUI-for-Cores/GUI.for.Clash
+- Related https://github.com/NixOS/nixpkgs/issues/287770
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-resource/default.nix b/pkgs/development/python-modules/azure-mgmt-resource/default.nix
-index abbf8d344348..f23f351452b3 100644
---- a/pkgs/development/python-modules/azure-mgmt-resource/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-resource/default.nix
-@@ -4,21 +4,23 @@
-   fetchPypi,
-   azure-mgmt-core,
-   azure-mgmt-common,
--  msrest,
-+  isodate,
-   pythonOlder,
-   setuptools,
-+  typing-extensions,
- }:
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-resource";
--  version = "23.1.1";
-+  version = "23.2.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-ILawBrVE/bGWB/P2o4EQViXgu2D78wNvOYhcRkbTND4=";
-+    pname = "azure_mgmt_resource";
-+    inherit version;
-+    hash = "sha256-dHt1DfevI6sw5T0/NiR6sMFt4eJn1maxpQd8OaQpJSk=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -26,7 +28,8 @@ buildPythonPackage rec {
-   dependencies = [
-     azure-mgmt-common
-     azure-mgmt-core
--    msrest
-+    isodate
-+    typing-extensions
-   ];
- 
-   # Module has no tests
-@@ -38,7 +41,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Microsoft Azure SDK for Python";
--    homepage = "https://github.com/Azure/azure-sdk-for-python";
-+    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/resources/azure-mgmt-resource";
-+    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-resource_${version}/sdk/resources/azure-mgmt-resource/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [
-       olcai
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351924
+base-commit: 684a8fe32d4b7973974e543eed82942d2521b738

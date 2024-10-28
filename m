@@ -1,75 +1,94 @@
-From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
+From: "steinuil" <steinuil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssldump: 1.7 -> 1.8-unstable-2024-10-16
-Date: Mon, 28 Oct 2024 09:04:22 +0000
-Message-ID: <351841.patch.e7b4ab5f1188@nixpkgs.nixlore.dev>
-In-Reply-To: <351841@nixpkgs.nixlore.dev>
-References: <351841@nixpkgs.nixlore.dev>
+Subject: libcamera: IPA modules do not have a valid signature
+Date: Mon, 28 Oct 2024 09:14:33 +0000
+Message-ID: <351842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351841/commits/e7b4ab5f1188b89fc2f02bbd1ef8cc74973778cf
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351842
+X-GitHub-Login: steinuil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cmake based build and builds on macos
+### Describe the bug
 
-https://github.com/adulau/ssldump/compare/v1.7...a7534300bb09184fec991b3b4f19a40538b8adea
+`libcamera`  requires its builtin IPA modules to be signed during compilation in order not to use its isolated proxy worker mechanism. In the current version of the package they are not signed correctly so `libcamera` falls back to using the proxy workers (which also does not work correctly).
+
+This bug also affects wireplumber on my system and renders pipewire completely unusable, because it crashes while trying to load the cameras.
+
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Install `libcamera` on a system that has a camera with an IPU3 (I'm using a Surface Pro 5)
+2. `LIBCAMERA_LOG_LEVELS=*:DEBUG cam --list`
+3. The logs show that the signature for `ipa_ipu3.so` IPA module's signature is not valid, and the isolated proxy worker mechanism is tried instead.
+
+```
+[0:28:08.580810631] [9402] DEBUG IPAManager ipa_manager.cpp:316 IPA module /nix/store/kk267r0hd434yvkfwz4aslsxxfvz57g5-libcamera-0.3.1/lib/libcamera/ipa_ipu3.so signature is not valid
+[0:28:08.580893252] [9402] DEBUG IPAProxy ipu3_ipa_proxy.cpp:45 initializing ipu3 proxy: loading IPA from /nix/store/kk267r0hd434yvkfwz4aslsxxfvz57g5-libcamera-0.3.1/lib/libcamera/ipa_ipu3.so
+[0:28:08.581055354] [9402]  INFO IPAProxy ipa_proxy.cpp:198 libcamera is not installed. Loading proxy workers from '/nix/store/src/libcamera/proxy/worker'
+[0:28:08.581082468] [9402] ERROR IPAProxy ipu3_ipa_proxy.cpp:52 Failed to get proxy worker path
+[0:28:08.581100853] [9402] ERROR IPAManager ipa_manager.h:43 Failed to load proxy
+Segmentation fault (core dumped)
+```
+
+(The segfault is not directly relevant to this bug.)
+
+### Expected behavior
+
+The logs for `IPAManager` should show `IPA module /nix/store/...-libcamera-0.3.1/lib/libcamera/ipa_ipu3.so signature is valid` and for the proxy worker mechanism should not be used.
+
+### Additional context
+
+I think this error was introduced in https://github.com/NixOS/nixpkgs/commit/fb0ddd9186170fe297e2274c01ee410d79874f9f where a fixed key for signing the IPA modules was introduced and the `postFixup` step was removed. I created an overlay for my system which inserts this step again, and in this version of `libcamera` the logs report `ipa_ipu3.so`'s signature as valid.
+
+```nix
+{
+  postFixup = ''
+    ../src/ipa/ipa-sign-install.sh src/ipa-priv-key.pem $out/lib/libcamera/ipa_*.so
+  '';
+}
+```
+
+If this seems reasonable I can create a PR that adds this step back in again.
+
 ---
- pkgs/tools/networking/ssldump/default.nix | 22 +++++-----------------
- 1 file changed, 5 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/tools/networking/ssldump/default.nix b/pkgs/tools/networking/ssldump/default.nix
-index ad39514f0e34..c0b38eec4aab 100644
---- a/pkgs/tools/networking/ssldump/default.nix
-+++ b/pkgs/tools/networking/ssldump/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , stdenv
--, autoreconfHook
- , fetchFromGitHub
-+, cmake
- , json_c
- , libnet
- , libpcap
-@@ -10,17 +10,17 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ssldump";
--  version = "1.7";
-+  version = "1.8-unstable-2024-10-16";
- 
-   src = fetchFromGitHub {
-     owner = "adulau";
-     repo = "ssldump";
--    rev = "v${version}";
--    sha256 = "sha256-BFE42wWqnGGTTjwej3LkH4XW2M4jP7XNSKHLnF2GFJo=";
-+    rev = "a7534300bb09184fec991b3b4f19a40538b8adea";
-+    hash = "sha256-6jmIPkyT5QCqQw07unc6nKTlxpajiLO05IFshWtCh7w=";
-   };
- 
-   nativeBuildInputs = [
--    autoreconfHook
-+    cmake
-   ];
- 
-   buildInputs = [
-@@ -30,18 +30,6 @@ stdenv.mkDerivation rec {
-     openssl
-   ];
- 
--  prePatch = ''
--    sed -i -e 's|#include.*net/bpf.h|#include <pcap/bpf.h>|' \
--      base/pcap-snoop.c
--  '';
--
--  configureFlags = [
--    "--with-pcap-lib=${libpcap}/lib"
--    "--with-pcap-inc=${libpcap}/include"
--    "--with-openssl-lib=${openssl}/lib"
--    "--with-openssl-inc=${openssl}/include"
--  ];
--
-   meta = with lib; {
-     description = "SSLv3/TLS network protocol analyzer";
-     homepage = "https://ssldump.sourceforge.net";
+I'll also note that the IPA proxy mechanism does not currently work unless you explicitly set `LIBCAMERA_IPA_PROXY_PATH` to `${pkgs.libcamera}/libexec/libcamera` when running something that uses `libcamera`, because `libcamera` seems to think that it's not installed and decides to set its IPA proxy search path to `/nix/store/src/ipa`. [Here](https://git.libcamera.org/libcamera/libcamera.git/tree/src/libcamera/ipa_proxy.cpp#n181) is the relevant code. I haven't looked into this too much but maybe it can be solved by providing some options during the build step.
+
+```
+[0:28:08.540885041] [9399]  INFO IPAManager ipa_manager.cpp:143 libcamera is not installed. Adding '/nix/store/src/ipa' to the IPA search path
+...
+[0:28:08.581055354] [9402]  INFO IPAProxy ipa_proxy.cpp:198 libcamera is not installed. Loading proxy workers from '/nix/store/src/libcamera/proxy/worker'
+[0:28:08.581082468] [9402] ERROR IPAProxy ipu3_ipa_proxy.cpp:52 Failed to get proxy worker path
+[0:28:08.581100853] [9402] ERROR IPAManager ipa_manager.h:43 Failed to load proxy
+Segmentation fault (core dumped)
+```
+
+The segfault is not responsible for these errors, but I think it's a bug upstream that triggers when the `IPAProxyIPU3` destructor is run if the IPU3 proxy is not found in the path.
+
+### Notify maintainers
+
+meta.maintainers lists `citadelcore` but that user does not seem to exist anymore?
+
+### Metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.5, NixOS, 24.11 (Vicuna), 24.11.20241015.2d61134`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - nixpkgs: `/nix/store/11xpwvfhxdz2ld4b0crips4ng2sdh091-source`
+ ```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/351842

@@ -1,27 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-list: init at 2.3
-Date: Mon, 28 Oct 2024 15:43:31 +0000
-Message-ID: <351468.rc1819303723@nixpkgs.nixlore.dev>
-In-Reply-To: <351468.patch.58893dc7e136@nixpkgs.nixlore.dev>
-References: <351468@nixpkgs.nixlore.dev> <351468.patch.58893dc7e136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/version: validate system.stateVersion
+Date: Mon, 28 Oct 2024 16:04:51 +0000
+Message-ID: <351158.rc1819340333@nixpkgs.nixlore.dev>
+In-Reply-To: <351158.rc1818112850@nixpkgs.nixlore.dev>
+References: <351158@nixpkgs.nixlore.dev> <351158.rc1818112850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351468#discussion_r1819303723
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351158#discussion_r1819340333
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bt/btrfs-list/package.nix b/pkgs/by-name/bt/btrfs-list/package.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+> @@ -44,6 +44,49 @@ let
 > [...]
 > +
-> +  installPhase = ''
-> +    install -D -t $out/bin btrfs-list
+> +      validMinorVersions =
+> +        if patternIndex == 0
+> +        then []
+> +        else (lib.elemAt versionPatterns (patternIndex - 1)).minor;
 > +
-> +    wrapProgram $out/bin/btrfs-list --prefix PATH : ${lib.makeBinPath [ btrfs-progs ]}
-> +  '';
-> +
-> +  meta = with lib; {
+> +      correctMinorVersion = lib.elem minorVersion validMinorVersions;
+> +      notNewerThanNixpkgs = lib.versionAtLeast trivial.release version;
 
-Also remove `with lib`, thanks
+The intention was to avoid adding yet another place that needs to be changed when a new release is cut (just when the release schedule changes). It was neater before I added pre-16 releases with less regularity.

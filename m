@@ -1,31 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "emilioziniades" <emilioziniades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _1password-cli: rename from _1password
-Date: Mon, 28 Oct 2024 07:22:51 +0000
-Message-ID: <351281.c2440738040@nixpkgs.nixlore.dev>
-In-Reply-To: <351281@nixpkgs.nixlore.dev>
-References: <351281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdown-oxide: 0.23.1-unstable-2024-07-20 -> 0.24.2
+Date: Mon, 28 Oct 2024 07:31:28 +0000
+Message-ID: <351489.c2440751250@nixpkgs.nixlore.dev>
+In-Reply-To: <351489@nixpkgs.nixlore.dev>
+References: <351489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351281#issuecomment-2440738040
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351489#issuecomment-2440751250
+X-GitHub-Login: emilioziniades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 351281`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- _1password-cli
+@ofborg eval

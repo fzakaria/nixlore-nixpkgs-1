@@ -1,87 +1,54 @@
-From: "Mika Tammi" <mikatammi@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.torch: add MPS tester for darwin
-Date: Mon, 28 Oct 2024 00:05:24 +0000
-Message-ID: <351782.patch.d62d1a83c96f@nixpkgs.nixlore.dev>
-In-Reply-To: <351782@nixpkgs.nixlore.dev>
-References: <351782@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_treewide:_don=E2=80=99t_set_`ulimit_-n`_in_builds?=
+Date: Mon, 28 Oct 2024 00:05:48 +0000
+Message-ID: <351783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351782/commits/d62d1a83c96f348a2dffd173e0824058924b644f
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351783
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Mika Tammi <mikatammi@gmail.com>
----
- .../python-modules/torch/tests/default.nix    | 15 ++++++++++
- .../torch/tests/mk-mps-check.nix              | 29 +++++++++++++++++++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/torch/tests/mk-mps-check.nix
+~~This avoids having to work around the incredibly low Darwin default in a bunch of builds. The Nix daemon is meant to get a higher limit from launchd, but it seems to not work or not be passed down to builds for whatever reason. For now, this is a simple and expedient fix for a recurring problem.~~
 
-diff --git a/pkgs/development/python-modules/torch/tests/default.nix b/pkgs/development/python-modules/torch/tests/default.nix
-index 0ece3b7e31eb..e3a752e2778d 100644
---- a/pkgs/development/python-modules/torch/tests/default.nix
-+++ b/pkgs/development/python-modules/torch/tests/default.nix
-@@ -44,11 +44,26 @@ let
-     feature = null;
-     libraries = ps: [ ps.torch ];
-   };
-+
-+  tester-mps = callPackage ./mk-mps-check.nix {
-+    libraries = ps: [
-+      # needed to suppress the warning "No module named 'numpy'" when running
-+      # the test
-+      ps.numpy
-+
-+      ps.torch
-+    ];
-+  };
- in
- {
-   inherit tester-compileCpu;
-   compileCpu = tester-compileCpu.gpuCheck;
- 
-+  # Runs the MPS check inside the build so CI exercises it; meta.platforms on
-+  # the tester restricts it to darwin.
-+  inherit tester-mps;
-+  mps = tester-mps.gpuCheck;
-+
-   cpp-extension = callPackage ./cpp-extension.nix { };
- 
-   mnist-example = callPackage ./mnist-example { };
-diff --git a/pkgs/development/python-modules/torch/tests/mk-mps-check.nix b/pkgs/development/python-modules/torch/tests/mk-mps-check.nix
-new file mode 100644
-index 000000000000..05904ee96793
---- /dev/null
-+++ b/pkgs/development/python-modules/torch/tests/mk-mps-check.nix
-@@ -0,0 +1,29 @@
-+{
-+  cudaPackages,
-+  lib,
-+  libraries,
-+}:
-+
-+# writeGpuTestPython lives in cudaPackages, but with `feature = null` nothing
-+# CUDA-specific is used: it only builds the tester script plus a `gpuCheck`
-+# derivation that runs it, without any requiredSystemFeatures.
-+cudaPackages.writeGpuTestPython
-+  {
-+    inherit libraries;
-+    feature = null;
-+    name = "mps";
-+    meta.platforms = lib.platforms.darwin;
-+    gpuCheckArgs.meta.platforms = lib.platforms.darwin;
-+  }
-+  ''
-+    import torch
-+
-+    assert torch.backends.mps.is_built(), "MPS backend is not built"
-+
-+    if torch.backends.mps.is_available():
-+        t = torch.randn(3, 3, device="mps")
-+        result = t @ t.T
-+        print(f"MPS computation result:\n{result}")
-+    else:
-+        print("MPS backend is built but no MPS device available")
-+  ''
+This was a problem on the NixOS infra that was fixed so now these are redundant even without the `stdenv` patch.
+
+See:
+
+* <https://github.com/NixOS/nixpkgs/issues/173657>
+* <https://github.com/NixOS/nix/issues/6557>
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351783
+base-commit: 4f8a186b2b9dc4fa07fc2e77519732fddcdc7502

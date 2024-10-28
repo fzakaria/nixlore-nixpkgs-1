@@ -1,27 +1,52 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/README: add guidelines for committers
-Date: Mon, 28 Oct 2024 07:20:37 +0000
-Message-ID: <351744.rc1818488196@nixpkgs.nixlore.dev>
-In-Reply-To: <351744.rc1818200025@nixpkgs.nixlore.dev>
-References: <351744@nixpkgs.nixlore.dev> <351744.rc1818200025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] exodus: use requireFile, move to by-name, format with nixfmt-rfc-style
+Date: Mon, 28 Oct 2024 07:22:40 +0000
+Message-ID: <351824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351744#discussion_r1818488196
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351824
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-> @@ -172,3 +172,34 @@ to the team without an approval by at least one existing member.
-> [...]
-> +
-> +# Guidelines for Committers
-> +
-> +When merging changes, care must be taken to reduce impact to the `master`
-> +branch. If a commit breaks evaluation in `master` it could make it into new PR
-> +branches and cause further breakage.
-> +
-> +One approach to avoid merging such problematic changes is to wait for successful Borg evaluation.
+* Use `requireFile`
+    * Upstream blocks automated downloads based on User-Agent:
+https://github.com/NixOS/nixpkgs/issues/313548#issuecomment-2131323093
+    * Closes #313548
 
-So my main reason to wait for Borg was to avoid commits like https://github.com/NixOS/nixpkgs/commit/60900303b5ebdbf43ede288b704b655b33d5e4a5 breaking Darwin eval on master. Though interestingly, the eval failure wasn't even caught by Ofborg before I merged that PR.
+Note for reviewers: This is easier to review by looking at the individual commits. There are no semantic changes until the last commit.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351824
+base-commit: b6b90562f7698ae015471fc4ff5d45399cc6622a

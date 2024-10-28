@@ -1,15 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.django-otp-webauthn: 0.3.0 -> 0.4.0
-Date: Mon, 28 Oct 2024 11:09:29 +0000
-Message-ID: <351806.merged.1730113769@nixpkgs.nixlore.dev>
-In-Reply-To: <351806@nixpkgs.nixlore.dev>
-References: <351806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssldump: 1.7 -> 1.8-unstable-2024-10-16; fix darwin
+Date: Mon, 28 Oct 2024 11:10:36 +0000
+Message-ID: <351841.c2441285728@nixpkgs.nixlore.dev>
+In-Reply-To: <351841@nixpkgs.nixlore.dev>
+References: <351841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351806
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351841#issuecomment-2441285728
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1db15f31fcac1f9c81a5870d0917bed6265e192.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 351841`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- limesurvey
+- ssldump

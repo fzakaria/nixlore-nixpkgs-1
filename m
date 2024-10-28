@@ -1,23 +1,26 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/hooks/xfce4-dev-tools: document hook
-Date: Mon, 28 Oct 2024 03:11:56 +0000
-Message-ID: <351512.rc1818321892@nixpkgs.nixlore.dev>
-In-Reply-To: <351512.rc1818019709@nixpkgs.nixlore.dev>
-References: <351512@nixpkgs.nixlore.dev> <351512.rc1818019709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos documentation: Suggest pkgs.testers.runNixOSTest
+Date: Mon, 28 Oct 2024 03:19:13 +0000
+Message-ID: <351471.rc1818325176@nixpkgs.nixlore.dev>
+In-Reply-To: <351471.patch.d2e4b94d8af8@nixpkgs.nixlore.dev>
+References: <351471@nixpkgs.nixlore.dev> <351471.patch.d2e4b94d8af8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351512#discussion_r1818321892
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351471#discussion_r1818325176
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/xfce4-dev-tools.section.md b/doc/hooks/xfce4-dev-tools.section.md
-> @@ -0,0 +1,5 @@
-> +# `xfce.xfce4-dev-tools` {#xfce4-dev-tools}
-> +
-> +This setup hook attempts to run `xdt-autogen` in `configurePhase`. This behavior can be disabled by setting `dontUseXdtAutogenPhase` to `true`.
-> +
-> +Additionally, it appends its `share/aclocal` path to [the Autoconf macro search path](https://www.gnu.org/software/automake/manual/html_node/Macro-Search-Path.html#Modifying-the-Macro-Search-Path_003a-_002d_002daclocal_002dpath_002fACLOCAL_005fPATH).
+> diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+> @@ -74,17 +74,16 @@ nix-build -A nixosTests.hostname
+>  Outside the `nixpkgs` repository, you can instantiate the test by first importing the NixOS library,
+> 
+>  ```nix
+> -let nixos-lib = import (nixpkgs + "/nixos/lib") { };
+> +let pkgs import <nixpkgs> {};
 
-Removed this part of the manual section, since it doesn't work and will be removed by https://github.com/NixOS/nixpkgs/pull/351781
+Also
+```suggestion
+let pkgs = import <nixpkgs> {};
+```

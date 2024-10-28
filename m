@@ -1,90 +1,95 @@
 From: "Conroy Cheers" <conroy@dromeda.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] vllm: fix missing cutlass in vllm-flash-attn
-Date: Mon, 28 Oct 2024 03:31:59 +0000
-Message-ID: <351805.patch.0fc9f18d974d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] ray: add support for aarch64
+Date: Mon, 28 Oct 2024 03:32:00 +0000
+Message-ID: <351805.patch.b739f2301b8e@nixpkgs.nixlore.dev>
 In-Reply-To: <351805@nixpkgs.nixlore.dev>
 References: <351805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351805/commits/0fc9f18d974d6023c8b382bf2c2a4c36c01eade2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351805/commits/b739f2301b8ed12d0300e66715ef20bab868517b
 X-GitHub-Login: conroy-cheers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/vllm/default.nix           | 35 ++++++++++++++-----
- 1 file changed, 27 insertions(+), 8 deletions(-)
+ .../python-modules/ray/binary-hashes.nix      | 27 ++++++++++++++-----
+ .../python-modules/ray/default.nix            |  8 +++---
+ 2 files changed, 25 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index a02ca5b35176..14554fb8a733 100644
---- a/pkgs/development/python-modules/vllm/default.nix
-+++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -69,11 +69,28 @@ let
-     sha256 = "sha256-sTGYN+bjtEqQ7Ootr/wvx3P9f8MCDSSj3qyCWjfdLEA=";
+diff --git a/pkgs/development/python-modules/ray/binary-hashes.nix b/pkgs/development/python-modules/ray/binary-hashes.nix
+index bab6c0695e54..612648f5601c 100644
+--- a/pkgs/development/python-modules/ray/binary-hashes.nix
++++ b/pkgs/development/python-modules/ray/binary-hashes.nix
+@@ -1,11 +1,26 @@
+ {
+-  cp310 = {
+-    hash = "sha256-On1vcVm85BF7/o+cPQtl/yclf+LdjXN9rQ84aWZkQNo=";
++  "cp310-x86_64-linux" = {
++    platform = "manylinux2014_x86_64";
++    hash = "sha256-KZMkQeaKt9rTWydsdjZwv0Lr9yHN3E9N6CAL2SrAXFg=";
    };
- 
--  vllm-flash-attn = fetchFromGitHub {
--    owner = "vllm-project";
--    repo = "flash-attention";
--    rev = "013f0c4fc47e6574060879d9734c1df8c5c273bd";
--    sha256 = "sha256-5wYPIO9QgqpBqoL/L6dJKaSllgwldu9OeNRutDgcXvs=";
-+  vllm-flash-attn = stdenv.mkDerivation {
-+    pname = "vllm-flash-attn";
-+    version = "2.6.2-unstable-2024-09-21";
-+
-+    src = fetchFromGitHub {
-+      owner = "vllm-project";
-+      repo = "flash-attention";
-+      rev = "013f0c4fc47e6574060879d9734c1df8c5c273bd";
-+      sha256 = "sha256-5wYPIO9QgqpBqoL/L6dJKaSllgwldu9OeNRutDgcXvs=";
-+    };
-+
-+    dontConfigure = true;
-+
-+    # vllm-flash-attn normally relies on `git submodule update` to fetch cutlass
-+    buildPhase = ''
-+      rm -rf csrc/cutlass
-+      ln -sf ${cutlass} csrc/cutlass
-+    '';
-+
-+    installPhase = ''
-+      cp -rva . $out
-+    '';
+-  cp311 = {
+-    hash = "sha256-7OgCzzocECtT9juLyQ2UeXHEs4feryM8Ik7Y7zSh88s=";
++  "cp311-x86_64-linux" = {
++    platform = "manylinux2014_x86_64";
++    hash = "sha256-tCAnnKFPAswn/Fkv8fKNqaoIuWIxa/Zd3zcNuHcILpE=";
    };
- 
-   cpuSupport = !cudaSupport && !rocmSupport;
-@@ -127,6 +144,7 @@ buildPythonPackage rec {
-     substituteInPlace requirements*.txt pyproject.toml \
-       --replace-warn 'torch==2.4.0' 'torch==${lib.getVersion torch}' \
-       --replace-warn 'torch == 2.4.0' 'torch == ${lib.getVersion torch}' \
-+    
-   '';
+-  cp312 = {
+-    hash = "sha256-B1B9L5lh6NU5DA62Bt8kkhbvWvsf+BhVgfPpIEHWYpM=";
++  "cp312-x86_64-linux" = {
++    platform = "manylinux2014_x86_64";
++    hash = "sha256-AmjHvC6Ltu+buJaSmd61hXv2cr/LWdqV23SVqKUC+Lo=";
++  };
++  "cp310-aarch64-linux" = {
++    platform = "manylinux2014_aarch64";
++    hash = "sha256-ruf/GJ/VJTDQILE8Xn5tpV5lRWGTo0nTljWnKYHlIds=";
++  };
++  "cp311-aarch64-linux" = {
++    platform = "manylinux2014_aarch64";
++    hash = "sha256-YCmOGZ2ZONO+dBjgZFquMS8Sg+MRI5kQU9NtD/Hk7EM=";
++  };
++  "cp312-aarch64-linux" = {
++    platform = "manylinux2014_aarch64";
++    hash = "sha256-dc2aH28zKsANdxVLJL049LRqTmAM0CokQOabkYJztHU=";
+   };
+ }
+diff --git a/pkgs/development/python-modules/ray/default.nix b/pkgs/development/python-modules/ray/default.nix
+index 41bfd53c9bf0..55b214ad1549 100644
+--- a/pkgs/development/python-modules/ray/default.nix
++++ b/pkgs/development/python-modules/ray/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   pythonOlder,
+   pythonAtLeast,
+@@ -67,7 +68,7 @@ buildPythonPackage rec {
+   src =
+     let
+       pyShortVersion = "cp${builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion}";
+-      binary-hash = (import ./binary-hashes.nix)."${pyShortVersion}" or { };
++      platform-binary-hash = (import ./binary-hashes.nix)."${pyShortVersion}-${stdenv.hostPlatform.system}" or { };
+     in
+     fetchPypi (
+       {
+@@ -75,9 +76,8 @@ buildPythonPackage rec {
+         dist = pyShortVersion;
+         python = pyShortVersion;
+         abi = pyShortVersion;
+-        platform = "manylinux2014_x86_64";
+       }
+-      // binary-hash
++      // platform-binary-hash
+     );
  
    nativeBuildInputs = [
-@@ -210,21 +228,22 @@ buildPythonPackage rec {
-   cmakeFlags = [
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CUTLASS" "${lib.getDev cutlass}")
-     (lib.cmakeFeature "VLLM_FLASH_ATTN_SRC_DIR" "${lib.getDev vllm-flash-attn}")
--    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_ONEDNN" "${lib.getDev oneDNN}")
-+  ] ++ lib.optionals cudaSupport [
-     (lib.cmakeFeature "CUDA_TOOLKIT_ROOT_DIR" "${symlinkJoin {
-       name = "cuda-merged-${cudaPackages.cudaVersion}";
-       paths = builtins.concatMap getAllOutputs mergedCudaLibraries;
-     }}")
--  ] ++ lib.optionals cudaSupport [
-     (lib.cmakeFeature "CAFFE2_USE_CUDNN" "ON")
-     (lib.cmakeFeature "CAFFE2_USE_CUFILE" "ON")
-     (lib.cmakeFeature "CUTLASS_ENABLE_CUBLAS" "ON")
-+  ] ++ lib.optionals cpuSupport [
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_ONEDNN" "${lib.getDev oneDNN}")
-   ];
- 
-   env =
-     lib.optionalAttrs cudaSupport {
-       VLLM_TARGET_DEVICE = "cuda";
--      # CUDA_HOME = "${lib.getDev cudaPackages.cuda_nvcc}";
-+      CUDA_HOME = "${lib.getDev cudaPackages.cuda_nvcc}";
-     }
-     // lib.optionalAttrs rocmSupport {
-       VLLM_TARGET_DEVICE = "rocm";
+@@ -163,6 +163,6 @@ buildPythonPackage rec {
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ billhuang ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-linux" "aarch64-linux" ];
+   };
+ }

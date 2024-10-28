@@ -1,29 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mailhog: add setSendmail option
-Date: Mon, 28 Oct 2024 15:07:41 +0000
-Message-ID: <339283.rc1819242764@nixpkgs.nixlore.dev>
-In-Reply-To: <339283.patch.5e83e20cb788@nixpkgs.nixlore.dev>
-References: <339283@nixpkgs.nixlore.dev> <339283.patch.5e83e20cb788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beatsabermodmanager: 0.0.5 -> 0.0.7
+Date: Mon, 28 Oct 2024 21:56:08 +0000
+Message-ID: <339370.c2442716174@nixpkgs.nixlore.dev>
+In-Reply-To: <339370@nixpkgs.nixlore.dev>
+References: <339370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339283#discussion_r1819242764
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339370#issuecomment-2442716174
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/mailhog.nix b/nixos/modules/services/mail/mailhog.nix
-> @@ -8,26 +13,40 @@ let
-> [...]
-> -      "-maildir-path $STATE_DIRECTORY"
-> +    ]
-> +    ++ lib.optional (cfg.storage == "maildir") "-maildir-path $STATE_DIRECTORY"
->      ++ cfg.extraArgs
->    );
->  
-> +  mhsendmail = pkgs.writeShellScriptBin "mailhog-sendmail" ''
-> +    ${lib.getExe pkgs.mailhog} sendmail $@
+## `nixpkgs-review` result
 
-```suggestion
-    exec ${lib.getExe pkgs.mailhog} sendmail $@
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 339370`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- beatsabermodmanager

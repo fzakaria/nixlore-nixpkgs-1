@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] parpd: init 2.3.0
-Date: Mon, 28 Oct 2024 11:06:59 +0000
-Message-ID: <346418.rc1818858346@nixpkgs.nixlore.dev>
+Date: Mon, 28 Oct 2024 12:13:14 +0000
+Message-ID: <346418.rc1818953553@nixpkgs.nixlore.dev>
 In-Reply-To: <346418.rc1818845283@nixpkgs.nixlore.dev>
 References: <346418@nixpkgs.nixlore.dev> <346418.rc1818845283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346418#discussion_r1818858346
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346418#discussion_r1818953553
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "Proxy ARP Daemon that complies with RFC 1027";
 > +    maintainers = with lib.maintainers; [ bot-wxt1221 ];
 
-Well it says "Bot is not a bot." so he isn't a bot
+How can I show I'm not a bot now.

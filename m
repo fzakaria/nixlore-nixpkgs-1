@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: 1.16.3 -> 1.17.3
-Date: Sun, 27 Oct 2024 18:29:49 +0000
-Message-ID: <309015.closed.1730053789@nixpkgs.nixlore.dev>
-In-Reply-To: <309015@nixpkgs.nixlore.dev>
-References: <309015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/klipper: fix serial value inheritance
+Date: Mon, 28 Oct 2024 13:13:57 +0000
+Message-ID: <308661.r2399043014@nixpkgs.nixlore.dev>
+In-Reply-To: <308661@nixpkgs.nixlore.dev>
+References: <308661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309015
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308661#pullrequestreview-2399043014
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

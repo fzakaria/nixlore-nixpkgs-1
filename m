@@ -1,28 +1,27 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] q2pro: init at r3510
-Date: Sun, 27 Oct 2024 20:06:17 +0000
-Message-ID: <286460.rc1818172104@nixpkgs.nixlore.dev>
-In-Reply-To: <286460.rc1477977880@nixpkgs.nixlore.dev>
-References: <286460@nixpkgs.nixlore.dev> <286460.rc1477977880@nixpkgs.nixlore.dev>
+Date: Mon, 28 Oct 2024 12:22:17 +0000
+Message-ID: <286460.rc1818965880@nixpkgs.nixlore.dev>
+In-Reply-To: <286460.patch.2ff03b2eb206@nixpkgs.nixlore.dev>
+References: <286460@nixpkgs.nixlore.dev> <286460.patch.2ff03b2eb206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286460#discussion_r1818172104
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286460#discussion_r1818965880
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/q2/q2pro/package.nix b/pkgs/by-name/q2/q2pro/package.nix
-> @@ -0,0 +1,87 @@
+> @@ -0,0 +1,108 @@
 > [...]
-> +    SDL2
-> +    libogg
-> +    libvorbis
-> +    ffmpeg
-> +  ] ++ lib.optionals stdenv.isLinux [
-> +    openal
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    openalSoft
+> +  versionCheckHook,
+> +  x11Support ? stdenv.isLinux,
+> +  waylandSupport ? stdenv.isLinux,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: rec {
+> +  pname = "q2pro";
+> +  version = "r3510";
 
-no longer relevant as the author [recommends using openal-soft for all cases]:(https://github.com/skullernet/q2pro/blob/r3510/INSTALL.md)
-> OpenAL sound backend requires OpenAL Soft development headers for compilation. At runtime, OpenAL library from any vendor can be used (but OpenAL Soft is strongly recommended).
+version should not prefix with a letter, see https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning

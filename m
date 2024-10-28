@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to work with appimages
-Date: Mon, 28 Oct 2024 16:36:21 +0000
-Message-ID: <350842.c2442086167@nixpkgs.nixlore.dev>
-In-Reply-To: <350842@nixpkgs.nixlore.dev>
-References: <350842@nixpkgs.nixlore.dev>
+Subject: Re: Steam: UpdateUI: skip show logodlmopen steamui.so failed: /lib32/libcairo.so.2: undefined symbol: pixman_image_set_dither
+Date: Mon, 28 Oct 2024 16:36:56 +0000
+Message-ID: <351023.c2442087553@nixpkgs.nixlore.dev>
+In-Reply-To: <351023@nixpkgs.nixlore.dev>
+References: <351023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350842#issuecomment-2442086167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351023#issuecomment-2442087553
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

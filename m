@@ -1,17 +1,15 @@
-From: "unhitched9271" <unhitched9271@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rename `openzfs_unstable` to `openzfs_staging`
-Date: Mon, 28 Oct 2024 11:14:04 +0000
-Message-ID: <342339.c2441293651@nixpkgs.nixlore.dev>
-In-Reply-To: <342339@nixpkgs.nixlore.dev>
-References: <342339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.sounddevice: 0.4.7 -> 0.5.1, convert to pyproject, fix cross
+Date: Mon, 28 Oct 2024 12:20:31 +0000
+Message-ID: <342258.c2441435328@nixpkgs.nixlore.dev>
+In-Reply-To: <342258@nixpkgs.nixlore.dev>
+References: <342258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342339#issuecomment-2441293651
-X-GitHub-Login: unhitched9271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342258#issuecomment-2441435328
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this package likely to be updated soon? Currently this package is at 2.2.6 (which is actually the current stable version)
-
-This version [zfs-2.3.0-rc2](https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0-rc2) is the only version that supports the current kernel version (now that 6_10 kernel is EOL).
+Rebased on master, added another version bump.

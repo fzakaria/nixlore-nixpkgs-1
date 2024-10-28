@@ -1,50 +1,71 @@
-From: "Lin Jian" <me@linj.tech>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] ci/request-reviews: fix headRef to point to the PR head
-Date: Mon, 28 Oct 2024 19:51:05 +0000
-Message-ID: <351967.patch.9af45a7f850c@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] ci/request-reviews: Avoid duplicates with different casings
+Date: Mon, 28 Oct 2024 19:51:06 +0000
+Message-ID: <351967.patch.80202bd4fab1@nixpkgs.nixlore.dev>
 In-Reply-To: <351967@nixpkgs.nixlore.dev>
 References: <351967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/9af45a7f850c1cd78bc0d850407e1b92684a38f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/80202bd4fab1f37f853d5eab3a843f6385e209b4
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, headRef points to the master branch of Nixpkgs, which
-basically means no code owner review will be requested.
+It's possible to have different casings in OWNERS, so we need to handle
+that
 
-The problem can be verified using the following command.
-
-$ DRY_MODE=1 ./ci/request-reviews/request-reviews.sh NixOS/nixpkgs 347973 ci/OWNERS
-[...]
-This PR touches 0 files
-Requesting reviews from: {
-  "reviewers": []
-}
-[...]
-
-Additionally, the comment about conflicts is removed thanks to the
-unambiguous way of specifying ref.
-
-(cherry picked from commit f4c6e1174c8ece4de32fcee3ab7ccb267b640ea7)
+(cherry picked from commit e612b89953ca26d1bff9b1a731e453389639cc10)
 ---
- ci/request-reviews/request-reviews.sh | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ ci/request-reviews/get-reviewers.sh | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/ci/request-reviews/request-reviews.sh b/ci/request-reviews/request-reviews.sh
-index 8a3d78a50d5f..b21354560242 100755
---- a/ci/request-reviews/request-reviews.sh
-+++ b/ci/request-reviews/request-reviews.sh
-@@ -60,9 +60,8 @@ git -C "$tmp/nixpkgs.git" remote add fork https://github.com/"$prRepo".git
- git -C "$tmp/nixpkgs.git" config remote.fork.partialclonefilter tree:0
- git -C "$tmp/nixpkgs.git" config remote.fork.promisor true
+diff --git a/ci/request-reviews/get-reviewers.sh b/ci/request-reviews/get-reviewers.sh
+index be0fd10c5b22..1107edd9e6f1 100755
+--- a/ci/request-reviews/get-reviewers.sh
++++ b/ci/request-reviews/get-reviewers.sh
+@@ -35,6 +35,7 @@ log "This PR touches ${#touchedFiles[@]} files"
+ git -C "$gitRepo" show "$baseRef":"$ownersFile" > "$tmp"/codeowners
  
--# Our local branches mirror Nixpkgs, so make sure to not try to update any to avoid conflicts
- git -C "$tmp/nixpkgs.git" fetch --no-tags fork "$prBranch"
--headRef=$(git -C "$tmp/nixpkgs.git" rev-parse HEAD)
-+headRef=$(git -C "$tmp/nixpkgs.git" rev-parse refs/remotes/fork/"$prBranch")
+ # Associative array with the user as the key for easy de-duplication
++# Make sure to always lowercase keys to avoid duplicates with different casings
+ declare -A users=()
  
- log "Checking correctness of the base branch"
- if ! "$SCRIPT_DIR"/verify-base-branch.sh "$tmp/nixpkgs.git" "$headRef" "$baseRepo" "$baseBranch" "$prRepo" "$prBranch" | tee "$tmp/invalid-base-error" >&2; then
+ for file in "${touchedFiles[@]}"; do
+@@ -87,20 +88,20 @@ for file in "${touchedFiles[@]}"; do
+             log "Team $entry has these members: ${members[*]}"
+ 
+             for user in "${members[@]}"; do
+-                users[$user]=
++                users[${user,,}]=
+             done
+         else
+             # Everything else is a user
+-            users[$entry]=
++            users[${entry,,}]=
+         fi
+     done
+ 
+ done
+ 
+ # Cannot request a review from the author
+-if [[ -v users[$prAuthor] ]]; then
++if [[ -v users[${prAuthor,,}] ]]; then
+     log "One or more files are owned by the PR author, ignoring"
+-    unset 'users[$prAuthor]'
++    unset 'users[${prAuthor,,}]'
+ fi
+ 
+ gh api \
+@@ -111,9 +112,9 @@ gh api \
+ 
+ # And we don't want to rerequest reviews from people who already reviewed
+ while read -r user; do
+-    if [[ -v users[$user] ]]; then
++    if [[ -v users[${user,,}] ]]; then
+         log "User $user is a code owner but has already left a review, ignoring"
+-        unset 'users[$user]'
++        unset 'users[${user,,}]'
+     fi
+ done < "$tmp/already-reviewed-by"
+ 

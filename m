@@ -1,17 +1,41 @@
-From: "ludat" <ludat@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotbot: fix build
-Date: Mon, 28 Oct 2024 00:16:31 +0000
-Message-ID: <351656.c2440238959@nixpkgs.nixlore.dev>
-In-Reply-To: <351656@nixpkgs.nixlore.dev>
-References: <351656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sway-unwrapped: 1.9 -> 1.10
+Date: Mon, 28 Oct 2024 00:19:17 +0000
+Message-ID: <351752.r2397677649@nixpkgs.nixlore.dev>
+In-Reply-To: <351752@nixpkgs.nixlore.dev>
+References: <351752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351656#issuecomment-2440238959
-X-GitHub-Login: ludat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351752#pullrequestreview-2397677649
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR @Bot-wxt1221, I've been meaning to get into this but I don't have the time.
+Approved.
 
-If you update the package does it still use the wrong version of pytest? I raised an issue on their repo and they told me that the reason the tests weren't running is that they should actually run with `tox` instead of `pytest` directly, can you try that?
+Works for me. Tested with this overlay:
+```nix
+  sway-unwrapped =
+    (prev.sway-unwrapped.override { wlroots = final.wlroots_0_18; }).overrideAttrs
+      (
+        finalAttrs: prevAttrs: {
+          version = "1.10";
+          src = prevAttrs.src.override {
+            hash = "sha256-PzeU/niUdqI6sf2TCG19G2vNgAZJE5JCyoTwtO9uFTk=";
+          };
+
+          mesonFlags =
+            let
+              inherit (final.lib.strings) mesonEnable mesonOption;
+              sd-bus-provider = if finalAttrs.systemdSupport then "libsystemd" else "basu";
+            in
+            [
+              (mesonOption "sd-bus-provider" sd-bus-provider)
+              (mesonEnable "tray" finalAttrs.trayEnabled)
+            ];
+        }
+      );
+```
+
+Reviewed-by: MithicSpirit <MithicSpirit@users.noreply.github.com>

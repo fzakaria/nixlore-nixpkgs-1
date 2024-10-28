@@ -1,27 +1,98 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsForQt5.qtbase: fix Darwin build by removing obsolete patches
-Date: Mon, 28 Oct 2024 22:37:43 +0000
-Message-ID: <351984.rc1819858813@nixpkgs.nixlore.dev>
-In-Reply-To: <351984.rc1819833111@nixpkgs.nixlore.dev>
-References: <351984@nixpkgs.nixlore.dev> <351984.rc1819833111@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python3Packages.pedalboard
+Date: Mon, 28 Oct 2024 22:38:42 +0000
+Message-ID: <351988.c2442805530@nixpkgs.nixlore.dev>
+In-Reply-To: <351988@nixpkgs.nixlore.dev>
+References: <351988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351984#discussion_r1819858813
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351988#issuecomment-2442805530
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-> @@ -146,13 +149,26 @@ stdenv.mkDerivation (finalAttrs: ({
-> [...]
-> +        mkspecs/features/mac/default_pre.prf \
-> +        mkspecs/features/mac/sdk.mk \
-> +        mkspecs/features/mac/sdk.prf
-> +      do
-> +        substituteInPlace "$file" \
-> +          --replace-quiet '/usr/bin/xcode-select' '${lib.getBin xcbuild}/bin/xcode-select' \
-> +          --replace-quiet '/usr/bin/xcrun' '${lib.getBin xcbuild}/bin/xcrun' \
-> +          --replace-quiet '/usr/libexec/PlistBuddy' '${lib.getBin xcbuild}/bin/PlistBuddy'
+Possible implementation which does not work on x86 NixOS-unstable:
+```nix
+{ lib
+, python3
+, fetchgit
+, fetchFromGitHub
+, juce
+, stdenv
+, libcxx
+, darwin
+, pcre
+}:
 
-Sure, why not. (Pushed some miscellaneous other fixes and building again.)
+let
+  # Pedalboard still assumes JUCE 6.
+  juce6 = juce.overrideAttrs (attrs: {
+    version = "6.1.4";
+    src = fetchFromGitHub {
+      owner = "juce-framework";
+      repo = "juce";
+      rev = "ddaa09110392a4419fecbb6d3022bede89b7e841";
+      hash = "sha256-XXG5BHLjYHFX4SE+GR0p+4p3lpvQZVRyUv080eRmvtA=";
+    };
+  });
+in
+python3.pkgs.buildPythonPackage rec {
+  pname = "pedalboard";
+  version = "0.8.3";
+  pyproject = true;
+
+  NIX_CFLAGS_COMPILE = lib.optionals stdenv.isDarwin [
+    "-I${lib.getDev libcxx}/include/c++/v1"
+    "-I${juce6}/share/juce/modules"
+    "-I${juce6}/share/juce/modules/juce_audio_processors/format_types/VST3_SDK"
+  ];
+
+  src = fetchgit {
+    url = "https://github.com/spotify/pedalboard.git";
+    rev = "v${version}";
+    hash = "sha256-kp2PJ3dadfbsxtAogYnwc0dzfEbmET/tIUP0M9B0Udg=";
+    fetchSubmodules = true;
+  };
+
+  nativeBuildInputs = with python3.pkgs; [
+    setuptools
+    wheel
+    pybind11
+    juce6
+    pcre
+  ];
+
+  propagatedBuildInputs = with python3.pkgs; [
+    numpy
+    setuptools
+    wheel
+    pybind11
+    juce6
+  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+    Accelerate
+    AudioToolbox
+    AudioUnit
+    Carbon
+    Cocoa
+    CoreAudio
+    CoreAudioKit
+    CoreServices
+    DiscRecording
+    MetalKit
+    WebKit
+  ]);
+
+  pythonImportsCheck = [ "pedalboard" ];
+
+  meta = with lib; {
+    description = "A Python library for working with audio";
+    homepage = "https://github.com/spotify/pedalboard";
+    license = licenses.gpl3Only;
+    maintainers = with maintainers; [ carlthome ];
+    mainProgram = "pedalboard";
+  };
+}
+```
+from 
+ https://github.com/carlthome/mirpkgs/pull/1

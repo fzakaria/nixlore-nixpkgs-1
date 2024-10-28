@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/transmission: improvements
-Date: Mon, 28 Oct 2024 14:49:48 +0000
-Message-ID: <350085.c2441807004@nixpkgs.nixlore.dev>
-In-Reply-To: <350085@nixpkgs.nixlore.dev>
-References: <350085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xschem: 3.4.4 -> 3.4.5
+Date: Mon, 28 Oct 2024 14:51:45 +0000
+Message-ID: <350226.merged.1730127105@nixpkgs.nixlore.dev>
+In-Reply-To: <350226@nixpkgs.nixlore.dev>
+References: <350226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350085#issuecomment-2441807004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350226
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have to wait until after NixOS 24.11 as this is a breaking change and not a trivial fix.
+Merged into master as b9bef336b2154bec8897f9b38b6edd1496fa2177.

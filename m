@@ -1,35 +1,36 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] texlive: 2023-final -> 2024.20241027
-Date: Mon, 28 Oct 2024 01:47:25 +0000
-Message-ID: <351790.patch.7cd5f8cda004@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.manim: don't depend on texlive.ms
+Date: Mon, 28 Oct 2024 01:47:26 +0000
+Message-ID: <351790.patch.9cae926b64e8@nixpkgs.nixlore.dev>
 In-Reply-To: <351790@nixpkgs.nixlore.dev>
 References: <351790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351790/commits/7cd5f8cda00425cd4ed283642f9a297a17a8f6b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351790/commits/9cae926b64e8bc770383adcb9976a75636ec7b87
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+According to https://new.ctan.org/pkg/ms it was split into other
+packages.
+
+According to
+https://github.com/3b1b/manim/blob/master/manimlib/tex_templates.yml
+only ragged2e is used (already depended on).
 ---
- pkgs/test/texlive/default.nix                 |    6 +-
- pkgs/tools/typesetting/tex/texlive/bin.nix    |   65 +-
- .../tools/typesetting/tex/texlive/default.nix |   41 +-
- .../typesetting/tex/texlive/fixed-hashes.nix  | 1240 ++--
- pkgs/tools/typesetting/tex/texlive/tl2nix.sed |    2 +
- .../tex/texlive/tlpdb-overrides.nix           |   34 +-
- pkgs/tools/typesetting/tex/texlive/tlpdb.nix  | 6224 ++++++++++-------
- 7 files changed, 4454 insertions(+), 3158 deletions(-)
+ pkgs/development/python-modules/manim/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-[nixlore: this patch is 1297359 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
-diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-diff --git a/pkgs/tools/typesetting/tex/texlive/fixed-hashes.nix b/pkgs/tools/typesetting/tex/texlive/fixed-hashes.nix
-diff --git a/pkgs/tools/typesetting/tex/texlive/tl2nix.sed b/pkgs/tools/typesetting/tex/texlive/tl2nix.sed
-diff --git a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
-diff --git a/pkgs/tools/typesetting/tex/texlive/tlpdb.nix b/pkgs/tools/typesetting/tex/texlive/tlpdb.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/7cd5f8cda00425cd4ed283642f9a297a17a8f6b6.patch
+diff --git a/pkgs/development/python-modules/manim/default.nix b/pkgs/development/python-modules/manim/default.nix
+index 8ebb32020b1f..1cf47a981770 100644
+--- a/pkgs/development/python-modules/manim/default.nix
++++ b/pkgs/development/python-modules/manim/default.nix
+@@ -153,7 +153,6 @@ let
+       everysel
+       preview
+       doublestroke
+-      ms
+       setspace
+       rsfs
+       relsize

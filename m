@@ -1,24 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 8.10 -> 8.10.2
-Date: Mon, 28 Oct 2024 09:36:46 +0000
-Message-ID: <351437.c2441062098@nixpkgs.nixlore.dev>
-In-Reply-To: <351437@nixpkgs.nixlore.dev>
-References: <351437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-json-widget: init at 2.0.1
+Date: Mon, 28 Oct 2024 09:42:41 +0000
+Message-ID: <351419.rc1818724048@nixpkgs.nixlore.dev>
+In-Reply-To: <351419.rc1818125199@nixpkgs.nixlore.dev>
+References: <351419@nixpkgs.nixlore.dev> <351419.rc1818125199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351437#issuecomment-2441062098
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351419#discussion_r1818724048
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/django-json-widget/default.nix b/pkgs/development/python-modules/django-json-widget/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +  pythonImportCheck = [ "django_json_widget" ];
+> +
+> +  meta = {
+> +    description = "Alternative widget that makes it easy to edit the jsonfield field of django";
+> +    homepage = "https://github.com/jmrivas86/django-json-widget";
+> +    changelog = "https://github.com/jmrivas86/django-json-widget/blob/v${version}/CHANGELOG.rst";
+> +    license = lib.licenses.mit;
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-351437-to-release-24.05 origin/release-24.05
-cd .worktree/backport-351437-to-release-24.05
-git switch --create backport-351437-to-release-24.05
-git cherry-pick -x d88011ab4d73752232374976ac7f3ee9d35f111c
-```
+Added a note and a reference to upstream issue https://github.com/jmrivas86/django-json-widget/issues/93
+
+Thanks for pointing that out!

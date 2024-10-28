@@ -1,59 +1,86 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] shell.nix: Enable e.g. --arg nixpkgs ./.
-Date: Mon, 28 Oct 2024 19:50:47 +0000
-Message-ID: <351967.patch.b112355dd3e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] ci: Add default.nix with exposed pkgs
+Date: Mon, 28 Oct 2024 19:50:48 +0000
+Message-ID: <351967.patch.4bedbf85a97b@nixpkgs.nixlore.dev>
 In-Reply-To: <351967@nixpkgs.nixlore.dev>
 References: <351967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/b112355dd3e92393a2312456c4c3d80fdec3029e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351967/commits/4bedbf85a97b307cdb53b42f89e256fa1e7f5b55
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows shell.nix to be run with the latest tools instead of
-the pinned ones when desired, which is probably not very often,
-but useful nonetheless.
+Allows reusing it in more places
 
-(cherry picked from commit b07c44198798fdd9f51c9ba34dc4811b857e56d4)
+(cherry picked from commit 1700d0058809db5fa3bf64cdde79c1f417d760ea)
 ---
- shell.nix | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ ci/default.nix | 27 +++++++++++++++++++++++++++
+ shell.nix      | 15 ++-------------
+ 2 files changed, 29 insertions(+), 13 deletions(-)
+ create mode 100644 ci/default.nix
 
-diff --git a/shell.nix b/shell.nix
-index d9e94eb2816d..9913ff5dbc7d 100644
---- a/shell.nix
-+++ b/shell.nix
-@@ -4,17 +4,25 @@
- # because every time you change any file and do another `nix develop`,
- # it would create another copy of the entire ~500MB tree in the store.
- # See https://github.com/NixOS/nix/pull/6530 for the future
--{
--  system ? builtins.currentSystem,
--}:
-+#
-+# Note: We use a pinned Nixpkgs so that the tools are readily available even
-+# when making changes that would otherwise require a new build of those tools.
-+# If you'd like to test out changes to the tools themselves, you can pass
-+#
-+#     nix-shell --arg nixpkgs ./.
-+#
- let
-   pinnedNixpkgs = builtins.fromJSON (builtins.readFile ci/pinned-nixpkgs.json);
+diff --git a/ci/default.nix b/ci/default.nix
+new file mode 100644
+index 000000000000..fb5ca04fe728
+--- /dev/null
++++ b/ci/default.nix
+@@ -0,0 +1,27 @@
++let
++  pinnedNixpkgs = builtins.fromJSON (builtins.readFile ./pinned-nixpkgs.json);
 +in
 +{
 +  system ? builtins.currentSystem,
- 
--  nixpkgs = fetchTarball {
-+  nixpkgs ? fetchTarball {
-     url = "https://github.com/NixOS/nixpkgs/archive/${pinnedNixpkgs.rev}.tar.gz";
-     sha256 = pinnedNixpkgs.sha256;
--  };
--
-+  },
++
++  nixpkgs ? null,
 +}:
 +let
-   pkgs = import nixpkgs {
-     inherit system;
-     config = {};
++  nixpkgs' =
++    if nixpkgs == null then
++      fetchTarball {
++        url = "https://github.com/NixOS/nixpkgs/archive/${pinnedNixpkgs.rev}.tar.gz";
++        sha256 = pinnedNixpkgs.sha256;
++      }
++    else
++      nixpkgs;
++
++  pkgs = import nixpkgs' {
++    inherit system;
++    config = { };
++    overlays = [ ];
++  };
++in
++{
++  inherit pkgs;
++}
+diff --git a/shell.nix b/shell.nix
+index 9913ff5dbc7d..517e29c8b738 100644
+--- a/shell.nix
++++ b/shell.nix
+@@ -11,23 +11,12 @@
+ #
+ #     nix-shell --arg nixpkgs ./.
+ #
+-let
+-  pinnedNixpkgs = builtins.fromJSON (builtins.readFile ci/pinned-nixpkgs.json);
+-in
+ {
+   system ? builtins.currentSystem,
+-
+-  nixpkgs ? fetchTarball {
+-    url = "https://github.com/NixOS/nixpkgs/archive/${pinnedNixpkgs.rev}.tar.gz";
+-    sha256 = pinnedNixpkgs.sha256;
+-  },
++  nixpkgs ? null,
+ }:
+ let
+-  pkgs = import nixpkgs {
+-    inherit system;
+-    config = {};
+-    overlays = [];
+-  };
++  inherit (import ./ci { inherit nixpkgs system; }) pkgs;
+ in
+ pkgs.mkShellNoCC {
+   packages = [

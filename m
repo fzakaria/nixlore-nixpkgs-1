@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mugiwarix" <mugiwarix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6packages.qtwayland: Update wayland.xml to version 1.23.0
-Date: Tue, 22 Oct 2024 11:32:33 +0000
-Message-ID: <337913.c2429033298@nixpkgs.nixlore.dev>
-In-Reply-To: <337913@nixpkgs.nixlore.dev>
-References: <337913@nixpkgs.nixlore.dev>
+Subject: Re: Burpsuite integrated browser doesn't work (unstable channel, version 2024.6.6)
+Date: Mon, 28 Oct 2024 08:50:41 +0000
+Message-ID: <338013.reopened.1730105441@nixpkgs.nixlore.dev>
+In-Reply-To: <338013@nixpkgs.nixlore.dev>
+References: <338013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337913#issuecomment-2429033298
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338013
+X-GitHub-Login: mugiwarix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this was always the intended long term solution.
+Reopened.

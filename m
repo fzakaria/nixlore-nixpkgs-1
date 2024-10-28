@@ -1,15 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] arrow-cpp: 17.0.0 -> 18.0.0
-Date: Mon, 28 Oct 2024 11:56:44 +0000
-Message-ID: <351868.c2441379566@nixpkgs.nixlore.dev>
-In-Reply-To: <351868@nixpkgs.nixlore.dev>
-References: <351868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpdPackages.php: 8.2.24 -> 8.2.25
+Date: Mon, 28 Oct 2024 11:58:48 +0000
+Message-ID: <351777.merged.1730116728@nixpkgs.nixlore.dev>
+In-Reply-To: <351777@nixpkgs.nixlore.dev>
+References: <351777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868#issuecomment-2441379566
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351777
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, I'd like to enable support for the Azure Filesystem Integration. But someone needs to take a look at #348202.
+Merged into master as aa2b1d21f4825f5159f8edbb0589d6c7a4dfdeec.

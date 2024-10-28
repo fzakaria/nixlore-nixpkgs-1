@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aymanbagabas" <aymanbagabas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.{langchain,langchain-core,langchain-community,langchain-openai} update to latest 20241023
-Date: Mon, 28 Oct 2024 02:04:15 +0000
-Message-ID: <350758.merged.1730081055@nixpkgs.nixlore.dev>
-In-Reply-To: <350758@nixpkgs.nixlore.dev>
-References: <350758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre-server: add extraFlags and openFirewall options
+Date: Mon, 28 Oct 2024 02:18:32 +0000
+Message-ID: <350717.rc1818289675@nixpkgs.nixlore.dev>
+In-Reply-To: <350717.rc1815681736@nixpkgs.nixlore.dev>
+References: <350717@nixpkgs.nixlore.dev> <350717.rc1815681736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350758
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350717#discussion_r1818289675
+X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e9d8be92da7d82db86a7d9dce996b4577870484.
+> diff --git a/nixos/modules/services/misc/calibre-server.nix b/nixos/modules/services/misc/calibre-server.nix
+> @@ -94,8 +110,8 @@ in
+>          };
+>  
+>          userDb = lib.mkOption {
+> -          default = null;
+> -          type = lib.types.nullOr lib.types.path;
+> +          default = "";
+
+Done

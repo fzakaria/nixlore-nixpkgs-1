@@ -1,57 +1,51 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_jackline:_2024-02-28_=E2=86=92_2024-10-21?=
-Date: Mon, 28 Oct 2024 06:53:37 +0000
-Message-ID: <351819.patch.ad7da5d0408c@nixpkgs.nixlore.dev>
-In-Reply-To: <351819@nixpkgs.nixlore.dev>
-References: <351819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bb: fix darwin / clang
+Date: Mon, 28 Oct 2024 06:58:23 +0000
+Message-ID: <351820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351819/commits/ad7da5d0408cd5b9b211057935114d322826722c
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351820
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/jackline/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+- autoreconfHook
+- add missing headers needed for function prototypes.
+- remove regparm for clang
 
-diff --git a/pkgs/applications/networking/instant-messengers/jackline/default.nix b/pkgs/applications/networking/instant-messengers/jackline/default.nix
-index c015c9ac06f6..fd830858ea7b 100644
---- a/pkgs/applications/networking/instant-messengers/jackline/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jackline/default.nix
-@@ -4,15 +4,15 @@ with ocamlPackages;
- 
- buildDunePackage rec {
-   pname = "jackline";
--  version = "unstable-2024-02-28";
-+  version = "unstable-2024-10-21";
- 
--  minimalOCamlVersion = "4.08";
-+  minimalOCamlVersion = "4.13";
- 
-   src = fetchFromGitHub {
-     owner  = "hannesm";
-     repo   = "jackline";
--    rev  = "31b90275a5f848cfc8c4f5b75e7d1933bec37852";
--    hash = "sha256-G2jjsc/i9Qgo0TP+ZE4gB/1cjuZ9l8R7e59K2DGD5GY=";
-+    rev  = "cf6b26e37e37b0b48be9fd2e74fc563375f757f0";
-+    hash = "sha256-6QZZ77C1G3x/GOJsUEQMrCatVsyyxNjq36ez/TgeHSY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,7 +39,6 @@ buildDunePackage rec {
-     uuseg
-     uutf
-     dns-client
--    cstruct
-     base64
-     happy-eyeballs-lwt
-     ppx_sexp_conv
-@@ -51,6 +50,5 @@ buildDunePackage rec {
-     mainProgram = "jackline";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ sternenseemann ];
--    broken = true; # Not compatible with mirage-crypto ≥ 1.0
-   };
- }
+https://hydra.nixos.org/build/273786787
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351820
+base-commit: 49341a2f279f087d95afaea025524911020fe8a0

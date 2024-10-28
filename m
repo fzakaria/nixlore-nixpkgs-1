@@ -1,16 +1,21 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] smlnj: 110.95 -> 110.99.6.1
-Date: Mon, 28 Oct 2024 15:43:08 +0000
-Message-ID: <329975.c2441950449@nixpkgs.nixlore.dev>
+Date: Mon, 28 Oct 2024 18:55:05 +0000
+Message-ID: <329975.c2442381157@nixpkgs.nixlore.dev>
 In-Reply-To: <329975@nixpkgs.nixlore.dev>
 References: <329975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329975#issuecomment-2441950449
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329975#issuecomment-2442381157
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed now.
-Regarding the update script, I have a Perl script that I can use to manually update the nix file, but unfortunately there aren't many examples of packages with update scripts which have multiple hashes to update. Can take a look [here](https://github.com/Skyb0rg007/nixpkgs/blob/smlnj-updater/pkgs/development/compilers/smlnj/updater.pl) if that's something worthwhile to add, though with SML/NJ only updating once a month it's fine to keep it manual for now.
+An example of updating multiple hashes is here, in another package I maintain, if you're interested: https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/tools/build-managers/buck2
+
+In short, I'd recommend you just generate `.json` file somehow and then just use `builtins.fromJSON (builtins.readFile ./hashes.json)` in order to read the JSON into a nix attribute set. Handling everything from there is something I'm sure you can figure out.
+
+Update scripts like this are a little fragile but it's often not too bad if you expect things won't change much e.g. as the maintainer of that package I know buck2 isn't going to change drastically, so it's worked reliably for months even though it just does `sed` and stuff.
+
+In any case I'll merge this once I see the CI go green.

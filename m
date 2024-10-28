@@ -1,111 +1,59 @@
-From: "zendo" <linzway@qq.com>
+From: "conroy-cheers" <conroy-cheers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fooyin: 0.7.2 -> 0.8.1
-Date: Mon, 28 Oct 2024 03:31:03 +0000
-Message-ID: <351804.patch.c02899bd8bff@nixpkgs.nixlore.dev>
-In-Reply-To: <351804@nixpkgs.nixlore.dev>
-References: <351804@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] python312Packages.vllm: 0.5.3.post1 -> 0.6.3.post1; add aarch64-linux support
+Date: Mon, 28 Oct 2024 03:31:54 +0000
+Message-ID: <351805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351804/commits/c02899bd8bffe2d469e7934f317b46a3fbd2dcf3
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351805
+X-GitHub-Login: conroy-cheers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fooyin/package.nix | 60 +++++++++++++++++++-----------
- 1 file changed, 38 insertions(+), 22 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/fo/fooyin/package.nix b/pkgs/by-name/fo/fooyin/package.nix
-index 16b440b115c1..f4723504c5cf 100644
---- a/pkgs/by-name/fo/fooyin/package.nix
-+++ b/pkgs/by-name/fo/fooyin/package.nix
-@@ -1,38 +1,52 @@
--{ stdenv
--, lib
--, fetchFromGitHub
--, cmake
--, pkg-config
--, alsa-lib
--, ffmpeg
--, kdePackages
--, kdsingleapplication
--, pipewire
--, taglib
--, libvgm
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  alsa-lib,
-+  ffmpeg,
-+  kdePackages,
-+  kdsingleapplication,
-+  pipewire,
-+  taglib,
-+  libvgm,
-+  libsndfile,
-+  libarchive,
-+  libopenmpt,
-+  game-music-emu,
-+  SDL2,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fooyin";
--  version = "0.7.2";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "ludouzi";
-     repo = "fooyin";
-     rev = "v" + finalAttrs.version;
--    hash = "sha256-9tNd0TDTxlm6jV2kkZGZbi8tZMj13jbp3+aKXOkNtIw=";
-+    hash = "sha256-pkzBuJkZs76m7I/9FPt5GxGa8v2CDNR8QAHaIAuKN4w=";
-   };
- 
-   buildInputs = [
--    alsa-lib
--    ffmpeg
--    kdsingleapplication
--    pipewire
-     kdePackages.qcoro
-     kdePackages.qtbase
-     kdePackages.qtsvg
-+    kdePackages.qtwayland
-     taglib
-+    ffmpeg
-+    kdsingleapplication
-+    # output plugins
-+    alsa-lib
-+    pipewire
-+    SDL2
-+    # input plugins
-     libvgm
-+    libsndfile
-+    libarchive
-+    libopenmpt
-+    game-music-emu
-   ];
- 
-   nativeBuildInputs = [
-@@ -51,11 +65,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   env.LANG = "C.UTF-8";
- 
--  meta = with lib; {
-+  meta = {
-     description = "Customisable music player";
-+    homepage = "https://www.fooyin.org/";
-+    downloadPage = "https://github.com/fooyin/fooyin";
-     mainProgram = "fooyin";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ peterhoeg ];
--    platforms = platforms.all;
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ peterhoeg ];
-+    platforms = lib.platforms.linux;
-   };
- })
+- **python312Packages.compressed-tensors: init at 0.7.1**
+- **python312Packages.mistral-common: init at 1.4.4**
+- **python312Packages.partial-json-parser: init at 0.2.1.1.post4**
+- **python312Packages.vllm: 0.5.3post1 -> 0.6.3.post1**
+- **python312Packages.cupy: add aarch64-linux support**
+- **python312Packages.ray: add aarch64-linux support**
+- **python312Packages.torch: add cuda_compat support on Jetson**
+
+Additionally adds aarch64-linux / Jetson support for `python312Packages.vllm` and its dependencies.
+
+WIP, may still have some issues. Has some overlap with #340321.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/351805
+base-commit: cb489037370eff61758bd483a7df8c5aee1c0ff2

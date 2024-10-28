@@ -1,55 +1,15 @@
-From: =?utf-8?q?Luukas_P=C3=B6rtfors?= <lajp@iki.fi>
+From: "RegularTetragon" <RegularTetragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enchant: compile with Voikko support
-Date: Mon, 28 Oct 2024 17:06:22 +0000
-Message-ID: <351937.patch.718eb8ff9548@nixpkgs.nixlore.dev>
-In-Reply-To: <351937@nixpkgs.nixlore.dev>
-References: <351937@nixpkgs.nixlore.dev>
+Subject: Re: Package request: posting
+Date: Mon, 28 Oct 2024 17:08:52 +0000
+Message-ID: <351936.c2442160900@nixpkgs.nixlore.dev>
+In-Reply-To: <351936@nixpkgs.nixlore.dev>
+References: <351936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351937/commits/718eb8ff9548b7ff0de55759d9b6c72e63e59282
-X-GitHub-Login: lajp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351936#issuecomment-2442160900
+X-GitHub-Login: RegularTetragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add (optional) support for the Voikko Finnish language processing library.
----
- pkgs/development/libraries/enchant/2.x.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/libraries/enchant/2.x.nix b/pkgs/development/libraries/enchant/2.x.nix
-index dbd7cefacb67..77d29fca7a8e 100644
---- a/pkgs/development/libraries/enchant/2.x.nix
-+++ b/pkgs/development/libraries/enchant/2.x.nix
-@@ -8,12 +8,14 @@
- , hunspell
- , hspell
- , nuspell
-+, libvoikko
- , unittest-cpp
- 
- , withHspell ? true
- , withAspell ? true
- , withHunspell ? true
- , withNuspell ? true
-+, withVoikko ? true
- , withAppleSpell ? stdenv.hostPlatform.isDarwin
- 
- , Cocoa
-@@ -45,6 +47,8 @@ stdenv.mkDerivation rec {
-     hunspell
-   ] ++ lib.optionals withNuspell [
-     nuspell
-+  ] ++ lib.optionals withVoikko [
-+    libvoikko
-   ] ++ lib.optionals withAppleSpell [
-     Cocoa
-   ];
-@@ -70,6 +74,7 @@ stdenv.mkDerivation rec {
-     (lib.withFeature withHspell "hspell")
-     (lib.withFeature withHunspell "hunspell")
-     (lib.withFeature withNuspell "nuspell")
-+    (lib.withFeature withVoikko "voikko")
-     (lib.withFeature withAppleSpell "applespell")
-   ];
- 
+This is a python package. The default way to install this is through uv or pipx. I tried to package this myself as a flake but couldn't work out the version constraints, or get the textual-autocomplete dependency fixed at all. Textual-autocomplete may need to be packaged separately to get this to work.

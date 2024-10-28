@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limesurvey: 6.4.1+240108 -> 6.6.5+240924
-Date: Mon, 28 Oct 2024 10:26:28 +0000
-Message-ID: <349113.c2441180294@nixpkgs.nixlore.dev>
-In-Reply-To: <349113@nixpkgs.nixlore.dev>
-References: <349113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cx-freeze: revert disable check from #340104
+Date: Mon, 28 Oct 2024 14:26:52 +0000
+Message-ID: <349213.c2441745501@nixpkgs.nixlore.dev>
+In-Reply-To: <349213@nixpkgs.nixlore.dev>
+References: <349213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349113#issuecomment-2441180294
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349213#issuecomment-2441745501
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #351857
+> `easyabc` is stuck with Python 3.9. Adding an override for `cx-freeze` (primarily for ignoring the supported Python releases) there would be needed at one point in the future. 
+
+I understand what youre saying, though upstream at the moment explicitly marks compatibility with older python versions. I think it should be fine to leave this as is until upstream eventually breaks compatibility, in which case we can perform the override as needed.

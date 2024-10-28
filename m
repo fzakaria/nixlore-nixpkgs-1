@@ -1,27 +1,17 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] supercell-wx: init at 0.4.8
-Date: Mon, 28 Oct 2024 07:25:07 +0000
-Message-ID: <316266.rc1818492738@nixpkgs.nixlore.dev>
-In-Reply-To: <316266.rc1818016671@nixpkgs.nixlore.dev>
-References: <316266@nixpkgs.nixlore.dev> <316266.rc1818016671@nixpkgs.nixlore.dev>
+Date: Mon, 28 Oct 2024 07:34:28 +0000
+Message-ID: <316266.r2398152336@nixpkgs.nixlore.dev>
+In-Reply-To: <316266@nixpkgs.nixlore.dev>
+References: <316266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316266#discussion_r1818492738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316266#pullrequestreview-2398152336
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/meteorology/supercell-wx/patches/skip-git-versioning.patch b/pkgs/applications/science/meteorology/supercell-wx/patches/skip-git-versioning.patch
-> @@ -0,0 +1,22 @@
-> [...]
-> +-    
-> +-    if not repo.is_dirty(submodules = False):
-> +-        copyrightYear = datetime.datetime.fromtimestamp(repo.head.commit.committed_date).year
-> +-    else:
-> +-        commitString  = commitString + "+dirty"
-> +-        copyrightYear = datetime.date.today().year
-> ++    commitString = "@rev@"
-> ++    copyrightYear = datetime.date.today().year
+Approved.
 
-If it's not too much effort, then yes.
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

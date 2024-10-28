@@ -1,27 +1,15 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nagiosPlugins.check_interfaces: init at 1.4.4
-Date: Mon, 28 Oct 2024 21:40:02 +0000
-Message-ID: <349568.rc1819801966@nixpkgs.nixlore.dev>
-In-Reply-To: <349568.rc1819651268@nixpkgs.nixlore.dev>
-References: <349568@nixpkgs.nixlore.dev> <349568.rc1819651268@nixpkgs.nixlore.dev>
+Subject: Re: nginx: avoid restarts and reload whenever possible
+Date: Mon, 28 Oct 2024 22:15:24 +0000
+Message-ID: <349604.c2442775705@nixpkgs.nixlore.dev>
+In-Reply-To: <349604@nixpkgs.nixlore.dev>
+References: <349604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349568#discussion_r1819801966
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349604#issuecomment-2442775705
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/nagios-plugins/check_interfaces/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_interfaces/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  postInstall = ''
-> +    # Remove unnecessary header files
-> +    rm --recursive $out/include
-> +  '';
-> +
-> +  passthru = {
-> +    updateScript = nix-update-script { };
-> +    tests.version = testers.testVersion {
-
-Thanks @RincewindsHat! I've updated to v1.4.4.
+Wrt the dependency on the acme services, perhaps you could factor out the dependencies on the `acme-finished.target`s so that it is on the reload service (nginx-config-reload.service) rather than the main service? I would be curious if [removing this line](https://github.com/NixOS/nixpkgs/blob/f2f325db4db75429056394863539d8f7d89d91fc/nixos/modules/services/web-servers/nginx/default.nix#L1239) causes the acme test suite to fail or not. If it doesn't, that might be an easy win, but I probably had my reasons for adding it ;)

@@ -1,32 +1,19 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: `earbuds`
-Date: Mon, 28 Oct 2024 10:04:08 +0000
-Message-ID: <351851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 1.9.25 -> 2.0.1
+Date: Mon, 28 Oct 2024 10:05:33 +0000
+Message-ID: <351772.c2441129760@nixpkgs.nixlore.dev>
+In-Reply-To: <351772@nixpkgs.nixlore.dev>
+References: <351772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351851
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351772#issuecomment-2441129760
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> We could patch in the fix, but I don't think that that's the right thing to do here.
+> We can find the bug trackers for the different projects and file bugs.
 
-A free CLI tool to control your [Galaxy Buds Live](https://www.samsung.com/us/business/support/owners/product/galaxy-buds-live/), [Galaxy Buds+](https://www.samsung.com/us/mobile/audio/galaxy-buds-plus/), [Galaxy Buds Pro](https://www.samsung.com/us/mobile/audio/galaxy-buds-pro/), [Galaxy Buds 2](https://www.samsung.com/us/mobile-audio/galaxy-buds2/) and [Galaxy Buds 2 Pro](https://www.samsung.com/us/mobile-audio/galaxy-buds2-pro/)
-
-**Metadata**
-
-* homepage URL: https://github.com/JojiiOfficial/LiveBudsCli
-* source URL: https://github.com/JojiiOfficial/LiveBudsCli
-* license: gpl3
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/351851
+I agree, let's share this information upstream. Feel free to ping me there too.
+Thanks for your investigation.

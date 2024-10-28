@@ -1,30 +1,15 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: 2.15.1 -> 2.16.0
-Date: Mon, 28 Oct 2024 18:12:35 +0000
-Message-ID: <351934.r2399843784@nixpkgs.nixlore.dev>
-In-Reply-To: <351934@nixpkgs.nixlore.dev>
-References: <351934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrpc: 3.4.0 -> 3.5.0; add systemd user service
+Date: Mon, 28 Oct 2024 18:14:07 +0000
+Message-ID: <351774.c2442297660@nixpkgs.nixlore.dev>
+In-Reply-To: <351774@nixpkgs.nixlore.dev>
+References: <351774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351934#pullrequestreview-2399843784
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351774#issuecomment-2442297660
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 351934`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- audiobookshelf
-
-Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>
+This is getting increasingly strange. If I use an older generation built before I updated on Oct 24, the bug doesn't appear, even if I run the exact same `result/bin/arrpc`.

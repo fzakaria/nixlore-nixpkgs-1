@@ -1,15 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqbit: 6.0.0 -> 7.0.1
-Date: Mon, 28 Oct 2024 10:13:43 +0000
-Message-ID: <350989.c2441150685@nixpkgs.nixlore.dev>
-In-Reply-To: <350989@nixpkgs.nixlore.dev>
-References: <350989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 17.2.9 -> 17.3.6
+Date: Mon, 28 Oct 2024 10:17:04 +0000
+Message-ID: <350915.merged.1730110624@nixpkgs.nixlore.dev>
+In-Reply-To: <350915@nixpkgs.nixlore.dev>
+References: <350915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350989#issuecomment-2441150685
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350915
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also totally unsure, I can take a closer look at some point, but not sure that will reveal anything to me
+Merged into master as b5315bf732a6dbf3f4c915271772e9847dfa2291.

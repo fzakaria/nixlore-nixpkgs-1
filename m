@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ben-PH" <Ben-PH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.langchain-community: relax `tenacity` dependency
-Date: Mon, 28 Oct 2024 18:01:40 +0000
-Message-ID: <351941.c2442272990@nixpkgs.nixlore.dev>
-In-Reply-To: <351941@nixpkgs.nixlore.dev>
-References: <351941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: rewrite env building
+Date: Mon, 28 Oct 2024 18:01:45 +0000
+Message-ID: <351928.rc1819514657@nixpkgs.nixlore.dev>
+In-Reply-To: <351928.patch.a182a5324382@nixpkgs.nixlore.dev>
+References: <351928@nixpkgs.nixlore.dev> <351928.patch.a182a5324382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351941#issuecomment-2442272990
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351928#discussion_r1819514657
+X-GitHub-Login: Ben-PH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python312Packages.langchain-community
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs b/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs
+> @@ -0,0 +1,274 @@
+> [...]
+> +    let refs = build_reference_map(attrs.graph);
+> +
+> +    let closure = collect_paths_with_priority(&attrs.paths, 1, &refs)?;
+> +    let closure32 = collect_paths_with_priority(&attrs.paths32, 2, &refs)?;
+> +
+> +    let plan = build_plan(closure, closure32)?;
+> +
+> +    let out_dir = env::var("out")?;
+
+Consider adding context to the `?` failures here.

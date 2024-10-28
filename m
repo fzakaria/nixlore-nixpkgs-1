@@ -1,17 +1,15 @@
-From: "amuckstot30" <amuckstot30@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 1.20.1 -> 1.21.1
-Date: Mon, 28 Oct 2024 19:21:53 +0000
-Message-ID: <349341.r2400007274@nixpkgs.nixlore.dev>
-In-Reply-To: <349341@nixpkgs.nixlore.dev>
-References: <349341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwlb: add option to set custom config.h
+Date: Mon, 28 Oct 2024 22:09:23 +0000
+Message-ID: <349363.merged.1730153363@nixpkgs.nixlore.dev>
+In-Reply-To: <349363@nixpkgs.nixlore.dev>
+References: <349363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349341#pullrequestreview-2400007274
-X-GitHub-Login: amuckstot30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349363
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: amuckstot30 <amuckstot30@users.noreply.github.com>
+Merged into master as 6d7be3ce107216668d2c75fdc700da26ebc80f35.

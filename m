@@ -1,17 +1,15 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nova: 3.10.2 -> 3.11
-Date: Mon, 28 Oct 2024 08:20:49 +0000
-Message-ID: <351748.r2398238029@nixpkgs.nixlore.dev>
-In-Reply-To: <351748@nixpkgs.nixlore.dev>
-References: <351748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.knocki: 0.3.5 -> 0.4.1
+Date: Mon, 28 Oct 2024 08:20:55 +0000
+Message-ID: <351707.merged.1730103655@nixpkgs.nixlore.dev>
+In-Reply-To: <351707@nixpkgs.nixlore.dev>
+References: <351707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351748#pullrequestreview-2398238029
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351707
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+Merged into master as 480f8b786cb0b34e713ebfd6d4e7960635583f8e.

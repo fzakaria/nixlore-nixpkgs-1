@@ -1,15 +1,15 @@
-From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: add tag `nomysql` and `nopgx` to match upstream
-Date: Tue, 29 Oct 2024 13:23:09 +0000
-Message-ID: <352068.c2444219388@nixpkgs.nixlore.dev>
-In-Reply-To: <352068@nixpkgs.nixlore.dev>
-References: <352068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: Update vulnerable gems where possible
+Date: Tue, 29 Oct 2024 13:24:49 +0000
+Message-ID: <352106.c2444224624@nixpkgs.nixlore.dev>
+In-Reply-To: <352106@nixpkgs.nixlore.dev>
+References: <352106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352068#issuecomment-2444219388
-X-GitHub-Login: MidAutumnMoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352106#issuecomment-2444224624
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa Negative. Reading https://github.com/caddyserver/caddy/pull/6655, I'd assume that caddy was never expected to utilize such functionality.
+Addresses #351833

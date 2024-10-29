@@ -1,15 +1,15 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.ChemmineOB: fix compile error
-Date: Tue, 29 Oct 2024 21:46:07 +0000
-Message-ID: <351013.c2445389858@nixpkgs.nixlore.dev>
-In-Reply-To: <351013@nixpkgs.nixlore.dev>
-References: <351013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] electron: updates
+Date: Tue, 29 Oct 2024 22:17:52 +0000
+Message-ID: <350984.c2445430904@nixpkgs.nixlore.dev>
+In-Reply-To: <350984@nixpkgs.nixlore.dev>
+References: <350984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351013#issuecomment-2445389858
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350984#issuecomment-2445430904
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-your latest attempt works on aarch64-darwin 👍
+Here's the one without your approval @yayayayaka :smile:

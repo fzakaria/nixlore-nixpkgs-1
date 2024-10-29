@@ -1,15 +1,17 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turbocase: init at 1.8.0
-Date: Tue, 29 Oct 2024 06:57:34 +0000
-Message-ID: <347257.c2443358396@nixpkgs.nixlore.dev>
-In-Reply-To: <347257@nixpkgs.nixlore.dev>
-References: <347257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podlet: init at 0.3.0
+Date: Tue, 29 Oct 2024 08:02:05 +0000
+Message-ID: <347281.r2401044840@nixpkgs.nixlore.dev>
+In-Reply-To: <347281@nixpkgs.nixlore.dev>
+References: <347281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347257#issuecomment-2443358396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347281#pullrequestreview-2401044840
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh heck... please don't make subtle mistake
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

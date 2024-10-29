@@ -1,65 +1,45 @@
-From: "6543" <6543@obermui.de>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kin-openapi: init at 0.128.0
-Date: Tue, 29 Oct 2024 12:40:22 +0000
-Message-ID: <352100.patch.05ad4067ee14@nixpkgs.nixlore.dev>
-In-Reply-To: <352100@nixpkgs.nixlore.dev>
-References: <352100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustdesk-flutter: 1.3.1 -> 1.3.2
+Date: Tue, 29 Oct 2024 12:41:09 +0000
+Message-ID: <352101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352100/commits/05ad4067ee147b8eb8953df070431194c4649e98
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352101
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
-(cherry picked from commit a88de6ff8c7a1fd07cafcffa76fba22b690a73ba)
----
- pkgs/by-name/ki/kin-openapi/package.nix | 38 +++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/ki/kin-openapi/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ki/kin-openapi/package.nix b/pkgs/by-name/ki/kin-openapi/package.nix
-new file mode 100644
-index 000000000000..6515189f95d2
---- /dev/null
-+++ b/pkgs/by-name/ki/kin-openapi/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+}:
-+buildGoModule rec {
-+  pname = "kin-openapi";
-+  version = "0.128.0";
-+  vendorHash = "sha256-yNS5Rtmxts4uOhMPTXCFRhe/dLPZZAtGKe/bNkOeIBw=";
-+
-+  src = fetchFromGitHub {
-+    owner = "getkin";
-+    repo = "kin-openapi";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-4pYrg75dFFdFS2SC1BvFoHcLFNGgBumXd3Vd7jHvUJg=";
-+  };
-+
-+  checkFlags =
-+    let
-+      # Skip tests that require network access
-+      skippedTests = [
-+        "TestExtraSiblingsInRemoteRef"
-+        "TestIssue495WithDraft04"
-+      ];
-+    in
-+    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
-+
-+  subPackages = [ "cmd/validate" ];
-+
-+  meta = {
-+    mainProgram = "validate";
-+    description = "Command line tool to validation openapi3 documents";
-+    homepage = "https://github.com/getkin/kin-openapi";
-+    changelog = "https://github.com/getkin/kin-openapi/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers._6543 ];
-+  };
-+}
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352101
+base-commit: 3f9734956d0f7866980e5b74f89025b061a86057

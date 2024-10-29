@@ -1,33 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-roborock: 2.6.1 -> 2.7.1
-Date: Tue, 29 Oct 2024 21:25:53 +0000
-Message-ID: <352198.c2445360026@nixpkgs.nixlore.dev>
-In-Reply-To: <352198@nixpkgs.nixlore.dev>
-References: <352198@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_warp-terminal_0.2024.10.15.08.02.stable=5F0?= =?utf-8?q?3_=E2=86=92_0.2024.10.23.14.49.stable=5F00?=
+Date: Tue, 29 Oct 2024 21:26:10 +0000
+Message-ID: <352183.c2445360432@nixpkgs.nixlore.dev>
+In-Reply-To: <352183@nixpkgs.nixlore.dev>
+References: <352183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352198#issuecomment-2445360026
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352183#issuecomment-2445360432
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hey @ProxyVT warp-terminal is already updated to `0.2024.10.23.14.49.stable_00` on Oct 24, 2024, you can find the PR here: https://github.com/NixOS/nixpkgs/pull/350987
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352198`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- home-assistant-component-tests.roborock
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.python-roborock
-- python311Packages.python-roborock.dist
-- python312Packages.python-roborock
-- python312Packages.python-roborock.dist
+You can track when it's going to arrive to unstable over here: https://nixpk.gs/pr-tracker.html?pr=350987

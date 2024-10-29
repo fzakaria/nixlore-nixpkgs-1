@@ -1,40 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] pretix.plugins.pages: 1.6.1 -> 1.6.2
-Date: Tue, 29 Oct 2024 15:29:31 +0000
-Message-ID: <352130.patch.b1c8f0d1ead8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python312Packages.fints: 4.1.0 -> 4.2.0
+Date: Tue, 29 Oct 2024 15:29:32 +0000
+Message-ID: <352130.patch.4440024a2546@nixpkgs.nixlore.dev>
 In-Reply-To: <352130@nixpkgs.nixlore.dev>
 References: <352130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352130/commits/b1c8f0d1ead84766a22939f318f79c3be6ce46ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352130/commits/4440024a2546de22c9a376ffab119c919eee920f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pretix/pretix-pages/compare/v1.6.1...v1.6.2
+https://github.com/raphaelm/python-fints/compare/v4.1.0...v4.2.0
 ---
- pkgs/by-name/pr/pretix/plugins/pages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/fints/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretix/plugins/pages.nix b/pkgs/by-name/pr/pretix/plugins/pages.nix
-index 0edc1f9c3489..97e409679385 100644
---- a/pkgs/by-name/pr/pretix/plugins/pages.nix
-+++ b/pkgs/by-name/pr/pretix/plugins/pages.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/fints/default.nix b/pkgs/development/python-modules/fints/default.nix
+index f63a5a37324c..deaaf1fd1adf 100644
+--- a/pkgs/development/python-modules/fints/default.nix
++++ b/pkgs/development/python-modules/fints/default.nix
+@@ -13,7 +13,7 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "pretix-pages";
--  version = "1.6.1";
-+  version = "1.6.2";
+-  version = "4.1.0";
++  version = "4.2.0";
+   pname = "fints";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "pretix";
-     repo = "pretix-pages";
+@@ -23,14 +23,10 @@ buildPythonPackage rec {
+     owner = "raphaelm";
+     repo = "python-fints";
      rev = "v${version}";
--    hash = "sha256-u2POt3v0OpjbauDCX8Uclvqd1+jujvVrzUIYrvDv/qI=";
-+    hash = "sha256-0pTFGCgtt/JGviTLsZFwgx93TD8ArLwZGfWoSYv5XuY=";
+-    hash = "sha256-1k6ZeYlv0vxNkqQse9vi/NT6ag3DJONKCWB594LvER0=";
++    hash = "sha256-BM57Ov36DEJVH5DBm/mJife16iaFfjlQrF0IXRziM2A=";
    };
  
-   build-system = [
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace-fail "enum-tools~=0.9.0" ""
+-    sed -i "/document_enum/d" fints/formals.py
+-  '';
++  pythonRemoveDeps = [ "enum-tools" ];
+ 
+   build-system = [ setuptools ];
+ 

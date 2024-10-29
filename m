@@ -1,19 +1,27 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acme: add TLS ALPN challenge
-Date: Tue, 29 Oct 2024 13:13:53 +0000
-Message-ID: <340136.r2401840442@nixpkgs.nixlore.dev>
-In-Reply-To: <340136@nixpkgs.nixlore.dev>
-References: <340136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autogluon: init at version 1.1.1
+Date: Tue, 29 Oct 2024 14:40:15 +0000
+Message-ID: <340365.c2444467034@nixpkgs.nixlore.dev>
+In-Reply-To: <340365@nixpkgs.nixlore.dev>
+References: <340365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340136#pullrequestreview-2401840442
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340365#issuecomment-2444467034
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Ok, that all makes sense. I'm happy to approve this now, but I would be pretty adamant that a test is written up for this feature + the edge cases it handles (one would be suffice). I'm happy to help.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>
+Command: `nixpkgs-review pr 340365`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- autogluon
+- autogluon.dist

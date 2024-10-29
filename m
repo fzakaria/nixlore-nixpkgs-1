@@ -1,30 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "8aed" <8aed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/README: add guidelines for committers
-Date: Tue, 29 Oct 2024 11:10:45 +0000
-Message-ID: <351744.rc1820595783@nixpkgs.nixlore.dev>
-In-Reply-To: <351744.patch.77c379fc15b1@nixpkgs.nixlore.dev>
-References: <351744@nixpkgs.nixlore.dev> <351744.patch.77c379fc15b1@nixpkgs.nixlore.dev>
+Subject: Re: Module system `types.attrTag` shadows `name` argument for inner submodules
+Date: Tue, 29 Oct 2024 11:11:03 +0000
+Message-ID: <351888.c2443920419@nixpkgs.nixlore.dev>
+In-Reply-To: <351888@nixpkgs.nixlore.dev>
+References: <351888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351744#discussion_r1820595783
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351888#issuecomment-2443920419
+X-GitHub-Login: 8aed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-> @@ -172,3 +172,39 @@ to the team without an approval by at least one existing member.
-> [...]
->  are available under `./scripts/`.  See its [README](./scripts/README.md)
->  for further information.
-> +
-> +# Guidelines for Committers
-> +
-> +When merging changes, care must be taken to reduce impact to the `master`
-> +branch. If a commit breaks evaluation in `master` it could make it into new PR
-> +branches and cause further breakage.
+One thing I tried that can fix this is making `submoduleWith` receive an index to read `loc` (in `merge`), rather than just taking `last loc`, and specializing `submodule` in `taggedSubmodule` to make it skip the tag name.  There is also the possibility of specializing attrTag (`attrTagWithSubmodules`).
 
-```suggestion
-branch. If a commit breaks evaluation, it will affect Ofborg evaluation results
-in other pull requests and block hydra CI, thus introducing chaos to our workflow.
-```
+If one of these solutions is acceptable, I'd be happy to send a PR, but wanted to discuss it here first.

@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-rs: init at 0.7.0
-Date: Tue, 29 Oct 2024 12:40:05 +0000
-Message-ID: <351974.rc1820718654@nixpkgs.nixlore.dev>
-In-Reply-To: <351974.rc1820043129@nixpkgs.nixlore.dev>
-References: <351974@nixpkgs.nixlore.dev> <351974.rc1820043129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: Fix the FindCURL module
+Date: Tue, 29 Oct 2024 12:49:12 +0000
+Message-ID: <351573.c2444121548@nixpkgs.nixlore.dev>
+In-Reply-To: <351573@nixpkgs.nixlore.dev>
+References: <351573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351974#discussion_r1820718654
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351573#issuecomment-2444121548
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clash-rs/package.nix b/pkgs/by-name/cl/clash-rs/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +      "tun-0.6.1" = "sha256-j4yQSu4Mw7DBFak8vJGQomYq81+pfaeEDdN4NNBve+E=";
-> +      "unix-udp-sock-0.7.0" = "sha256-TekBfaxecFPpOfq7PVjLHwc0uIp3yJGV/Cgav5VfKaA=";
-> +    };
-> +  };
-> +
-> +  env.PROTOC = "${protobuf}/bin/protoc";
-> +
-> +  doCheck = false;
-
-Annotation 🙃
+I don't expect this change to break anything, so it should be okay to merge. I also don't think darwin is affected differently then other platforms by this.

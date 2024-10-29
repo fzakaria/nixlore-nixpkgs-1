@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `recutils`: Encryption support, UUID support, Bash builtins
-Date: Tue, 29 Oct 2024 21:09:39 +0000
-Message-ID: <351773.c2445336111@nixpkgs.nixlore.dev>
-In-Reply-To: <351773@nixpkgs.nixlore.dev>
-References: <351773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jekyll: 4.3.3 -> 4.3.4
+Date: Tue, 29 Oct 2024 21:25:16 +0000
+Message-ID: <351729.merged.1730237116@nixpkgs.nixlore.dev>
+In-Reply-To: <351729@nixpkgs.nixlore.dev>
+References: <351729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351773#issuecomment-2445336111
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351729
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the body of message (third line onwards) to summarize the changes.
+Merged into master as f0d1b9e33614de0932ed698913b1e68095555197.

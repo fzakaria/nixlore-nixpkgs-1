@@ -1,56 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python312Packages.zeep: 4.2.1 -> 4.3.1
-Date: Tue, 29 Oct 2024 15:29:28 +0000
-Message-ID: <352130.patch.6cdd18da7374@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python312Packages.pypdf: 5.0.1 -> 5.1.0
+Date: Tue, 29 Oct 2024 15:29:29 +0000
+Message-ID: <352130.patch.d70bfc9f6e6b@nixpkgs.nixlore.dev>
 In-Reply-To: <352130@nixpkgs.nixlore.dev>
 References: <352130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352130/commits/6cdd18da737422d954b4393b1978cef59f1bcba7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352130/commits/d70bfc9f6e6b8b5b40a317a6e77a65c2c493a9cc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mvantellingen/python-zeep/releases/tag/4.3.0
-https://github.com/mvantellingen/python-zeep/releases/tag/4.3.1
+https://github.com/py-pdf/pypdf/blob/refs/tags/5.1.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/zeep/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pypdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zeep/default.nix b/pkgs/development/python-modules/zeep/default.nix
-index 67bee46658f6..139d4ba8ea54 100644
---- a/pkgs/development/python-modules/zeep/default.nix
-+++ b/pkgs/development/python-modules/zeep/default.nix
-@@ -22,13 +22,14 @@
-   requests-toolbelt,
-   requests-file,
-   requests-mock,
-+  setuptools,
-   xmlsec,
- }:
+diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
+index 0996d6f702fd..9666821f8692 100644
+--- a/pkgs/development/python-modules/pypdf/default.nix
++++ b/pkgs/development/python-modules/pypdf/default.nix
+@@ -28,7 +28,7 @@
  
  buildPythonPackage rec {
-   pname = "zeep";
--  version = "4.2.1";
--  format = "setuptools";
-+  version = "4.3.1";
-+  pyproject = true;
+   pname = "pypdf";
+-  version = "5.0.1";
++  version = "5.1.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.6";
- 
-@@ -36,10 +37,12 @@ buildPythonPackage rec {
-     owner = "mvantellingen";
-     repo = "python-zeep";
+   disabled = pythonOlder "3.8";
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
      rev = "refs/tags/${version}";
--    hash = "sha256-8f6kS231gbaZ8qyE8BKMcbnZsm8o2+iBoTlQrs5X+jY=";
-+    hash = "sha256-Bt0QqzJMKPXV91hZYETy9DKoQAELUWlYIh8w/IFTE8E=";
+     # fetch sample files used in tests
+     fetchSubmodules = true;
+-    hash = "sha256-7ANx55OPqwY0dCtyTfCA1OybZi1vAX509RRMlAhYlcQ=";
++    hash = "sha256-ziJTYl7MQUCE8US0yeiq6BPDVbBsxWhti0NyiDnKtfE=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     attrs
-     defusedxml
-     isodate
+   outputs = [

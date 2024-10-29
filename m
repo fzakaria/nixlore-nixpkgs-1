@@ -1,19 +1,17 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libuv: 1.48.0 -> 1.49.2
-Date: Tue, 29 Oct 2024 10:39:03 +0000
-Message-ID: <344438.r2401462906@nixpkgs.nixlore.dev>
-In-Reply-To: <344438@nixpkgs.nixlore.dev>
-References: <344438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: add zh-TW locale
+Date: Tue, 29 Oct 2024 11:14:13 +0000
+Message-ID: <344294.c2443926586@nixpkgs.nixlore.dev>
+In-Reply-To: <344294@nixpkgs.nixlore.dev>
+References: <344294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344438#pullrequestreview-2401462906
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344294#issuecomment-2443926586
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Oops, sorry, I wanted to ask both zh-CN and zh-TW for comparison. 
 
-I tried building nodejs_22 and nodejs_20 on this branch, and didn't see any failure :+1:
-
-Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
+I am fine with renaming the commit and the PR in-place.

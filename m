@@ -1,17 +1,15 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: un-decimate
-Date: Tue, 29 Oct 2024 03:27:01 +0000
-Message-ID: <352004.c2443123860@nixpkgs.nixlore.dev>
-In-Reply-To: <352004@nixpkgs.nixlore.dev>
-References: <352004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go2rtc: 1.9.4 -> 1.9.5
+Date: Tue, 29 Oct 2024 03:30:11 +0000
+Message-ID: <352016.c2443126655@nixpkgs.nixlore.dev>
+In-Reply-To: <352016@nixpkgs.nixlore.dev>
+References: <352016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352004#issuecomment-2443123860
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352016#issuecomment-2443126655
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sad to see the initial work broke too much but hopefully the rewrite will fix those issues, do you need additional testing on this?
-
-I can assist with checking that SteamVR is working properly later tonight.
+@mweinelt You seem to forget switching from squash merge 🙃

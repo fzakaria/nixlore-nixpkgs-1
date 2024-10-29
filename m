@@ -1,48 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python3Packages.*Hook: support `__structuredAttrs = true` (the easier ones)
-Date: Tue, 29 Oct 2024 20:35:26 +0000
-Message-ID: <351734.rc1821498528@nixpkgs.nixlore.dev>
-In-Reply-To: <351734.patch.ccb418b69938@nixpkgs.nixlore.dev>
-References: <351734@nixpkgs.nixlore.dev> <351734.patch.ccb418b69938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: switch to apple-sdk_13
+Date: Tue, 29 Oct 2024 20:43:06 +0000
+Message-ID: <351778.r2403041384@nixpkgs.nixlore.dev>
+In-Reply-To: <351778@nixpkgs.nixlore.dev>
+References: <351778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734#discussion_r1821498528
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351778#pullrequestreview-2403041384
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/python-namespaces-hook.sh b/pkgs/development/interpreters/python/hooks/python-namespaces-hook.sh
-> @@ -1,20 +1,27 @@
-> [...]
->  pythonNamespacesHook() {
->      echo "Executing pythonNamespacesHook"
->  
-> -    for namespace in ${pythonNamespaces[@]}; do
-> +    # Python namespaces names are Python identifiers, which must not contain spaces.
-> +    # See https://docs.python.org/3/reference/lexical_analysis.html
-> +    # shellcheck disable=SC2048
-> +    for namespace in ${pythonNamespaces[*]-}; do
+Approved.
 
-I don't think the changes to `pythonNamespacesHook` are actually needed to support structuredAttrs. The hook currently does fine already.
+diff lgtm
 
-I tested like this:
-- checkout master
-- remove pythonImportChecks from `pkgs/development/python-modules/repoze-who/default.nix` (because those would fail the build)
-- enable __structuredAttrs for this package
-- observe the following in the build log:
+thanks for putting this together @mikatammi ! I think we can merge this on the condition that we commit to adding tests, either in https://github.com/NixOS/nixpkgs/pull/351782 or elsewhere
 
-```
-Executing pythonNamespacesHook
-Enforcing PEP420 namespace: repoze
-removed '/nix/store/2y7zbdpg13knpzlklp703r3df54l0k2c-python3.12-repoze-who-3.0.0/lib/python3.12/site-packages/repoze/../repoze.who-3.0.0-py3.12-nspkg.pth'
-Enforcing PEP420 namespace: repoze.who
-Enforcing PEP420 namespace: repoze.who.plugins
-Finished executing pythonNamespacesHook
-```
-
-This is exactly the same as without structuredAttrs. And it makes sense, of course `${pythonNamespaces[@]}` works just as well.
-
----
-
-Now you might still want to make those changes because of shellcheck (not sure), but then one shellcheck commit only for the pythonNamespaceHook would be enough.
+Reviewed-by: samuela <samuela@users.noreply.github.com>

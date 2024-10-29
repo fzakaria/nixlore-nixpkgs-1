@@ -1,51 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mud: init at 1.0.1
-Date: Tue, 29 Oct 2024 09:10:02 +0000
-Message-ID: <350895.c2443645586@nixpkgs.nixlore.dev>
-In-Reply-To: <350895@nixpkgs.nixlore.dev>
-References: <350895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zramSwap: by default disable zSwap and set sysctls
+Date: Tue, 29 Oct 2024 09:23:33 +0000
+Message-ID: <351002.rc1820419376@nixpkgs.nixlore.dev>
+In-Reply-To: <351002.patch.8ccdf3e06ca4@nixpkgs.nixlore.dev>
+References: <351002@nixpkgs.nixlore.dev> <351002.patch.8ccdf3e06ca4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350895#issuecomment-2443645586
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351002#discussion_r1820419376
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/config/zram.nix b/nixos/modules/config/zram.nix
+> @@ -92,6 +92,46 @@ in
+> [...]
+> +          - `vm.page-cluster = 0` disables page prefetching
+> +
+> +          This option when enabled, sets these sysctls when you also
+> +          enable the zramSwap module.
+> +
+> +          Defaults to `true`.
+> +        '';
+> +      };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 350895`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mud
-- mud.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mud
-- mud.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- mud
-- mud.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- mud
-- mud.dist
+Not sure if it's wise to pack several "optimizations" (they are not by default for a reason) together, and setting such initial values.

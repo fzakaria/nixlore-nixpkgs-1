@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mvt: init at 2.5.4
-Date: Tue, 29 Oct 2024 07:40:23 +0000
-Message-ID: <350078.rc1820275773@nixpkgs.nixlore.dev>
-In-Reply-To: <350078@nixpkgs.nixlore.dev>
-References: <350078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Xyce add python interface
+Date: Tue, 29 Oct 2024 07:43:59 +0000
+Message-ID: <350208.c2443474037@nixpkgs.nixlore.dev>
+In-Reply-To: <350208@nixpkgs.nixlore.dev>
+References: <350208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350078#discussion_r1820275773
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350208#issuecomment-2443474037
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/NSKeyedUnArchiver/default.nix b/pkgs/development/python-modules/NSKeyedUnArchiver/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +  disabled = pythonOlder "3.8";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-OZWPGH8ggYYKxeg6CGyft6ZM9Yx/43z7YylzXlQcTVg=";
-> +  };
-> +
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Would be better to add `pythonImportsCheck` for both modules, see https://nixos.org/manual/nixpkgs/unstable/#using-pythonimportscheck
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4767

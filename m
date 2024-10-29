@@ -1,49 +1,208 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] scx.full: init; scx.rusty: init
-Date: Tue, 29 Oct 2024 10:54:42 +0000
-Message-ID: <352077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] scx: few nitpicks
+Date: Tue, 29 Oct 2024 10:54:43 +0000
+Message-ID: <352077.patch.b7edadebf83a@nixpkgs.nixlore.dev>
+In-Reply-To: <352077@nixpkgs.nixlore.dev>
+References: <352077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352077/commits/b7edadebf83a3fe8724579d5e903ba9b3c418821
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`scx.full` combines the Rust and C based schedulers. This is likely to be the default in the upcoming NixOS module.
-
-`scx.rusty` is a rust-based multi-domain, BPF/userspace hybrid scheduler.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/scx/default.nix              |  5 ++++-
+ pkgs/os-specific/linux/scx/scx_bpfland/default.nix  |  2 +-
+ pkgs/os-specific/linux/scx/scx_csheds.nix           | 11 +++++++----
+ pkgs/os-specific/linux/scx/scx_lavd/default.nix     |  2 +-
+ pkgs/os-specific/linux/scx/scx_layered/default.nix  |  2 +-
+ pkgs/os-specific/linux/scx/scx_rlfifo/default.nix   |  7 ++++---
+ pkgs/os-specific/linux/scx/scx_rustland/default.nix |  2 +-
+ pkgs/os-specific/linux/scx/update.sh                | 13 ++++++-------
+ 8 files changed, 25 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352077
-base-commit: de2f9ce743b22e82f6ac05b2dc8862c07a17f4a4
+diff --git a/pkgs/os-specific/linux/scx/default.nix b/pkgs/os-specific/linux/scx/default.nix
+index 766d4ab4c61c..6a9f711562a8 100644
+--- a/pkgs/os-specific/linux/scx/default.nix
++++ b/pkgs/os-specific/linux/scx/default.nix
+@@ -10,6 +10,9 @@
+ }:
+ let
+   versionInfo = lib.importJSON ./version.json;
++
++  # Useful function for packaging schedulers, should be used unless the build system is too complex
++  # passes some default values like src, version (all of which can be overridden)
+   mkScxScheduler =
+     packageType:
+     args@{ schedulerName, ... }:
+@@ -43,7 +46,7 @@ let
+             "zerocallusedregs"
+           ] ++ (args.hardeningDisable or [ ]);
+ 
+-          meta = args.meta // {
++          meta = (args.meta or { }) // {
+             description = args.meta.description or "";
+             longDescription =
+               (args.meta.longDescription or "")
+diff --git a/pkgs/os-specific/linux/scx/scx_bpfland/default.nix b/pkgs/os-specific/linux/scx/scx_bpfland/default.nix
+index 2a5a86f7a31e..96284e55bc40 100644
+--- a/pkgs/os-specific/linux/scx/scx_bpfland/default.nix
++++ b/pkgs/os-specific/linux/scx/scx_bpfland/default.nix
+@@ -4,7 +4,7 @@
+   mkScxScheduler,
+ }:
+ 
+-mkScxScheduler "rust" rec {
++mkScxScheduler "rust" {
+   schedulerName = "scx_bpfland";
+ 
+   cargoRoot = "scheds/rust/scx_bpfland";
+diff --git a/pkgs/os-specific/linux/scx/scx_csheds.nix b/pkgs/os-specific/linux/scx/scx_csheds.nix
+index 5d5826b8202f..82d175141357 100644
+--- a/pkgs/os-specific/linux/scx/scx_csheds.nix
++++ b/pkgs/os-specific/linux/scx/scx_csheds.nix
+@@ -53,7 +53,7 @@ let
+   });
+ 
+ in
+-mkScxScheduler "c" rec {
++mkScxScheduler "c" {
+   schedulerName = "scx_csheds";
+ 
+   postPatch = ''
+@@ -78,8 +78,11 @@ mkScxScheduler "c" rec {
+ 
+   mesonFlags = [
+     (lib.mapAttrsToList lib.mesonEnable {
++      # systemd unit is implemented in the nixos module
++      # upstream systemd files are a hassle to patch
+       "systemd" = false;
+       "openrc" = false;
++      # libbpf is already fetched as FOD
+       "libbpf_a" = false;
+       # not for nix
+       "libalpm" = false;
+@@ -87,7 +90,7 @@ mkScxScheduler "c" rec {
+     (lib.mapAttrsToList lib.mesonBool {
+       # needed libs are already fetched as FOD
+       "offline" = true;
+-      # rust schedulers are built seperately
++      # rust based schedulers are built seperately
+       "enable_rust" = false;
+     })
+   ];
+@@ -99,8 +102,8 @@ mkScxScheduler "c" rec {
+   meta = {
+     description = "Sched-ext C userspace schedulers";
+     longDescription = ''
+-      This includes C based schedulers such as scx_central,
+-      scx_flatcg, scx_pair, scx_qmap, scx_simple, scx_userland.
++      This includes C based schedulers such as scx_central, scx_flatcg,
++      scx_nest, scx_pair, scx_qmap, scx_simple, scx_userland.
+     '';
+   };
+ }
+diff --git a/pkgs/os-specific/linux/scx/scx_lavd/default.nix b/pkgs/os-specific/linux/scx/scx_lavd/default.nix
+index 21fcc2a79a16..68b278dff195 100644
+--- a/pkgs/os-specific/linux/scx/scx_lavd/default.nix
++++ b/pkgs/os-specific/linux/scx/scx_lavd/default.nix
+@@ -4,7 +4,7 @@
+   mkScxScheduler,
+ }:
+ 
+-mkScxScheduler "rust" rec {
++mkScxScheduler "rust" {
+   schedulerName = "scx_lavd";
+ 
+   cargoRoot = "scheds/rust/scx_lavd";
+diff --git a/pkgs/os-specific/linux/scx/scx_layered/default.nix b/pkgs/os-specific/linux/scx/scx_layered/default.nix
+index 9f47b6462ca8..2c0f6ee14d7e 100644
+--- a/pkgs/os-specific/linux/scx/scx_layered/default.nix
++++ b/pkgs/os-specific/linux/scx/scx_layered/default.nix
+@@ -4,7 +4,7 @@
+   mkScxScheduler,
+ }:
+ 
+-mkScxScheduler "rust" rec {
++mkScxScheduler "rust" {
+   schedulerName = "scx_layered";
+ 
+   cargoRoot = "scheds/rust/scx_layered";
+diff --git a/pkgs/os-specific/linux/scx/scx_rlfifo/default.nix b/pkgs/os-specific/linux/scx/scx_rlfifo/default.nix
+index c5b737f011db..fb5a549fddc5 100644
+--- a/pkgs/os-specific/linux/scx/scx_rlfifo/default.nix
++++ b/pkgs/os-specific/linux/scx/scx_rlfifo/default.nix
+@@ -4,7 +4,7 @@
+   mkScxScheduler,
+ }:
+ 
+-mkScxScheduler "rust" rec {
++mkScxScheduler "rust" {
+   schedulerName = "scx_rlfifo";
+ 
+   cargoRoot = "scheds/rust/scx_rlfifo";
+@@ -28,8 +28,9 @@ mkScxScheduler "rust" rec {
+   meta = {
+     description = "Sched-ext Rust userspace scheduler";
+     longDescription = ''
+-      scx_rlfifo is a simple FIFO scheduler runs in user-space, based on
+-      the scx_rustland_core framework. Not a production ready scheduler.
++      scx_rlfifo is a simple FIFO scheduler runs in user-space, based on the
++      scx_rustland_core framework. Not for production use, but useful to test as a
++      baseline against complex scheduling polices or for a basic FIFO scheduling approach.
+     '';
+     mainProgram = "scx_rlfifo";
+   };
+diff --git a/pkgs/os-specific/linux/scx/scx_rustland/default.nix b/pkgs/os-specific/linux/scx/scx_rustland/default.nix
+index 801d270f6fd8..066690e210c2 100644
+--- a/pkgs/os-specific/linux/scx/scx_rustland/default.nix
++++ b/pkgs/os-specific/linux/scx/scx_rustland/default.nix
+@@ -4,7 +4,7 @@
+   mkScxScheduler,
+ }:
+ 
+-mkScxScheduler "rust" rec {
++mkScxScheduler "rust" {
+   schedulerName = "scx_rustland";
+ 
+   cargoRoot = "scheds/rust/scx_rustland";
+diff --git a/pkgs/os-specific/linux/scx/update.sh b/pkgs/os-specific/linux/scx/update.sh
+index b48849257abe..aed9c6d66b4d 100755
+--- a/pkgs/os-specific/linux/scx/update.sh
++++ b/pkgs/os-specific/linux/scx/update.sh
+@@ -4,10 +4,10 @@
+ 
+ set -euo pipefail
+ 
+-srcJson="$(realpath "./pkgs/os-specific/linux/scx/version.json")"
+-srcFolder="$(dirname "$srcJson")"
++versionJson="$(realpath "./pkgs/os-specific/linux/scx/version.json")"
++nixFolder="$(dirname "$versionJson")"
+ 
+-localVer=$(jq -r .version <$srcJson)
++localVer=$(jq -r .version <$versionJson)
+ latestVer=$(curl -s https://api.github.com/repos/sched-ext/scx/releases/latest | jq -r .tag_name | sed 's/v//g')
+ 
+ if [ "$localVer" == "$latestVer" ]; then
+@@ -36,16 +36,15 @@ jq \
+   ".scx.version = \$latestVer | .scx.hash = \$latestHash |\
+   .bpftool.rev = \$bpftoolRev | .bpftool.hash = \$bpftoolHash |\
+   .libbpf.rev = \$libbpfRev | .libbpf.hash = \$libbpfHash" \
+-  "$srcJson" | sponge $srcJson
++  "$versionJson" | sponge $versionJson
+ 
+ rm -f Cargo.toml Cargo.lock
+ 
+-pushd scheds/rust
+ for scheduler in bpfland lavd layered rlfifo rustland; do
+-  pushd "scx_$scheduler"
++  pushd "scheds/rust/scx_$scheduler"
+ 
+   cargo generate-lockfile
+-  cp Cargo.lock "$srcFolder/scx_$scheduler/Cargo.lock"
++  cp Cargo.lock "$nixFolder/scx_$scheduler/Cargo.lock"
+ 
+   popd
+ done

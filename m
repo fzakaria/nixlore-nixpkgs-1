@@ -1,30 +1,31 @@
-From: "tamara-schmitz" <tamara-schmitz@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zramSwap: by default disable zSwap and set sysctls
-Date: Tue, 29 Oct 2024 11:59:19 +0000
-Message-ID: <351002.rc1820659706@nixpkgs.nixlore.dev>
-In-Reply-To: <351002.rc1820439505@nixpkgs.nixlore.dev>
-References: <351002@nixpkgs.nixlore.dev> <351002.rc1820439505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] globalprotect-openconnect_2: init at 2.3.9
+Date: Tue, 29 Oct 2024 11:59:28 +0000
+Message-ID: <350777.rc1820659905@nixpkgs.nixlore.dev>
+In-Reply-To: <350777.patch.cf460b6c4e9f@nixpkgs.nixlore.dev>
+References: <350777@nixpkgs.nixlore.dev> <350777.patch.cf460b6c4e9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351002#discussion_r1820659706
-X-GitHub-Login: tamara-schmitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350777#discussion_r1820659905
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/zram.nix b/nixos/modules/config/zram.nix
-> @@ -92,6 +92,46 @@ in
+> diff --git a/pkgs/by-name/gl/globalprotect-openconnect_2/package.nix b/pkgs/by-name/gl/globalprotect-openconnect_2/package.nix
+> @@ -0,0 +1,136 @@
 > [...]
-> +        '';
-> +      };
+> +  cargoHash = "sha256-cdhhBUQASrnfjeJxkwx39vr/KHeQlBh0wMvw+Q7EK98=";
 > +
-> +      disable-zswap = lib.mkOption {
-> +        default = true;
-> +        type = lib.types.bool;
-> +        description = ''
-> +          When using zram-backed swap, it is unwise to have zswap enabled.
+> +  postPatch =
+> +    let
+> +      replacements = lib.attrsets.filterAttrs (_: v: v != null) {
+> +        "/usr/bin/gpclient" = "$out/bin/gpclient";
+> +        "/usr/bin/gpservice" = "$out/bin/gpservice";
+> +        "/usr/bin/gpgui-helper" = "$out/bin/gpgui-helper";
 
-In regards to zswap, I would like to quote from Archwiki:
-> The difference compared to zram is that zswap works in conjunction with a swap device while zram with created swap on top of it is a swap device in RAM that does not require a backing swap device.
+`nix-build -A pkgs.globalprotect-openconnect_2_withGui` fails here for me with:
 
-Maybe I should adjust the description of the zramSwap module too to make this more clear.
+```
+       > substituteStream() in derivation globalprotect-openconnect-2.3.7: ERROR: pattern /usr/bin/gpgui-helper doesn't match anything in file 'crates/gpapi/src/lib.rs'
+```

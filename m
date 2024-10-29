@@ -1,15 +1,29 @@
-From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use fingerprint for reader `10a5:9800`
-Date: Sun, 27 Oct 2024 16:04:00 +0000
-Message-ID: <324624.c2440079158@nixpkgs.nixlore.dev>
-In-Reply-To: <324624@nixpkgs.nixlore.dev>
-References: <324624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spmp: init at 0.3.2
+Date: Tue, 29 Oct 2024 07:45:24 +0000
+Message-ID: <324814.rc1820281872@nixpkgs.nixlore.dev>
+In-Reply-To: <324814@nixpkgs.nixlore.dev>
+References: <324814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324624#issuecomment-2440079158
-X-GitHub-Login: andrew-isakov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324814#discussion_r1820281872
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/324624#issuecomment-2439930168 i'm try all available drivers. i have USB Goodix ID 27c6:5125, hardware honor BMH-WDX9
+> diff --git a/pkgs/by-name/sp/spmp/package.nix b/pkgs/by-name/sp/spmp/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "YouTube Music client with a focus on customisation of colours and song metadata";
+> +    homepage = "https://github.com/toasterofbread/spmp";
+> +    changelog = "https://github.com/toasterofbread/spmp/releases/tag/v${version}";
+> +    license = lib.licenses.gpl3Only;
+> +    platforms = lib.platforms.linux;
+
+```suggestion
+    platforms = [ "x86_64-linux" ];
+```

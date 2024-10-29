@@ -1,15 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] arrow-cpp: 17.0.0 -> 18.0.0
-Date: Tue, 29 Oct 2024 18:15:59 +0000
-Message-ID: <351868.c2445015807@nixpkgs.nixlore.dev>
-In-Reply-To: <351868@nixpkgs.nixlore.dev>
-References: <351868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/version: allow overriding, use 24-bit colour code
+Date: Tue, 29 Oct 2024 18:18:45 +0000
+Message-ID: <351736.c2445021711@nixpkgs.nixlore.dev>
+In-Reply-To: <351736@nixpkgs.nixlore.dev>
+References: <351736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868#issuecomment-2445015807
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351736#issuecomment-2445021711
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The same pattern works for `pylance` and `lancedb`.
+Would it be possible to include the old colour as well for backwards compatibility with terminal emulators that don’t support 24‐bit colour? There are still some in wide use.

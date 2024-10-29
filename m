@@ -1,49 +1,39 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "nartsisss" <nartsiss+git@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] telegram-bot-api: 7.3 -> 7.10
-Date: Tue, 29 Oct 2024 12:38:24 +0000
-Message-ID: <352099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] telegram-bot-api: 7.3 -> 7.10
+Date: Tue, 29 Oct 2024 12:38:25 +0000
+Message-ID: <352099.patch.c19173b97d7a@nixpkgs.nixlore.dev>
+In-Reply-To: <352099@nixpkgs.nixlore.dev>
+References: <352099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352099/commits/c19173b97d7a0ee22bf59f39c3453a599dc48e8f
 X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://core.telegram.org/bots/api-changelog#september-6-2024
-- Move to pkgs/by-name
-- Refactor meta
-- Format using nixfmt-rfc-style
-
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/telegram-bot-api/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352099
-base-commit: 3f9734956d0f7866980e5b74f89025b061a86057
+diff --git a/pkgs/servers/telegram-bot-api/default.nix b/pkgs/servers/telegram-bot-api/default.nix
+index 3481b853715d..dce7eea0ccd6 100644
+--- a/pkgs/servers/telegram-bot-api/default.nix
++++ b/pkgs/servers/telegram-bot-api/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "telegram-bot-api";
+-  version = "7.3";
++  version = "7.10";
+ 
+   src = fetchFromGitHub {
+     repo = "telegram-bot-api";
+     owner = "tdlib";
+-    rev = "5951bfbab8b1274437c613c1c48d91be2a050371";
+-    hash = "sha256-5aNZqP4K+zP7q1+yllr6fysEcewhh/V9Vl6GXQolanI=";
++    rev = "a186a9ae823d91678ace87ef5b920688c555f5b5";
++    hash = "sha256-1oGDR9WLWC/0QyAmTkMWkbkD+49/gU/nWBZq0mMOl8g=";
+     fetchSubmodules = true;
+   };
+ 

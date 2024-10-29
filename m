@@ -1,47 +1,96 @@
-From: "jonboh" <jonboh@users.noreply.github.com>
+From: "jonboh" <jon.bosque.hernando@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] orca-slicer: 2.1.1 -> 2.2.0
-Date: Tue, 29 Oct 2024 18:20:24 +0000
-Message-ID: <352156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] orca-slicer: 2.1.1 -> 2.2.0
+Date: Tue, 29 Oct 2024 18:20:25 +0000
+Message-ID: <352156.patch.ea158ab99a20@nixpkgs.nixlore.dev>
+In-Reply-To: <352156@nixpkgs.nixlore.dev>
+References: <352156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352156/commits/ea158ab99a20ba26880f375c8f0fe8e4ae8f7f85
 X-GitHub-Login: jonboh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I've removed `previousAttrs.patches` from patches as the latest stable release of BambuStudio still needs the `meshboolean-const.patch`, but OrcaSlicer has already performed this change in their own code. Once the stable release of BambuStudio fixes that issue as well it can be added back again and remove the explicit mention of the 0001 patch. Also, the 0002 patch is no longer necessary.
-
 ---
+ .../misc/bambu-studio/orca-slicer.nix         | 11 ++----
+ .../patches/0002-fix-build-for-gcc-13.diff    | 38 -------------------
+ 2 files changed, 4 insertions(+), 45 deletions(-)
+ delete mode 100644 pkgs/applications/misc/bambu-studio/patches/0002-fix-build-for-gcc-13.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352156
-base-commit: ea61f604da7f72d7c5261af16f0e592b53bacef9
+diff --git a/pkgs/applications/misc/bambu-studio/orca-slicer.nix b/pkgs/applications/misc/bambu-studio/orca-slicer.nix
+index db86a8c40815..7e5c1f48ccd4 100644
+--- a/pkgs/applications/misc/bambu-studio/orca-slicer.nix
++++ b/pkgs/applications/misc/bambu-studio/orca-slicer.nix
+@@ -5,23 +5,20 @@
+ }:
+ bambu-studio.overrideAttrs (
+   finalAttrs: previousAttrs: {
+-    version = "2.1.1";
++    version = "2.2.0";
+     pname = "orca-slicer";
+ 
+     src = fetchFromGitHub {
+       owner = "SoftFever";
+       repo = "OrcaSlicer";
+       rev = "v${finalAttrs.version}";
+-      hash = "sha256-7fusdSYpZb4sYl5L/+81PzMd42Nsejj+kCZsq0f7eIk=";
++      hash = "sha256-h+cHWhrp894KEbb3ic2N4fNTn13WlOSYoMsaof0RvRI=";
+     };
+ 
+-    patches =[
+-      # FIXME: only required for 2.1.1, can be removed in the next version
+-      ./patches/0002-fix-build-for-gcc-13.diff
++    patches = [
+       # Fix for webkitgtk linking
+       ./patches/0001-not-for-upstream-CMakeLists-Link-against-webkit2gtk-.patch
+-      # Fix build with cgal-5.6.1+
+-      ./patches/meshboolean-const.patch
++
+       ./patches/dont-link-opencv-world-orca.patch
+     ];
+ 
+diff --git a/pkgs/applications/misc/bambu-studio/patches/0002-fix-build-for-gcc-13.diff b/pkgs/applications/misc/bambu-studio/patches/0002-fix-build-for-gcc-13.diff
+deleted file mode 100644
+index cc832bb10729..000000000000
+--- a/pkgs/applications/misc/bambu-studio/patches/0002-fix-build-for-gcc-13.diff
++++ /dev/null
+@@ -1,38 +0,0 @@
+-diff --git a/src/slic3r/Utils/Http.cpp b/src/slic3r/Utils/Http.cpp
+-index 11a36dfabc..77a44e699b 100644
+---- a/src/slic3r/Utils/Http.cpp
+-+++ b/src/slic3r/Utils/Http.cpp
+-@@ -88,9 +88,13 @@ std::mutex g_mutex;
+- 
+- struct form_file
+- {
+--    fs::ifstream ifs;
+-+    fs::ifstream                          ifs;
+-     boost::filesystem::ifstream::off_type init_offset;
+-     size_t                                content_length;
+-+
+-+    form_file(fs::path const& p, const boost::filesystem::ifstream::off_type offset, const size_t content_length)
+-+        : ifs(p, std::ios::in | std::ios::binary), init_offset(offset), content_length(content_length)
+-+    {}
+- };
+- 
+- struct Http::priv
+-@@ -314,7 +318,7 @@ void Http::priv::form_add_file(const char *name, const fs::path &path, const cha
+- 		filename = path.string().c_str();
+- 	}
+- 
+--	form_files.emplace_back(form_file{{path, std::ios::in | std::ios::binary}, offset, length});
+-+	form_files.emplace_back(path, offset, length);
+- 	auto &f = form_files.back();
+-     size_t size = length;
+-     if (length == 0) {
+-@@ -381,7 +385,7 @@ void Http::priv::set_put_body(const fs::path &path)
+- 	boost::system::error_code ec;
+- 	boost::uintmax_t filesize = file_size(path, ec);
+- 	if (!ec) {
+--        putFile = std::make_unique<form_file>(form_file{{path, std::ios_base::binary | std::ios_base::in}, 0, 0});
+-+        putFile = std::make_unique<form_file>(path, 0, 0);
+- 		::curl_easy_setopt(curl, CURLOPT_UPLOAD, 1L);
+- 		::curl_easy_setopt(curl, CURLOPT_READDATA, (void *) (putFile.get()));
+- 		::curl_easy_setopt(curl, CURLOPT_INFILESIZE, filesize);
+-

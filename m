@@ -1,101 +1,61 @@
 From: "Noa Aarts" <noa@voorwaarts.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] audit: format package
-Date: Tue, 29 Oct 2024 19:03:07 +0000
-Message-ID: <352164.patch.ba231a8c1c94@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] audit: 4.0 -> 4.0.2
+Date: Tue, 29 Oct 2024 19:03:08 +0000
+Message-ID: <352164.patch.c22c8ad5b4ef@nixpkgs.nixlore.dev>
 In-Reply-To: <352164@nixpkgs.nixlore.dev>
 References: <352164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352164/commits/ba231a8c1c947382774639a04ed22775a1b0a42e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352164/commits/c22c8ad5b4ef0848dbe75db9895ce05d4135b261
 X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/audit/package.nix | 56 +++++++++++++++++--------------
- 1 file changed, 31 insertions(+), 25 deletions(-)
+ pkgs/by-name/au/audit/package.nix | 20 ++++----------------
+ 1 file changed, 4 insertions(+), 16 deletions(-)
 
 diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
-index e3a6eaa694b3..9d54944ee8b1 100644
+index 9d54944ee8b1..f1979802228e 100644
 --- a/pkgs/by-name/au/audit/package.nix
 +++ b/pkgs/by-name/au/audit/package.nix
-@@ -1,21 +1,21 @@
--{ lib
--, stdenv
--, fetchurl
--, fetchpatch
--, autoreconfHook
--, bash
--, buildPackages
--, linuxHeaders
--, python3
--, swig
--, pkgsCross
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  fetchpatch,
-+  autoreconfHook,
-+  bash,
-+  buildPackages,
-+  linuxHeaders,
-+  python3,
-+  swig,
-+  pkgsCross,
- 
--# Enabling python support while cross compiling would be possible, but the
--# configure script tries executing python to gather info instead of relying on
--# python3-config exclusively
--, enablePython ? stdenv.hostPlatform == stdenv.buildPlatform,
-+  # Enabling python support while cross compiling would be possible, but the
-+  # configure script tries executing python to gather info instead of relying on
-+  # python3-config exclusively
-+  enablePython ? stdenv.hostPlatform == stdenv.buildPlatform,
+@@ -18,34 +18,22 @@
  }:
--
  stdenv.mkDerivation (finalAttrs: {
    pname = "audit";
-   version = "4.0";
-@@ -40,11 +40,16 @@ stdenv.mkDerivation (finalAttrs: {
+-  version = "4.0";
++  version = "4.0.2";
  
+   src = fetchurl {
+     url = "https://people.redhat.com/sgrubb/audit/audit-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-v0ItQSard6kqTDrDneVHPyeNw941ck0lGKSMe+FdVNg=";
++    hash = "sha256-1dG11Q7kotDReHW8aua9an1bNNlVfqhHo5+uxTH6qgo=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "musl.patch";
+-      url = "https://github.com/linux-audit/audit-userspace/commit/64cb48e1e5137b8a389c7528e611617a98389bc7.patch";
+-      hash = "sha256-DN2F5w+2Llm80FZntH9dvdyT00pVBSgRu8DDFILyrlU=";
+-    })
+-    (fetchpatch {
+-      name = "musl.patch";
+-      url = "https://github.com/linux-audit/audit-userspace/commit/4192eb960388458c85d76e5e385cfeef48f02c79.patch";
+-      hash = "sha256-G6CJ9nBJSsTyJ0qq14PVo+YdInAvLLQtXcR25Q8V5/4=";
+-    })
+-  ];
+-
    postPatch = ''
      substituteInPlace bindings/swig/src/auditswig.i \
--      --replace "/usr/include/linux/audit.h" \
-+      --replace-fail "/usr/include/linux/audit.h" \
-                 "${linuxHeaders}/include/linux/audit.h"
+       --replace-fail "/usr/include/linux/audit.h" \
+-                "${linuxHeaders}/include/linux/audit.h"
++                     "${linuxHeaders}/include/linux/audit.h"
    '';
  
--  outputs = [ "bin" "dev" "out" "man" ];
-+  outputs = [
-+    "bin"
-+    "dev"
-+    "out"
-+    "man"
-+  ];
- 
-   strictDeps = true;
- 
-@@ -52,13 +57,14 @@ stdenv.mkDerivation (finalAttrs: {
-     buildPackages.stdenv.cc
-   ];
- 
--  nativeBuildInputs = [
--    autoreconfHook
--  ]
--  ++ lib.optionals enablePython [
--    python3
--    swig
--  ];
-+  nativeBuildInputs =
-+    [
-+      autoreconfHook
-+    ]
-+    ++ lib.optionals enablePython [
-+      python3
-+      swig
-+    ];
- 
-   buildInputs = [
-     bash
+   outputs = [
+     "bin"
++    "lib"
+     "dev"
+     "out"
+     "man"

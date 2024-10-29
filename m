@@ -1,29 +1,27 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffpb: init at 0.4.1
-Date: Tue, 29 Oct 2024 12:28:31 +0000
-Message-ID: <288955.rc1820702692@nixpkgs.nixlore.dev>
-In-Reply-To: <288955@nixpkgs.nixlore.dev>
-References: <288955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k5prog: init at unstable-2023-12-29
+Date: Tue, 29 Oct 2024 12:30:41 +0000
+Message-ID: <288751.rc1820705719@nixpkgs.nixlore.dev>
+In-Reply-To: <288751.patch.1d1fffe54aa7@nixpkgs.nixlore.dev>
+References: <288751@nixpkgs.nixlore.dev> <288751.patch.1d1fffe54aa7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288955#discussion_r1820702692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288751#discussion_r1820705719
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ffpb/default.nix b/pkgs/development/python-modules/ffpb/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/by-name/k5/k5prog/package.nix b/pkgs/by-name/k5/k5prog/package.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +  propagatedBuildInputs = [ tqdm ];
 > +
-> +  # tests require working internet connection
-> +  doCheck = false;
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp k5prog $out/bin/
+> +  '';
 > +
-> +  meta = with lib; {
-> +    description =
-> +      "ffpb is an FFmpeg progress formatter. It will attempt to display a nice progress bar in the output, based on the raw ffmpeg output, as well as an adaptative ETA timer.";
+> +  passthru.updateScript = unstableGitUpdater {
+> +    url = "https://github.com/sq5bpf/k5prog.git";
 
-```suggestion
-    description = "FFmpeg progress formatter to display a nice progress bar and an adaptative ETA timer";
-```
+Is this not picked up automatically?

@@ -1,13 +1,13 @@
-From: "DCsunset" <DCsunset@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/murmur: support setting custom stateDir, user and group
-Date: Tue, 29 Oct 2024 18:46:50 +0000
-Message-ID: <348534.rc1821372429@nixpkgs.nixlore.dev>
+Date: Tue, 29 Oct 2024 18:53:01 +0000
+Message-ID: <348534.rc1821380103@nixpkgs.nixlore.dev>
 In-Reply-To: <348534.rc1821338894@nixpkgs.nixlore.dev>
 References: <348534@nixpkgs.nixlore.dev> <348534.rc1821338894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348534#discussion_r1821372429
-X-GitHub-Login: DCsunset
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348534#discussion_r1821380103
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        owner rw ${cfg.stateDir}/murmur.sqlite-journal,
 > +        owner r ${cfg.stateDir},
 
-I think it has been added in yesterday's commit.
+The PR consists of two commits. The first breaks the test (by omitting the trailing slash) and the second fixes the issue introduced by the first commit.

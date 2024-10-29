@@ -1,27 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zramSwap: by default disable zSwap and set sysctls
-Date: Tue, 29 Oct 2024 09:35:45 +0000
-Message-ID: <351002.rc1820439505@nixpkgs.nixlore.dev>
-In-Reply-To: <351002.patch.8ccdf3e06ca4@nixpkgs.nixlore.dev>
-References: <351002@nixpkgs.nixlore.dev> <351002.patch.8ccdf3e06ca4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: 0.26.4 -> 0.26.6
+Date: Tue, 29 Oct 2024 09:57:49 +0000
+Message-ID: <350976.merged.1730195869@nixpkgs.nixlore.dev>
+In-Reply-To: <350976@nixpkgs.nixlore.dev>
+References: <350976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351002#discussion_r1820439505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350976
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/zram.nix b/nixos/modules/config/zram.nix
-> @@ -92,6 +92,46 @@ in
-> [...]
-> +        '';
-> +      };
-> +
-> +      disable-zswap = lib.mkOption {
-> +        default = true;
-> +        type = lib.types.bool;
-> +        description = ''
-> +          When using zram-backed swap, it is unwise to have zswap enabled.
-
-But other swap devices can still exist. Is this also considered?
+Merged into master as 0dfe01c3ab46649d4045e254f756f8f0d12ebf7e.

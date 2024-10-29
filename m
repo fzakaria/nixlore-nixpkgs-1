@@ -1,17 +1,19 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSEnv: rewrite env building
-Date: Tue, 29 Oct 2024 12:03:06 +0000
-Message-ID: <351928.r2401583217@nixpkgs.nixlore.dev>
-In-Reply-To: <351928@nixpkgs.nixlore.dev>
-References: <351928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.insightface: disable tests on aarch64
+Date: Tue, 29 Oct 2024 12:04:31 +0000
+Message-ID: <351917.r2401647154@nixpkgs.nixlore.dev>
+In-Reply-To: <351917@nixpkgs.nixlore.dev>
+References: <351917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351928#pullrequestreview-2401583217
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351917#pullrequestreview-2401647154
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested by cherry-picking this commit into nixos-unstable, several games work again. `gamemoderun` can also be correctly found from `systemPackages`.
+Approved.
 
-:tada: This does fix https://github.com/NixOS/nixpkgs/pull/341219#issuecomment-2442917981 for me.
+Changes LGTM
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

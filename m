@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Xyce add python interface
-Date: Tue, 29 Oct 2024 07:43:59 +0000
-Message-ID: <350208.c2443474037@nixpkgs.nixlore.dev>
-In-Reply-To: <350208@nixpkgs.nixlore.dev>
-References: <350208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] narsil: update and nix-update-script args
+Date: Tue, 29 Oct 2024 10:15:23 +0000
+Message-ID: <350228.merged.1730196923@nixpkgs.nixlore.dev>
+In-Reply-To: <350228@nixpkgs.nixlore.dev>
+References: <350228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350208#issuecomment-2443474037
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350228
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4767
+Merged into master as 2dc7d41b150a6bf3a30738a89e1019ff81a14389.

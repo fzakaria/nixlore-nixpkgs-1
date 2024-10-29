@@ -1,15 +1,18 @@
-From: "hax404" <hax404@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] nixos/systemd-networkd: add PREF64 related options
-Date: Thu, 17 Oct 2024 19:35:10 +0000
-Message-ID: <327190.closed.1729193710@nixpkgs.nixlore.dev>
-In-Reply-To: <327190@nixpkgs.nixlore.dev>
-References: <327190@nixpkgs.nixlore.dev>
+Subject: Re: `Cargo.lock` considered harmful
+Date: Tue, 29 Oct 2024 22:02:41 +0000
+Message-ID: <327063.c2445411075@nixpkgs.nixlore.dev>
+In-Reply-To: <327063@nixpkgs.nixlore.dev>
+References: <327063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327190
-X-GitHub-Login: hax404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327063#issuecomment-2445411075
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I recently created a PR adding a possible alternative to cargo's built-in non-stable vendoring logic:
+https://github.com/NixOS/nixpkgs/pull/349360
+
+Linking it here for discoverability.

@@ -1,17 +1,29 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Package.lifxlan: init at 1.2.8-unstable-2025-01-07
-Date: Mon, 28 Oct 2024 22:06:42 +0000
-Message-ID: <335445.r2400348735@nixpkgs.nixlore.dev>
-In-Reply-To: <335445@nixpkgs.nixlore.dev>
-References: <335445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rain-bittorrent: init at 1.12.17
+Date: Tue, 29 Oct 2024 07:05:45 +0000
+Message-ID: <335455.rc1820198606@nixpkgs.nixlore.dev>
+In-Reply-To: <335455.patch.28b62e18cd63@nixpkgs.nixlore.dev>
+References: <335455@nixpkgs.nixlore.dev> <335455.patch.28b62e18cd63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335445#pullrequestreview-2400348735
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335455#discussion_r1820198606
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ra/rain-bittorrent/package.nix b/pkgs/by-name/ra/rain-bittorrent/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +buildGoModule {
+> +  pname = "rain";
+> +  version = "1.30.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "cenkalti";
+> +    repo = "rain";
+> +    rev = "v1.13.0";
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+```suggestion
+    rev = "refs/tags/v${version}";
+```

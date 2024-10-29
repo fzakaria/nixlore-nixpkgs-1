@@ -1,27 +1,19 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyamlboot: init at 1.0.0
-Date: Tue, 29 Oct 2024 14:25:15 +0000
-Message-ID: <352028.rc1820910787@nixpkgs.nixlore.dev>
-In-Reply-To: <352028.rc1820787712@nixpkgs.nixlore.dev>
-References: <352028@nixpkgs.nixlore.dev> <352028.rc1820787712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sublime-merge: 2096 -> 2102
+Date: Tue, 29 Oct 2024 14:29:10 +0000
+Message-ID: <351853.r2402096137@nixpkgs.nixlore.dev>
+In-Reply-To: <351853@nixpkgs.nixlore.dev>
+References: <351853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352028#discussion_r1820910787
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351853#pullrequestreview-2402096137
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pyamlboot/package.nix b/pkgs/by-name/py/pyamlboot/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +  dependencies = with python3Packages; [
-> +    pyusb
-> +    wheel
-> +    setuptools
-> +  ];
-> +
-> +  nativeInputChecks = [
+Approved.
 
-Removed it, causes build failures.
+[Changes](https://www.sublimemerge.com/download) look okay, appears to work.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

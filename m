@@ -1,31 +1,51 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] earthlyls: init at 0.5.3
-Date: Tue, 29 Oct 2024 06:42:33 +0000
-Message-ID: <344270.rc1820171616@nixpkgs.nixlore.dev>
-In-Reply-To: <344270.patch.6e191af8081e@nixpkgs.nixlore.dev>
-References: <344270@nixpkgs.nixlore.dev> <344270.patch.6e191af8081e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libfprintd: 1.94.6 -> 1.94.8
+Date: Tue, 29 Oct 2024 07:35:19 +0000
+Message-ID: <344384.c2443459793@nixpkgs.nixlore.dev>
+In-Reply-To: <344384@nixpkgs.nixlore.dev>
+References: <344384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344270#discussion_r1820171616
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344384#issuecomment-2443459793
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ea/earthlyls/package.nix b/pkgs/by-name/ea/earthlyls/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Earthly language server";
-> +    homepage = "https://github.com/glehmann/earthlyls";
-> +    changelog = "https://github.com/glehmann/earthlyls/releases/tag/${version}";
-> +    license = licenses.mit;
-> +    mainProgram = "earthlyls";
-> +    maintainers = with maintainers; [ paveloom ];
+## `nixpkgs-review` result
 
-```suggestion
-    license = lib.licenses.mit;
-    mainProgram = "earthlyls";
-    maintainers = with lib.maintainers; [ paveloom ];
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 344384`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- fprintd-tod
+- fprintd-tod.devdoc
+
+  :white_check_mark: 5 packages built:
+
+- fprintd
+- fprintd.devdoc
+- libfprint
+- libfprint-2-tod1-vfs0090
+- libfprint.devdoc
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- fprintd-tod
+- fprintd-tod.devdoc
+
+  :white_check_mark: 5 packages built:
+
+- fprintd
+- fprintd.devdoc
+- libfprint
+- libfprint-2-tod1-vfs0090
+- libfprint.devdoc

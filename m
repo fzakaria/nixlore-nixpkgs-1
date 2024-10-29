@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arch-install-scripts: 28 -> 29
-Date: Tue, 29 Oct 2024 10:16:02 +0000
-Message-ID: <350249.merged.1730196962@nixpkgs.nixlore.dev>
-In-Reply-To: <350249@nixpkgs.nixlore.dev>
-References: <350249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/transmission: improvements
+Date: Tue, 29 Oct 2024 10:21:52 +0000
+Message-ID: <350085.c2443815756@nixpkgs.nixlore.dev>
+In-Reply-To: <350085@nixpkgs.nixlore.dev>
+References: <350085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350249
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350085#issuecomment-2443815756
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33635b9f78c14677b07bcbc88b1ea9e538a03f93.
+@ju1m it looks like I didn't do enough research: transmission 3 (which is the default for the module) still uses the old way of configuring umask (decimal number), while transmission 4 uses the new way (octal number as a string). Should I update the default package as well, or?

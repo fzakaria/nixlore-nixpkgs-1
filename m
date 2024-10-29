@@ -1,27 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] just: fix cross-compilation
-Date: Tue, 29 Oct 2024 04:30:26 +0000
-Message-ID: <351032.rc1820067871@nixpkgs.nixlore.dev>
-In-Reply-To: <351032.rc1816110381@nixpkgs.nixlore.dev>
-References: <351032@nixpkgs.nixlore.dev> <351032.rc1816110381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivyterm: init at 0-unstable-2024-10-23
+Date: Tue, 29 Oct 2024 04:55:08 +0000
+Message-ID: <350745.rc1820086807@nixpkgs.nixlore.dev>
+In-Reply-To: <350745.rc1819776865@nixpkgs.nixlore.dev>
+References: <350745@nixpkgs.nixlore.dev> <350745.rc1819776865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351032#discussion_r1820067871
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350745#discussion_r1820086807
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
-> @@ -87,16 +83,31 @@ rustPlatform.buildRustPackage rec {
+> diff --git a/pkgs/by-name/iv/ivyterm/package.nix b/pkgs/by-name/iv/ivyterm/package.nix
+> @@ -0,0 +1,53 @@
 > [...]
-> +        ''
-> +          mkdir -p $doc/share
-> +          cp -r ${buildPackages.just.doc}/share/doc $doc/share
-> +        ''
-> +    )
-> +    + lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
-> +      ${just} --man > ./just.1
-> +      installManPage ./just.1
+> +    gtk4
+> +    libadwaita
+> +    pango
+> +    vte-gtk4
+> +  ];
+> +
+> +  doInstallCheck = true;
+> +
 
-We've discussed it a bit here https://github.com/NixOS/nixpkgs/pull/351032, but I don't have a clear opinion on this
+Done

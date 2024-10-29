@@ -1,16 +1,24 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: botan3
-Date: Tue, 29 Oct 2024 10:17:44 +0000
-Message-ID: <333114.c2443806707@nixpkgs.nixlore.dev>
-In-Reply-To: <333114@nixpkgs.nixlore.dev>
-References: <333114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Remove ineffective capability grants.
+Date: Tue, 29 Oct 2024 23:35:49 +0000
+Message-ID: <333533.rc1821662969@nixpkgs.nixlore.dev>
+In-Reply-To: <333533.rc1799540969@nixpkgs.nixlore.dev>
+References: <333533@nixpkgs.nixlore.dev> <333533.rc1799540969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333114#issuecomment-2443806707
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333533#discussion_r1821662969
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good news, this is now fixed in `staging-next`: https://hydra.nixos.org/build/276108198
-So once https://github.com/NixOS/nixpkgs/pull/348827 is merged, this can probably be closed
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -364,9 +364,6 @@ in
+>          SystemCallFilter = defaultServiceConfig.SystemCallFilter ++ [ "@setuid mbind" ];
+>          # Needs to serve web page
+>          PrivateNetwork = false;
+> -      } // lib.optionalAttrs (cfg.port < 1024) {
+> -        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+> -        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
+
+(@fpletz explicit tagging for visibility)

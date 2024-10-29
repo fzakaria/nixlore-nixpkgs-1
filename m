@@ -1,90 +1,50 @@
-From: "wxt" <3264117476@qq.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] geis: fix build
-Date: Tue, 29 Oct 2024 12:10:49 +0000
-Message-ID: <352096.patch.98cf19e7ad6d@nixpkgs.nixlore.dev>
-In-Reply-To: <352096@nixpkgs.nixlore.dev>
-References: <352096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rgp: 2.2 -> 2.3
+Date: Tue, 29 Oct 2024 12:25:16 +0000
+Message-ID: <352097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352096/commits/98cf19e7ad6d0a4474adad6fc8b10982f0fc2f52
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352097
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/geis/package.nix | 32 +++++++++++++++++++++++---------
- 1 file changed, 23 insertions(+), 9 deletions(-)
+Version 2.3 was released:
+https://github.com/GPUOpen-Tools/radeon_gpu_profiler/releases/tag/v2.3
 
-diff --git a/pkgs/by-name/ge/geis/package.nix b/pkgs/by-name/ge/geis/package.nix
-index 62a934391547..8446cb446a17 100644
---- a/pkgs/by-name/ge/geis/package.nix
-+++ b/pkgs/by-name/ge/geis/package.nix
-@@ -16,15 +16,17 @@
-   xorg,
-   pango,
-   xorgserver,
-+  testers,
-+  validatePkgConfig,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "geis";
-   version = "2.2.17";
- 
-   src = fetchurl {
--    url = "https://launchpad.net/geis/trunk/${version}/+download/${pname}-${version}.tar.xz";
--    sha256 = "1svhbjibm448ybq6gnjjzj0ak42srhihssafj0w402aj71lgaq4a";
-+    url = "https://launchpad.net/geis/trunk/${finalAttrs.version}/+download/geis-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-imD1aDhSCUA4kE5pDSPMWpCpgPxS2mfw8oiQuqJccOs=";
-   };
- 
-   env.NIX_CFLAGS_COMPILE = "-Wno-error=misleading-indentation -Wno-error=pointer-compare";
-@@ -38,7 +40,9 @@ stdenv.mkDerivation rec {
-     wrapGAppsHook3
-     python3Packages.wrapPython
-     gobject-introspection
-+    validatePkgConfig
-   ];
-+
-   buildInputs = [
-     atk
-     dbus
-@@ -56,9 +60,13 @@ stdenv.mkDerivation rec {
-     xorgserver
-   ];
- 
--  patchPhase = ''
--    substituteInPlace python/geis/geis_v2.py --replace \
-+  prePatch = ''
-+    substituteInPlace python/geis/geis_v2.py --replace-fail \
-       "ctypes.util.find_library(\"geis\")" "'$out/lib/libgeis.so'"
-+    substituteInPlace config.aux/py-compile \
-+      --replace-fail "import sys, os, py_compile, imp" "import sys, os, py_compile, importlib" \
-+      --replace-fail "imp." "importlib." \
-+      --replace-fail "hasattr(imp" "hasattr(importlib"
-   '';
- 
-   preFixup = ''
-@@ -66,10 +74,16 @@ stdenv.mkDerivation rec {
-     gappsWrapperArgs+=(--set PYTHONPATH "$program_PYTHONPATH")
-   '';
- 
--  meta = with lib; {
-+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
-+    package = finalAttrs.finalPackage;
-+    versionCheck = true;
-+  };
-+
-+  meta = {
-     description = "Library for input gesture recognition";
-     homepage = "https://launchpad.net/geis";
--    license = licenses.gpl2;
--    platforms = platforms.linux;
-+    license = lib.licenses.gpl2;
-+    platforms = lib.platforms.linux;
-+    pkgConfigModules = [ "libgeis" ];
-   };
--}
-+})
+I tried capturing vkcube and looking at it in RGP worked fine.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352097
+base-commit: b1669786f1bbfe932f865f188fb9268a55e1000b

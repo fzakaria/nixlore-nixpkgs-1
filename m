@@ -1,17 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] starpls: 0.1.14 -> 0.1.15
-Date: Tue, 29 Oct 2024 07:49:14 +0000
-Message-ID: <349717.rc1820286652@nixpkgs.nixlore.dev>
-In-Reply-To: <349717.rc1817426541@nixpkgs.nixlore.dev>
-References: <349717@nixpkgs.nixlore.dev> <349717.rc1817426541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.rdkit: 2023.09.5 -> 2024.09.1
+Date: Tue, 29 Oct 2024 08:59:30 +0000
+Message-ID: <349694.merged.1730192370@nixpkgs.nixlore.dev>
+In-Reply-To: <349694@nixpkgs.nixlore.dev>
+References: <349694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349717#discussion_r1820286652
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349694
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/starpls-bin/package.nix b/pkgs/by-name/st/starpls-bin/package.nix
-
-I noticed several packages do it this way, so I thought it was a convention. How about adding another alias called `starpls`?
+Merged into master as 7f6597ec2e5d5bffed336b837c302ca97475fcab.

@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steampipePackages.steampipe-plugin-azure: init at 1.0.0
-Date: Tue, 29 Oct 2024 18:15:24 +0000
-Message-ID: <351808.merged.1730225724@nixpkgs.nixlore.dev>
-In-Reply-To: <351808@nixpkgs.nixlore.dev>
-References: <351808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] arrow-cpp: 17.0.0 -> 18.0.0
+Date: Tue, 29 Oct 2024 18:15:59 +0000
+Message-ID: <351868.c2445015807@nixpkgs.nixlore.dev>
+In-Reply-To: <351868@nixpkgs.nixlore.dev>
+References: <351868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351808
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868#issuecomment-2445015807
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de2f9ce743b22e82f6ac05b2dc8862c07a17f4a4.
+The same pattern works for `pylance` and `lancedb`.

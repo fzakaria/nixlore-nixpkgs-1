@@ -1,32 +1,15 @@
-From: "mateowoetam" <mateowoetam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Trivalent Browser (previously known as hardened-chromium)
-Date: Tue, 29 Oct 2024 15:42:50 +0000
-Message-ID: <352131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.proxy-py: fix hash
+Date: Tue, 29 Oct 2024 15:45:06 +0000
+Message-ID: <352087.c2444663529@nixpkgs.nixlore.dev>
+In-Reply-To: <352087@nixpkgs.nixlore.dev>
+References: <352087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352131
-X-GitHub-Login: mateowoetam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352087#issuecomment-2444663529
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-_A hardened chromium for desktop Linux inspired by Vanadium, using Fedora's Chromium as a base. Intended for use with hardened_malloc as packaged and provided by secureblue._
-
-**Metadata**
-
-* homepage URL: https://github.com/secureblue/hardened-chromium
-* source URL: https://github.com/secureblue/hardened-chromium
-* license: GPL-2.0
-* platforms: unix, linux,  ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/352131
+`scikit-image` is not failing on `master` and Hydra [builds](https://hydra.nixos.org/eval/1809647?filter=scikit-image&compare=1809642&full=) are passing as well.

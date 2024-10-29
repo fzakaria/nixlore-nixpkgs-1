@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kor: 0.5.5 -> 0.5.6
-Date: Tue, 29 Oct 2024 09:14:03 +0000
-Message-ID: <352014.merged.1730193243@nixpkgs.nixlore.dev>
-In-Reply-To: <352014@nixpkgs.nixlore.dev>
-References: <352014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Convert elm-review from node2nix to buildNpmPackage
+Date: Tue, 29 Oct 2024 09:14:16 +0000
+Message-ID: <351767.rc1820403367@nixpkgs.nixlore.dev>
+In-Reply-To: <351767.rc1818293885@nixpkgs.nixlore.dev>
+References: <351767@nixpkgs.nixlore.dev> <351767.rc1818293885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352014
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351767#discussion_r1820403367
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f863cccbd7798701b295078517b94cff03faee1d.
+> diff --git a/pkgs/development/compilers/elm/packages/elm-review/default.nix b/pkgs/development/compilers/elm/packages/elm-review/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  postPatch = ''
+> +    sed -i '/elm-tooling install/d' package.json
+> +  '';
+> +
+> +  dontNpmBuild = true;
+> +
+> +  meta = {
+> +    changelog = "https://github.com/jfmengels/node-elm-review/blob/v${src.rev}/CHANGELOG.md";
+
+`src.rev` already contains the leading v

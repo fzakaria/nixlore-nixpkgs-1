@@ -1,108 +1,165 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python312Packages.pyecharts: init at 2.0.6
-Date: Tue, 29 Oct 2024 20:52:57 +0000
-Message-ID: <352189.patch.603da6447102@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python312Packages.nicegui: init at 2.5.0
+Date: Tue, 29 Oct 2024 20:52:58 +0000
+Message-ID: <352189.patch.9a6c27c1a5ea@nixpkgs.nixlore.dev>
 In-Reply-To: <352189@nixpkgs.nixlore.dev>
 References: <352189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352189/commits/603da644710285c564b0c63f28f0182f72ad980b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352189/commits/9a6c27c1a5ea80163cd4a8b6b555563be6f8e713
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python Echarts Plotting Library
+Module to create web-based user interfaces
 
-https://github.com/pyecharts/pyecharts
+https://github.com/zauberzeug/nicegui/
 ---
- .../python-modules/pyecharts/default.nix      | 66 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyecharts/default.nix
+ .../python-modules/nicegui/default.nix        | 123 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 125 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nicegui/default.nix
 
-diff --git a/pkgs/development/python-modules/pyecharts/default.nix b/pkgs/development/python-modules/pyecharts/default.nix
+diff --git a/pkgs/development/python-modules/nicegui/default.nix b/pkgs/development/python-modules/nicegui/default.nix
 new file mode 100644
-index 000000000000..72928f4d32cb
+index 000000000000..0951e8b5189d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyecharts/default.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/development/python-modules/nicegui/default.nix
+@@ -0,0 +1,123 @@
 +{
 +  lib,
++  aiofiles,
++  aiohttp,
 +  buildPythonPackage,
++  certifi,
++  pkgs,
++  docutils,
++  fastapi,
 +  fetchFromGitHub,
++  httpx,
++  ifaddr,
++  itsdangerous,
 +  jinja2,
-+  numpy,
++  libsass,
++  markdown2,
++  matplotlib,
++  orjson,
 +  pandas,
-+  pillow,
-+  prettytable,
++  plotly,
++  poetry-core,
++  pyecharts,
++  pygments,
++  pytest-asyncio,
++  pytest-selenium,
 +  pytestCheckHook,
++  python-multipart,
++  python-socketio,
 +  pythonOlder,
++  pywebview,
 +  requests,
 +  setuptools,
-+  simplejson,
++  typing-extensions,
++  urllib3,
++  uvicorn,
++  vbuild,
++  watchfiles,
++  webdriver-manager,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyecharts";
-+  version = "2.0.6";
++  pname = "nicegui";
++  version = "2.5.0";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "pyecharts";
-+    repo = "pyecharts";
++    owner = "zauberzeug";
++    repo = "nicegui";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-cD2jtiE2LDKCmhqM+qKYcsZyjDyMDpp8/Bn17csZgqo=";
++    hash = "sha256-oT191QVpvE5xszgBFt3o4A2hU50zmzPUywmAQuKZ5OE=";
 +  };
 +
-+  build-system = [ setuptools ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail '"setuptools>=30.3.0,<50",' ""
++  '';
++
++  build-system = [
++    poetry-core
++    setuptools
++  ];
 +
 +  dependencies = [
++    aiofiles
++    aiohttp
++    certifi
++    docutils
++    fastapi
++    httpx
++    ifaddr
++    itsdangerous
 +    jinja2
-+    prettytable
-+    simplejson
++    markdown2
++    orjson
++    pygments
++    python-multipart
++    python-socketio
++    requests
++    typing-extensions
++    urllib3
++    uvicorn
++    vbuild
++    watchfiles
 +  ];
 +
 +  optional-dependencies = {
-+    images = [ pillow ];
++    # Circular dependency
++    # highcharts = [ nicegui-highcharts ];
++    matplotlib = [ matplotlib ];
++    native = [ pywebview ];
++    plotly = [ plotly ];
++    sass = [ libsass ];
 +  };
 +
 +  nativeCheckInputs = [
-+    numpy
 +    pandas
++    pkgs.chromedriver
++    pyecharts
++    pytest-asyncio
++    pytest-selenium
 +    pytestCheckHook
-+    requests
++    webdriver-manager
 +  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
 +
-+  pythonImportsCheck = [ "pyecharts" ];
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
 +
-+  disabledTests = [
-+    # Tests require network access
-+    "test_render_embed_js"
-+    "test_display_javascript_v2"
-+    "test_lines3d_base"
-+  ];
++  pythonImportsCheck = [ "nicegui" ];
++
++  # chromedriver release doesn't seems to be supported, try with next release
++  doCheck = false;
 +
 +  meta = {
-+    description = "Python Echarts Plotting Library";
-+    homepage = "https://github.com/pyecharts/pyecharts";
-+    changelog = "https://github.com/pyecharts/pyecharts/releases/tag/v${version}";
++    description = "Module to create web-based user interfaces";
++    homepage = "https://github.com/zauberzeug/nicegui/";
++    changelog = "https://github.com/zauberzeug/nicegui/releases/tag/v${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 460034bbc77c..ad227ca2effd 100644
+index ad227ca2effd..932d4fd3b68d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11274,6 +11274,8 @@ self: super: with self; {
+@@ -8969,6 +8969,8 @@ self: super: with self; {
  
-   pyebus = callPackage ../development/python-modules/pyebus { };
+   nice-go = callPackage ../development/python-modules/nice-go { };
  
-+  pyecharts = callPackage ../development/python-modules/pyecharts { };
++  nicegui = callPackage ../development/python-modules/nicegui { };
 +
-   pyechonest = callPackage ../development/python-modules/pyechonest { };
+   nidaqmx = callPackage ../development/python-modules/nidaqmx { };
  
-   pyeclib = callPackage ../development/python-modules/pyeclib { };
+   nikola = callPackage ../development/python-modules/nikola { };

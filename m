@@ -1,37 +1,185 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] raycast: 1.84.2 -> 1.84.8
-Date: Tue, 29 Oct 2024 21:33:01 +0000
-Message-ID: <352202.patch.3775aee7787e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] raycast: move to `pkgs/by-name`
+Date: Tue, 29 Oct 2024 21:33:02 +0000
+Message-ID: <352202.patch.eff46693028b@nixpkgs.nixlore.dev>
 In-Reply-To: <352202@nixpkgs.nixlore.dev>
 References: <352202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352202/commits/3775aee7787ee8e8344854649766aa0c792529a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352202/commits/eff46693028bfae03145c95334f5f3e13560420a
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/raycast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ra/raycast/package.nix         | 69 +++++++++++++++++++++
+ pkgs/os-specific/darwin/raycast/default.nix | 69 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 69 insertions(+), 71 deletions(-)
+ create mode 100644 pkgs/by-name/ra/raycast/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/raycast/default.nix
 
-diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
-index 6379e9e853a4..03003c5a4b43 100644
---- a/pkgs/os-specific/darwin/raycast/default.nix
-+++ b/pkgs/os-specific/darwin/raycast/default.nix
-@@ -11,12 +11,12 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "raycast";
--  version = "1.84.2";
+diff --git a/pkgs/by-name/ra/raycast/package.nix b/pkgs/by-name/ra/raycast/package.nix
+new file mode 100644
+index 000000000000..03003c5a4b43
+--- /dev/null
++++ b/pkgs/by-name/ra/raycast/package.nix
+@@ -0,0 +1,69 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  writeShellApplication,
++  curl,
++  jq,
++  common-updater-scripts,
++  undmg,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "raycast";
 +  version = "1.84.8";
- 
-   src = fetchurl {
-     name = "Raycast.dmg";
-     url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=universal";
--    hash = "sha256-9bONKZyOEPj6eGQKx6IyZSf7ZZhwL985AzN/imNsoys=";
++
++  src = fetchurl {
++    name = "Raycast.dmg";
++    url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=universal";
 +    hash = "sha256-MSxscz2c5eNfdlWxn8sEVtqg2iXlPnIfJHnaiMvwtgY=";
-   };
++  };
++
++  dontPatch = true;
++  dontConfigure = true;
++  dontBuild = true;
++  dontFixup = true;
++
++  nativeBuildInputs = [ undmg ];
++
++  sourceRoot = "Raycast.app";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Applications/Raycast.app
++    cp -R . $out/Applications/Raycast.app
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = lib.getExe (writeShellApplication {
++    name = "raycast-update-script";
++    runtimeInputs = [
++      curl
++      jq
++      common-updater-scripts
++    ];
++    text = ''
++      url=$(curl --silent "https://releases.raycast.com/releases/latest?build=universal")
++      version=$(echo "$url" | jq -r '.version')
++      update-source-version raycast "$version" --file=./pkgs/os-specific/darwin/raycast/default.nix
++    '';
++  });
++
++  meta = {
++    description = "Control your tools with a few keystrokes";
++    homepage = "https://raycast.app/";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [
++      lovesegfault
++      stepbrobd
++      donteatoreo
++    ];
++    platforms = [
++      "aarch64-darwin"
++      "x86_64-darwin"
++    ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++})
+diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
+deleted file mode 100644
+index 03003c5a4b43..000000000000
+--- a/pkgs/os-specific/darwin/raycast/default.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{
+-  lib,
+-  stdenvNoCC,
+-  fetchurl,
+-  writeShellApplication,
+-  curl,
+-  jq,
+-  common-updater-scripts,
+-  undmg,
+-}:
+-
+-stdenvNoCC.mkDerivation (finalAttrs: {
+-  pname = "raycast";
+-  version = "1.84.8";
+-
+-  src = fetchurl {
+-    name = "Raycast.dmg";
+-    url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=universal";
+-    hash = "sha256-MSxscz2c5eNfdlWxn8sEVtqg2iXlPnIfJHnaiMvwtgY=";
+-  };
+-
+-  dontPatch = true;
+-  dontConfigure = true;
+-  dontBuild = true;
+-  dontFixup = true;
+-
+-  nativeBuildInputs = [ undmg ];
+-
+-  sourceRoot = "Raycast.app";
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/Applications/Raycast.app
+-    cp -R . $out/Applications/Raycast.app
+-
+-    runHook postInstall
+-  '';
+-
+-  passthru.updateScript = lib.getExe (writeShellApplication {
+-    name = "raycast-update-script";
+-    runtimeInputs = [
+-      curl
+-      jq
+-      common-updater-scripts
+-    ];
+-    text = ''
+-      url=$(curl --silent "https://releases.raycast.com/releases/latest?build=universal")
+-      version=$(echo "$url" | jq -r '.version')
+-      update-source-version raycast "$version" --file=./pkgs/os-specific/darwin/raycast/default.nix
+-    '';
+-  });
+-
+-  meta = {
+-    description = "Control your tools with a few keystrokes";
+-    homepage = "https://raycast.app/";
+-    license = lib.licenses.unfree;
+-    maintainers = with lib.maintainers; [
+-      lovesegfault
+-      stepbrobd
+-      donteatoreo
+-    ];
+-    platforms = [
+-      "aarch64-darwin"
+-      "x86_64-darwin"
+-    ];
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 78432a806ea6..eb1edfd3a4f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34913,8 +34913,6 @@ with pkgs;
  
-   dontPatch = true;
+   raylib-games = callPackage ../games/raylib-games { };
+ 
+-  raycast = callPackage ../os-specific/darwin/raycast { };
+-
+   redeclipse = callPackage ../games/redeclipse { };
+ 
+   rftg = callPackage ../games/rftg { };

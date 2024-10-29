@@ -1,27 +1,29 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gui-for-clash: init at 1.8.9
-Date: Tue, 29 Oct 2024 12:17:34 +0000
-Message-ID: <351924.rc1820688054@nixpkgs.nixlore.dev>
-In-Reply-To: <351924.patch.1477a974e29e@nixpkgs.nixlore.dev>
-References: <351924@nixpkgs.nixlore.dev> <351924.patch.1477a974e29e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: rewrite env building
+Date: Tue, 29 Oct 2024 12:18:25 +0000
+Message-ID: <351928.rc1820689270@nixpkgs.nixlore.dev>
+In-Reply-To: <351928.rc1820649739@nixpkgs.nixlore.dev>
+References: <351928@nixpkgs.nixlore.dev> <351928.rc1820649739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351924#discussion_r1820688054
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351928#discussion_r1820689270
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gu/gui-for-clash/package.nix b/pkgs/by-name/gu/gui-for-clash/package.nix
-> @@ -0,0 +1,133 @@
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs b/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs
+> @@ -0,0 +1,293 @@
 > [...]
-> +    owner = "GUI-for-Cores";
-> +    repo = "GUI.for.Clash";
-> +    rev = "v${version}";
-> +    hash = "sha256-jNYMv3gPbZV2JlTV0v0NQ06HkXDzgHXuEdJrBgQ+p2g=";
-> +  };
-> +  frontend = stdenv.mkDerivation (finalAttrs: {
-> +    inherit pname version src;
+> +    };
 > +
+> +    let Ok(Object::Elf(e)) = goblin::Object::parse(&buf) else {
+> +        return false;
+> +    };
+> +
+> +    !e.is_64
+> +}
 
-We need meta here. Even though it is an internal package. Hydra will refuse to build it if we don't have meta.
+> I did this intentionally for readability. This bit is really weird and magic
+
+I don't agree that duplicated code of error handling (noise) improves readability. But well, I don't have a strong opinion on it. If it's intentional, then leave it as is.

@@ -1,17 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-rs: 0.3.1 -> 0.3.2
-Date: Tue, 29 Oct 2024 19:20:59 +0000
-Message-ID: <352064.r2402882314@nixpkgs.nixlore.dev>
-In-Reply-To: <352064@nixpkgs.nixlore.dev>
-References: <352064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Update all Firefox/Thunderbird packages
+Date: Tue, 29 Oct 2024 19:21:04 +0000
+Message-ID: <352161.c2445136159@nixpkgs.nixlore.dev>
+In-Reply-To: <352161@nixpkgs.nixlore.dev>
+References: <352161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352064#pullrequestreview-2402882314
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352161#issuecomment-2445136159
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+CC @SuperSandro2000
 
-Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
+As Mozilla has not released a patch for Thunderbird 115, it will be removed in this PR. The package Betterbird you maintain currently relies on it, so I have updated it to not pull in 115 anymore and marked it as broken for now. They seem to be working on updating to Thunderbird 128 currently, so it can probably be unbroken again.

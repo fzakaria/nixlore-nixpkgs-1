@@ -1,96 +1,95 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.vbuild: init at 0.8.2
-Date: Tue, 29 Oct 2024 20:52:54 +0000
-Message-ID: <352189.patch.0b09ff1954bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python312Packages.pytest-variables: init at 3.1.0
+Date: Tue, 29 Oct 2024 20:52:55 +0000
+Message-ID: <352189.patch.9b2793b6ef23@nixpkgs.nixlore.dev>
 In-Reply-To: <352189@nixpkgs.nixlore.dev>
 References: <352189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352189/commits/0b09ff1954bbe9bcb899ec796c1550e927902c51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352189/commits/9b2793b6ef23e0583af0ef10e16077067fd5c548
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to compile your VueJS components to standalone HTML/JS/CSS
+Plugin for providing variables to pytest tests/fixtures
 
-https://github.com/manatlan/vbuild
+https://github.com/pytest-dev/pytest-variables
 ---
- .../python-modules/vbuild/default.nix         | 54 +++++++++++++++++++
+ .../pytest-variables/default.nix              | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/vbuild/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-variables/default.nix
 
-diff --git a/pkgs/development/python-modules/vbuild/default.nix b/pkgs/development/python-modules/vbuild/default.nix
+diff --git a/pkgs/development/python-modules/pytest-variables/default.nix b/pkgs/development/python-modules/pytest-variables/default.nix
 new file mode 100644
-index 000000000000..12358ac9c3d6
+index 000000000000..39cc09643e15
 --- /dev/null
-+++ b/pkgs/development/python-modules/vbuild/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/pytest-variables/default.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  poetry-core,
-+  pscript,
++  hatch-vcs,
++  hatchling,
++  pytest,
++  hjson,
++  toml,
 +  pytestCheckHook,
++  pyyaml,
 +  pythonOlder,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "vbuild";
-+  version = "0.8.2";
++  pname = "pytest-variables";
++  version = "3.1.0";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "manatlan";
-+    repo = "vbuild";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-p9v1FiYn0cI+f/25hvjwm7eb1GqxXvNnmXBGwZe9fk0=";
++    owner = "pytest-dev";
++    repo = "pytest-variables";
++    rev = "refs/tags/${version}";
++    hash = "sha256-adKoE3td12JtF2f6/1/+TlSIy4i6gRDmeeWalsE6B/w=";
 +  };
 +
-+  postPatch = ''
-+    # Switch to poetry-core, patch can't be applied, https://github.com/manatlan/vbuild/pull/12
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'version = "0.0.0"' 'version = "${version}"' \
-+      --replace-fail 'requires = ["poetry>=0.12"]' 'requires = ["poetry-core>=1.0.0"]' \
-+      --replace-fail 'build-backend = "poetry.masonry.api"' 'build-backend = "poetry.core.masonry.api"'
-+  '';
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [ pscript ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "vbuild" ];
-+
-+  disabledTests = [
-+    # Tests require network access
-+    "test_min"
-+    "test_pycomp_onlineClosurable"
++  build-system = [
++    hatch-vcs
++    hatchling
 +  ];
 +
++  buildInput = [ pytest ];
++
++  optional-dependencies = {
++    hjson = [ hjson ];
++    toml = [ toml ];
++    yaml = [ pyyaml ];
++  };
++
++  nativeCheckInputs = [ pytestCheckHook ] ++ lib.flatten (builtins.attrValues optional-dependencies);
++
++  pythonImportsCheck = [ "pytest_variables" ];
++
 +  meta = {
-+    description = "Module to compile your VueJS components to standalone HTML/JS/CSS";
-+    homepage = "https://github.com/manatlan/vbuild";
-+    changelog = "https://github.com/manatlan/vbuild/blob/${src.rev}/changelog.md";
-+    license = lib.licenses.mit;
++    description = "Plugin for providing variables to pytest tests/fixtures";
++    homepage = "https://github.com/pytest-dev/pytest-variables";
++    changelog = "https://github.com/pytest-dev/pytest-variables/blob/${src.rev}/CHANGES.rst";
++    license = lib.licenses.mpl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 051fead9ec4d..1593aecb821f 100644
+index 1593aecb821f..25207c9c143e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17214,6 +17214,8 @@ self: super: with self; {
+@@ -12657,6 +12657,8 @@ self: super: with self; {
  
-   vat-moss = callPackage ../development/python-modules/vat-moss { };
+   pytest-unordered = callPackage ../development/python-modules/pytest-unordered { };
  
-+  vbuild = callPackage ../development/python-modules/vbuild { };
++  pytest-variables = callPackage ../development/python-modules/pytest-variables { };
 +
-   vcard = callPackage ../development/python-modules/vcard { };
+   pytest-vcr = callPackage ../development/python-modules/pytest-vcr { };
  
-   vcrpy = callPackage ../development/python-modules/vcrpy { };
+   pytest-virtualenv = callPackage ../development/python-modules/pytest-virtualenv { };

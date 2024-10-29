@@ -1,27 +1,24 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-intro-and-ref: init at 0.0-unstable-2024-08-31
-Date: Tue, 29 Oct 2024 04:16:08 +0000
-Message-ID: <349765.rc1820058937@nixpkgs.nixlore.dev>
-In-Reply-To: <349765.rc1818709564@nixpkgs.nixlore.dev>
-References: <349765@nixpkgs.nixlore.dev> <349765.rc1818709564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlit: 1.38.0 -> 1.39.0
+Date: Tue, 29 Oct 2024 10:01:43 +0000
+Message-ID: <349814.c2443763780@nixpkgs.nixlore.dev>
+In-Reply-To: <349814@nixpkgs.nixlore.dev>
+References: <349814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349765#discussion_r1820058937
-X-GitHub-Login: rc-zb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349814#issuecomment-2443763780
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/c-/c-intro-and-ref/package.nix b/pkgs/by-name/c-/c-intro-and-ref/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  fetchurl,
-> +}:
-> +let
-> +  rev = "c65c03ca794b37247fbd4c13c23f315a95809eaa";
-> +in
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "c-intro-and-ref";
-> +  version = "0.0";
+Result of `nixpkgs-review pr 349814` at 7a37f133 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-But the FTP service of GNU, whose mirrors are well supported in Nixpkgs, just [supplies version 0.0 as the only release](https://ftp.gnu.org/gnu/c-intro-and-ref/). 🤷‍♂️ The upstream repo does have [updates](https://git.savannah.nongnu.org/cgit/c-intro-and-ref.git/log/), though.
+  :white_check_mark: 6 packages built:
+
+- aider-chat
+- python311Packages.skops
+- python311Packages.streamlit
+- python312Packages.skops
+- streamlit (python312Packages.streamlit)
+- vimPlugins.aider-nvim

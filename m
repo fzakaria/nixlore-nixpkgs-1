@@ -1,26 +1,31 @@
-From: "solitudealma" <solitudealma@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godot4-mono: init at 4.2.1
-Date: Tue, 29 Oct 2024 06:28:03 +0000
-Message-ID: <285941.c2443319060@nixpkgs.nixlore.dev>
-In-Reply-To: <285941@nixpkgs.nixlore.dev>
-References: <285941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper-sws-extension: init at 2.12.1
+Date: Tue, 29 Oct 2024 12:37:19 +0000
+Message-ID: <285832.rc1820714821@nixpkgs.nixlore.dev>
+In-Reply-To: <285832.patch.bca4b1c8ac75@nixpkgs.nixlore.dev>
+References: <285832@nixpkgs.nixlore.dev> <285832.patch.bca4b1c8ac75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285941#issuecomment-2443319060
-X-GitHub-Login: solitudealma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285832#discussion_r1820714821
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Any progress on this? Nyx doesn't build anymore and I couldn't get binary version of godot running either(It refuses to recognise opengl drivers).
-> > 
-> > 
-> > Maybe you shouldn't package it yourself, you should try his nixpkgs
-> 
-> I tried, I just didn't use their binary cache as I couldn't get it to work without using their module (which is not something I want to do).我尝试过，我只是没有使用他们的二进制缓存，因为如果不使用他们的模块我就无法让它工作（这不是我想做的事情）。
-> 
-> Anyway, I managed to get official binary version working, here's the flake if it helps anyone: https://github.com/Damianu/godot4-bin
-> 
-> I tested only if simple Console.WriteLine works from C# - didn't test launching with wayland flag yet either.
+> diff --git a/pkgs/by-name/re/reaper-sws-extension/package.nix b/pkgs/by-name/re/reaper-sws-extension/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    repo = "sws";
+> +    rev = "a3693ad52ed16fe95ac0a570971656b6c9337f26";
+> +    hash = "sha256-ALntLopjjzZaBsSapzuV4WCkmaUvcR8DtiWI+pvE8g4=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +  buildInputs = [ php perl git pkg-config gtk3 ];
 
-This is a long process. I think you can use gdscript for the time being. Most tutorials are based on this. Of course, you may be an experienced game developer, but this does not affect you.
+```suggestion
+  nativeBuildInputs = [ cmake pkg-config php perl git ];
+  buildInputs = [ gtk3 ];
+  strictDeps = true;
+```

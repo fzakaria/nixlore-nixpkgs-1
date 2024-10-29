@@ -1,27 +1,15 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/auto-cpufreq: init vm test
-Date: Mon, 28 Oct 2024 22:37:11 +0000
-Message-ID: <350507.rc1819858379@nixpkgs.nixlore.dev>
-In-Reply-To: <350507.rc1819723906@nixpkgs.nixlore.dev>
-References: <350507@nixpkgs.nixlore.dev> <350507.rc1819723906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] liblsl and python3.pkgs.pylsl: init at 1.16.2
+Date: Tue, 29 Oct 2024 02:49:54 +0000
+Message-ID: <350286.merged.1730170194@nixpkgs.nixlore.dev>
+In-Reply-To: <350286@nixpkgs.nixlore.dev>
+References: <350286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350507#discussion_r1819858379
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350286
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/auto-cpufreq.nix b/nixos/tests/auto-cpufreq.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    nodes = {
-> +      machine =
-> +        { pkgs, ... }:
-> +        {
-> +          # service will still start but since vm inside qemu cpufreq adjustments
-> +          # cannot be made. This will resource in the following error but the service
-> +          # remains up:
-> +          #   ERROR:
-
-I agree but theres no way Im aware of to supress the error inside of qemu
+Merged into master as fc920a28e67c234195a6b8427cc935a5ef08376c.

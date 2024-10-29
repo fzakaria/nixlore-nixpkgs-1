@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eigenlayer: 0.10.6 -> 0.10.8
-Date: Tue, 29 Oct 2024 00:07:55 +0000
-Message-ID: <351856.merged.1730160475@nixpkgs.nixlore.dev>
-In-Reply-To: <351856@nixpkgs.nixlore.dev>
-References: <351856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.sentry: 0.13.1 -> 0.14.0
+Date: Tue, 29 Oct 2024 00:08:29 +0000
+Message-ID: <351873.merged.1730160509@nixpkgs.nixlore.dev>
+In-Reply-To: <351873@nixpkgs.nixlore.dev>
+References: <351873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351856
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351873
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93d47feeb2704be387759fc44e9a814f9516d14f.
+Merged into master as bcccdece675ba29d8833e714e13696b5fa44595c.

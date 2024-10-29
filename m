@@ -1,48 +1,17 @@
-From: "Wesley Jr." <dev@wesleyjrz.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polybar-pulseaudio-control: add missing runtime dependencies
-Date: Tue, 29 Oct 2024 02:09:12 +0000
-Message-ID: <352006.patch.fd292fff0676@nixpkgs.nixlore.dev>
-In-Reply-To: <352006@nixpkgs.nixlore.dev>
-References: <352006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.20.4 -> 1.21.0
+Date: Tue, 29 Oct 2024 02:10:35 +0000
+Message-ID: <351837.r2400556780@nixpkgs.nixlore.dev>
+In-Reply-To: <351837@nixpkgs.nixlore.dev>
+References: <351837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352006/commits/fd292fff0676f02ed56bcc74139d138124e878d2
-X-GitHub-Login: wesleyjrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351837#pullrequestreview-2400556780
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polybar-pulseaudio-control/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/po/polybar-pulseaudio-control/package.nix b/pkgs/by-name/po/polybar-pulseaudio-control/package.nix
-index a4063dd34f8c..44067422bf1f 100644
---- a/pkgs/by-name/po/polybar-pulseaudio-control/package.nix
-+++ b/pkgs/by-name/po/polybar-pulseaudio-control/package.nix
-@@ -2,6 +2,8 @@
- , bash
- , coreutils
- , fetchFromGitHub
-+, gnused
-+, gnugrep
- , gawk
- , makeWrapper
- , pulseaudio
-@@ -28,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     install -Dm755 pulseaudio-control.bash $out/bin/pulseaudio-control
-     wrapProgram "$out/bin/pulseaudio-control" \
--      --prefix PATH : "${lib.makeBinPath [ bash coreutils gawk pulseaudio ]}"
-+      --prefix PATH : "${lib.makeBinPath [ bash coreutils gnused gnugrep gawk pulseaudio ]}"
- 
-     runHook postInstall
-   '';
-@@ -39,6 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/marioortizmanero/polybar-pulseaudio-control";
-     platforms = platforms.linux;
-     license = licenses.mit;
--    maintainers = with maintainers; [ benlemasurier ];
-+    maintainers = with maintainers; [ benlemasurier wesleyjrz ];
-   };
- })
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

@@ -1,27 +1,27 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/README: add guidelines for committers
-Date: Tue, 29 Oct 2024 22:22:19 +0000
-Message-ID: <351744.rc1821600809@nixpkgs.nixlore.dev>
-In-Reply-To: <351744.patch.77c379fc15b1@nixpkgs.nixlore.dev>
-References: <351744@nixpkgs.nixlore.dev> <351744.patch.77c379fc15b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/repart-image: init interactive
+Date: Tue, 29 Oct 2024 22:29:14 +0000
+Message-ID: <351699.rc1821605925@nixpkgs.nixlore.dev>
+In-Reply-To: <351699.rc1821010873@nixpkgs.nixlore.dev>
+References: <351699@nixpkgs.nixlore.dev> <351699.rc1821010873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351744#discussion_r1821600809
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351699#discussion_r1821605925
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-> @@ -172,3 +172,49 @@ to the team without an approval by at least one existing member.
+> diff --git a/nixos/modules/image/interactive.nix b/nixos/modules/image/interactive.nix
+> @@ -0,0 +1,95 @@
 > [...]
-> +can help spot issues early, before Ofborg finishes evaluation.
-> +
-> +## Breaking changes
-> +
-> +In general breaking changes to `master` and `staging` branches are permitted.
-> +Though restrictions might apply towards the end of a NixOS release cycle, due
-> +to our feature freeze mechanism. This is to avoid large-scale breakages shortly
-> +before and during a Zero Hydra Failures (ZHF) campaign. These restrictions also
+> +            "/EFI/BOOT/BOOT${lib.toUpper efiArch}.EFI".source = "${config.systemd.package}/lib/systemd/boot/efi/systemd-boot${efiArch}.efi";
+> +            "/EFI/systemd/systemd-bootx64.efi".source = "${config.systemd.package}/lib/systemd/boot/efi/systemd-boot${efiArch}.efi";
+> +            "/EFI/Linux/${config.system.boot.loader.ukiFile}".source = "${config.system.build.uki}/${config.system.boot.loader.ukiFile}";
+> +          };
+> +        repartConfig = {
+> +          Type = "esp";
+> +          Format = "vfat";
+> +          SizeMinBytes = if config.nixpkgs.hostPlatform.isx86_64 then "64M" else "96M";
 
-should we explain what "ZHF" is, or is that too out of scope? Maybe instead we could link to somewhere that mentions ZHF?
+Maybe this module should be a "mixin"  in that it only sets `partitions.esp.contents`. Similarly how the verity one works? Then it becomes a concern of the caller? idk

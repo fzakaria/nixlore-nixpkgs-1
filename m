@@ -1,29 +1,37 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.opencv-python-headless: init at 4.9.0
-Date: Tue, 29 Oct 2024 06:47:14 +0000
-Message-ID: <351712.c2443344642@nixpkgs.nixlore.dev>
-In-Reply-To: <351712@nixpkgs.nixlore.dev>
-References: <351712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] yuki-iptv: init at 0.0.15
+Date: Tue, 29 Oct 2024 06:47:27 +0000
+Message-ID: <351691.rc1820176990@nixpkgs.nixlore.dev>
+In-Reply-To: <351691.patch.cabeb5a8c818@nixpkgs.nixlore.dev>
+References: <351691@nixpkgs.nixlore.dev> <351691.patch.cabeb5a8c818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351712#issuecomment-2443344642
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351691#discussion_r1820176990
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 351712` at f192fada run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/yu/yuki-iptv/package.nix b/pkgs/by-name/yu/yuki-iptv/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "yuki-iptv";
+> +  version = "0.0.15";
+> +
+> +  src = fetchurl {
+> +    url = "https://codeberg.org/liya/yuki-iptv/archive/${version}.tar.gz";
+> +    sha256 = "sha256-8u8KoabExVqyj8ohGUl28SqIJYGfNLNl/tyHM9gwX88=";
+> +  };
 
-  :x: 1 package failed to build:
+```suggestion
+  src = fetchFromGitea {
+    domain = "codeberg.org";
+    owner = "liya";
+    repo = "yuki-iptv";
+    rev = "refs/tags/v${finalAttrs.version}";
+    hash = "";
+  };
+```
 
-- open-webui
-
-  :white_check_mark: 7 packages built:
-
-- easyocr (python312Packages.easyocr)
-- immich-machine-learning
-- python311Packages.easyocr
-- python311Packages.labelbox
-- python311Packages.opencv-python-headless
-- python312Packages.labelbox
-- python312Packages.opencv-python-headless
+refetch the hash.

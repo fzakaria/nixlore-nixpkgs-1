@@ -1,35 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tygo: init at 0.2.17
-Date: Tue, 29 Oct 2024 06:41:40 +0000
-Message-ID: <351800.rc1820170845@nixpkgs.nixlore.dev>
-In-Reply-To: <351800.patch.4dbe44a147dd@nixpkgs.nixlore.dev>
-References: <351800@nixpkgs.nixlore.dev> <351800.patch.4dbe44a147dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.opencv-python-headless: init at 4.9.0
+Date: Tue, 29 Oct 2024 06:47:14 +0000
+Message-ID: <351712.c2443344642@nixpkgs.nixlore.dev>
+In-Reply-To: <351712@nixpkgs.nixlore.dev>
+References: <351712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351800#discussion_r1820170845
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351712#issuecomment-2443344642
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/tygo/package.nix b/pkgs/by-name/ty/tygo/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    "-extldflags -static"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Generate Typescript types from Golang source code";
-> +    homepage = "https://github.com/gzuidhof/tygo";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ alexymantha ];
+Result of `nixpkgs-review pr 351712` at f192fada run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  meta = {
-    description = "Generate Typescript types from Golang source code";
-    homepage = "https://github.com/gzuidhof/tygo";
-    license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ alexymantha ];
-```
+  :x: 1 package failed to build:
 
-Also missing `mainProgram`
+- open-webui
+
+  :white_check_mark: 7 packages built:
+
+- easyocr (python312Packages.easyocr)
+- immich-machine-learning
+- python311Packages.easyocr
+- python311Packages.labelbox
+- python311Packages.opencv-python-headless
+- python312Packages.labelbox
+- python312Packages.opencv-python-headless

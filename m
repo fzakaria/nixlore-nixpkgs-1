@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iterm2: Indicate sourceProvenance
-Date: Tue, 29 Oct 2024 03:43:39 +0000
-Message-ID: <322156.merged.1730173419@nixpkgs.nixlore.dev>
-In-Reply-To: <322156@nixpkgs.nixlore.dev>
-References: <322156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Development shell with a pinned nixfmt
+Date: Tue, 29 Oct 2024 10:00:57 +0000
+Message-ID: <322512.c2443761730@nixpkgs.nixlore.dev>
+In-Reply-To: <322512@nixpkgs.nixlore.dev>
+References: <322512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322156
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322512#issuecomment-2443761730
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62db6795df062f47de00ef29a666570a17448395.
+> @alyssais Oh damn, yeah that's something that didn't occur to me in advance. Looks like `nix-shell . -A $pkg` works, which seems satisfactory to me.
+
+Does it? It doesn't seem to for me (CppNix 2.24.9). `nix-shell default.nix -A $pkg` or `nix-shell '<nixpkgs/default.nix>' -A $pkg` does work.

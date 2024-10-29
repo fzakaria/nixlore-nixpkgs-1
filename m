@@ -1,17 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-nats-exporter: add updateScript and testVersion
-Date: Mon, 28 Oct 2024 22:01:04 +0000
-Message-ID: <336946.r2400336622@nixpkgs.nixlore.dev>
-In-Reply-To: <336946@nixpkgs.nixlore.dev>
-References: <336946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ffmpeg: add avs2/3 options
+Date: Tue, 29 Oct 2024 21:16:57 +0000
+Message-ID: <337010.rc1821543635@nixpkgs.nixlore.dev>
+In-Reply-To: <337010.rc1796215043@nixpkgs.nixlore.dev>
+References: <337010@nixpkgs.nixlore.dev> <337010.rc1796215043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336946#pullrequestreview-2400336622
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337010#discussion_r1821543635
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/da/davs2/package.nix b/pkgs/by-name/da/davs2/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    rev = "refs/tags/${finalAttrs.version}";
+> +    hash = "sha256-SUY3arrVsFecMcbpmQP0+4rtcSRfQc6pzxZDcEuMWPU=";
+> +  };
+> +
+> +  preConfigure = ''
+> +    ./version.sh
+> +    cd build/linux
+> +    export AS=nasm
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Tried that but, then it complained about not finding the correct version of NASM

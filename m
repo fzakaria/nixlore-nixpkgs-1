@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] just: fix cross-compilation
-Date: Tue, 29 Oct 2024 11:19:28 +0000
-Message-ID: <351032.rc1820607875@nixpkgs.nixlore.dev>
+Date: Tue, 29 Oct 2024 11:41:05 +0000
+Message-ID: <351032.rc1820636542@nixpkgs.nixlore.dev>
 In-Reply-To: <351032.rc1816110381@nixpkgs.nixlore.dev>
 References: <351032@nixpkgs.nixlore.dev> <351032.rc1816110381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351032#discussion_r1820607875
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351032#discussion_r1820636542
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ${just} --man > ./just.1
 > +      installManPage ./just.1
 
-Wrong link?
+Oh https://github.com/NixOS/nixpkgs/issues/308283

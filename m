@@ -1,15 +1,30 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] modules/virtualisation: add shared options, merge various diskSize options
-Date: Sun, 27 Oct 2024 17:40:54 +0000
-Message-ID: <341058.c2440113053@nixpkgs.nixlore.dev>
-In-Reply-To: <341058@nixpkgs.nixlore.dev>
-References: <341058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] steam: decimate
+Date: Tue, 29 Oct 2024 00:22:28 +0000
+Message-ID: <341219.c2442917981@nixpkgs.nixlore.dev>
+In-Reply-To: <341219@nixpkgs.nixlore.dev>
+References: <341219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341058#issuecomment-2440113053
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#issuecomment-2442917981
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Followup to fix git-blame for qemu-vm: https://github.com/NixOS/nixpkgs/pull/351713
+I'm using `programs.gamemode.enable` and its `gamemoderun` binary (installed in `environment.systemPackages` via the option) in steam. But after this PR, steam cannot find `gamemoderun` anymore, is this expected?
+
+I tried to set `programs.steam.extraPackages = [ pkgs.gamemode ];`. With this line set, `gamemoderun` is found by steam, but many games are unable to find OpenGL anymore, even on default command line without actually wrapping `gamemoderun`.
+
+```
+Unable to find a supported OpenGL core profile
+Failed to create valid graphics context: please ensure you meet the minimum requirements
+E.g. OpenGL core profile 3.2 or later for OpenGL Core renderer
+No supported renderers found, exiting
+```
+
+In summary:
+
+- Before this PR: games work, gamemoderun work.
+- After this PR: games work, gamemoderun in systemPackages cannot be found by steam.
+- After this PR and set `programs.steam.extraPackages = [ pkgs.gamemode ];`: gamemoderun is found, games are broken.

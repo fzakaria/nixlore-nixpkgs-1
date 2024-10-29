@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_ActivityWatch_0.12.2_=E2=86=92_0.13.2?=
-Date: Tue, 29 Oct 2024 01:35:55 +0000
-Message-ID: <348950.closed.1730165755@nixpkgs.nixlore.dev>
-In-Reply-To: <348950@nixpkgs.nixlore.dev>
-References: <348950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lime3ds: fix build
+Date: Tue, 29 Oct 2024 03:14:13 +0000
+Message-ID: <348927.merged.1730171653@nixpkgs.nixlore.dev>
+In-Reply-To: <348927@nixpkgs.nixlore.dev>
+References: <348927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348950
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348927
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 98685cd39646202261c55dc524857aba069d1050.

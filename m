@@ -1,12 +1,12 @@
 From: "tamara-schmitz" <tamara-schmitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zramSwap: by default disable zSwap and set sysctls
-Date: Tue, 29 Oct 2024 11:51:30 +0000
-Message-ID: <351002.rc1820649769@nixpkgs.nixlore.dev>
+Date: Tue, 29 Oct 2024 11:59:19 +0000
+Message-ID: <351002.rc1820659706@nixpkgs.nixlore.dev>
 In-Reply-To: <351002.rc1820439505@nixpkgs.nixlore.dev>
 References: <351002@nixpkgs.nixlore.dev> <351002.rc1820439505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351002#discussion_r1820649769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351002#discussion_r1820659706
 X-GitHub-Login: tamara-schmitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +        description = ''
 > +          When using zram-backed swap, it is unwise to have zswap enabled.
 
-I never really checked if NixOS defaults to zswap on by default. This is determined by a kconfig option.
+In regards to zswap, I would like to quote from Archwiki:
+> The difference compared to zram is that zswap works in conjunction with a swap device while zram with created swap on top of it is a swap device in RAM that does not require a backing swap device.
+
+Maybe I should adjust the description of the zramSwap module too to make this more clear.

@@ -1,25 +1,40 @@
-From: "randomicecube" <randomicecube@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: itext2kg
-Date: Tue, 29 Oct 2024 10:36:52 +0000
-Message-ID: <352071@nixpkgs.nixlore.dev>
+Subject: Build failure: xdg-desktop-portal
+Date: Tue, 29 Oct 2024 10:37:03 +0000
+Message-ID: <352072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352071
-X-GitHub-Login: randomicecube
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352072
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+### Steps To Reproduce
 
-_iText2KG is a Python package designed to incrementally construct consistent knowledge graphs with resolved entities and relations by leveraging large language models for entity and relation extraction from text documents. It features zero-shot capability, allowing for knowledge extraction across various domains without specific training. The package includes modules for document distillation, entity extraction, and relation extraction, ensuring resolved and unique entities and relationships. It continuously updates the KG with new documents and integrates them into Neo4j for visual representation._
+Steps to reproduce the behavior:
+1. build *xdg-desktop-portal*
 
-**Metadata**
+### Build log
+```
+https://hydra.nixos.org/build/276459696/nixlog/1
+```
+### Additional context
 
-* homepage URL: https://pypi.org/project/itext2kg/
-* source URL: https://github.com/AuvaLab/itext2kg/
-* license: gpl2+
-* platforms: unix, linux
+Need fuse kernel module.
+
+### Notify maintainers
+
+@jtojnar
+
+### Metadata
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/352071
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352072

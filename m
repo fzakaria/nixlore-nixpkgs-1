@@ -1,51 +1,45 @@
-From: "Eric Bailey" <eric@ericb.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kyverno-chainsaw: 0.2.8 -> 0.2.11
-Date: Tue, 29 Oct 2024 21:37:01 +0000
-Message-ID: <352203.patch.a8e0baa36e32@nixpkgs.nixlore.dev>
-In-Reply-To: <352203@nixpkgs.nixlore.dev>
-References: <352203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.niapy: 2.3.1 -> 2.5.1
+Date: Tue, 29 Oct 2024 21:37:03 +0000
+Message-ID: <352133.c2445376069@nixpkgs.nixlore.dev>
+In-Reply-To: <352133@nixpkgs.nixlore.dev>
+References: <352133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352203/commits/a8e0baa36e32ca596da1da0db70abc3220c047aa
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352133#issuecomment-2445376069
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ky/kyverno-chainsaw/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ky/kyverno-chainsaw/package.nix b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
-index 059997ff15bd..9dcfbeaf5787 100644
---- a/pkgs/by-name/ky/kyverno-chainsaw/package.nix
-+++ b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
-@@ -11,23 +11,23 @@
- 
- buildGoModule rec {
-   pname = "kyverno-chainsaw";
--  version = "0.2.8";
-+  version = "0.2.11";
- 
-   src = fetchFromGitHub {
-     owner = "kyverno";
-     repo = "chainsaw";
-     rev = "v${version}";
--    hash = "sha256-elszVinOGL4IbMNK3RTtzJPRRqs7qgqITQqj0g/wyk8=";
-+    hash = "sha256-s66TG4r3WSmEfcJzibu8uKv1Pr0aKfTEFNfJzLHjbIA=";
-   };
- 
--  vendorHash = "sha256-HDmnI+WVv4cUia+IXrBdFBFnrxKMSFjKD6LUZ393sqs=";
-+  vendorHash = "sha256-NQJbj1lFR5947Lrw5nSsdfYlkWjTWJ5ybMq7Bpd/s3I=";
-+
-+  subPackages = [ "." ];
- 
-   ldflags = [
-     "-s"
-     "-w"
-     "-X github.com/kyverno/chainsaw/pkg/version.BuildVersion=v${version}"
--    "-X github.com/kyverno/chainsaw/pkg/version.BuildHash=${version}"
--    "-X github.com/kyverno/chainsaw/pkg/version.BuildTime=1970-01-01_00:00:00"
-   ];
- 
-   nativeBuildInputs = [ installShellFiles ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352133`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- python311Packages.niaaml
+- python311Packages.niaaml.dist
+- python311Packages.niaarm
+- python311Packages.niaarm.dist
+- python311Packages.niaclass
+- python311Packages.niaclass.dist
+- python311Packages.nianet
+- python311Packages.nianet.dist
+- python311Packages.niapy
+- python311Packages.niapy.dist
+- python312Packages.niaaml
+- python312Packages.niaaml.dist
+- python312Packages.niaarm
+- python312Packages.niaarm.dist
+- python312Packages.niaclass
+- python312Packages.niaclass.dist
+- python312Packages.nianet
+- python312Packages.nianet.dist
+- python312Packages.niapy
+- python312Packages.niapy.dist

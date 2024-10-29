@@ -1,37 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ansible: 2.17.4 -> 2.17.5
-Date: Tue, 29 Oct 2024 13:04:08 +0000
-Message-ID: <352105.patch.3486ea133eff@nixpkgs.nixlore.dev>
-In-Reply-To: <352105@nixpkgs.nixlore.dev>
-References: <352105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.langfuse: 2.51.5 -> 2.53.3
+Date: Tue, 29 Oct 2024 13:06:02 +0000
+Message-ID: <352081.c2444170366@nixpkgs.nixlore.dev>
+In-Reply-To: <352081@nixpkgs.nixlore.dev>
+References: <352081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352105/commits/3486ea133eff63c1759a7f3f5328d68305f1e37c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352081#issuecomment-2444170366
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible/core.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 352081` at fb815b86 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
-index fc0e5f9ab36e..42b60a1b59f3 100644
---- a/pkgs/development/python-modules/ansible/core.nix
-+++ b/pkgs/development/python-modules/ansible/core.nix
-@@ -30,12 +30,12 @@
- 
- buildPythonPackage rec {
-   pname = "ansible-core";
--  version = "2.17.4";
-+  version = "2.17.5";
- 
-   src = fetchPypi {
-     pname = "ansible_core";
-     inherit version;
--    hash = "sha256-RKHzAHZ5ZTa6JFXK0Y025ihw8E5jLjyi6+lw176s8k0=";
-+    hash = "sha256-rn9R/RPcnVfJvNQ+8j+cJVyo8Y9LXAARpPm3JNksWo4=";
-   };
- 
-   # ansible_connection is already wrapped, so don't pass it through
+  :x: 1 package failed to build:
+
+- open-webui
+
+  :white_check_mark: 2 packages built:
+
+- python311Packages.langfuse
+- python312Packages.langfuse
+
+--------
+
+Result of `nixpkgs-review pr 352081` at fb815b86 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  :x: 1 package failed to build:
+
+- open-webui
+
+  :white_check_mark: 2 packages built:
+
+- python311Packages.langfuse
+- python312Packages.langfuse

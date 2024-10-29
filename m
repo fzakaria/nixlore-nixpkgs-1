@@ -1,21 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.ttls: 1.8.3 -> 1.9.0
-Date: Tue, 29 Oct 2024 10:46:56 +0000
-Message-ID: <350047.c2443869859@nixpkgs.nixlore.dev>
-In-Reply-To: <350047@nixpkgs.nixlore.dev>
-References: <350047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] storcli: 7.2904.00 -> 7.3103.00
+Date: Tue, 29 Oct 2024 10:49:31 +0000
+Message-ID: <349978.merged.1730198971@nixpkgs.nixlore.dev>
+In-Reply-To: <349978@nixpkgs.nixlore.dev>
+References: <349978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350047#issuecomment-2443869859
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349978
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 350047` at 6f053b4c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  :white_check_mark: 3 packages built:
-
-- home-assistant-component-tests.twinkly
-- python311Packages.ttls
-- python312Packages.ttls
+Merged into master as 0dad0e58c8c89d12a190414ef2ec5da5b70688b4.

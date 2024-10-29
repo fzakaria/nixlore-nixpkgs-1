@@ -1,42 +1,45 @@
-From: "cdunder" <cdunder@gmail.com>
+From: "klchen0112" <klchen0112@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wprs: add sanity test.
-Date: Tue, 29 Oct 2024 05:41:11 +0000
-Message-ID: <352029.patch.fe815c1b4378@nixpkgs.nixlore.dev>
-In-Reply-To: <352029@nixpkgs.nixlore.dev>
-References: <352029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mamba-cpp: init at 2.0.5
+Date: Tue, 29 Oct 2024 05:44:47 +0000
+Message-ID: <352030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352029/commits/fe815c1b4378c3798fde6f9f3567a3a276e38775
-X-GitHub-Login: ccdunder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352030
+X-GitHub-Login: klchen0112
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wp/wprs/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/wp/wprs/package.nix b/pkgs/by-name/wp/wprs/package.nix
-index 6924a0f25a59..829992ed8fbb 100644
---- a/pkgs/by-name/wp/wprs/package.nix
-+++ b/pkgs/by-name/wp/wprs/package.nix
-@@ -5,6 +5,8 @@
-   pkg-config,
-   libxkbcommon,
-   python3,
-+  runCommand,
-+  wprs,
- }:
- rustPlatform.buildRustPackage {
-   pname = "wprs";
-@@ -40,6 +42,10 @@ rustPlatform.buildRustPackage {
-     cp  wprs "$out/bin/wprs"
-   '';
- 
-+  passthru.tests.sanity = runCommand "wprs-sanity" { nativeBuildInputs = [ wprs ]; } ''
-+    ${wprs}/bin/wprs -h > /dev/null && touch $out
-+  '';
-+
-   meta = with lib; {
-     description = "rootless remote desktop access for remote Wayland";
-     license = licenses.asl20;
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352030
+base-commit: c9e6f18fac4b844a7c7ecee97b16753839dd4a08

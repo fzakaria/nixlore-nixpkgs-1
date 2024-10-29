@@ -1,15 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "stephenstubbs" <stephenstubbs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Mumps: add variant mumps_par with mpi support
-Date: Tue, 29 Oct 2024 13:42:17 +0000
-Message-ID: <351476.merged.1730209337@nixpkgs.nixlore.dev>
-In-Reply-To: <351476@nixpkgs.nixlore.dev>
-References: <351476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: init darwin
+Date: Tue, 29 Oct 2024 14:13:24 +0000
+Message-ID: <351227.c2444393379@nixpkgs.nixlore.dev>
+In-Reply-To: <351227@nixpkgs.nixlore.dev>
+References: <351227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351476
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351227#issuecomment-2444393379
+X-GitHub-Login: stephenstubbs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec7caabec9679b1a9008e0cbcfa4b14a2b600774.
+Great this is being done. Not sure why the tests never ran for my PR.

@@ -1,15 +1,15 @@
-From: "zzzealed" <zzzealed@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] AMD GPUs and NixOS - 'Cannot find target for triple amdgcn-- Unable to find target for this triple (no targets are registered)'.
-Date: Mon, 28 Oct 2024 21:01:47 +0000
-Message-ID: <343806.c2442621840@nixpkgs.nixlore.dev>
-In-Reply-To: <343806@nixpkgs.nixlore.dev>
-References: <343806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages: replace custom installPhase with buildPostgresqlExtension helper
+Date: Tue, 29 Oct 2024 08:55:07 +0000
+Message-ID: <344039.c2443611543@nixpkgs.nixlore.dev>
+In-Reply-To: <344039@nixpkgs.nixlore.dev>
+References: <344039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343806#issuecomment-2442621840
-X-GitHub-Login: zzzealed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344039#issuecomment-2443611543
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah setting `export LIBVA_DRIVER_NAME="vdpau"` doesn't fix it for me using MPV unstable.
+Hm, ofborg failure seems unrelated to my changes. I will try another rebase on staging.

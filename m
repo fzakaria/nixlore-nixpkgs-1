@@ -1,160 +1,47 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pretix: 2024.9.0 -> 2024.10.0
-Date: Tue, 29 Oct 2024 16:10:31 +0000
-Message-ID: <352130.c2444733103@nixpkgs.nixlore.dev>
-In-Reply-To: <352130@nixpkgs.nixlore.dev>
-References: <352130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpu-go: init at 0-unstable-2024-10-17
+Date: Tue, 29 Oct 2024 16:11:01 +0000
+Message-ID: <352136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352130#issuecomment-2444733103
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352136
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Haven't figured out how this stuff works
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 352130`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python311Packages.sunpy
-- python311Packages.sunpy.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 29 packages failed to build:
-
-- certbot-full
-- odoo15
-- odoo15.dist
-- odoo16
-- odoo16.dist
-- odoo17
-- odoo17.dist
-- private-gpt
-- private-gpt.dist
-- python311Packages.certbot-dns-ovh
-- python311Packages.certbot-dns-ovh.dist
-- python311Packages.llama-index
-- python311Packages.llama-index-readers-file
-- python311Packages.llama-index-readers-file.dist
-- python311Packages.llama-index-readers-s3
-- python311Packages.llama-index-readers-s3.dist
-- python311Packages.llama-index.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
-- python312Packages.certbot-dns-ovh
-- python312Packages.certbot-dns-ovh.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-readers-file
-- python312Packages.llama-index-readers-file.dist
-- python312Packages.llama-index-readers-s3
-- python312Packages.llama-index-readers-s3.dist
-- python312Packages.llama-index.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-
-  :white_check_mark: 98 packages built:
-
-- alpaca
-- banking
-- calibre-web
-- calibre-web.dist
-- cewler
-- cewler.dist
-- comic-mandown
-- comic-mandown.dist
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-- frigate
-- home-assistant-component-tests.fints
-- home-assistant-component-tests.onvif
-- home-assistant-component-tests.totalconnect
-- lexicon (python312Packages.dns-lexicon)
-- lexicon.dist (python312Packages.dns-lexicon.dist)
-- mdbook-pdf-outline
-- mdbook-pdf-outline.dist
-- odoo
-- odoo.dist
-- open-webui
-- open-webui.dist
-- pretix
-- pretix-banktool
-- pretix-banktool.dist
-- pretix.dist
-- python311Packages.camelot
-- python311Packages.camelot.dist
-- python311Packages.comicon
-- python311Packages.comicon.dist
-- python311Packages.django-hijack
-- python311Packages.django-hijack.dist
-- python311Packages.dns-lexicon
-- python311Packages.dns-lexicon.dist
-- python311Packages.drafthorse
-- python311Packages.drafthorse.dist
-- python311Packages.fints
-- python311Packages.fints.dist
-- python311Packages.fpdf2
-- python311Packages.fpdf2.dist
-- python311Packages.mandown
-- python311Packages.mandown.dist
-- python311Packages.onvif-zeep
-- python311Packages.onvif-zeep-async
-- python311Packages.onvif-zeep-async.dist
-- python311Packages.onvif-zeep.dist
-- python311Packages.pypdf
-- python311Packages.pypdf.dist
-- python311Packages.pypdf.doc
-- python311Packages.simple-salesforce
-- python311Packages.simple-salesforce.dist
-- python311Packages.softlayer
-- python311Packages.softlayer.dist
-- python311Packages.total-connect-client
-- python311Packages.total-connect-client.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python311Packages.xml2rfc
-- python311Packages.xml2rfc.dist
-- python311Packages.zeep
-- python311Packages.zeep.dist
-- python312Packages.camelot
-- python312Packages.camelot.dist
-- python312Packages.comicon
-- python312Packages.comicon.dist
-- python312Packages.django-hijack
-- python312Packages.django-hijack.dist
-- python312Packages.drafthorse
-- python312Packages.drafthorse.dist
-- python312Packages.fints
-- python312Packages.fints.dist
-- python312Packages.fpdf2
-- python312Packages.fpdf2.dist
-- python312Packages.mandown
-- python312Packages.mandown.dist
-- python312Packages.onvif-zeep
-- python312Packages.onvif-zeep-async
-- python312Packages.onvif-zeep-async.dist
-- python312Packages.onvif-zeep.dist
-- python312Packages.pypdf
-- python312Packages.pypdf.dist
-- python312Packages.pypdf.doc
-- python312Packages.simple-salesforce
-- python312Packages.simple-salesforce.dist
-- python312Packages.softlayer
-- python312Packages.softlayer.dist
-- python312Packages.total-connect-client
-- python312Packages.total-connect-client.dist
-- xml2rfc (python312Packages.xml2rfc)
-- xml2rfc.dist (python312Packages.xml2rfc.dist)
-- python312Packages.zeep
-- python312Packages.zeep.dist
-- tocpdf
-- tocpdf.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352136
+base-commit: 5ed245d62a75ca9fc939b6fffe72af0e22ab8260

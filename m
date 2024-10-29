@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update frontear's fingerprint
-Date: Tue, 29 Oct 2024 04:46:23 +0000
-Message-ID: <352002.merged.1730177183@nixpkgs.nixlore.dev>
-In-Reply-To: <352002@nixpkgs.nixlore.dev>
-References: <352002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_9: 9.12.2 -> 9.12.3
+Date: Tue, 29 Oct 2024 04:46:24 +0000
+Message-ID: <351836.c2443202917@nixpkgs.nixlore.dev>
+In-Reply-To: <351836@nixpkgs.nixlore.dev>
+References: <351836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352002
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351836#issuecomment-2443202917
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 779a41adef8792d4a3930753aad49cb2aefccfc5.
+> daed-pnpm-deps already failed due to hash mismatch
+
+That's also the case in master.

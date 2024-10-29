@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ekisu" <ekisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-rebuild: fix for NIX_SSHOPTS
-Date: Sun, 27 Oct 2024 09:48:50 +0000
-Message-ID: <342596.c2439931109@nixpkgs.nixlore.dev>
-In-Reply-To: <342596@nixpkgs.nixlore.dev>
-References: <342596@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jetbrains.gateway
+Date: Tue, 29 Oct 2024 13:40:22 +0000
+Message-ID: <342613.c2444266440@nixpkgs.nixlore.dev>
+In-Reply-To: <342613@nixpkgs.nixlore.dev>
+References: <342613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342596#issuecomment-2439931109
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342613#issuecomment-2444266440
+X-GitHub-Login: ekisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4753
+Huh, seems to work now for me too. I wonder what happened :thinking:

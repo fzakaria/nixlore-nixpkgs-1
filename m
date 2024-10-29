@@ -1,35 +1,15 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Convert elm-review from node2nix to buildNpmPackage
-Date: Tue, 29 Oct 2024 09:09:36 +0000
-Message-ID: <351767.c2443644675@nixpkgs.nixlore.dev>
-In-Reply-To: <351767@nixpkgs.nixlore.dev>
-References: <351767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] immich: 1.118.2 -> 1.119.0
+Date: Tue, 29 Oct 2024 09:10:45 +0000
+Message-ID: <351975.merged.1730193045@nixpkgs.nixlore.dev>
+In-Reply-To: <351975@nixpkgs.nixlore.dev>
+References: <351975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351767#issuecomment-2443644675
-X-GitHub-Login: zupo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351975
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suggested fixes applied. 
-
-@hsjobeki the error is now the same as during NixCon hackday:
-
-```
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/ry807l4bg0s77ymsx01baw7rqvi6d2bc-source
-       > source root is source
-       > Running phase: patchPhase
-       > Executing npmConfigHook
-       > Configuring npm
-       > Validating consistency between /private/tmp/nix-build-elm-review-2.12.0.drv-0/source/package-lock.json and /nix/store/agijrxfmrmqcasr4aydq46m53cnqg3bs-elm-review-2.12.0-npm-deps/package-lock.json
-       > Installing dependencies
-       > npm warn deprecated @types/chalk@2.2.0: This is a stub types definition for chalk (https://github.com/chalk/chalk). chalk provides its own type definitions, so you don't need @types/chalk installed!
-       > npm error code ENOTCACHED
-       > npm error request to https://registry.npmjs.org/yocto-queue failed: cache mode is 'only-if-cached' but no cached response is available.
-       > npm error Log files were not written due to an error writing to the directory: /nix/store/agijrxfmrmqcasr4aydq46m53cnqg3bs-elm-review-2.12.0-npm-deps/_logs
-       > npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal
-       >
-       > ERROR: npm failed to install dependencies
-```
+Merged into master as 6183e80f03e5523e96f9a244658d48e8242a9bdc.

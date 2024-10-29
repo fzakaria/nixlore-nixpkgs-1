@@ -1,17 +1,15 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-cbindgen: use merged upstream patch
-Date: Tue, 29 Oct 2024 15:31:33 +0000
-Message-ID: <352102.c2444621856@nixpkgs.nixlore.dev>
-In-Reply-To: <352102@nixpkgs.nixlore.dev>
-References: <352102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stix2-patterns: fix dependency on incorrect version of antlr4
+Date: Tue, 29 Oct 2024 15:34:10 +0000
+Message-ID: <352109.merged.1730216050@nixpkgs.nixlore.dev>
+In-Reply-To: <352109@nixpkgs.nixlore.dev>
+References: <352109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352102#issuecomment-2444621856
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352109
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it worth it changing again, or should we just wait for the next release?
-
-Indeed, also we don't have to do this in this staging cycle (if the previous fix already works). Upstream releases are rather sparse though; see https://github.com/mozilla/cbindgen/releases.
+Merged into master as 161ba5b87e6a0c048de6fdfc9bbda69f4a290969.

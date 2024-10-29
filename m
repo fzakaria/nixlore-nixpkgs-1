@@ -1,22 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frigate: Clear cache directory before start
-Date: Mon, 28 Oct 2024 23:01:13 +0000
-Message-ID: <337520.rc1819874786@nixpkgs.nixlore.dev>
-In-Reply-To: <337520.rc1819857286@nixpkgs.nixlore.dev>
-References: <337520@nixpkgs.nixlore.dev> <337520.rc1819857286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] frigate: 0.13.2 -> 0.14.1
+Date: Tue, 29 Oct 2024 00:25:14 +0000
+Message-ID: <337388.rc1819922163@nixpkgs.nixlore.dev>
+In-Reply-To: <337388.rc1819835138@nixpkgs.nixlore.dev>
+References: <337388@nixpkgs.nixlore.dev> <337388.rc1819835138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337520#discussion_r1819874786
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337388#discussion_r1819922163
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -412,6 +412,7 @@ in
->          intel-gpu-tools
->        ];
->        serviceConfig = {
-> +        ExecStartPre = "-rm /var/cache/frigate/*.mp4";
+> diff --git a/pkgs/applications/video/frigate/default.nix b/pkgs/applications/video/frigate/default.nix
+> @@ -136,11 +113,12 @@ python.pkgs.buildPythonApplication rec {
+> [...]
+>      pyyaml
+> +    pyzmq
+>      requests
+>      ruamel-yaml
+>      scipy
+>      setproctitle
+> -    tensorflow
+> +    tensorflow-bin
 
-Ah, I see.
+They don't pin a tensorflow version, so I expect anything >=2.0 will work.

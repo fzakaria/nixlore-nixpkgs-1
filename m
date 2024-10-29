@@ -1,68 +1,100 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "foxos21" <foxos21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] scx.full: init
-Date: Tue, 29 Oct 2024 10:54:45 +0000
-Message-ID: <352077.patch.e24aaf4f6390@nixpkgs.nixlore.dev>
-In-Reply-To: <352077@nixpkgs.nixlore.dev>
-References: <352077@nixpkgs.nixlore.dev>
+Subject: Build failure: Orca-Slicer 2.2.0 MeshBoolean.cpp
+Date: Tue, 29 Oct 2024 10:55:13 +0000
+Message-ID: <352078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352077/commits/e24aaf4f6390a4719dbcbcec2f92debc249b1809
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352078
+X-GitHub-Login: foxos21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package combines the Rust and C based schedulers.
-This is likely to be the default in the upcoming nixos module.
----
- pkgs/os-specific/linux/scx/default.nix  |  1 +
- pkgs/os-specific/linux/scx/scx_full.nix | 28 +++++++++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/os-specific/linux/scx/scx_full.nix
+idk who to ask
+@r-ryantm
 
-diff --git a/pkgs/os-specific/linux/scx/default.nix b/pkgs/os-specific/linux/scx/default.nix
-index 807216ba1799..e064e45c50cb 100644
---- a/pkgs/os-specific/linux/scx/default.nix
-+++ b/pkgs/os-specific/linux/scx/default.nix
-@@ -70,6 +70,7 @@ let
-     { rustland = import ./scx_rustland; }
-     { rusty = import ./scx_rusty; }
-     { csheds = import ./scx_csheds.nix; }
-+    { full = import ./scx_full.nix; }
-   ];
- in
- (lib.mapAttrs (name: scheduler: callPackage scheduler { inherit mkScxScheduler; }) schedulers)
-diff --git a/pkgs/os-specific/linux/scx/scx_full.nix b/pkgs/os-specific/linux/scx/scx_full.nix
-new file mode 100644
-index 000000000000..48254ee4c2c8
---- /dev/null
-+++ b/pkgs/os-specific/linux/scx/scx_full.nix
-@@ -0,0 +1,28 @@
-+{
-+  stdenv,
-+  lib,
-+  scx,
-+  mkScxScheduler,
-+}:
-+scx.csheds.overrideAttrs (oldAttrs: {
-+  pname = "scx_full";
-+  postInstall =
-+    (oldAttrs.postInstall or "")
-+    + ''
-+      cp ${lib.getExe scx.bpfland} $out/bin/
-+      cp ${lib.getExe scx.lavd} $out/bin/
-+      cp ${lib.getExe scx.layered} $out/bin/
-+      cp ${lib.getExe scx.rlfifo} $out/bin/
-+      cp ${lib.getExe scx.rustland} $out/bin/
-+      cp ${lib.getExe scx.rusty} $out/bin/
-+    '';
-+
-+  meta = oldAttrs.meta // {
-+    description = "Sched-ext C and Rust userspace schedulers";
-+    longDescription = ''
-+      This includes C based schedulers such as scx_central, scx_flatcg,
-+      scx_pair, scx_qmap, scx_simple, scx_userland and Rust based schedulers
-+      like scx_rustland, scx_bpfland, scx_lavd, scx_layered, scx_rlfifo.
-+    '';
-+  };
-+})
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. build
+
+### Build log
+```
+Skipping patch.
+1 out of 1 hunk ignored -- saving rejects to file src/libslic3r/MeshBoolean.cpp.rej
+error: builder for '/nix/store/bdkjgw39wynf4gfmw3b0sap771k5avwv-orca-slicer-2.2.0.drv' failed with exit code 1;
+       last 10 log lines:
+       > Running phase: patchPhase
+       > applying patch /nix/store/7jq52w8wjqykpiycbvhy1qkfw9rfr339-0001-not-for-upstream-CMakeLists-Link-against-webkit2gtk-.patch
+       > patching file src/CMakeLists.txt
+       > Hunk #1 succeeded at 188 with fuzz 1 (offset 13 lines).
+       > applying patch /nix/store/v6c7kmf13nfrjgqyyr2j8m4xz9jf9wnf-meshboolean-const.patch
+       > patching file src/libslic3r/MeshBoolean.cpp
+       > Reversed (or previously applied) patch detected!  Assume -R? [n]
+       > Apply anyway? [n]
+       > Skipping patch.
+       > 1 out of 1 hunk ignored -- saving rejects to file src/libslic3r/MeshBoolean.cpp.rej
+       For full logs, run 'nix-store -l /nix/store/bdkjgw39wynf4gfmw3b0sap771k5avwv-orca-slicer-2.2.0.drv'.
+```
+### Additional context
+```
+# TO BUILD 
+#  nix-build -E 'with import <nixpkgs> { }; callPackage ./orca-slicer.nix { } '
+
+{ lib, fetchFromGitHub, fetchpatch, bambu-studio, opencv2 }:
+
+bambu-studio.overrideAttrs (
+  finalAttrs: previousAttrs: {
+    version = "2.2.0";
+    pname = "orca-slicer";
+
+    src = fetchFromGitHub {
+      owner = "SoftFever";
+      repo = "OrcaSlicer";
+      rev = "v${finalAttrs.version}";
+      sha256 = "sha256-h+cHWhrp894KEbb3ic2N4fNTn13WlOSYoMsaof0RvRI=";
+    };
+
+    buildInputs = previousAttrs.buildInputs ++ [ opencv2 ];
+
+    # Download and apply the patch
+    patches = [
+      (fetchpatch {
+        url = "https://raw.githubusercontent.com/prusa3d/PrusaSlicer/refs/heads/master/src/libslic3r/MeshBoolean.cpp";
+        sha256 = "sha256-Ya3+OlvDsFgN+51Xzf+GsZUKWQms7BGhdsnfyYYlp3Q=";
+      })
+    ];
+
+    preFixup = ''
+      gappsWrapperArgs+=(
+        --set WEBKIT_DISABLE_COMPOSITING_MODE 1
+      )
+    '';
+
+    postInstall = ''
+      mv $out/LICENSE.txt $out/share/OrcaSlicer/LICENSE.txt
+    '';
+
+    meta = with lib; {
+      description = "G-code generator for 3D printers (Bambu, Prusa, Voron, VzBot, RatRig, Creality, etc.)";
+      homepage = "https://github.com/SoftFever/OrcaSlicer";
+      license = licenses.agpl3Only;
+      maintainers = with maintainers; [ zhaofengli ovlach pinpox ];
+      mainProgram = "orca-slicer";
+      platforms = platforms.linux;
+    };
+  }
+)
+```
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.56, NixOS, 24.05 (Uakari), 24.05.5993.cd3e8833d706`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352078

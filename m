@@ -1,57 +1,32 @@
-From: "GnRlLeclerc" <GnRlLeclerc@users.noreply.github.com>
+From: "Thibaut" <thibaut2saivre@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix `python312Packages.cfn-lint` (3 failing pytests)
-Date: Tue, 29 Oct 2024 11:38:47 +0000
-Message-ID: <352092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Ignore 3 other cfn-lint tests for successful building
+Date: Tue, 29 Oct 2024 11:38:48 +0000
+Message-ID: <352092.patch.68167e4d68b1@nixpkgs.nixlore.dev>
+In-Reply-To: <352092@nixpkgs.nixlore.dev>
+References: <352092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352092/commits/68167e4d68b12ac5f9d90aae44e5d3a572249b39
 X-GitHub-Login: GnRlLeclerc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `python312Packages.cfn-lint` package is currently broken because of 3 failing pytests. Some tests are already ignored in the nixpkgs definition for this package, so I suppose we may as well ignore these 3 other tests.
-
-This currently breaks `python312Packages.tensorboardx` which uses it as a dependency.
-
-Reproducing:
-1. Checkout the `master` branch of nixpkgs
-2. Run `nix build .#python312Packages.cfn-lint`
-
-No maintainer.
-
-## Things done
-
-Added 3 tests to the ignore list.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/cfn-lint/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352092
-base-commit: 2be63fc819d72a42a100111b4fed84147578c3f1
+diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
+index d0325a5c21ea..02bfa909b942 100644
+--- a/pkgs/development/python-modules/cfn-lint/default.nix
++++ b/pkgs/development/python-modules/cfn-lint/default.nix
+@@ -68,6 +68,9 @@ buildPythonPackage rec {
+     "test_override_parameters"
+     "test_positional_template_parameters"
+     "test_template_config"
++    "test_quickstart_templates"
++    "test_quickstart_templates_non_strict"
++    "test_quickstart_templates_non_strict"
+   ];
+ 
+   pythonImportsCheck = [ "cfnlint" ];

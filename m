@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] electron: updates
-Date: Tue, 29 Oct 2024 22:17:52 +0000
-Message-ID: <350984.c2445430904@nixpkgs.nixlore.dev>
-In-Reply-To: <350984@nixpkgs.nixlore.dev>
-References: <350984@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nushell_plugins_net
+Date: Tue, 29 Oct 2024 22:39:29 +0000
+Message-ID: <350952.c2445455273@nixpkgs.nixlore.dev>
+In-Reply-To: <350952@nixpkgs.nixlore.dev>
+References: <350952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350984#issuecomment-2445430904
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350952#issuecomment-2445455273
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the one without your approval @yayayayaka :smile:
+https://github.com/NixOS/nixpkgs/pull/351440

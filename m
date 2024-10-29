@@ -1,17 +1,22 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] release-lib: build packages without `meta.platforms` on all platforms
-Date: Tue, 29 Oct 2024 19:48:21 +0000
-Message-ID: <351919.c2445192187@nixpkgs.nixlore.dev>
-In-Reply-To: <351919@nixpkgs.nixlore.dev>
-References: <351919@nixpkgs.nixlore.dev>
+Date: Tue, 29 Oct 2024 19:48:29 +0000
+Message-ID: <351919.rc1821442466@nixpkgs.nixlore.dev>
+In-Reply-To: <351919.rc1821433382@nixpkgs.nixlore.dev>
+References: <351919@nixpkgs.nixlore.dev> <351919.rc1821433382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351919#issuecomment-2445192187
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351919#discussion_r1821442466
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are we going to want to get this in before ZHF and before the merge?
+> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+> @@ -463,7 +463,7 @@ in {
+>            buildInputs = [ uwimap openssl pam pcre2 libkrb5 ];
+>            configureFlags = [ "--with-imap=${uwimap}" "--with-imap-ssl" "--with-kerberos" ];
+>            # Using version from PECL on new PHP versions.
+> -          enable = lib.versionOlder php.version "8.3";
 
-I missed this comment. Yes, I think so, assuming we agree that it seems like a good idea to merge, although if it happens with the `staging-next` merge then it can also just target `master` since it makes no difference in terms of additional jobs.
+Makes sense to me.

@@ -1,23 +1,27 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kitsas: 4.0.5 -> 5.7
-Date: Tue, 29 Oct 2024 09:23:46 +0000
-Message-ID: <347308.rc1820419721@nixpkgs.nixlore.dev>
-In-Reply-To: <347308.rc1819994649@nixpkgs.nixlore.dev>
-References: <347308@nixpkgs.nixlore.dev> <347308.rc1819994649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] buildPythonPackage, buildPythonApplication: support `__structuredAttrs = true`
+Date: Tue, 29 Oct 2024 21:07:28 +0000
+Message-ID: <347194.rc1821533952@nixpkgs.nixlore.dev>
+In-Reply-To: <347194.patch.ec6f585f0596@nixpkgs.nixlore.dev>
+References: <347194@nixpkgs.nixlore.dev> <347194.patch.ec6f585f0596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347308#discussion_r1820419721
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#discussion_r1821533952
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -30492,7 +30492,7 @@ with pkgs;
+> diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
+> @@ -19,8 +27,8 @@ function _concatSep {
+>  }
 >  
->    kile = callPackage ../applications/editors/kile { };
->  
-> -  kitsas = libsForQt5.callPackage ../applications/office/kitsas { };
-> +  kitsas = qt6Packages.callPackage ../applications/office/kitsas { };
+>  function _pytestComputeDisabledTestsString() {
+> -    declare -a tests
+> -    local tests=($1)
+> +    local -a tests=()
+> +    expandStringAndConcatTo tests "$@"
 
-I've made it depend on qt6 instead, moved it to by-name and I've optionally enabled qtwayland for linux.
+I checked `disabledTests` - but didn't find any relying on bash globbing or eval. Did you?
+
+I think we can just remove the eval-ed-ness of this as well. Theoretically a breaking change, but not practically. Reasoning the same as for `disabledTestPaths`.

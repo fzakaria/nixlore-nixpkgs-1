@@ -1,27 +1,19 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manicode: init at 1.0.94
-Date: Tue, 29 Oct 2024 17:24:57 +0000
-Message-ID: <350352.rc1821269612@nixpkgs.nixlore.dev>
-In-Reply-To: <350352.rc1820046141@nixpkgs.nixlore.dev>
-References: <350352@nixpkgs.nixlore.dev> <350352.rc1820046141@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs_22 on darwin
+Date: Tue, 29 Oct 2024 19:15:40 +0000
+Message-ID: <350410.c2445126629@nixpkgs.nixlore.dev>
+In-Reply-To: <350410@nixpkgs.nixlore.dev>
+References: <350410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350352#discussion_r1821269612
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350410#issuecomment-2445126629
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/manicode/package.nix b/pkgs/by-name/ma/manicode/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  passthru.updateScript = ./update.sh;
-> +
-> +  meta = with lib; {
-> +    description = "Use natural language to edit your codebase and run commands from your terminal faster";
-> +    homepage = "https://manicode.ai";
-> +    downloadPage = "https://www.npmjs.com/package/manicode";
-> +    license = licenses.mit;
-> +    maintainers = [ maintainers.malo ];
+I ran it again this morning, now with Nixpkgs commit `161ba5b87e6a0c048de6fdfc9bbda69f4a290969`, and I am attaching the latest log: [nodejs-22.10.0.log](https://github.com/user-attachments/files/17561996/nodejs-22.10.0.log)
 
-Huh, I thought `with lib;` was the preferred pattern. Never really been a big fan of that. Happy to make the change. Done.
+The same test failed.
+
+I am running it for the third time to see.

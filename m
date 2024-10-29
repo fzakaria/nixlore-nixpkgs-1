@@ -1,337 +1,127 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/35] darwin.apple_sdk_10_12: drop
-Date: Tue, 29 Oct 2024 15:25:42 +0000
-Message-ID: <352129.patch.685ed87eccd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/35] apple-sdk: remove code for old SDKs
+Date: Tue, 29 Oct 2024 15:25:43 +0000
+Message-ID: <352129.patch.fee73d8d3380@nixpkgs.nixlore.dev>
 In-Reply-To: <352129@nixpkgs.nixlore.dev>
 References: <352129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129/commits/685ed87eccd31e58eceac312a9053c7a5314cfa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129/commits/fee73d8d33805d4af6d676288e1387b60003b6b5
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/apple-sdk/default.nix | 272 ------------------
- pkgs/top-level/darwin-aliases.nix             |   4 +
- pkgs/top-level/darwin-packages.nix            |   5 +-
- 3 files changed, 5 insertions(+), 276 deletions(-)
- delete mode 100644 pkgs/os-specific/darwin/apple-sdk/default.nix
+ .../by-name/ap/apple-sdk/common/fetch-sdk.nix |  4 ----
+ .../ap/apple-sdk/common/process-stubs.nix     |  1 -
+ .../ap/apple-sdk/common/rewrite-sdk-paths.nix | 18 ----------------
+ pkgs/by-name/ap/apple-sdk/package.nix         | 21 ++++---------------
+ 4 files changed, 4 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/by-name/ap/apple-sdk/common/rewrite-sdk-paths.nix
 
-diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
+diff --git a/pkgs/by-name/ap/apple-sdk/common/fetch-sdk.nix b/pkgs/by-name/ap/apple-sdk/common/fetch-sdk.nix
+index d96c27509dda..e1a2607c0b86 100644
+--- a/pkgs/by-name/ap/apple-sdk/common/fetch-sdk.nix
++++ b/pkgs/by-name/ap/apple-sdk/common/fetch-sdk.nix
+@@ -27,11 +27,7 @@ fetchurl {
+     mv "$downloadedFile" "$renamed"
+     pbzx "$renamed" | cpio -idm
+ 
+-    # SDKs are inconsistent about whether MacOSX.sdk or MacOSX<version>.sdk is a symlink.
+     src=Library/Developer/CommandLineTools/SDKs/MacOSX${lib.versions.majorMinor version}.sdk
+-    if [ ! -d $src ]; then
+-      src=Library/Developer/CommandLineTools/SDKs/MacOSX.sdk
+-    fi
+ 
+     # Remove unwanted binaries, man pages, and folders from the SDK.
+     rm -rf $src/usr/bin $src/usr/share $src/System/Library/Perl
+diff --git a/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix b/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix
+index 840415d2e3b1..5a5cd345ec06 100644
+--- a/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix
++++ b/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix
+@@ -24,7 +24,6 @@ self: super: {
+     + ''
+       echo "Removing the following dylibs from the libSystem reexported libraries list: ${lib.escapeShellArg (lib.concatStringsSep ", " removedDylibs)}"
+       for libSystem in libSystem.B.tbd libSystem.B_asan.tbd; do
+-        test ! -e usr/lib/$libSystem && continue # TODO: remove once the minimum SDK is 10.14 or newer.
+         tapi stubify --filetype=tbd-v5 usr/lib/$libSystem -o usr/lib/$libSystem # tbd-v5 is a JSON-based format.
+         jq --argjson libs ${lib.escapeShellArg (builtins.toJSON removedDylibs)} '
+           if .libraries then
+diff --git a/pkgs/by-name/ap/apple-sdk/common/rewrite-sdk-paths.nix b/pkgs/by-name/ap/apple-sdk/common/rewrite-sdk-paths.nix
 deleted file mode 100644
-index 388de3730380..000000000000
---- a/pkgs/os-specific/darwin/apple-sdk/default.nix
+index 0eca6b8836b3..000000000000
+--- a/pkgs/by-name/ap/apple-sdk/common/rewrite-sdk-paths.nix
 +++ /dev/null
-@@ -1,272 +0,0 @@
--# Compatibility stubs for packages that used the old SDK frameworks.
--# TODO(@reckenrode) Make these stubs warn after framework usage has been cleaned up in nixpkgs.
--{ lib, callPackage }:
+@@ -1,18 +0,0 @@
+-{ lib, sdkVersion }:
 -
 -let
--  mkStub = callPackage ./mk-stub.nix { } "10.12";
--
--  frameworks = lib.genAttrs [
--    "AGL"
--    "AVFoundation"
--    "AVKit"
--    "Accelerate"
--    "Accounts"
--    "AddressBook"
--    "AppKit"
--    "AppKitScripting"
--    "AppleScriptKit"
--    "AppleScriptObjC"
--    "ApplicationServices"
--    "AudioToolbox"
--    "AudioUnit"
--    "AudioVideoBridging"
--    "Automator"
--    "CFNetwork"
--    "CalendarStore"
--    "Carbon"
--    "Cocoa"
--    "Collaboration"
--    "ContactsPersistence"
--    "CoreAudio"
--    "CoreAudioKit"
--    "CoreBluetooth"
--    "CoreData"
--    "CoreFoundation"
--    "CoreGraphics"
--    "CoreImage"
--    "CoreLocation"
--    "CoreMIDI"
--    "CoreMIDIServer"
--    "CoreMedia"
--    "CoreMediaIO"
--    "CoreServices"
--    "CoreSymbolication"
--    "CoreText"
--    "CoreVideo"
--    "CoreWLAN"
--    "DVDPlayback"
--    "DebugSymbols"
--    "DirectoryService"
--    "DiscRecording"
--    "DiscRecordingUI"
--    "DiskArbitration"
--    "DisplayServices"
--    "EventKit"
--    "ExceptionHandling"
--    "FWAUserLib"
--    "ForceFeedback"
--    "Foundation"
--    "GLKit"
--    "GLUT"
--    "GSS"
--    "GameCenter"
--    "GameController"
--    "GameKit"
--    "GameplayKit"
--    "Hypervisor"
--    "ICADevices"
--    "IMServicePlugIn"
--    "IOBluetooth"
--    "IOBluetoothUI"
--    "IOKit"
--    "IOSurface"
--    "ImageCaptureCore"
--    "ImageIO"
--    "InputMethodKit"
--    "InstallerPlugins"
--    "InstantMessage"
--    "JavaFrameEmbedding"
--    "JavaNativeFoundation"
--    "JavaRuntimeSupport"
--    "JavaScriptCore"
--    "JavaVM"
--    "Kerberos"
--    "Kernel"
--    "LDAP"
--    "LatentSemanticMapping"
--    "LocalAuthentication"
--    "MapKit"
--    "MediaAccessibility"
--    "MediaPlayer"
--    "MediaToolbox"
--    "Metal"
--    "MetalKit"
--    "ModelIO"
--    "MultitouchSupport"
--    "NetFS"
--    "OSAKit"
--    "OpenAL"
--    "OpenCL"
--    "OpenDirectory"
--    "OpenGL"
--    "PCSC"
--    "PreferencePanes"
--    "PubSub"
--    "QTKit"
--    "Quartz"
--    "QuartzCore"
--    "QuickLook"
--    "QuickTime"
--    "SceneKit"
--    "ScreenSaver"
--    "Scripting"
--    "ScriptingBridge"
--    "Security"
--    "SecurityFoundation"
--    "SecurityInterface"
--    "ServiceManagement"
--    "SkyLight"
--    "Social"
--    "SpriteKit"
--    "StoreKit"
--    "SyncServices"
--    "System"
--    "SystemConfiguration"
--    "TWAIN"
--    "Tcl"
--    "UIFoundation"
--    "VideoDecodeAcceleration"
--    "VideoToolbox"
--    "WebKit"
--    "vmnet"
--  ] mkStub;
--
--  bareFrameworks = lib.genAttrs [
--    "AGL"
--    "AVFoundation"
--    "AVKit"
--    "Accelerate"
--    "Accounts"
--    "AddressBook"
--    "AppKit"
--    "AppKitScripting"
--    "AppleScriptKit"
--    "AppleScriptObjC"
--    "ApplicationServices"
--    "AudioToolbox"
--    "AudioUnit"
--    "AudioVideoBridging"
--    "Automator"
--    "CFNetwork"
--    "CalendarStore"
--    "Carbon"
--    "Cocoa"
--    "Collaboration"
--    "CoreAudio"
--    "CoreAudioKit"
--    "CoreBluetooth"
--    "CoreData"
--    "CoreFoundation"
--    "CoreGraphics"
--    "CoreImage"
--    "CoreLocation"
--    "CoreMIDI"
--    "CoreMIDIServer"
--    "CoreMedia"
--    "CoreMediaIO"
--    "CoreServices"
--    "CoreText"
--    "CoreVideo"
--    "CoreWLAN"
--    "DVDPlayback"
--    "DirectoryService"
--    "DiscRecording"
--    "DiscRecordingUI"
--    "DiskArbitration"
--    "EventKit"
--    "ExceptionHandling"
--    "FWAUserLib"
--    "ForceFeedback"
--    "Foundation"
--    "GLKit"
--    "GLUT"
--    "GSS"
--    "GameCenter"
--    "GameController"
--    "GameKit"
--    "GameplayKit"
--    "Hypervisor"
--    "ICADevices"
--    "IMServicePlugIn"
--    "IOBluetooth"
--    "IOBluetoothUI"
--    "IOKit"
--    "IOSurface"
--    "ImageCaptureCore"
--    "ImageIO"
--    "InputMethodKit"
--    "InstallerPlugins"
--    "InstantMessage"
--    "JavaFrameEmbedding"
--    "JavaNativeFoundation"
--    "JavaRuntimeSupport"
--    "JavaScriptCore"
--    "JavaVM"
--    "Kerberos"
--    "Kernel"
--    "LDAP"
--    "LatentSemanticMapping"
--    "LocalAuthentication"
--    "MapKit"
--    "MediaAccessibility"
--    "MediaPlayer"
--    "MediaToolbox"
--    "Metal"
--    "MetalKit"
--    "ModelIO"
--    "NetFS"
--    "OSAKit"
--    "OpenAL"
--    "OpenCL"
--    "OpenDirectory"
--    "OpenGL"
--    "PCSC"
--    "PreferencePanes"
--    "PubSub"
--    "QTKit"
--    "Quartz"
--    "QuartzCore"
--    "QuickLook"
--    "QuickTime"
--    "SceneKit"
--    "ScreenSaver"
--    "Scripting"
--    "ScriptingBridge"
--    "Security"
--    "SecurityFoundation"
--    "SecurityInterface"
--    "ServiceManagement"
--    "Social"
--    "SpriteKit"
--    "StoreKit"
--    "SyncServices"
--    "System"
--    "SystemConfiguration"
--    "TWAIN"
--    "Tcl"
--    "VideoDecodeAcceleration"
--    "VideoToolbox"
--    "WebKit"
--    "vmnet"
--  ] mkStub;
+-  name = "MacOSX${lib.versions.majorMinor sdkVersion}.sdk";
 -in
--{
--  inherit bareFrameworks frameworks;
--
--  libs = lib.genAttrs [
--    "Xplugin"
--    "sandbox"
--    "simd"
--    "utmp"
--    "xpc"
--  ] mkStub;
--
--  version = "10.12";
+-self: super: {
+-  # Rewrite the stubs to point to dylibs in the SDK instead of at system locations. This is needed for umbrella
+-  # frameworks in older SDKs, which don’t also embed their stubs.
+-  buildPhase =
+-    super.buildPhase or ""
+-    + ''
+-      echo "Rewriting stubs to reference the SDK location in the store"
+-      find . -name '*.tbd' -type f -exec sed -E \
+-        -e "/^install-name/n; s|( \\|'\\|\"\\|\\[)/usr/|\1$sdkpath/${name}/usr/|g" \
+-        -e "/^install-name/n; s|( \\|'\\|\"\\|\\[)/System/|\1$sdkpath/${name}/System/|g" \
+-        -i {} \;
+-    '';
 -}
--// lib.genAttrs [
--  "darwin-stubs"
--  "Libsystem"
--  "objc4"
--  "sdk"
--  "sdkRoot"
--] mkStub
-diff --git a/pkgs/top-level/darwin-aliases.nix b/pkgs/top-level/darwin-aliases.nix
-index 6fafa5f487c4..7f3ea2edd35e 100644
---- a/pkgs/top-level/darwin-aliases.nix
-+++ b/pkgs/top-level/darwin-aliases.nix
-@@ -47,6 +47,10 @@ let
- in
+diff --git a/pkgs/by-name/ap/apple-sdk/package.nix b/pkgs/by-name/ap/apple-sdk/package.nix
+index 31017a6a9ae5..779ed45260ec 100644
+--- a/pkgs/by-name/ap/apple-sdk/package.nix
++++ b/pkgs/by-name/ap/apple-sdk/package.nix
+@@ -9,12 +9,8 @@ in
+   substitute,
  
- mapAliases ({
-+  ### A ###
+   # Specifies the major version used for the SDK. Uses `hostPlatform.darwinSdkVersion` by default.
+-  darwinSdkMajorVersion ? (
+-    if lib.versionOlder stdenv.hostPlatform.darwinSdkVersion "11" then
+-      lib.versions.majorMinor stdenv.hostPlatform.darwinSdkVersion
+-    else
+-      lib.versions.major stdenv.hostPlatform.darwinSdkVersion
+-  ),
++  darwinSdkMajorVersion ? lib.versions.major stdenv.hostPlatform.darwinSdkVersion,
 +
-+  apple_sdk_10_12 = throw "darwin.apple_sdk_10_12 was removed as Nixpkgs no longer supports macOS 10.12; see the 25.05 release notes"; # Added 2024-10-27
-+
-   ### B ###
+   # Enabling bootstrap disables propagation. Defaults to `false` (meaning to propagate certain packages and `xcrun`)
+   # except in stage0 of the Darwin stdenv bootstrap.
+   enableBootstrap ? stdenv.name == "bootstrap-stage0-stdenv-darwin",
+@@ -48,11 +44,6 @@ let
+       (callPackage ./common/propagate-inputs.nix { })
+       (callPackage ./common/propagate-xcrun.nix { })
+     ]
+-    # Older SDKs do not include the libraries re-exported from umbrella frameworks in the umbrellas’ stubs, which causes
+-    # link failures for those libraries unless their paths have been rewritten to point to the store.
+-    ++ lib.optionals (lib.versionOlder sdkVersion "11.0") [
+-      (callPackage ./common/rewrite-sdk-paths.nix { inherit sdkVersion; })
+-    ]
+     # This has to happen last.
+     ++ [
+       (callPackage ./common/run-build-phase-hooks.nix { })
+@@ -97,9 +88,7 @@ stdenvNoCC.mkDerivation (
+         mkdir -p "$sdkpath"
  
-   builder = throw "'darwin.builder' has been changed and renamed to 'darwin.linux-builder'. The default ssh port is now 31022. Please update your configuration or override the port back to 22. See https://nixos.org/manual/nixpkgs/unstable/#sec-darwin-builder"; # added 2023-07-06
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 669e268b9001..5680bfee301a 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -57,9 +57,6 @@ makeScopeWithSplicing' {
-   # Must use pkgs.callPackage to avoid infinite recursion.
-   impure-cmds = pkgs.callPackage ../os-specific/darwin/impure-cmds { };
+         cp -rd . "$sdkpath/${sdkName}"
+-        ${lib.optionalString (lib.versionAtLeast finalAttrs.version "11.0") ''
+-          ln -s "${sdkName}" "$sdkpath/MacOSX${sdkMajor}.sdk"
+-        ''}
++        ln -s "${sdkName}" "$sdkpath/MacOSX${sdkMajor}.sdk"
+         ln -s "${sdkName}" "$sdkpath/MacOSX.sdk"
  
--  # macOS 10.12 SDK
--  apple_sdk_10_12 = pkgs.callPackage ../os-specific/darwin/apple-sdk { };
--
-   # macOS 11.0 SDK
-   apple_sdk_11_0 = pkgs.callPackage ../os-specific/darwin/apple-sdk-11.0 { };
- 
-@@ -69,7 +66,7 @@ makeScopeWithSplicing' {
-   apple_sdk = apple_sdk_11_0;
- 
-   stubs = {
--    inherit apple_sdk apple_sdk_10_12 apple_sdk_11_0 apple_sdk_12_3;
-+    inherit apple_sdk apple_sdk_11_0 apple_sdk_12_3;
-     libobjc = self.objc4;
-   } // lib.genAttrs [
-     "CF"
+         runHook postInstall
+@@ -116,9 +105,7 @@ stdenvNoCC.mkDerivation (
+       homepage = "https://developer.apple.com";
+       maintainers = lib.teams.darwin.members;
+       platforms = lib.platforms.darwin;
+-      badPlatforms =
+-        lib.optionals (lib.versionAtLeast sdkVersion "10.15") [ lib.systems.inspect.patterns.is32bit ]
+-        ++ lib.optionals (lib.versionOlder sdkVersion "11.0") [ lib.systems.inspect.patterns.isAarch ];
++      badPlatforms = [ lib.systems.inspect.patterns.is32bit ];
+     };
+   })
+ )

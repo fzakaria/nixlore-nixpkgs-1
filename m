@@ -1,15 +1,27 @@
-From: "NilsIrl" <NilsIrl@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: prevent propagating inputs
-Date: Wed, 23 Oct 2024 07:26:36 +0000
-Message-ID: <300186.c2431136659@nixpkgs.nixlore.dev>
-In-Reply-To: <300186@nixpkgs.nixlore.dev>
-References: <300186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imgkit: init at 1.2.3
+Date: Tue, 29 Oct 2024 22:18:28 +0000
+Message-ID: <300145.rc1821597947@nixpkgs.nixlore.dev>
+In-Reply-To: <300145.patch.39c135b14551@nixpkgs.nixlore.dev>
+References: <300145@nixpkgs.nixlore.dev> <300145.patch.39c135b14551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300186#issuecomment-2431136659
-X-GitHub-Login: NilsIrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300145#discussion_r1821597947
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that it works for my particular use case. For some reason `overrideAttrs` wasn't working for me which lead me to think that this PR is wrong when in reality it seems like it was always correct.
+> diff --git a/pkgs/development/python-modules/imgkit/default.nix b/pkgs/development/python-modules/imgkit/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, python3Packages, fetchPypi, six}:
+> +
+> +python3Packages.buildPythonPackage rec {
+> +  pname = "imgkit";
+> +  version = "1.2.3";
+> +
+
+```suggestion
+  pyproject = true;
+
+```

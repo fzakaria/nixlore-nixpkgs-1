@@ -1,50 +1,28 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser: 14.0 -> 14.0.1
-Date: Tue, 29 Oct 2024 18:50:02 +0000
-Message-ID: <352160.patch.8024d6715d9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser: 14.0 -> 14.0.1
+Date: Tue, 29 Oct 2024 18:55:57 +0000
+Message-ID: <352160.c2445090932@nixpkgs.nixlore.dev>
 In-Reply-To: <352160@nixpkgs.nixlore.dev>
 References: <352160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352160/commits/8024d6715d9f2319e8e77ed4dbd57c6070963714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352160#issuecomment-2445090932
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/to/tor-browser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
-index e0d96106f792..cdda6d6b9d57 100644
---- a/pkgs/by-name/to/tor-browser/package.nix
-+++ b/pkgs/by-name/to/tor-browser/package.nix
-@@ -102,7 +102,7 @@ lib.warnIf (useHardenedMalloc != null)
-       ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
- 
--  version = "14.0";
-+  version = "14.0.1";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -112,7 +112,7 @@ lib.warnIf (useHardenedMalloc != null)
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-RNsTj8/HP10ElIjutYCqp50gN7W7Kz+DA94rkkU/VaI=";
-+      hash = "sha256-DQbKMaXgEXNKHPonQF7RZ1TtEqCRnvD81ahyVUkknY8=";
-     };
- 
-     i686-linux = fetchurl {
-@@ -122,7 +122,7 @@ lib.warnIf (useHardenedMalloc != null)
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-       ];
--      hash = "sha256-rHInikR2UvsB8A0cC7gqj09CWajJtR9ZhS3WFrv2z94=";
-+      hash = "sha256-khY/B4c0DjqRd0s9PblEhL0jJONVU5mQCAqZ60M+CjE=";
-     };
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352160`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tor-browser
+
+![Tor Borwser 14.0.1 running on NixOS](https://scrumplex.rocks/img/1730229811_Ees1th.png)

@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aioswitcher: 4.1.0 -> 4.3.0
-Date: Tue, 29 Oct 2024 19:59:58 +0000
-Message-ID: <352170.c2445212450@nixpkgs.nixlore.dev>
-In-Reply-To: <352170@nixpkgs.nixlore.dev>
-References: <352170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.269 -> 3.2.271
+Date: Tue, 29 Oct 2024 20:00:01 +0000
+Message-ID: <352171.c2445212562@nixpkgs.nixlore.dev>
+In-Reply-To: <352171@nixpkgs.nixlore.dev>
+References: <352171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352170#issuecomment-2445212450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352171#issuecomment-2445212562
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 352170`
+Command: `nixpkgs-review pr 352171`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 2 packages built:
 
-- home-assistant-component-tests.switcher_kis
-- python311Packages.aioswitcher
-- python311Packages.aioswitcher.dist
-- python312Packages.aioswitcher
-- python312Packages.aioswitcher.dist
+- checkov
+- checkov.dist

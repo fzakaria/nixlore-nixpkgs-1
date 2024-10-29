@@ -1,24 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.10.15.08.02.stable_03 -> 0.2024.10.23.14.49.stable_00
-Date: Tue, 29 Oct 2024 21:26:48 +0000
-Message-ID: <350987.c2445361372@nixpkgs.nixlore.dev>
-In-Reply-To: <350987@nixpkgs.nixlore.dev>
-References: <350987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: add environmentFile option
+Date: Tue, 29 Oct 2024 21:32:11 +0000
+Message-ID: <350944.rc1821557779@nixpkgs.nixlore.dev>
+In-Reply-To: <350944.patch.d581c42d5d55@nixpkgs.nixlore.dev>
+References: <350944@nixpkgs.nixlore.dev> <350944.patch.d581c42d5d55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350987#issuecomment-2445361372
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350944#discussion_r1821557779
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -34,9 +34,14 @@ let
+> [...]
+> +  manage = let
+> +    maybeSourceSecretsFile = if cfg.secretsFile != null
+> +      then "source ${cfg.secretsFile}"
+> +      else "";
+> +  in pkgs.writeShellScript "manage" ''
+>      set -o allexport # Export the following env vars
+>      ${lib.toShellVars env}
+> +    ${maybeSourceSecretsFile}
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-350987-to-release-24.05 origin/release-24.05
-cd .worktree/backport-350987-to-release-24.05
-git switch --create backport-350987-to-release-24.05
-git cherry-pick -x c8fe051f66104e458ec779b9e457dc8a267623cb
+```suggestion
+  manage = pkgs.writeShellScript "manage" ''
+    set -o allexport # Export the following env vars
+    ${lib.toShellVars env}
+    ${lib.optionalString (cfg.secretsFile != null) "source ${cfg.secretsFile}"}
 ```

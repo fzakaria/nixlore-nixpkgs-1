@@ -1,109 +1,164 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/35] llvmPackages.lldb: remove code for macOS < 11
-Date: Tue, 29 Oct 2024 15:25:46 +0000
-Message-ID: <352129.patch.4963ea1eaa2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/35] llvmPackages.libcxx: remove code for macOS < 11
+Date: Tue, 29 Oct 2024 15:25:47 +0000
+Message-ID: <352129.patch.b600d09aa151@nixpkgs.nixlore.dev>
 In-Reply-To: <352129@nixpkgs.nixlore.dev>
 References: <352129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129/commits/4963ea1eaa2c25a56c05095eeaad245e1ca6e341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129/commits/b600d09aa151b20c481ce58d38e5109172009733
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lldb/cpu_subtype_arm64e_replacement.patch | 12 ----------
- .../compilers/llvm/common/default.nix         | 24 +------------------
- .../compilers/llvm/common/lldb.nix            | 10 --------
- 3 files changed, 1 insertion(+), 45 deletions(-)
- delete mode 100644 pkgs/development/compilers/llvm/13/lldb/cpu_subtype_arm64e_replacement.patch
+ .../0001-darwin-10.12-mbstate_t-fix.patch     | 31 -------
+ .../compilers/llvm/common/default.nix         | 85 ++++++-------------
+ 2 files changed, 27 insertions(+), 89 deletions(-)
+ delete mode 100644 pkgs/development/compilers/llvm/18/libcxx/0001-darwin-10.12-mbstate_t-fix.patch
 
-diff --git a/pkgs/development/compilers/llvm/13/lldb/cpu_subtype_arm64e_replacement.patch b/pkgs/development/compilers/llvm/13/lldb/cpu_subtype_arm64e_replacement.patch
+diff --git a/pkgs/development/compilers/llvm/18/libcxx/0001-darwin-10.12-mbstate_t-fix.patch b/pkgs/development/compilers/llvm/18/libcxx/0001-darwin-10.12-mbstate_t-fix.patch
 deleted file mode 100644
-index 20d35c9f3ea9..000000000000
---- a/pkgs/development/compilers/llvm/13/lldb/cpu_subtype_arm64e_replacement.patch
+index 29942f8ed03d..000000000000
+--- a/pkgs/development/compilers/llvm/18/libcxx/0001-darwin-10.12-mbstate_t-fix.patch
 +++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/source/Host/macosx/objcxx/HostInfoMacOSX.mm b/source/Host/macosx/objcxx/HostInfoMacOSX.mm
----- a/source/Host/macosx/objcxx/HostInfoMacOSX.mm
--+++ b/source/Host/macosx/objcxx/HostInfoMacOSX.mm
--@@ -233,7 +233,7 @@ void HostInfoMacOSX::ComputeHostArchitectureSupport(ArchSpec &arch_32,
--     len = sizeof(is_64_bit_capable);
--     ::sysctlbyname("hw.cpu64bit_capable", &is_64_bit_capable, &len, NULL, 0);
-- 
---    if (cputype == CPU_TYPE_ARM64 && cpusubtype == CPU_SUBTYPE_ARM64E) {
--+    if (cputype == CPU_TYPE_ARM64 && cpusubtype == ((cpu_subtype_t) 2)) { // CPU_SUBTYPE_ARM64E is not available in the macOS 10.12 headers
--       // The arm64e architecture is a preview. Pretend the host architecture
--       // is arm64.
--       cpusubtype = CPU_SUBTYPE_ARM64_ALL;
+@@ -1,31 +0,0 @@
+-From 9c1cb26c1dd3f92d1c1177e548107d2cd3c5e616 Mon Sep 17 00:00:00 2001
+-From: annalee <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
+-Date: Fri, 23 Feb 2024 22:58:58 +0000
+-Subject: [PATCH] darwin 10.12 mbstate_t fix
+-
+-https://github.com/llvm/llvm-project/issues/64226
+-
+-removes space from
+-https://github.com/macports/macports-ports/raw/acd8acb171f1658596ed1cf25da48d5b932e2d19/lang/llvm-17/files/0042-mbstate_t-not-defined.patch
+-so it applies cleanly
+----
+- libcxx/include/__mbstate_t.h | 3 +++
+- 1 file changed, 3 insertions(+)
+-
+-diff --git a/libcxx/include/__mbstate_t.h b/libcxx/include/__mbstate_t.h
+-index bfa6d61..5f51112 100644
+---- a/libcxx/include/__mbstate_t.h
+-+++ b/libcxx/include/__mbstate_t.h
+-@@ -42,6 +42,9 @@
+- #elif __has_include(<bits/types/mbstate_t.h>)
+- #  include <bits/types/mbstate_t.h> // works on most Unixes
+- #elif __has_include(<sys/_types/_mbstate_t.h>)
+-+#  if __has_include(<machine/_types.h>)
+-+#    include <machine/_types.h>
+-+#  endif
+- #  include <sys/_types/_mbstate_t.h> // works on Darwin
+- #elif !defined(_LIBCPP_HAS_NO_WIDE_CHARACTERS) && __has_include_next(<wchar.h>)
+- #  include_next <wchar.h> // fall back to the C standard provider of mbstate_t
+--- 
+-2.43.0
+-
 diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-index 7f7aa868d14c..e7d3a20e1f3f 100644
+index e7d3a20e1f3f..33e4d3c998dd 100644
 --- a/pkgs/development/compilers/llvm/common/default.nix
 +++ b/pkgs/development/compilers/llvm/common/default.nix
-@@ -264,12 +264,6 @@ let
-                   path = ../12;
+@@ -167,12 +167,6 @@ let
+                   path = ../15;
                  }
                ];
--              "lldb/cpu_subtype_arm64e_replacement.patch" = [
+-              "libcxx/0001-darwin-10.12-mbstate_t-fix.patch" = [
 -                {
--                  after = "13";
--                  path = ../13;
+-                  after = "18";
+-                  path = ../18;
 -                }
 -              ];
-               "lldb/resource-dir.patch" = [
+               "libunwind/gnu-install-dirs.patch" = [
                  {
-                   before = "16";
-@@ -697,23 +691,7 @@ let
-             ++ lib.optional (lib.versionOlder metadata.release_version "14") (
-               metadata.getVersionFile "lldb/gnu-install-dirs.patch"
-             )
--            ++ lib.optional (lib.versionAtLeast metadata.release_version "14") ./lldb/gnu-install-dirs.patch
--            # This is a stopgap solution if/until the macOS SDK used for x86_64 is
--            # updated.
--            #
--            # The older 10.12 SDK used on x86_64 as of this writing has a `mach/machine.h`
--            # header that does not define `CPU_SUBTYPE_ARM64E` so we replace the one use
--            # of this preprocessor symbol in `lldb` with its expansion.
--            #
--            # See here for some context:
--            # https://github.com/NixOS/nixpkgs/pull/194634#issuecomment-1272129132
--            #
--            # Patch is applied for >= 14 as the versions below are broken anyways.
--            ++ lib.optional (
--              lib.versionAtLeast metadata.release_version "14"
--              && stdenv.targetPlatform.isDarwin
--              && lib.versionOlder stdenv.targetPlatform.darwinSdkVersion "11.0"
--            ) (metadata.getVersionFile "lldb/cpu_subtype_arm64e_replacement.patch");
-+            ++ lib.optional (lib.versionAtLeast metadata.release_version "14") ./lldb/gnu-install-dirs.patch;
-         }
-         // lib.optionalAttrs (lib.versions.major metadata.release_version == "16") {
-           src = callPackage (
-diff --git a/pkgs/development/compilers/llvm/common/lldb.nix b/pkgs/development/compilers/llvm/common/lldb.nix
-index 1e2233790738..3fc17e9143ad 100644
---- a/pkgs/development/compilers/llvm/common/lldb.nix
-+++ b/pkgs/development/compilers/llvm/common/lldb.nix
-@@ -24,8 +24,6 @@
- , patches ? [ ]
- , enableManpages ? false
- , devExtraCmakeFlags ? [ ]
--, apple-sdk_11
--, darwinMinVersionHook
- , ...
- }:
+                   before = "17";
+@@ -1083,62 +1077,37 @@ let
  
-@@ -93,14 +91,6 @@ stdenv.mkDerivation (rec {
-     (lib.getLib libclang)
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.bootstrap_cmds
--  ]
--  ++ lib.optionals
--    (
--      stdenv.targetPlatform.isDarwin
--        && lib.versionOlder stdenv.targetPlatform.darwinSdkVersion "11.0"
--    ) [
--    apple-sdk_11
--    (darwinMinVersionHook "10.15")
-   ];
- 
-   hardeningDisable = [ "format" ];
+       libcxx = callPackage ./libcxx (
+         {
+-          patches =
+-            lib.optionals (lib.versionOlder metadata.release_version "16") (
+-              lib.optional (lib.versions.major metadata.release_version == "15")
+-                # See:
+-                #   - https://reviews.llvm.org/D133566
+-                #   - https://github.com/NixOS/nixpkgs/issues/214524#issuecomment-1429146432
+-                # !!! Drop in LLVM 16+
+-                (
+-                  fetchpatch {
+-                    url = "https://github.com/llvm/llvm-project/commit/57c7bb3ec89565c68f858d316504668f9d214d59.patch";
+-                    hash = "sha256-B07vHmSjy5BhhkGSj3e1E0XmMv5/9+mvC/k70Z29VwY=";
+-                  }
+-                )
+-              ++ [
+-                (substitute {
+-                  src = ./libcxxabi/wasm.patch;
+-                  substitutions = [
+-                    "--replace-fail"
+-                    "/cmake/"
+-                    "/llvm/cmake/"
+-                  ];
+-                })
+-              ]
+-              ++ lib.optional stdenv.hostPlatform.isMusl (substitute {
+-                src = ./libcxx/libcxx-0001-musl-hacks.patch;
++          patches = lib.optionals (lib.versionOlder metadata.release_version "16") (
++            lib.optional (lib.versions.major metadata.release_version == "15")
++              # See:
++              #   - https://reviews.llvm.org/D133566
++              #   - https://github.com/NixOS/nixpkgs/issues/214524#issuecomment-1429146432
++              # !!! Drop in LLVM 16+
++              (
++                fetchpatch {
++                  url = "https://github.com/llvm/llvm-project/commit/57c7bb3ec89565c68f858d316504668f9d214d59.patch";
++                  hash = "sha256-B07vHmSjy5BhhkGSj3e1E0XmMv5/9+mvC/k70Z29VwY=";
++                }
++              )
++            ++ [
++              (substitute {
++                src = ./libcxxabi/wasm.patch;
+                 substitutions = [
+                   "--replace-fail"
+-                  "/include/"
+-                  "/libcxx/include/"
++                  "/cmake/"
++                  "/llvm/cmake/"
+                 ];
+               })
+-            )
+-            ++
+-              lib.optional
+-                (
+-                  lib.versions.major metadata.release_version == "17"
+-                  && stdenv.hostPlatform.isDarwin
+-                  && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13"
+-                )
+-                # https://github.com/llvm/llvm-project/issues/64226
+-                (
+-                  fetchpatch {
+-                    name = "0042-mbstate_t-not-defined.patch";
+-                    url = "https://github.com/macports/macports-ports/raw/acd8acb171f1658596ed1cf25da48d5b932e2d19/lang/llvm-17/files/0042-mbstate_t-not-defined.patch";
+-                    hash = "sha256-jo+DYA6zuSv9OH3A0bYwY5TlkWprup4OKQ7rfK1WHBI=";
+-                  }
+-                )
+-            ++
+-              lib.optional
+-                (
+-                  lib.versionAtLeast metadata.release_version "18"
+-                  && stdenv.hostPlatform.isDarwin
+-                  && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13"
+-                )
+-                # https://github.com/llvm/llvm-project/issues/64226
+-                (metadata.getVersionFile "libcxx/0001-darwin-10.12-mbstate_t-fix.patch");
++            ]
++            ++ lib.optional stdenv.hostPlatform.isMusl (substitute {
++              src = ./libcxx/libcxx-0001-musl-hacks.patch;
++              substitutions = [
++                "--replace-fail"
++                "/include/"
++                "/libcxx/include/"
++              ];
++            })
++          );
+           stdenv =
+             if stdenv.hostPlatform.isDarwin then
+               overrideCC darwin.bootstrapStdenv buildLlvmTools.clangWithLibcAndBasicRt

@@ -1,17 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] forgejo: 7.0.9 -> 7.0.10
-Date: Tue, 29 Oct 2024 12:08:00 +0000
-Message-ID: <351932.c2444030680@nixpkgs.nixlore.dev>
-In-Reply-To: <351932@nixpkgs.nixlore.dev>
-References: <351932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: rewrite env building
+Date: Tue, 29 Oct 2024 12:08:44 +0000
+Message-ID: <351928.rc1820673521@nixpkgs.nixlore.dev>
+In-Reply-To: <351928.rc1820636086@nixpkgs.nixlore.dev>
+References: <351928@nixpkgs.nixlore.dev> <351928.rc1820636086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351932#issuecomment-2444030680
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351928#discussion_r1820673521
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should this still be done when the commit differs quite a bit from the original?
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs b/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs
+> @@ -0,0 +1,293 @@
+> [...]
+> +
+> +fn main() -> anyhow::Result<()> {
+> +    let filename = env::var("NIX_ATTRS_JSON_FILE")?;
+> +
+> +    let reader = File::open(filename)?;
+> +    let buf_reader = BufReader::new(reader);
+> +
+> +    let attrs: StructuredAttrsRoot = serde_json::from_reader(buf_reader)?;
 
-Yeah, it's a bit more work to do since it requires a rebase, but in the end shouldn't be that bad.
+True, I guess.

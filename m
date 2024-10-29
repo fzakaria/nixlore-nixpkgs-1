@@ -1,27 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] artifacts-credprovider: init at 1.3.0
-Date: Tue, 29 Oct 2024 14:36:03 +0000
-Message-ID: <352009.rc1820931961@nixpkgs.nixlore.dev>
-In-Reply-To: <352009.rc1820077900@nixpkgs.nixlore.dev>
-References: <352009@nixpkgs.nixlore.dev> <352009.rc1820077900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] arrow-cpp: 17.0.0 -> 18.0.0
+Date: Tue, 29 Oct 2024 14:42:03 +0000
+Message-ID: <351868.c2444471665@nixpkgs.nixlore.dev>
+In-Reply-To: <351868@nixpkgs.nixlore.dev>
+References: <351868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352009#discussion_r1820931961
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868#issuecomment-2444471665
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/artifacts-credprovider/package.nix b/pkgs/by-name/ar/artifacts-credprovider/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    hash = "sha256-WEssfdOKMjJ3WD/egD4wA69k+JdB9O/ZWM8RstRJGkA=";
-> +  };
-> +
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp -r netcore $out/bin
+> I can't seem to run nixpkgs-review in a reasonable amount of time without running out of memory 😞.
 
-Refactored to use buildDotnetPackage which looks like it outputs it to `lib/dotnet/${pname}` which is more in line with it's plugin usage.
+You could try
+```
+nixpkgs-review pr 351868 --build-args "--max-jobs 2"
+```
+or some value that makes sense to you.

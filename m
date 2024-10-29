@@ -1,18 +1,27 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tiddit: init at 3.6.1
-Date: Tue, 29 Oct 2024 21:47:53 +0000
-Message-ID: <312995.r2403128559@nixpkgs.nixlore.dev>
-In-Reply-To: <312995@nixpkgs.nixlore.dev>
-References: <312995@nixpkgs.nixlore.dev>
+Date: Tue, 29 Oct 2024 22:58:16 +0000
+Message-ID: <312995.rc1821627882@nixpkgs.nixlore.dev>
+In-Reply-To: <312995.rc1821569077@nixpkgs.nixlore.dev>
+References: <312995@nixpkgs.nixlore.dev> <312995.rc1821569077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312995#pullrequestreview-2403128559
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312995#discussion_r1821627882
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is a clang vs gcc issue. can use clang on linux like:
-```
-nix-build -E 'with import ./.{}; fermi2.override { stdenv = clangStdenv; }'
-```
+> diff --git a/pkgs/by-name/ro/ropebwt2/package.nix b/pkgs/by-name/ro/ropebwt2/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    owner = "lh3";
+> +    repo = "ropebwt2";
+> +    rev = "bd8dbd3db2e9e3cff74acc2907c0742c9ebbf033";
+> +    hash = "sha256-R/VvbprwcfXF2TBZOYmc1MU3AzCcXFfWCHoYYumXtI8=";
+> +  };
+> +
+> +  buildInputs = [ zlib ];
+> +  installPhase = ''
+
+Okay, I've added the changes, thanks a lot !

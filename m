@@ -1,15 +1,19 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: remove darwin workaround for isysroot
-Date: Tue, 29 Oct 2024 01:39:14 +0000
-Message-ID: <351973.c2442988928@nixpkgs.nixlore.dev>
-In-Reply-To: <351973@nixpkgs.nixlore.dev>
-References: <351973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrpc: 3.4.0 -> 3.5.0; add systemd user service
+Date: Tue, 29 Oct 2024 01:41:27 +0000
+Message-ID: <351774.c2442990910@nixpkgs.nixlore.dev>
+In-Reply-To: <351774@nixpkgs.nixlore.dev>
+References: <351774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351973#issuecomment-2442988928
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351774#issuecomment-2442990910
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-✅ Build passed @emilazy
+Mine is similar to yours, though I'm running
+1. Lix
+2. nixos-unstable (24.11)
+
+I believe we have already established that your branch does build and run fine, as well as current master. This is likely an issue on your end.

@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.django-otp-webauthn: 0.3.0 -> 0.4.0
-Date: Tue, 29 Oct 2024 08:48:30 +0000
-Message-ID: <351806.c2443597250@nixpkgs.nixlore.dev>
-In-Reply-To: <351806@nixpkgs.nixlore.dev>
-References: <351806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmdbctl: init at 1.4.6
+Date: Tue, 29 Oct 2024 08:48:35 +0000
+Message-ID: <352043.r2401143585@nixpkgs.nixlore.dev>
+In-Reply-To: <352043@nixpkgs.nixlore.dev>
+References: <352043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351806#issuecomment-2443597250
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352043#pullrequestreview-2401143585
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I noticed, my plan was to fix forward from here.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

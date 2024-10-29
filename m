@@ -1,19 +1,25 @@
-From: "m1dugh" <m1dugh@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] globalprotect-openconnect_2: init at 2.3.9
-Date: Tue, 29 Oct 2024 10:00:39 +0000
-Message-ID: <350777.c2443761002@nixpkgs.nixlore.dev>
-In-Reply-To: <350777@nixpkgs.nixlore.dev>
-References: <350777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multitail: 7.1.3 -> 7.1.5
+Date: Tue, 29 Oct 2024 10:23:28 +0000
+Message-ID: <350872.rc1820527021@nixpkgs.nixlore.dev>
+In-Reply-To: <350872.patch.86b97417cfeb@nixpkgs.nixlore.dev>
+References: <350872@nixpkgs.nixlore.dev> <350872.patch.86b97417cfeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350777#issuecomment-2443761002
-X-GitHub-Login: m1dugh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350872#discussion_r1820527021
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can remove the `gpclient` and `gpauth` packages, and I will change the previous patch note from your mr so that 
-`globalprotect-openconnect -> globalprotect-openconnect_2`, I think it makes more sense to have it all packaged in the same place, but it is also true that gpservice is useless without the gui.
-In my opinion, it is more consitent with what there was before to have a single package with all the components (except the unfree gui) inside, what do you think ?
+> diff --git a/pkgs/tools/misc/multitail/default.nix b/pkgs/tools/misc/multitail/default.nix
+> @@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+>  
+>    installPhase = ''
+>      mkdir -p $out/bin
+> -    cp bin/multitail $out/bin
+> +    cp multitail $out/bin/
 
-If you are good with this, I remove the `gpclient` and `gpauth` packages + fix patch note and we are good to go.
+```suggestion
+    install -Dm755 multitail -t $out/bin/
+```

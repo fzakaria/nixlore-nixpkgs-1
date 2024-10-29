@@ -1,17 +1,19 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-intro-and-ref: init at 0.0-unstable-2024-08-31
-Date: Tue, 29 Oct 2024 12:30:51 +0000
-Message-ID: <349765.r2401718561@nixpkgs.nixlore.dev>
-In-Reply-To: <349765@nixpkgs.nixlore.dev>
-References: <349765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pylance: requires C++ protobuf rather than Python
+Date: Tue, 29 Oct 2024 16:15:33 +0000
+Message-ID: <349950.r2402456743@nixpkgs.nixlore.dev>
+In-Reply-To: <349950@nixpkgs.nixlore.dev>
+References: <349950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349765#pullrequestreview-2401718561
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349950#pullrequestreview-2402456743
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

@@ -1,21 +1,28 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] artifacts-credprovider: init at 1.3.0
-Date: Tue, 29 Oct 2024 19:51:35 +0000
-Message-ID: <352009.c2445198030@nixpkgs.nixlore.dev>
-In-Reply-To: <352009@nixpkgs.nixlore.dev>
-References: <352009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocsinventory-agent: 2.10.1 -> 2.10.4
+Date: Tue, 29 Oct 2024 20:08:28 +0000
+Message-ID: <351733.c2445228240@nixpkgs.nixlore.dev>
+In-Reply-To: <351733@nixpkgs.nixlore.dev>
+References: <351733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352009#issuecomment-2445198030
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351733#issuecomment-2445228240
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't packaged too many dotnet applications the proper way here, I see with this setup
+Looks like 
 
-outputFiles = [ "netcore/*" ];
-![image](https://github.com/user-attachments/assets/0d0ce0ef-2d1b-4749-a4e6-99ab8961b78f)
+```nix
+postPatch = ''
+  substituteInPlace lib/Ocsinventory/Agent/Config.pm \
+    --replace-fail "use Getopt::Long;" "use Getopt::Long qw(:config no_ignore_case);"
+'';
+```
 
-outputFiles = [ "netcore/CredentialProvider.Microsoft/*" ];
-![image](https://github.com/user-attachments/assets/43247789-d165-48de-b34f-430e38d07983)
+is a resolution.
+
+`no_ignore_case` configuration flag can be passed to `Getopt::Long`
+
+EDIT: added the `postPatch` in this PR.

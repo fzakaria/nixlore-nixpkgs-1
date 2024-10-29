@@ -1,58 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jellyfin: 10.9.11 -> 10.10.0
-Date: Tue, 29 Oct 2024 19:47:11 +0000
-Message-ID: <351966.c2445190173@nixpkgs.nixlore.dev>
-In-Reply-To: <351966@nixpkgs.nixlore.dev>
-References: <351966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] release-lib: build packages without `meta.platforms` on all platforms
+Date: Tue, 29 Oct 2024 19:48:21 +0000
+Message-ID: <351919.c2445192187@nixpkgs.nixlore.dev>
+In-Reply-To: <351919@nixpkgs.nixlore.dev>
+References: <351919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351966#issuecomment-2445190173
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351919#issuecomment-2445192187
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Are we going to want to get this in before ZHF and before the merge?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 351966`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- jellyfin
-- jellyfin-ffmpeg
-- jellyfin-ffmpeg.bin
-- jellyfin-ffmpeg.data
-- jellyfin-ffmpeg.dev
-- jellyfin-ffmpeg.doc
-- jellyfin-ffmpeg.lib
-- jellyfin-ffmpeg.man
-- jellyfin-web
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- jellyfin
-- jellyfin-web
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- jellyfin
-- jellyfin-web
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- jellyfin
-- jellyfin-web
+I missed this comment. Yes, I think so, assuming we agree that it seems like a good idea to merge, although if it happens with the `staging-next` merge then it can also just target `master` since it makes no difference in terms of additional jobs.

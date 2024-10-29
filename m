@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octoscan: 0.1.1 -> 0.1.2
-Date: Tue, 29 Oct 2024 16:10:33 +0000
-Message-ID: <351886.closed.1730218233@nixpkgs.nixlore.dev>
-In-Reply-To: <351886@nixpkgs.nixlore.dev>
-References: <351886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pillow-jpls: fix pypaBuildFlags
+Date: Tue, 29 Oct 2024 16:22:14 +0000
+Message-ID: <352042.c2444763049@nixpkgs.nixlore.dev>
+In-Reply-To: <352042@nixpkgs.nixlore.dev>
+References: <352042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351886
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352042#issuecomment-2444763049
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+(Note that despite this warning the `--preset=sysdeps` is actually being used somehow; removing it causes CMake to try to pull in dependencies via Conan instead of system libs, which of course fails in the sandbox.)

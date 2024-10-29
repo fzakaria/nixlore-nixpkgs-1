@@ -1,31 +1,49 @@
-From: "GnRlLeclerc" <GnRlLeclerc@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.proxy-py: fix hash
-Date: Tue, 29 Oct 2024 16:44:38 +0000
-Message-ID: <352087.c2444816596@nixpkgs.nixlore.dev>
-In-Reply-To: <352087@nixpkgs.nixlore.dev>
-References: <352087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.biopandas: 0.5.0 -> 0.5.1
+Date: Tue, 29 Oct 2024 16:48:04 +0000
+Message-ID: <352141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352087#issuecomment-2444816596
-X-GitHub-Login: GnRlLeclerc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352141
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `scikit-image` is not failing on `master` and Hydra [builds](https://hydra.nixos.org/eval/1809647?filter=scikit-image&compare=1809642&full=) are passing as well.
+Diff: https://github.com/BioPandas/biopandas/compare/refs/tags/v0.5.0...v0.5.1
 
-This is very strange, it does fail on my`x86_64-linux` nixos machine when building locally on the `master` branch of nixpkgs revision 963f723f4c5cf8267e0798630705eb87c1ac33fb, how can this happen? I'm confused...
+Changelog: https://github.com/BioPandas/biopandas/releases/tag/v0.5.1
 
-Running `nix build .#python312Packages.scikit-image`
-```
-nix build .#python312Packages.scikit-image
-error: hash mismatch in fixed-output derivation '/nix/store/xfr224fnxx4l8jqsmcab59bvxnkp9x6g-source.drv':
-         specified: sha256-pn4YYGntG9C8mhECb7PYgN5wwicdlPcZu6Xn2M3iIKA=
-            got:    sha256-icFYpuPF76imPxsRcbqvC03pHdGga2GUwvKqbeWg3+E=
-error: 1 dependencies of derivation '/nix/store/8m5vr7jpmz5qvgbfs3jx75svfj9p3mqk-python3.12-proxy-py-2.4.5.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/svl1f987ywgg6jqb8q2ciawfl22wvyx3-python3.12-aiohttp-3.10.5.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/syv2dcz8m8bvvh9ccb54rqqigs64kasq-python3.12-fsspec-2024.3.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/phz4vrj501jq4bir5hvw9q9mcmhs59b8-python3.12-geoip2-4.8.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/9sylclsxjnfbn2fg8rvr6y0yc99zgly8-python3.12-imageio-2.36.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/kvwa1hw6508ianrqndk03sllc974azcr-python3.12-scikit-image-0.22.0.drv' failed to build
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352141
+base-commit: 1c17fd941d3569fe47efa8dbc20b9d5f785c6fce

@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.php-cs-fixer: 3.58.1 -> 3.64.0
-Date: Tue, 29 Oct 2024 07:14:38 +0000
-Message-ID: <352033.merged.1730186078@nixpkgs.nixlore.dev>
-In-Reply-To: <352033@nixpkgs.nixlore.dev>
-References: <352033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kor: 0.5.5 -> 0.5.6
+Date: Tue, 29 Oct 2024 07:15:23 +0000
+Message-ID: <352014.r2400923763@nixpkgs.nixlore.dev>
+In-Reply-To: <352014@nixpkgs.nixlore.dev>
+References: <352014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352033
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352014#pullrequestreview-2400923763
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f426fcb7f7741a2f21b37a3cd1c61579c4b1ef10.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>

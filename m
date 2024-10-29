@@ -1,27 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "PeteE" <PeteE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] artifacts-credprovider: init at 1.3.0
-Date: Tue, 29 Oct 2024 04:41:18 +0000
-Message-ID: <352009.rc1820078284@nixpkgs.nixlore.dev>
-In-Reply-To: <352009.patch.89ab1316931f@nixpkgs.nixlore.dev>
-References: <352009@nixpkgs.nixlore.dev> <352009.patch.89ab1316931f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steampipePackages.steampipe-plugin-azure: init at 1.0.0
+Date: Tue, 29 Oct 2024 04:42:58 +0000
+Message-ID: <351808.c2443199552@nixpkgs.nixlore.dev>
+In-Reply-To: <351808@nixpkgs.nixlore.dev>
+References: <351808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352009#discussion_r1820078284
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351808#issuecomment-2443199552
+X-GitHub-Login: PeteE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/artifacts-credprovider/package.nix b/pkgs/by-name/ar/artifacts-credprovider/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    license = lib.licenses.mit;
-> +    longDescription = ''
-> +      The Azure Artifacts Credential Provider automates the acquisition of credentials needed to restore NuGet packages as part of your .NET development workflow.
-> +      It integrates with MSBuild, dotnet, and NuGet(.exe) and works on Windows, Mac, and Linux.
-> +      Any time you want to use packages from an Azure Artifacts feed, the Credential Provider will automatically acquire and securely store a token on behalf of the NuGet client you're using
-> +    '';
-> +    maintainers = with lib.maintainers; [ khaneliman ];
-> +    platforms = lib.platforms.all;
+> Thank you, and welcome to the NixOS community! Your PR looks good to me! 👍
+> 
+Thank you for the warm welcome!  I'm excited to be here.
 
-I suppose its prebuilt library isn't cross platform, and it contains `binaryNativeCode`?
+> However, there is just one error in the commit messages. The PR should contain 2 separate commits for the package and the [maintainer list addition](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions):
+> 
+>     * maintainers: add petee
+I believe I've done this correctly (after many tries).  I'm glad to learn some new git tricks today!
+
+I will probably have a few more PRs coming for some of these steampipe plugins.  :)

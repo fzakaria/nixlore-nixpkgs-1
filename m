@@ -1,31 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapret: 0-unstable-2024-08-01 -> 67
-Date: Mon, 28 Oct 2024 15:04:06 +0000
-Message-ID: <348160.rc1819236706@nixpkgs.nixlore.dev>
-In-Reply-To: <348160.patch.308b635fee33@nixpkgs.nixlore.dev>
-References: <348160@nixpkgs.nixlore.dev> <348160.patch.308b635fee33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.hydrus-api: 5.0.1 -> 5.1.1
+Date: Tue, 29 Oct 2024 06:51:52 +0000
+Message-ID: <348163.r2400869776@nixpkgs.nixlore.dev>
+In-Reply-To: <348163@nixpkgs.nixlore.dev>
+References: <348163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348160#discussion_r1819236706
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348163#pullrequestreview-2400869776
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/za/zapret/package.nix b/pkgs/by-name/za/zapret/package.nix
-> @@ -15,38 +15,44 @@
-> [...]
->    nativeBuildInputs = [ iptables nftables gawk ];
->  
->    buildPhase = ''
-> +    runHook preBuild
-> +
->      mkdir -p $out/bin
->  
->      make TGT=$out/bin
+Approved.
 
-```suggestion
-  makeFlags = [ "TGT=${placeholder "out"}" ];
-```
-
-And remove `buildPhase`. But it would be better to set TGT to some temporary directory instead, or `.`, so we aren't mixing up phases.
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

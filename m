@@ -1,73 +1,45 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_22: use shared SQLite
-Date: Tue, 29 Oct 2024 17:32:26 +0000
-Message-ID: <352147.patch.5ec3e7b30e2c@nixpkgs.nixlore.dev>
-In-Reply-To: <352147@nixpkgs.nixlore.dev>
-References: <352147@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.ppxlib:_0.32.1_=E2=86=92_0.33.0?=
+Date: Tue, 29 Oct 2024 17:32:49 +0000
+Message-ID: <352148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352147/commits/5ec3e7b30e2c2a60f3571b85392c2fc3dcda74a1
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352148
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/nodejs.nix | 16 ++++++++++++----
- pkgs/development/web/nodejs/v22.nix    |  6 ++++++
- 2 files changed, 18 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 8881d608c95b..86d5897f8e62 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, openssl, python, zlib, libuv, http-parser, icu, bash
-+{ lib, stdenv, fetchurl, openssl, python, zlib, libuv, sqlite, http-parser, icu, bash
- , ninja, pkgconf, unixtools, runCommand, buildPackages
- , testers
- # for `.pkgs` attribute
-@@ -97,8 +97,15 @@ let
-   # TODO: also handle MIPS flags (mips_arch, mips_fpu, mips_float_abi).
- 
-   useSharedHttpParser = !stdenv.hostPlatform.isDarwin && lib.versionOlder "${majorVersion}.${minorVersion}" "11.4";
--
--  sharedLibDeps = { inherit openssl zlib libuv; } // (lib.optionalAttrs useSharedHttpParser { inherit http-parser; });
-+  useSharedSQLite = lib.versionAtLeast version "22.5";
-+
-+  sharedLibDeps = {
-+    inherit openssl zlib libuv;
-+  } // (lib.optionalAttrs useSharedHttpParser {
-+    inherit http-parser;
-+  }) // (lib.optionalAttrs useSharedSQLite {
-+    inherit sqlite;
-+  });
- 
-   copyLibHeaders =
-     map
-@@ -151,7 +158,8 @@ let
-     # wrappers over the corresponding JS scripts. There are some packages though
-     # that use bash wrappers, e.g. polaris-web.
-     buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ CoreServices ApplicationServices ]
--      ++ [ zlib libuv openssl http-parser icu bash ];
-+      ++ [ zlib libuv openssl http-parser icu bash ]
-+      ++ lib.optionals useSharedSQLite [ sqlite ];
- 
-     nativeBuildInputs =
-       [
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index 6a71b0056bf7..7f8367464eb7 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -18,5 +18,11 @@ buildNodejs {
-     ./node-npm-build-npm-package-logic.patch
-     ./use-correct-env-in-tests.patch
-     ./bin-sh-node-run-v22.patch
-+
-+    # Patch to use the shared version of SQLite instead of the one vendored upstream:
-+    (fetchpatch2 {
-+      url = "https://github.com/nodejs/node/commit/32f7d5ad1cf79e7e731e1bb7ac967f4f2a3194cf.patch?full_index=1";
-+      hash = "sha256-dyUr3caGfetrXgfAl+CLE1LKKetDZCpPwMg4EM98rqI=";
-+    })
-   ];
- }
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352148
+base-commit: 3e46dff78b9207584ac19fcfe4e059db6734c841

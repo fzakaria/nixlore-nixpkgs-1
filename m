@@ -1,75 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cohere: 5.11.1 -> 5.11.2
-Date: Tue, 29 Oct 2024 08:28:44 +0000
-Message-ID: <352053.c2443555810@nixpkgs.nixlore.dev>
-In-Reply-To: <352053@nixpkgs.nixlore.dev>
-References: <352053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bytecode: 0.15.1 -> 0.16.0
+Date: Tue, 29 Oct 2024 08:29:26 +0000
+Message-ID: <352000.r2401100676@nixpkgs.nixlore.dev>
+In-Reply-To: <352000@nixpkgs.nixlore.dev>
+References: <352000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352053#issuecomment-2443555810
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352000#pullrequestreview-2401100676
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+inkcut still starts with this change
 
-Command: `nixpkgs-review pr 352053`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python311Packages.cohere
-- python311Packages.cohere.dist
-- python311Packages.llmx
-- python311Packages.llmx.dist
-- python312Packages.cohere
-- python312Packages.cohere.dist
-- python312Packages.llmx
-- python312Packages.llmx.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python311Packages.cohere
-- python311Packages.cohere.dist
-- python311Packages.llmx
-- python311Packages.llmx.dist
-- python312Packages.cohere
-- python312Packages.cohere.dist
-- python312Packages.llmx
-- python312Packages.llmx.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python311Packages.cohere
-- python311Packages.cohere.dist
-- python311Packages.llmx
-- python311Packages.llmx.dist
-- python312Packages.cohere
-- python312Packages.cohere.dist
-- python312Packages.llmx
-- python312Packages.llmx.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python311Packages.cohere
-- python311Packages.cohere.dist
-- python311Packages.llmx
-- python311Packages.llmx.dist
-- python312Packages.cohere
-- python312Packages.cohere.dist
-- python312Packages.llmx
-- python312Packages.llmx.dist
+Reviewed-by: raboof <raboof@users.noreply.github.com>

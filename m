@@ -1,27 +1,25 @@
-From: "PapayaJackal" <PapayaJackal@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mvt: init at 2.5.4
-Date: Tue, 29 Oct 2024 11:26:46 +0000
-Message-ID: <350078.rc1820617874@nixpkgs.nixlore.dev>
-In-Reply-To: <350078.rc1820273056@nixpkgs.nixlore.dev>
-References: <350078@nixpkgs.nixlore.dev> <350078.rc1820273056@nixpkgs.nixlore.dev>
+Date: Tue, 29 Oct 2024 11:55:27 +0000
+Message-ID: <350078.rc1820654837@nixpkgs.nixlore.dev>
+In-Reply-To: <350078@nixpkgs.nixlore.dev>
+References: <350078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350078#discussion_r1820617874
-X-GitHub-Login: PapayaJackal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350078#discussion_r1820654837
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mv/mvt/package.nix b/pkgs/by-name/mv/mvt/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  ];
-> +
-> +  meta = {
-> +    description = "Tool to facilitate the consensual forensic analysis of Android and iOS devices";
-> +    homepage = "https://docs.mvt.re/en/latest/";
-> +    license = lib.licenses.mvt;
-> +    changelog = "https://github.com/mvt-project/mvt/releases/tag/v${version}";
-> +    maintainers = with lib.maintainers; [ PapayaJackal ];
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -936,6 +936,11 @@ lib.mapAttrs mkLicense ({
+>      fullName = "Microsoft Public License";
+>    };
+>  
+> +  mvt = {
+> +    fullName = "MVT License 1.1";
+> +    url = "https://docs.mvt.re/en/latest/license/";
+> +  };
 
-The package includes distinct entry points for Android and iOS forensics, specifically `mvt-android` and `mvt-ios`. Neither of these can be regarded as the main program.
+There's no need to add a licenses.nix entry for a bespoke, non-free license.  Just set it to `licenses.unfree`.

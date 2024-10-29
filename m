@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashrat: fix cross compilation
-Date: Tue, 29 Oct 2024 12:09:20 +0000
-Message-ID: <351890.merged.1730203760@nixpkgs.nixlore.dev>
-In-Reply-To: <351890@nixpkgs.nixlore.dev>
-References: <351890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kew: 1.5.2 -> 3.0.0
+Date: Tue, 29 Oct 2024 12:15:09 +0000
+Message-ID: <351641.c2444046471@nixpkgs.nixlore.dev>
+In-Reply-To: <351641@nixpkgs.nixlore.dev>
+References: <351641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351890
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351641#issuecomment-2444046471
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2f71c71d039acbdf6ad795a8e8d015c77eec2b0.
+I think I know why it's not working. kew tries to load `libpulse.so.0` / `libasound.so.2` / `libjack.so` dynamically, which obviously doesn't work. I believe this can be fixed with some magic patchelf incantation.

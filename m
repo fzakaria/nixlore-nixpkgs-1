@@ -1,32 +1,21 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocsinventory-agent: 2.10.1 -> 2.10.4
-Date: Tue, 29 Oct 2024 19:50:14 +0000
-Message-ID: <351733.c2445195495@nixpkgs.nixlore.dev>
-In-Reply-To: <351733@nixpkgs.nixlore.dev>
-References: <351733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] artifacts-credprovider: init at 1.3.0
+Date: Tue, 29 Oct 2024 19:51:35 +0000
+Message-ID: <352009.c2445198030@nixpkgs.nixlore.dev>
+In-Reply-To: <352009@nixpkgs.nixlore.dev>
+References: <352009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351733#issuecomment-2445195495
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352009#issuecomment-2445198030
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @totoroot,
+Haven't packaged too many dotnet applications the proper way here, I see with this setup
 
-The binary is working as expected because the OCS Inventory NixOS test is passing
+outputFiles = [ "netcore/*" ];
+![image](https://github.com/user-attachments/assets/0d0ce0ef-2d1b-4749-a4e6-99ab8961b78f)
 
-But indeed, there are a few warnings when running ocsinventory-agent:
-
-```
-Duplicate specification "R|remotedir=s" for option "r"
-Duplicate specification "p|password=s" for option "p"
-```
-
-These warnings appear to be related to the GetOpt-Long Perl package.
-
-The GetOpt-Long dependency in nixpkgs was recently upgraded to 2.58 (21th September), which introduced these warnings, see commit https://github.com/nixOS/nixpkgs/commit/dd115b346000967a5602fefa7b1bea6c5f310664 / #343459
-
-Indeed, since [GetOpt-Long v2.55](https://github.com/sciurius/perl-Getopt-Long/releases/tag/R2.57), GetOpt-Long treats single-letter options as case-sensitive.
-
-However, OCS Inventory Agent uses several single letter options (-p/-P, -r/-R) that don't respect the breaking rule introduced in GetOpt-Long recently. Example: https://github.com/OCSInventory-NG/UnixAgent/blob/v2.10.4/lib/Ocsinventory/Agent/Config.pm#L127.
+outputFiles = [ "netcore/CredentialProvider.Microsoft/*" ];
+![image](https://github.com/user-attachments/assets/43247789-d165-48de-b34f-430e38d07983)

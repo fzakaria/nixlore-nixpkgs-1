@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsForQt5.qtbase: fix Darwin build by removing obsolete patches
-Date: Tue, 29 Oct 2024 14:31:55 +0000
-Message-ID: <351984.merged.1730212315@nixpkgs.nixlore.dev>
-In-Reply-To: <351984@nixpkgs.nixlore.dev>
-References: <351984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentry-native: 0.7.10 -> 0.7.11
+Date: Tue, 29 Oct 2024 14:32:05 +0000
+Message-ID: <351996.r2402105600@nixpkgs.nixlore.dev>
+In-Reply-To: <351996@nixpkgs.nixlore.dev>
+References: <351996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351984
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351996#pullrequestreview-2402105600
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 630aedbf8376c03b75b5529785e4a95e50775607.
+Approved.
+
+Reviewed-by: daniel-fahey <daniel-fahey@users.noreply.github.com>

@@ -1,27 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSEnv: rewrite env building
-Date: Tue, 29 Oct 2024 12:04:49 +0000
-Message-ID: <351928.rc1820667264@nixpkgs.nixlore.dev>
-In-Reply-To: <351928.rc1820627268@nixpkgs.nixlore.dev>
-References: <351928@nixpkgs.nixlore.dev> <351928.rc1820627268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kew: 1.5.2 -> 3.0.0
+Date: Tue, 29 Oct 2024 12:04:59 +0000
+Message-ID: <351641.c2444024544@nixpkgs.nixlore.dev>
+In-Reply-To: <351641@nixpkgs.nixlore.dev>
+References: <351641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351928#discussion_r1820667264
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351641#issuecomment-2444024544
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs b/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs
-> @@ -0,0 +1,293 @@
-> [...]
-> +
-> +fn extend_to_closure(
-> +    roots: HashMap<PathBuf, PriorityKey>,
-> +    refs: &HashMap<PathBuf, Vec<PathBuf>>,
-> +) -> anyhow::Result<HashMap<PathBuf, PriorityKey>> {
-> +    let mut path_map = HashMap::new();
-> +
-> +    for (root, priority) in roots {
+Thats, kinda odd, the only difference in our audio configs is that you disable alsa with `sound.enable` and don't have jack support enabled in pipewire. Probably report to upstream?
 
-It shouldn't actually matter here, because we then sort by priority to break ties.
+```nix
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    jack.enable = true;
+  };
+```

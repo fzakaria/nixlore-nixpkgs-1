@@ -1,24 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive: 2023-final -> 2024.20241027
-Date: Tue, 29 Oct 2024 18:05:28 +0000
-Message-ID: <351790.c2444995053@nixpkgs.nixlore.dev>
-In-Reply-To: <351790@nixpkgs.nixlore.dev>
-References: <351790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] release-lib: build packages without `meta.platforms` on all platforms
+Date: Tue, 29 Oct 2024 18:07:15 +0000
+Message-ID: <351919.c2444998605@nixpkgs.nixlore.dev>
+In-Reply-To: <351919@nixpkgs.nixlore.dev>
+References: <351919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351790#issuecomment-2444995053
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351919#issuecomment-2444998605
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried running `nixpkgs-review` with the latest changes and it went fine for about 3 hours or so, but eventually my computer ran out of memory and was barely usable (I have 32 GB available but that was not enough), so I canceled the run. It seems that many Python packages needed to be rebuilt.
+Well, it’s complicated. It’s ~23k permanent *new* Hydra jobs, but those jobs largely consist of packages that are already getting built because of other jobs. For instance, we have no job for `gnome-common.aarch64-linux`, because it has no `meta.platforms` set, which seems absurd, but of course it’s getting built on other platforms anyway because other things that are already in the jobset bring it in as a dependency.
 
-If that's on NixOS, you may want to adjust number of parallel jobs and cores per job because the defaults may be to aggressive for massive builds:
-```nix
-  nix.settings = {
-    cores = 2;
-    max-jobs = 16;
-  };
-```
-(an example for a 32-core machine).
+I would estimate that the total number of things that will actually be built that weren’t before would be in the hundreds – it should basically mostly be leaf packages without `meta.platforms` set. Nothing should be *rebuilt* from this change – it doesn’t throw anything out, just pile more on. Actually reasonably estimating the number of builds is going to require a little work to query the cache, and I’m not sure how to avoid counting failing builds there.
+
+That said, `master` may be problematic as the merge into `staging-next` would cause a duplication of all the work relating to the new jobs, but I think that, if this is fine to merge at all, `staging-next` would seem reasonable, as it is not going to cause any existing builds to be thrown out. I will tentatively retarget to `staging-next`, but I am waiting to hear from people with more Hydra‐fu than me as to the correct approach here.

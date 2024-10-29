@@ -1,100 +1,53 @@
-From: "foxos21" <foxos21@users.noreply.github.com>
+From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: Orca-Slicer 2.2.0 MeshBoolean.cpp
-Date: Tue, 29 Oct 2024 10:55:13 +0000
-Message-ID: <352078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruby: add missing recommended `gmp` dependency
+Date: Tue, 29 Oct 2024 10:55:20 +0000
+Message-ID: <352079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352078
-X-GitHub-Login: foxos21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352079
+X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-idk who to ask
-@r-ryantm
+Cite https://docs.ruby-lang.org/en/master/contributing/building_ruby_md.html, `gmp` is recommended for accelerated Bignum operations.
 
-### Steps To Reproduce
+Other popular distros package Ruby with `gmp`:
 
-Steps to reproduce the behavior:
-1. build
+Arch: https://archlinux.org/packages/extra/x86_64/ruby/
+Debian: https://packages.debian.org/bookworm/ruby3.1
+Fedora: https://packages.fedoraproject.org/pkgs/ruby/ruby/fedora-41.html#dependencies
 
-### Build log
-```
-Skipping patch.
-1 out of 1 hunk ignored -- saving rejects to file src/libslic3r/MeshBoolean.cpp.rej
-error: builder for '/nix/store/bdkjgw39wynf4gfmw3b0sap771k5avwv-orca-slicer-2.2.0.drv' failed with exit code 1;
-       last 10 log lines:
-       > Running phase: patchPhase
-       > applying patch /nix/store/7jq52w8wjqykpiycbvhy1qkfw9rfr339-0001-not-for-upstream-CMakeLists-Link-against-webkit2gtk-.patch
-       > patching file src/CMakeLists.txt
-       > Hunk #1 succeeded at 188 with fuzz 1 (offset 13 lines).
-       > applying patch /nix/store/v6c7kmf13nfrjgqyyr2j8m4xz9jf9wnf-meshboolean-const.patch
-       > patching file src/libslic3r/MeshBoolean.cpp
-       > Reversed (or previously applied) patch detected!  Assume -R? [n]
-       > Apply anyway? [n]
-       > Skipping patch.
-       > 1 out of 1 hunk ignored -- saving rejects to file src/libslic3r/MeshBoolean.cpp.rej
-       For full logs, run 'nix-store -l /nix/store/bdkjgw39wynf4gfmw3b0sap771k5avwv-orca-slicer-2.2.0.drv'.
-```
-### Additional context
-```
-# TO BUILD 
-#  nix-build -E 'with import <nixpkgs> { }; callPackage ./orca-slicer.nix { } '
+## Things done
 
-{ lib, fetchFromGitHub, fetchpatch, bambu-studio, opencv2 }:
-
-bambu-studio.overrideAttrs (
-  finalAttrs: previousAttrs: {
-    version = "2.2.0";
-    pname = "orca-slicer";
-
-    src = fetchFromGitHub {
-      owner = "SoftFever";
-      repo = "OrcaSlicer";
-      rev = "v${finalAttrs.version}";
-      sha256 = "sha256-h+cHWhrp894KEbb3ic2N4fNTn13WlOSYoMsaof0RvRI=";
-    };
-
-    buildInputs = previousAttrs.buildInputs ++ [ opencv2 ];
-
-    # Download and apply the patch
-    patches = [
-      (fetchpatch {
-        url = "https://raw.githubusercontent.com/prusa3d/PrusaSlicer/refs/heads/master/src/libslic3r/MeshBoolean.cpp";
-        sha256 = "sha256-Ya3+OlvDsFgN+51Xzf+GsZUKWQms7BGhdsnfyYYlp3Q=";
-      })
-    ];
-
-    preFixup = ''
-      gappsWrapperArgs+=(
-        --set WEBKIT_DISABLE_COMPOSITING_MODE 1
-      )
-    '';
-
-    postInstall = ''
-      mv $out/LICENSE.txt $out/share/OrcaSlicer/LICENSE.txt
-    '';
-
-    meta = with lib; {
-      description = "G-code generator for 3D printers (Bambu, Prusa, Voron, VzBot, RatRig, Creality, etc.)";
-      homepage = "https://github.com/SoftFever/OrcaSlicer";
-      license = licenses.agpl3Only;
-      maintainers = with maintainers; [ zhaofengli ovlach pinpox ];
-      mainProgram = "orca-slicer";
-      platforms = platforms.linux;
-    };
-  }
-)
-```
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.56, NixOS, 24.05 (Uakari), 24.05.5993.cd3e8833d706`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/352078
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352079
+base-commit: 2d9e8a176fbe6f551d12a53b6fc9b060e73accbc

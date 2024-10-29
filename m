@@ -1,27 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] artifacts-credprovider: init at 1.3.0
-Date: Tue, 29 Oct 2024 13:03:36 +0000
-Message-ID: <352009.rc1820755890@nixpkgs.nixlore.dev>
-In-Reply-To: <352009.rc1820077900@nixpkgs.nixlore.dev>
-References: <352009@nixpkgs.nixlore.dev> <352009.rc1820077900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gui-for-clash: init at 1.8.9
+Date: Tue, 29 Oct 2024 13:07:40 +0000
+Message-ID: <351924.c2444175819@nixpkgs.nixlore.dev>
+In-Reply-To: <351924@nixpkgs.nixlore.dev>
+References: <351924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352009#discussion_r1820755890
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351924#issuecomment-2444175819
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/artifacts-credprovider/package.nix b/pkgs/by-name/ar/artifacts-credprovider/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    hash = "sha256-WEssfdOKMjJ3WD/egD4wA69k+JdB9O/ZWM8RstRJGkA=";
-> +  };
-> +
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp -r netcore $out/bin
+![image](https://github.com/user-attachments/assets/86ae32d3-b423-4c09-8b52-f11277f55ed4)
 
-Sorry, rushed this last night before bed. Going to clean up.
+Works for me.

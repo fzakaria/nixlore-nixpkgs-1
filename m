@@ -1,57 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.cached-ipaddress: 0.6.0 -> 0.8.0
-Date: Tue, 29 Oct 2024 22:16:28 +0000
-Message-ID: <352216.patch.d81a93d7cef7@nixpkgs.nixlore.dev>
-In-Reply-To: <352216@nixpkgs.nixlore.dev>
-References: <352216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.docstring-parser: 0.15 -> 0.16
+Date: Tue, 29 Oct 2024 22:21:51 +0000
+Message-ID: <352217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352216/commits/d81a93d7cef72d0ea88bb6b70c56367c0f471e12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352217
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bdraco/cached-ipaddress/compare/refs/tags/v0.6.0...v0.8.0
+Diff: https://github.com/rr-/docstring_parser/compare/refs/tags/0.15...0.16
 
-Changelog: https://github.com/bdraco/cached-ipaddress/blob/refs/tags/v0.8.0/CHANGELOG.md
+Changelog: https://github.com/rr-/docstring_parser/blob/0.16/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/cached-ipaddress/default.nix            | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cached-ipaddress/default.nix b/pkgs/development/python-modules/cached-ipaddress/default.nix
-index de17cb4106b4..b00a6b5df4ef 100644
---- a/pkgs/development/python-modules/cached-ipaddress/default.nix
-+++ b/pkgs/development/python-modules/cached-ipaddress/default.nix
-@@ -8,11 +8,12 @@
-   pytestCheckHook,
-   pythonOlder,
-   setuptools,
-+  propcache,
- }:
- 
- buildPythonPackage rec {
-   pname = "cached-ipaddress";
--  version = "0.6.0";
-+  version = "0.8.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +22,7 @@ buildPythonPackage rec {
-     owner = "bdraco";
-     repo = "cached-ipaddress";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-wF5GBQCmKHo3sX4lYA9/wS69x4fFNNh08VG3qMp9UKs=";
-+    hash = "sha256-VD5z9lKECglx77VYDUeI4iD6mbncSutSlavxY+f3OVo=";
-   };
- 
-   build-system = [
-@@ -30,6 +31,8 @@ buildPythonPackage rec {
-     setuptools
-   ];
- 
-+  dependencies = [ propcache ];
-+
-   nativeCheckInputs = [
-     pytest-cov-stub
-     pytestCheckHook
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352217
+base-commit: 0c8d661707ee8a49f8fad5226bb04ae9fd4ff8db

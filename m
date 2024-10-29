@@ -1,27 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python312Packages.django-hijack: 3.6.1 -> 3.7.0
-Date: Tue, 29 Oct 2024 15:29:27 +0000
-Message-ID: <352130.patch.d13769c6670e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python312Packages.zeep: 4.2.1 -> 4.3.1
+Date: Tue, 29 Oct 2024 15:29:28 +0000
+Message-ID: <352130.patch.6cdd18da7374@nixpkgs.nixlore.dev>
 In-Reply-To: <352130@nixpkgs.nixlore.dev>
 References: <352130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352130/commits/d13769c6670e808202c14c6f75d50aca951deb02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352130/commits/6cdd18da737422d954b4393b1978cef59f1bcba7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/django-hijack/django-hijack/releases/tag/3.7.0
+https://github.com/mvantellingen/python-zeep/releases/tag/4.3.0
+https://github.com/mvantellingen/python-zeep/releases/tag/4.3.1
 ---
- .../python-modules/django-hijack/default.nix  |   23 +-
- .../django-hijack/package-lock.json           | 7875 -----------------
- 2 files changed, 4 insertions(+), 7894 deletions(-)
- delete mode 100644 pkgs/development/python-modules/django-hijack/package-lock.json
+ pkgs/development/python-modules/zeep/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-[nixlore: this patch is 295161 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/python-modules/django-hijack/default.nix b/pkgs/development/python-modules/django-hijack/default.nix
-diff --git a/pkgs/development/python-modules/django-hijack/package-lock.json b/pkgs/development/python-modules/django-hijack/package-lock.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/d13769c6670e808202c14c6f75d50aca951deb02.patch
+diff --git a/pkgs/development/python-modules/zeep/default.nix b/pkgs/development/python-modules/zeep/default.nix
+index 67bee46658f6..139d4ba8ea54 100644
+--- a/pkgs/development/python-modules/zeep/default.nix
++++ b/pkgs/development/python-modules/zeep/default.nix
+@@ -22,13 +22,14 @@
+   requests-toolbelt,
+   requests-file,
+   requests-mock,
++  setuptools,
+   xmlsec,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "zeep";
+-  version = "4.2.1";
+-  format = "setuptools";
++  version = "4.3.1";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -36,10 +37,12 @@ buildPythonPackage rec {
+     owner = "mvantellingen";
+     repo = "python-zeep";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-8f6kS231gbaZ8qyE8BKMcbnZsm8o2+iBoTlQrs5X+jY=";
++    hash = "sha256-Bt0QqzJMKPXV91hZYETy9DKoQAELUWlYIh8w/IFTE8E=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     attrs
+     defusedxml
+     isodate

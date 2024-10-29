@@ -1,13 +1,13 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mfem: init at 4.7
-Date: Tue, 29 Oct 2024 14:34:00 +0000
-Message-ID: <352118.rc1820928225@nixpkgs.nixlore.dev>
+Date: Tue, 29 Oct 2024 14:35:31 +0000
+Message-ID: <352118.rc1820930995@nixpkgs.nixlore.dev>
 In-Reply-To: <352118.rc1820910690@nixpkgs.nixlore.dev>
 References: <352118@nixpkgs.nixlore.dev> <352118.rc1820910690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352118#discussion_r1820928225
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352118#discussion_r1820930995
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      hypre # mpi->hypre
 > +      metis # hypre->metis
 
-mpi requires hypre and hypre requires metis in cmakefiles
+In cmakefiles of whom?

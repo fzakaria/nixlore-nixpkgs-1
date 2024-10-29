@@ -1,19 +1,29 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hostmux: 1.4.0 -> 1.4.1, add passthru.updateScript
-Date: Tue, 29 Oct 2024 14:50:43 +0000
-Message-ID: <351639.r2402151842@nixpkgs.nixlore.dev>
-In-Reply-To: <351639@nixpkgs.nixlore.dev>
-References: <351639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/repart-image: init interactive
+Date: Tue, 29 Oct 2024 15:17:56 +0000
+Message-ID: <351699.rc1821010873@nixpkgs.nixlore.dev>
+In-Reply-To: <351699.patch.03024a95c049@nixpkgs.nixlore.dev>
+References: <351699@nixpkgs.nixlore.dev> <351699.patch.03024a95c049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351639#pullrequestreview-2402151842
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351699#discussion_r1821010873
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/image/interactive.nix b/nixos/modules/image/interactive.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +            "/EFI/BOOT/BOOT${lib.toUpper efiArch}.EFI".source = "${config.systemd.package}/lib/systemd/boot/efi/systemd-boot${efiArch}.efi";
+> +            "/EFI/systemd/systemd-bootx64.efi".source = "${config.systemd.package}/lib/systemd/boot/efi/systemd-boot${efiArch}.efi";
+> +            "/EFI/Linux/${config.system.boot.loader.ukiFile}".source = "${config.system.build.uki}/${config.system.boot.loader.ukiFile}";
+> +          };
+> +        repartConfig = {
+> +          Type = "esp";
+> +          Format = "vfat";
+> +          SizeMinBytes = if config.nixpkgs.hostPlatform.isx86_64 then "64M" else "96M";
 
-Added a minor suggestion for improvement, but otherwise looking fine to me!
+For interactive images this must be a lot larger no? This fits like 1 or 2 UKIs. 
 
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+Or we need some XBOOTLDR magic

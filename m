@@ -1,16 +1,15 @@
-From: "jonboh" <jonboh@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Orca-Slicer 2.2.0 MeshBoolean.cpp
-Date: Tue, 29 Oct 2024 18:23:35 +0000
-Message-ID: <352078.c2445030920@nixpkgs.nixlore.dev>
-In-Reply-To: <352078@nixpkgs.nixlore.dev>
-References: <352078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scx.full: init; scx.rusty: init
+Date: Tue, 29 Oct 2024 18:26:15 +0000
+Message-ID: <352077.c2445035988@nixpkgs.nixlore.dev>
+In-Reply-To: <352077@nixpkgs.nixlore.dev>
+References: <352077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352078#issuecomment-2445030920
-X-GitHub-Login: jonboh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352077#issuecomment-2445035988
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure the tag build failure would be appropiate as the build of the current version (2.1.1) in nixpkgs builds ok.
-You can check this PR https://github.com/NixOS/nixpkgs/pull/352156 for the change needed to build `orca-slicer 2.2.0` ;)
+@ofborg build scx.rusty scx.full

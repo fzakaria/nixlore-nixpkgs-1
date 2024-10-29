@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/pingvin-share: init at 0.29.0
-Date: Thu, 22 Aug 2024 09:59:04 +0000
-Message-ID: <287565.merged.1724320744@nixpkgs.nixlore.dev>
-In-Reply-To: <287565@nixpkgs.nixlore.dev>
-References: <287565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generate-config: Use the Firefox module
+Date: Tue, 29 Oct 2024 18:06:58 +0000
+Message-ID: <287614.c2444998073@nixpkgs.nixlore.dev>
+In-Reply-To: <287614@nixpkgs.nixlore.dev>
+References: <287614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287565
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287614#issuecomment-2444998073
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a45dc99ba3e3593933d5c0c7f50c486a348a73c8.
+I think this would be a good change. Could you rebase?

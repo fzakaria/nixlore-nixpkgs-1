@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] activitywatch: 0.12.2 -> 0.13.2
-Date: Mon, 28 Oct 2024 19:16:54 +0000
-Message-ID: <319121.c2442425413@nixpkgs.nixlore.dev>
+Date: Tue, 29 Oct 2024 01:35:54 +0000
+Message-ID: <319121.merged.1730165754@nixpkgs.nixlore.dev>
 In-Reply-To: <319121@nixpkgs.nixlore.dev>
 References: <319121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319121#issuecomment-2442425413
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319121
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4764
+Merged into master as 3f0954cb42e6e66f70df5ffd8dcb05c92290b1e0.

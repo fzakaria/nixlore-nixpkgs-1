@@ -1,51 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mud: init at 1.0.1
-Date: Tue, 29 Oct 2024 07:21:17 +0000
-Message-ID: <350895.c2443421787@nixpkgs.nixlore.dev>
-In-Reply-To: <350895@nixpkgs.nixlore.dev>
-References: <350895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchdog: init at 5.16
+Date: Tue, 29 Oct 2024 07:29:55 +0000
+Message-ID: <351037.rc1820237260@nixpkgs.nixlore.dev>
+In-Reply-To: <351037.patch.bc7813e23410@nixpkgs.nixlore.dev>
+References: <351037@nixpkgs.nixlore.dev> <351037.patch.bc7813e23410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350895#issuecomment-2443421787
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351037#discussion_r1820237260
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/wa/watchdog/package.nix b/pkgs/by-name/wa/watchdog/package.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    description = "Software watchdog for Linux";
+> +    homepage = "https://sourceforge.net/projects/watchdog/";
+> +    license = lib.licenses.gpl2;
+> +    platforms = lib.platforms.linux;
+> +    maintainers = with lib.maintainers; [ n8henrie ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 350895`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mud
-- mud.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mud
-- mud.dist
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- mud
-- mud.dist
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- mud
-- mud.dist
+Missng `mainProgram`?

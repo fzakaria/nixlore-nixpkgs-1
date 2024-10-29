@@ -1,21 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.flask-session-captcha: 1.4.2 -> 1.5.0
-Date: Tue, 29 Oct 2024 07:48:41 +0000
-Message-ID: <349086.c2443481965@nixpkgs.nixlore.dev>
-In-Reply-To: <349086@nixpkgs.nixlore.dev>
-References: <349086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pnpm: 9.12.1 -> 9.12.2
+Date: Tue, 29 Oct 2024 08:47:45 +0000
+Message-ID: <349093.c2443595672@nixpkgs.nixlore.dev>
+In-Reply-To: <349093@nixpkgs.nixlore.dev>
+References: <349093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349086#issuecomment-2443481965
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349093#issuecomment-2443595672
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 349086` at e402ee02 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  :white_check_mark: 3 packages built:
-
-- powerdns-admin
-- python311Packages.flask-session-captcha
-- python312Packages.flask-session-captcha
+Is this hash change unavoidable? This type of behavior should be kept to a minimum.

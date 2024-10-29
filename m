@@ -1,26 +1,28 @@
-From: "jonboh" <jonboh@users.noreply.github.com>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Orca-Slicer 2.2.0 MeshBoolean.cpp
-Date: Tue, 29 Oct 2024 20:45:05 +0000
-Message-ID: <352078.c2445295506@nixpkgs.nixlore.dev>
-In-Reply-To: <352078@nixpkgs.nixlore.dev>
-References: <352078@nixpkgs.nixlore.dev>
+Subject: bug: `xdg.portal.config.sway.default` should be list
+Date: Tue, 29 Oct 2024 20:50:27 +0000
+Message-ID: <352188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352078#issuecomment-2445295506
-X-GitHub-Login: jonboh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352188
+X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Look the patches applied in the PR:
-```nix
-    patches = [
-      # Fix for webkitgtk linking
-      ./0001-not-for-upstream-CMakeLists-Link-against-webkit2gtk-.patch
+### Describe the bug
 
-      ./dont-link-opencv-world.patch
-    ];
-```
-the patches are the ones in https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/misc/bambu-studio
+Fix #348792 as described [here](https://github.com/NixOS/nixpkgs/pull/348792).
 
-I'm able to build and run 2.2.0 in my fork with that.
+
+@teutat3s 
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352188

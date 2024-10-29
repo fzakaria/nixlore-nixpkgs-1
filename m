@@ -1,68 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python312Packages.mxnet: depends on distutils
-Date: Tue, 29 Oct 2024 18:10:17 +0000
-Message-ID: <352155.patch.5cd694ac61c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python312Packages.insightface: fix passthru.tests
+Date: Tue, 29 Oct 2024 18:10:18 +0000
+Message-ID: <352155.patch.5edd50f7cfb1@nixpkgs.nixlore.dev>
 In-Reply-To: <352155@nixpkgs.nixlore.dev>
 References: <352155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352155/commits/5cd694ac61c04d400cec6a2dbeb63edca251fc23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352155/commits/5edd50f7cfb17cd99725e8e5b0ee05f6984ca2bc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mxnet/default.nix            | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+It used to fail with
 
-diff --git a/pkgs/development/python-modules/mxnet/default.nix b/pkgs/development/python-modules/mxnet/default.nix
-index 9ee368551103..3b9f692d7205 100644
---- a/pkgs/development/python-modules/mxnet/default.nix
-+++ b/pkgs/development/python-modules/mxnet/default.nix
-@@ -2,6 +2,8 @@
-   lib,
-   buildPythonPackage,
-   pkgs,
-+  setuptools,
-+  distutils,
-   requests,
+    ModuleNotFoundError: No module named 'mxnet'
+---
+ pkgs/development/python-modules/insightface/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/insightface/default.nix b/pkgs/development/python-modules/insightface/default.nix
+index 534149a1dd97..41be9460fded 100644
+--- a/pkgs/development/python-modules/insightface/default.nix
++++ b/pkgs/development/python-modules/insightface/default.nix
+@@ -7,6 +7,7 @@
+   fetchPypi,
+   insightface,
+   matplotlib,
++  mxnet,
    numpy,
-   graphviz,
-@@ -12,16 +14,23 @@
- 
- buildPythonPackage {
-   inherit (pkgs.mxnet) pname version src;
-+  pyproject = true;
- 
--  format = "setuptools";
-+  build-system = [ setuptools ];
- 
-   buildInputs = [ pkgs.mxnet ];
--  propagatedBuildInputs = [
-+
-+  dependencies = [
-+    distutils
-     requests
+   onnx,
+   onnxruntime,
+@@ -45,6 +46,7 @@ buildPythonPackage rec {
+     albumentations
+     easydict
+     matplotlib
++    mxnet # used in insightface/commands/rec_add_mask_param.py
      numpy
-     graphviz
-   ];
- 
-+  pythonRelaxDeps = [
-+    "graphviz"
-+  ];
-+
-   LD_LIBRARY_PATH = lib.makeLibraryPath [ pkgs.mxnet ];
- 
-   doCheck = !isPy3k;
-@@ -29,9 +38,7 @@ buildPythonPackage {
-   postPatch = ''
-     # Required to support numpy >=1.24 where np.bool is removed in favor of just bool
-     substituteInPlace python/mxnet/numpy/utils.py \
--      --replace "bool = onp.bool" "bool = bool"
--    substituteInPlace python/setup.py \
--      --replace "graphviz<0.9.0," "graphviz"
-+      --replace-fail "bool = onp.bool" "bool = bool"
-   '';
- 
-   preConfigure = ''
+     onnx
+     onnxruntime

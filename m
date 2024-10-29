@@ -1,15 +1,34 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: un-decimate
-Date: Tue, 29 Oct 2024 05:34:17 +0000
-Message-ID: <352004.c2443256749@nixpkgs.nixlore.dev>
-In-Reply-To: <352004@nixpkgs.nixlore.dev>
-References: <352004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jellyfin: 10.9.11 -> 10.10.0
+Date: Tue, 29 Oct 2024 05:35:56 +0000
+Message-ID: <351966.c2443258686@nixpkgs.nixlore.dev>
+In-Reply-To: <351966@nixpkgs.nixlore.dev>
+References: <351966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352004#issuecomment-2443256749
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351966#issuecomment-2443258686
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should just scope https://github.com/NixOS/nixpkgs/pull/351928 to Steam for 24.11, and let other fhsenvs be built the old way? That way I can iterate on it faster. I really don't want to go back to this.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 351966`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- jellyfin
+- jellyfin-ffmpeg
+- jellyfin-ffmpeg.bin
+- jellyfin-ffmpeg.data
+- jellyfin-ffmpeg.dev
+- jellyfin-ffmpeg.doc
+- jellyfin-ffmpeg.lib
+- jellyfin-ffmpeg.man
+- jellyfin-web

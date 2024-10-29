@@ -1,27 +1,53 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multitail: 7.1.3 -> 7.1.5
-Date: Tue, 29 Oct 2024 10:50:40 +0000
-Message-ID: <350872.rc1820567428@nixpkgs.nixlore.dev>
-In-Reply-To: <350872.rc1820554482@nixpkgs.nixlore.dev>
-References: <350872@nixpkgs.nixlore.dev> <350872.rc1820554482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dj-database-url: 2.2.0 -> 2.3.0
+Date: Tue, 29 Oct 2024 11:10:54 +0000
+Message-ID: <350809.c2443920134@nixpkgs.nixlore.dev>
+In-Reply-To: <350809@nixpkgs.nixlore.dev>
+References: <350809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350872#discussion_r1820567428
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350809#issuecomment-2443920134
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/multitail/default.nix b/pkgs/tools/misc/multitail/default.nix
-> @@ -1,23 +1,22 @@
-> [...]
->    nativeBuildInputs = [ pkg-config cmake ];
->  
->    buildInputs = [ ncurses ];
->  
->    installPhase = ''
-> -    mkdir -p $out/bin
-> -    cp bin/multitail $out/bin
-> +    install -Dm755 multitail -t $out/bin/
+Result of `nixpkgs-review pr 350809` at cd7c0ea4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Don't worry, my git kung fu is good enough to squash away all the little happenings :laughing:
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- baserow
+- chatgpt-retrieval-plugin
+- netbox_3_7
+
+  :x: 4 packages failed to build:
+
+- authentik
+- open-webui
+- python311Packages.graphrag
+- python312Packages.graphrag
+
+  :white_check_mark: 22 packages built:
+
+- ansible-doctor
+- peering-manager
+- python311Packages.deezer-python
+- python311Packages.dj-database-url
+- python311Packages.django-polymorphic
+- python311Packages.django-rest-polymorphic
+- python311Packages.drf-spectacular
+- python311Packages.environs
+- python311Packages.pymilvus
+- python311Packages.strawberry-django
+- python311Packages.wagtail-localize
+- python311Packages.wagtail-modeladmin
+- python312Packages.deezer-python
+- python312Packages.dj-database-url
+- python312Packages.django-polymorphic
+- python312Packages.django-rest-polymorphic
+- python312Packages.drf-spectacular
+- python312Packages.environs
+- python312Packages.pymilvus
+- python312Packages.strawberry-django
+- python312Packages.wagtail-localize
+- python312Packages.wagtail-modeladmin

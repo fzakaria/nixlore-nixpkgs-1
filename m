@@ -1,17 +1,29 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: freenginx: init at 1.24.0
-Date: Sun, 27 Oct 2024 15:12:45 +0000
-Message-ID: <289006.c2440061651@nixpkgs.nixlore.dev>
-In-Reply-To: <289006@nixpkgs.nixlore.dev>
-References: <289006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffpb: init at 0.4.1
+Date: Tue, 29 Oct 2024 12:28:31 +0000
+Message-ID: <288955.rc1820702692@nixpkgs.nixlore.dev>
+In-Reply-To: <288955@nixpkgs.nixlore.dev>
+References: <288955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289006#issuecomment-2440061651
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288955#discussion_r1820702692
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah that's fair. I've not checked in on freenginx for a while anyway I might check up on it soon and fix the CI.
+> diff --git a/pkgs/development/python-modules/ffpb/default.nix b/pkgs/development/python-modules/ffpb/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  propagatedBuildInputs = [ tqdm ];
+> +
+> +  # tests require working internet connection
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description =
+> +      "ffpb is an FFmpeg progress formatter. It will attempt to display a nice progress bar in the output, based on the raw ffmpeg output, as well as an adaptative ETA timer.";
 
-Thanks
+```suggestion
+    description = "FFmpeg progress formatter to display a nice progress bar and an adaptative ETA timer";
+```

@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] buildMozillaMach: update system dir patch for Firefox 133+
-Date: Tue, 29 Oct 2024 20:34:06 +0000
-Message-ID: <352184.patch.07d7e347514d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] firefox-beta-unwrapped: 132.0b9 -> 133.0b1
+Date: Tue, 29 Oct 2024 20:34:07 +0000
+Message-ID: <352184.patch.795fa7c45a28@nixpkgs.nixlore.dev>
 In-Reply-To: <352184@nixpkgs.nixlore.dev>
 References: <352184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352184/commits/07d7e347514d0b79cc40714a7a13a75b2bf95e8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352184/commits/795fa7c45a28c8c80f2e2eb63e3234060ff576c5
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,50 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- .../networking/browsers/firefox/common.nix    |  3 ++-
- .../env_var_for_system_dir-ff133.patch        | 22 +++++++++++++++++++
- 2 files changed, 24 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff133.patch
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 3b4e6cdba26e..52165b672179 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -234,7 +234,8 @@ buildStdenv.mkDerivation {
-     "profilingPhase"
-   ];
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 5f766127de3e..6a27b5b8d744 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -35,11 +35,11 @@
  
--  patches = lib.optionals (lib.versionAtLeast version "111") [ ./env_var_for_system_dir-ff111.patch ]
-+  patches = lib.optionals (lib.versionAtLeast version "111" && lib.versionOlder version "133") [ ./env_var_for_system_dir-ff111.patch ]
-+  ++ lib.optionals (lib.versionAtLeast version "133") [ ./env_var_for_system_dir-ff133.patch ]
-   ++ lib.optionals (lib.versionAtLeast version "96" && lib.versionOlder version "121") [ ./no-buildconfig-ffx96.patch ]
-   ++ lib.optionals (lib.versionAtLeast version "121") [ ./no-buildconfig-ffx121.patch ]
-   ++ lib.optionals (lib.versionOlder version "128.2" || (lib.versionAtLeast version "129" && lib.versionOlder version "130")) [
-diff --git a/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff133.patch b/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff133.patch
-new file mode 100644
-index 000000000000..f35569c5909f
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff133.patch
-@@ -0,0 +1,22 @@
-+diff --git a/toolkit/xre/nsXREDirProvider.cpp b/toolkit/xre/nsXREDirProvider.cpp
-+index 6db876975187..5882c5d7f1d6 100644
-+--- a/toolkit/xre/nsXREDirProvider.cpp
-++++ b/toolkit/xre/nsXREDirProvider.cpp
-+@@ -11,6 +11,7 @@
-+ 
-+ #include "jsapi.h"
-+ #include "xpcpublic.h"
-++#include "prenv.h"
-+ #include "prprf.h"
-+ 
-+ #include "nsIAppStartup.h"
-+@@ -297,7 +297,8 @@ static nsresult GetSystemParentDirectory(nsIFile** aFile) {
-+       "/usr/lib/mozilla"_ns
-+ #    endif
-+       ;
-+-  rv = NS_NewNativeLocalFile(dirname, getter_AddRefs(localDir));
-++  const char* pathVar = PR_GetEnv("MOZ_SYSTEM_DIR");
-++  rv = NS_NewNativeLocalFile((pathVar && *pathVar) ? nsDependentCString(pathVar) : reinterpret_cast<const nsCString&>(dirname), getter_AddRefs(localDir));
-+ #  endif
-+ 
-+   if (NS_SUCCEEDED(rv)) {
+   firefox-beta = buildMozillaMach rec {
+     pname = "firefox-beta";
+-    version = "132.0b9";
++    version = "133.0b1";
+     applicationName = "Mozilla Firefox Beta";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "0c491e2a601d6989c10cdd757c83453e07454113dac8e4de154df04386fc0797ee5146dcdc8ca904692a6cb87246b54a4f5e93057afd20f23701abd3f61a6985";
++      sha512 = "c4a85a72b2891c5b6c6e200cd7ef13abe0f5ad090f8ef1d8243a489791f3542b2cd390c141118c4745c4ca677d1e9bf1e564e4a45e066d27ed53e6bd92844727";
+     };
+ 
+     meta = {

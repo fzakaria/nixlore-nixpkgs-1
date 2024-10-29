@@ -1,43 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mkdocstrings-python: 1.12.0 -> 1.12.2
-Date: Tue, 29 Oct 2024 21:27:20 +0000
-Message-ID: <352201.patch.9d11f129a374@nixpkgs.nixlore.dev>
-In-Reply-To: <352201@nixpkgs.nixlore.dev>
-References: <352201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openmolcas: remove static libraries in output
+Date: Tue, 29 Oct 2024 21:29:08 +0000
+Message-ID: <352074.r2403115026@nixpkgs.nixlore.dev>
+In-Reply-To: <352074@nixpkgs.nixlore.dev>
+References: <352074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352201/commits/9d11f129a3744cfa9d6214a21488eacfd0475a34
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352074#pullrequestreview-2403115026
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mkdocstrings/python/compare/refs/tags/1.12.0...1.12.2
+Changes requested.
 
-Changelog: https://github.com/mkdocstrings/python/blob/1.12.2/CHANGELOG.md
----
- .../python-modules/mkdocstrings-python/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hmm. If we don't want to drop libraries entirely, I would rather vote for building the shared libs instead of the static ones. They are also much smaller.
 
-diff --git a/pkgs/development/python-modules/mkdocstrings-python/default.nix b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-index 47b9e1bf4e67..efb5e612e0a7 100644
---- a/pkgs/development/python-modules/mkdocstrings-python/default.nix
-+++ b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-@@ -12,7 +12,7 @@
+How about that one?
+
+```patch
+diff --git a/pkgs/applications/science/chemistry/openmolcas/default.nix b/pkgs/applications/science/chemistry/openmolcas/default.nix
+index 76192e4d4de9..2b17fb368364 100644
+--- a/pkgs/applications/science/chemistry/openmolcas/default.nix
++++ b/pkgs/applications/science/chemistry/openmolcas/default.nix
+@@ -101,7 +101,6 @@ stdenv.mkDerivation rec {
  
- buildPythonPackage rec {
-   pname = "mkdocstrings-python";
--  version = "1.12.0";
-+  version = "1.12.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "mkdocstrings";
-     repo = "python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Dwh1MQuOjN/quxKlOMIadZ5MR8BrS/s6l4mwSBTfXQE=";
-+    hash = "sha256-dc9RXbrwZS/7eAF0BrGS2kJxG62rB5RLxf3yNZ6+g4Q=";
-   };
- 
-   build-system = [ pdm-backend ];
+   cmakeFlags = [
+     "-DOPENMP=ON"
+-    "-DLINALG=OpenBLAS"
+     "-DTOOLS=ON"
+     "-DHDF5=ON"
+     "-DFDE=ON"
+@@ -109,6 +108,8 @@ stdenv.mkDerivation rec {
+     (lib.strings.cmakeBool "DMRG" enableQcmaquis)
+     (lib.strings.cmakeBool "NEVPT2" enableQcmaquis)
+     "-DCMAKE_SKIP_BUILD_RPATH=ON"
++    (lib.strings.cmakeBool "BUILD_STATIC_LIBS" stdenv.hostPlatform.isStatic)
++    (lib.strings.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+   ] ++ lib.optionals (blas-ilp64.passthru.implementation == "openblas") [
+     "-DOPENBLASROOT=${blas-ilp64.passthru.provider.dev}"
+     "-DLINALG=OpenBLAS"
+```
+
+(I've also noticed the additional `"-DLINALG=OpenBLAS"` at the top of the `cmakeFlags`)

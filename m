@@ -1,18 +1,27 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvpn3: v20 -> v23
-Date: Mon, 28 Oct 2024 22:30:29 +0000
-Message-ID: <326623.c2442795334@nixpkgs.nixlore.dev>
-In-Reply-To: <326623@nixpkgs.nixlore.dev>
-References: <326623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] newlisp: init at 10.7.5
+Date: Tue, 29 Oct 2024 03:20:49 +0000
+Message-ID: <326778.rc1820028642@nixpkgs.nixlore.dev>
+In-Reply-To: <326778.rc1818890364@nixpkgs.nixlore.dev>
+References: <326778@nixpkgs.nixlore.dev> <326778.rc1818890364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326623#issuecomment-2442795334
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326778#discussion_r1820028642
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobvanderlinden, thanks a lot! In this case, I will be waiting for update from you:
+> diff --git a/pkgs/by-name/ne/newlisp/package.nix b/pkgs/by-name/ne/newlisp/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +      systems applications. Most of the functions you will ever need are
+> +      already built in. This includes networking functions, support for
+> +      distributed and multicore processing, and Bayesian statistics.
+> +    '';
+> +    homepage = "https://www.newlisp.org/";
+> +    downloadPage = "https://www.newlisp.org/downloads/";
+> +    changelog = "https://www.newlisp.org/downloads/newlisp-${finalAttrs.version}/doc/CHANGES";
+> +    license = lib.licenses.gpl3Only;
 
-* If your experiment succeeds, then I assume that we can say that the PR is ready for merge;
-* If it does not, then not such a big deal: I will require `systemd-resolved` in module (@CertainLach gave a fair point via our private dialog that non-systemd-resolved variant may be comparatively marginal anyway) and, after commit, mark the PR as ready.
+I see. The [manual](https://www.newlisp.org/downloads/manual_frame.html), which I put into account when committing this, only cites GPL v3. However, the [source code](https://www.newlisp.org/downloads/newlisp-10.7.5/newlisp.h) allow any later versions indeed.

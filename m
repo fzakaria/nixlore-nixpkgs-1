@@ -1,23 +1,36 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmex: 1.6.3 -> 1.8.0
-Date: Mon, 28 Oct 2024 23:48:04 +0000
-Message-ID: <349736.rc1819902392@nixpkgs.nixlore.dev>
-In-Reply-To: <349736.rc1819901272@nixpkgs.nixlore.dev>
-References: <349736@nixpkgs.nixlore.dev> <349736.rc1819901272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: init at 3.125.0
+Date: Tue, 29 Oct 2024 06:44:35 +0000
+Message-ID: <349722.rc1820173756@nixpkgs.nixlore.dev>
+In-Reply-To: <349722@nixpkgs.nixlore.dev>
+References: <349722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349736#discussion_r1819902392
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349722#discussion_r1820173756
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/mmex/default.nix b/pkgs/applications/office/mmex/default.nix
-> @@ -36,6 +47,8 @@ stdenv.mkDerivation rec {
->    '';
->  
->    nativeBuildInputs = [
-> +    appstream # for appstreamcli
-> +    appstream-glib
+> diff --git a/pkgs/by-name/mi/mirrord-bin/package.nix b/pkgs/by-name/mi/mirrord-bin/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Run local processes in the context of Kubernetes environment";
+> +    homepage = "https://mirrord.dev/";
+> +    license = licenses.mit;
+> +    platforms = attrNames manifest.assets;
+> +    maintainers = with maintainers; [ aaronjheng ];
+> +    mainProgram = "mirrord";
+> +  };
 
-(You should set `strictDeps = true;` to ensure these are put into the proper places as that will make the build fail if you do it wrong.)
+```suggestion
+  meta = {
+    description = "Run local processes in the context of Kubernetes environment";
+    homepage = "https://mirrord.dev/";
+    license = lib.licenses.mit;
+    platforms = attrNames manifest.assets;
+    maintainers = with lib.maintainers; [ aaronjheng ];
+    mainProgram = "mirrord";
+  };
+```

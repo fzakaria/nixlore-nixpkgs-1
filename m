@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sublime-merge: 2096 -> 2102
-Date: Tue, 29 Oct 2024 14:29:10 +0000
-Message-ID: <351853.r2402096137@nixpkgs.nixlore.dev>
-In-Reply-To: <351853@nixpkgs.nixlore.dev>
-References: <351853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] arrow-cpp: 17.0.0 -> 18.0.0
+Date: Tue, 29 Oct 2024 14:30:08 +0000
+Message-ID: <351868.c2444439892@nixpkgs.nixlore.dev>
+In-Reply-To: <351868@nixpkgs.nixlore.dev>
+References: <351868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351853#pullrequestreview-2402096137
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868#issuecomment-2444439892
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-[Changes](https://www.sublimemerge.com/download) look okay, appears to work.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+I can't seem to run nixpkgs-review in a reasonable amount of time without running out of memory 😞.

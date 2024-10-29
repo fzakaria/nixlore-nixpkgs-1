@@ -1,37 +1,16 @@
-From: "arm32x" <arm32x@users.noreply.github.com>
+From: "ashhhleyyy" <ashhhleyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_muon_0.2.0_=E2=86=92_0.3.1?=
-Date: Tue, 29 Oct 2024 01:31:30 +0000
-Message-ID: <351998@nixpkgs.nixlore.dev>
+Subject: Re: buildDotnetModule: cannot build projects using blazor webassembly
+Date: Tue, 29 Oct 2024 01:33:53 +0000
+Message-ID: <351892.c2442984126@nixpkgs.nixlore.dev>
+In-Reply-To: <351892@nixpkgs.nixlore.dev>
+References: <351892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351998
-X-GitHub-Login: arm32x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351892#issuecomment-2442984126
+X-GitHub-Login: ashhhleyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: muon
-- Latest released version: 0.3.1
-
-- Current version on the unstable channel: 0.2.0
-- Current version on the stable/release channel: 0.2.0
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@AndersonTorres
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/351998
+Yeah I've tested `-p:SelfContained=`, and it still interprets it as the property being set (presumably to `false`)
+Having `selfContainedBuild = null;` feels like a reasonable solution to me

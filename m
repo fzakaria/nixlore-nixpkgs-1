@@ -1,29 +1,15 @@
-From: "Jappie3" <jasper22034@gmail.com>
+From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cfssl: add meta.mainProgram
-Date: Tue, 29 Oct 2024 13:54:17 +0000
-Message-ID: <352115.patch.8f1aaaaf0ca9@nixpkgs.nixlore.dev>
-In-Reply-To: <352115@nixpkgs.nixlore.dev>
-References: <352115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: add tag `nomysql` and `nopgx` to match upstream
+Date: Tue, 29 Oct 2024 13:54:20 +0000
+Message-ID: <352068.closed.1730210060@nixpkgs.nixlore.dev>
+In-Reply-To: <352068@nixpkgs.nixlore.dev>
+References: <352068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352115/commits/8f1aaaaf0ca907d9da12d1749dc54445b3ab61c2
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352068
+X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cfssl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/security/cfssl/default.nix b/pkgs/tools/security/cfssl/default.nix
-index cfc608820aaf..df13c004b1a7 100644
---- a/pkgs/tools/security/cfssl/default.nix
-+++ b/pkgs/tools/security/cfssl/default.nix
-@@ -38,5 +38,6 @@ buildGoModule rec {
-     description = "Cloudflare's PKI and TLS toolkit";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ mbrgm ];
-+    mainProgram = "cfssl";
-   };
- }
+Closed without merging.

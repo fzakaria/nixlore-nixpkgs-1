@@ -1,15 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.ChemmineOB: fix compile error
-Date: Tue, 29 Oct 2024 20:42:49 +0000
-Message-ID: <351013.c2445291817@nixpkgs.nixlore.dev>
-In-Reply-To: <351013@nixpkgs.nixlore.dev>
-References: <351013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.3.32 -> 0.3.35
+Date: Tue, 29 Oct 2024 20:46:15 +0000
+Message-ID: <351022.c2445297494@nixpkgs.nixlore.dev>
+In-Reply-To: <351022@nixpkgs.nixlore.dev>
+References: <351022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351013#issuecomment-2445291817
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351022#issuecomment-2445297494
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build rPackages.ChemmineOB
+@ofborg build open-webui

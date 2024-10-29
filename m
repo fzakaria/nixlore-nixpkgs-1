@@ -1,15 +1,25 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Update all Firefox/Thunderbird packages
-Date: Tue, 29 Oct 2024 19:44:29 +0000
-Message-ID: <352161.c2445185565@nixpkgs.nixlore.dev>
-In-Reply-To: <352161@nixpkgs.nixlore.dev>
-References: <352161@nixpkgs.nixlore.dev>
+Subject: Package request: quiet
+Date: Tue, 29 Oct 2024 19:46:09 +0000
+Message-ID: <352168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352161#issuecomment-2445185565
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352168
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased!
+**Project description**
+
+Quiet is an alternative to team chat apps like Slack, Discord, and Element that does not require trusting a central server or running one's own. In Quiet, all data syncs directly between a team's devices over [Tor](https://torproject.org/) with no server required.
+
+**Metadata**
+
+* homepage URL: https://www.tryquiet.org/
+* source URL: https://github.com/TryQuiet/quiet
+* license: gpl-3.0
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352168

@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stardust-xr-kiara: init at 0-unstable-2024-07-07
-Date: Mon, 28 Oct 2024 21:54:08 +0000
-Message-ID: <324404.r2400316314@nixpkgs.nixlore.dev>
-In-Reply-To: <324404@nixpkgs.nixlore.dev>
-References: <324404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gimme-aws-creds: fix build override fido2 dependency
+Date: Tue, 29 Oct 2024 01:26:27 +0000
+Message-ID: <324373.merged.1730165187@nixpkgs.nixlore.dev>
+In-Reply-To: <324373@nixpkgs.nixlore.dev>
+References: <324373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324404#pullrequestreview-2400316314
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324373
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. Did not test functionality.
+Merged into master as cafb3cdaf3d0bd17db4e7a192ad047b8e197f2ed.

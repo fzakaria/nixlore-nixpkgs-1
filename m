@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghbackup: init at 1.13.0
-Date: Tue, 29 Oct 2024 17:45:56 +0000
-Message-ID: <346918.c2444955332@nixpkgs.nixlore.dev>
-In-Reply-To: <346918@nixpkgs.nixlore.dev>
-References: <346918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctune: init at 1.3.2
+Date: Tue, 29 Oct 2024 18:39:24 +0000
+Message-ID: <346944.rc1821363579@nixpkgs.nixlore.dev>
+In-Reply-To: <346944.rc1819899103@nixpkgs.nixlore.dev>
+References: <346944@nixpkgs.nixlore.dev> <346944.rc1819899103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346918#issuecomment-2444955332
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346944#discussion_r1821363579
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ct/ctune/package.nix b/pkgs/by-name/ct/ctune/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  meta = {
+> +    description = "A nice terminal nCurses (tui) internet radio player for Linux, browse and search from api.radio-browser.info";
+> +    homepage = " https://github.com/An7ar35/ctune";
+> +    changelog = "https://github.com/An7ar35/ctune/blob/master/CHANGELOG.md";
+> +    license = lib.licenses.agpl3Plus;
+> +    maintainers = with lib.maintainers; [ theobori ];
+> +    mainProgram = "ctune";
+> +    platforms = lib.platforms.linux;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4771
+The author explicitly states that this is an application for Linux (https://github.com/An7ar35/ctune/tree/master?tab=readme-ov-file#platform).
+
+Should I change it with `lib.platforms.unix` anyway ?

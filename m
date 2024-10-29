@@ -1,47 +1,159 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] geis: fix build
-Date: Tue, 29 Oct 2024 12:10:46 +0000
-Message-ID: <352096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] geis: move to by-name
+Date: Tue, 29 Oct 2024 12:10:47 +0000
+Message-ID: <352096.patch.53f7b857611a@nixpkgs.nixlore.dev>
+In-Reply-To: <352096@nixpkgs.nixlore.dev>
+References: <352096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352096/commits/53f7b857611a7ab2931d1cabb4ed68ef3106e67a
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-geis: fix build
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ge/geis/package.nix            | 56 +++++++++++++++++++++
+ pkgs/development/libraries/geis/default.nix | 56 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 56 insertions(+), 58 deletions(-)
+ create mode 100644 pkgs/by-name/ge/geis/package.nix
+ delete mode 100644 pkgs/development/libraries/geis/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352096
-base-commit: 2fcea20ca076cf1b28cf96c8f8ad2056b1c3221f
+diff --git a/pkgs/by-name/ge/geis/package.nix b/pkgs/by-name/ge/geis/package.nix
+new file mode 100644
+index 000000000000..17266481b27a
+--- /dev/null
++++ b/pkgs/by-name/ge/geis/package.nix
+@@ -0,0 +1,56 @@
++{ lib, stdenv, fetchurl
++, pkg-config
++, python3Packages
++, wrapGAppsHook3
++, atk
++, dbus
++, evemu
++, frame
++, gdk-pixbuf
++, gobject-introspection
++, grail
++, gtk3
++, xorg
++, pango
++, xorgserver
++}:
++
++
++stdenv.mkDerivation rec {
++  pname = "geis";
++  version = "2.2.17";
++
++  src = fetchurl {
++    url = "https://launchpad.net/geis/trunk/${version}/+download/${pname}-${version}.tar.xz";
++    sha256 = "1svhbjibm448ybq6gnjjzj0ak42srhihssafj0w402aj71lgaq4a";
++  };
++
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=misleading-indentation -Wno-error=pointer-compare";
++
++  hardeningDisable = [ "format" ];
++
++  pythonPath = with python3Packages;
++    [ pygobject3  ];
++
++  nativeBuildInputs = [ pkg-config wrapGAppsHook3 python3Packages.wrapPython gobject-introspection ];
++  buildInputs = [ atk dbus evemu frame gdk-pixbuf grail
++    gtk3 xorg.libX11 xorg.libXext xorg.libXi xorg.libXtst pango python3Packages.python xorgserver
++  ];
++
++  patchPhase = ''
++    substituteInPlace python/geis/geis_v2.py --replace \
++      "ctypes.util.find_library(\"geis\")" "'$out/lib/libgeis.so'"
++  '';
++
++  preFixup = ''
++    buildPythonPath "$out $pythonPath"
++    gappsWrapperArgs+=(--set PYTHONPATH "$program_PYTHONPATH")
++  '';
++
++  meta = with lib; {
++    description = "Library for input gesture recognition";
++    homepage = "https://launchpad.net/geis";
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/development/libraries/geis/default.nix b/pkgs/development/libraries/geis/default.nix
+deleted file mode 100644
+index 17266481b27a..000000000000
+--- a/pkgs/development/libraries/geis/default.nix
++++ /dev/null
+@@ -1,56 +0,0 @@
+-{ lib, stdenv, fetchurl
+-, pkg-config
+-, python3Packages
+-, wrapGAppsHook3
+-, atk
+-, dbus
+-, evemu
+-, frame
+-, gdk-pixbuf
+-, gobject-introspection
+-, grail
+-, gtk3
+-, xorg
+-, pango
+-, xorgserver
+-}:
+-
+-
+-stdenv.mkDerivation rec {
+-  pname = "geis";
+-  version = "2.2.17";
+-
+-  src = fetchurl {
+-    url = "https://launchpad.net/geis/trunk/${version}/+download/${pname}-${version}.tar.xz";
+-    sha256 = "1svhbjibm448ybq6gnjjzj0ak42srhihssafj0w402aj71lgaq4a";
+-  };
+-
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error=misleading-indentation -Wno-error=pointer-compare";
+-
+-  hardeningDisable = [ "format" ];
+-
+-  pythonPath = with python3Packages;
+-    [ pygobject3  ];
+-
+-  nativeBuildInputs = [ pkg-config wrapGAppsHook3 python3Packages.wrapPython gobject-introspection ];
+-  buildInputs = [ atk dbus evemu frame gdk-pixbuf grail
+-    gtk3 xorg.libX11 xorg.libXext xorg.libXi xorg.libXtst pango python3Packages.python xorgserver
+-  ];
+-
+-  patchPhase = ''
+-    substituteInPlace python/geis/geis_v2.py --replace \
+-      "ctypes.util.find_library(\"geis\")" "'$out/lib/libgeis.so'"
+-  '';
+-
+-  preFixup = ''
+-    buildPythonPath "$out $pythonPath"
+-    gappsWrapperArgs+=(--set PYTHONPATH "$program_PYTHONPATH")
+-  '';
+-
+-  meta = with lib; {
+-    description = "Library for input gesture recognition";
+-    homepage = "https://launchpad.net/geis";
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 766fadbf0619..86425fe9a01a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17557,8 +17557,6 @@ with pkgs;
+ 
+   flexcpp = callPackage ../development/tools/parsing/flexc++ { };
+ 
+-  geis = callPackage ../development/libraries/geis { };
+-
+   gi-docgen = callPackage ../development/tools/documentation/gi-docgen { };
+ 
+   git2-cpp = callPackage ../development/libraries/git2-cpp { };

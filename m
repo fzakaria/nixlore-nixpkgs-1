@@ -1,15 +1,17 @@
-From: "tamara-schmitz" <tamara-schmitz@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zramSwap: by default disable zSwap and set sysctls
-Date: Tue, 29 Oct 2024 14:20:27 +0000
-Message-ID: <351002.c2444412532@nixpkgs.nixlore.dev>
-In-Reply-To: <351002@nixpkgs.nixlore.dev>
-References: <351002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.ChemmineOB: fix compile error
+Date: Tue, 29 Oct 2024 19:52:14 +0000
+Message-ID: <351013.c2445199144@nixpkgs.nixlore.dev>
+In-Reply-To: <351013@nixpkgs.nixlore.dev>
+References: <351013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351002#issuecomment-2444412532
-X-GitHub-Login: tamara-schmitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351013#issuecomment-2445199144
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the commit to add to the zramSwap description. I also set the optimized sysctls to be disabled by default.
+Thanks for checking the Darwin issue, Watson. It looks like it's been [Mr Swig](https://github.com/NixOS/nixpkgs/blob/f24617855643c0e041a83f7f8acffeda1d71f184/pkgs/development/libraries/physics/fastnlo-toolkit/default.nix#L68) all along. I've made sure he'll be behind bars until he behaves nicely.
+
+@ofborg build rPackages.ChemmineOB

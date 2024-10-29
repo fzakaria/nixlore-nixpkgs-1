@@ -1,17 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmdbctl: init at 1.4.6
-Date: Tue, 29 Oct 2024 08:48:35 +0000
-Message-ID: <352043.r2401143585@nixpkgs.nixlore.dev>
-In-Reply-To: <352043@nixpkgs.nixlore.dev>
-References: <352043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Convert elm-review from node2nix to buildNpmPackage
+Date: Tue, 29 Oct 2024 08:52:12 +0000
+Message-ID: <351767.rc1820370180@nixpkgs.nixlore.dev>
+In-Reply-To: <351767.rc1818293844@nixpkgs.nixlore.dev>
+References: <351767@nixpkgs.nixlore.dev> <351767.rc1818293844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352043#pullrequestreview-2401143585
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351767#discussion_r1820370180
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/elm/packages/node/node-packages.json b/pkgs/development/compilers/elm/packages/node/node-packages.json
+> @@ -13,7 +13,6 @@
+>    "create-elm-app",
+>    "elm-optimize-level-2",
+>    "elm-pages",
+> -  "elm-review",
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+I ran this, and it doesn't seem to do anything. No output, no error, no changes.

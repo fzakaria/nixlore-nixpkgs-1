@@ -1,84 +1,120 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "Ilya-JBR" <Ilya-JBR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] factorio-experimental: 2.0.13 -> 2.0.14
-Date: Tue, 29 Oct 2024 16:11:47 +0000
-Message-ID: <352137.patch.87d715659e04@nixpkgs.nixlore.dev>
-In-Reply-To: <352137@nixpkgs.nixlore.dev>
-References: <352137@nixpkgs.nixlore.dev>
+Subject: kdenetwork-filesharing still does't work in dolphin
+Date: Tue, 29 Oct 2024 16:14:29 +0000
+Message-ID: <352138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352137/commits/87d715659e0440baa5fe1f7f10f5e97cea93c692
-X-GitHub-Login: greaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352138
+X-GitHub-Login: Ilya-JBR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/factorio/versions.json | 32 +++++++++++++-------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+Well I've been trying to troubleshoot this for 4 hour now.
+The issue is when going to properties of a folder and trying to share it in dolphin results in dolphin asking you to setup samba password and keeps doing so even after doing it.
+there is no obvious errors neither when running dolphin in debug mode or in samba's journalctl.
 
-diff --git a/pkgs/by-name/fa/factorio/versions.json b/pkgs/by-name/fa/factorio/versions.json
-index 989b3bea7fd7..64f337f14b42 100644
---- a/pkgs/by-name/fa/factorio/versions.json
-+++ b/pkgs/by-name/fa/factorio/versions.json
-@@ -3,14 +3,14 @@
-     "alpha": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio_linux_2.0.13.tar.xz"
-+          "factorio_linux_2.0.14.tar.xz"
-         ],
--        "name": "factorio_alpha_x64-2.0.13.tar.xz",
-+        "name": "factorio_alpha_x64-2.0.14.tar.xz",
-         "needsAuth": true,
--        "sha256": "25fc4c8b0c0b63d8024e1e76efda50e6f8348e967e03c2770eb8a867494b9c98",
-+        "sha256": "8853ce1cdea0c142f78c3ebb3b7d51420f9eb28e9113f2be08a12d4e476dcadc",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.13/alpha/linux64",
--        "version": "2.0.13"
-+        "url": "https://factorio.com/get-download/2.0.14/alpha/linux64",
-+        "version": "2.0.14"
-       },
-       "stable": {
-         "candidateHashFilenames": [
-@@ -51,14 +51,14 @@
-     "expansion": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio-space-age_linux_2.0.13.tar.xz"
-+          "factorio-space-age_linux_2.0.14.tar.xz"
-         ],
--        "name": "factorio_expansion_x64-2.0.13.tar.xz",
-+        "name": "factorio_expansion_x64-2.0.14.tar.xz",
-         "needsAuth": true,
--        "sha256": "5834dc11791aa24c0edc6ecfdd223f80af9c6842c39be0fb8c3b188463ec0f54",
-+        "sha256": "7878444d65dc12815d7ce4d2c941441b8b7e05605e3f0bd69d45d02b3aa8f81a",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.13/expansion/linux64",
--        "version": "2.0.13"
-+        "url": "https://factorio.com/get-download/2.0.14/expansion/linux64",
-+        "version": "2.0.14"
-       },
-       "stable": {
-         "candidateHashFilenames": [
-@@ -75,15 +75,15 @@
-     "headless": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio-headless_linux_2.0.13.tar.xz",
--          "factorio_headless_x64_2.0.13.tar.xz"
-+          "factorio-headless_linux_2.0.14.tar.xz",
-+          "factorio_headless_x64_2.0.14.tar.xz"
-         ],
--        "name": "factorio_headless_x64-2.0.13.tar.xz",
-+        "name": "factorio_headless_x64-2.0.14.tar.xz",
-         "needsAuth": false,
--        "sha256": "27b36901a39e593adf28418c0286142c6c7a9f83d156963c7369bd405a25c7d1",
-+        "sha256": "5a4bc4c3b2a97ed1fc58eb796321e848dcc64435bd91013dd9c78a14a8ce8815",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.13/headless/linux64",
--        "version": "2.0.13"
-+        "url": "https://factorio.com/get-download/2.0.14/headless/linux64",
-+        "version": "2.0.14"
-       },
-       "stable": {
-         "candidateHashFilenames": [
+1. launch dolphin and right click a folder
+2. choose "properties"
+3. click on the "share" tab
+4. it asks you to create a new password
+5. click on create samba password
+6. type your password
+7. click apply
+8. nothing happens
+
+config:
+
+nix-channel: unstable;
+```nix
+services = {
+    samba = {
+      enable = true;
+      openFirewall = true;
+      nsswins = true;
+      package = pkgs.samba4Full;
+      settings = {
+        global = {
+          "server string" = "%s (Samba, NixOS)";
+          security = "user";
+          "server role" = "standalone server";
+          "passwd program" = "/run/wrappers/bin/passwd %u";
+          "map to guest" = "bad user";
+          "encrypt passwords" = "true";
+          "usershare max shares" = "100";
+          "usershare allow guests" = "yes";
+          "invalid users" = [ ];
+        };
+        Shared = {
+          path = "/var/lib/samba/usershares";
+          writable = "true";
+          browseable = "yes";
+          comment = "hello world!";
+          "guest ok" = "yes";
+          "force user" = "allen";
+        };
+      };
+    };
+
+    avahi = {
+      enable = true;
+      openFirewall = true;
+      nssmdns4 = true;
+      publish = {
+        enable = true;
+        addresses = true;
+        domain = true;
+        hinfo = true;
+        userServices = true;
+        workstation = true;
+      };
+      extraServiceFiles = {
+        smb = ''
+          <?xml version="1.0" standalone='no'?><!--*-nxml-*-->
+          <!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+          <service-group>
+          <name replace-wildcards="yes">%h</name>
+          <service>
+          <type>_smb._tcp</type>
+          <port>445</port>
+          </service>
+          </service-group>
+          '';
+      };
+    };
+};
+users.users.allen = {
+  extraGroups = [
+    "sambashare"
+  ]; 
+  packages = with pkgs; [
+     ...
+     kdePackages.kdenetwork-filesharing
+     kdePackages.dolphin-plugins
+     samba4Full
+    ...
+  ];
+}
+```
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.58, NixOS, 24.11 (Vicuna), 24.11pre696981.18536bf04cd7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - channels(root): `"nixos, stable-24.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+```
+sudo nix-channel --list
+nixos https://channels.nixos.org/nixos-unstable
+stable https://nixos.org/channels/nixos-24.05
+```
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352138

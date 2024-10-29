@@ -1,28 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.mail-parser: 3.15.0 -> 4.0.0
-Date: Tue, 29 Oct 2024 11:11:28 +0000
-Message-ID: <350827.c2443921210@nixpkgs.nixlore.dev>
-In-Reply-To: <350827@nixpkgs.nixlore.dev>
-References: <350827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] just: fix cross-compilation
+Date: Tue, 29 Oct 2024 11:19:28 +0000
+Message-ID: <351032.rc1820607875@nixpkgs.nixlore.dev>
+In-Reply-To: <351032.rc1816110381@nixpkgs.nixlore.dev>
+References: <351032@nixpkgs.nixlore.dev> <351032.rc1816110381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350827#issuecomment-2443921210
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351032#discussion_r1820607875
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 350827` at 298d3d05 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
+> @@ -87,16 +83,31 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +        ''
+> +          mkdir -p $doc/share
+> +          cp -r ${buildPackages.just.doc}/share/doc $doc/share
+> +        ''
+> +    )
+> +    + lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
+> +      ${just} --man > ./just.1
+> +      installManPage ./just.1
 
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python311Packages.parsedmarc
-- python312Packages.parsedmarc
-
-  :white_check_mark: 5 packages built:
-
-- parsedmarc
-- python311Packages.mail-parser
-- python311Packages.mailsuite
-- python312Packages.mail-parser
-- python312Packages.mailsuite
+Wrong link?

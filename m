@@ -1,13 +1,13 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] golem: init at 1.0.26
-Date: Tue, 29 Oct 2024 16:25:01 +0000
-Message-ID: <344289.rc1821164141@nixpkgs.nixlore.dev>
+Date: Tue, 29 Oct 2024 16:31:24 +0000
+Message-ID: <344289.rc1821174945@nixpkgs.nixlore.dev>
 In-Reply-To: <344289.rc1819472354@nixpkgs.nixlore.dev>
 References: <344289@nixpkgs.nixlore.dev> <344289.rc1819472354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344289#discussion_r1821164141
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344289#discussion_r1821174945
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-The build just failed locally, changed it to `"out"`
+Oh I didn't see that it was above.
+Can you put the whole "check" block (from `# Tests are failing in the sandbox because of some redis integration tests` to `doInstallCheck = true;` just above `passthru` please ?

@@ -1,47 +1,132 @@
-From: "graysonhead" <graysonhead@users.noreply.github.com>
+From: "Grayson Head" <grayson@graysonhead.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] factorio: 2.0.11 -> 2.0.12
-Date: Tue, 29 Oct 2024 18:07:14 +0000
-Message-ID: <352154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] factorio: 2.0.11 -> 2.0.12
+Date: Tue, 29 Oct 2024 18:07:15 +0000
+Message-ID: <352154.patch.f97d198250d5@nixpkgs.nixlore.dev>
+In-Reply-To: <352154@nixpkgs.nixlore.dev>
+References: <352154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352154/commits/f97d198250d5a4098b96709368a0531fe84ea167
 X-GitHub-Login: graysonhead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://wiki.factorio.com/Version_history/2.0.0#2.0.12
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fa/factorio/versions.json | 64 +++++++++++++-------------
+ 1 file changed, 32 insertions(+), 32 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352154
-base-commit: 42db630a4333ac6aa15fc42bc682fd800cc5003b
+diff --git a/pkgs/by-name/fa/factorio/versions.json b/pkgs/by-name/fa/factorio/versions.json
+index 182570993845..515cd3d66f00 100644
+--- a/pkgs/by-name/fa/factorio/versions.json
++++ b/pkgs/by-name/fa/factorio/versions.json
+@@ -3,25 +3,25 @@
+     "alpha": {
+       "experimental": {
+         "candidateHashFilenames": [
+-          "factorio_linux_2.0.11.tar.xz"
++          "factorio_linux_2.0.12.tar.xz"
+         ],
+-        "name": "factorio_alpha_x64-2.0.11.tar.xz",
++        "name": "factorio_alpha_x64-2.0.12.tar.xz",
+         "needsAuth": true,
+-        "sha256": "84cc76d9197c274ee73f05f1ceb1895c7c2423ccc3452ac0bdf73cdbfcd4f44e",
++        "sha256": "e7307263990274f673e45df9d839c7754a49e389e80a01a79217dfec5532b104",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.11/alpha/linux64",
+-        "version": "2.0.11"
++        "url": "https://factorio.com/get-download/2.0.12/alpha/linux64",
++        "version": "2.0.12"
+       },
+       "stable": {
+         "candidateHashFilenames": [
+-          "factorio_linux_2.0.11.tar.xz"
++          "factorio_linux_2.0.12.tar.xz"
+         ],
+-        "name": "factorio_alpha_x64-2.0.11.tar.xz",
++        "name": "factorio_alpha_x64-2.0.12.tar.xz",
+         "needsAuth": true,
+-        "sha256": "84cc76d9197c274ee73f05f1ceb1895c7c2423ccc3452ac0bdf73cdbfcd4f44e",
++        "sha256": "e7307263990274f673e45df9d839c7754a49e389e80a01a79217dfec5532b104",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.11/alpha/linux64",
+-        "version": "2.0.11"
++        "url": "https://factorio.com/get-download/2.0.12/alpha/linux64",
++        "version": "2.0.12"
+       }
+     },
+     "demo": {
+@@ -51,51 +51,51 @@
+     "expansion": {
+       "experimental": {
+         "candidateHashFilenames": [
+-          "factorio-space-age_linux_2.0.11.tar.xz"
++          "factorio-space-age_linux_2.0.12.tar.xz"
+         ],
+-        "name": "factorio_expansion_x64-2.0.11.tar.xz",
++        "name": "factorio_expansion_x64-2.0.12.tar.xz",
+         "needsAuth": true,
+-        "sha256": "6d7754718bd980b27469e2298655abfe3d6ad7d6bd22b765f75bbf23770ab179",
++        "sha256": "6a8a776bc67713bf394c100059ce66e718e46d6bebae0bbc63fd6b3356f461ee",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.11/expansion/linux64",
+-        "version": "2.0.11"
++        "url": "https://factorio.com/get-download/2.0.12/expansion/linux64",
++        "version": "2.0.12"
+       },
+       "stable": {
+         "candidateHashFilenames": [
+-          "factorio-space-age_linux_2.0.11.tar.xz"
++          "factorio-space-age_linux_2.0.12.tar.xz"
+         ],
+-        "name": "factorio_expansion_x64-2.0.11.tar.xz",
++        "name": "factorio_expansion_x64-2.0.12.tar.xz",
+         "needsAuth": true,
+-        "sha256": "6d7754718bd980b27469e2298655abfe3d6ad7d6bd22b765f75bbf23770ab179",
++        "sha256": "6a8a776bc67713bf394c100059ce66e718e46d6bebae0bbc63fd6b3356f461ee",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.11/expansion/linux64",
+-        "version": "2.0.11"
++        "url": "https://factorio.com/get-download/2.0.12/expansion/linux64",
++        "version": "2.0.12"
+       }
+     },
+     "headless": {
+       "experimental": {
+         "candidateHashFilenames": [
+-          "factorio-headless_linux_2.0.11.tar.xz",
+-          "factorio_headless_x64_2.0.11.tar.xz"
++          "factorio-headless_linux_2.0.12.tar.xz",
++          "factorio_headless_x64_2.0.12.tar.xz"
+         ],
+-        "name": "factorio_headless_x64-2.0.11.tar.xz",
++        "name": "factorio_headless_x64-2.0.12.tar.xz",
+         "needsAuth": false,
+-        "sha256": "7848f2d8b2b32a0efeb8a401657459486eda9b8072c221d0f9c0b450290da0d6",
++        "sha256": "d2f820e5e27a64414ed13522c4db01c82b3c6323c6380ae0aa75db4f94488d31",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.11/headless/linux64",
+-        "version": "2.0.11"
++        "url": "https://factorio.com/get-download/2.0.12/headless/linux64",
++        "version": "2.0.12"
+       },
+       "stable": {
+         "candidateHashFilenames": [
+-          "factorio-headless_linux_2.0.11.tar.xz",
+-          "factorio_headless_x64_2.0.11.tar.xz"
++          "factorio-headless_linux_2.0.12.tar.xz",
++          "factorio_headless_x64_2.0.12.tar.xz"
+         ],
+-        "name": "factorio_headless_x64-2.0.11.tar.xz",
++        "name": "factorio_headless_x64-2.0.12.tar.xz",
+         "needsAuth": false,
+-        "sha256": "7848f2d8b2b32a0efeb8a401657459486eda9b8072c221d0f9c0b450290da0d6",
++        "sha256": "d2f820e5e27a64414ed13522c4db01c82b3c6323c6380ae0aa75db4f94488d31",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.11/headless/linux64",
+-        "version": "2.0.11"
++        "url": "https://factorio.com/get-download/2.0.12/headless/linux64",
++        "version": "2.0.12"
+       }
+     }
+   }

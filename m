@@ -1,54 +1,53 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/35] python3: remove code for macOS < 11
-Date: Tue, 29 Oct 2024 15:25:52 +0000
-Message-ID: <352129.patch.63a7b4f14364@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/35] darwin.IOKitTools: remove code for macOS < 11
+Date: Tue, 29 Oct 2024 15:25:53 +0000
+Message-ID: <352129.patch.b937adc202be@nixpkgs.nixlore.dev>
 In-Reply-To: <352129@nixpkgs.nixlore.dev>
 References: <352129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129/commits/63a7b4f14364ba09933c38af0ec462e87d8482fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129/commits/b937adc202be021c546a7095d77a9eb9eb0f5dd4
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 4 ----
- pkgs/stdenv/darwin/default.nix                           | 2 --
- 2 files changed, 6 deletions(-)
+ .../apple-source-releases/IOKitTools/package.nix      | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 20c7c0c145ef..61bf21b99e2d 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -25,7 +25,6 @@
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/IOKitTools/package.nix b/pkgs/os-specific/darwin/apple-source-releases/IOKitTools/package.nix
+index 21426257fe35..7d3077b10e4e 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/IOKitTools/package.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/IOKitTools/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+-  apple-sdk_11,
+-  darwinMinVersionHook,
++  apple-sdk,
+   mkAppleDerivation,
+   ncurses,
+   pkg-config,
+@@ -9,8 +8,8 @@
+ }:
  
- # platform-specific dependencies
- , bash
--, apple-sdk_11
- , darwin
- , windows
+ let
+-  iokitUser = apple-sdk_11.sourceRelease "IOKitUser";
+-  xnu = apple-sdk_11.sourceRelease "xnu";
++  iokitUser = apple-sdk.sourceRelease "IOKitUser";
++  xnu = apple-sdk.sourceRelease "xnu";
  
-@@ -178,9 +177,6 @@ let
-     bluez
-   ] ++ optionals enableFramework [
-     darwin.apple_sdk.frameworks.Cocoa
--  ] ++ optionals stdenv.hostPlatform.isDarwin [
--    # Work around for ld64 crashes on x86_64-darwin. Remove once 11.0 becomes the default.
+   privateHeaders = stdenvNoCC.mkDerivation {
+     name = "IOKitTools-deps-private-headers";
+@@ -52,9 +51,7 @@ mkAppleDerivation {
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
 -    apple-sdk_11
-   ] ++ optionals stdenv.hostPlatform.isMinGW [
-     windows.dlfcn
-     windows.mingw_w64_pthreads
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index ab8eae632978..63050dd3f423 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -669,8 +669,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-           self = self.python3-bootstrap;
-           pythonAttr = "python3-bootstrap";
-           enableLTO = false;
--          # Workaround for ld64 crashes on x86_64-darwin. Remove after 11.0 is made the default.
--          inherit (prevStage) apple-sdk_11;
-         };
+-    apple-sdk_11.privateFrameworksHook
+-    (darwinMinVersionHook "11.0")
++    apple-sdk.privateFrameworksHook
+     ncurses
+   ];
  
-         scons = super.scons.override { python3Packages = self.python3.pkgs; };

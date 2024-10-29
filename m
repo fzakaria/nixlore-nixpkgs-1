@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 24.05.3.1 -> 24.05.4.1
-Date: Tue, 29 Oct 2024 12:34:03 +0000
-Message-ID: <351672.merged.1730205243@nixpkgs.nixlore.dev>
-In-Reply-To: <351672@nixpkgs.nixlore.dev>
-References: <351672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-rs: init at 0.7.0
+Date: Tue, 29 Oct 2024 12:40:05 +0000
+Message-ID: <351974.rc1820718654@nixpkgs.nixlore.dev>
+In-Reply-To: <351974.rc1820043129@nixpkgs.nixlore.dev>
+References: <351974@nixpkgs.nixlore.dev> <351974.rc1820043129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351672
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351974#discussion_r1820718654
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f9734956d0f7866980e5b74f89025b061a86057.
+> diff --git a/pkgs/by-name/cl/clash-rs/package.nix b/pkgs/by-name/cl/clash-rs/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +      "tun-0.6.1" = "sha256-j4yQSu4Mw7DBFak8vJGQomYq81+pfaeEDdN4NNBve+E=";
+> +      "unix-udp-sock-0.7.0" = "sha256-TekBfaxecFPpOfq7PVjLHwc0uIp3yJGV/Cgav5VfKaA=";
+> +    };
+> +  };
+> +
+> +  env.PROTOC = "${protobuf}/bin/protoc";
+> +
+> +  doCheck = false;
+
+Annotation 🙃

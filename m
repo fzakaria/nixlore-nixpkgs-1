@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.playwrightcapture: 1.26.2 -> 1.26.3
-Date: Tue, 29 Oct 2024 20:17:56 +0000
-Message-ID: <352174.c2445248225@nixpkgs.nixlore.dev>
-In-Reply-To: <352174@nixpkgs.nixlore.dev>
-References: <352174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openrgb-python: 0.3.1 -> 0.3.2
+Date: Tue, 29 Oct 2024 20:18:00 +0000
+Message-ID: <352173.c2445248328@nixpkgs.nixlore.dev>
+In-Reply-To: <352173@nixpkgs.nixlore.dev>
+References: <352173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352174#issuecomment-2445248225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352173#issuecomment-2445248328
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,20 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 352174`
+Command: `nixpkgs-review pr 352173`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 6 packages built:
 
-- lacus
-- lacus.dist
-- python311Packages.lacuscore
-- python311Packages.lacuscore.dist
-- python311Packages.playwrightcapture
-- python311Packages.playwrightcapture.dist
-- python312Packages.lacuscore
-- python312Packages.lacuscore.dist
-- python312Packages.playwrightcapture
-- python312Packages.playwrightcapture.dist
+- ledfx
+- ledfx.dist
+- python311Packages.openrgb-python
+- python311Packages.openrgb-python.dist
+- python312Packages.openrgb-python
+- python312Packages.openrgb-python.dist

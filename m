@@ -1,15 +1,15 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackmagic: 1.8.2 -> 1.10.2
-Date: Tue, 29 Oct 2024 22:14:45 +0000
-Message-ID: <352103.c2445427098@nixpkgs.nixlore.dev>
-In-Reply-To: <352103@nixpkgs.nixlore.dev>
-References: <352103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xapian-omega: provide xapian template directory
+Date: Tue, 29 Oct 2024 22:14:56 +0000
+Message-ID: <352144.merged.1730240096@nixpkgs.nixlore.dev>
+In-Reply-To: <352144@nixpkgs.nixlore.dev>
+References: <352144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352103#issuecomment-2445427098
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352144
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak I checked and I can confirm that this version builds with `gcc-arm-embedded-11` on `x86_64-linux`
+Merged into master as 2fcea20ca076cf1b28cf96c8f8ad2056b1c3221f.

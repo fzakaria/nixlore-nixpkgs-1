@@ -1,82 +1,45 @@
-From: "klchen0112" <klchen0112@gmail.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mamba-cpp: init at 2.0.5
-Date: Tue, 29 Oct 2024 05:44:48 +0000
-Message-ID: <352030.patch.b53b83ac9a98@nixpkgs.nixlore.dev>
-In-Reply-To: <352030@nixpkgs.nixlore.dev>
-References: <352030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.phing: 3.0.0-rc6 -> 3.0.0
+Date: Tue, 29 Oct 2024 05:45:16 +0000
+Message-ID: <352031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352030/commits/b53b83ac9a982a5b45c339a70dd9c97c5aae96dc
-X-GitHub-Login: klchen0112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352031
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mamba-cpp/package.nix | 57 +++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/ma/mamba-cpp/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ma/mamba-cpp/package.nix b/pkgs/by-name/ma/mamba-cpp/package.nix
-new file mode 100644
-index 000000000000..3d501df085ed
---- /dev/null
-+++ b/pkgs/by-name/ma/mamba-cpp/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  bzip2,
-+  cmake,
-+  cli11,
-+  yaml-cpp,
-+  nlohmann_json,
-+  zstd,
-+  reproc,
-+  spdlog,
-+  tl-expected,
-+  libmamba,
-+  python3,
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "mamba-cpp";
-+  version = "2.0.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "mamba-org";
-+    repo = "mamba";
-+    rev = "micromamba-${version}";
-+    hash = "sha256-o5shAmsplJS2WZ4HhAt1U27KqUheVxZTkjlyxR7EYxI=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [
-+    python3
-+    reproc
-+    spdlog
-+    nlohmann_json
-+    tl-expected
-+    zstd
-+    bzip2
-+    cli11
-+    yaml-cpp
-+    libmamba
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_MAMBA" true)
-+    (lib.cmakeBool "BUILD_SHARED" true)
-+    (lib.cmakeBool "BUILD_LIBMAMBA" false)
-+  ];
-+
-+  meta = with lib; {
-+    description = "Reimplementation of the conda package manager";
-+    homepage = "https://github.com/mamba-org/mamba";
-+    license = licenses.bsd3;
-+    platforms = platforms.linux ++ platforms.darwin;
-+    maintainers = with maintainers; [ klchen0112 ];
-+    mainProgram = "mamba";
-+  };
-+}
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352031
+base-commit: 9147b2d18f8cd0cf0f0bfcc17e7d193f3b0641b9

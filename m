@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vitess: 20.0.2 -> 21.0.0
-Date: Tue, 29 Oct 2024 21:23:25 +0000
-Message-ID: <352200.patch.bc25a76d0df6@nixpkgs.nixlore.dev>
-In-Reply-To: <352200@nixpkgs.nixlore.dev>
-References: <352200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revpfw3: 0.4.2 -> 0.4.3
+Date: Tue, 29 Oct 2024 21:23:46 +0000
+Message-ID: <352126.c2445356936@nixpkgs.nixlore.dev>
+In-Reply-To: <352126@nixpkgs.nixlore.dev>
+References: <352126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352200/commits/bc25a76d0df67bdf102e7a7ef97352dffe525946
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352126#issuecomment-2445356936
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vitess/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > Sometimes it picks the wrong latest upstream version and this happens.
+> 
+> So, its fine to ignore it and move on? That is, will it continue being wrong?
 
-diff --git a/pkgs/by-name/vi/vitess/package.nix b/pkgs/by-name/vi/vitess/package.nix
-index 1363cf66b304..6e617ff8a036 100644
---- a/pkgs/by-name/vi/vitess/package.nix
-+++ b/pkgs/by-name/vi/vitess/package.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "vitess";
--  version = "20.0.2";
-+  version = "21.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "vitessio";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-I+pz8bz/H1mg7cQnPiJZxYr1gyzajMLVqg8yHbBXYLc=";
-+    hash = "sha256-F+iL1mvGH2B6Bp+wHpsoqJb3FcFdtaGZd6liVx1+A3g=";
-   };
- 
--  vendorHash = "sha256-ZDPDL7vJoPv5pIS5xhHAgLiZsiF2B85KNnqGQJPk1SQ=";
-+  vendorHash = "sha256-ash8IzT3mw7cpbkX/TU+lnIS7pSjaiFXuLbloZhuCBg=";
- 
-   buildInputs = [ sqlite ];
- 
+We can ignore this one (by keeping it draft). And wait until r-ryantm picks up the next newer version.

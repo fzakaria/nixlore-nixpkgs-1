@@ -1,27 +1,15 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] earthlyls: init at 0.5.3
-Date: Tue, 29 Oct 2024 17:57:50 +0000
-Message-ID: <344270.rc1821313641@nixpkgs.nixlore.dev>
-In-Reply-To: <344270.rc1821296495@nixpkgs.nixlore.dev>
-References: <344270@nixpkgs.nixlore.dev> <344270.rc1821296495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bambootracker-qt6: 0.6.3 -> 0.6.4
+Date: Tue, 29 Oct 2024 20:02:16 +0000
+Message-ID: <344221.merged.1730232136@nixpkgs.nixlore.dev>
+In-Reply-To: <344221@nixpkgs.nixlore.dev>
+References: <344221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344270#discussion_r1821313641
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344221
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ea/earthlyls/package.nix b/pkgs/by-name/ea/earthlyls/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  meta = {
-> +    description = "Earthly language server";
-> +    homepage = "https://github.com/glehmann/earthlyls";
-> +    changelog = "https://github.com/glehmann/earthlyls/releases/tag/${version}";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "earthlyls";
-> +    maintainers = with lib.maintainers; [ paveloom ];
-> +    platforms = lib.platforms.unix ++ lib.platforms.darwin;
-
-Oh, right, I meant Linux + Darwin, yeah.
+Merged into master as 2b8b6e300d72ba00f61c373808fa937a4713751f.

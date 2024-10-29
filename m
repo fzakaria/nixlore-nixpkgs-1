@@ -1,17 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cohere: 5.11.1 -> 5.11.2
-Date: Tue, 29 Oct 2024 09:12:12 +0000
-Message-ID: <352053.r2401202534@nixpkgs.nixlore.dev>
-In-Reply-To: <352053@nixpkgs.nixlore.dev>
-References: <352053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.opencv-python-headless: init at 4.9.0
+Date: Tue, 29 Oct 2024 09:12:21 +0000
+Message-ID: <351712.c2443650641@nixpkgs.nixlore.dev>
+In-Reply-To: <351712@nixpkgs.nixlore.dev>
+References: <351712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352053#pullrequestreview-2401202534
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351712#issuecomment-2443650641
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> 1 package failed to build
 
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+fixed on staging-next afaik

@@ -1,295 +1,150 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/35] memstream{,Hook}: drop
-Date: Tue, 29 Oct 2024 15:26:09 +0000
-Message-ID: <352129.patch.726bfb7ca487@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/35] memorymapping{,Hook}: drop
+Date: Tue, 29 Oct 2024 15:26:10 +0000
+Message-ID: <352129.patch.874d326aca33@nixpkgs.nixlore.dev>
 In-Reply-To: <352129@nixpkgs.nixlore.dev>
 References: <352129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129/commits/726bfb7ca487492ebd31a2a390986ff274e6feba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129/commits/874d326aca331ec8580fddba3e559ce15ba091c4
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hyx/package.nix               |  4 +-
- pkgs/by-name/no/notemap/package.nix           |  3 --
- pkgs/by-name/te/telescope/package.nix         |  3 +-
- pkgs/by-name/ti/tintin/package.nix            |  4 +-
- pkgs/by-name/ut/util-linux/package.nix        |  4 +-
- pkgs/by-name/xf/xfitter/package.nix           |  4 +-
- .../libraries/memstream/default.nix           | 48 -------------------
- .../libraries/memstream/setup-hook.sh         |  6 ---
- .../python-modules/pymupdf/default.nix        |  3 +-
- pkgs/tools/misc/timidity/default.nix          |  5 +-
- pkgs/top-level/aliases.nix                    |  2 +
- pkgs/top-level/all-packages.nix               |  6 ---
- 12 files changed, 11 insertions(+), 81 deletions(-)
- delete mode 100644 pkgs/development/libraries/memstream/default.nix
- delete mode 100644 pkgs/development/libraries/memstream/setup-hook.sh
+ pkgs/applications/science/physics/crystfel/default.nix | 3 ---
+ pkgs/by-name/ti/tintin/package.nix                     | 4 +---
+ pkgs/by-name/xf/xfitter/package.nix                    | 2 --
+ pkgs/development/compilers/chicken/5/overrides.nix     | 4 +---
+ pkgs/development/python-modules/rdkit/default.nix      | 3 +--
+ pkgs/top-level/aliases.nix                             | 2 ++
+ pkgs/top-level/all-packages.nix                        | 6 ------
+ 7 files changed, 5 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hyx/package.nix b/pkgs/by-name/hy/hyx/package.nix
-index e41f9bbfceb2..a33f619af291 100644
---- a/pkgs/by-name/hy/hyx/package.nix
-+++ b/pkgs/by-name/hy/hyx/package.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, memstreamHook }:
-+{ lib, stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
-   pname = "hyx";
-@@ -14,8 +14,6 @@ stdenv.mkDerivation rec {
-       --replace "-Wl,-z,relro,-z,now -fpic -pie" ""
-   '';
- 
--  buildInputs = lib.optional (stdenv.system == "x86_64-darwin") memstreamHook;
--
-   installPhase = ''
-     install -vD hyx $out/bin/hyx
-   '';
-diff --git a/pkgs/by-name/no/notemap/package.nix b/pkgs/by-name/no/notemap/package.nix
-index 0611665d6618..040f26752b51 100644
---- a/pkgs/by-name/no/notemap/package.nix
-+++ b/pkgs/by-name/no/notemap/package.nix
-@@ -3,7 +3,6 @@
- , fetchzip
- , pkg-config
- , libressl
--, memstreamHook
+diff --git a/pkgs/applications/science/physics/crystfel/default.nix b/pkgs/applications/science/physics/crystfel/default.nix
+index a8f2b65b669f..5c29d9b6f4d5 100644
+--- a/pkgs/applications/science/physics/crystfel/default.nix
++++ b/pkgs/applications/science/physics/crystfel/default.nix
+@@ -31,7 +31,6 @@
+ , gtk3
+ , gdk-pixbuf
+ , argp-standalone
+-, memorymappingHook
+ , withGui ? true
+ , withBitshuffle ? true
  }:
+@@ -211,8 +210,6 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals withGui [ gtk3 gdk-pixbuf ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     argp-standalone
+-  ] ++ lib.optionals (stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isAarch64) [
+-    memorymappingHook
+   ]
+   ++ lib.optionals withBitshuffle [ hdf5-external-filter-plugins ];
  
- stdenv.mkDerivation rec {
-@@ -21,8 +20,6 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     libressl
--  ] ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
--    memstreamHook
-   ];
- 
-   meta = {
-diff --git a/pkgs/by-name/te/telescope/package.nix b/pkgs/by-name/te/telescope/package.nix
-index 801cae0b123c..7f1f23d07ad4 100644
---- a/pkgs/by-name/te/telescope/package.nix
-+++ b/pkgs/by-name/te/telescope/package.nix
-@@ -9,7 +9,6 @@
- , ncurses
- , autoreconfHook
- , buildPackages
--, memstreamHook
- }:
- 
- stdenv.mkDerivation rec {
-@@ -39,7 +38,7 @@ stdenv.mkDerivation rec {
-     libgrapheme
-     libressl
-     ncurses
--  ] ++ lib.optional stdenv.hostPlatform.isDarwin memstreamHook;
-+  ];
- 
-   configureFlags = [
-     "HOSTCC=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc"
 diff --git a/pkgs/by-name/ti/tintin/package.nix b/pkgs/by-name/ti/tintin/package.nix
-index 6f56512b1da2..a5959098d8aa 100644
+index a5959098d8aa..3dc7884f1f67 100644
 --- a/pkgs/by-name/ti/tintin/package.nix
 +++ b/pkgs/by-name/ti/tintin/package.nix
-@@ -1,5 +1,5 @@
+@@ -1,5 +1,4 @@
  { stdenv, fetchFromGitHub, lib, zlib, pcre
--, memorymappingHook, memstreamHook
-+, memorymappingHook
+-, memorymappingHook
  , gnutls
  }:
  
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+@@ -14,8 +13,7 @@ stdenv.mkDerivation rec {
+     hash = "sha256-AfWw9CMBAzTTsrZXDEoOdpvUofIQfLCW7hRgSb7LB00=";
    };
  
-   buildInputs = [ zlib pcre gnutls ]
--    ++ lib.optionals (stdenv.system == "x86_64-darwin") [ memorymappingHook memstreamHook ];
-+    ++ lib.optionals (stdenv.system == "x86_64-darwin") [ memorymappingHook ];
+-  buildInputs = [ zlib pcre gnutls ]
+-    ++ lib.optionals (stdenv.system == "x86_64-darwin") [ memorymappingHook ];
++  buildInputs = [ zlib pcre gnutls ];
  
    preConfigure = ''
      cd src
-diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
-index 6afae4dcc963..1e6569a44dc6 100644
---- a/pkgs/by-name/ut/util-linux/package.nix
-+++ b/pkgs/by-name/ut/util-linux/package.nix
-@@ -14,7 +14,6 @@
- , installShellFiles
- , writeSupport ? stdenv.hostPlatform.isLinux
- , shadowSupport ? stdenv.hostPlatform.isLinux
--, memstreamHook
- , gitUpdater
- }:
- 
-@@ -90,8 +89,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals pamSupport [ pam ]
-     ++ lib.optionals capabilitiesSupport [ libcap_ng ]
-     ++ lib.optionals ncursesSupport [ ncurses ]
--    ++ lib.optionals systemdSupport [ systemd ]
--    ++ lib.optionals (stdenv.system == "x86_64-darwin") [ memstreamHook ];
-+    ++ lib.optionals systemdSupport [ systemd ];
- 
-   doCheck = false; # "For development purpose only. Don't execute on production system!"
- 
 diff --git a/pkgs/by-name/xf/xfitter/package.nix b/pkgs/by-name/xf/xfitter/package.nix
-index e509f3a005f7..d6d1705054b8 100644
+index d6d1705054b8..86dcd3d809d4 100644
 --- a/pkgs/by-name/xf/xfitter/package.nix
 +++ b/pkgs/by-name/xf/xfitter/package.nix
-@@ -18,7 +18,7 @@
+@@ -18,7 +18,6 @@
  , qcdnum
  , root
  , zlib
--, memorymappingHook, memstreamHook
-+, memorymappingHook
+-, memorymappingHook
  }:
  
  stdenv.mkDerivation rec {
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+@@ -40,7 +39,6 @@ stdenv.mkDerivation rec {
    buildInputs =
      [ apfel blas ceres-solver lhapdf lapack libyaml root qcdnum gsl yaml-cpp zlib ]
      ++ lib.optionals ("5" == lib.versions.major root.version) [ apfelgrid applgrid ]
--    ++ lib.optionals (stdenv.system == "x86_64-darwin") [ memorymappingHook memstreamHook ]
-+    ++ lib.optionals (stdenv.system == "x86_64-darwin") [ memorymappingHook ]
+-    ++ lib.optionals (stdenv.system == "x86_64-darwin") [ memorymappingHook ]
      ++ lib.optional (stdenv.hostPlatform.libc == "glibc") libtirpc
      ;
  
-diff --git a/pkgs/development/libraries/memstream/default.nix b/pkgs/development/libraries/memstream/default.nix
-deleted file mode 100644
-index 7877718e6d35..000000000000
---- a/pkgs/development/libraries/memstream/default.nix
-+++ /dev/null
-@@ -1,48 +0,0 @@
--{ lib, stdenv, fetchurl }:
--
--stdenv.mkDerivation rec {
--  pname = "memstream";
--  version = "0.1";
--
--  src = fetchurl {
--    url = "https://piumarta.com/software/memstream/memstream-${version}.tar.gz";
--    sha256 = "0kvdb897g7nyviaz72arbqijk2g2wa61cmi3l5yh48rzr49r3a3a";
--  };
--
--  postPatch = ''
--    substituteInPlace Makefile \
--      --replace-fail 'cc' '$(CC)'
--  '';
--
--  dontConfigure = true;
--
--  postBuild = ''
--    $AR rcs libmemstream.a memstream.o
--  '';
--
--  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
--  checkPhase = ''
--    runHook preCheck
--
--    ./test | grep "This is a test of memstream"
--
--    runHook postCheck
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    install -D libmemstream.a "$out"/lib/libmemstream.a
--    install -D memstream.h "$out"/include/memstream.h
--
--    runHook postInstall
--  '';
--
--  meta = with lib; {
--    homepage = "https://www.piumarta.com/software/memstream/";
--    description = "memstream.c is an implementation of the POSIX function open_memstream() for BSD and BSD-like operating systems";
--    license = licenses.mit;
--    maintainers = with maintainers; [ veprbl ];
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/development/libraries/memstream/setup-hook.sh b/pkgs/development/libraries/memstream/setup-hook.sh
-deleted file mode 100644
-index 09aabe748841..000000000000
---- a/pkgs/development/libraries/memstream/setup-hook.sh
-+++ /dev/null
-@@ -1,6 +0,0 @@
--useMemstream () {
--  export NIX_CFLAGS_COMPILE="${NIX_CFLAGS_COMPILE-}${NIX_CFLAGS_COMPILE:+ }-include memstream.h";
--  export NIX_LDFLAGS="${NIX_LDFLAGS-}${NIX_LDFLAGS:+ }-lmemstream";
--}
--
--postHooks+=(useMemstream)
-diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index 0b30312c480e..1271cd8a0b21 100644
---- a/pkgs/development/python-modules/pymupdf/default.nix
-+++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -19,7 +19,6 @@
-   jbig2dec,
-   libjpeg_turbo,
-   gumbo,
--  memstreamHook,
- 
-   # dependencies
-   mupdf,
-@@ -75,7 +74,7 @@ buildPythonPackage rec {
-     jbig2dec
-     libjpeg_turbo
-     gumbo
--  ] ++ lib.optionals (stdenv.system == "x86_64-darwin") [ memstreamHook ];
+diff --git a/pkgs/development/compilers/chicken/5/overrides.nix b/pkgs/development/compilers/chicken/5/overrides.nix
+index ec465aa8d783..7519fa3852c8 100644
+--- a/pkgs/development/compilers/chicken/5/overrides.nix
++++ b/pkgs/development/compilers/chicken/5/overrides.nix
+@@ -106,9 +106,7 @@ in
+   plot = addToBuildInputs pkgs.plotutils;
+   postgresql = addToBuildInputsWithPkgConfig pkgs.postgresql;
+   rocksdb = addToBuildInputs pkgs.rocksdb_8_3;
+-  scheme2c-compatibility = old:
+-    addToNativeBuildInputs (lib.optionals (stdenv.system == "x86_64-darwin") [ pkgs.memorymappingHook ])
+-      (addPkgConfig old);
++  scheme2c-compatibility = addPkgConfig;
+   sdl-base = old:
+     ((addToPropagatedBuildInputsWithPkgConfig pkgs.SDL old) //
+       # needed for sdl-config to be in PATH
+diff --git a/pkgs/development/python-modules/rdkit/default.nix b/pkgs/development/python-modules/rdkit/default.nix
+index ec98f19c271f..fd66dd16cb90 100644
+--- a/pkgs/development/python-modules/rdkit/default.nix
++++ b/pkgs/development/python-modules/rdkit/default.nix
+@@ -17,7 +17,6 @@
+   numpy,
+   pandas,
+   pillow,
+-  memorymappingHook,
+ }:
+ let
+   external = {
+@@ -96,7 +95,7 @@ buildPythonPackage rec {
+     eigen
+     inchi
+     maeparser
+-  ] ++ lib.optionals (stdenv.system == "x86_64-darwin") [ memorymappingHook ];
 +  ];
  
-   propagatedBuildInputs = [ mupdf-cxx ];
- 
-diff --git a/pkgs/tools/misc/timidity/default.nix b/pkgs/tools/misc/timidity/default.nix
-index f41d3b34971a..1ad1a0682b81 100644
---- a/pkgs/tools/misc/timidity/default.nix
-+++ b/pkgs/tools/misc/timidity/default.nix
-@@ -3,7 +3,6 @@
- , fetchurl
- , nixosTests
- , pkg-config
--, memstreamHook
- , CoreAudio
- , libobjc
- , libjack2
-@@ -31,9 +30,7 @@ stdenv.mkDerivation rec {
-     ./configure-compat.patch
-   ];
- 
--  nativeBuildInputs = [ pkg-config ]
--    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [ memstreamHook ];
--
-+  nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-     libjack2
-     ncurses
+   dependencies = [
+     numpy
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d28db7363fe1..eedc995e5431 100644
+index eedc995e5431..ae1d95d0365c 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
 @@ -765,6 +765,8 @@ mapAliases {
    mcomix3 = mcomix; # Added 2022-06-05
    mdt = md-tui; # Added 2024-09-03
    meme = throw "'meme' has been renamed to/replaced by 'meme-image-generator'"; # Converted to throw 2024-10-17
-+  memstream = throw "memstream has been removed, as it was only useful on old macOS versions that are no longer supported"; # Added 2024-10-05
-+  memstreamHook = throw "memstream has been removed, as it was only useful on old macOS versions that are no longer supported"; # Added 2024-10-05
++  memorymapping = throw "memorymapping has been removed, as it was only useful on old macOS versions that are no longer supported"; # Added 2024-10-05
++  memorymappingHook = throw "memorymapping has been removed, as it was only useful on old macOS versions that are no longer supported"; # Added 2024-10-05
+   memstream = throw "memstream has been removed, as it was only useful on old macOS versions that are no longer supported"; # Added 2024-10-05
+   memstreamHook = throw "memstream has been removed, as it was only useful on old macOS versions that are no longer supported"; # Added 2024-10-05
    mhwaveedit = throw "'mkwaveedit' has been removed due to lack of maintenance upstream. Consider using 'audacity' or 'tenacity' instead";
-   microcodeAmd = microcode-amd; # Added 2024-09-08
-   microcodeIntel = microcode-intel; # Added 2024-09-08
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6018ed75c44d..08afcabfe14d 100644
+index 08afcabfe14d..243711d6e4a5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10360,12 +10360,6 @@ with pkgs;
-     propagatedBuildInputs = [ memorymapping ];
-   } ../development/libraries/memorymapping/setup-hook.sh;
+@@ -10354,12 +10354,6 @@ with pkgs;
  
--  memstream = callPackage ../development/libraries/memstream { };
--  memstreamHook = makeSetupHook {
--    name = "memstream-hook";
--    propagatedBuildInputs = [ memstream ];
--  } ../development/libraries/memstream/setup-hook.sh;
+   mediastreamer-openh264 = callPackage ../development/libraries/mediastreamer/msopenh264.nix { };
+ 
+-  memorymapping = callPackage ../development/libraries/memorymapping { };
+-  memorymappingHook = makeSetupHook {
+-    name = "memorymapping-hook";
+-    propagatedBuildInputs = [ memorymapping ];
+-  } ../development/libraries/memorymapping/setup-hook.sh;
 -
    mergerfs = callPackage ../tools/filesystems/mergerfs { };
  

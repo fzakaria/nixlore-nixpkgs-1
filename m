@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-graphite-exporter: 0.15.2 -> 0.16.0
-Date: Tue, 29 Oct 2024 19:46:22 +0000
-Message-ID: <352169.patch.17b0581c26f6@nixpkgs.nixlore.dev>
-In-Reply-To: <352169@nixpkgs.nixlore.dev>
-References: <352169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.125 -> 9.2.126
+Date: Tue, 29 Oct 2024 19:47:19 +0000
+Message-ID: <352166.c2445190396@nixpkgs.nixlore.dev>
+In-Reply-To: <352166@nixpkgs.nixlore.dev>
+References: <352166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352169/commits/17b0581c26f6ee1cfee771af1ffa83f5ea84d9d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352166#issuecomment-2445190396
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/graphite-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/monitoring/prometheus/graphite-exporter.nix b/pkgs/servers/monitoring/prometheus/graphite-exporter.nix
-index 68a2c0d57b29..ca0c735476af 100644
---- a/pkgs/servers/monitoring/prometheus/graphite-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/graphite-exporter.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "graphite-exporter";
--  version = "0.15.2";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "prometheus";
-     repo = "graphite_exporter";
-     rev = "v${version}";
--    hash = "sha256-GiXg4FkEDveKI3JPRJ5bYmdfmcum5abN70ESwH0S7EA=";
-+    hash = "sha256-Dr7I4+gQXZYKUMnf/P9DgLYRb4SRaDnvqvDwHfMpAn0=";
-   };
- 
--  vendorHash = "sha256-SXxjCXWJcVAyTjH77ga1pFdudUjQfDJCD78fiDlw9Y0=";
-+  vendorHash = "sha256-f/ZJi3C11O+xAfXo544tlJcAt0MnTknuRmw01JXj82k=";
- 
-   checkFlags =
-     let
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352166`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python312Packages.angr
+- python312Packages.angr.dist
+- python312Packages.angrcli
+- python312Packages.angrcli.dist
+- python312Packages.angrop
+- python312Packages.angrop.dist
+
+  :white_check_mark: 20 packages built:
+
+- python311Packages.ailment
+- python311Packages.ailment.dist
+- python311Packages.archinfo
+- python311Packages.archinfo.dist
+- python311Packages.claripy
+- python311Packages.claripy.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.pyvex
+- python311Packages.pyvex.dist
+- python312Packages.ailment
+- python312Packages.ailment.dist
+- python312Packages.archinfo
+- python312Packages.archinfo.dist
+- python312Packages.claripy
+- python312Packages.claripy.dist
+- python312Packages.cle
+- python312Packages.cle.dist
+- python312Packages.pyvex
+- python312Packages.pyvex.dist

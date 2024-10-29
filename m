@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: add tag `nomysql` and `nopgx` to match upstream
-Date: Tue, 29 Oct 2024 13:13:16 +0000
-Message-ID: <352068.r2401838908@nixpkgs.nixlore.dev>
-In-Reply-To: <352068@nixpkgs.nixlore.dev>
-References: <352068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-cbindgen: use merged upstream patch
+Date: Tue, 29 Oct 2024 13:18:43 +0000
+Message-ID: <352102.c2444205449@nixpkgs.nixlore.dev>
+In-Reply-To: <352102@nixpkgs.nixlore.dev>
+References: <352102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352068#pullrequestreview-2401838908
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352102#issuecomment-2444205449
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May be a breaking change since this possibly reduced functionality
+Is it worth it changing again, or should we just wait for the next release?

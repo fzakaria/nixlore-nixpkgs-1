@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.insightface: disable tests on aarch64
-Date: Tue, 29 Oct 2024 09:37:34 +0000
-Message-ID: <351917.r2401240115@nixpkgs.nixlore.dev>
-In-Reply-To: <351917@nixpkgs.nixlore.dev>
-References: <351917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nezha-agent: 0.20.2 -> 0.20.3
+Date: Tue, 29 Oct 2024 09:38:13 +0000
+Message-ID: <351945.r2401287842@nixpkgs.nixlore.dev>
+In-Reply-To: <351945@nixpkgs.nixlore.dev>
+References: <351945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351917#pullrequestreview-2401240115
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351945#pullrequestreview-2401287842
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

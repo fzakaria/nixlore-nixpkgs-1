@@ -1,15 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpris-service: init at 2.1.2
-Date: Sun, 27 Oct 2024 14:56:17 +0000
-Message-ID: <288274.closed.1730040977@nixpkgs.nixlore.dev>
-In-Reply-To: <288274@nixpkgs.nixlore.dev>
-References: <288274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arftracksat: init at 1.0
+Date: Tue, 29 Oct 2024 12:39:23 +0000
+Message-ID: <288171.rc1820717633@nixpkgs.nixlore.dev>
+In-Reply-To: <288171.patch.15a3516073a9@nixpkgs.nixlore.dev>
+References: <288171@nixpkgs.nixlore.dev> <288171.patch.15a3516073a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288274
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288171#discussion_r1820717633
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ar/arftracksat/package.nix b/pkgs/by-name/ar/arftracksat/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    install -d $out/share/arftracksat/
+> +    install -D ../assets/* $out/share/arftracksat/
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A graphical satellite tracking software for linux";
+
+```suggestion
+    description = "Graphical satellite tracking software for Linux";
+```

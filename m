@@ -1,73 +1,48 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "jonasnick" <jonasnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.enaml: 0.17.0 -> 0.18.0
-Date: Tue, 29 Oct 2024 08:33:05 +0000
-Message-ID: <351979.r2401108653@nixpkgs.nixlore.dev>
-In-Reply-To: <351979@nixpkgs.nixlore.dev>
-References: <351979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clightning: 24.08.1 -> 24.08.2
+Date: Tue, 29 Oct 2024 08:35:06 +0000
+Message-ID: <352055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351979#pullrequestreview-2401108653
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352055
+X-GitHub-Login: jonasnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Release notes: https://github.com/jonasnick/nixpkgs/pull/new/clightning-24.08.2
 
-inkcut no longer starts with this change:
-```
-2024-10-29 09:32:00,591 | ERROR   | inkcut | Traceback (most recent call last):
-  File "/nix/store/qyjrpynnjpr73hcqmyvr0gkwxrni7y8j-inkcut-2.1.5/lib/python3.12/site-packages/inkcut/app.py", line 99, in main
-    workbench.run()
-  File "/nix/store/qyjrpynnjpr73hcqmyvr0gkwxrni7y8j-inkcut-2.1.5/lib/python3.12/site-packages/inkcut/core/workbench.py", line 161, in run
-    ui = self.get_plugin('enaml.workbench.ui')
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/f7246ka4bp99vsdplg7l4yxsdys3r3rx-python3.12-enaml-0.18.0/lib/python3.12/site-packages/enaml/workbench/workbench.py", line 144, in get_plugin
-    plugin = manifest.factory()
-             ^^^^^^^^^^^^^^^^^^
-  File "/nix/store/f7246ka4bp99vsdplg7l4yxsdys3r3rx-python3.12-enaml-0.18.0/lib/python3.12/site-packages/enaml/workbench/ui/ui_manifest.enaml", line 18, in ui_plugin_factory
-    from .ui_plugin import UIPlugin
-  File "/nix/store/f7246ka4bp99vsdplg7l4yxsdys3r3rx-python3.12-enaml-0.18.0/lib/python3.12/site-packages/enaml/workbench/ui/ui_plugin.py", line 26, in <module>
-    from .workbench_window import WorkbenchWindow
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "/nix/store/f7246ka4bp99vsdplg7l4yxsdys3r3rx-python3.12-enaml-0.18.0/lib/python3.12/site-packages/enaml/core/import_hooks.py", line 147, in exec_module
-    exec(code, module.__dict__)
-  File "/nix/store/f7246ka4bp99vsdplg7l4yxsdys3r3rx-python3.12-enaml-0.18.0/lib/python3.12/site-packages/enaml/workbench/ui/workbench_window.enaml", line 16, in 
-    def make_title(primary, workspace):
-  File "/nix/store/f7246ka4bp99vsdplg7l4yxsdys3r3rx-python3.12-enaml-0.18.0/lib/python3.12/site-packages/enaml/workbench/ui/workbench_window.enaml", line 1, in WorkbenchWindow
-    #------------------------------------------------------------------------------
-  File "/nix/store/f7246ka4bp99vsdplg7l4yxsdys3r3rx-python3.12-enaml-0.18.0/lib/python3.12/site-packages/enaml/workbench/ui/workbench_window.enaml", line 35, in WorkbenchWindow
-    objects << [w for w in [window_model.workspace.content] if w]
-ValueError: invalid end_lineno, expected >= 1, got 0
+CC @jb55 @prusnak
+## Things done
 
-Traceback (most recent call last):
-  File "/nix/store/qyjrpynnjpr73hcqmyvr0gkwxrni7y8j-inkcut-2.1.5/bin/.inkcut-wrapped", line 9, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/nix/store/qyjrpynnjpr73hcqmyvr0gkwxrni7y8j-inkcut-2.1.5/lib/python3.12/site-packages/inkcut/app.py", line 99, in main
-    workbench.run()
-  File "/nix/store/qyjrpynnjpr73hcqmyvr0gkwxrni7y8j-inkcut-2.1.5/lib/python3.12/site-packages/inkcut/core/workbench.py", line 161, in run
-    ui = self.get_plugin('enaml.workbench.ui')
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/f7246ka4bp99vsdplg7l4yxsdys3r3rx-python3.12-enaml-0.18.0/lib/python3.12/site-packages/enaml/workbench/workbench.py", line 144, in get_plugin
-    plugin = manifest.factory()
-             ^^^^^^^^^^^^^^^^^^
-  File "/nix/store/f7246ka4bp99vsdplg7l4yxsdys3r3rx-python3.12-enaml-0.18.0/lib/python3.12/site-packages/enaml/workbench/ui/ui_manifest.enaml", line 18, in ui_plugin_factory
-    from .ui_plugin import UIPlugin
-  File "/nix/store/f7246ka4bp99vsdplg7l4yxsdys3r3rx-python3.12-enaml-0.18.0/lib/python3.12/site-packages/enaml/workbench/ui/ui_plugin.py", line 26, in <module>
-    from .workbench_window import WorkbenchWindow
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "/nix/store/f7246ka4bp99vsdplg7l4yxsdys3r3rx-python3.12-enaml-0.18.0/lib/python3.12/site-packages/enaml/core/import_hooks.py", line 147, in exec_module
-    exec(code, module.__dict__)
-  File "/nix/store/f7246ka4bp99vsdplg7l4yxsdys3r3rx-python3.12-enaml-0.18.0/lib/python3.12/site-packages/enaml/workbench/ui/workbench_window.enaml", line 16, in 
-    def make_title(primary, workspace):
-  File "/nix/store/f7246ka4bp99vsdplg7l4yxsdys3r3rx-python3.12-enaml-0.18.0/lib/python3.12/site-packages/enaml/workbench/ui/workbench_window.enaml", line 1, in WorkbenchWindow
-    #------------------------------------------------------------------------------
-  File "/nix/store/f7246ka4bp99vsdplg7l4yxsdys3r3rx-python3.12-enaml-0.18.0/lib/python3.12/site-packages/enaml/workbench/ui/workbench_window.enaml", line 35, in WorkbenchWindow
-    objects << [w for w in [window_model.workspace.content] if w]
-ValueError: invalid end_lineno, expected >= 1, got 0
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352055
+base-commit: 4269b5eeb0b4b8384d1e1fa480eb600b4fb8fc55

@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-center: 0.6.1 -> 0.6.2
-Date: Tue, 29 Oct 2024 18:32:16 +0000
-Message-ID: <351653.c2445047116@nixpkgs.nixlore.dev>
-In-Reply-To: <351653@nixpkgs.nixlore.dev>
-References: <351653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 1.9.25 -> 2.0.1
+Date: Tue, 29 Oct 2024 18:34:58 +0000
+Message-ID: <351772.c2445052569@nixpkgs.nixlore.dev>
+In-Reply-To: <351772@nixpkgs.nixlore.dev>
+References: <351772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351653#issuecomment-2445047116
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351772#issuecomment-2445052569
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Omg, are my eyes deceiving me
+Ok, https://github.com/fwupd/fwupd/pull/7994 should fix the issue with applications building against libfwupd and not finding json-glib.
 
-This should go through `staging` 🙃
+There are still several failures due to changes in fwupd. I think the gnome failures are fixed on staging-next, I'm not sure about the kde and pantheon ones.

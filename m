@@ -1,43 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mitogen: 0.3.14 -> 0.3.15
-Date: Tue, 29 Oct 2024 19:57:54 +0000
-Message-ID: <352176.patch.58f0bf4c928a@nixpkgs.nixlore.dev>
-In-Reply-To: <352176@nixpkgs.nixlore.dev>
-References: <352176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aioswitcher: 4.1.0 -> 4.3.0
+Date: Tue, 29 Oct 2024 19:59:58 +0000
+Message-ID: <352170.c2445212450@nixpkgs.nixlore.dev>
+In-Reply-To: <352170@nixpkgs.nixlore.dev>
+References: <352170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352176/commits/58f0bf4c928a9ddb334422d774a045c689208f94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352170#issuecomment-2445212450
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mitogen-hq/mitogen/compare/refs/tags/v0.3.14...v0.3.15
+## `nixpkgs-review` result
 
-Changelog: https://github.com/mitogen-hq/mitogen/blob/v0.3.15/docs/changelog.rst
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352170`
+
 ---
- pkgs/development/python-modules/mitogen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/mitogen/default.nix b/pkgs/development/python-modules/mitogen/default.nix
-index 45b5018b784a..0c4e95b98d3a 100644
---- a/pkgs/development/python-modules/mitogen/default.nix
-+++ b/pkgs/development/python-modules/mitogen/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "mitogen";
--  version = "0.3.14";
-+  version = "0.3.15";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "mitogen-hq";
-     repo = "mitogen";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Gacn3EjyNq5LtjfbCczO+fqlq6+KgzxFs4d/K2xttHE=";
-+    hash = "sha256-Zj5hVkIvKdyKLCUyXwhfDy5idH3jehmgIJNahmDdvJ4=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.switcher_kis
+- python311Packages.aioswitcher
+- python311Packages.aioswitcher.dist
+- python312Packages.aioswitcher
+- python312Packages.aioswitcher.dist

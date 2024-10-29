@@ -1,27 +1,19 @@
-From: "ccdunder" <ccdunder@users.noreply.github.com>
+From: "YooLc" <YooLc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wprs: Fix missing runtime py dep.
-Date: Tue, 29 Oct 2024 15:40:38 +0000
-Message-ID: <352029.rc1821086925@nixpkgs.nixlore.dev>
-In-Reply-To: <352029.rc1820765389@nixpkgs.nixlore.dev>
-References: <352029@nixpkgs.nixlore.dev> <352029.rc1820765389@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgs.pkgsCross.riscv64.gcc14
+Date: Tue, 29 Oct 2024 15:51:32 +0000
+Message-ID: <351905.c2444681005@nixpkgs.nixlore.dev>
+In-Reply-To: <351905@nixpkgs.nixlore.dev>
+References: <351905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352029#discussion_r1821086925
-X-GitHub-Login: ccdunder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351905#issuecomment-2444681005
+X-GitHub-Login: YooLc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wp/wprs/package.nix b/pkgs/by-name/wp/wprs/package.nix
-> @@ -41,6 +50,13 @@ rustPlatform.buildRustPackage rec {
-> [...]
->      cp  wprs "$out/bin/wprs"
-> +
-> +    # wprs is a raw python script that needs a module.
-> +    wrapPythonProgramsIn "$out/bin" "${pythonPath}"
-> +  '';
-> +
-> +  passthru.tests.sanity = runCommand "wprs-sanity" { nativeBuildInputs = [ wprs ]; } ''
-> +    ${wprs}/bin/wprs -h > /dev/null && touch $out
+> it seems to be known as there is a closed pr targeting the same issue #303514 .
 
-Yeah I would prefer `testers.testVersion` but the binary doesn't have a version arg.
+Thank you, I can build `pkgs.pkgsCross.riscv64.gcc14` with the overlay in that PR.
+
+I wonder should we patch `pkgs/development/compilers/gcc/default.nix` and use gcc14 environment to compile RISC-V gcc cross package, because it need `-std=gnu++26` to build.

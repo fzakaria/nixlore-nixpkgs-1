@@ -1,22 +1,35 @@
-From: "Pablito2020" <Pablito2020@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.insightface: disable tests on aarch64
-Date: Tue, 29 Oct 2024 14:01:23 +0000
-Message-ID: <351917.c2444362071@nixpkgs.nixlore.dev>
-In-Reply-To: <351917@nixpkgs.nixlore.dev>
-References: <351917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] forgejo: 7.0.9 -> 7.0.10
+Date: Tue, 29 Oct 2024 14:06:08 +0000
+Message-ID: <351932.r2402023401@nixpkgs.nixlore.dev>
+In-Reply-To: <351932@nixpkgs.nixlore.dev>
+References: <351932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351917#issuecomment-2444362071
-X-GitHub-Login: Pablito2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351932#pullrequestreview-2402023401
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why are there three commits? The third one should have been squashed into the first one.
+Approved.
 
-> And why does the third commit touch two packages??
+The commit message is technically missing the
 
+> Release Notes: https://codeberg.org/forgejo/forgejo/milestone/8286
 
-@dotlambda Yes, my bad. I should have squashed the commits into one. Anyway, natsukium squashed them when merging the changes.
+bit, but that's okay.
+No need to fix and force push that now.
+Just something I wanted to point out, for the sake of acknowledging part of the failing backport CI check.
 
-This PR modifies two packages: insightface and immich-machine-learning (which depends on insightface and, therefore, should be aware of this change too).
+Builds on `x86_64-linux`:
+```bash
+# nix-build -A forgejo.tests
+/nix/store/zapcwj2ylg18kdkmy3br3md4qkzv1h3j-vm-test-run-forgejo-mysql
+/nix/store/jd2lmv7pan59vyxr56cnh9r2h0jv02wh-vm-test-run-forgejo-postgres
+/nix/store/jm0y4nkr95n3kf7drfb12dim98dkwdy8-vm-test-run-forgejo-sqlite3
+```
+
+thanks :)
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>

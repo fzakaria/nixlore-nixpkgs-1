@@ -1,35 +1,32 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/README: add guidelines for committers
-Date: Tue, 29 Oct 2024 11:36:26 +0000
-Message-ID: <351744.rc1820630404@nixpkgs.nixlore.dev>
-In-Reply-To: <351744.patch.77c379fc15b1@nixpkgs.nixlore.dev>
-References: <351744@nixpkgs.nixlore.dev> <351744.patch.77c379fc15b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: rewrite env building
+Date: Tue, 29 Oct 2024 11:40:47 +0000
+Message-ID: <351928.rc1820636086@nixpkgs.nixlore.dev>
+In-Reply-To: <351928.patch.a182a5324382@nixpkgs.nixlore.dev>
+References: <351928@nixpkgs.nixlore.dev> <351928.patch.a182a5324382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351744#discussion_r1820630404
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351928#discussion_r1820636086
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-> @@ -172,3 +172,39 @@ to the team without an approval by at least one existing member.
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs b/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs
+> @@ -0,0 +1,293 @@
 > [...]
-> +  references to the old attribute name with the new name and adds an alias, it
-> +  can be merged.
-> +- `libpopular: 4.3.2 -> 5.0.0` - If this PR would trigger many rebuilds and/or
-> +  target `staging`, it should probably be delayed until after the freeze-period
-> +  is over. Alternatively, if this PR is for a popular package and doesn't cause
-> +  many rebuilds, it should also be delayed to reduce risk of breakage. If a PR
-> +  includes important changes, such as security fixes, it should be brought up to
-> +  release managers.
+> +
+> +fn main() -> anyhow::Result<()> {
+> +    let filename = env::var("NIX_ATTRS_JSON_FILE")?;
+> +
+> +    let reader = File::open(filename)?;
+> +    let buf_reader = BufReader::new(reader);
+> +
+> +    let attrs: StructuredAttrsRoot = serde_json::from_reader(buf_reader)?;
+
+I expect attrs to be small and can easily fit in memory. Then we don't need streaming reading which complicates deserialization code a lot.
 
 ```suggestion
-  release managers.
-- `nixos/transmission: refactor` - If this PR adjusts the type, default value or effect of
-   options in the NixOS module, so that users must rewrite their configuration to keep
-   the current behavior unchanged, it should not be merged, as we don't have enough
-   time to collect user feedback and avoid possible breakage. However, it should be
-   accepted if the previous behavior associated with the modifications has completely
-   broken.
+    let attrs_json = fs::read_to_string(filename)?;
+    let attrs: StructuredAttrsRoot = serde_json::from_str(attrs_json)?;
 ```

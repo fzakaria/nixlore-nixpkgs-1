@@ -1,29 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/repart-image: init interactive
-Date: Tue, 29 Oct 2024 15:17:56 +0000
-Message-ID: <351699.rc1821010873@nixpkgs.nixlore.dev>
-In-Reply-To: <351699.patch.03024a95c049@nixpkgs.nixlore.dev>
-References: <351699@nixpkgs.nixlore.dev> <351699.patch.03024a95c049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.insightface: disable tests on aarch64
+Date: Tue, 29 Oct 2024 15:33:44 +0000
+Message-ID: <351917.c2444628905@nixpkgs.nixlore.dev>
+In-Reply-To: <351917@nixpkgs.nixlore.dev>
+References: <351917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351699#discussion_r1821010873
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351917#issuecomment-2444628905
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/interactive.nix b/nixos/modules/image/interactive.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +            "/EFI/BOOT/BOOT${lib.toUpper efiArch}.EFI".source = "${config.systemd.package}/lib/systemd/boot/efi/systemd-boot${efiArch}.efi";
-> +            "/EFI/systemd/systemd-bootx64.efi".source = "${config.systemd.package}/lib/systemd/boot/efi/systemd-boot${efiArch}.efi";
-> +            "/EFI/Linux/${config.system.boot.loader.ukiFile}".source = "${config.system.build.uki}/${config.system.boot.loader.ukiFile}";
-> +          };
-> +        repartConfig = {
-> +          Type = "esp";
-> +          Format = "vfat";
-> +          SizeMinBytes = if config.nixpkgs.hostPlatform.isx86_64 then "64M" else "96M";
+> This PR modifies two packages: insightface and immich-machine-learning (which depends on insightface and, therefore, should be aware of this change too).
 
-For interactive images this must be a lot larger no? This fits like 1 or 2 UKIs. 
-
-Or we need some XBOOTLDR magic
+It should still be two separate conmits!

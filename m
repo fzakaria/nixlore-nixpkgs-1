@@ -1,51 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libfprintd: 1.94.6 -> 1.94.8
-Date: Tue, 29 Oct 2024 09:18:19 +0000
-Message-ID: <344384.c2443664111@nixpkgs.nixlore.dev>
-In-Reply-To: <344384@nixpkgs.nixlore.dev>
-References: <344384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libuv: 1.48.0 -> 1.49.2
+Date: Tue, 29 Oct 2024 10:39:03 +0000
+Message-ID: <344438.r2401462906@nixpkgs.nixlore.dev>
+In-Reply-To: <344438@nixpkgs.nixlore.dev>
+References: <344438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344384#issuecomment-2443664111
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344438#pullrequestreview-2401462906
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I tried building nodejs_22 and nodejs_20 on this branch, and didn't see any failure :+1:
 
-Command: `nixpkgs-review pr 344384`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- fprintd
-- fprintd-tod
-- fprintd-tod.devdoc
-- fprintd.devdoc
-- libfprint
-- libfprint-2-tod1-vfs0090
-- libfprint.devdoc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- fprintd
-- fprintd-tod
-- fprintd-tod.devdoc
-- fprintd.devdoc
-- libfprint
-- libfprint-2-tod1-vfs0090
-- libfprint.devdoc
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+Reviewed-by: aduh95 <aduh95@users.noreply.github.com>

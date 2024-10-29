@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.bitsandbytes: 0.43.1 -> 0.43.3
-Date: Tue, 29 Oct 2024 20:38:06 +0000
-Message-ID: <343246.rc1821501302@nixpkgs.nixlore.dev>
+Date: Tue, 29 Oct 2024 20:46:46 +0000
+Message-ID: <343246.rc1821511056@nixpkgs.nixlore.dev>
 In-Reply-To: <343246.rc1821430548@nixpkgs.nixlore.dev>
 References: <343246@nixpkgs.nixlore.dev> <343246.rc1821430548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343246#discussion_r1821501302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343246#discussion_r1821511056
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (lib.getLib libcusparse)
 > +    libcusparse.lib
 
-Oh, well the last line `libcusparse.lib` is clearly a mistake and is not needing because I have added `lib.getLib libcusparse` above.
-Now, having said that, you suggest also getting rid of that and only keeping `lib.getDev libcusparse` right ?
+It works with `lib.getDev libcusparse` alone.

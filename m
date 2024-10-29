@@ -1,33 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.mypy-boto3-storagegateway: 1.35.18 -> 1.35.50
-Date: Tue, 29 Oct 2024 19:41:17 +0000
-Message-ID: <352167.patch.94a910f4805b@nixpkgs.nixlore.dev>
-In-Reply-To: <352167@nixpkgs.nixlore.dev>
-References: <352167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Update all Firefox/Thunderbird packages
+Date: Tue, 29 Oct 2024 19:44:29 +0000
+Message-ID: <352161.c2445185565@nixpkgs.nixlore.dev>
+In-Reply-To: <352161@nixpkgs.nixlore.dev>
+References: <352161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352167/commits/94a910f4805b6c350c517e2dc59d8c4d0629f21e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352161#issuecomment-2445185565
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 3dd21a56bda0..b1aad1915273 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1326,8 +1326,8 @@ rec {
-       "sha256-crU3Xc5EkSSrhBqNVS/LIQa4ssiMNtI1gNoCvhBedWs=";
- 
-   mypy-boto3-storagegateway =
--    buildMypyBoto3Package "storagegateway" "1.35.18"
--      "sha256-RiAqxt45cMOkbGjWVWufiqZcCKQm++RE3FOdZ5BFkuE=";
-+    buildMypyBoto3Package "storagegateway" "1.35.50"
-+      "sha256-60qxUQtbi+Dl2osn7zkSmpTuXf8DjTKDa3XXVsJynKE=";
- 
-   mypy-boto3-sts =
-     buildMypyBoto3Package "sts" "1.35.0"
+Rebased!

@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "lomenzel" <lomenzel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nushell_plugins_net
-Date: Tue, 29 Oct 2024 22:39:29 +0000
-Message-ID: <350952.c2445455273@nixpkgs.nixlore.dev>
-In-Reply-To: <350952@nixpkgs.nixlore.dev>
-References: <350952@nixpkgs.nixlore.dev>
+Subject: Re: utillinux got renamed to util-linux but utillinux is still used by mx-puppet-discord
+Date: Tue, 29 Oct 2024 23:44:08 +0000
+Message-ID: <350738.c2445522299@nixpkgs.nixlore.dev>
+In-Reply-To: <350738@nixpkgs.nixlore.dev>
+References: <350738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350952#issuecomment-2445455273
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350738#issuecomment-2445522299
+X-GitHub-Login: lomenzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/351440
+for me everything is working again. can this issue be closed now or is there still something missing?

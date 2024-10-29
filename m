@@ -1,15 +1,51 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] libfprintd: 1.94.6 -> 1.94.8
-Date: Tue, 29 Oct 2024 08:55:54 +0000
-Message-ID: <344384.c2443613324@nixpkgs.nixlore.dev>
+Date: Tue, 29 Oct 2024 09:18:19 +0000
+Message-ID: <344384.c2443664111@nixpkgs.nixlore.dev>
 In-Reply-To: <344384@nixpkgs.nixlore.dev>
 References: <344384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344384#issuecomment-2443613324
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344384#issuecomment-2443664111
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build fprintd-tod
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 344384`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- fprintd
+- fprintd-tod
+- fprintd-tod.devdoc
+- fprintd.devdoc
+- libfprint
+- libfprint-2-tod1-vfs0090
+- libfprint.devdoc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- fprintd
+- fprintd-tod
+- fprintd-tod.devdoc
+- fprintd.devdoc
+- libfprint
+- libfprint-2-tod1-vfs0090
+- libfprint.devdoc
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

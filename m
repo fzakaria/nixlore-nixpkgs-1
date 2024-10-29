@@ -1,47 +1,73 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.pygame-ce: 2.5.1 -> 2.5.2
-Date: Tue, 29 Oct 2024 17:45:22 +0000
-Message-ID: <352150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.pygame-ce: 2.5.1 -> 2.5.2
+Date: Tue, 29 Oct 2024 17:45:23 +0000
+Message-ID: <352150.patch.a944e83f1d64@nixpkgs.nixlore.dev>
+In-Reply-To: <352150@nixpkgs.nixlore.dev>
+References: <352150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352150/commits/a944e83f1d64e6c212623ee016e823a101905529
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/pygame-community/pygame-ce/releases/tag/2.5.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pygame-ce/default.nix      | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352150
-base-commit: e06ffb00789cea0052b653261c815d096f672040
+diff --git a/pkgs/development/python-modules/pygame-ce/default.nix b/pkgs/development/python-modules/pygame-ce/default.nix
+index 5c9e2432c822..660452bde665 100644
+--- a/pkgs/development/python-modules/pygame-ce/default.nix
++++ b/pkgs/development/python-modules/pygame-ce/default.nix
+@@ -28,7 +28,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pygame-ce";
+-  version = "2.5.1";
++  version = "2.5.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+     owner = "pygame-community";
+     repo = "pygame-ce";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-bt/6ukXZU79CWFqov9JON9ktQ/c4NKLxhX4Jif3Enxs=";
++    hash = "sha256-9e02ZfBfk18jsVDKKhMwEJiTGMG7VdBEgVh4unMJguY=";
+     # Unicode file cause different checksums on HFS+ vs. other filesystems
+     postFetch = "rm -rf $out/docs/reST";
+   };
+@@ -67,10 +67,10 @@ buildPythonPackage rec {
+     ''
+       # cython was pinned to fix windows build hangs (pygame-community/pygame-ce/pull/3015)
+       substituteInPlace pyproject.toml \
+-        --replace-fail '"cython<=3.0.10",' '"cython",' \
+-        --replace-fail '"meson<=1.5.0",' '"meson",' \
+-        --replace-fail '"sphinx<=7.2.6",' "" \
+-        --replace-fail '"ninja<=1.11.1.1",' ""
++        --replace-fail '"meson<=1.5.1",' '"meson",' \
++        --replace-fail '"ninja<=1.11.1.1",' "" \
++        --replace-fail '"cython<=3.0.11",' '"cython",' \
++        --replace-fail '"sphinx<=7.2.6",' ""
+       substituteInPlace buildconfig/config_{unix,darwin}.py \
+         --replace-fail 'from distutils' 'from setuptools._distutils'
+       substituteInPlace src_py/sysfont.py \
+@@ -151,12 +151,12 @@ buildPythonPackage rec {
+     "pygame.version"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Pygame Community Edition (CE) - library for multimedia application built on SDL";
+     homepage = "https://pyga.me/";
+     changelog = "https://github.com/pygame-community/pygame-ce/releases/tag/${version}";
+-    license = licenses.lgpl21Plus;
+-    maintainers = with maintainers; [ pbsds ];
+-    platforms = platforms.unix;
++    license = lib.licenses.lgpl21Plus;
++    maintainers = [ lib.maintainers.pbsds ];
++    platforms = lib.platforms.unix;
+   };
+ }

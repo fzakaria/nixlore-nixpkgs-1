@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pymavlink: 2.4.41 -> 2.4.42
-Date: Tue, 29 Oct 2024 21:25:59 +0000
-Message-ID: <351690.merged.1730237159@nixpkgs.nixlore.dev>
-In-Reply-To: <351690@nixpkgs.nixlore.dev>
-References: <351690@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_trayscale:_0.13.1_=E2=86=92_0.13.5?=
+Date: Tue, 29 Oct 2024 21:30:11 +0000
+Message-ID: <351632.merged.1730237411@nixpkgs.nixlore.dev>
+In-Reply-To: <351632@nixpkgs.nixlore.dev>
+References: <351632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351632
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5908775d0615085a2a1835ec56d36dc07329857e.
+Merged into master as 52f8aaf410c58a1b2fbebd9e75747e41216fb466.

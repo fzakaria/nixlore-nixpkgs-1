@@ -1,215 +1,181 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/35] darwin.system_cmds: remove code for macOS < 11
-Date: Tue, 29 Oct 2024 15:26:05 +0000
-Message-ID: <352129.patch.1c0adeb5d45b@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/35] darwin.text_cmds: remove code for macOS < 11
+Date: Tue, 29 Oct 2024 15:26:06 +0000
+Message-ID: <352129.patch.377c3ff76b3f@nixpkgs.nixlore.dev>
 In-Reply-To: <352129@nixpkgs.nixlore.dev>
 References: <352129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129/commits/1c0adeb5d45bb2afa4124ff464136fe6f9e2cf8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129/commits/377c3ff76b3f7d24220d530646afc6928d4152b1
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to pull in an additional XNU header for a tool we are now
-able to build.
 ---
- .../system_cmds/meson.build.in                | 49 +++++++------------
- .../system_cmds/package.nix                   |  8 ++-
- ...lability-checks-to-vm_purgeable_stat.patch | 42 ----------------
- 3 files changed, 20 insertions(+), 79 deletions(-)
- delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/system_cmds/patches/0001-Add-availability-checks-to-vm_purgeable_stat.patch
+ .../text_cmds/meson.build.in                  |  5 +-
+ .../text_cmds/package.nix                     | 22 ++------
+ ...ability-check-for-__collate_lookup_l.patch | 54 -------------------
+ 3 files changed, 5 insertions(+), 76 deletions(-)
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/text_cmds/patches/0001-Use-availability-check-for-__collate_lookup_l.patch
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/meson.build.in
-index 1d6647869cc6..f12b3fe41b92 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/meson.build.in
-+++ b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/meson.build.in
-@@ -76,17 +76,14 @@ install_man('accton/accton.8')
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/text_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/text_cmds/meson.build.in
+index 6f89b31236b4..c77ea6ef4ffe 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/text_cmds/meson.build.in
++++ b/pkgs/os-specific/darwin/apple-source-releases/text_cmds/meson.build.in
+@@ -18,7 +18,6 @@ fs = import('fs')
+ cc = meson.get_compiler('c')
+ 
+ bzip2 = dependency('bzip2')
+-libbsd = dependency('libbsd-overlay', required : false)
+ libmd = dependency('libmd')
+ libresolv = cc.find_library('resolv')
+ libutil = cc.find_library('util')
+@@ -81,7 +80,6 @@ install_man('cat/cat.1')
  
  executable(
-     'arch',
--    build_by_default : sdk_version.version_compare('>=11'),
-     dependencies : [ core_foundation ],
--    install : sdk_version.version_compare('>=11'),
-+    install : true,
-     sources : 'arch/arch.c',
- )
--if sdk_version.version_compare('>=11')
--    install_man(
--        'arch/arch.1',
--        'arch/machine.1',
--    )
--endif
-+install_man(
-+    'arch/arch.1',
-+    'arch/machine.1',
-+)
- 
- executable(
-     'at',
-@@ -192,8 +189,8 @@ install_man('fs_usage/fs_usage.1')
- executable(
-     'gcore',
-     # Requires XPC private APIs
--    build_by_default : false and sdk_version.version_compare('>=11'),
--    install : false and sdk_version.version_compare('>=11'),
-+    build_by_default : false,
-+    install : false,
+     'col',
+-    dependencies : [ libbsd ],
+     install : true,
      sources : [
-         'gcore/convert.c',
-         'gcore/corefile.c',
-@@ -359,13 +356,10 @@ install_man('mkfile/mkfile.8')
+         'col/col.c',
+@@ -316,7 +314,7 @@ executable(
  
  executable(
-     'mslutil',
--    build_by_default : sdk_version.version_compare('>=10.13'),
--    install : sdk_version.version_compare('>=10.13'),
-+    install : true,
-     sources : 'mslutil/mslutil.c',
+     'split',
+-    dependencies : [ libbsd, libutil ],
++    dependencies : [ libutil ],
+     install : true,
+     sources : [ 'split/split.c' ],
  )
--if sdk_version.version_compare('>=10.13')
--    install_man('mslutil/mslutil.1')
--endif
-+install_man('mslutil/mslutil.1')
+@@ -366,7 +364,6 @@ executable(
  
  executable(
-     'newgrp',
-@@ -495,8 +489,8 @@ executable('shutdown',
- executable(
-     'stackshot',
-     # Requires private entitlements
--    build_by_default : false and sdk_version.version_compare('>=10.13'),
--    install : false and sdk_version.version_compare('>=10.13'),
-+    build_by_default : false,
-+    install : false,
-     sources : 'stackshot/stackshot.c',
+     'uniq',
+-    dependencies : [ libbsd ],
+     install : true,
+     sources : [ 'uniq/uniq.c' ],
  )
- # No man pages for `stackshot`.
-@@ -520,13 +514,10 @@ install_man(
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/text_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/text_cmds/package.nix
+index e97ca8081b75..95867cad1186 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/text_cmds/package.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/text_cmds/package.nix
+@@ -1,10 +1,8 @@
+ {
+   lib,
+   apple-sdk,
+-  apple-sdk_11,
+   apple-sdk_13,
+   bzip2,
+-  libbsd,
+   libmd,
+   libresolv,
+   libutil,
+@@ -22,11 +20,9 @@ let
+   Libc = apple-sdk.sourceRelease "Libc";
+   Libc_13 = apple-sdk_13.sourceRelease "Libc";
  
- executable(
-     'taskpolicy',
--    build_by_default : sdk_version.version_compare('>=11'),
--    install : sdk_version.version_compare('>=11'),
-+    install : true,
-     sources : 'taskpolicy/taskpolicy.c',
- )
--if sdk_version.version_compare('>=11')
--    install_man('taskpolicy/taskpolicy.8')
--endif
-+install_man('taskpolicy/taskpolicy.8')
+-  # The 10.12 SDK doesn’t have the files needed in the same places or possibly at all.
+-  # Just use the 11.0 SDK to make things easier.
+-  CommonCrypto = apple-sdk_11.sourceRelease "CommonCrypto";
+-  libplatform = apple-sdk_11.sourceRelease "libplatform";
+-  xnu = apple-sdk_11.sourceRelease "xnu";
++  CommonCrypto = apple-sdk.sourceRelease "CommonCrypto";
++  libplatform = apple-sdk.sourceRelease "libplatform";
++  xnu = apple-sdk.sourceRelease "xnu";
  
- executable(
-     'vifs',
-@@ -546,13 +537,10 @@ executable(
- install_man('vipw/vipw.8')
+   privateHeaders = stdenvNoCC.mkDerivation {
+     name = "text_cmds-deps-private-headers";
+@@ -40,12 +36,6 @@ let
+         '${xnu}/libkern/os/base_private.h'
+       install -D -t "$out/include/CommonCrypto" \
+         '${CommonCrypto}/include/Private/CommonDigestSPI.h'
+-
+-      # Prevent an error when using the old availability headers from the 10.12 SDK.
+-      substituteInPlace "$out/include/CommonCrypto/CommonDigestSPI.h" \
+-        --replace-fail 'API_DEPRECATED(CC_DIGEST_DEPRECATION_WARNING, macos(10.4, 10.13), ios(5.0, 11.0))' "" \
+-        --replace-fail 'API_DEPRECATED(CC_DIGEST_DEPRECATION_WARNING, macos(10.4, 10.15), ios(5.0, 13.0))' ""
+-      touch "$out/include/CrashReporterClient.h" # Needed by older SDK `os/assumes.h`
+     '';
+   };
+ in
+@@ -59,10 +49,6 @@ mkAppleDerivation {
  
- executable('vm_purgeable_stat',
--    build_by_default : sdk_version.version_compare('>=11'),
--    install : sdk_version.version_compare('>=11'),
-+    install : true,
-     sources : 'vm_purgeable_stat/vm_purgeable_stat.c',
- )
--if sdk_version.version_compare('>=11')
--    install_man('vm_purgeable_stat/vm_purgeable_stat.1')
--endif
-+install_man('vm_purgeable_stat/vm_purgeable_stat.1')
+   xcodeHash = "sha256-dZ+yJyfflhmUyx3gitRXC115QxS87SGC4/HjMa199Ts=";
  
- executable(
-     'vm_stat',
-@@ -593,18 +581,15 @@ install_man('zic/zic.8')
- 
- executable(
-     'zlog',
--    build_by_default : sdk_version.version_compare('>=11'),
-     c_args : '-DKERN_NOT_FOUND=56',
-     dependencies : [ core_foundation, core_symbolication ],
--    install : sdk_version.version_compare('>=11'),
-+    install : true,
-     sources : [
-         'zlog/SymbolicationHelper.c',
-         'zlog/zlog.c',
-     ],
- )
--if sdk_version.version_compare('>=11')
--    install_man('zlog/zlog.1')
--endif
-+install_man('zlog/zlog.1')
- 
- executable(
-     'zprint',
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/package.nix
-index b7239730e283..f4d1b83f8c29 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/package.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/package.nix
-@@ -51,6 +51,9 @@ let
-       chmod -R u+w "$out/include/dispatch"
-       find "$out/include/dispatch" -name '*.h' -exec sed -i {} -e 's/, bridgeos([^)]*)//g' \;
- 
-+      install -D -t "$out/include/System/i386" \
-+        '${xnu}/osfmk/i386/cpu_capabilities.h'
-+
-       install -D -t "$out/include/kern" \
-         '${xnu}/osfmk/kern/debug.h'
- 
-@@ -81,11 +84,6 @@ mkAppleDerivation {
- 
-   xcodeHash = "sha256-gdtn3zNIneZKy6+X0mQ51CFVLNM6JQYLbd/lotG5/Tw=";
- 
--  patches = [
--    # Use availability checks to fall back to older APIs on older macOS versions.
--    ./patches/0001-Add-availability-checks-to-vm_purgeable_stat.patch
+-  patches = lib.optionals (lib.versionOlder (lib.getVersion apple-sdk) "11.0") [
+-    ./patches/0001-Use-availability-check-for-__collate_lookup_l.patch
 -  ];
 -
-   postPatch = ''
-     # Replace hard-coded, impure system paths with the output path in the store.
-     sed -e "s|PATH=[^;]*|PATH='$out/bin'|" -i "pagesize/pagesize.sh"
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/patches/0001-Add-availability-checks-to-vm_purgeable_stat.patch b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/patches/0001-Add-availability-checks-to-vm_purgeable_stat.patch
+   postPatch =
+     ''
+       # Improve compatiblity with libmd in nixpkgs.
+@@ -102,7 +88,7 @@ mkAppleDerivation {
+     ncurses
+     xz
+     zlib
+-  ] ++ lib.optionals (lib.versionOlder (lib.getVersion apple-sdk) "11.0") [ libbsd ];
++  ];
+ 
+   postInstall = ''
+     # Patch the shebangs to use `sh` from shell_cmds.
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/text_cmds/patches/0001-Use-availability-check-for-__collate_lookup_l.patch b/pkgs/os-specific/darwin/apple-source-releases/text_cmds/patches/0001-Use-availability-check-for-__collate_lookup_l.patch
 deleted file mode 100644
-index 08e5b68cad8f..000000000000
---- a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/patches/0001-Add-availability-checks-to-vm_purgeable_stat.patch
+index 55d24e5e27e6..000000000000
+--- a/pkgs/os-specific/darwin/apple-source-releases/text_cmds/patches/0001-Use-availability-check-for-__collate_lookup_l.patch
 +++ /dev/null
-@@ -1,42 +0,0 @@
--From 18a676bc44a8bc24374ab35a258a18049b56b6d4 Mon Sep 17 00:00:00 2001
+@@ -1,54 +0,0 @@
+-From 11ad41c2d3af88b5cf85d4bc2f5388b65e5ff347 Mon Sep 17 00:00:00 2001
 -From: Randy Eckenrode <randy@largeandhighquality.com>
--Date: Mon, 2 Sep 2024 21:46:34 -0400
--Subject: [PATCH] Add availability checks to vm_purgeable_stat
+-Date: Mon, 16 Sep 2024 12:42:59 -0400
+-Subject: [PATCH] Use availability check for __collate_lookup_l
 -
 ----
-- vm_purgeable_stat/vm_purgeable_stat.c | 12 ++++++++++--
-- 1 file changed, 10 insertions(+), 2 deletions(-)
+- tr/str.c | 17 +++++++++++++++--
+- 1 file changed, 15 insertions(+), 2 deletions(-)
 -
--diff --git a/vm_purgeable_stat/vm_purgeable_stat.c b/vm_purgeable_stat/vm_purgeable_stat.c
--index 330704d..9d9041b 100644
----- a/vm_purgeable_stat/vm_purgeable_stat.c
--+++ b/vm_purgeable_stat/vm_purgeable_stat.c
--@@ -88,7 +88,11 @@ int get_task_from_pid(int pid, task_t *task)
-- 		fprintf(stderr, "%s\n", PRIV_ERR_MSG);
-- 		return -1;
-- 	}
---	kr = task_inspect_for_pid(mach_task_self(), pid, task);
--+	if (__builtin_available(macOS 11.3, *)) {
--+		kr = task_inspect_for_pid(mach_task_self(), pid, task);
--+	} else {
--+		kr = task_for_pid(mach_task_self(), pid, task);
--+	}
-- 	if (kr != KERN_SUCCESS) {
-- 		fprintf(stderr, "Failed to get task port for pid: %d\n", pid);
-- 		return -1;
--@@ -128,7 +132,11 @@ int get_system_tasks(task_array_t *tasks, mach_msg_type_number_t *count)
-- 	vm_deallocate(mach_task_self(), (vm_address_t)psets, (vm_size_t)psetCount * sizeof(mach_port_t));
-- 
-- 	/* convert the processor-set-priv to a list of tasks for the processor set */
---	ret = processor_set_tasks_with_flavor(pset_priv, TASK_FLAVOR_INSPECT, tasks, count);
--+	if (__builtin_available(macOS 11.0, *)) {
--+		ret = processor_set_tasks_with_flavor(pset_priv, TASK_FLAVOR_INSPECT, tasks, count);
--+	} else {
--+		ret = processor_set_tasks(pset_priv, tasks, count);
--+	}
-- 	if (ret != KERN_SUCCESS) {
-- 		fprintf(stderr, "processor_set_tasks_with_flavor() failed: %s\n", mach_error_string(ret));
-- 		return -1;
+-diff --git a/tr/str.c b/tr/str.c
+-index 6a79df2..8226abe 100644
+---- a/tr/str.c
+-+++ b/tr/str.c
+-@@ -69,6 +69,7 @@ static void	genseq(STR *);
+-  * Using libc internal function __collate_lookup_l for character
+-  * equivalence
+-  */
+-+void __collate_lookup(const __darwin_wchar_t *, int *, int *, int *);
+- void __collate_lookup_l(const __darwin_wchar_t *, int *, int *, int *,
+- locale_t);
+- /*
+-@@ -255,7 +256,13 @@ genequiv(STR *s)
+-      */
+-     int tprim, tsec;
+-     int len;
+--    __collate_lookup_l(s->equiv, &len, &tprim, &tsec, LC_GLOBAL_LOCALE);
+-+    if (__builtin_available(macOS 11.0, *)) {
+-+        __collate_lookup_l(s->equiv, &len, &tprim, &tsec, LC_GLOBAL_LOCALE);
+-+    } else {
+-+        locale_t old = uselocale(LC_GLOBAL_LOCALE);
+-+        __collate_lookup(s->equiv, &len, &tprim, &tsec);
+-+        uselocale(old);
+-+    }
+-     
+-     if (tprim != -1) {
+-         for (p = 1, i = 1; i < NCHARS_SB; i++) {
+-@@ -270,7 +277,13 @@ genequiv(STR *s)
+-                  * perform lookup of primary weight and fill cache
+-                  */
+-                 int csec;
+--                __collate_lookup_l((__darwin_wchar_t *)&i, &len, &cprim, &csec, LC_GLOBAL_LOCALE);
+-+                if (__builtin_available(macOS 11.0, *)) {
+-+                    __collate_lookup_l((__darwin_wchar_t *)&i, &len, &cprim, &csec, LC_GLOBAL_LOCALE);
+-+                } else {
+-+                    locale_t old = uselocale(LC_GLOBAL_LOCALE);
+-+                    __collate_lookup((__darwin_wchar_t *)&i, &len, &cprim, &csec);
+-+                    uselocale(old);
+-+                }
+-                 collation_weight_cache[i] = cprim;
+-             }
+-             
 --- 
--2.44.1
+-2.46.0
 -

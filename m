@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.niapy: 2.3.1 -> 2.5.1
-Date: Tue, 29 Oct 2024 15:48:07 +0000
-Message-ID: <352133.patch.66a24bc77a68@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.niaaml: add missing inputs
+Date: Tue, 29 Oct 2024 15:48:08 +0000
+Message-ID: <352133.patch.a7685de5b4e8@nixpkgs.nixlore.dev>
 In-Reply-To: <352133@nixpkgs.nixlore.dev>
 References: <352133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352133/commits/66a24bc77a688b1d172be01a01a390de3b978ee3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352133/commits/a7685de5b4e81dc747dff9b5b4237cbc627ec887
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/niapy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/niaaml/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/niapy/default.nix b/pkgs/development/python-modules/niapy/default.nix
-index f7cfecd8a5c1..575ee5043044 100644
---- a/pkgs/development/python-modules/niapy/default.nix
-+++ b/pkgs/development/python-modules/niapy/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/niaaml/default.nix b/pkgs/development/python-modules/niaaml/default.nix
+index 30197c168339..e457b9c79b4c 100644
+--- a/pkgs/development/python-modules/niaaml/default.nix
++++ b/pkgs/development/python-modules/niaaml/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  loguru,
+   niapy,
+   numpy,
+   pandas,
+@@ -10,6 +11,7 @@
+   pythonOlder,
+   scikit-learn,
+   toml-adapt,
++  typer,
+ }:
  
  buildPythonPackage rec {
-   pname = "niapy";
--  version = "2.3.1";
-+  version = "2.5.1";
-   pyproject = true;
+@@ -34,10 +36,12 @@ buildPythonPackage rec {
+   ];
  
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "NiaOrg";
-     repo = "NiaPy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-cT5CU1r3LZ9ValJwRUA0PaISmF6kXAz40alXbWYogGA=";
-+    hash = "sha256-+5tXwubKdhkcv5NjO/DglK+WJfsJ3AzVx/Y/byDBmGo=";
-   };
+   propagatedBuildInputs = [
++    loguru
+     niapy
+     numpy
+     pandas
+     scikit-learn
++    typer
+   ];
  
-   build-system = [ poetry-core ];
+   # create scikit-learn and niapy deps version consistent

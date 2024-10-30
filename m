@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
-Date: Wed, 30 Oct 2024 03:49:10 +0000
-Message-ID: <348025.rc1821820935@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 03:50:25 +0000
+Message-ID: <348025.rc1821821896@nixpkgs.nixlore.dev>
 In-Reply-To: <348025@nixpkgs.nixlore.dev>
 References: <348025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1821820935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1821821896
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,13 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/README.md b/pkgs/README.md
 > @@ -741,6 +741,34 @@ stdenv.mkDerivation {
->  }
->  ```
->  
-> +### Version Testing
+> [...]
 > +
-> +Many programs provide a command-line flag that emits version information. It provides a straightforward test procedure, namely, run the program with that specific flag and verify the output.
+> +  On the other hand, `versionCheckHook` will be executed as a regular phase during the build time of the derivation, therefore it will be indirectly catched by ofBorg, working around this limitation.
 > +
-> +Nixpkgs provides two tools for this task: [`testers.testVersion`](#tester-testVersion) and [`versionCheckHook`](#versioncheckhook).
+> +- Sometimes a package triggers no errors while being built - especially when the upstream provides no unit tests-, however it fails at runtime. When such a package is not used in a regular basis, it leaves room for a silent breakage that rots in the system / profile configuration, not being noticed for long periods of time until the next usage of this package.
+> +
+> +  Although `passthru.tests` fills the same purpose, it is more prone to be forgotten by human beings; on the other hand, `versionCheckHook` will be executed as a regular phase during the build time of the derivation, therefore it will not be accidentally ignored.
+> +
+> +Despite having an almost identical functioning and a huge overlap, `versionCheckHook` and `testers.testVersion` have complementary roles, and there are no impediments for using both at the same time.
 
-This kind of tags won't work outside of nixpkgs documentation
+These should be moved back to nixpkgs documentation.

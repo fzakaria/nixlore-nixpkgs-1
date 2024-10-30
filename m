@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenTracing should be dropped
-Date: Mon, 28 Oct 2024 07:28:00 +0000
-Message-ID: <261927.c2440745751@nixpkgs.nixlore.dev>
-In-Reply-To: <261927@nixpkgs.nixlore.dev>
-References: <261927@nixpkgs.nixlore.dev>
+Subject: Re: Switching to nixpkgs-unstable breaks keyboard special function shortcut for rfkill
+Date: Wed, 30 Oct 2024 13:13:22 +0000
+Message-ID: <261880.c2447109292@nixpkgs.nixlore.dev>
+In-Reply-To: <261880@nixpkgs.nixlore.dev>
+References: <261880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261927#issuecomment-2440745751
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261880#issuecomment-2447109292
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And a single remaining dependent:
->
-> [ ] python3Packages.gevent, @bjornfor
-
-It seems to be there only for passthru.tests, for build time checking of reverse deps, to prevent breaking opentracing on gevent updates. So that reference can be removed without loss.
+I completely forgot to close this! Issue's been fixed since the fix was merged 😅

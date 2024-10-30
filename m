@@ -1,48 +1,50 @@
 From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] telegram-desktop: remove cmake flags set to default values
-Date: Wed, 30 Oct 2024 11:51:30 +0000
-Message-ID: <352359.patch.7276705cb25e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] telegram-desktop: use webkitgtk_4_1 instead of webkitgtk_6_0
+Date: Wed, 30 Oct 2024 11:51:31 +0000
+Message-ID: <352359.patch.c370dbbc60fb@nixpkgs.nixlore.dev>
 In-Reply-To: <352359@nixpkgs.nixlore.dev>
 References: <352359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352359/commits/7276705cb25ef02ff87ead34657db31b0d6b9b4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352359/commits/c370dbbc60fb491bdea4180d764549f02b276890
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This makes web bots work better on X11
 ---
- .../instant-messengers/telegram/telegram-desktop/default.nix   | 3 ---
- pkgs/by-name/_6/_64gram/package.nix                            | 1 +
- 2 files changed, 1 insertion(+), 3 deletions(-)
+ .../telegram/telegram-desktop/default.nix                   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index ddb0b8106a93..034f7093d49f 100644
+index 034f7093d49f..ce4fb65c143f 100644
 --- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -179,12 +179,9 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   cmakeFlags = [
--    (lib.cmakeBool "DESKTOP_APP_DISABLE_AUTOUPDATE" true)
-     # We're allowed to used the API ID of the Snap package:
-     (lib.cmakeFeature "TDESKTOP_API_ID" "611335")
-     (lib.cmakeFeature "TDESKTOP_API_HASH" "d524b414d21f4d37f08684c1df41ac9c")
--    # See: https://github.com/NixOS/nixpkgs/pull/130827#issuecomment-885212649
--    (lib.cmakeBool "DESKTOP_APP_USE_PACKAGED_FONTS" false)
-   ];
- 
-   installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
-diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
-index dfca50eb902e..b921efbf2dbc 100644
---- a/pkgs/by-name/_6/_64gram/package.nix
-+++ b/pkgs/by-name/_6/_64gram/package.nix
-@@ -28,6 +28,7 @@ telegram-desktop.overrideAttrs (old: rec {
-   ];
- 
-   cmakeFlags = (old.cmakeFlags or []) ++ [
-+    (lib.cmakeBool "DESKTOP_APP_DISABLE_AUTOUPDATE" true)
-     (lib.cmakeBool "disable_autoupdate" true)
-   ];
- 
+@@ -30,7 +30,7 @@
+ , range-v3
+ , tl-expected
+ , hunspell
+-, webkitgtk_6_0
++, webkitgtk_4_1
+ , jemalloc
+ , rnnoise
+ , protobuf
+@@ -83,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace Telegram/ThirdParty/libtgvoip/os/linux/AudioPulse.cpp \
+       --replace-fail '"libpulse.so.0"' '"${libpulseaudio}/lib/libpulse.so.0"'
+     substituteInPlace Telegram/lib_webview/webview/platform/linux/webview_linux_webkitgtk_library.cpp \
+-      --replace-fail '"libwebkitgtk-6.0.so.4"' '"${webkitgtk_6_0}/lib/libwebkitgtk-6.0.so.4"'
++      --replace-fail '"libwebkit2gtk-4.1.so.0"' '"${webkitgtk_4_1}/lib/libwebkit2gtk-4.1.so.0"'
+   '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace Telegram/lib_webrtc/webrtc/platform/mac/webrtc_environment_mac.mm \
+       --replace-fail kAudioObjectPropertyElementMain kAudioObjectPropertyElementMaster
+@@ -136,7 +136,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libpulseaudio
+     pipewire
+     hunspell
+-    webkitgtk_6_0
++    webkitgtk_4_1
+     jemalloc
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin (with darwin.apple_sdk_11_0.frameworks; [
+     Cocoa

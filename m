@@ -1,27 +1,37 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] darwin: set the minimum version to macOS 11.3; nixos/doc/rl-2505: announce macOS version support policy
-Date: Wed, 30 Oct 2024 03:57:07 +0000
-Message-ID: <352129.rc1821829047@nixpkgs.nixlore.dev>
-In-Reply-To: <352129.patch.685ed87eccd3@nixpkgs.nixlore.dev>
-References: <352129@nixpkgs.nixlore.dev> <352129.patch.685ed87eccd3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.faraday-agent-parameters-types: 1.7.1 -> 1.7.2
+Date: Wed, 30 Oct 2024 03:57:53 +0000
+Message-ID: <352196.c2445785459@nixpkgs.nixlore.dev>
+In-Reply-To: <352196@nixpkgs.nixlore.dev>
+References: <352196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129#discussion_r1821829047
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352196#issuecomment-2445785459
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-> @@ -66,12 +66,7 @@ makeScopeWithSplicing' {
-> [...]
->  
-> -  # Pick an SDK
-> -  apple_sdk = {
-> -    "10.12" = apple_sdk_10_12;
-> -    "11.0" = apple_sdk_11_0;
-> -  }.${stdenv.hostPlatform.darwinSdkVersion}
-> -  or (throw "Unsupported sdk: ${stdenv.hostPlatform.darwinSdkVersion}");
-> +  apple_sdk = apple_sdk_11_0;
+Result of `nixpkgs-review pr 352196` at c3d48449 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-does this need to be coupled to `darwinSdkVersion` with an assert or something? there wasn't one before I added it, which is now getting removed, and seemed like it just broke things like android and iOS eval.
+  :x: 1 package failed to build:
+
+- faraday-agent-dispatcher
+
+  :white_check_mark: 2 packages built:
+
+- python311Packages.faraday-agent-parameters-types
+- python312Packages.faraday-agent-parameters-types
+
+--------
+
+Result of `nixpkgs-review pr 352196` at c3d48449 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  :x: 1 package failed to build:
+
+- faraday-agent-dispatcher
+
+  :white_check_mark: 2 packages built:
+
+- python311Packages.faraday-agent-parameters-types
+- python312Packages.faraday-agent-parameters-types

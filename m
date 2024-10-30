@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cifs-utils: 7.0 -> 7.1
-Date: Wed, 30 Oct 2024 15:36:42 +0000
-Message-ID: <348259.merged.1730302602@nixpkgs.nixlore.dev>
-In-Reply-To: <348259@nixpkgs.nixlore.dev>
-References: <348259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kontroll: 1.0.1 -> 1.0.3
+Date: Wed, 30 Oct 2024 19:00:24 +0000
+Message-ID: <348518.rc1823225215@nixpkgs.nixlore.dev>
+In-Reply-To: <348518.patch.258d9feec6ea@nixpkgs.nixlore.dev>
+References: <348518@nixpkgs.nixlore.dev> <348518.patch.258d9feec6ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348259
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348518#discussion_r1823225215
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91bc7dadf7bf0bf3fb9203e611bd856f40fc2b66.
+> diff --git a/pkgs/by-name/ko/kontroll/package.nix b/pkgs/by-name/ko/kontroll/package.nix
+> @@ -1,25 +1,47 @@
+> [...]
+> +  cargoTestFlags = [
+> +    "--lib"
+> +    "--bins"
+> +    "--examples"
+> +  ];
+> +
+> +  # Needed for compiling the examples
+> +  checkInputs = lib.optionals stdenv.isDarwin (
+
+```suggestion
+  checkInputs = lib.optionals stdenv.hostPlatform.isDarwin (
+```

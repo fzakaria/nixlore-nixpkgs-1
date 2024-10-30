@@ -1,25 +1,17 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nagiosPlugins.openbsd_snmp3_check: init at 0.55
-Date: Tue, 29 Oct 2024 20:45:19 +0000
-Message-ID: <349598.rc1821509478@nixpkgs.nixlore.dev>
-In-Reply-To: <349598.rc1821496240@nixpkgs.nixlore.dev>
-References: <349598@nixpkgs.nixlore.dev> <349598.rc1821496240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlc: adopt
+Date: Wed, 30 Oct 2024 06:56:34 +0000
+Message-ID: <349728.c2446009679@nixpkgs.nixlore.dev>
+In-Reply-To: <349728@nixpkgs.nixlore.dev>
+References: <349728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349598#discussion_r1821509478
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349728#issuecomment-2446009679
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/nagios-plugins/openbsd_snmp3_check/default.nix b/pkgs/servers/monitoring/nagios-plugins/openbsd_snmp3_check/default.nix
-> @@ -0,0 +1,42 @@
-> +{
-> +  fetchFromGitHub,
-> +  lib,
-> +  nix-update-script,
-> +  openbsd_snmp3_check,
-> +  python3Packages,
-> +  stdenv,
+@zi3m5f
 
-My bad.
+I’m really sorry for how I handled that PR. I didn’t mean to overlook your time and effort—your input was valuable and made a real difference. I think that’s also why the new PR could be merged so quickly. Thanks for your understanding and for your contributions! :)

@@ -1,15 +1,15 @@
-From: "fynn-kropp" <fynn-kropp@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Installing Plasma Browser Integration does not add its native messaging hosts to the ./mozilla/native-messaging-hosts directory
-Date: Wed, 30 Oct 2024 15:27:58 +0000
-Message-ID: <352248.c2447550372@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 15:28:46 +0000
+Message-ID: <352248.c2447552647@nixpkgs.nixlore.dev>
 In-Reply-To: <352248@nixpkgs.nixlore.dev>
 References: <352248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352248#issuecomment-2447550372
-X-GitHub-Login: fynn-kropp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352248#issuecomment-2447552647
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to clarify, do you mean the nightly Firefox build or on NixOS Unstable?
+NixOS unstable.

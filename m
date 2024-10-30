@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amneziawg-go: init at 0.2.12
-Date: Wed, 30 Oct 2024 09:08:18 +0000
-Message-ID: <331574.c2446260728@nixpkgs.nixlore.dev>
-In-Reply-To: <331574@nixpkgs.nixlore.dev>
-References: <331574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maude: 3.3.1 -> 3.4
+Date: Wed, 30 Oct 2024 13:22:53 +0000
+Message-ID: <331988.c2447138642@nixpkgs.nixlore.dev>
+In-Reply-To: <331988@nixpkgs.nixlore.dev>
+References: <331988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331574#issuecomment-2446260728
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331988#issuecomment-2447138642
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/issues/287770
+Tamarin 1.10 is out. See #352371.

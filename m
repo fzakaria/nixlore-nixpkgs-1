@@ -1,24 +1,19 @@
-From: "eduarrrd" <eduarrrd@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: Remove ineffective capability grants.
-Date: Tue, 29 Oct 2024 23:35:49 +0000
-Message-ID: <333533.rc1821662969@nixpkgs.nixlore.dev>
-In-Reply-To: <333533.rc1799540969@nixpkgs.nixlore.dev>
-References: <333533@nixpkgs.nixlore.dev> <333533.rc1799540969@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 11:34:06 +0000
+Message-ID: <333533.r2404534457@nixpkgs.nixlore.dev>
+In-Reply-To: <333533@nixpkgs.nixlore.dev>
+References: <333533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333533#discussion_r1821662969
-X-GitHub-Login: eduarrrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333533#pullrequestreview-2404534457
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-> @@ -364,9 +364,6 @@ in
->          SystemCallFilter = defaultServiceConfig.SystemCallFilter ++ [ "@setuid mbind" ];
->          # Needs to serve web page
->          PrivateNetwork = false;
-> -      } // lib.optionalAttrs (cfg.port < 1024) {
-> -        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-> -        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
+Approved.
 
-(@fpletz explicit tagging for visibility)
+Change looks good to me :)
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>

@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.eigenpy: 3.10.0 -> 3.10.1
-Date: Wed, 30 Oct 2024 19:39:40 +0000
-Message-ID: <352449.patch.d56ec43e07d4@nixpkgs.nixlore.dev>
-In-Reply-To: <352449@nixpkgs.nixlore.dev>
-References: <352449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/scx: init module
+Date: Wed, 30 Oct 2024 19:41:14 +0000
+Message-ID: <352300.rc1823275490@nixpkgs.nixlore.dev>
+In-Reply-To: <352300.rc1823269547@nixpkgs.nixlore.dev>
+References: <352300@nixpkgs.nixlore.dev> <352300.rc1823269547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352449/commits/d56ec43e07d49d6f2f8f6bd9d0c5031d381db1ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352300#discussion_r1823275490
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/eigenpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/scheduling/scx.nix b/nixos/modules/services/scheduling/scx.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +        This service requires a kernel with the Sched-ext feature. Generally, kernel version 6.12 and later are supported. See
+> +        [kernel documentation](https://www.kernel.org/doc/html/v6.12-rc1/scheduler/sched-ext.html#switching-to-and-from-sched-ext)
+> +        for details.
+> +        :::
+> +      '';
+> +    };
+> +
+> +    package = lib.mkOption {
 
-diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
-index 307e5da468a2..cb4fcf18f263 100644
---- a/pkgs/development/python-modules/eigenpy/default.nix
-+++ b/pkgs/development/python-modules/eigenpy/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "eigenpy";
--  version = "3.10.0";
-+  version = "3.10.1";
-   pyproject = false; # Built with cmake
- 
-   src = fetchFromGitHub {
-     owner = "stack-of-tasks";
-     repo = "eigenpy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ac667pEKXcbLLzCVGKYpyCQO805qhCEf8dCnC4QwxBs=";
-+    hash = "sha256-9hKYCCKgPn1IJDezX/ARJHr5+0ridmGd1b3k/ZaVRG0=";
-   };
- 
-   outputs = [
+This was causing some issues. Can't override the description apparently.
+
+And using it like:
+
+```nix
+lib.mkPackageOption pkgs [ "scx" "full" ] { }
+```
+the description would be: "which full package to use"

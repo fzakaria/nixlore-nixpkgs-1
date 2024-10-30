@@ -1,50 +1,87 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] saw-tools: 0.1.1-20150731 -> 1.2
-Date: Wed, 30 Oct 2024 22:36:35 +0000
-Message-ID: <352477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] saw-tools: format
+Date: Wed, 30 Oct 2024 22:36:36 +0000
+Message-ID: <352477.patch.13342caa6438@nixpkgs.nixlore.dev>
+In-Reply-To: <352477@nixpkgs.nixlore.dev>
+References: <352477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352477/commits/13342caa6438459ffd382cd88c6794a53b4ab77f
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-https://github.com/GaloisInc/saw-script/blob/v1.2/CHANGES.md
-
-My main interest for this bump is to remove the last usage of `gmp4` in nixpkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sa/saw-tools/package.nix | 43 +++++++++++++++++----------
+ 1 file changed, 27 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352477
-base-commit: 56b7562802457c172bb10b88d014a3d89aa683a8
+diff --git a/pkgs/by-name/sa/saw-tools/package.nix b/pkgs/by-name/sa/saw-tools/package.nix
+index ca2e3d303571..4efe3de58735 100644
+--- a/pkgs/by-name/sa/saw-tools/package.nix
++++ b/pkgs/by-name/sa/saw-tools/package.nix
+@@ -1,26 +1,37 @@
+-{ lib, stdenv, fetchurl, gmp4, ncurses, zlib, clang }:
++{
++  lib,
++  stdenv,
++  fetchurl,
++  gmp4,
++  ncurses,
++  zlib,
++  clang,
++}:
+ 
+ let
+-  libPath = lib.makeLibraryPath
+-    [ stdenv.cc.libc
++  libPath =
++    lib.makeLibraryPath [
++      stdenv.cc.libc
+       stdenv.cc.cc
+       gmp4
+       ncurses
+       zlib
+-    ] + ":${lib.getLib stdenv.cc.cc}/lib64";
++    ]
++    + ":${lib.getLib stdenv.cc.cc}/lib64";
+ 
+   url = "https://github.com/GaloisInc/saw-script/releases/download";
+ 
+   saw-bin =
+-    if stdenv.hostPlatform.system == "i686-linux"
+-    then fetchurl {
+-      url    = url + "/v0.1.1-dev/saw-0.1.1-dev-2015-07-31-CentOS6-32.tar.gz";
+-      sha256 = "126iag5nnvndi78c921z7vjrjfwcspn1hlxwwhzmqm4rvbhhr9v9";
+-    }
+-    else fetchurl {
+-      url    = url + "/v0.1.1-dev/saw-0.1.1-dev-2015-07-31-CentOS6-64.tar.gz";
+-      sha256 = "07gyf319v6ama6n1aj96403as04bixi8mbisfy7f7va689zklflr";
+-    };
++    if stdenv.hostPlatform.system == "i686-linux" then
++      fetchurl {
++        url = url + "/v0.1.1-dev/saw-0.1.1-dev-2015-07-31-CentOS6-32.tar.gz";
++        sha256 = "126iag5nnvndi78c921z7vjrjfwcspn1hlxwwhzmqm4rvbhhr9v9";
++      }
++    else
++      fetchurl {
++        url = url + "/v0.1.1-dev/saw-0.1.1-dev-2015-07-31-CentOS6-64.tar.gz";
++        sha256 = "07gyf319v6ama6n1aj96403as04bixi8mbisfy7f7va689zklflr";
++      };
+ in
+ stdenv.mkDerivation {
+   pname = "saw-tools";
+@@ -50,10 +61,10 @@ stdenv.mkDerivation {
+ 
+   meta = {
+     description = "Tools for software verification and analysis";
+-    homepage    = "https://saw.galois.com";
++    homepage = "https://saw.galois.com";
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license     = lib.licenses.bsd3;
+-    platforms   = lib.platforms.linux;
++    license = lib.licenses.bsd3;
++    platforms = lib.platforms.linux;
+     maintainers = [ lib.maintainers.thoughtpolice ];
+   };
+ }

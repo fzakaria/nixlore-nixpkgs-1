@@ -1,15 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: init darwin
-Date: Wed, 30 Oct 2024 17:18:44 +0000
-Message-ID: <351227.merged.1730308724@nixpkgs.nixlore.dev>
-In-Reply-To: <351227@nixpkgs.nixlore.dev>
-References: <351227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.17.64 -> 2.18.15
+Date: Wed, 30 Oct 2024 19:14:51 +0000
+Message-ID: <351497.merged.1730315691@nixpkgs.nixlore.dev>
+In-Reply-To: <351497@nixpkgs.nixlore.dev>
+References: <351497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351227
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351497
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05e3b3d344c2bb880135da1b1c29be318af330be.
+Merged into master as 19b39206a70897259119c8dd17ddaaa8f8d30ca1.

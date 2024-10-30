@@ -1,23 +1,27 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ravedude: add darwin support
-Date: Wed, 30 Oct 2024 09:47:16 +0000
-Message-ID: <341988.rc1822239936@nixpkgs.nixlore.dev>
-In-Reply-To: <341988.patch.ee8e2d9ac51c@nixpkgs.nixlore.dev>
-References: <341988@nixpkgs.nixlore.dev> <341988.patch.ee8e2d9ac51c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] video-compare: init at 20250223
+Date: Wed, 30 Oct 2024 09:49:33 +0000
+Message-ID: <341767.rc1822243909@nixpkgs.nixlore.dev>
+In-Reply-To: <341767.patch.2484da95b615@nixpkgs.nixlore.dev>
+References: <341767@nixpkgs.nixlore.dev> <341767.patch.2484da95b615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341988#discussion_r1822239936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341767#discussion_r1822243909
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/ravedude/default.nix b/pkgs/development/tools/rust/ravedude/default.nix
-> @@ -19,9 +21,11 @@ rustPlatform.buildRustPackage rec {
->  
->    cargoHash = "sha256-HeFmQsgr6uHrWi6s5sMQ6n63a44Msarb5p0+wUzKFkE=";
->  
-> -  nativeBuildInputs = [ pkg-config ];
-> +  nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
+> diff --git a/pkgs/by-name/vi/video-compare/package.nix b/pkgs/by-name/vi/video-compare/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    SDL2
+> +    SDL2_ttf
+> +    ffmpeg
+> +  ];
+> +
+> +  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev SDL2}/include/SDL2";
+> +
+> +  installPhase = ''
 
-There is a merge conflict on this line.
+Should include runHook preInstall postInstall

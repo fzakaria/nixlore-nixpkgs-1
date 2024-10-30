@@ -1,15 +1,15 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: libtransmission_4 on x86_64-darwin
-Date: Tue, 29 Oct 2024 14:34:27 +0000
-Message-ID: <323464.c2444451732@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 01:49:19 +0000
+Message-ID: <323464.c2445649225@nixpkgs.nixlore.dev>
 In-Reply-To: <323464@nixpkgs.nixlore.dev>
 References: <323464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323464#issuecomment-2444451732
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323464#issuecomment-2445649225
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI this builds fine on the current `staging-next`, so I think can be closed once the current staging cycle completes
+Thanks for the heads up! I can confirm that `nix build 'github:NixOS/nixpkgs/staging-next#libtransmission_4'` succeeds. I think the SDK refactor fixed it.

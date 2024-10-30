@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "benjaminedwardwebb" <benjaminedwardwebb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmenu-rs: refactor to add variant with enabled plugins
-Date: Tue, 29 Oct 2024 07:53:34 +0000
-Message-ID: <333837.merged.1730188414@nixpkgs.nixlore.dev>
-In-Reply-To: <333837@nixpkgs.nixlore.dev>
-References: <333837@nixpkgs.nixlore.dev>
+Subject: Re: dmenu-rs: Activate all mainline plugins
+Date: Wed, 30 Oct 2024 06:00:22 +0000
+Message-ID: <333733.c2445940185@nixpkgs.nixlore.dev>
+In-Reply-To: <333733@nixpkgs.nixlore.dev>
+References: <333733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333837
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333733#issuecomment-2445940185
+X-GitHub-Login: benjaminedwardwebb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2af434b421c7c272ffad59d23a00bff86bf0733.
+@jceb a new package, `dmenu-rs-enable-plugins`, should be available in NixOS 24.11 when it's released in about a month.
+
+This was the PR that added it: https://github.com/NixOS/nixpkgs/pull/333837
+
+I hope you enjoy the plugins.

@@ -1,29 +1,32 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiftool: 12.84 -> 13.00
-Date: Wed, 30 Oct 2024 19:07:06 +0000
-Message-ID: <352441.rc1823233490@nixpkgs.nixlore.dev>
-In-Reply-To: <352441.patch.dbbd103491b2@nixpkgs.nixlore.dev>
-References: <352441@nixpkgs.nixlore.dev> <352441.patch.dbbd103491b2@nixpkgs.nixlore.dev>
+Subject: Package request: zmk-studio
+Date: Wed, 30 Oct 2024 19:07:07 +0000
+Message-ID: <352442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352441#discussion_r1823233490
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352442
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/perl-modules/ImageExifTool/default.nix b/pkgs/development/perl-modules/ImageExifTool/default.nix
-> @@ -11,15 +11,19 @@
-> [...]
-> -    hash = "sha256-sfSnx5bS7vI0KIhBOpB5VYzP6g8oi0rR7mUTxxNWEA0=";
-> +    hash = "sha256-SJV4jzT4NHZfhr5KWtWjJDP1ctdXFg7Ne2Eur17TfoQ=";
->    };
->  
->    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
->  
-> +  postPatch = ''
-> +    patchShebangs exiftool
+**Project description**
 
-Note for reviewers: exiftool shebang has been changed to `/usr/bin/env perl`
+Modern, open source keyboard firmware GUI tool.
 
-https://github.com/exiftool/exiftool/compare/12.84..13.00#diff-472839bdc5e9ec2fb7260a29e39a5fe1fbc9991b793860f184bc4a52b57d0803R1
+**Metadata**
+
+* homepage URL: https://github.com/zmkfirmware/zmk-studio
+* source URL: https://github.com/zmkfirmware/zmk-studio
+* license: Apache-2.0
+* platforms: Linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352442

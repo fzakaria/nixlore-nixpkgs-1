@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing Plasma Browser Integration does not add its native messaging hosts to the ./mozilla/native-messaging-hosts directory
-Date: Wed, 30 Oct 2024 16:31:47 +0000
-Message-ID: <352248.c2447739972@nixpkgs.nixlore.dev>
-In-Reply-To: <352248@nixpkgs.nixlore.dev>
-References: <352248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pygame-ce: 2.5.1 -> 2.5.2
+Date: Wed, 30 Oct 2024 16:34:19 +0000
+Message-ID: <352150.c2447745976@nixpkgs.nixlore.dev>
+In-Reply-To: <352150@nixpkgs.nixlore.dev>
+References: <352150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352248#issuecomment-2447739972
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352150#issuecomment-2447745976
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wrapper was refactored pretty heavily in unstable, which fixed many edge cases.
+Darwin sandbox strikes again! Reproduced the failure on master, hence this is not a regression. I'll disable the test for good measure anyway

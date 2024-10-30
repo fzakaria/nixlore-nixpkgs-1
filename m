@@ -1,46 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Wed, 30 Oct 2024 14:20:03 +0000
-Message-ID: <352387.patch.78c09e1a687a@nixpkgs.nixlore.dev>
-In-Reply-To: <352387@nixpkgs.nixlore.dev>
-References: <352387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [release-24.05] Firefox 132, Thunderbird 128.4.0 and more
+Date: Wed, 30 Oct 2024 14:23:07 +0000
+Message-ID: <352256.r2405112056@nixpkgs.nixlore.dev>
+In-Reply-To: <352256@nixpkgs.nixlore.dev>
+References: <352256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352387/commits/78c09e1a687a8bb3772182363712fdbdccb29e9f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352256#pullrequestreview-2405112056
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index c6a244127429..da29be0cfe04 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2597,13 +2597,14 @@
-       hassil
-       home-assistant-intents
-       ifaddr
-+      melnor-bluetooth
-       mutagen
-       pymicro-vad
-       pyserial
-       pyspeex-noise
-       pyudev
-       zeroconf
--    ]; # missing inputs: melnor-bluetooth
-+    ];
-     "meraki" = ps: with ps; [
-     ];
-     "mercury_nz" = ps: with ps; [
-@@ -5443,6 +5444,7 @@
-     "media_player"
-     "media_source"
-     "melcloud"
-+    "melnor"
-     "meraki"
-     "met"
-     "met_eireann"
+Changes LGTM. `betterbird` and `thunderbirdPackages.thunderbird-115` both refuse to evaluate because of `knownVulnerabilities`
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

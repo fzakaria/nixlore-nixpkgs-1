@@ -1,45 +1,110 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luna-icons: remove, as upstream does not exist anymore
-Date: Wed, 30 Oct 2024 00:26:59 +0000
-Message-ID: <352237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luna-icons: remove, as upstream does not exist anymore
+Date: Wed, 30 Oct 2024 00:27:00 +0000
+Message-ID: <352237.patch.c5f3f45b97cb@nixpkgs.nixlore.dev>
+In-Reply-To: <352237@nixpkgs.nixlore.dev>
+References: <352237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352237/commits/c5f3f45b97cb723eb3c1c0a678cee996e153cc5c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/data/icons/luna-icons/default.nix | 56 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ pkgs/top-level/all-packages.nix        |  4 --
+ 3 files changed, 1 insertion(+), 60 deletions(-)
+ delete mode 100644 pkgs/data/icons/luna-icons/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352237
-base-commit: ccd7e10e004a6e93486c1dd536f89e85d482d685
+diff --git a/pkgs/data/icons/luna-icons/default.nix b/pkgs/data/icons/luna-icons/default.nix
+deleted file mode 100644
+index 05c5092e9b42..000000000000
+--- a/pkgs/data/icons/luna-icons/default.nix
++++ /dev/null
+@@ -1,56 +0,0 @@
+-{ lib
+-, stdenvNoCC
+-, fetchFromGitHub
+-, gtk3
+-, breeze-icons
+-, hicolor-icon-theme
+-, pantheon
+-, gitUpdater
+-}:
+-
+-stdenvNoCC.mkDerivation rec {
+-  pname = "luna-icons";
+-  version = "2.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "darkomarko42";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-zxaay4hwKgb9WWhPNG/s9JekltAvRNYmObeoTJi6Po0=";
+-  };
+-
+-  nativeBuildInputs = [
+-    gtk3
+-  ];
+-
+-  propagatedBuildInputs = [
+-    breeze-icons
+-    hicolor-icon-theme
+-    pantheon.elementary-icon-theme
+-  ];
+-
+-  dontDropIconThemeCache = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/icons
+-    cp -a Luna* $out/share/icons
+-
+-    for theme in $out/share/icons/*; do
+-      gtk-update-icon-cache "$theme"
+-    done
+-
+-    runHook postInstall
+-  '';
+-
+-  passthru.updateScript = gitUpdater { };
+-
+-  meta = with lib; {
+-    description = "Icon pack based on marwaita and papirus icons";
+-    homepage = "https://github.com/darkomarko42/Luna-Icons";
+-    license = [ licenses.gpl3Only ];
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ romildo ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ac1e02b3ce72..9d658ce07de9 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -714,6 +714,7 @@ mapAliases {
+ 
+   lobster-two = throw "'lobster-two' has been renamed to/replaced by 'google-fonts'"; # Converted to throw 2024-10-17
+   lsh = throw "lsh has been removed as it had no maintainer in Nixpkgs and hasn't seen an upstream release in over a decade"; # Added 2024-08-14
++  luna-icons = throw "luna-icons has been removed as it was removed upstream"; # Added 2024-10-29
+   lv_img_conv = throw "'lv_img_conv' has been removed from nixpkgs as it is broken"; # Added 2024-06-18
+   lxd = lib.warn "lxd has been renamed to lxd-lts" lxd-lts; # Added 2024-04-01
+   lxd-unwrapped = lib.warn "lxd-unwrapped has been renamed to lxd-unwrapped-lts" lxd-unwrapped-lts; # Added 2024-04-01
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4a5d3b090784..39c5e2108c24 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27148,10 +27148,6 @@ with pkgs;
+ 
+   luculent = callPackage ../data/fonts/luculent { };
+ 
+-  luna-icons = callPackage ../data/icons/luna-icons {
+-    inherit (plasma5Packages) breeze-icons;
+-  };
+-
+   maia-icon-theme = libsForQt5.callPackage ../data/icons/maia-icon-theme { };
+ 
+   mailcap = callPackage ../data/misc/mailcap { };

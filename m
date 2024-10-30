@@ -1,87 +1,44 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos: Drop leaky inconsistent attrs from system.build.toplevel
-Date: Wed, 30 Oct 2024 13:42:26 +0000
-Message-ID: <352374.patch.06a922a621e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos: Add meta.mainProgram to system.build.toplevel
+Date: Wed, 30 Oct 2024 13:42:27 +0000
+Message-ID: <352374.patch.9d78d5c3354b@nixpkgs.nixlore.dev>
 In-Reply-To: <352374@nixpkgs.nixlore.dev>
 References: <352374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352374/commits/06a922a621e3a066464ee2f49bd6d9f262ac254a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352374/commits/9d78d5c3354b80288332fae5be81efc0133790fb
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/activation/top-level.nix | 51 ++++++++++++++++++-
- 1 file changed, 50 insertions(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2411.section.md | 1 +
+ nixos/modules/system/activation/top-level.nix     | 2 ++
+ 2 files changed, 3 insertions(+)
 
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 8123f2ca52e9..aadd6f7cd418 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -59,6 +59,7 @@
+   - The `apply` script reduces the roundtrips required when performing a remote deployment with `nixos-rebuild switch --target-host HOST`.
+   - Developers and power users can now update NixOS in a single call.
+   - Alternative NixOS deployment methods have feature parity with `nixos-rebuild`, and NixOS can evolve all of its switching logic in one place.
++  - It is now possible to update a NixOS system locally with `nix run -- <config>.config.system.build.toplevel switch`, e.g. `nix run -- ~/config#nixosConfigurations.my-machine.config.system.build.toplevel switch`.
+ 
+ - Support for mounting filesystems from block devices protected with [dm-verity](https://docs.kernel.org/admin-guide/device-mapper/verity.html)
+   was added through the `boot.initrd.systemd.dmVerity` option.
 diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index 390a756cb2d3..902974d7778d 100644
+index 902974d7778d..04def9eacdab 100644
 --- a/nixos/modules/system/activation/top-level.nix
 +++ b/nixos/modules/system/activation/top-level.nix
-@@ -97,6 +97,49 @@ let
-     '';
-   });
- 
-+  /**
-+   * The toplevel derivation may be produced either by replaceDependencies or by the normal toplevel derivation, or even `systemWithBuildDeps`.
-+   *
-+   * These are quite distinct implementations, and their implementation details leak onto the package attrset due to how `mkDerivation` works.
-+   *
-+   * This leaking creates a risk that some code may depend on an attribute that is only present in one of the derivations.
-+   * Then, when a security issue is patched with `replaceDependencies`, the code may break.
-+   *
-+   * This is not the kind of thing you want to debug when you're already dealing with a security problem, so with `lazyDerivation` we remove anything that is not strictly necessary here, or not present on each possible derivation recipe.
-+   *
-+   * Finally, `lazyDerivation` may also improve evaluation performance when toplevels are taken out of their NixOS configuration context and type-tested to see that they're derivations, _but not fully evaluated_.
-+   */
-+  setPackageAttrs = drv: lib.lazyDerivation {
-+    derivation = drv;
-+    outputs = [ "out" ];
-+    passthru = {
-+      # For `stdenv.hostPlatform`, to provide the "runtime" system type.
-+      # This info may or may not be available in `config.nixpkgs.hostPlatform` or a combination of `localSystem`,`crossSystem`, so historically `toplevel.stdenv.hostPlatform` has been the most reliable source.
-+      inherit (pkgs) stdenv;
-+      name = topLevelName;
-+      # More attributes can be added here, but only if necessary.
-+      # Generally we want to pass whole configurations around, not just `toplevel`, and doing so provides access to the whole configuration.
-+    };
-+    meta = {
-+      description = ''A built NixOS configuration or "toplevel"'';
-+      longDescription = ''
-+        This provides all the configuration files, packages, and scripts that make up a NixOS system.
-+
-+        ${if config.system.switch.enable
-+          then
-+            "This configuration can be switched to with `nixos-rebuild switch` or `nix run <config>.config.system.build.toplevel`."
-+          else
-+            "This configuration can not be switched to at runtime."
-+        }
-+      '';
-+      homepage = "https://nixos.org/nixos";
-+      available = true;
-+      name = topLevelName;
-+      position = __curPos;
-+      unsupported = false;
-+    };
-+  };
-+
- in
- 
- {
-@@ -362,7 +405,13 @@ in
+@@ -137,6 +137,8 @@ let
+       name = topLevelName;
+       position = __curPos;
+       unsupported = false;
++    } // lib.optionalAttrs config.system.switch.enable {
++      mainProgram = "apply";
      };
- 
- 
--    system.build.toplevel = if config.system.includeBuildDependencies then systemWithBuildDeps else system;
-+    system.build.toplevel =
-+      setPackageAttrs
-+        (
-+          if config.system.includeBuildDependencies
-+          then systemWithBuildDeps
-+          else system
-+        );
- 
    };
  

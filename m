@@ -1,22 +1,27 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/scx: init module
-Date: Wed, 30 Oct 2024 15:00:44 +0000
-Message-ID: <352300.rc1822821568@nixpkgs.nixlore.dev>
-In-Reply-To: <352300.patch.d19bc236cffa@nixpkgs.nixlore.dev>
-References: <352300@nixpkgs.nixlore.dev> <352300.patch.d19bc236cffa@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 15:01:22 +0000
+Message-ID: <352300.rc1822822684@nixpkgs.nixlore.dev>
+In-Reply-To: <352300.patch.3e710e6d15bd@nixpkgs.nixlore.dev>
+References: <352300@nixpkgs.nixlore.dev> <352300.patch.3e710e6d15bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352300#discussion_r1822821568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352300#discussion_r1822822684
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -27,6 +27,9 @@
->    This also allows configuring runtime settings of AMDVLK and enabling experimental features.
->  - The `moonlight-qt` package ([Moonlight game streaming](https://moonlight-stream.org/)) now has HDR support on Linux systems.
->  
-> +- [Sched-ext](https://github.com/sched-ext/scx), a Linux kernel feature to run schedulers in userspace, is now available [services.scx](options.html#opt-services.scx.enable).
+> diff --git a/nixos/modules/services/scheduling/scx.nix b/nixos/modules/services/scheduling/scx.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +        Generally, each scheduler has its own set of options. and they are
+> +        incompatible with each other.
+> +        :::
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
 
-I'd rather hold this off until kernel 6.12 is stable, at least.
+You can assert on the kernel config here, see `requiredKernelFeatures`.

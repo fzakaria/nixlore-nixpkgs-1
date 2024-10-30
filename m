@@ -1,29 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitopper: init at 0.0.16
-Date: Mon, 28 Oct 2024 22:03:03 +0000
-Message-ID: <336510.rc1819830792@nixpkgs.nixlore.dev>
-In-Reply-To: <336510.patch.fa62a40582a0@nixpkgs.nixlore.dev>
-References: <336510@nixpkgs.nixlore.dev> <336510.patch.fa62a40582a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] microcodeAmd-platomav: init at 0-unstable-2025-04-13
+Date: Wed, 30 Oct 2024 09:16:52 +0000
+Message-ID: <336331.c2446278493@nixpkgs.nixlore.dev>
+In-Reply-To: <336331@nixpkgs.nixlore.dev>
+References: <336331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336510#discussion_r1819830792
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336331#issuecomment-2446278493
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitopper/package.nix b/pkgs/by-name/gi/gitopper/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "Gitops for non-Kubernetes folks";
-> +    homepage = "https://github.com/miekg/gitopper/";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [ luftmensch-luftmensch ];
-> +    mainProgram = "gitopper";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-platforms = linux;
-
-There is a build failure for Mac.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4776

@@ -1,37 +1,15 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update request: gnupg 2.4.5 -> 2.4.7
-Date: Wed, 30 Oct 2024 15:02:02 +0000
-Message-ID: <352397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6Packages.qtbase: remove obsolete Darwin {patch,flags}
+Date: Wed, 30 Oct 2024 15:02:36 +0000
+Message-ID: <352395.c2447443369@nixpkgs.nixlore.dev>
+In-Reply-To: <352395@nixpkgs.nixlore.dev>
+References: <352395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352397
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352395#issuecomment-2447443369
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: gnupg
-- Latest released version: 2.4.7
-
-- Current version on the unstable channel: 2.4.5
-- Current version on the stable/release channel: 2.4.5
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-@fpletz @stigtsp
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/352397
+Ack

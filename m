@@ -1,19 +1,28 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.158.2 -> 0.159.5
-Date: Wed, 30 Oct 2024 17:29:05 +0000
-Message-ID: <352420.c2447884963@nixpkgs.nixlore.dev>
-In-Reply-To: <352420@nixpkgs.nixlore.dev>
-References: <352420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: fix darwin builds
+Date: Wed, 30 Oct 2024 17:29:52 +0000
+Message-ID: <352305.r2405744813@nixpkgs.nixlore.dev>
+In-Reply-To: <352305@nixpkgs.nixlore.dev>
+References: <352305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352420#issuecomment-2447884963
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352305#pullrequestreview-2405744813
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got `[ERROR] encountered 23 errors resolving licenses, unable to generate output`.
+## `nixpkgs-review` result
 
-Filled as https://github.com/zed-industries/zed/issues/19971.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Maybe we can disable the license check. EDIT: done
+Command: `nixpkgs-review pr 352305`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- wrangler
+
+Seems like ofborg is having an issue with patchelf involving musl still.

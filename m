@@ -1,37 +1,74 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "camerondugan" <camerondugan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xwayland: 24.1.3 -> 24.1.4
-Date: Wed, 30 Oct 2024 06:24:25 +0000
-Message-ID: <352289.patch.9d81428514a0@nixpkgs.nixlore.dev>
-In-Reply-To: <352289@nixpkgs.nixlore.dev>
-References: <352289@nixpkgs.nixlore.dev>
+Subject: tmuxPlugins.continuum
+Date: Wed, 30 Oct 2024 06:24:55 +0000
+Message-ID: <352290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352289/commits/9d81428514a027071791e576d32fa9164337eeaf
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352290
+X-GitHub-Login: camerondugan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lists.x.org/archives/xorg-announce/2024-October/003545.html
----
- pkgs/servers/x11/xorg/xwayland.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
-index db6d8c3259e3..8bfc01d79933 100644
---- a/pkgs/servers/x11/xorg/xwayland.nix
-+++ b/pkgs/servers/x11/xorg/xwayland.nix
-@@ -49,11 +49,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xwayland";
--  version = "24.1.3";
-+  version = "24.1.4";
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/xserver/${pname}-${version}.tar.xz";
--    hash = "sha256-3NtXpmzJsSTI+TZ2BZJiisTnRKfXsxeaqGGJrX6kyxA=";
-+    hash = "sha256-2Wp426uBn1V1AXNERESZW1Ax69zBW3ev672NvAKvNPQ=";
-   };
- 
-   postPatch = ''
+Only loads when used with home-manager. Normal programs.tmux.plugins doesn't load the plugin.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```nix
+# configuration.nix
+programs.tmux = {
+    enable = true;
+    plugins = with pkgs.tmuxPlugins; [
+    resurrect
+    continuum
+    ];
+    extraConfig = ''
+         set -g status-right 'Continuum should say 15 -> #{continuum_status}'
+    '';
+};
+```
+the way to get it to work is in home-manager:
+```nix
+# home-manager.nix
+programs.tmux = {
+    enable = true;
+    plugins = with pkgs.tmuxPlugins; [
+    resurrect
+    {
+        plugin = continuum
+        extraConfig=''
+             set -g status-right 'Continuum does say 15 -> #{continuum_status}'
+        '';
+    ];
+   
+};
+```
+### Expected behavior
+
+Continuum should load if listed in plugins list, but doesn't as evident from status-right missing what continuum would provide.
+
+### Notify maintainers
+
+@ronanmacf
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.1-zen1, NixOS, 24.05 (Uakari), 24.05.5993.cd3e8833d706`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"catppuccin, home-manager-24.05.tar.gz, nixos-24.05, nixos-hardware, plasma-manager, stable-24.05, unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352290

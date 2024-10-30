@@ -1,27 +1,26 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
-Date: Wed, 30 Oct 2024 01:39:36 +0000
-Message-ID: <348025.rc1821737502@nixpkgs.nixlore.dev>
-In-Reply-To: <348025.rc1807897764@nixpkgs.nixlore.dev>
-References: <348025@nixpkgs.nixlore.dev> <348025.rc1807897764@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 03:49:10 +0000
+Message-ID: <348025.rc1821820935@nixpkgs.nixlore.dev>
+In-Reply-To: <348025@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1821737502
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1821820935
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -739,6 +739,32 @@ stdenv.mkDerivation {
-> [...]
+> @@ -741,6 +741,34 @@ stdenv.mkDerivation {
+>  }
+>  ```
+>  
+> +### Version Testing
 > +
-> +The most notable difference between `versionCheckHook` and `testers.testVersion` is that `versionCheckHook` runs at the build time of the package, while `passthru.tests.versions` executes a whole derivation that depends on the package.
+> +Many programs provide a command-line flag that emits version information. It provides a straightforward test procedure, namely, run the program with that specific flag and verify the output.
 > +
-> +The advantages of `testers.testVersion` over `versionCheckHook` are listed at [Package tests](#var-passthru-tests-packages) already. Below we will list some advantages of `versionCheckHook` over `testers.testVersion`:
-> +
-> +- Since [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review) does not execute `passthru.tests` attributes, it will not execute `passthru.tests.version`.
-> +
-> +  On the other hand, `versionCheckPhase` will be executed as a regular phase during the build time of the derivation, therefore it will be indirectly catched by `nixpkgs-review`, working around this limitation.
+> +Nixpkgs provides two tools for this task: [`testers.testVersion`](#tester-testVersion) and [`versionCheckHook`](#versioncheckhook).
 
-Reworded.
+This kind of tags won't work outside of nixpkgs documentation

@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: 1.9.25 -> 2.0.1
-Date: Wed, 30 Oct 2024 08:20:32 +0000
-Message-ID: <351772.c2446155460@nixpkgs.nixlore.dev>
-In-Reply-To: <351772@nixpkgs.nixlore.dev>
-References: <351772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sway-unwrapped: 1.9 -> 1.10
+Date: Wed, 30 Oct 2024 08:44:59 +0000
+Message-ID: <351752.r2404021971@nixpkgs.nixlore.dev>
+In-Reply-To: <351752@nixpkgs.nixlore.dev>
+References: <351752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351772#issuecomment-2446155460
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351752#pullrequestreview-2404021971
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are still several failures due to changes in fwupd. I think the gnome failures are fixed on staging-next, I'm not sure about the kde and pantheon ones.
+Approved.
 
-Ok let's wait for it to land on `master` than. I heard that this could be happening later today.
+Doesn't seem maintainers are very active, can someone merge this?
+
+Reviewed-by: sg-qwt <sg-qwt@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: materialgram
-Date: Wed, 30 Oct 2024 06:30:38 +0000
-Message-ID: <348867.c2445977311@nixpkgs.nixlore.dev>
-In-Reply-To: <348867@nixpkgs.nixlore.dev>
-References: <348867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] grpc: add coments about updating related python packages for compatibility
+Date: Wed, 30 Oct 2024 09:03:35 +0000
+Message-ID: <349050.merged.1730279015@nixpkgs.nixlore.dev>
+In-Reply-To: <349050@nixpkgs.nixlore.dev>
+References: <349050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348867#issuecomment-2445977311
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349050
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Related to the release of Qt 6.8 (what do the relative names of the packages lead to, lol)
-
-do you have any idea how to fix it inside of nixpkgs?
+Merged into master as cb8162b2cb774ddb3650a33fdff4beac86b2c981.

@@ -1,43 +1,32 @@
-From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] kotatogram-desktop: fix build with new glib
-Date: Wed, 30 Oct 2024 11:51:39 +0000
-Message-ID: <352359.patch.87e3f9d9377d@nixpkgs.nixlore.dev>
-In-Reply-To: <352359@nixpkgs.nixlore.dev>
-References: <352359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zfp: fix build
+Date: Wed, 30 Oct 2024 12:03:22 +0000
+Message-ID: <352340.r2404626716@nixpkgs.nixlore.dev>
+In-Reply-To: <352340@nixpkgs.nixlore.dev>
+References: <352340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352359/commits/87e3f9d9377dd12c760b9f1919511e08911b207d
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352340#pullrequestreview-2404626716
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../telegram/kotatogram-desktop/default.nix                | 7 +++++++
- 1 file changed, 7 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
-index cf5566dccdbf..ad1173be2ed1 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , callPackage
- , libsForQt5
- , yasm
-@@ -43,6 +44,12 @@
-     ./macos.patch
-     ./macos-opengl.patch
-     ./macos-qt5.patch
-+    (fetchpatch {
-+      url = "https://gitlab.com/mnauw/cppgir/-/commit/c8bb1c6017a6f7f2e47bd10543aea6b3ec69a966.patch";
-+      stripLen = 1;
-+      extraPrefix = "cmake/external/glib/cppgir/";
-+      hash = "sha256-8B4h3BTG8dIlt3+uVgBI569E9eCebcor9uohtsrZpnI=";
-+    })
-   ];
- 
-   meta = with lib; {
+To ease review I think you could be a bit more descriptive than just "fix build" and a link to a log in cache:
+> ModuleNotFoundError: No module named 'distutils'
+CMake Error at python/scikit-build-cmake/FindPythonExtensions.cmake:304 (list):
+  list GET given empty list
+Call Stack (most recent call first):
+  python/CMakeLists.txt:7 (include)
+
+Then you point to LLNL/zfp#217 for your "backport" patch `./pr-217.patch` (shoudn't upstream patches be fetched?) only to see:
+
+- it really is only a partial patch for `python/scikit-build-cmake/FindPythonExtensions.cmake` only
+- PR 217 is already in the current version `1.0.1`
+- so no backport at all but a partial revert of LLNL/zfp#220
+
+That's misleading for sure ;)
+
+I think you should look into PR 220 a bit more why they undid the changes in `python/scikit-build-cmake/FindPythonExtensions.cmake`. For example they seem to add `python -m pip install setuptools` in some workflows..

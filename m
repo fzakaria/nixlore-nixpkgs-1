@@ -1,22 +1,29 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] WIP: cudaPackages.hasCudaObjects: init
-Date: Wed, 30 Oct 2024 13:44:06 +0000
-Message-ID: <351679.rc1822670990@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 13:48:36 +0000
+Message-ID: <351679.rc1822681084@nixpkgs.nixlore.dev>
 In-Reply-To: <351679@nixpkgs.nixlore.dev>
 References: <351679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351679#discussion_r1822670990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351679#discussion_r1822681084
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/cuda-modules/test-any-cuda-object/default.nix b/pkgs/development/cuda-modules/test-any-cuda-object/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +      if [[ $? -eq 0 ]] && ! grep <<<"$cuobjdump_output" -q "does not contain device code"; then
+> +        echo "found file with cuda device code: $1"
+> +        touch $out
+> +      fi
+> +    '
+> +
+> +    for package_output in "''${package_outputs[@]}"; do
+> +      fd --no-ignore --hidden --type x . "$package_output" -x bash -c "$cuobjdump_test_script" -- || true
 
-1. Location: consider putting this in https://nixos.org/manual/nixpkgs/unstable/#chap-testers or maybe keep it in cudaPackages but inherit in testers
-2. Naming: maybe `hasCudaObjects` or `hasCudaCode` or `hasCuda`?
-3. Granularity: can be left for later, but the tester could support multiple modes, namely `hasDeviceCode` (as in "any"), `hasPTX` (as in specifically PTX that can be compiled at runtime), `hasSASS` (takes a list, tests that concrete architectures are supported). Except I don't like these three names, say they're placeholders.
-4. Regarding passthru-vs-checkPhase: I think we should implement this as a checkPhase hook (because checkPhases absolutely must be separated into their own derivations) but in a way that it's easy to reuse in passthru (because it'll still take ages to separate them...)
+I'd rather we stick to `find` for setup hooks. Also `-x bash`, idk. For one thing, we could move `cuobjdump_test_script` into a a separate `writeShelLScript` that we could actually run outside the sandbox
 
-CC @ConnorBaker who probably has good ideas regarding the proper signature
+EDIT: But we can still merge the 1st iteration as it is

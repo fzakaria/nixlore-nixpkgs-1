@@ -1,17 +1,17 @@
-From: "gusgibbon" <gusgibbon@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Package openfoam-org and add openfoam NixOS module
-Date: Mon, 28 Oct 2024 12:09:58 +0000
-Message-ID: <329527.rc1818949098@nixpkgs.nixlore.dev>
-In-Reply-To: <329527.rc1815577098@nixpkgs.nixlore.dev>
-References: <329527@nixpkgs.nixlore.dev> <329527.rc1815577098@nixpkgs.nixlore.dev>
+Subject: Re: Enabling Geoclue2 should enable services.avahi
+Date: Wed, 30 Oct 2024 23:55:02 +0000
+Message-ID: <329522.c2448693154@nixpkgs.nixlore.dev>
+In-Reply-To: <329522@nixpkgs.nixlore.dev>
+References: <329522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329527#discussion_r1818949098
-X-GitHub-Login: gusgibbon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329522#issuecomment-2448693154
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openfoam-org/package.nix b/pkgs/by-name/op/openfoam-org/package.nix
+The original problem was #321121, but it looks like this can still be handled better. Maybe NMEA should be disabled by default, since most desktops & laptops don't have GPS tracking. It would at least get rid of this misleading error for most users.
 
-Now that you mention it, I think you are right in that using multiple versions should just be done through nix. I'll rewrite to use the wrapping method when I have time.
+Then if GPS support is really needed, and NMEA is explicitly enabled, Avahi could be automatically enabled.

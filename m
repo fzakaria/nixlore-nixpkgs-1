@@ -1,30 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.climate_group: init at 1.0.7
-Date: Wed, 30 Oct 2024 04:41:39 +0000
-Message-ID: <352265.rc1821864441@nixpkgs.nixlore.dev>
-In-Reply-To: <352265.patch.1568fe94f2e8@nixpkgs.nixlore.dev>
-References: <352265@nixpkgs.nixlore.dev> <352265.patch.1568fe94f2e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xorgserver: 21.1.13 -> 21.1.14
+Date: Wed, 30 Oct 2024 04:42:36 +0000
+Message-ID: <352191.c2445834292@nixpkgs.nixlore.dev>
+In-Reply-To: <352191@nixpkgs.nixlore.dev>
+References: <352191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352265#discussion_r1821864441
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352191#issuecomment-2445834292
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/climate_group/package.nix b/pkgs/servers/home-assistant/custom-components/climate_group/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +buildHomeAssistantComponent rec {
-> +  owner = "bjrnptrsn";
-> +  domain = "climate_group";
-> +  version = "1.0.7";
-> +
-> +  src = fetchFromGitHub {
-> +    inherit owner;
-> +    repo = domain;
-
-```suggestion
-    repo = "climate_group";
-```
-#277994
+We should be able to split off the xwayland change at least to target master.

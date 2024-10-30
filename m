@@ -1,15 +1,15 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/transmission: improvements
-Date: Tue, 29 Oct 2024 21:45:46 +0000
-Message-ID: <350085.c2445389407@nixpkgs.nixlore.dev>
-In-Reply-To: <350085@nixpkgs.nixlore.dev>
-References: <350085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.xknx: 3.2.0 -> 3.3.0
+Date: Wed, 30 Oct 2024 01:31:13 +0000
+Message-ID: <350154.merged.1730251873@nixpkgs.nixlore.dev>
+In-Reply-To: <350154@nixpkgs.nixlore.dev>
+References: <350154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350085#issuecomment-2445389407
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350154
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa this is no longer a breaking change.
+Merged into master as 5e7997d4697575face19841be23a447998dd8e6e.

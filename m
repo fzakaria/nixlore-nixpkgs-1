@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.walrus: 0.9.3 -> 0.9.4
-Date: Wed, 30 Oct 2024 16:27:30 +0000
-Message-ID: <352413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.walrus: 0.9.3 -> 0.9.4
+Date: Wed, 30 Oct 2024 16:27:31 +0000
+Message-ID: <352413.patch.79de2381eca7@nixpkgs.nixlore.dev>
+In-Reply-To: <352413@nixpkgs.nixlore.dev>
+References: <352413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352413/commits/79de2381eca79067508ebf1bf52a7300945f5e88
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,59 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/coleifer/walrus/compare/refs/tags/0.9.3...0.9.4
 
 Changelog: https://github.com/coleifer/walrus/blob/0.9.4/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/walrus/default.nix         | 24 +++++++------------
+ 1 file changed, 8 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352413
-base-commit: 49dc1cd2a1d3bf71182dfa617e83556017fb1596
+diff --git a/pkgs/development/python-modules/walrus/default.nix b/pkgs/development/python-modules/walrus/default.nix
+index 976037f92889..e5513ff4ac9a 100644
+--- a/pkgs/development/python-modules/walrus/default.nix
++++ b/pkgs/development/python-modules/walrus/default.nix
+@@ -1,18 +1,18 @@
+ {
+   lib,
+-  pkgs,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pkgs,
+   pythonOlder,
+   redis,
++  setuptools,
+   unittestCheckHook,
+-  fetchpatch,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "walrus";
+-  version = "0.9.3";
+-  format = "setuptools";
++  version = "0.9.4";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -20,20 +20,12 @@ buildPythonPackage rec {
+     owner = "coleifer";
+     repo = "walrus";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-jinYMGSBAY8HTg92qU/iU5vGIrrDr5SeQG0XjsBVfcc=";
++    hash = "sha256-cvoRiaGGTpZWfSE6DDT6GwDmc/TC/Z/E76Qy9Zzkpsw=";
+   };
+ 
+-  patches = [
+-    # distutils has been deprecated, this wraps its import inside a try-catch
+-    # and fallsback to a fallback import.
+-    # Should not be necessary in future versions.
+-    (fetchpatch {
+-      url = "https://github.com/coleifer/walrus/commit/79e20c89aa4015017ef8a3e0b5c27ca2731dc9b2.patch";
+-      hash = "sha256-hCpvki6SV3KYhicjjUMP4VrKMEerMjq2n1BgozXKDO8=";
+-    })
+-  ];
+-
+-  propagatedBuildInputs = [ redis ];
++  build-system = [ setuptools ];
++
++  dependencies = [ redis ];
+ 
+   nativeCheckInputs = [ unittestCheckHook ];
+ 

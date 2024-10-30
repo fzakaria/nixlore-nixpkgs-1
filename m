@@ -1,40 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Wed, 30 Oct 2024 10:01:54 +0000
-Message-ID: <352336.patch.37c20e81270e@nixpkgs.nixlore.dev>
-In-Reply-To: <352336@nixpkgs.nixlore.dev>
-References: <352336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan3: 3.5.0 -> 3.6.1
+Date: Wed, 30 Oct 2024 10:01:55 +0000
+Message-ID: <352065.c2446403969@nixpkgs.nixlore.dev>
+In-Reply-To: <352065@nixpkgs.nixlore.dev>
+References: <352065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352336/commits/37c20e81270e52e9b62a3422fc22a7e891033294
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352065#issuecomment-2446403969
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index c6a244127429..e56fd3d365d7 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -3824,7 +3824,8 @@
-       zeroconf
-     ];
-     "sensoterra" = ps: with ps; [
--    ]; # missing inputs: sensoterra
-+      sensoterra
-+    ];
-     "sentry" = ps: with ps; [
-       sentry-sdk
-     ];
-@@ -5652,6 +5653,7 @@
-     "sensor"
-     "sensorpro"
-     "sensorpush"
-+    "sensoterra"
-     "sentry"
-     "senz"
-     "seventeentrack"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352065`
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- corectrl
+- keepassxc
+- rehex
+- rnp
+- rnp.dev
+- rnp.lib
+
+  :white_check_mark: 7 packages built:
+
+- botan3
+- botan3.bin
+- botan3.dev
+- botan3.doc
+- botan3.man
+- emiluaPlugins.botan
+- esdm

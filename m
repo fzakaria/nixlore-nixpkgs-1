@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] release-lib: build packages without `meta.platforms` on all platforms
-Date: Wed, 30 Oct 2024 16:35:05 +0000
-Message-ID: <351919.merged.1730306105@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 16:36:58 +0000
+Message-ID: <351919.c2447751875@nixpkgs.nixlore.dev>
 In-Reply-To: <351919@nixpkgs.nixlore.dev>
 References: <351919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351919
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351919#issuecomment-2447751875
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as fb01d572b595daa95d983f13b489e11f8e8a234c.
+Not sure whether to kick off a `staging-next` evaluation or not. There’s an installer test issue that is currently blocking the merge into `master`.

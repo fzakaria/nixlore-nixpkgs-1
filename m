@@ -1,27 +1,24 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upgrading.chapter.md - Added NixOS-Nix version table
-Date: Mon, 28 Oct 2024 21:49:14 +0000
-Message-ID: <330293.rc1819814664@nixpkgs.nixlore.dev>
-In-Reply-To: <330293.patch.9af32ae5d514@nixpkgs.nixlore.dev>
-References: <330293@nixpkgs.nixlore.dev> <330293.patch.9af32ae5d514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: add ifc support
+Date: Wed, 30 Oct 2024 14:34:24 +0000
+Message-ID: <330190.rc1822769685@nixpkgs.nixlore.dev>
+In-Reply-To: <330190.rc1817402370@nixpkgs.nixlore.dev>
+References: <330190@nixpkgs.nixlore.dev> <330190.rc1817402370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330293#discussion_r1819814664
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330190#discussion_r1822769685
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/upgrading.chapter.md b/nixos/doc/manual/installation/upgrading.chapter.md
-> @@ -95,6 +95,30 @@ easily, so in that case you will not be able to go back to your original
-> [...]
-> +|      24.05      |    2.18       |
-> +|      23.11      |    2.18       |
-> +|      23.05      |    2.13       |
-> +|      22.11      |    2.11       |
-> +|      22.05      |    2.8        |
-> +|      21.11      |    2.3        |
-> +|      21.05      |    2.3        |
-> +|      20.09      |    2.3.11     |
+> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
+> @@ -210,6 +215,14 @@ stdenv.mkDerivation (finalAttrs: {
+>        mechanical engineering and architecture. Whether you are a hobbyist, a
+>        programmer, an experienced CAD user, a student or a teacher, you will feel
+>        right at home with FreeCAD.
+> +
 
-Was the default version really reverted to 2.3.0?
+I feel like we are mixing two orthogonal topics here : the issue you linked is about nixos options installing packages under the hood. Here I'm talking about package options that changes the derivation itself. These options are available for nix/nixpkgs itself, not only for nixos. Both are kinda related yes, but not entirely.
+
+I agree `longDescription` was probably not meant for that, but in my opinion it's still better than nothing. I'd argue to keep this commit , but as you are set on removing this, I'll amend it and put this in a README.

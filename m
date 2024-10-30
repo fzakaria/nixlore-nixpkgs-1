@@ -1,29 +1,17 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnss_nis: init at 3.2
-Date: Wed, 30 Oct 2024 10:01:05 +0000
-Message-ID: <341870.rc1822263282@nixpkgs.nixlore.dev>
-In-Reply-To: <341870.patch.e3f4aae37e1d@nixpkgs.nixlore.dev>
-References: <341870@nixpkgs.nixlore.dev> <341870.patch.e3f4aae37e1d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcipy: init at 0.6.0
+Date: Wed, 30 Oct 2024 10:01:26 +0000
+Message-ID: <341906.r2404223298@nixpkgs.nixlore.dev>
+In-Reply-To: <341906@nixpkgs.nixlore.dev>
+References: <341906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341870#discussion_r1822263282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341906#pullrequestreview-2404223298
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libnss_nis/package.nix b/pkgs/by-name/li/libnss_nis/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  outputs = [ "out" ];
-> +
-> +  meta = {
-> +    description = "NSS module for glibc, to provide NIS support for glibc.";
-> +    changelog = "https://github.com/thkukuk/${pname}/blob/master/NEWS";
-> +    homepage = "https://github.com/thkukuk/${pname}";
-> +    license = lib.licenses.lgpl21;
+Changes requested.
 
-```suggestion
-    license = lib.licenses.lgpl21Plus;
-```
+The commit message should start with `python3Packages.`

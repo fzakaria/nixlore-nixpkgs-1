@@ -1,64 +1,147 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] marwaita-pop_os: renamed to marwaita-yellow
-Date: Wed, 30 Oct 2024 00:10:38 +0000
-Message-ID: <352233.patch.2f82a95b7484@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] marwaita-yellow: move to pkgs/by-name
+Date: Wed, 30 Oct 2024 00:10:39 +0000
+Message-ID: <352233.patch.c1d73ed99fa5@nixpkgs.nixlore.dev>
 In-Reply-To: <352233@nixpkgs.nixlore.dev>
 References: <352233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352233/commits/2f82a95b74845943522cfe12551fe147cad0a6ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352233/commits/c1d73ed99fa52f781b80f3c3959b9541c2e20a59
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/themes/marwaita-pop_os/default.nix | 4 ++--
- pkgs/top-level/aliases.nix                   | 1 +
- pkgs/top-level/all-packages.nix              | 2 +-
- 3 files changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/ma/marwaita-yellow/package.nix  | 50 ++++++++++++++++++++
+ pkgs/data/themes/marwaita-pop_os/default.nix | 50 --------------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 50 insertions(+), 52 deletions(-)
+ create mode 100644 pkgs/by-name/ma/marwaita-yellow/package.nix
+ delete mode 100644 pkgs/data/themes/marwaita-pop_os/default.nix
 
-diff --git a/pkgs/data/themes/marwaita-pop_os/default.nix b/pkgs/data/themes/marwaita-pop_os/default.nix
-index 33e75cdd08c2..ff0ad55c1f0b 100644
---- a/pkgs/data/themes/marwaita-pop_os/default.nix
-+++ b/pkgs/data/themes/marwaita-pop_os/default.nix
-@@ -9,12 +9,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  pname = "marwaita-pop_os";
+diff --git a/pkgs/by-name/ma/marwaita-yellow/package.nix b/pkgs/by-name/ma/marwaita-yellow/package.nix
+new file mode 100644
+index 000000000000..ff0ad55c1f0b
+--- /dev/null
++++ b/pkgs/by-name/ma/marwaita-yellow/package.nix
+@@ -0,0 +1,50 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, gdk-pixbuf
++, gtk-engine-murrine
++, gtk_engines
++, librsvg
++, gitUpdater
++}:
++
++stdenv.mkDerivation rec {
 +  pname = "marwaita-yellow";
-   version = "17.0";
- 
-   src = fetchFromGitHub {
-     owner = "darkomarko42";
--    repo = pname;
++  version = "17.0";
++
++  src = fetchFromGitHub {
++    owner = "darkomarko42";
 +    repo = "marwaita-yellow";
-     rev = "1f3561f1231d0e9e931f93c5d59df19ed2205ce0";
-     hash = "sha256-WbCIMEWF5853TQyhq8aRoWzpsmjObm9hEc4I0pxDNOM=";
-   };
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ac1e02b3ce72..de2d45697f46 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -731,6 +731,7 @@ mapAliases {
-   marwaita-manjaro = lib.warn "marwaita-manjaro has been renamed to marwaita-teal" marwaita-teal; # Added 2024-07-08
-   marwaita-peppermint = lib.warn "marwaita-peppermint has been renamed to marwaita-red" marwaita-red; # Added 2024-07-01
-   marwaita-ubuntu = lib.warn "marwaita-ubuntu has been renamed to marwaita-orange" marwaita-orange; # Added 2024-07-08
-+  marwaita-pop_os = lib.warn "marwaita-pop_os has been renamed to marwaita-yellow" marwaita-yellow; # Added 2024-10-29
-   masari = throw "masari has been removed as it was abandoned upstream"; # Added 2024-07-11
-   mathematica9 = throw "mathematica9 has been removed as it was obsolete, broken, and depended on OpenCV 2"; # Added 2024-08-20
-   mathematica10 = throw "mathematica10 has been removed as it was obsolete, broken, and depended on OpenCV 2"; # Added 2024-08-20
++    rev = "1f3561f1231d0e9e931f93c5d59df19ed2205ce0";
++    hash = "sha256-WbCIMEWF5853TQyhq8aRoWzpsmjObm9hEc4I0pxDNOM=";
++  };
++
++  buildInputs = [
++    gdk-pixbuf
++    gtk_engines
++    librsvg
++  ];
++
++  propagatedUserEnvPkgs = [
++    gtk-engine-murrine
++  ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/themes
++    cp -a Marwaita* $out/share/themes
++    runHook postInstall
++  '';
++
++  passthru.updateScript = gitUpdater { };
++
++  meta = with lib; {
++    description = "Marwaita GTK theme with Pop_os Linux style";
++    homepage = "https://www.pling.com/p/1377894/";
++    license = licenses.gpl3Only;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.romildo ];
++  };
++}
+diff --git a/pkgs/data/themes/marwaita-pop_os/default.nix b/pkgs/data/themes/marwaita-pop_os/default.nix
+deleted file mode 100644
+index ff0ad55c1f0b..000000000000
+--- a/pkgs/data/themes/marwaita-pop_os/default.nix
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, gdk-pixbuf
+-, gtk-engine-murrine
+-, gtk_engines
+-, librsvg
+-, gitUpdater
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "marwaita-yellow";
+-  version = "17.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "darkomarko42";
+-    repo = "marwaita-yellow";
+-    rev = "1f3561f1231d0e9e931f93c5d59df19ed2205ce0";
+-    hash = "sha256-WbCIMEWF5853TQyhq8aRoWzpsmjObm9hEc4I0pxDNOM=";
+-  };
+-
+-  buildInputs = [
+-    gdk-pixbuf
+-    gtk_engines
+-    librsvg
+-  ];
+-
+-  propagatedUserEnvPkgs = [
+-    gtk-engine-murrine
+-  ];
+-
+-  dontBuild = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out/share/themes
+-    cp -a Marwaita* $out/share/themes
+-    runHook postInstall
+-  '';
+-
+-  passthru.updateScript = gitUpdater { };
+-
+-  meta = with lib; {
+-    description = "Marwaita GTK theme with Pop_os Linux style";
+-    homepage = "https://www.pling.com/p/1377894/";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.unix;
+-    maintainers = [ maintainers.romildo ];
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4a5d3b090784..388f065812a4 100644
+index 388f065812a4..2b9a559bcc9d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27170,7 +27170,7 @@ with pkgs;
+@@ -27170,8 +27170,6 @@ with pkgs;
      inherit (kdePackages) breeze-icons;
    };
  
--  marwaita-pop_os = callPackage ../data/themes/marwaita-pop_os { };
-+  marwaita-yellow = callPackage ../data/themes/marwaita-pop_os { };
- 
+-  marwaita-yellow = callPackage ../data/themes/marwaita-pop_os { };
+-
    matcha-gtk-theme = callPackage ../data/themes/matcha { };
  
+   materia-theme = callPackage ../data/themes/materia-theme { };

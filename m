@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] qt6.wrapQtAppsHook: add `qtwayland` to `propagatedBuildInputs`
-Date: Wed, 30 Oct 2024 17:10:23 +0000
-Message-ID: <352419.rc1823066806@nixpkgs.nixlore.dev>
-In-Reply-To: <352419.patch.c8aec3b28a36@nixpkgs.nixlore.dev>
-References: <352419@nixpkgs.nixlore.dev> <352419.patch.c8aec3b28a36@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 17:10:46 +0000
+Message-ID: <352419.rc1823067305@nixpkgs.nixlore.dev>
+In-Reply-To: <352419.rc1823066806@nixpkgs.nixlore.dev>
+References: <352419@nixpkgs.nixlore.dev> <352419.rc1823066806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419#discussion_r1823066806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419#discussion_r1823067305
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +`wrapQtAppsNoGuiHook` will not propagate any qt components to reduce closure size for purely command-line applications.
 
-Qt
+Also, maybe "anything but qtbase"? qtbase is technically a Qt component

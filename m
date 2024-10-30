@@ -1,15 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clair: 4.7.4 -> 4.8.0
-Date: Mon, 28 Oct 2024 21:37:27 +0000
-Message-ID: <347649.merged.1730151447@nixpkgs.nixlore.dev>
-In-Reply-To: <347649@nixpkgs.nixlore.dev>
-References: <347649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
+Date: Wed, 30 Oct 2024 01:39:36 +0000
+Message-ID: <348025.rc1821737502@nixpkgs.nixlore.dev>
+In-Reply-To: <348025.rc1807897764@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev> <348025.rc1807897764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347649
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1821737502
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db03557c4c3f7fd565b6903818b4ff242f6c6a4a.
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -739,6 +739,32 @@ stdenv.mkDerivation {
+> [...]
+> +
+> +The most notable difference between `versionCheckHook` and `testers.testVersion` is that `versionCheckHook` runs at the build time of the package, while `passthru.tests.versions` executes a whole derivation that depends on the package.
+> +
+> +The advantages of `testers.testVersion` over `versionCheckHook` are listed at [Package tests](#var-passthru-tests-packages) already. Below we will list some advantages of `versionCheckHook` over `testers.testVersion`:
+> +
+> +- Since [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review) does not execute `passthru.tests` attributes, it will not execute `passthru.tests.version`.
+> +
+> +  On the other hand, `versionCheckPhase` will be executed as a regular phase during the build time of the derivation, therefore it will be indirectly catched by `nixpkgs-review`, working around this limitation.
+
+Reworded.

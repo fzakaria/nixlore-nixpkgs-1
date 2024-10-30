@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixith" <nixith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesen: init at 2.0.0-unstable-2024-12-25
-Date: Sat, 19 Oct 2024 22:33:03 +0000
-Message-ID: <301666.c2424249557@nixpkgs.nixlore.dev>
-In-Reply-To: <301666@nixpkgs.nixlore.dev>
-References: <301666@nixpkgs.nixlore.dev>
+Subject: Re: Perlless profile conflicts with apparmor
+Date: Wed, 30 Oct 2024 17:00:38 +0000
+Message-ID: <301809.c2447815862@nixpkgs.nixlore.dev>
+In-Reply-To: <301809@nixpkgs.nixlore.dev>
+References: <301809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301666#issuecomment-2424249557
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301809#issuecomment-2447815862
+X-GitHub-Login: nixith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted to the working version, for now.
+for app armor specifically the regex could also be adjusted too `(?<!abstractions\/)perl` as a negative lookbehind, or we could look specifically for `bin/perl` instead

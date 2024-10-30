@@ -1,81 +1,96 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] piscope: init at 0.8
-Date: Wed, 30 Oct 2024 07:56:17 +0000
-Message-ID: <352308.patch.3397b0a70c8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] lgpio: init at 0.2.2
+Date: Wed, 30 Oct 2024 07:56:18 +0000
+Message-ID: <352308.patch.201c4b07578e@nixpkgs.nixlore.dev>
 In-Reply-To: <352308@nixpkgs.nixlore.dev>
 References: <352308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352308/commits/3397b0a70c8d70f42337050a6a88bd5d9a4e311b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352308/commits/201c4b07578e53eedf4020a079974a8c93946e5e
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/piscope/package.nix | 56 +++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/pi/piscope/package.nix
+ pkgs/by-name/lg/lgpio/package.nix | 71 +++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/lg/lgpio/package.nix
 
-diff --git a/pkgs/by-name/pi/piscope/package.nix b/pkgs/by-name/pi/piscope/package.nix
+diff --git a/pkgs/by-name/lg/lgpio/package.nix b/pkgs/by-name/lg/lgpio/package.nix
 new file mode 100644
-index 000000000000..8191f53aa1c9
+index 000000000000..a472ceff3136
 --- /dev/null
-+++ b/pkgs/by-name/pi/piscope/package.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/by-name/lg/lgpio/package.nix
+@@ -0,0 +1,71 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+
-+  # nativeBuildInputs
-+  pkg-config,
-+  wrapGAppsHook3,
-+  installShellFiles,
-+
-+  # buildInputs
-+  gtk3,
++  swig,
++  # If we build the python packages, these two are not null
++  buildPythonPackage ? null,
++  lgpioWithoutPython ? null,
++  # When building a python Packages, this specifies the python subproject
++  pyProject ? "",
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "piscope";
-+  version = "0.8";
++let
++  mkDerivation = if pyProject == "" then stdenv.mkDerivation else buildPythonPackage;
++in
++mkDerivation rec {
++  pname = "lgpio";
++  version = "0.2.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "joan2937";
-+    repo = "piscope";
-+    tag = "V${finalAttrs.version}";
-+    hash = "sha256-VDrx/RLSpMhyD64PmdeWVacb9LleHakcy7D6zFxeyhw=";
++    repo = "lg";
++    tag = "v${version}";
++    hash = "sha256-92lLV+EMuJj4Ul89KIFHkpPxVMr/VvKGEocYSW2tFiE=";
 +  };
-+  # Fix FHS paths
-+  postConfigure = ''
-+    substituteInPlace piscope.c \
-+      --replace /usr/share/piscope $out/share/piscope
-+  '';
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    wrapGAppsHook3
-+    installShellFiles
++  nativeBuildInputs = lib.optionals (pyProject == "PY_LGPIO") [
++    swig
 +  ];
++
++  preConfigure =
++    if pyProject != "" then
++      ''
++        cd ${pyProject}
++      ''
++    else
++      "";
++  # Emulate ldconfig when building the C API
++  postConfigure =
++    if pyProject == "" then
++      ''
++        substituteInPlace Makefile \
++          --replace ldconfig 'echo ldconfig'
++      ''
++    else
++      "";
++
++  preBuild =
++    if pyProject == "PY_LGPIO" then
++      ''
++        swig -python lgpio.i
++      ''
++    else
++      "";
++
 +  buildInputs = [
-+    gtk3
++    lgpioWithoutPython
 +  ];
-+  # Upstream's Makefile assumes FHS
-+  installPhase = ''
-+    runHook preInstall
 +
-+    installBin piscope
-+    install -D -m 0644 piscope.glade $out/share/piscope/piscope.glade
-+
-+    runHook postInstall
-+  '';
++  makeFlags = [
++    "prefix=$(out)"
++  ];
 +
 +  meta = {
-+    homepage = "http://abyz.me.uk/rpi/pigpio/piscope.html";
-+    description = "A logic analyser (digital waveform viewer) for the Raspberry";
-+    license = lib.licenses.unlicense;
++    description = "Linux C libraries and Python modules for manipulating GPIO";
++    homepage = "https://github.com/joan2937/lg";
++    license = with lib.licenses; [ unlicense ];
 +    maintainers = with lib.maintainers; [ doronbehar ];
 +    platforms = lib.platforms.linux;
 +  };
-+})
++}

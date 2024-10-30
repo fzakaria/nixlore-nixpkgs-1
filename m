@@ -1,65 +1,62 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomo" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gradle_6: mark very insecure
-Date: Wed, 30 Oct 2024 00:26:55 +0000
-Message-ID: <352236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gradle_6: mark very insecure
+Date: Wed, 30 Oct 2024 00:26:56 +0000
+Message-ID: <352236.patch.161e9a32c996@nixpkgs.nixlore.dev>
+In-Reply-To: <352236@nixpkgs.nixlore.dev>
+References: <352236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352236/commits/161e9a32c996079e5ba0cb48b96dbef1d0a43ce6
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Every Gradle before v7 (including our beloved `gradle_6`) is vulnerable to a number of vulnerabiliites:
+v6 is vulnerable to a number of vulnerabiliites:
 * CVE-2021-29429, affecting confidentiality
 * CVE-2021-29427, affecting confidentiality and can lead to dependency poisoning
 * CVE-2021-29428, a privilege escalation involving the temp dir
 * CVE-2021-32751, arbitrary code execution
-
-To mark the package insecure, I had to add a `meta` attribute that is merged into the existing `meta` produced by the package. Eval succeeds (fails with insecure warning) when I tested this.
-
-Let me know if the messages in `knownVulnerabilities` are too verbose.
-
-cc the following maintainers, whose packages won't build after this package is marked insecure:
-* armitage, @emilytrau
-* summoning-pixel-dungeon, unmaintained
-* jd-gui, @thoughtpolice
-
-Closes #132127
-Closes #147881
-Closes #124636
-Closes #124635
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/build-managers/gradle/default.nix        | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352236
-base-commit: ccd7e10e004a6e93486c1dd536f89e85d482d685
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index 52800a8694f0..970dcf2d638f 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -23,7 +23,11 @@ rec {
+         "x86_64-darwin"
+         "x86_64-linux"
+         "x86_64-windows"
+-      ]
++      ],
++
++      # Extra attributes to be merged into the resulting derivation's
++      # meta attribute.
++      meta ? {}
+     }:
+ 
+     { lib
+@@ -172,7 +176,7 @@ rec {
+         license = licenses.asl20;
+         maintainers = with maintainers; [ lorenzleutgeb liff ];
+         mainProgram = "gradle";
+-      };
++      } // meta;
+     });
+ 
+   # NOTE: Default JDKs that are hardcoded below must be LTS versions
+@@ -195,6 +199,12 @@ rec {
+     version = "6.9.4";
+     hash = "sha256-PiQCKFON6fGHcqV06ZoLqVnoPW7zUQFDgazZYxeBOJo=";
+     defaultJava = jdk11;
++    meta.knownVulnerabilities = [
++      "CVE-2021-29429: '[...]files created with open permissions in the system temporary directory can allow an attacker to access information downloaded by Gradle[...]'"
++      "CVE-2021-29427: '[...]there is a vulnerability which can lead to information disclosure and/or dependency poisoning[...] In some cases, Gradle may ignore content filters and search all repositories for dependencies. This only occurs when repository content filtering is used from within a `pluginManagement` block in a settings file.'"
++      "CVE-2021-29428: '[...]the system temporary directory can be created with open permissions that allow multiple users to create and delete files within it. Gradle builds could be vulnerable to a local privilege escalation from an attacker quickly deleting and recreating files in the system temporary directory.'"
++      "CVE-2021-32751: '[...]start scripts generated by the `application` plugin and the `gradlew` script are both vulnerable to arbitrary code execution when an attacker is able to change environment variables for the user running the script[...]'"
++    ];
+   };
+ 
+   wrapGradle = {

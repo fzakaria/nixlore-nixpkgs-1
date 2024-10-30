@@ -1,15 +1,27 @@
-From: "spease" <spease@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zfp: fix build
-Date: Wed, 30 Oct 2024 20:17:10 +0000
-Message-ID: <352340.c2448282944@nixpkgs.nixlore.dev>
-In-Reply-To: <352340@nixpkgs.nixlore.dev>
-References: <352340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/scx: init module
+Date: Wed, 30 Oct 2024 20:17:21 +0000
+Message-ID: <352300.rc1823333573@nixpkgs.nixlore.dev>
+In-Reply-To: <352300.rc1823269547@nixpkgs.nixlore.dev>
+References: <352300@nixpkgs.nixlore.dev> <352300.rc1823269547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352340#issuecomment-2448282944
-X-GitHub-Login: spease
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352300#discussion_r1823333573
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve looked over the changes, but I can’t test and there was one change (the finalAttrs one) which I don’t understand. I assume the by-name change is just taking the name from the file tree.
+> diff --git a/nixos/modules/services/scheduling/scx.nix b/nixos/modules/services/scheduling/scx.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +        This service requires a kernel with the Sched-ext feature. Generally, kernel version 6.12 and later are supported. See
+> +        [kernel documentation](https://www.kernel.org/doc/html/v6.12-rc1/scheduler/sched-ext.html#switching-to-and-from-sched-ext)
+> +        for details.
+> +        :::
+> +      '';
+> +    };
+> +
+> +    package = lib.mkOption {
+
+It would save several lines of code and docs here, but sure.

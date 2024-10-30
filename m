@@ -1,17 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.leaone-ble: init at 0.1.0
-Date: Wed, 30 Oct 2024 15:25:17 +0000
-Message-ID: <352339.r2405334161@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 15:25:43 +0000
+Message-ID: <352339.merged.1730301943@nixpkgs.nixlore.dev>
 In-Reply-To: <352339@nixpkgs.nixlore.dev>
 References: <352339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352339#pullrequestreview-2405334161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352339
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Merged into master as 650835a167745512f151e6ae65bd6a074fb5fbe3.

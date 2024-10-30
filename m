@@ -1,15 +1,16 @@
-From: "AwesomeQubic" <AwesomeQubic@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua: set mainProgram
-Date: Wed, 30 Oct 2024 15:06:04 +0000
-Message-ID: <352347.c2447453129@nixpkgs.nixlore.dev>
-In-Reply-To: <352347@nixpkgs.nixlore.dev>
-References: <352347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zfs: remove recommendations to use zfs_unstable, update deprecated `--replace`
+Date: Wed, 30 Oct 2024 15:07:27 +0000
+Message-ID: <352386.c2447457991@nixpkgs.nixlore.dev>
+In-Reply-To: <352386@nixpkgs.nixlore.dev>
+References: <352386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352347#issuecomment-2447453129
-X-GitHub-Login: AwesomeQubic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352386#issuecomment-2447457991
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto I just realized luajit is also missing `mainProgram`, welp I guess that will be my next PR
+and yet again before someone merges this, let's wait for this to be resolved in the next tag https://github.com/openzfs/zfs/issues/16631
+should be fixed by https://github.com/openzfs/zfs/pull/16678

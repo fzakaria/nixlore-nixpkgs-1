@@ -1,15 +1,49 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bug: `xdg.portal.config.sway.default` should be list
-Date: Wed, 30 Oct 2024 00:41:57 +0000
-Message-ID: <352188.c2445578318@nixpkgs.nixlore.dev>
-In-Reply-To: <352188@nixpkgs.nixlore.dev>
-References: <352188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.citra: fix broken build (ffmpeg -> ffmpeg_6)
+Date: Wed, 30 Oct 2024 00:54:21 +0000
+Message-ID: <352220.c2445589677@nixpkgs.nixlore.dev>
+In-Reply-To: <352220@nixpkgs.nixlore.dev>
+References: <352220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352188#issuecomment-2445578318
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352220#issuecomment-2445589677
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ohhhhh, you're saying you can just use merge semantics! Yeah, you're right. That would be much better.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352220`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- libretro.citra
+- retroarchFull
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- libretro.citra
+- retroarchFull
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- libretro.citra
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- libretro.citra

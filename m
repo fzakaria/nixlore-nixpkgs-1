@@ -1,30 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pydeako: init at 0.5.4
-Date: Wed, 30 Oct 2024 09:00:30 +0000
-Message-ID: <352322.c2446242691@nixpkgs.nixlore.dev>
-In-Reply-To: <352322@nixpkgs.nixlore.dev>
-References: <352322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rockbox-utility: 1.4.1 -> 1.5.1
+Date: Wed, 30 Oct 2024 09:02:12 +0000
+Message-ID: <352122.rc1822160749@nixpkgs.nixlore.dev>
+In-Reply-To: <352122.rc1821317826@nixpkgs.nixlore.dev>
+References: <352122@nixpkgs.nixlore.dev> <352122.rc1821317826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352322#issuecomment-2446242691
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352122#discussion_r1822160749
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ro/rockbox-utility/package.nix b/pkgs/by-name/ro/rockbox-utility/package.nix
+> @@ -1,74 +1,56 @@
+> [...]
+> -  #     libmkimxboot.a(mkimxboot.c.o):utils/imxtools/sbtools/misc.h:43: first defined here
+> -  # TODO: try to remove with 1.5.1 update.
+> -  env.NIX_CFLAGS_COMPILE = "-fcommon";
+> +  preConfigure = "cd utils";
+>  
+>    installPhase = ''
+> -    runHook preInstall
+> +    install -Dm 755 rbutilqt/RockboxUtility -t $out/bin/
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+To run extra commands before the regular installation phase.
 
-Command: `nixpkgs-review pr 352322`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.deako
-- python311Packages.pydeako
-- python311Packages.pydeako.dist
-- python312Packages.pydeako
-- python312Packages.pydeako.dist
+The `runHook preInstall` is here because of composability.

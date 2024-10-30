@@ -1,29 +1,27 @@
-From: "hurricanehrndz" <hurricanehrndz@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim: improve lpeg patch for darwin
-Date: Wed, 30 Oct 2024 14:57:25 +0000
-Message-ID: <351423.rc1822815087@nixpkgs.nixlore.dev>
-In-Reply-To: <351423.rc1817859372@nixpkgs.nixlore.dev>
-References: <351423@nixpkgs.nixlore.dev> <351423.rc1817859372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sphinx-lv2-theme: init at 1.4.2
+Date: Wed, 30 Oct 2024 15:04:51 +0000
+Message-ID: <351220.rc1822828897@nixpkgs.nixlore.dev>
+In-Reply-To: <351220.rc1822775794@nixpkgs.nixlore.dev>
+References: <351220@nixpkgs.nixlore.dev> <351220.rc1822775794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351423#discussion_r1822815087
-X-GitHub-Login: hurricanehrndz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351220#discussion_r1822828897
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-> @@ -1,70 +1,101 @@
+> diff --git a/pkgs/development/python-modules/sphinx-lv2-theme/default.nix b/pkgs/development/python-modules/sphinx-lv2-theme/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +      if stdenv.hostPlatform.isDarwin then
-> +        let
-> +          luaLibDir = "$out/lib/lua/${lib.versions.majorMinor luapkgs.lua.luaversion}";
-> +        in
-> +        (luapkgs.lpeg.overrideAttrs (oa: {
-> +          preConfigure = ''
-> +            # neovim wants clang .dylib
-> +            sed -i makefile -e "s/CC = gcc/CC = clang/"
+> +  fetchPypi,
+> +  sphinx,
+> +}:
+> +
+> +python3Packages.buildPythonPackage rec {
+> +  pname = "sphinx-lv2-theme";
+> +  version = "1.4.2";
+> +  format = "setuptools";
 
-Actually the makefile is really only used for Darwin, see previous PRs to this file. The linux targets are actually artifacts from the rockspec. Hence why we have to remove `lpeg.so` 
-
-So yeah ` sed -i makefile -e '/^linux:$/ {N; d;}'` this is not really required.
+Indeed, I had to.

@@ -1,15 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "LuNeder" <LuNeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.citra: fix broken build (ffmpeg -> ffmpeg_6)
-Date: Wed, 30 Oct 2024 15:13:24 +0000
-Message-ID: <352220.c2447486079@nixpkgs.nixlore.dev>
-In-Reply-To: <352220@nixpkgs.nixlore.dev>
-References: <352220@nixpkgs.nixlore.dev>
+Subject: Re: ALVR+SteamVR broken on latest unstable
+Date: Wed, 30 Oct 2024 15:14:18 +0000
+Message-ID: <352304.c2447490834@nixpkgs.nixlore.dev>
+In-Reply-To: <352304@nixpkgs.nixlore.dev>
+References: <352304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352220#issuecomment-2447486079
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352304#issuecomment-2447490834
+X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure we can switch to it, since this is a libretro fork and I don’t know that Citra ever supported libretro itself. We removed Citra proper and this libretro version is behind upstream Citra, so it surprises me that we’re choosing to still carry this, but if we do then we should try to apply the FFmpeg 7 PR from the Citra fork I linked.
+> figure out which commits exist between [273673e](https://github.com/NixOS/nixpkgs/commit/273673e839189c26130d48993d849a84199523e6)’s parent and [fb4afaa](https://github.com/NixOS/nixpkgs/commit/fb4afaa052082fe0d9f5a325047deb429e782bdf)’s parent so we could try those and know exactly which commit broke ALVR. If there's a way of listing that on GitHub or something,
+
+Apparently this might do the job: https://github.com/NixOS/nixpkgs/compare/fb4afaa052082fe0d9f5a325047deb429e782bdf...273673e839189c26130d48993d849a84199523e6
+Now there are around 800 commits in there to check, 
+
+I got some college stuff to do rn, but later today or friday I'll take a closer look at those and try some of them out

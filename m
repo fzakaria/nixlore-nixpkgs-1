@@ -1,89 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.imagehash: 4.3.1 -> 4.3.2
-Date: Wed, 30 Oct 2024 08:02:48 +0000
-Message-ID: <352313.patch.3700d6fb314e@nixpkgs.nixlore.dev>
-In-Reply-To: <352313@nixpkgs.nixlore.dev>
-References: <352313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [24.05] xwayland: 24.1.0 -> 24.1.4
+Date: Wed, 30 Oct 2024 08:03:54 +0000
+Message-ID: <352314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352313/commits/3700d6fb314e06b7480c5c728e01bc0f063677d6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352314
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: JohannesBuchner/imagehash@refs/tags/v4.3.1...v4.3.2
 
-Changelog: https://github.com/JohannesBuchner/imagehash/releases/tag/v4.3.2
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/imagehash/default.nix      | 33 ++++++++++++-------
- 1 file changed, 22 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/imagehash/default.nix b/pkgs/development/python-modules/imagehash/default.nix
-index 782aab2360d4..c53243e48f00 100644
---- a/pkgs/development/python-modules/imagehash/default.nix
-+++ b/pkgs/development/python-modules/imagehash/default.nix
-@@ -2,41 +2,52 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pytestCheckHook,
-   numpy,
--  six,
--  scipy,
-   pillow,
-+  pytestCheckHook,
-+  pythonOlder,
-   pywavelets,
-+  scipy,
-+  setuptools,
-+  six,
- }:
- 
- buildPythonPackage rec {
-   pname = "imagehash";
--  version = "4.3.1";
--  format = "setuptools";
-+  version = "4.3.2";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "JohannesBuchner";
-     repo = "imagehash";
--    rev = "v${version}";
--    hash = "sha256-Tsq10TZqnzNTuO4goKjdylN4Eqy7DNbHLjr5n3+nidM=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-/kYINT26ROlB3fIcyyR79nHKg9FsJRQsXQx0Bvl14ec=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     numpy
--    six
-     scipy
-     pillow
-     pywavelets
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    six
-+  ];
-+
-+  pythonImportsCheck = [ "imagehash" ];
- 
-   meta = with lib; {
-     description = "Python Perceptual Image Hashing Module";
--    mainProgram = "find_similar_images.py";
-     homepage = "https://github.com/JohannesBuchner/imagehash";
-+    changelog = "https://github.com/JohannesBuchner/imagehash/releases/tag/v${version}";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ e1mo ];
-+    mainProgram = "find_similar_images.py";
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352314
+base-commit: 1d8758c4c510eea51f16aa8bd41ce1e2f2ed70d7

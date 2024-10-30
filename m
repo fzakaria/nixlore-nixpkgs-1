@@ -1,66 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aioshelly: 11.4.2 -> 12.0.1
-Date: Wed, 30 Oct 2024 08:38:42 +0000
-Message-ID: <352321.patch.8e46c9bfcd9f@nixpkgs.nixlore.dev>
-In-Reply-To: <352321@nixpkgs.nixlore.dev>
-References: <352321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvas-scanner: 23.9.0 -> 23.10.0
+Date: Wed, 30 Oct 2024 08:39:38 +0000
+Message-ID: <352317.r2404010372@nixpkgs.nixlore.dev>
+In-Reply-To: <352317@nixpkgs.nixlore.dev>
+References: <352317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352321/commits/8e46c9bfcd9f14c6f473064ee18fd47cde8915e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352317#pullrequestreview-2404010372
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/home-assistant-libs/aioshelly/releases/tag/12.0.1
----
- pkgs/development/python-modules/aioshelly/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
-index a7d2a5349852..34f6b0d45677 100644
---- a/pkgs/development/python-modules/aioshelly/default.nix
-+++ b/pkgs/development/python-modules/aioshelly/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   aiohttp,
-+  aioresponses,
-   bluetooth-data-tools,
-   buildPythonPackage,
-   fetchFromGitHub,
-@@ -15,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioshelly";
--  version = "11.4.2";
-+  version = "12.0.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -24,7 +25,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "aioshelly";
-     rev = "refs/tags/${version}";
--    hash = "sha256-aJA+iE8cyUPrL2n72N8/HI8//h0qR6k/hgD34vpwI+0=";
-+    hash = "sha256-DO3y3tn+hsrTQfiBj3DtQG19SvIbXN7MuVPKlyZ4vP0=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -38,6 +39,7 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    aioresponses
-     pytest-asyncio
-     pytestCheckHook
-   ];
-@@ -48,7 +50,7 @@ buildPythonPackage rec {
-     description = "Python library to control Shelly";
-     homepage = "https://github.com/home-assistant-libs/aioshelly";
-     changelog = "https://github.com/home-assistant-libs/aioshelly/releases/tag/${version}";
--    license = with licenses; [ asl20 ];
-+    license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-   };
- }
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

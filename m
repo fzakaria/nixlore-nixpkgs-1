@@ -1,17 +1,16 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: update docker and podman anchor on CUDA section
-Date: Wed, 30 Oct 2024 13:27:16 +0000
-Message-ID: <352365.c2447154758@nixpkgs.nixlore.dev>
-In-Reply-To: <352365@nixpkgs.nixlore.dev>
-References: <352365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: set mainProgram
+Date: Wed, 30 Oct 2024 13:31:37 +0000
+Message-ID: <352347.c2447171645@nixpkgs.nixlore.dev>
+In-Reply-To: <352347@nixpkgs.nixlore.dev>
+References: <352347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352365#issuecomment-2447154758
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352347#issuecomment-2447171645
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As promised I'll check how to improve the implementation with a proper closure support.
-
-I forget if I mentioned but it's a similar problem in `nix-required-mounts` (it's using `exportReferencesGraph` but it could be still more general than that) and we should probably write a more abstract tool solving both tasks so we can test it better...
+I dont think it's necessary. I find `${lua}/bin/lua` clearer/less magical than `${lib.getExe lua}` for instance (and I dont know of many instances of such). It could make a difference when you use luajit instead of lua but even then we have a symlink lua -> luajit.
+I am just waiting for eval before merge

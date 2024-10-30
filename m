@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fynn-kropp" <fynn-kropp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.py-improv-ble-client: init at 1.0.4
-Date: Wed, 30 Oct 2024 15:24:28 +0000
-Message-ID: <352341.merged.1730301868@nixpkgs.nixlore.dev>
-In-Reply-To: <352341@nixpkgs.nixlore.dev>
-References: <352341@nixpkgs.nixlore.dev>
+Subject: Re: Installing Plasma Browser Integration does not add its native messaging hosts to the ./mozilla/native-messaging-hosts directory
+Date: Wed, 30 Oct 2024 15:24:43 +0000
+Message-ID: <352248.c2447538464@nixpkgs.nixlore.dev>
+In-Reply-To: <352248@nixpkgs.nixlore.dev>
+References: <352248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352341
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352248#issuecomment-2447538464
+X-GitHub-Login: fynn-kropp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 061ac82f86202a33da85ddcd37af09aa3c97ad36.
+Give me a minute, will do.

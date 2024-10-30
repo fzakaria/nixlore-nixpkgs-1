@@ -1,17 +1,29 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.17.64 -> 2.18.15
-Date: Wed, 30 Oct 2024 13:53:00 +0000
-Message-ID: <351497.r2405007370@nixpkgs.nixlore.dev>
-In-Reply-To: <351497@nixpkgs.nixlore.dev>
-References: <351497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sphinx-lv2-theme: init at 1.4.2
+Date: Wed, 30 Oct 2024 14:37:18 +0000
+Message-ID: <351220.rc1822774851@nixpkgs.nixlore.dev>
+In-Reply-To: <351220.patch.34fe58c3a134@nixpkgs.nixlore.dev>
+References: <351220@nixpkgs.nixlore.dev> <351220.patch.34fe58c3a134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351497#pullrequestreview-2405007370
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351220#discussion_r1822774851
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/sphinx-lv2-theme/default.nix b/pkgs/development/python-modules/sphinx-lv2-theme/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    pname = "sphinx_lv2_theme";
+> +    inherit version;
+> +    hash = "sha256-Sgma4gxCcXnAzwgfAdU2alVHeEgNicLXegM0Z+BufDg=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
 
-Reviewed-by: devusb <devusb@users.noreply.github.com>
+```suggestion
+  dependencies = [
+```

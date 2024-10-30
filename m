@@ -1,17 +1,46 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-scissors: init at 2024-10-30
-Date: Wed, 30 Oct 2024 08:25:36 +0000
-Message-ID: <352245.c2446163909@nixpkgs.nixlore.dev>
-In-Reply-To: <352245@nixpkgs.nixlore.dev>
-References: <352245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.imagehash: 4.3.1 -> 4.3.2
+Date: Wed, 30 Oct 2024 08:26:07 +0000
+Message-ID: <352313.c2446164793@nixpkgs.nixlore.dev>
+In-Reply-To: <352313@nixpkgs.nixlore.dev>
+References: <352313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352245#issuecomment-2446163909
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352313#issuecomment-2446164793
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-README says that it depends on telescope.
-Could you start by adding an `nvimRequireCheck` in `overrides.nix` ?
-If `telescope-nvim` is really needed, then add it to the `dependencies`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352313`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- ghunt
+- ghunt.dist
+- paperless-ngx
+- python311Packages.cleanlab
+- python311Packages.cleanlab.dist
+- python311Packages.cleanvision
+- python311Packages.cleanvision.dist
+- python311Packages.imagehash
+- python311Packages.imagehash.dist
+- python311Packages.visions
+- python311Packages.visions.dist
+- python311Packages.ydata-profiling
+- python311Packages.ydata-profiling.dist
+- python312Packages.cleanvision
+- python312Packages.cleanvision.dist
+- python312Packages.imagehash
+- python312Packages.imagehash.dist
+- python312Packages.visions
+- python312Packages.visions.dist
+- python312Packages.ydata-profiling
+- python312Packages.ydata-profiling.dist

@@ -1,31 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.latexrestricted: 0.5.0 -> 0.6.0
-Date: Wed, 30 Oct 2024 04:07:04 +0000
-Message-ID: <352263.c2445795744@nixpkgs.nixlore.dev>
-In-Reply-To: <352263@nixpkgs.nixlore.dev>
-References: <352263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aioswitcher: 4.1.0 -> 4.3.0
+Date: Wed, 30 Oct 2024 04:09:55 +0000
+Message-ID: <352170.c2445798734@nixpkgs.nixlore.dev>
+In-Reply-To: <352170@nixpkgs.nixlore.dev>
+References: <352170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352263#issuecomment-2445795744
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352170#issuecomment-2445798734
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 352263` at 5d5f5cb6 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## `nixpkgs-review` result
 
-  :white_check_mark: 3 packages built:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- latexminted
-- python311Packages.latexrestricted
-- python312Packages.latexrestricted
+Command: `nixpkgs-review pr 352170`
 
---------
+---
+### `aarch64-darwin`
 
-Result of `nixpkgs-review pr 352263` at 5d5f5cb6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  :white_check_mark: 4 packages built:
 
-  :white_check_mark: 3 packages built:
-
-- latexminted
-- python311Packages.latexrestricted
-- python312Packages.latexrestricted
+- python311Packages.aioswitcher
+- python311Packages.aioswitcher.dist
+- python312Packages.aioswitcher
+- python312Packages.aioswitcher.dist

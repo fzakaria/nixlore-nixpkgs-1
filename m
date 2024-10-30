@@ -1,184 +1,63 @@
 From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] telegram-desktop: update dependencies
-Date: Wed, 30 Oct 2024 11:51:32 +0000
-Message-ID: <352359.patch.1bbd3d698173@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] telegram-desktop: allow to build without webkitgtk
+Date: Wed, 30 Oct 2024 11:51:33 +0000
+Message-ID: <352359.patch.d33abd9e24a2@nixpkgs.nixlore.dev>
 In-Reply-To: <352359@nixpkgs.nixlore.dev>
 References: <352359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352359/commits/1bbd3d6981730ecac13e9002e8c59687a78d6445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352359/commits/d33abd9e24a2b6bf7a47bb3bb228d32f18594e68
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quite a lot of current dependencies are not used by the application while some new optional dependencies are missing leading to subpar UX
 ---
- .../telegram/telegram-desktop/default.nix     | 70 ++++++++-----------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 31 insertions(+), 41 deletions(-)
+ .../telegram/telegram-desktop/default.nix                   | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index ce4fb65c143f..dd523a820c04 100644
+index dd523a820c04..7fa26993abaf 100644
 --- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -1,48 +1,42 @@
- { lib
-+, stdenv
- , fetchFromGitHub
- , callPackage
- , pkg-config
- , cmake
- , ninja
-+, clang
-+, lld
- , python3
--, gobject-introspection
--, wrapGAppsHook3
- , wrapQtAppsHook
--, extra-cmake-modules
- , qtbase
--, qtwayland
--, qtsvg
- , qtimageformats
--, gtk3
--, glib-networking
--, boost
--, fmt
--, libdbusmenu
-+, qtsvg
-+, qtwayland
-+, kcoreaddons
- , lz4
- , xxHash
- , ffmpeg
-+, protobuf
- , openalSoft
- , minizip
- , libopus
- , alsa-lib
- , libpulseaudio
--, pipewire
- , range-v3
- , tl-expected
- , hunspell
--, webkitgtk_4_1
-+, gobject-introspection
- , jemalloc
- , rnnoise
--, protobuf
--, abseil-cpp
--, xdg-utils
+@@ -32,6 +32,7 @@
  , microsoft-gsl
--, rlottie
-+, boost
+ , boost
  , ada
--, stdenv
--, darwin
--, lld
-+, wrapGAppsHook3
-+, glib-networking
-+, webkitgtk_4_1
- , libicns
-+, darwin
- , nix-update-script
- }:
- 
-@@ -89,9 +83,11 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail kAudioObjectPropertyElementMain kAudioObjectPropertyElementMaster
-   '';
- 
--  # We want to run wrapProgram manually (with additional parameters)
-+  # Avoid double-wrapping
-   dontWrapGApps = true;
--  dontWrapQtApps = true;
-+
-+  # Wrapping the inside of the app bundles, avoiding double-wrapping
-+  dontWrapQtApps = stdenv.hostPlatform.isDarwin;
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -100,18 +96,18 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-     wrapQtAppsHook
-   ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    # to build bundled libdispatch
-+    clang
++, withWebKitGTK ? true
+ , wrapGAppsHook3
+ , glib-networking
+ , webkitgtk_4_1
+@@ -76,6 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail '"libasound.so.2"' '"${alsa-lib}/lib/libasound.so.2"'
+     substituteInPlace Telegram/ThirdParty/libtgvoip/os/linux/AudioPulse.cpp \
+       --replace-fail '"libpulse.so.0"' '"${libpulseaudio}/lib/libpulse.so.0"'
++  '' + lib.optionalString (stdenv.hostPlatform.isLinux && withWebKitGTK) ''
+     substituteInPlace Telegram/lib_webview/webview/platform/linux/webview_linux_webkitgtk_library.cpp \
+       --replace-fail '"libwebkit2gtk-4.1.so.0"' '"${webkitgtk_4_1}/lib/libwebkit2gtk-4.1.so.0"'
+   '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+@@ -99,6 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # to build bundled libdispatch
+     clang
      gobject-introspection
++  ] ++ lib.optionals (stdenv.hostPlatform.isLinux && withWebKitGTK) [
      wrapGAppsHook3
--    extra-cmake-modules
    ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
      lld
-   ];
- 
-   buildInputs = [
-     qtbase
--    qtsvg
-     qtimageformats
--    boost
-+    qtsvg
-     lz4
-     xxHash
-     ffmpeg
-@@ -121,23 +117,20 @@ stdenv.mkDerivation (finalAttrs: {
-     range-v3
-     tl-expected
-     rnnoise
--    protobuf
-     tg_owt
-     microsoft-gsl
--    rlottie
-+    boost
-     ada
-   ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    protobuf
-     qtwayland
--    gtk3
--    glib-networking
--    fmt
--    libdbusmenu
-+    kcoreaddons
-     alsa-lib
+@@ -129,6 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
      libpulseaudio
--    pipewire
      hunspell
--    webkitgtk_4_1
      jemalloc
-+    glib-networking
-+    webkitgtk_4_1
++  ] ++ lib.optionals (stdenv.hostPlatform.isLinux && withWebKitGTK) [
+     glib-networking
+     webkitgtk_4_1
    ] ++ lib.optionals stdenv.hostPlatform.isDarwin (with darwin.apple_sdk_11_0.frameworks; [
-     Cocoa
-     CoreFoundation
-@@ -190,14 +183,11 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -183,7 +187,7 @@ stdenv.mkDerivation (finalAttrs: {
      ln -s $out/{Applications/${finalAttrs.meta.mainProgram}.app/Contents/MacOS,bin}
    '';
  
--  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
--    # This is necessary to run Telegram in a pure environment.
--    # We also use gappsWrapperArgs from wrapGAppsHook.
--    wrapProgram $out/bin/${finalAttrs.meta.mainProgram} \
--      "''${gappsWrapperArgs[@]}" \
--      "''${qtWrapperArgs[@]}" \
--      --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
--  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-+  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     wrapQtApp $out/Applications/${finalAttrs.meta.mainProgram}.app/Contents/MacOS/${finalAttrs.meta.mainProgram}
+-  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++  preFixup = lib.optionalString (stdenv.hostPlatform.isLinux && withWebKitGTK) ''
+     qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
    '';
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 926c9e76ecc6..d2da22ddbb44 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32608,7 +32608,7 @@ with pkgs;
- 
-   taskopen = callPackage ../applications/misc/taskopen { };
- 
--  telegram-desktop = qt6Packages.callPackage ../applications/networking/instant-messengers/telegram/telegram-desktop {
-+  telegram-desktop = kdePackages.callPackage ../applications/networking/instant-messengers/telegram/telegram-desktop {
-     stdenv = if stdenv.hostPlatform.isDarwin
-       then overrideSDK stdenv "11.0"
-       else stdenv;

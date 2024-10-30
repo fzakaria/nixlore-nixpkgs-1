@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] libinput-gestures: 2.76 -> 2.77
-Date: Wed, 30 Oct 2024 03:35:58 +0000
-Message-ID: <351818.merged.1730259358@nixpkgs.nixlore.dev>
-In-Reply-To: <351818@nixpkgs.nixlore.dev>
-References: <351818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kew: 1.5.2 -> 3.0.0
+Date: Wed, 30 Oct 2024 03:36:38 +0000
+Message-ID: <351641.c2445762423@nixpkgs.nixlore.dev>
+In-Reply-To: <351641@nixpkgs.nixlore.dev>
+References: <351641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351818
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351641#issuecomment-2445762423
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 55e691a21e4e22fdd8a66101e38007f294cd9835.
+> I think I know why it's not working. kew tries to load `libpulse.so.0` / `libasound.so.2` / `libjack.so` dynamically, which obviously doesn't work. I believe this can be fixed with some magic patchelf incantation.
+
+The these packages containing the library **should be** added to `runtimeDependencies`, and add `autoPatchelfHook` to `nativeBuildInputs`

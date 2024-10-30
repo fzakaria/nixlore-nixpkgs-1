@@ -1,31 +1,50 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dask-expr: fix source hash
-Date: Wed, 30 Oct 2024 09:43:31 +0000
-Message-ID: <352332.patch.22d96066ffe6@nixpkgs.nixlore.dev>
-In-Reply-To: <352332@nixpkgs.nixlore.dev>
-References: <352332@nixpkgs.nixlore.dev>
+Subject: DrKonqui unable to find gdb after Plasma 6.2 update
+Date: Wed, 30 Oct 2024 09:45:34 +0000
+Message-ID: <352333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352332/commits/22d96066ffe6f306518e28383763453879bd555c
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352333
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dask-expr/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+Plasma bug reporter used to be able to find GDB before 6.2 update, but not anymore
 
-diff --git a/pkgs/development/python-modules/dask-expr/default.nix b/pkgs/development/python-modules/dask-expr/default.nix
-index 4598356713e6..5f66528967e0 100644
---- a/pkgs/development/python-modules/dask-expr/default.nix
-+++ b/pkgs/development/python-modules/dask-expr/default.nix
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "dask";
-     repo = "dask-expr";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7c0P+UTdjyOPdj0AM38TysNdbegT6N1iKKg6Kdgu8jI=";
-+    hash = "sha256-HHoUQ6LfrlUnZNvvbPbQbNW6WLabGa88RsC9M8hlARI=";
-   };
- 
-   postPatch = ''
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Update to plasma 6.2
+2. Wait for something to crash
+3. Crash reporter unable to find GDB
+
+### Expected behavior
+Assuming gdb's installed in `environment.systemPackages`, it should be able to find it.
+
+### Screenshots
+![image](https://github.com/user-attachments/assets/de556f7c-510b-4dfe-add6-040e945159a9)
+
+### Additional context
+N/A
+
+### Notify maintainers
+
+### Metadata
+
+---
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.2-zen1, NixOS, 24.11 (Vicuna), 24.11.20241020.1997e4a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.25.0pre20240920_ca3fc169`
+ - nixpkgs: `/nix/store/dyzl40h25l04565n90psbhzgnc5vp2xr-source`
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352333

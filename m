@@ -1,70 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.speechbrain: 1.0.1 -> 1.0.2
-Date: Wed, 30 Oct 2024 15:32:55 +0000
-Message-ID: <352400.c2447563863@nixpkgs.nixlore.dev>
-In-Reply-To: <352400@nixpkgs.nixlore.dev>
-References: <352400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-staging: init
+Date: Wed, 30 Oct 2024 15:37:23 +0000
+Message-ID: <352403.c2447576445@nixpkgs.nixlore.dev>
+In-Reply-To: <352403@nixpkgs.nixlore.dev>
+References: <352403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352400#issuecomment-2447563863
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352403#issuecomment-2447576445
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352400`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.speechbrain
-- python311Packages.speechbrain.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.speechbrain
-- python312Packages.speechbrain.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.speechbrain
-- python311Packages.speechbrain.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.speechbrain
-- python312Packages.speechbrain.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 10 packages built:
-
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.speechbrain
-- python311Packages.speechbrain.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.speechbrain
-- python312Packages.speechbrain.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+Agreed. Rust and Cargo, something exercising CMake and Meson (brought in already by the Darwin `stdenv`, but not sure about the Linux one, and Meson in particular is a pretty slow build thanks to its tests and OpenLDAP), and a couple essential leaf packages as a sanity test are the additional things I’d like to see in here. I was thinking that it would be best to start minimal and see how it goes before expanding, but if you think it’d be fine on Hydra to throw those in then I’d be happy to.

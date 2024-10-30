@@ -1,15 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nvidia_updates_need_backported_due_to_CVE=E2=80=912024?= =?utf-8?q?=E2=80=910126?=
-Date: Wed, 30 Oct 2024 22:39:36 +0000
-Message-ID: <352445.c2448590594@nixpkgs.nixlore.dev>
-In-Reply-To: <352445@nixpkgs.nixlore.dev>
-References: <352445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: 2.1.1 -> 2.2.0
+Date: Wed, 30 Oct 2024 22:44:00 +0000
+Message-ID: <352156.c2448596372@nixpkgs.nixlore.dev>
+In-Reply-To: <352156@nixpkgs.nixlore.dev>
+References: <352156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352445#issuecomment-2448590594
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352156#issuecomment-2448596372
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In that case the security problem can be patched by backporting https://github.com/NixOS/nixpkgs/pull/350529 and https://github.com/NixOS/nixpkgs/pull/352468. The 565 branch isn't available on the stable releases.
+@jonboh https://github.com/NixOS/nixpkgs/pull/348091 fixed some segaults, but made this PR have merge conflicts. Could you rebase against master and test it again?

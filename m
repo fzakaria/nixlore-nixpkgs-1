@@ -1,15 +1,15 @@
-From: "errnoh" <errnoh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goxlr-utility: 1.1.1-unstable-2024-08-06 -> 1.1.4
-Date: Wed, 30 Oct 2024 20:36:33 +0000
-Message-ID: <352454.c2448324567@nixpkgs.nixlore.dev>
-In-Reply-To: <352454@nixpkgs.nixlore.dev>
-References: <352454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: fix macOS sandbox escape via builtin builders
+Date: Wed, 30 Oct 2024 20:37:27 +0000
+Message-ID: <352455.c2448326629@nixpkgs.nixlore.dev>
+In-Reply-To: <352455@nixpkgs.nixlore.dev>
+References: <352455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352454#issuecomment-2448324567
-X-GitHub-Login: errnoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352455#issuecomment-2448326629
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Zombiefleischer can you test that the build works fine for you and add an approval if so :)
+We will switch this back to released versions of nix as soon as the release process is finished.

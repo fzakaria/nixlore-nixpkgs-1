@@ -1,48 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] immich: 1.119.0 -> 1.119.1
-Date: Wed, 30 Oct 2024 11:38:28 +0000
-Message-ID: <352155.r2404549958@nixpkgs.nixlore.dev>
-In-Reply-To: <352155@nixpkgs.nixlore.dev>
-References: <352155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: 1.4.6 -> 1.4.7
+Date: Wed, 30 Oct 2024 11:39:56 +0000
+Message-ID: <352349.c2446779068@nixpkgs.nixlore.dev>
+In-Reply-To: <352349@nixpkgs.nixlore.dev>
+References: <352349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352155#pullrequestreview-2404549958
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352349#issuecomment-2446779068
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I am undecided about how to handle settings. But the changes LGTM
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352155`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 12 packages built:
-
-- immich
-- immich-cli
-- immich-machine-learning
-- immich-machine-learning.dist
-- python311Packages.insightface
-- python311Packages.insightface.dist
-- python311Packages.mxnet
-- python311Packages.mxnet.dist
-- python312Packages.insightface
-- python312Packages.insightface.dist
-- python312Packages.mxnet
-- python312Packages.mxnet.dist
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Interesting it picked 1.4.7, there's an 1.5.0 out as well -- should we skip this on master? (would definitely make sense for stable branches though, he tagged 1.4.7 and 1.3.4 at the same time so we probably want to update all maintained releases...)

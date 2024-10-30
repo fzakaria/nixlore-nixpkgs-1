@@ -1,15 +1,29 @@
-From: "fynn-kropp" <fynn-kropp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing Plasma Browser Integration does not add its native messaging hosts to the ./mozilla/native-messaging-hosts directory
-Date: Wed, 30 Oct 2024 16:35:42 +0000
-Message-ID: <352248.c2447749123@nixpkgs.nixlore.dev>
-In-Reply-To: <352248@nixpkgs.nixlore.dev>
-References: <352248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.walrus: 0.9.3 -> 0.9.4
+Date: Wed, 30 Oct 2024 16:40:41 +0000
+Message-ID: <352413.c2447762383@nixpkgs.nixlore.dev>
+In-Reply-To: <352413@nixpkgs.nixlore.dev>
+References: <352413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352248#issuecomment-2447749123
-X-GitHub-Login: fynn-kropp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352413#issuecomment-2447762383
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough. I guess manually copying the .json is at least a workaround for the stable branch until it's updated down the line. Unless there's a better solution I'm not aware of.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352413`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.walrus
+- python311Packages.walrus.dist
+- python312Packages.walrus
+- python312Packages.walrus.dist

@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hola-proxy: init at 1.13.3
-Date: Mon, 28 Oct 2024 22:08:55 +0000
-Message-ID: <335843.r2400350897@nixpkgs.nixlore.dev>
-In-Reply-To: <335843@nixpkgs.nixlore.dev>
-References: <335843@nixpkgs.nixlore.dev>
+Subject: Re: lldb: Module not found: six.moves
+Date: Wed, 30 Oct 2024 06:46:48 +0000
+Message-ID: <335945.c2445998103@nixpkgs.nixlore.dev>
+In-Reply-To: <335945@nixpkgs.nixlore.dev>
+References: <335945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335843#pullrequestreview-2400350897
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335945#issuecomment-2445998103
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+@RossComputerGuy did you have any ideas about this?

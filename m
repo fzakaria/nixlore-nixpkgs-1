@@ -1,36 +1,20 @@
-From: "Matteo Pacini" <m@matteopacini.me>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duckstation-bin: 0.1-7294 -> 0.1-7371
-Date: Wed, 30 Oct 2024 12:35:00 +0000
-Message-ID: <352364.patch.e4eab5f5e60a@nixpkgs.nixlore.dev>
-In-Reply-To: <352364@nixpkgs.nixlore.dev>
-References: <352364@nixpkgs.nixlore.dev>
+Subject: Re: ALVR+SteamVR broken on latest unstable
+Date: Wed, 30 Oct 2024 12:36:15 +0000
+Message-ID: <352304.c2446991947@nixpkgs.nixlore.dev>
+In-Reply-To: <352304@nixpkgs.nixlore.dev>
+References: <352304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352364/commits/e4eab5f5e60a8dd3ad02d43794b7db33904b75b9
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352304#issuecomment-2446991947
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/duckstation-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> (ALVR/SteamVR continues broken on [undecimate](https://github.com/LuNeder/nixos-config/commit/6a78143a684622bc6de314bdbfd8d592662102f7#diff-206b9ce276ab5971a2489d75eb1b12999d4bf3843b7988cbe8d687cfde61dea0) and on the [new K900 PR](https://github.com/LuNeder/nixos-config/commit/b4174da1e1bfc3d0eb73d672904fa7f65e3c71ef#diff-206b9ce276ab5971a2489d75eb1b12999d4bf3843b7988cbe8d687cfde61dea0) exactly the same way as on latest unstable)
 
-diff --git a/pkgs/by-name/du/duckstation-bin/package.nix b/pkgs/by-name/du/duckstation-bin/package.nix
-index 2deddb86cbe0..8349b98ef84f 100644
---- a/pkgs/by-name/du/duckstation-bin/package.nix
-+++ b/pkgs/by-name/du/duckstation-bin/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "duckstation-bin";
--  version = "0.1-7294";
-+  version = "0.1-7371";
- 
-   src = fetchurl {
-     url = "https://github.com/stenzek/duckstation/releases/download/v${finalAttrs.version}/duckstation-mac-release.zip";
--    hash = "sha256-33aipZjYJOquQBbe8Ve9KRfLGW29v9xoztUsaY8LAjw=";
-+    hash = "sha256-ukORbTG0lZIsUInkEnyPB9+PwFxxK5hbgj9D6tjOEAY=";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+Could you confirm that it works on the commit before https://github.com/NixOS/nixpkgs/pull/341219 and is broken after?
+
+This should work: https://github.com/NixOS/nixpkgs/commit/273673e839189c26130d48993d849a84199523e6
+This should break: https://github.com/NixOS/nixpkgs/commit/a3ccb7f562a93826ad0112adf20dc7f697b7713e

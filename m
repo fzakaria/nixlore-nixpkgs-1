@@ -1,128 +1,50 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] torque: add missing dependency, format, do minor cleanup
-Date: Wed, 30 Oct 2024 23:13:56 +0000
-Message-ID: <352489.patch.2ea92734b876@nixpkgs.nixlore.dev>
-In-Reply-To: <352489@nixpkgs.nixlore.dev>
-References: <352489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradle_6: drop
+Date: Wed, 30 Oct 2024 23:14:26 +0000
+Message-ID: <352490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352489/commits/2ea92734b876419c712fc1a66995fc7771b4dec7
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352490
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/computing/torque/default.nix | 62 ++++++++++++++++-------
- 1 file changed, 44 insertions(+), 18 deletions(-)
+Unmaintained since 10 Feb 2023:
+https://endoflife.date/gradle
 
-diff --git a/pkgs/servers/computing/torque/default.nix b/pkgs/servers/computing/torque/default.nix
-index 9cf0b9ba0b20..74b5fa8dd043 100644
---- a/pkgs/servers/computing/torque/default.nix
-+++ b/pkgs/servers/computing/torque/default.nix
-@@ -1,14 +1,31 @@
--{ lib, stdenv, fetchFromGitHub, openssl, flex, bison, pkg-config, groff, libxml2, util-linux
--, coreutils, file, libtool, which, boost, autoreconfHook
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+
-+  autoreconfHook,
-+  pkg-config,
-+  flex,
-+  bison,
-+
-+  openssl,
-+  groff,
-+  libxml2,
-+  util-linux,
-+  libtool,
-+  which,
-+  coreutils,
-+  boost,
-+  zlib,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "torque";
-   version = "6.1.3h2";
- 
-   src = fetchFromGitHub {
-     owner = "adaptivecomputing";
--    repo = pname;
-+    repo = "torque";
-     # branch 6.1.3h2, as they aren't pushing tags
-     # https://github.com/adaptivecomputing/torque/issues/467
-     rev = "458883319157cfc5c509046d09f9eb8e68e8d398";
-@@ -16,10 +33,24 @@ stdenv.mkDerivation rec {
-   };
- 
-   strictDeps = true;
--  nativeBuildInputs = [ autoreconfHook pkg-config flex bison libxml2 ];
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+    flex
-+    bison
-+    libxml2
-+  ];
-+
-   buildInputs = [
--    openssl groff libxml2 util-linux libtool
--    which boost
-+    openssl
-+    groff
-+    libxml2
-+    util-linux
-+    libtool
-+    which
-+    boost
-+    zlib
-   ];
- 
-   enableParallelBuilding = true;
-@@ -29,25 +60,22 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     substituteInPlace Makefile.am \
--      --replace "contrib/init.d contrib/systemd" ""
-+      --replace-fail "contrib/init.d contrib/systemd" ""
-     substituteInPlace src/cmds/Makefile.am \
--      --replace "/etc/" "$out/etc/"
-+      --replace-fail "/etc/" "$out/etc/"
-     substituteInPlace src/mom_rcp/pathnames.h \
--      --replace /bin/cp ${coreutils}/bin/cp
-+      --replace-fail /bin/cp ${coreutils}/bin/cp
-     substituteInPlace src/resmom/requests.c \
--      --replace /bin/cp ${coreutils}/bin/cp
-+      --replace-fail /bin/cp ${coreutils}/bin/cp
-   '';
- 
-   preConfigure = ''
--    substituteInPlace ./configure \
--      --replace '/usr/bin/file' '${file}/bin/file'
--
-     # fix broken libxml2 detection
-     sed -i '/xmlLib\=/c\xmlLib=xml2' ./configure
- 
-     for s in fifo cray_t3e dec_cluster msic_cluster sgi_origin umn_cluster; do
-       substituteInPlace src/scheduler.cc/samples/$s/Makefile.in \
--        --replace "schedprivdir = " "schedprivdir = $out/"
-+        --replace-fail "schedprivdir = " "schedprivdir = $out/"
-     done
- 
-     for f in $(find ./ -name Makefile.in); do
-@@ -59,9 +87,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postInstall = ''
--    cp -v buildutils/pbs_mkdirs $out/bin/
--    cp -v torque.setup $out/bin/
--    chmod +x $out/bin/pbs_mkdirs $out/bin/torque.setup
-+    install -Dm755 torque.setup buildutils/pbs_mkdirs -t $out/bin/
-   '';
- 
-   meta = with lib; {
+Numerous security vulnerabilities: #352236
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352490
+base-commit: ea61f604da7f72d7c5261af16f0e592b53bacef9

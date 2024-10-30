@@ -1,15 +1,17 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh-abbr does not include completions
-Date: Tue, 29 Oct 2024 10:53:16 +0000
-Message-ID: <348110.closed.1730199196@nixpkgs.nixlore.dev>
-In-Reply-To: <348110@nixpkgs.nixlore.dev>
-References: <348110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wgpu-native: init at 22.1.0.5
+Date: Wed, 30 Oct 2024 04:15:26 +0000
+Message-ID: <348084.c2445804206@nixpkgs.nixlore.dev>
+In-Reply-To: <348084@nixpkgs.nixlore.dev>
+References: <348084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348084#issuecomment-2445804206
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> @Aleksanaa are there any other problems? Thanks for the help btw!
+
+Sorry, I missed this thread because I was busy. I think the main problem is that we don't know how other projects will use wgpu-native, so we don't know how to prepare headers for them. If our method is wrong, it may have the opposite effect. Generally, libraries in Nixpkgs have some programs depending on it, so we know we packaged it correctly.

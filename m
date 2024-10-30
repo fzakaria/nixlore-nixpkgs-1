@@ -1,29 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pydeako: init at 0.5.4
-Date: Wed, 30 Oct 2024 14:27:22 +0000
-Message-ID: <352322.rc1822756923@nixpkgs.nixlore.dev>
-In-Reply-To: <352322.patch.4c4a2d38a145@nixpkgs.nixlore.dev>
-References: <352322@nixpkgs.nixlore.dev> <352322.patch.4c4a2d38a145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.citra: fix broken build (ffmpeg -> ffmpeg_6)
+Date: Wed, 30 Oct 2024 14:27:48 +0000
+Message-ID: <352220.c2447342437@nixpkgs.nixlore.dev>
+In-Reply-To: <352220@nixpkgs.nixlore.dev>
+References: <352220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352322#discussion_r1822756923
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352220#issuecomment-2447342437
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydeako/default.nix b/pkgs/development/python-modules/pydeako/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  dependencies = [ zeroconf ];
-> +
-> +  # Module has no tests
-> +  doCheck = false;
+Upstream Citra is a dead project so I worry somewhat that this will never be fixed. Actually, I’m somewhat surprised that we carry this fork that has been [basically untouched all year](https://github.com/libretro/citra/commits/master) and is behind where upstream Citra was when we dropped it in https://github.com/NixOS/nixpkgs/pull/293312.
 
-https://github.com/DeakoLights/pydeako/blob/main/pydeako/deako/test_deako.py
-
-has quite a number of tests
+An active‐until‐yesterday(!) fork of Citra, used by things like the AUR package, merged an FFmpeg 7 compatibility PR:  https://github.com/PabloMK7/citra/pull/248. If we’re keeping this package but not actual Citra – though it seems a little odd to me given that development is more inactive than Citra or its forks – then we should probably apply that PR instead. I would prefer vendoring it in that case, given that the repository is now archived.

@@ -1,49 +1,75 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nilaway: 0-unstable-2024-06-29 -> 0-unstable-2024-10-10
-Date: Wed, 30 Oct 2024 14:24:34 +0000
-Message-ID: <352388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nilaway: 0-unstable-2024-06-29 -> 0-unstable-2024-10-10
+Date: Wed, 30 Oct 2024 14:24:35 +0000
+Message-ID: <352388.patch.2ef2c213f714@nixpkgs.nixlore.dev>
+In-Reply-To: <352388@nixpkgs.nixlore.dev>
+References: <352388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352388/commits/2ef2c213f714dcc1ebcd5f84033f6325b3fa4ab1
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update
-
-Should fix hydra failures for nilaway: https://hydra.nixos.org/build/274830521
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nilaway/package.nix | 31 ++++++++++++++++++++---------
+ 1 file changed, 22 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352388
-base-commit: 56d8c817083c4bd3d242532c4bb82684d4e78744
+diff --git a/pkgs/by-name/ni/nilaway/package.nix b/pkgs/by-name/ni/nilaway/package.nix
+index a4b3f4c4f327..4a899e7ef690 100644
+--- a/pkgs/by-name/ni/nilaway/package.nix
++++ b/pkgs/by-name/ni/nilaway/package.nix
+@@ -1,30 +1,43 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
+ }:
+ 
+ buildGoModule rec {
+   pname = "nilaway";
+-  version = "0-unstable-2024-06-29";
++  version = "0-unstable-2024-10-10";
+ 
+   src = fetchFromGitHub {
+     owner = "uber-go";
+     repo = "nilaway";
+-    rev = "e90288479601315af13b7fdd3ccd6b50c53a8e7c";
+-    hash = "sha256-6bArrCcAZc8DWJlDxKKmlHAbcEuU68HgqJTK9s7ZGig=";
++    rev = "ba14292918d814eeaea4de62da2ad0daae92f8b0";
++    hash = "sha256-HAfuhGxmnMJvkz2vxBZ5kWsgSIw5KKlZp36HCLfCRxo=";
+   };
+ 
+-  vendorHash = "sha256-rLyU2HdlkDFh+MBIVnbEIIlVR7/mq9heZWzN7GRw0Dc=";
++  vendorHash = "sha256-5qaEvQoK5S0svqzFAbJb8wy8yApyRpz4QE8sOhcjdaA=";
+ 
++  subPackages = [ "cmd/nilaway" ];
+   excludedPackages = [ "tools" ];
+ 
+-  ldflags = [ "-s" "-w" ];
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  preCheck = ''
++    # test all paths
++    unset subPackages
++  '';
+ 
+   meta = with lib; {
+     description = "Static Analysis tool to detect potential Nil panics in Go code";
+     homepage = "https://github.com/uber-go/nilaway";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ prit342 jk ];
++    maintainers = with maintainers; [
++      prit342
++      jk
++    ];
+     mainProgram = "nilaway";
+   };
+ }

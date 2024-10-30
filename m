@@ -1,23 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {jd-gui,jd-cli}: drop
-Date: Wed, 30 Oct 2024 20:09:52 +0000
-Message-ID: <352422.rc1823324787@nixpkgs.nixlore.dev>
-In-Reply-To: <352422.rc1823264867@nixpkgs.nixlore.dev>
-References: <352422@nixpkgs.nixlore.dev> <352422.rc1823264867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conserver: fix cross compilation
+Date: Wed, 30 Oct 2024 20:10:08 +0000
+Message-ID: <352378.c2448270496@nixpkgs.nixlore.dev>
+In-Reply-To: <352378@nixpkgs.nixlore.dev>
+References: <352378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352422#discussion_r1823324787
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352378#issuecomment-2448270496
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -533,6 +533,8 @@ mapAliases {
->    jami-client-qt = jami-client; # Added 2022-11-06
->    jami-client = jami; # Added 2023-02-10
->    jami-daemon = jami.daemon; # Added 2023-02-10
-> +  jd-cli = throw "jd-cli has been removed due to upstream being unmaintained since 2019. Other Java decompilers in Nixpkgs include bytecode-viewer (GUI) cfr (CLI), and procyon (CLI)."; # Added 2024-10-30
-> +  jd-gui = throw "jd-gui has been removed due to upstream being unmaintained since 2019. Other Java decompilers in Nixpkgs include bytecode-viewer (GUI) cfr (CLI), and procyon (CLI)."; # Added 2024-10-30
+> @NickCao are you planning to open a PR back to upstream regarding this?
 
-Good catch.
+I'm not even sure if this should be considered a coreutils bug.

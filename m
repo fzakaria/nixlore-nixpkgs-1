@@ -1,27 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/scx: init module
-Date: Wed, 30 Oct 2024 15:10:08 +0000
-Message-ID: <352300.rc1822840223@nixpkgs.nixlore.dev>
-In-Reply-To: <352300.rc1822819612@nixpkgs.nixlore.dev>
-References: <352300@nixpkgs.nixlore.dev> <352300.rc1822819612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zfs: remove recommendations to use zfs_unstable, update deprecated `--replace`
+Date: Wed, 30 Oct 2024 15:11:08 +0000
+Message-ID: <352386.c2447475907@nixpkgs.nixlore.dev>
+In-Reply-To: <352386@nixpkgs.nixlore.dev>
+References: <352386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352300#discussion_r1822840223
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352386#issuecomment-2447475907
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/scheduling/scx.nix b/nixos/modules/services/scheduling/scx.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +        Type = "simple";
-> +        User = "root";
-> +        ExecStart = "${lib.getExe' cfg.package cfg.scheduler} ${lib.concatStringsSep " " cfg.extraArgs}";
-> +        Restart = "on-failure";
-> +        StandardError = "journal";
-> +      };
-> +
-> +      wantedBy = [ "graphical.target" ];
-
-Sure, I based this off https://github.com/sched-ext/scx/blob/main/services/systemd/scx.service where it was like that.
+I think it’s fine to wait (I don’t use zfs_unstable, so doesn’t matter to me anyway), but I want to point out that if one is using zfs_unstable, that always comes with risk of such bugs existing but being unknown to either us or upstream. I’ll mark this draft for now while we discuss (though otherwise this PR is “ready” and review on other aspects is welcome).

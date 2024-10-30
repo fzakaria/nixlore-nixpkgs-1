@@ -1,17 +1,29 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-staging: init
-Date: Wed, 30 Oct 2024 15:49:02 +0000
-Message-ID: <352403.c2447607329@nixpkgs.nixlore.dev>
-In-Reply-To: <352403@nixpkgs.nixlore.dev>
-References: <352403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.sensoterra: init at 2.0.1
+Date: Wed, 30 Oct 2024 15:49:08 +0000
+Message-ID: <352336.rc1822912521@nixpkgs.nixlore.dev>
+In-Reply-To: <352336.patch.702f6e3ce4d1@nixpkgs.nixlore.dev>
+References: <352336@nixpkgs.nixlore.dev> <352336.patch.702f6e3ce4d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352403#issuecomment-2447607329
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352336#discussion_r1822912521
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, maybe the tests are just really slow on Darwin or maybe I just think they are because the concurrent LLVM build is always hogging the cores… the OpenLDAP dependency definitely makes all the builds that go through Meson a pain, but point taken that it might be too much.
+> diff --git a/pkgs/development/python-modules/sensoterra/default.nix b/pkgs/development/python-modules/sensoterra/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  # Module has no tests
+> +  doCheck = false;
+> +
+> +  pythonImportsCheck = [ "sensoterra" ];
+> +
+> +  meta = {
+> +    description = "Query Sensoterra probes using the Customer API";
+> +    homepage = "https://pypi.org/project/sensoterra/";
 
-If you think just `rustc`/`cargo` alone would be sensible additions then we can go with that. I sort of want to include basic packages to test the build tools (`hello`, `hello-cpp`, `ripgrep`?) but that again might blow our budget.
+```suggestion
+    homepage = "https://gitlab.com/sensoterra/public/python";
+```

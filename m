@@ -1,42 +1,51 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] doc/qt: Mention propagates and wrapQtAppsNoGuiHook
-Date: Wed, 30 Oct 2024 17:07:59 +0000
-Message-ID: <352419.patch.98774a34c85a@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] qt: editing pass on docs
+Date: Wed, 30 Oct 2024 17:08:00 +0000
+Message-ID: <352419.patch.c8aec3b28a36@nixpkgs.nixlore.dev>
 In-Reply-To: <352419@nixpkgs.nixlore.dev>
 References: <352419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419/commits/98774a34c85a160386f0b8419364b8eb4867fcba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419/commits/c8aec3b28a36121fce3a8ee71c7c64535e7f45e5
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: eclairevoyant <contactmeongithubinstead@proton.me>
-Co-authored-by: Artturin <Artturin@artturin.com>
 ---
- doc/languages-frameworks/qt.section.md | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ doc/languages-frameworks/qt.section.md                     | 4 ++--
+ pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh | 5 ++++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
-index dcec4b6fff42..6da0d7b501e9 100644
+index 6da0d7b501e9..9b3d1e054a62 100644
 --- a/doc/languages-frameworks/qt.section.md
 +++ b/doc/languages-frameworks/qt.section.md
-@@ -25,12 +25,14 @@ stdenv.mkDerivation {
- 
- The same goes for Qt 5 where libraries and tools are under `libsForQt5`.
- 
--Any Qt package should include `wrapQtAppsHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
-+Any Qt package should include `wrapQtAppsHook` or `wrapQtAppsNoGuiHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
+@@ -29,9 +29,9 @@ Any Qt package should include `wrapQtAppsHook` or `wrapQtAppsNoGuiHook` in `nati
  
  ::: {.note}
--Qt 6 graphical applications should also include `qtwayland` in `buildInputs` on Linux (but not on platforms e.g. Darwin, where `qtwayland` is not available), to ensure the Wayland platform plugin is available.
  
--This may become default in the future, see [NixOS/nixpkgs#269674](https://github.com/NixOS/nixpkgs/pull/269674).
-+`wrapQtAppsHook` propagates plugins and QML components from `qtwayland` to ensure the Wayland platform plugin is available, which is required for graphical applications to run under Wayland on non-Qt based desktops. On platforms that do not support `qtwayland` (e.g. Darwin), only plugins `qtbase` will be propagated.
-+
-+`wrapQtAppsNoGuiHook` does not propagate `qtwayland` reduce closure size for purely command-line applications.
-+
+-`wrapQtAppsHook` propagates plugins and QML components from `qtwayland` to ensure the Wayland platform plugin is available, which is required for graphical applications to run under Wayland on non-Qt based desktops. On platforms that do not support `qtwayland` (e.g. Darwin), only plugins `qtbase` will be propagated.
++`wrapQtAppsHook` propagates plugins and QML components from `qtwayland` on platforms that support it, to allow applications to act as native Wayland clients. It should be used for all graphical applications.
+ 
+-`wrapQtAppsNoGuiHook` does not propagate `qtwayland` reduce closure size for purely command-line applications.
++`wrapQtAppsNoGuiHook` does not propagate `qtwayland` to reduce closure size for purely command-line applications.
+ 
  :::
  
- ## Packages supporting multiple Qt versions {#qt-versions}
+diff --git a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
+index 4057a3c67eed..48beac0b04fa 100644
+--- a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
++++ b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
+@@ -77,7 +77,10 @@ else # Only set up Qt once.
+     qtPreHook() {
+         # Check that wrapQtAppsHook/wrapQtAppsNoGuiHook is used, or it is explicitly disabled.
+         if [[ -z "$__nix_wrapQtAppsHook" && -z "$dontWrapQtApps" ]]; then
+-            echo >&2 "Error: neither wrapQtAppsHook nor wrapQtAppsNoGuiHook are used, and dontWrapQtApps is not set either."
++            echo >&2 "Error: this derivation depends on qtbase, but no wrapping behavior was specified."
++            echo >&2 "  - If this is a graphical application, add wrapQtAppsHook to nativeBuildInputs"
++            echo >&2 "  - If this is a CLI application, add wrapQtAppsNoGuiHook to nativeBuildInputs"
++            echo >&2 "  - If this is a library or you need custom wrapping logic, set dontWrapQtApps = true"
+             exit 1
+         fi
+     }

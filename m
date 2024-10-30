@@ -1,49 +1,86 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomo" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] armitage: patch for Gradle 8
-Date: Wed, 30 Oct 2024 05:46:32 +0000
-Message-ID: <352285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] armitage: patch for Gradle 8
+Date: Wed, 30 Oct 2024 05:46:33 +0000
+Message-ID: <352285.patch.0944fc3af9e6@nixpkgs.nixlore.dev>
+In-Reply-To: <352285@nixpkgs.nixlore.dev>
+References: <352285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352285/commits/0944fc3af9e6624c44ceeffa38f426386d9e620b
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Only one more Gradle 6 usage left to go!
-
-Upstream PR (which includes updating the bundled wrapper scripts and JAR, which we don't need in Nixpkgs): https://github.com/r00t0v3rr1d3/armitage/pull/1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ar/armitage/gradle-8.patch | 28 +++++++++++++++++++++++++
+ pkgs/by-name/ar/armitage/package.nix    |  6 +++---
+ 2 files changed, 31 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/ar/armitage/gradle-8.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352285
-base-commit: bc6857069763f5721a53462eaf72016fafe002ff
+diff --git a/pkgs/by-name/ar/armitage/gradle-8.patch b/pkgs/by-name/ar/armitage/gradle-8.patch
+new file mode 100644
+index 000000000000..43dcc358f9a9
+--- /dev/null
++++ b/pkgs/by-name/ar/armitage/gradle-8.patch
+@@ -0,0 +1,28 @@
++Upstream PR: https://github.com/r00t0v3rr1d3/armitage/pull/1
++diff --git a/armitage/build.gradle b/armitage/build.gradle
++index 43a5d08..50ae084 100644
++--- a/armitage/build.gradle
+++++ b/armitage/build.gradle
++@@ -19,7 +19,7 @@ jar {
++     from {
++         configurations.compileClasspath.filter { it.exists() }.collect { it.isDirectory() ? it : zipTree(it) }
++     }
++-    archiveName 'armitage.jar'
+++    archiveFileName.set 'armitage.jar'
++ }
++ 
++ dependencies {
++diff --git a/cortana/build.gradle b/cortana/build.gradle
++index c7d08bb..aa54635 100644
++--- a/cortana/build.gradle
+++++ b/cortana/build.gradle
++@@ -19,7 +19,8 @@ jar {
++     from {
++         configurations.compileClasspath.filter { it.exists() }.collect { it.isDirectory() ? it : zipTree(it) }
++     }
++-    archiveName 'cortana.jar'
+++    duplicatesStrategy DuplicatesStrategy.INCLUDE
+++    archiveFileName.set 'cortana.jar'
++ }
++ 
++ dependencies {
+diff --git a/pkgs/by-name/ar/armitage/package.nix b/pkgs/by-name/ar/armitage/package.nix
+index 7d704633a360..0fc8455b4f87 100644
+--- a/pkgs/by-name/ar/armitage/package.nix
++++ b/pkgs/by-name/ar/armitage/package.nix
+@@ -3,7 +3,7 @@
+ , fetchurl
+ , fetchFromGitHub
+ , jdk11
+-, gradle_6
++, gradle
+ , metasploit
+ , makeWrapper
+ , makeDesktopItem
+@@ -15,8 +15,6 @@ let
+   pname = "armitage";
+   version = "unstable-2022-12-05";
+ 
+-  gradle = gradle_6;
+-
+   src = fetchFromGitHub {
+     owner = "r00t0v3rr1d3";
+     repo = "armitage";
+@@ -45,6 +43,8 @@ let
+       url = "https://gitlab.com/kalilinux/packages/armitage/-/raw/042beb7494a10227761ecb3ddabf4019bbb78681/debian/patches/fix-meterpreter.patch";
+       hash = "sha256-p4fs5xFdC2apW0U8x8u9S4p5gq3Eiv+0E4CGccQZYKY=";
+     })
++    # Update for Gradle 8 (https://github.com/r00t0v3rr1d3/armitage/pull/1)
++    ./gradle-8.patch
+   ];
+ 
+ in

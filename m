@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-desktop: 7.29.0 -> 7.31.0; signal-desktop-beta: 7.30.0-beta.2-> 7.32.0-beta.1
-Date: Wed, 30 Oct 2024 22:13:50 +0000
-Message-ID: <352218.r2406495438@nixpkgs.nixlore.dev>
-In-Reply-To: <352218@nixpkgs.nixlore.dev>
-References: <352218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.reolink-aio: 0.10.0 -> 0.10.1
+Date: Wed, 30 Oct 2024 22:15:38 +0000
+Message-ID: <352436.r2406498530@nixpkgs.nixlore.dev>
+In-Reply-To: <352436@nixpkgs.nixlore.dev>
+References: <352436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352218#pullrequestreview-2406495438
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352436#pullrequestreview-2406498530
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

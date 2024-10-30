@@ -1,24 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/scx: init module
-Date: Wed, 30 Oct 2024 20:21:44 +0000
-Message-ID: <352300.rc1823338966@nixpkgs.nixlore.dev>
-In-Reply-To: <352300.rc1822821568@nixpkgs.nixlore.dev>
-References: <352300@nixpkgs.nixlore.dev> <352300.rc1822821568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherlock: update meta.homepage
+Date: Wed, 30 Oct 2024 20:22:21 +0000
+Message-ID: <352451.r2406222332@nixpkgs.nixlore.dev>
+In-Reply-To: <352451@nixpkgs.nixlore.dev>
+References: <352451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352300#discussion_r1823338966
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352451#pullrequestreview-2406222332
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -27,6 +27,9 @@
->    This also allows configuring runtime settings of AMDVLK and enabling experimental features.
->  - The `moonlight-qt` package ([Moonlight game streaming](https://moonlight-stream.org/)) now has HDR support on Linux systems.
->  
-> +- [Sched-ext](https://github.com/sched-ext/scx), a Linux kernel feature to run schedulers in userspace, is now available [services.scx](options.html#opt-services.scx.enable).
+Approved.
 
-> You can just do `[](#opt-…)` and it will be filled out automatically, AIUI.
-
-Even on GitHub?
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

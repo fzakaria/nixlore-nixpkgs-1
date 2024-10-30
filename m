@@ -1,54 +1,29 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3.12-keyring-pass
-Date: Wed, 30 Oct 2024 17:48:10 +0000
-Message-ID: <352426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaylock-plugin: init at unstable-2025-01-28
+Date: Wed, 30 Oct 2024 17:49:10 +0000
+Message-ID: <352330.rc1823125493@nixpkgs.nixlore.dev>
+In-Reply-To: <352330.rc1822559330@nixpkgs.nixlore.dev>
+References: <352330@nixpkgs.nixlore.dev> <352330.rc1822559330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352426
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352330#discussion_r1823125493
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/by-name/sw/swaylock-plugin/package.nix b/pkgs/by-name/sw/swaylock-plugin/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "mstoeckl";
+> +    repo = "swaylock-plugin";
+> +    rev = "v${version}";
+> +    hash = "sha256-Kd6Gqs+YnQu3qKfEeqW5CG38bU2gH2hqjoFEojWa8a4=";
+> +  };
+> +in
+> +stdenv.mkDerivation {
 
-### Build log
-```
-Running phase: pythonCatchConflictsPhase
-Traceback (most recent call last):
-  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/bin/.keyring-wrapped", line 9, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/lib/python3.12/site-packages/keyring/cli.py", line 219, in main
-    return cli.run(argv)
-           ^^^^^^^^^^^^^
-  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/lib/python3.12/site-packages/keyring/cli.py", line 120, in run
-    return method()
-           ^^^^^^^^
-  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/lib/python3.12/site-packages/keyring/cli.py", line 132, in do_get
-    getattr(self, f'_emit_{self.output_format}')(credential)
-  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/lib/python3.12/site-packages/keyring/cli.py", line 140, in _emit_plain
-    if credential.username:
-       ^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/lib/python3.12/site-packages/keyring/credentials.py", line 39, in username
-    raise ValueError("Anonymous credential has no username")
-ValueError: Anonymous credential has no username
-```
-### Additional context
+> This is also different from `mkDerivation rec { ..... }`, which binds the recursive references immediately, so it allows you to reference original _inputs_ only.
 
-### Notify maintainers
-
-@lovek323
-@dotlambda
-
-### Metadata
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/352426
+^ reading this, I feel like I'm missing the point. But I cannot find an example where the let binding breaks the overrideAttrs system.

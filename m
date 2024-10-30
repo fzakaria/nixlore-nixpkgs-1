@@ -1,19 +1,32 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qt6.qtModule: support finalAttrs
-Date: Wed, 30 Oct 2024 21:45:03 +0000
-Message-ID: <352466.r2406385643@nixpkgs.nixlore.dev>
-In-Reply-To: <352466@nixpkgs.nixlore.dev>
-References: <352466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fulcio: 1.6.4 -> 1.6.5
+Date: Wed, 30 Oct 2024 21:48:27 +0000
+Message-ID: <352380.r2406390127@nixpkgs.nixlore.dev>
+In-Reply-To: <352380@nixpkgs.nixlore.dev>
+References: <352380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352466#pullrequestreview-2406385643
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352380#pullrequestreview-2406390127
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Didn’t notice the plugins change. This seems fine as a way to achieve that for now, but I’ll let @K900 take a look. I think we could avoid needing to change `qtModule` by just giving `qtwayland` a dependency on itself? But I guess overrides would act slightly differently.
+Thanks for the update and changes!
 
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352380`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fulcio
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

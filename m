@@ -1,46 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Wed, 30 Oct 2024 10:10:26 +0000
-Message-ID: <352339.patch.a847e5030039@nixpkgs.nixlore.dev>
-In-Reply-To: <352339@nixpkgs.nixlore.dev>
-References: <352339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan3: 3.5.0 -> 3.6.1
+Date: Wed, 30 Oct 2024 10:14:09 +0000
+Message-ID: <352065.c2446448271@nixpkgs.nixlore.dev>
+In-Reply-To: <352065@nixpkgs.nixlore.dev>
+References: <352065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352339/commits/a847e503003957a1b82fa3283ab30b0f940b29e3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352065#issuecomment-2446448271
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index c6a244127429..828f94258ab4 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2332,13 +2332,14 @@
-       hassil
-       home-assistant-intents
-       ifaddr
-+      leaone-ble
-       mutagen
-       pymicro-vad
-       pyserial
-       pyspeex-noise
-       pyudev
-       zeroconf
--    ]; # missing inputs: leaone-ble
-+    ];
-     "led_ble" = ps: with ps; [
-       aioesphomeapi
-       aioruuvigateway
-@@ -5396,6 +5397,7 @@
-     "lawn_mower"
-     "lcn"
-     "ld2410_ble"
-+    "leaone"
-     "led_ble"
-     "lektrico"
-     "lg_netcast"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352065`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- botan3
+- botan3.bin
+- botan3.dev
+- botan3.doc
+- botan3.man
+- corectrl
+- emiluaPlugins.botan
+- esdm
+- keepassxc
+- rehex
+- rnp
+- rnp.dev
+- rnp.lib

@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.05]: scx: init at 1.0.5
-Date: Wed, 30 Oct 2024 09:10:02 +0000
-Message-ID: <352327.c2446264427@nixpkgs.nixlore.dev>
-In-Reply-To: <352327@nixpkgs.nixlore.dev>
-References: <352327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.simple-dftd3: 1.1.1 -> 1.2.0
+Date: Wed, 30 Oct 2024 09:13:12 +0000
+Message-ID: <352209.r2404095057@nixpkgs.nixlore.dev>
+In-Reply-To: <352209@nixpkgs.nixlore.dev>
+References: <352209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352327#issuecomment-2446264427
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352209#pullrequestreview-2404095057
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build scx.full
+Approved.
+
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>

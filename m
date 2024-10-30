@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Daru-san" <Daru-san@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.openslide: init at 1.3.1
-Date: Wed, 30 Oct 2024 09:05:25 +0000
-Message-ID: <350823.merged.1730279125@nixpkgs.nixlore.dev>
-In-Reply-To: <350823@nixpkgs.nixlore.dev>
-References: <350823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqbit: 6.0.0 -> 7.0.1
+Date: Wed, 30 Oct 2024 09:17:04 +0000
+Message-ID: <350989.c2446278919@nixpkgs.nixlore.dev>
+In-Reply-To: <350989@nixpkgs.nixlore.dev>
+References: <350989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350823
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350989#issuecomment-2446278919
+X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 415a5dd3b9ecb11a6e1d53b56c5822f68ad2d813.
+I'll keep working on the desktop UI, but I do agree there. It would be fine to leave that to be merged in when we can actually get it working.

@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.theora: 0.4.0 -> 0.4.1
-Date: Wed, 30 Oct 2024 02:53:31 +0000
-Message-ID: <352261.patch.54313e993e22@nixpkgs.nixlore.dev>
-In-Reply-To: <352261@nixpkgs.nixlore.dev>
-References: <352261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] darwin: set the minimum version to macOS 11.3; nixos/doc/rl-2505: announce macOS version support policy
+Date: Wed, 30 Oct 2024 02:56:39 +0000
+Message-ID: <352129.rc1821790917@nixpkgs.nixlore.dev>
+In-Reply-To: <352129.rc1821677921@nixpkgs.nixlore.dev>
+References: <352129@nixpkgs.nixlore.dev> <352129.rc1821677921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352261/commits/54313e993e22b302539582f992aff63be5049a06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129#discussion_r1821790917
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/theora/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
+> @@ -84,24 +84,19 @@ Some common issues when packaging software for Darwin:
+> [...]
+>    ```
+>  
+> -  The following is a list of Xcode versions, the SDK version in nixpkgs, and the attribute to use to add it. Generally, only the last SDK release for a major version is packaged (each _x_ in 10._x_ until 10.15 is considered a major version).
+> +  The following is a list of Xcode versions, the SDK version in nixpkgs, and the attribute to use to add it. Generally, only the last SDK release for a major version is packaged.
+>  
+>    | Xcode version      | SDK version                                       | nixpkgs attribute |
+>    |--------------------|---------------------------------------------------|-------------------|
+> -  | Varies by platform | 10.12.2 (x86_64-darwin)<br/>11.3 (aarch64-darwin) | `apple-sdk`       |
 
-diff --git a/pkgs/development/ocaml-modules/theora/default.nix b/pkgs/development/ocaml-modules/theora/default.nix
-index 6849056d2ded..0fc9048a09ce 100644
---- a/pkgs/development/ocaml-modules/theora/default.nix
-+++ b/pkgs/development/ocaml-modules/theora/default.nix
-@@ -2,7 +2,7 @@
- 
- buildDunePackage rec {
-   pname = "theora";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   duneVersion = "3";
- 
-@@ -10,7 +10,7 @@ buildDunePackage rec {
-     owner = "savonet";
-     repo = "ocaml-theora";
-     rev = "v${version}";
--    hash = "sha256-VN1XYqxMCO0W9tMTqSAwWKv7GErTtRZgnC2SnmmV7+k=";
-+    hash = "sha256-2FXB5BOBRQhnpEmdlYBdZZXuXW9K+1cu7akJQDuDAMc=";
-   };
- 
-   buildInputs = [ dune-configurator ];
+perfect ❤️

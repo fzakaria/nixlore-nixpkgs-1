@@ -1,32 +1,15 @@
-From: "Mitchell Pleune" <mitchpleune@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Loki service wait for network-online.target
-Date: Wed, 30 Oct 2024 23:01:47 +0000
-Message-ID: <352485.patch.1ea66dd91947@nixpkgs.nixlore.dev>
-In-Reply-To: <352485@nixpkgs.nixlore.dev>
-References: <352485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-browser: 13.5.7 -> 13.5.9
+Date: Wed, 30 Oct 2024 23:03:24 +0000
+Message-ID: <352410.merged.1730329404@nixpkgs.nixlore.dev>
+In-Reply-To: <352410@nixpkgs.nixlore.dev>
+References: <352410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352485/commits/1ea66dd91947ec12c1bd42d25ea0f31f20e66538
-X-GitHub-Login: Pleune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352410
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/loki.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/monitoring/loki.nix b/nixos/modules/services/monitoring/loki.nix
-index 307119ecbf8b..7926c49e6310 100644
---- a/nixos/modules/services/monitoring/loki.nix
-+++ b/nixos/modules/services/monitoring/loki.nix
-@@ -94,7 +94,8 @@ in {
-     systemd.services.loki = {
-       description = "Loki Service Daemon";
-       wantedBy = [ "multi-user.target" ];
--      after = [ "network.target" ];
-+      wants = [ "network-online.target" ];
-+      after = [ "network.target" "network-online.target" ];
- 
-       serviceConfig = let
-         conf = if cfg.configFile == null
+Merged into master as 7b9ed305fd05d910b53891a67288022fcb6b27ec.

@@ -1,15 +1,15 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/swapspace: aarch64-debug ofborg draft pr [IGNORE]
-Date: Wed, 30 Oct 2024 17:30:51 +0000
-Message-ID: <351681.c2447888597@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 17:30:54 +0000
+Message-ID: <351681.closed.1730309454@nixpkgs.nixlore.dev>
 In-Reply-To: <351681@nixpkgs.nixlore.dev>
 References: <351681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351681#issuecomment-2447888597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351681
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed, see pr 348588
+Closed without merging.

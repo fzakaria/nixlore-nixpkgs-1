@@ -1,45 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Anifyuli" <Anifyuli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] paperless-ngx: fix tests with OCRmyPDF 16.6
+Subject: =?utf-8?q?Update_request:_`vscode`_1.94.2_=E2=86=92_1.95.0?=
 Date: Wed, 30 Oct 2024 03:49:55 +0000
-Message-ID: <352270.patch.8b81bddc76dd@nixpkgs.nixlore.dev>
-In-Reply-To: <352270@nixpkgs.nixlore.dev>
-References: <352270@nixpkgs.nixlore.dev>
+Message-ID: <352271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352270/commits/8b81bddc76ddcb6ef510fbfbd816e4678558e499
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352271
+X-GitHub-Login: Anifyuli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paperless-ngx/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+- Package name: vscode
+- Latest released version: 1.95.0
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 144e2b0cefde..7dee06aac9a0 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch2
- , buildNpmPackage
- , nixosTests
- , gettext
-@@ -141,6 +142,14 @@ python.pkgs.buildPythonApplication rec {
- 
-   inherit version src;
- 
-+  patches = [
-+    (fetchpatch2 {
-+      name = "ocrmypdf-16.6-compat.patch";
-+      url = "https://github.com/paperless-ngx/paperless-ngx/commit/d1f255a22ea53712cb9101277ec57ea1976f9c02.patch?full_index=1";
-+      hash = "sha256-V2nnNeNCcfSrjOttQ5rgDj7gnxpfpBPVeDDnMea0C3U=";
-+    })
-+  ];
-+
-   postPatch = ''
-     # pytest-xdist makes the tests flaky
-     substituteInPlace src/setup.cfg \
+- Current version on the unstable channel: 1.94.2
+- Current version on the stable/release channel: 1.92.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@eadwu @Synthetica9 @bobby285271 @Enzime @ninelore
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352271

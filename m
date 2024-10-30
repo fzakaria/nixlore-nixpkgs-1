@@ -1,15 +1,30 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rockbox-utility: 1.4.1 -> 1.5.1
-Date: Wed, 30 Oct 2024 08:58:30 +0000
-Message-ID: <352122.r2404044311@nixpkgs.nixlore.dev>
-In-Reply-To: <352122@nixpkgs.nixlore.dev>
-References: <352122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pydeako: init at 0.5.4
+Date: Wed, 30 Oct 2024 09:00:30 +0000
+Message-ID: <352322.c2446242691@nixpkgs.nixlore.dev>
+In-Reply-To: <352322@nixpkgs.nixlore.dev>
+References: <352322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352122#pullrequestreview-2404044311
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352322#issuecomment-2446242691
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352322`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.deako
+- python311Packages.pydeako
+- python311Packages.pydeako.dist
+- python312Packages.pydeako
+- python312Packages.pydeako.dist

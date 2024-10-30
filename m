@@ -1,15 +1,17 @@
-From: "claha" <claha@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/glances: init
-Date: Wed, 30 Oct 2024 09:14:26 +0000
-Message-ID: <303320.c2446273524@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 18:56:13 +0000
+Message-ID: <303320.r2405996572@nixpkgs.nixlore.dev>
 In-Reply-To: <303320@nixpkgs.nixlore.dev>
 References: <303320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303320#issuecomment-2446273524
-X-GitHub-Login: claha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303320#pullrequestreview-2405996572
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol  Finally got time to address your remarks, I think they should all be resolved now :)
+Changes requested.
+
+Can you please add `nixosTests` to `glances` derivation?

@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.thinqconnect: 0.9.7-unstable-2024-09-09 -> 0.9.9
-Date: Wed, 30 Oct 2024 08:23:45 +0000
-Message-ID: <352197.c2446160809@nixpkgs.nixlore.dev>
-In-Reply-To: <352197@nixpkgs.nixlore.dev>
-References: <352197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-scissors: init at 2024-10-30
+Date: Wed, 30 Oct 2024 08:25:36 +0000
+Message-ID: <352245.c2446163909@nixpkgs.nixlore.dev>
+In-Reply-To: <352245@nixpkgs.nixlore.dev>
+References: <352245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352197#issuecomment-2446160809
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352245#issuecomment-2446163909
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352197`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.thinqconnect
-- python311Packages.thinqconnect.dist
-- python312Packages.thinqconnect
-- python312Packages.thinqconnect.dist
+README says that it depends on telescope.
+Could you start by adding an `nvimRequireCheck` in `overrides.nix` ?
+If `telescope-nvim` is really needed, then add it to the `dependencies`.

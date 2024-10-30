@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/setup: make substituteInPlace require actual files
-Date: Wed, 30 Oct 2024 19:49:37 +0000
-Message-ID: <350216.merged.1730317777@nixpkgs.nixlore.dev>
-In-Reply-To: <350216@nixpkgs.nixlore.dev>
-References: <350216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] daggerfall-unity: init at 1.1.1
+Date: Wed, 30 Oct 2024 20:28:48 +0000
+Message-ID: <350177.rc1823348706@nixpkgs.nixlore.dev>
+In-Reply-To: <350177.rc1821792967@nixpkgs.nixlore.dev>
+References: <350177@nixpkgs.nixlore.dev> <350177.rc1821792967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350216
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350177#discussion_r1823348706
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e125bec252380df9d10369b0cbdc777a03256402.
+> diff --git a/pkgs/by-name/da/daggerfall-unity/package.nix b/pkgs/by-name/da/daggerfall-unity/package.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +    hash = "sha256-JuhhVLpREM9e9UtlDttvFUhHWpH7Sh79OEo1OM4ggKA=";
+> +  };
+> +
+> +  nativeBuildInputs = [ autoPatchelfHook ];
+> +
+> +  buildInputs = [
+> +    alsa-lib
+> +    copyDesktopItems
+
+Then please move `copyDesktopItems` to `nativeBuildInputs`, maybe you can catch more with `strictDeps = true`, otherwise the derivation dependents look good!

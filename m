@@ -1,23 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: change tests to attrset
-Date: Wed, 30 Oct 2024 09:48:05 +0000
-Message-ID: <350008.rc1822241191@nixpkgs.nixlore.dev>
-In-Reply-To: <350008.rc1822206492@nixpkgs.nixlore.dev>
-References: <350008@nixpkgs.nixlore.dev> <350008.rc1822206492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-intro-and-ref: init at 0.0-unstable-2024-08-31
+Date: Wed, 30 Oct 2024 10:23:03 +0000
+Message-ID: <349765.rc1822305275@nixpkgs.nixlore.dev>
+In-Reply-To: <349765.rc1820551550@nixpkgs.nixlore.dev>
+References: <349765@nixpkgs.nixlore.dev> <349765.rc1820551550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350008#discussion_r1822241191
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349765#discussion_r1822305275
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -71,7 +71,7 @@ lib.makeOverridable ({ # The kernel source tarball.
->  , autoModules ? stdenv.hostPlatform.linux-kernel.autoModules
->  , preferBuiltin ? stdenv.hostPlatform.linux-kernel.preferBuiltin or false
->  , kernelArch ? stdenv.hostPlatform.linuxArch
-> -, kernelTests ? []
-> +, kernelTests ? {}
+> diff --git a/pkgs/by-name/c-/c-intro-and-ref/package.nix b/pkgs/by-name/c-/c-intro-and-ref/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +        c.html.d \
+> +        c.txt
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script {
+> +    extraArgs = [ "--version=branch" ];
+> +  };
 
-Do we think people are passing in custom kernel tests much?  I'd be surprised…
+done

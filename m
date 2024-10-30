@@ -1,17 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl_433: 23.11 -> 24.10
-Date: Wed, 30 Oct 2024 21:22:42 +0000
-Message-ID: <352412.r2406348186@nixpkgs.nixlore.dev>
-In-Reply-To: <352412@nixpkgs.nixlore.dev>
-References: <352412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qt6.wrapQtAppsHook: add `qtwayland` to `propagatedBuildInputs`
+Date: Wed, 30 Oct 2024 21:23:18 +0000
+Message-ID: <352419.rc1823411025@nixpkgs.nixlore.dev>
+In-Reply-To: <352419.rc1823071494@nixpkgs.nixlore.dev>
+References: <352419@nixpkgs.nixlore.dev> <352419.rc1823071494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352412#pullrequestreview-2406348186
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419#discussion_r1823411025
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+> @@ -167,10 +167,19 @@ let
+> [...]
+>  
+>        wrapQtAppsHook = callPackage
+> -        ({ makeBinaryWrapper }: makeSetupHook
+> +        ({ makeBinaryWrapper, qtwayland }: makeSetupHook
+>            {
+>              name = "wrap-qt6-apps-hook";
+>              propagatedBuildInputs = [ makeBinaryWrapper ];
+> +            depsTargetTargetPropagated = lib.optionals (lib.meta.availableOn stdenv.targetPlatform qtwayland) [ qtwayland.dev ];
 
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+I'm not concerned with closure size, instead I'm concerned with env pollution

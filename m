@@ -1,22 +1,27 @@
-From: "SEbbaDK" <SEbbaDK@users.noreply.github.com>
+From: "haruki7049" <haruki7049@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashfocus: Add missing procps dependency
-Date: Wed, 30 Oct 2024 11:53:07 +0000
-Message-ID: <341358.rc1822460185@nixpkgs.nixlore.dev>
-In-Reply-To: <341358.rc1756934224@nixpkgs.nixlore.dev>
-References: <341358@nixpkgs.nixlore.dev> <341358.rc1756934224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] efmt: init at 0.18.2
+Date: Wed, 30 Oct 2024 12:28:54 +0000
+Message-ID: <341138.rc1822522754@nixpkgs.nixlore.dev>
+In-Reply-To: <341138.rc1822285014@nixpkgs.nixlore.dev>
+References: <341138@nixpkgs.nixlore.dev> <341138.rc1822285014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341358#discussion_r1822460185
-X-GitHub-Login: SEbbaDK
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341138#discussion_r1822522754
+X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/flashfocus/default.nix b/pkgs/misc/flashfocus/default.nix
-> @@ -18,6 +18,7 @@ python3Packages.buildPythonApplication rec {
->  
->    nativeBuildInputs = with python3Packages; [
->      setuptools
-> +    procps
+> diff --git a/pkgs/by-name/ef/efmt/package.nix b/pkgs/by-name/ef/efmt/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  meta = {
+> +    description = "Erlang code formatter";
+> +    homepage = "https://github.com/sile/efmt";
+> +    license = with lib.licenses; [
+> +      asl20
+> +      mit
+> +    ];
+> +    maintainers = with lib.maintainers; [ haruki7049 ];
 
-Right, i was using `buildInputs` locally, but i moved it to `propagatedBuildInputs` where it is put in the path of the program when run. I'd prefer that to patching the python code.
+resolved by: be4d56987cca31df3843b891daae91b5a8b3bb83

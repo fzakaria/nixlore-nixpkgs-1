@@ -1,37 +1,30 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Kommynct" <Kommynct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] xwayland: 24.1.3 -> 24.1.4
-Date: Wed, 30 Oct 2024 08:04:00 +0000
-Message-ID: <352314.patch.f9fbea3cd1c6@nixpkgs.nixlore.dev>
-In-Reply-To: <352314@nixpkgs.nixlore.dev>
-References: <352314@nixpkgs.nixlore.dev>
+Subject: Package request: commet-chat
+Date: Wed, 30 Oct 2024 08:06:53 +0000
+Message-ID: <352315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352314/commits/f9fbea3cd1c6a8af0f885769631c59ff184e2f66
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352315
+X-GitHub-Login: Kommynct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lists.x.org/archives/xorg-announce/2024-October/003545.html
----
- pkgs/servers/x11/xorg/xwayland.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+essentially discord with a matrix backend in flutter
 
-diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
-index cb6038264876..ed545e1f5684 100644
---- a/pkgs/servers/x11/xorg/xwayland.nix
-+++ b/pkgs/servers/x11/xorg/xwayland.nix
-@@ -49,11 +49,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xwayland";
--  version = "24.1.3";
-+  version = "24.1.4";
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/xserver/${pname}-${version}.tar.xz";
--    hash = "sha256-3NtXpmzJsSTI+TZ2BZJiisTnRKfXsxeaqGGJrX6kyxA=";
-+    hash = "sha256-2Wp426uBn1V1AXNERESZW1Ax69zBW3ev672NvAKvNPQ=";
-   };
- 
-   postPatch = ''
+**Metadata**
+
+* homepage URL: https://commet.chat/
+* source URL: https://github.com/commetchat/commet
+* license: gpl3
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352315

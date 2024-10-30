@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mfiumara" <mfiumara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] discord: various updates
-Date: Wed, 30 Oct 2024 14:35:47 +0000
-Message-ID: <352273.merged.1730298947@nixpkgs.nixlore.dev>
-In-Reply-To: <352273@nixpkgs.nixlore.dev>
-References: <352273@nixpkgs.nixlore.dev>
+Subject: Re: gcc-arm-embedded unusable without python3.9
+Date: Wed, 30 Oct 2024 14:36:04 +0000
+Message-ID: <352389.c2447364647@nixpkgs.nixlore.dev>
+In-Reply-To: <352389@nixpkgs.nixlore.dev>
+References: <352389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352273
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352389#issuecomment-2447364647
+X-GitHub-Login: mfiumara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as db4a252cfabec1d785f7e63cd8a5768514904cf9.
+BTW this issue is not present when installing `gcc-arm-embedded-10`: This does not have a python dependency.

@@ -1,20 +1,27 @@
-From: "bmillwood" <bmillwood@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-24.05] factorio_2 + factorio-space-age: init at 2.0.8
-Date: Wed, 30 Oct 2024 13:43:21 +0000
-Message-ID: <350379.c2447207297@nixpkgs.nixlore.dev>
-In-Reply-To: <350379@nixpkgs.nixlore.dev>
-References: <350379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pidgin3: init at 2.92.1
+Date: Wed, 30 Oct 2024 13:56:20 +0000
+Message-ID: <350411.rc1822696657@nixpkgs.nixlore.dev>
+In-Reply-To: <350411.patch.55aeb6ea547b@nixpkgs.nixlore.dev>
+References: <350411@nixpkgs.nixlore.dev> <350411.patch.55aeb6ea547b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350379#issuecomment-2447207297
-X-GitHub-Login: bmillwood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350411#discussion_r1822696657
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got two GitHub Action failure notifications for this PR:
+> diff --git a/pkgs/by-name/pi/pidgin3/package.nix b/pkgs/by-name/pi/pidgin3/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +    gst_all_1.gst-plugins-good
+> +    gst_all_1.gst-plugins-bad
+> +    gst_all_1.gst-plugins-ugly
+> +  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+> +
+> +  mesonFlags = [
+> +    # Haven't figured out how to make kwallet discoverable to meson
+> +    (lib.mesonEnable "kwallet" false)
 
-https://github.com/NixOS/nixpkgs/actions/runs/11594177669
-https://github.com/NixOS/nixpkgs/actions/runs/11594177693
-
-Both of them sound like GitHub was still trying to run pull request actions after the PR was closed and I deleted my branch, and that was leading to it failing to check out the changes? I plan to ignore them unless someone thinks otherwise.
+maybe it wants kwallet5 or 6 only?

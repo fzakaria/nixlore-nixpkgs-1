@@ -1,15 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nvidia_updates_need_backported_due_to_CVE=E2=80=912024?= =?utf-8?q?=E2=80=910126?=
-Date: Wed, 30 Oct 2024 20:31:29 +0000
-Message-ID: <352445.c2448313592@nixpkgs.nixlore.dev>
-In-Reply-To: <352445@nixpkgs.nixlore.dev>
-References: <352445@nixpkgs.nixlore.dev>
+Subject: Re: [staging-next] xar: cannot build on x86_64-linux
+Date: Wed, 30 Oct 2024 20:32:09 +0000
+Message-ID: <352453.c2448315283@nixpkgs.nixlore.dev>
+In-Reply-To: <352453@nixpkgs.nixlore.dev>
+References: <352453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352445#issuecomment-2448313592
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352453#issuecomment-2448315283
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like there's a patched 535.xx version available too: `535.216.01`
+It’d be good to coordinate that work in the Matrix macOS room. Linux‐to‐Darwin cross has been discussed before, but there are a bunch of issues we need to avoid. For instance, `cctools-port` is frequently behind, so we would likely want to extend our current `cctools`/`ld64` portability patches instead.
+
+I believe our SDK derivation should basically just work as long as the relevant tools do. `stdenv` will need work (AIUI).

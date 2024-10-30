@@ -1,29 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
-Date: Wed, 30 Oct 2024 05:08:03 +0000
-Message-ID: <348025.rc1821883723@nixpkgs.nixlore.dev>
-In-Reply-To: <348025.rc1821822552@nixpkgs.nixlore.dev>
-References: <348025@nixpkgs.nixlore.dev> <348025.rc1821822552@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 05:11:40 +0000
+Message-ID: <348025.rc1821886696@nixpkgs.nixlore.dev>
+In-Reply-To: <348025.patch.ef4531d58347@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev> <348025.patch.ef4531d58347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1821883723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1821886696
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -741,6 +741,34 @@ stdenv.mkDerivation {
+> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+> @@ -169,15 +169,18 @@ The build will fail if `shellcheck` finds any issues.
 > [...]
-> +
-> +- Since [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review) does not execute `passthru.tests` attributes, it will not execute `passthru.tests.version`.
-> +
-> +  On the other hand, `versionCheckHook` will be executed as a regular phase during the build time of the derivation, therefore it will be indirectly catched by `nixpkgs-review`, working around this limitation.
-> +
-> +- When a pull request is opened against Nixpkgs repository, [ofborg](https://github.com/NixOS/ofborg)'s CI will automatically run `passthru.tests` attributes for the packages that are [directly changed by your PR (according to your commits' messages)](https://github.com/NixOS/ofborg?tab=readme-ov-file#automatic-building).
-> +
-> +  However, ofBorg does not run the `passthru.tests` attributes for _transitive dependencies_ of those packages. To execute them, commands like [`@ofborg build dependency1.tests dependency2.tests ...`](https://github.com/NixOS/ofborg?tab=readme-ov-file#build) are needed.
+>  
+> -NOTE: In most cases, [`versionCheckHook`](#versioncheckhook) should be preferred, but this function is provided and documented here anyway. The motivation for adding either tests would be:
+> +Although being very simple and naive, this test is useful:
+>  
+> -- Catch dynamic linking errors and such and missing environment variables that should be added by wrapping.
+> -- Probable protection against accidentally building the wrong version, for example when using an "old" hash in a fixed-output derivation.
+> +- It assures the main program can run.
+> +- It catches dynamic linking errors, missing or malformed environment variables and other runtime errors.
 
-> Ofborg also doesn't run `versionCheckHook` for those transisive dependencies, unless you add them to passthru?
-
-If `passthru.tests` is empty, indeed ofborg won't run `versionCheckHook` for those dependent packages, but nixpkgs-review will.
+You know the word "catches" doesn't fit a `passthru.tests.version` check, because if you won't build that `passthru.tests` derivation you won't catch anything. I'd use the word "catches" when describing `versionCheckHook`, but not when describing both.

@@ -1,58 +1,54 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] tests/lomiri: Only enable greeter in greeter test
-Date: Wed, 30 Oct 2024 17:46:54 +0000
-Message-ID: <352425.patch.23e40c0ca47b@nixpkgs.nixlore.dev>
-In-Reply-To: <352425@nixpkgs.nixlore.dev>
-References: <352425@nixpkgs.nixlore.dev>
+Subject: Build failure: python3.12-keyring-pass
+Date: Wed, 30 Oct 2024 17:48:10 +0000
+Message-ID: <352426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352425/commits/23e40c0ca47b29ef2850a8ef7962e8ee06f7254b
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352426
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To test a scenario where only the greeter portion is being enabled, not the whole DE.
----
- nixos/tests/lomiri.nix | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+### Steps To Reproduce
 
-diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
-index 1ff68e85b94d..4e400ccf121e 100644
---- a/nixos/tests/lomiri.nix
-+++ b/nixos/tests/lomiri.nix
-@@ -72,11 +72,13 @@ in
-             inherit description password;
-           };
- 
--          services.desktopManager.lomiri.enable = lib.mkForce true;
--          services.displayManager.defaultSession = lib.mkForce "lomiri";
--
--          # Help with OCR
--          fonts.packages = [ pkgs.inconsolata ];
-+          services.xserver.enable = true;
-+          services.xserver.windowManager.icewm.enable = true;
-+          services.xserver.displayManager.lightdm = {
-+            enable = true;
-+            greeters.lomiri.enable = true;
-+          };
-+          services.displayManager.defaultSession = lib.mkForce "none+icewm";
-         };
- 
-       enableOCR = true;
-@@ -110,13 +112,8 @@ in
- 
-               # Login
-               machine.send_chars("${password}\n")
--              machine.wait_until_succeeds("pgrep -u ${user} -f 'lomiri --mode=full-shell'")
--
--              # Output rendering from Lomiri has started when it starts printing performance diagnostics
--              machine.wait_for_console_text("Last frame took")
--              # Look for datetime's clock, one of the last elements to load
--              wait_for_text(r"(AM|PM)")
--              machine.screenshot("lomiri_launched")
-+              machine.wait_for_x()
-+              machine.screenshot("session_launched")
-         '';
-     }
-   );
+### Build log
+```
+Running phase: pythonCatchConflictsPhase
+Traceback (most recent call last):
+  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/bin/.keyring-wrapped", line 9, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/lib/python3.12/site-packages/keyring/cli.py", line 219, in main
+    return cli.run(argv)
+           ^^^^^^^^^^^^^
+  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/lib/python3.12/site-packages/keyring/cli.py", line 120, in run
+    return method()
+           ^^^^^^^^
+  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/lib/python3.12/site-packages/keyring/cli.py", line 132, in do_get
+    getattr(self, f'_emit_{self.output_format}')(credential)
+  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/lib/python3.12/site-packages/keyring/cli.py", line 140, in _emit_plain
+    if credential.username:
+       ^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/lib/python3.12/site-packages/keyring/credentials.py", line 39, in username
+    raise ValueError("Anonymous credential has no username")
+ValueError: Anonymous credential has no username
+```
+### Additional context
+
+### Notify maintainers
+
+@lovek323
+@dotlambda
+
+### Metadata
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352426

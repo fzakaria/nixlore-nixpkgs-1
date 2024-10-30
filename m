@@ -1,16 +1,17 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.luit: refactor && migrate to pkgs/by-name
-Date: Wed, 30 Oct 2024 08:55:28 +0000
-Message-ID: <351492.c2446227298@nixpkgs.nixlore.dev>
-In-Reply-To: <351492@nixpkgs.nixlore.dev>
-References: <351492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vdirsyncer: 0.19.2 -> 0.19.3
+Date: Wed, 30 Oct 2024 09:08:37 +0000
+Message-ID: <351101.c2446261316@nixpkgs.nixlore.dev>
+In-Reply-To: <351101@nixpkgs.nixlore.dev>
+References: <351101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351492#issuecomment-2446227298
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351101#issuecomment-2446261316
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, I filled my hard drive with nixpkgs-review, and it wasn't even quarter way done.
-It's my first PR on staging, maybe I should've seen it coming.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4775

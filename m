@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] min: 0.43.0 -> 0.45.0
-Date: Wed, 30 Oct 2024 03:25:26 +0000
-Message-ID: <350927.merged.1730258726@nixpkgs.nixlore.dev>
-In-Reply-To: <350927@nixpkgs.nixlore.dev>
-References: <350927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basilk: init at 0.2.0
+Date: Wed, 30 Oct 2024 07:20:19 +0000
+Message-ID: <350812.c2446052122@nixpkgs.nixlore.dev>
+In-Reply-To: <350812@nixpkgs.nixlore.dev>
+References: <350812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350927
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350812#issuecomment-2446052122
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1ec59b4922e90adb14a97a7e5a842f4d4d5513e.
+Result of `nixpkgs-review pr 350812` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- basilk

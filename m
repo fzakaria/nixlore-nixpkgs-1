@@ -1,27 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/scx: init module
-Date: Wed, 30 Oct 2024 18:28:33 +0000
-Message-ID: <352300.rc1823184455@nixpkgs.nixlore.dev>
-In-Reply-To: <352300.rc1822822684@nixpkgs.nixlore.dev>
-References: <352300@nixpkgs.nixlore.dev> <352300.rc1822822684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sphinx-jsonschema: init at 1.19.1
+Date: Wed, 30 Oct 2024 18:28:44 +0000
+Message-ID: <352098.rc1823184716@nixpkgs.nixlore.dev>
+In-Reply-To: <352098.patch.eda3fb95bd5c@nixpkgs.nixlore.dev>
+References: <352098@nixpkgs.nixlore.dev> <352098.patch.eda3fb95bd5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352300#discussion_r1823184455
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352098#discussion_r1823184716
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/scheduling/scx.nix b/nixos/modules/services/scheduling/scx.nix
-> @@ -0,0 +1,109 @@
+> diff --git a/pkgs/development/python-modules/sphinx-jsonschema/default.nix b/pkgs/development/python-modules/sphinx-jsonschema/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +        Generally, each scheduler has its own set of options. and they are
-> +        incompatible with each other.
-> +        :::
-> +      '';
-> +    };
-> +  };
+> +  jsonpointer,
+> +  pyyaml,
+> +}:
 > +
-> +  config = lib.mkIf cfg.enable {
+> +buildPythonPackage rec {
+> +  pname = "sphinx-jsonschema";
+> +  version = "1.19.1";
+> +
 
-Done. Purposefully excluded the PAHOLE options.
+Missing format = "setuptools"

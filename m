@@ -1,17 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrpc: 3.4.0 -> 3.5.0; add systemd user service
-Date: Wed, 30 Oct 2024 06:37:39 +0000
-Message-ID: <351774.c2445986664@nixpkgs.nixlore.dev>
-In-Reply-To: <351774@nixpkgs.nixlore.dev>
-References: <351774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.scipy: 1.14.0 -> 1.14.1
+Date: Wed, 30 Oct 2024 06:41:57 +0000
+Message-ID: <351879.reopened.1730270517@nixpkgs.nixlore.dev>
+In-Reply-To: <351879@nixpkgs.nixlore.dev>
+References: <351879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351774#issuecomment-2445986664
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351879
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sadly I cannot use kernel 6.11 because nvidia-x11 fails to build.
-
-Opened OpenAsar/arrpc#120.
+Reopened.

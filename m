@@ -1,86 +1,40 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.zarr: modernize
-Date: Wed, 30 Oct 2024 07:57:51 +0000
-Message-ID: <352309.patch.0e3338f16f0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] hydrus: 591 -> 595
+Date: Wed, 30 Oct 2024 07:57:52 +0000
+Message-ID: <352309.patch.6f9d95f616e8@nixpkgs.nixlore.dev>
 In-Reply-To: <352309@nixpkgs.nixlore.dev>
 References: <352309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352309/commits/0e3338f16f0abfd0d4c0b4221fb89722bb18a2dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352309/commits/6f9d95f616e8b69c0baa43a1e539ff4e7d4cdc2d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use build-system & dependencies attributes; Don't use `with lib;` in
-meta, and order inputs.
+Diff: https://github.com/hydrusnetwork/hydrus/compare/refs/tags/v591...v595
 ---
- .../python-modules/zarr/default.nix           | 33 ++++++++++++-------
- 1 file changed, 21 insertions(+), 12 deletions(-)
+ pkgs/applications/graphics/hydrus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
-index 00a1a5699495..cc38c78b3c48 100644
---- a/pkgs/development/python-modules/zarr/default.nix
-+++ b/pkgs/development/python-modules/zarr/default.nix
-@@ -1,15 +1,20 @@
- {
-   lib,
--  asciitree,
-   buildPythonPackage,
--  fasteners,
-   fetchPypi,
--  numcodecs,
--  msgpack,
--  numpy,
--  pytestCheckHook,
-   pythonOlder,
-+
-+  # build-system
-   setuptools-scm,
-+
-+  # dependencies
-+  asciitree,
-+  numpy,
-+  fasteners,
-+  numcodecs,
-+
-+  # tests
-+  pytestCheckHook,
- }:
+diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
+index f4740c7d9d23..3e05dd0c025e 100644
+--- a/pkgs/applications/graphics/hydrus/default.nix
++++ b/pkgs/applications/graphics/hydrus/default.nix
+@@ -15,14 +15,14 @@
  
- buildPythonPackage rec {
-@@ -24,24 +29,28 @@ buildPythonPackage rec {
-     hash = "sha256-JYDYy23YRiF3GhDTHE13fcqKJ3BqGomyn0LS034t9c4=";
+ python3Packages.buildPythonPackage rec {
+   pname = "hydrus";
+-  version = "591";
++  version = "595";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "hydrusnetwork";
+     repo = "hydrus";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-JhCnSNmCOEJdM5aEPpYWLpKy/EQ9BoN1A/aUAaILWtQ=";
++    hash = "sha256-bIUtFpAMCIeLAyGXi4Rgn8FmijN5NwbkC31JoVyjNdg=";
    };
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [
-+    setuptools-scm
-+  ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     asciitree
-     numpy
-     fasteners
-     numcodecs
-   ] ++ numcodecs.optional-dependencies.msgpack;
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "zarr" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Implementation of chunked, compressed, N-dimensional arrays for Python";
-     homepage = "https://github.com/zarr-developers/zarr";
-     changelog = "https://github.com/zarr-developers/zarr-python/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = [ ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ doronbehar ];
-   };
- }
+   nativeBuildInputs = [

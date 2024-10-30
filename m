@@ -1,19 +1,17 @@
-From: "Damianu" <Damianu@users.noreply.github.com>
+From: "GameDungeon" <GameDungeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] godot4-mono: init at 4.2.1
-Date: Tue, 29 Oct 2024 14:34:39 +0000
-Message-ID: <285941.c2444452262@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 16:08:44 +0000
+Message-ID: <285941.c2447667312@nixpkgs.nixlore.dev>
 In-Reply-To: <285941@nixpkgs.nixlore.dev>
 References: <285941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285941#issuecomment-2444452262
-X-GitHub-Login: Damianu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285941#issuecomment-2447667312
+X-GitHub-Login: GameDungeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think saying "Just use GDScript" to someone asking about packaging mono version is kinda funny...
-As I said previosuly, I really hope that at some point we'll get godot4-mono in nixpkgs as C# is a popular language in game development, and not including variant of package seems weird(Especially when previous version of the engine has mono version packaged). 
-To me arguing if it should be included or if its needed is kinda like saying "Just use python" when someone asks for nodeJS.
+I spend a good chunk of my free time helping develop an open source video-game that uses godot c#. I have no control over what language the project uses as I am just one member of a larger community. Saying "Just use GDScript" is frankly just insane.
 
-However for now I am fine using my flake based on official binary - it does the job for me.
+Oh, and thanks again Damianu, that flake works great for the time being, but I also would very much like to see this mainlined.

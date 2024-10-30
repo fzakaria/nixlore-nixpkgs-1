@@ -1,27 +1,31 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/scx: init module
-Date: Wed, 30 Oct 2024 18:48:32 +0000
-Message-ID: <352300.rc1823210726@nixpkgs.nixlore.dev>
-In-Reply-To: <352300.patch.3e710e6d15bd@nixpkgs.nixlore.dev>
-References: <352300@nixpkgs.nixlore.dev> <352300.patch.3e710e6d15bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] less: Fix withSecure regression
+Date: Wed, 30 Oct 2024 18:49:47 +0000
+Message-ID: <352298.rc1823212378@nixpkgs.nixlore.dev>
+In-Reply-To: <352298.patch.63c7cab6d30c@nixpkgs.nixlore.dev>
+References: <352298@nixpkgs.nixlore.dev> <352298.patch.63c7cab6d30c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352300#discussion_r1823210726
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352298#discussion_r1823212378
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/scheduling/scx.nix b/nixos/modules/services/scheduling/scx.nix
-> @@ -0,0 +1,114 @@
+> diff --git a/pkgs/by-name/le/less/package.nix b/pkgs/by-name/le/less/package.nix
+> @@ -32,11 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +    };
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    environment.systemPackages = [ cfg.package ];
-> +
-> +    systemd.services.scx = {
-> +      description = "SCX scheduler daemon";
+> +    [
+> +      "--sysconfdir=/etc" # Look for 'sysless' in /etc
+> +      (lib.withFeatureAs true "regex" "pcre2")
+> +    ]
+> +    # Normally we should add `lib.withFeature withSecure "secure"` to configureFlags,
+> +    # but `--without-secure` does not work as expected in less-668, it enables secure
+> +    # mode instead, so only add `--with-secure` if enabled.
+> +    ++ lib.optional withSecure "--with-secure";
 
-Does this actually make sense? When would you want this?
+```suggestion
+    ++ lib.optionals withSecure [ (lib.withFeature true "secure") ];
+```
+
+I don't like the optional.

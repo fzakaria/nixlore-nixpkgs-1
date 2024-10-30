@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "robinkrahl" <robinkrahl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonar-scanner-cli: 4.7.0.2747 -> 6.2.1.4610
-Date: Tue, 29 Oct 2024 21:52:21 +0000
-Message-ID: <329764.merged.1730238741@nixpkgs.nixlore.dev>
-In-Reply-To: <329764@nixpkgs.nixlore.dev>
-References: <329764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.hidapi: 0.14.0 -> 0.14.0.post2
+Date: Wed, 30 Oct 2024 23:00:20 +0000
+Message-ID: <329704.c2448626615@nixpkgs.nixlore.dev>
+In-Reply-To: <329704@nixpkgs.nixlore.dev>
+References: <329704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329764
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329704#issuecomment-2448626615
+X-GitHub-Login: robinkrahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9d5059a815bb3900d503f6e87b6821e09284f59.
+@prusnak AFAIS this update switched from the libusb backend to the hidraw backend as `HIDAPI_WITH_LIBUSB` is not set during the build.  Is that intentional?  I think it would make sense to use the same backend as the wheels published on PyPI.

@@ -1,15 +1,29 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: update docker and podman anchor on CUDA section
-Date: Wed, 30 Oct 2024 22:33:36 +0000
-Message-ID: <352365.merged.1730327616@nixpkgs.nixlore.dev>
-In-Reply-To: <352365@nixpkgs.nixlore.dev>
-References: <352365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.hakuin: 0-unstable-2024-03-31 -> 0.1.10
+Date: Wed, 30 Oct 2024 22:34:57 +0000
+Message-ID: <352195.c2448583797@nixpkgs.nixlore.dev>
+In-Reply-To: <352195@nixpkgs.nixlore.dev>
+References: <352195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352365
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352195#issuecomment-2448583797
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0510f2663a31eda29aa6aeb56cd0101a3d02c15e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352195`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.hakuin
+- python311Packages.hakuin.dist
+- python312Packages.hakuin
+- python312Packages.hakuin.dist

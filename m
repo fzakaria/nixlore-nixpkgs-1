@@ -1,49 +1,92 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zfs: remove recommendations to use zfs_unstable, update deprecated `--replace`
-Date: Wed, 30 Oct 2024 14:17:57 +0000
-Message-ID: <352386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zfs: update usage of deprecated `--replace`
+Date: Wed, 30 Oct 2024 14:17:58 +0000
+Message-ID: <352386.patch.2491be0a6ddf@nixpkgs.nixlore.dev>
+In-Reply-To: <352386@nixpkgs.nixlore.dev>
+References: <352386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352386/commits/2491be0a6ddfeb0fa54c26c5b22d05f79e384e23
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See individual commits. I’ve also updated the version guidance in the [wiki](https://nixos.wiki/index.php?title=ZFS&type=revision&diff=13520&oldid=13259).
-
-Closes #352054
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- In some cases, move into a conditional as the substitution is only
+  needed on some version
+- One use of `--replace-warn` since it is looking in a set of files
+  where the exact files that might contain it may change over time, but
+  we want to cover all of them
 ---
+ pkgs/os-specific/linux/zfs/generic.nix | 34 +++++++++++++-------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352386
-base-commit: 17915e169addb830c9a8b2956ea17fce6211596c
+diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+index 56e37ec0b847..a7b16109f608 100644
+--- a/pkgs/os-specific/linux/zfs/generic.nix
++++ b/pkgs/os-specific/linux/zfs/generic.nix
+@@ -69,39 +69,39 @@ let
+       # The arrays must remain the same length, so we repeat a flag that is
+       # already part of the command and therefore has no effect.
+       substituteInPlace ./module/os/linux/zfs/zfs_ctldir.c \
+-        --replace '"/usr/bin/env", "umount"' '"${util-linux}/bin/umount", "-n"' \
+-        --replace '"/usr/bin/env", "mount"'  '"${util-linux}/bin/mount", "-n"'
++        --replace-fail '"/usr/bin/env", "umount"' '"${util-linux}/bin/umount", "-n"' \
++        --replace-fail '"/usr/bin/env", "mount"'  '"${util-linux}/bin/mount", "-n"'
+     '' + optionalString buildUser ''
+-      substituteInPlace ./lib/libshare/os/linux/nfs.c --replace "/usr/sbin/exportfs" "${
++      substituteInPlace ./lib/libshare/os/linux/nfs.c --replace-fail "/usr/sbin/exportfs" "${
+         # We don't *need* python support, but we set it like this to minimize closure size:
+         # If it's disabled by default, no need to enable it, even if we have python enabled
+         # And if it's enabled by default, only change that if we explicitly disable python to remove python from the closure
+         nfs-utils.override (old: { enablePython = old.enablePython or true && enablePython; })
+       }/bin/exportfs"
+-      substituteInPlace ./lib/libshare/smb.h        --replace "/usr/bin/net"            "${samba}/bin/net"
++      substituteInPlace ./lib/libshare/smb.h        --replace-fail "/usr/bin/net"            "${samba}/bin/net"
+       # Disable dynamic loading of libcurl
+-      substituteInPlace ./config/user-libfetch.m4   --replace "curl-config --built-shared" "true"
+-      substituteInPlace ./config/user-systemd.m4    --replace "/usr/lib/modules-load.d" "$out/etc/modules-load.d"
+-      substituteInPlace ./config/zfs-build.m4       --replace "\$sysconfdir/init.d"     "$out/etc/init.d" \
+-                                                    --replace "/etc/default"            "$out/etc/default"
++      substituteInPlace ./config/user-libfetch.m4   --replace-fail "curl-config --built-shared" "true"
++      substituteInPlace ./config/user-systemd.m4    --replace-fail "/usr/lib/modules-load.d" "$out/etc/modules-load.d"
++      substituteInPlace ./config/zfs-build.m4       --replace-fail "\$sysconfdir/init.d"     "$out/etc/init.d" \
++                                                    --replace-fail "/etc/default"            "$out/etc/default"
+       substituteInPlace ./contrib/initramfs/Makefile.am \
+-        --replace "/usr/share/initramfs-tools" "$out/usr/share/initramfs-tools"
++        --replace-fail "/usr/share/initramfs-tools" "$out/usr/share/initramfs-tools"
+     '' + optionalString isAtLeast22Series ''
+       substituteInPlace ./udev/vdev_id \
+-        --replace "PATH=/bin:/sbin:/usr/bin:/usr/sbin" \
++        --replace-fail "PATH=/bin:/sbin:/usr/bin:/usr/sbin" \
+          "PATH=${makeBinPath [ coreutils gawk gnused gnugrep systemd ]}"
++
++      substituteInPlace ./config/zfs-build.m4 \
++        --replace-fail "bashcompletiondir=/etc/bash_completion.d" \
++          "bashcompletiondir=$out/share/bash-completion/completions"
+     '' + optionalString (!isAtLeast22Series) ''
+-      substituteInPlace ./etc/zfs/Makefile.am --replace "\$(sysconfdir)/zfs" "$out/etc/zfs"
++      substituteInPlace ./etc/zfs/Makefile.am --replace-fail "\$(sysconfdir)/zfs" "$out/etc/zfs"
+ 
+       find ./contrib/initramfs -name Makefile.am -exec sed -i -e 's|/usr/share/initramfs-tools|'$out'/share/initramfs-tools|g' {} \;
+ 
+       substituteInPlace ./cmd/vdev_id/vdev_id \
+-        --replace "PATH=/bin:/sbin:/usr/bin:/usr/sbin" \
++        --replace-fail "PATH=/bin:/sbin:/usr/bin:/usr/sbin" \
+         "PATH=${makeBinPath [ coreutils gawk gnused gnugrep systemd ]}"
+-    '' + ''
+-      substituteInPlace ./config/zfs-build.m4 \
+-        --replace "bashcompletiondir=/etc/bash_completion.d" \
+-          "bashcompletiondir=$out/share/bash-completion/completions"
+     '';
+ 
+     nativeBuildInputs = [ autoreconfHook269 nukeReferences ]
+@@ -176,7 +176,7 @@ let
+            continue
+          fi
+          sed -i '/zfs-import-scan.service/d' $i
+-         substituteInPlace $i --replace "zfs-import-cache.service" "zfs-import.target"
++         substituteInPlace $i --replace-warn "zfs-import-cache.service" "zfs-import.target"
+       done
+ 
+       # Remove tests because they add a runtime dependency on gcc

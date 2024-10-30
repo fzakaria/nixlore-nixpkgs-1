@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: fix macOS sandbox escape via builtin builders
-Date: Wed, 30 Oct 2024 20:42:35 +0000
-Message-ID: <352455.c2448335238@nixpkgs.nixlore.dev>
-In-Reply-To: <352455@nixpkgs.nixlore.dev>
-References: <352455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jupyterlab-git: 0.50.1 -> 0.50.2
+Date: Wed, 30 Oct 2024 20:43:41 +0000
+Message-ID: <352276.merged.1730321021@nixpkgs.nixlore.dev>
+In-Reply-To: <352276@nixpkgs.nixlore.dev>
+References: <352276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352455#issuecomment-2448335238
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352276
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nix/commit/736298718224de6935af2656eac183593b6afb6a
+Merged into master as b369be325a5063a1b14a94d2167c71544ed6d10f.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vdirsyncer: 0.19.2 -> 0.19.3
-Date: Wed, 30 Oct 2024 09:08:37 +0000
-Message-ID: <351101.c2446261316@nixpkgs.nixlore.dev>
-In-Reply-To: <351101@nixpkgs.nixlore.dev>
-References: <351101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: add prefix `extra-` to flake flags
+Date: Wed, 30 Oct 2024 09:26:18 +0000
+Message-ID: <351323.merged.1730280378@nixpkgs.nixlore.dev>
+In-Reply-To: <351323@nixpkgs.nixlore.dev>
+References: <351323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351101#issuecomment-2446261316
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351323
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4775
+Merged into master as 48c539d24899d4f6d682ee78afd2f5a31699c0a3.

@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corectrl: 1.4.1 -> 1.4.2
-Date: Tue, 29 Oct 2024 14:51:33 +0000
-Message-ID: <348598.merged.1730213493@nixpkgs.nixlore.dev>
-In-Reply-To: <348598@nixpkgs.nixlore.dev>
-References: <348598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: fix cross build
+Date: Wed, 30 Oct 2024 16:00:45 +0000
+Message-ID: <348566.merged.1730304045@nixpkgs.nixlore.dev>
+In-Reply-To: <348566@nixpkgs.nixlore.dev>
+References: <348566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348598
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348566
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0930fa9bab0e3877d4ab0682f805b2dc86ec5716.
+Merged into staging as 04a90ffde20f9d1dccd074382d2a2d17c26908b9.

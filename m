@@ -1,27 +1,32 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] junest: fix --version flag
-Date: Wed, 30 Oct 2024 03:32:58 +0000
-Message-ID: <350561.rc1821810699@nixpkgs.nixlore.dev>
-In-Reply-To: <350561.patch.0f4ede258d2b@nixpkgs.nixlore.dev>
-References: <350561@nixpkgs.nixlore.dev> <350561.patch.0f4ede258d2b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] gtklock: 3.0.0 -> 4.0.0 and plugins
+Date: Wed, 30 Oct 2024 13:59:08 +0000
+Message-ID: <350671.rc1822703186@nixpkgs.nixlore.dev>
+In-Reply-To: <350671.patch.48c03f11aae9@nixpkgs.nixlore.dev>
+References: <350671@nixpkgs.nixlore.dev> <350671.patch.48c03f11aae9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350561#discussion_r1821810699
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350671#discussion_r1822703186
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ju/junest/package.nix b/pkgs/by-name/ju/junest/package.nix
-> @@ -14,11 +14,17 @@ stdenvNoCC.mkDerivation rec {
+> diff --git a/pkgs/by-name/gt/gtklock/package.nix b/pkgs/by-name/gt/gtklock/package.nix
+> @@ -0,0 +1,75 @@
 > [...]
->      cp -r $src/bin/ $out/
->      cp -r $src/lib/ $out/
-> +    # cp -r $src/VERSION $out/
-> +    substituteInPlace $out/bin/junest --replace-fail '$(cat "$JUNEST_BASE"/VERSION)' ${version}
->      substituteInPlace $out/lib/core/common.sh --replace-fail "wget" ${lib.getExe wget}
 > +
-> +    runHook postInstall
->    '';
+> +  meta = {
+> +    description = "GTK-based lockscreen for Wayland";
+> +    longDescription = ''
+> +      Important note: for gtklock to work you need to set
+> +      "security.pam.services.gtklock = {};" manually. Otherwise
+> +      you'll lock youself out of desktop and unable to authenticate.
+> +    ''; # Following  nixpkgs/pkgs/applications/window-managers/sway/lock.nix
 
-bonus: to test `--version` works correctly, add a https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook
+```suggestion
+    longDescription = ''
+      Important note: for gtklock to work you need to set `security.pam.services.gtklock = { };` manually.
+      Otherwise you'll lock youself out of desktop and unable to authenticate.
+    ''; # Following  nixpkgs/pkgs/applications/window-managers/sway/lock.nix
+```

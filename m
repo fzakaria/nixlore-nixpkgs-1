@@ -1,17 +1,15 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivyterm: fix hash
-Date: Wed, 30 Oct 2024 11:46:09 +0000
-Message-ID: <352350.r2404571018@nixpkgs.nixlore.dev>
-In-Reply-To: <352350@nixpkgs.nixlore.dev>
-References: <352350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha: init at 0.20.13
+Date: Wed, 30 Oct 2024 11:48:00 +0000
+Message-ID: <352354.r2404569555@nixpkgs.nixlore.dev>
+In-Reply-To: <352354@nixpkgs.nixlore.dev>
+References: <352354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352350#pullrequestreview-2404571018
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352354#pullrequestreview-2404569555
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: genga898 <genga898@users.noreply.github.com>
+Changes requested.

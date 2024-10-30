@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.05]: scx: init at 1.0.5
-Date: Wed, 30 Oct 2024 17:52:52 +0000
-Message-ID: <352327.merged.1730310772@nixpkgs.nixlore.dev>
-In-Reply-To: <352327@nixpkgs.nixlore.dev>
-References: <352327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qt6.wrapQtAppsHook: add `qtwayland` to `propagatedBuildInputs`
+Date: Wed, 30 Oct 2024 17:54:09 +0000
+Message-ID: <352419.rc1823132984@nixpkgs.nixlore.dev>
+In-Reply-To: <352419.rc1823071494@nixpkgs.nixlore.dev>
+References: <352419@nixpkgs.nixlore.dev> <352419.rc1823071494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352327
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419#discussion_r1823132984
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as f646dec8611c6bcc25e98d0655e14c221499c3f0.
+> diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+> @@ -167,10 +167,19 @@ let
+> [...]
+>  
+>        wrapQtAppsHook = callPackage
+> -        ({ makeBinaryWrapper }: makeSetupHook
+> +        ({ makeBinaryWrapper, qtwayland }: makeSetupHook
+>            {
+>              name = "wrap-qt6-apps-hook";
+>              propagatedBuildInputs = [ makeBinaryWrapper ];
+> +            depsTargetTargetPropagated = lib.optionals (lib.meta.availableOn stdenv.targetPlatform qtwayland) [ qtwayland.dev ];
+
+I think qtbase is still necessary, so the plugins from it can be found.

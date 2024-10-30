@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: un-decimate for 24.11
-Date: Wed, 30 Oct 2024 13:24:24 +0000
-Message-ID: <352370.c2447144291@nixpkgs.nixlore.dev>
-In-Reply-To: <352370@nixpkgs.nixlore.dev>
-References: <352370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulumi: 3.122.0 -> 3.137.0
+Date: Wed, 30 Oct 2024 13:27:08 +0000
+Message-ID: <352221.c2447154013@nixpkgs.nixlore.dev>
+In-Reply-To: <352221@nixpkgs.nixlore.dev>
+References: <352221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352370#issuecomment-2447144291
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352221#issuecomment-2447154013
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank is actually the second release-manager.
+Does this resolve #351955 ?

@@ -1,15 +1,30 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] summoning-pixel-dungeon: use default gradle
-Date: Wed, 30 Oct 2024 04:42:38 +0000
-Message-ID: <352275.c2445834307@nixpkgs.nixlore.dev>
-In-Reply-To: <352275@nixpkgs.nixlore.dev>
-References: <352275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.climate_group: init at 1.0.7
+Date: Wed, 30 Oct 2024 04:42:50 +0000
+Message-ID: <352265.rc1821865183@nixpkgs.nixlore.dev>
+In-Reply-To: <352265.patch.1568fe94f2e8@nixpkgs.nixlore.dev>
+References: <352265@nixpkgs.nixlore.dev> <352265.patch.1568fe94f2e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352275#issuecomment-2445834307
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352265#discussion_r1821865183
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport rationale: #352236 will cause this package to not evaluate.
+> diff --git a/pkgs/servers/home-assistant/custom-components/climate_group/package.nix b/pkgs/servers/home-assistant/custom-components/climate_group/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = domain;
+> +    rev = "refs/tags/${version}";
+> +    hash = "sha256-f/VQUNzRSxmKGNgijaafQ5NbngUUKmcdkafYC3Ol9qM=";
+> +  };
+> +
+> +  dontBuild = true;
+> +
+> +  meta = with lib; {
+
+```suggestion
+  meta = {
+```
+https://github.com/NixOS/nixpkgs/issues/208242

@@ -1,157 +1,89 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] qt6.qtModule: support finalAttrs
-Date: Wed, 30 Oct 2024 21:29:57 +0000
-Message-ID: <352466.patch.5390b6dc3cd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] qt6.{qtwayland,qtbase}: Add `passthru.plugins`
+Date: Wed, 30 Oct 2024 21:29:58 +0000
+Message-ID: <352466.patch.58712c3f0d57@nixpkgs.nixlore.dev>
 In-Reply-To: <352466@nixpkgs.nixlore.dev>
 References: <352466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352466/commits/5390b6dc3cd16c318bdb29a984c870de66036ec4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352466/commits/58712c3f0d575b910b3fa7fea7c63ce60beb31a0
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on https://www.github.com/NixOS/nixpkgs/pull/331398
+So we can propagate plugins in `wrapQtAppsHook` without
+polluting the environment
 ---
- pkgs/development/libraries/qt-6/qtModule.nix | 122 ++++++++++---------
- 1 file changed, 65 insertions(+), 57 deletions(-)
+ pkgs/development/libraries/qt-6/modules/qtbase.nix   | 12 ++++++++++--
+ .../development/libraries/qt-6/modules/qtwayland.nix | 12 ++++++++++--
+ 2 files changed, 20 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
-index b7b733e8f60a..92197a351994 100644
---- a/pkgs/development/libraries/qt-6/qtModule.nix
-+++ b/pkgs/development/libraries/qt-6/qtModule.nix
-@@ -10,68 +10,76 @@
-   patches ? [ ],
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
+index 78365891d6fb..1750ff8206cd 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtbase.nix
+@@ -1,4 +1,5 @@
+ { stdenv
++, runCommand
+ , lib
+ , src
+ , patches ? [ ]
+@@ -88,7 +89,7 @@
+ let
+   isCrossBuild = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: rec {
+   pname = "qtbase";
+ 
+   inherit src version;
+@@ -243,6 +244,13 @@ stdenv.mkDerivation rec {
+ 
+   dontWrapQtApps = true;
+ 
++  passthru = {
++    plugins = runCommand "${finalAttrs.finalPackage.name}-only-plugins" { } ''
++      mkdir -p "$out/lib/qt-6/plugins"
++      ln -s "${finalAttrs.finalPackage}/lib/qt-6/plugins" "$out/lib/qt-6/plugins"
++    '';
++  };
++
+   setupHook = ../hooks/qtbase-setup-hook.sh;
+ 
+   meta = with lib; {
+@@ -252,4 +260,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ milahu nickcao LunNova ];
+     platforms = platforms.unix ++ platforms.windows;
+   };
+-}
++})
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwayland.nix b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
+index 54346345e4e3..eccb88dd49f7 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtwayland.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
+@@ -5,9 +5,10 @@
+ , wayland-scanner
+ , pkg-config
+ , libdrm
++, runCommand
  }:
  
--args:
-+fnOrAttrs:
- 
- let
--  inherit (args) pname;
--  version = args.version or srcs.${pname}.version;
--  src = args.src or srcs.${pname}.src;
--in
--stdenv.mkDerivation (
--  args
--  // {
--    inherit pname version src;
--    patches = args.patches or patches.${pname} or [ ];
-+  transformArgs =
-+    finalAttrs: args:
-+    args
-+    // {
-+
-+      version = args.version or srcs.${args.pname}.version;
-+      src = args.src or srcs.${args.pname}.src;
-+
-+      patches = args.patches or patches.${args.pname} or [ ];
- 
--    buildInputs =
--      args.buildInputs or [ ]
--      ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_qt ];
--    nativeBuildInputs =
--      (args.nativeBuildInputs or [ ])
--      ++ [
--        cmake
--        ninja
--        perl
--      ]
--      ++ lib.optionals stdenv.hostPlatform.isDarwin [ moveBuildTree ];
--    propagatedBuildInputs =
--      (lib.warnIf (args ? qtInputs) "qt6.qtModule's qtInputs argument is deprecated" args.qtInputs or [ ])
--      ++ (args.propagatedBuildInputs or [ ]);
-+      buildInputs =
-+        args.buildInputs or [ ]
-+        ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_qt ];
-+      nativeBuildInputs =
-+        (args.nativeBuildInputs or [ ])
-+        ++ [
-+          cmake
-+          ninja
-+          perl
-+        ]
-+        ++ lib.optionals stdenv.hostPlatform.isDarwin [ moveBuildTree ];
-+      propagatedBuildInputs =
-+        (lib.warnIf (args ? qtInputs) "qt6.qtModule's qtInputs argument is deprecated" args.qtInputs or [ ])
-+        ++ (args.propagatedBuildInputs or [ ]);
- 
--    moveToDev = false;
-+      moveToDev = false;
- 
--    outputs =
--      args.outputs or [
--        "out"
--        "dev"
--      ];
-+      outputs =
-+        args.outputs or [
-+          "out"
-+          "dev"
-+        ];
-+      separateDebugInfo = args.separateDebugInfo or true;
- 
--    separateDebugInfo = args.separateDebugInfo or true;
-+      dontWrapQtApps = args.dontWrapQtApps or true;
- 
--    dontWrapQtApps = args.dontWrapQtApps or true;
--  }
-+      meta =
-+        with lib;
-+        let
-+          pos = builtins.unsafeGetAttrPos "pname" args;
-+        in
-+        {
-+          homepage = "https://www.qt.io/";
-+          description = "Cross-platform application framework for C++";
-+          license = with licenses; [
-+            fdl13Plus
-+            gpl2Plus
-+            lgpl21Plus
-+            lgpl3Plus
-+          ];
-+          maintainers = with maintainers; [
-+            milahu
-+            nickcao
-+          ];
-+          platforms = platforms.unix;
-+          position = "${pos.file}:${toString pos.line}";
-+        }
-+        // (args.meta or { });
-+
-+    };
-+in
-+
-+stdenv.mkDerivation (
-+  finalAttrs:
-+  let
-+    args = if lib.isFunction fnOrAttrs then fnOrAttrs (args' // finalAttrs) else fnOrAttrs;
-+    args' = transformArgs finalAttrs args;
-+  in
-+  args'
- )
--// {
--  meta =
--    with lib;
--    let
--      pos = builtins.unsafeGetAttrPos "pname" args;
--    in
--    {
--      homepage = "https://www.qt.io/";
--      description = "Cross-platform application framework for C++";
--      license = with licenses; [
--        fdl13Plus
--        gpl2Plus
--        lgpl21Plus
--        lgpl3Plus
--      ];
--      maintainers = with maintainers; [
--        milahu
--        nickcao
--      ];
--      platforms = platforms.unix;
--      position = "${pos.file}:${toString pos.line}";
--    }
--    // (args.meta or { });
+-qtModule {
++qtModule (finalAttrs: {
+   pname = "qtwayland";
+   # wayland-scanner needs to be propagated as both build
+   # (for the wayland-scanner binary) and host (for the
+@@ -22,4 +23,11 @@ qtModule {
+   postPatch = ''
+     cp ${wayland-scanner}/share/wayland/wayland.xml src/3rdparty/protocol/wayland/wayland.xml
+   '';
 -}
++
++  passthru = {
++    plugins = runCommand "${finalAttrs.finalPackage.name}-only-plugins" { } ''
++      mkdir -p "$out/lib/qt-6/plugins"
++      ln -s "${finalAttrs.finalPackage}/lib/qt-6/plugins" "$out/lib/qt-6/plugins"
++    '';
++  };
++})

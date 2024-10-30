@@ -1,15 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "fynn-kropp" <fynn-kropp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: do not auto-import pools marked noauto
-Date: Wed, 30 Oct 2024 15:27:38 +0000
-Message-ID: <352391.c2447548986@nixpkgs.nixlore.dev>
-In-Reply-To: <352391@nixpkgs.nixlore.dev>
-References: <352391@nixpkgs.nixlore.dev>
+Subject: Re: Installing Plasma Browser Integration does not add its native messaging hosts to the ./mozilla/native-messaging-hosts directory
+Date: Wed, 30 Oct 2024 15:27:58 +0000
+Message-ID: <352248.c2447550372@nixpkgs.nixlore.dev>
+In-Reply-To: <352248@nixpkgs.nixlore.dev>
+References: <352248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352391#issuecomment-2447548986
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352248#issuecomment-2447550372
+X-GitHub-Login: fynn-kropp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this is technically a breaking change, it should probably wait till after 24.11 to be merged.
+Just to clarify, do you mean the nightly Firefox build or on NixOS Unstable?

@@ -1,41 +1,15 @@
-From: "clebs" <clebs@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autoenv: init at 0-unstable-2024-10-16
-Date: Wed, 30 Oct 2024 14:50:11 +0000
-Message-ID: <349058.c2447407447@nixpkgs.nixlore.dev>
-In-Reply-To: <349058@nixpkgs.nixlore.dev>
-References: <349058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system76-dkms: 1.0.13 -> 1.0.16
+Date: Wed, 30 Oct 2024 16:30:30 +0000
+Message-ID: <349177.merged.1730305830@nixpkgs.nixlore.dev>
+In-Reply-To: <349177@nixpkgs.nixlore.dev>
+References: <349177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349058#issuecomment-2447407447
-X-GitHub-Login: clebs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349177
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1 package built:
-autoenv
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 349058`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- autoenv
-
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- autoenv
-
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- autoenv
+Merged into master as 990f185651a3106770ddb7053ead5e1d0245eee0.

@@ -1,15 +1,15 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gower: init at 0.1.2
-Date: Wed, 30 Oct 2024 12:37:40 +0000
-Message-ID: <350747.c2446994899@nixpkgs.nixlore.dev>
-In-Reply-To: <350747@nixpkgs.nixlore.dev>
-References: <350747@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_webkitgtk:_2.46.1_=E2=86=92_2.46.2?=
+Date: Wed, 30 Oct 2024 12:42:21 +0000
+Message-ID: <350708.merged.1730292141@nixpkgs.nixlore.dev>
+In-Reply-To: <350708@nixpkgs.nixlore.dev>
+References: <350708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350747#issuecomment-2446994899
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350708
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium is the PR ok ?
+Merged into master as 94169ab9024c1e5a36b4cc771eb16a32c1e7ec10.

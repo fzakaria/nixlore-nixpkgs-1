@@ -1,12 +1,12 @@
 From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vmware-guest: allow the user to override the open-vm-tools package
-Date: Wed, 30 Oct 2024 15:20:49 +0000
-Message-ID: <347939.rc1822860940@nixpkgs.nixlore.dev>
-In-Reply-To: <347939.rc1822742036@nixpkgs.nixlore.dev>
-References: <347939@nixpkgs.nixlore.dev> <347939.rc1822742036@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 15:22:13 +0000
+Message-ID: <347939.rc1822863523@nixpkgs.nixlore.dev>
+In-Reply-To: <347939.rc1822743304@nixpkgs.nixlore.dev>
+References: <347939@nixpkgs.nixlore.dev> <347939.rc1822743304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347939#discussion_r1822860940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347939#discussion_r1822863523
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/tests/vmware-guest.nix b/nixos/tests/vmware-guest.nix
 > @@ -0,0 +1,82 @@
 > [...]
-> +          ...
-> +        }:
-> +        {
-> +          virtualisation.vmware.guest = {
-> +            enable = true;
-> +            headless = true;
+> +      headless.wait_for_unit("default.target")
+> +      headless.succeed("[ $EXPECTED_VMWARE_TOOLS_PATH = $VMWARE_TOOLS_PATH ]")
 > +
-> +            # Override the package with non-default
+> +      full.wait_for_unit("default.target")
+> +      full.succeed("[ $EXPECTED_VMWARE_TOOLS_PATH = $VMWARE_TOOLS_PATH ]")
+> +
+> +      custom.wait_for_unit("default.target")
+> +      custom.succeed("[ $EXPECTED_VMWARE_TOOLS_PATH = $VMWARE_TOOLS_PATH ]")
 
-Not in the case where `headless` is true.
+I can drop the tests if that makes more sense to you.

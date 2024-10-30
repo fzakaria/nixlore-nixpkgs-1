@@ -1,15 +1,17 @@
-From: "ostrolucky" <ostrolucky@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flaresolverr package and module do not work
-Date: Mon, 28 Oct 2024 23:19:57 +0000
-Message-ID: <332776.c2442853054@nixpkgs.nixlore.dev>
-In-Reply-To: <332776@nixpkgs.nixlore.dev>
-References: <332776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rustdesk-server: suppport enable rustdesk's signal server and relay server seperately and rename an option
+Date: Wed, 30 Oct 2024 09:08:36 +0000
+Message-ID: <333023.c2446261289@nixpkgs.nixlore.dev>
+In-Reply-To: <333023@nixpkgs.nixlore.dev>
+References: <333023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332776#issuecomment-2442853054
-X-GitHub-Login: ostrolucky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333023#issuecomment-2446261289
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't we pin the nix package to older chromium version, until flaresolverr works with newer one? Better than having broken package.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4775

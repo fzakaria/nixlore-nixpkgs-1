@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "bmillwood" <bmillwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs_22 on darwin
-Date: Wed, 30 Oct 2024 08:54:48 +0000
-Message-ID: <350410.c2446225919@nixpkgs.nixlore.dev>
-In-Reply-To: <350410@nixpkgs.nixlore.dev>
-References: <350410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.05] factorio_2 + factorio-space-age: init at 2.0.8
+Date: Wed, 30 Oct 2024 09:21:43 +0000
+Message-ID: <350379.c2446291788@nixpkgs.nixlore.dev>
+In-Reply-To: <350379@nixpkgs.nixlore.dev>
+References: <350379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350410#issuecomment-2446225919
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350379#issuecomment-2446291788
+X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🤷‍♂️ it would probably make sense to add that test to the list of skip tests for your architecture.
+thanks Luke, appreciate it ❤️

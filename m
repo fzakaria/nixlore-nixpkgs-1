@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: 2.12.1 -> 2.13.2 -> 2.13.4
-Date: Wed, 30 Oct 2024 00:22:10 +0000
-Message-ID: <352231.rc1821688279@nixpkgs.nixlore.dev>
-In-Reply-To: <352231.patch.45bb433c54e3@nixpkgs.nixlore.dev>
-References: <352231@nixpkgs.nixlore.dev> <352231.patch.45bb433c54e3@nixpkgs.nixlore.dev>
+Subject: Re: bug: `xdg.portal.config.sway.default` should be list
+Date: Wed, 30 Oct 2024 00:25:24 +0000
+Message-ID: <352188.c2445562398@nixpkgs.nixlore.dev>
+In-Reply-To: <352188@nixpkgs.nixlore.dev>
+References: <352188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352231#discussion_r1821688279
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352188#issuecomment-2445562398
+X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-> @@ -40,6 +40,31 @@ let
-> [...]
-> +        # fails with: TypeError: 'class Meta' got invalid attribute(s): index_together
-> +        # probably because of django_5 but it is the latest version available and used like that in paperless-ngx
-> +        doCheck = false;
-> +      });
-> +
-> +      # fails to build
-> +      # TODO: drop when removed from pytest-django
-> +      pytest-django = prev.pytest-django.override { pytest-xdist = null; };
+> @midirhee12 Is there any error you are seeing? I'm typing this from sway with the change in the PR you linked and screensharing, camera and FF idle inhibit all work as expected. What functionality is missing for you? `lib.mkForce` is your friend btw.
 
-#352235 but can be merged before or after, doesn't matter
+For example, [in a project of mine](https://codeberg.org/MidOS/mid-layer/src/branch/main/modules/desktops/sway.nix#L50), kde is needed for some Qt applications. Recently, we one of our contributors had to make a fork and change this to `mkForce` which they are about to PR. With that said, I think this is far from what should be default.
+
+But regardless, this introduced a breaking change and shouldn't have been backported to a stable release.

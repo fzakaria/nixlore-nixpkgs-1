@@ -1,49 +1,204 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "Noa Aarts" <noa@voorwaarts.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnupg: 2.4.5 -> 2.4.7
-Date: Wed, 30 Oct 2024 18:27:52 +0000
-Message-ID: <352434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnupg: format with nixfmt
+Date: Wed, 30 Oct 2024 18:27:53 +0000
+Message-ID: <352434.patch.d022ffbafd04@nixpkgs.nixlore.dev>
+In-Reply-To: <352434@nixpkgs.nixlore.dev>
+References: <352434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352434/commits/d022ffbafd047180c3209c113a0280f0f28c3be5
 X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update gnupg to the newer release
-
-closes #352397
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/gnupg/24.nix | 151 +++++++++++++++++++++----------
+ 1 file changed, 101 insertions(+), 50 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352434
-base-commit: 49a002d8617514143b1b156bf1f1b55d8c7133ea
+diff --git a/pkgs/tools/security/gnupg/24.nix b/pkgs/tools/security/gnupg/24.nix
+index b55417b60af3..2e6f9e93eec8 100644
+--- a/pkgs/tools/security/gnupg/24.nix
++++ b/pkgs/tools/security/gnupg/24.nix
+@@ -1,12 +1,33 @@
+-{ lib, stdenv, fetchurl, buildPackages
+-, pkg-config, texinfo
+-, gettext, libassuan, libgcrypt, libgpg-error, libiconv, libksba, npth
+-, adns, bzip2, gnutls, libusb1, openldap, readline, sqlite, zlib
+-, enableMinimal ? false
+-, withPcsc ? !enableMinimal, pcsclite
+-, guiSupport ? stdenv.hostPlatform.isDarwin, pinentry
+-, withTpm2Tss ? !stdenv.hostPlatform.isDarwin && !enableMinimal, tpm2-tss
+-, nixosTests
++{
++  lib,
++  stdenv,
++  fetchurl,
++  buildPackages,
++  pkg-config,
++  texinfo,
++  gettext,
++  libassuan,
++  libgcrypt,
++  libgpg-error,
++  libiconv,
++  libksba,
++  npth,
++  adns,
++  bzip2,
++  gnutls,
++  libusb1,
++  openldap,
++  readline,
++  sqlite,
++  zlib,
++  enableMinimal ? false,
++  withPcsc ? !enableMinimal,
++  pcsclite,
++  guiSupport ? stdenv.hostPlatform.isDarwin,
++  pinentry,
++  withTpm2Tss ? !stdenv.hostPlatform.isDarwin && !enableMinimal,
++  tpm2-tss,
++  nixosTests,
+ }:
+ 
+ assert guiSupport -> !enableMinimal;
+@@ -21,12 +42,31 @@ stdenv.mkDerivation rec {
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [ pkg-config texinfo ];
+-  buildInputs = [
+-    gettext libassuan libgcrypt libgpg-error libiconv libksba npth
+-  ] ++ lib.optionals (!enableMinimal) [
+-    adns bzip2 gnutls libusb1 openldap readline sqlite zlib
+-  ] ++ lib.optionals withTpm2Tss [ tpm2-tss ];
++  nativeBuildInputs = [
++    pkg-config
++    texinfo
++  ];
++  buildInputs =
++    [
++      gettext
++      libassuan
++      libgcrypt
++      libgpg-error
++      libiconv
++      libksba
++      npth
++    ]
++    ++ lib.optionals (!enableMinimal) [
++      adns
++      bzip2
++      gnutls
++      libusb1
++      openldap
++      readline
++      sqlite
++      zlib
++    ]
++    ++ lib.optionals withTpm2Tss [ tpm2-tss ];
+ 
+   patches = [
+     ./fix-libusb-include-path.patch
+@@ -38,46 +78,54 @@ stdenv.mkDerivation rec {
+     ./v3-0001-Disallow-compressed-signatures-and-certificates.patch
+   ];
+ 
+-  postPatch = ''
+-    sed -i 's,\(hkps\|https\)://keyserver.ubuntu.com,hkps://keys.openpgp.org,g' configure configure.ac doc/dirmngr.texi doc/gnupg.info-1
+-    '' + lib.optionalString (stdenv.hostPlatform.isLinux && withPcsc) ''
++  postPatch =
++    ''
++      sed -i 's,\(hkps\|https\)://keyserver.ubuntu.com,hkps://keys.openpgp.org,g' configure configure.ac doc/dirmngr.texi doc/gnupg.info-1
++    ''
++    + lib.optionalString (stdenv.hostPlatform.isLinux && withPcsc) ''
+       sed -i 's,"libpcsclite\.so[^"]*","${lib.getLib pcsclite}/lib/libpcsclite.so",g' scd/scdaemon.c
+     '';
+ 
+-  configureFlags = [
+-    "--sysconfdir=/etc"
+-    "--with-libgpg-error-prefix=${libgpg-error.dev}"
+-    "--with-libgcrypt-prefix=${libgcrypt.dev}"
+-    "--with-libassuan-prefix=${libassuan.dev}"
+-    "--with-ksba-prefix=${libksba.dev}"
+-    "GPGRT_CONFIG=${lib.getDev libgpg-error}/bin/gpgrt-config"
+-  ]
+-  ++ lib.optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentry.binaryPath or "bin/pinentry"}"
+-  ++ lib.optional withTpm2Tss "--with-tss=intel"
+-  ++ lib.optional stdenv.hostPlatform.isDarwin "--disable-ccid-driver";
++  configureFlags =
++    [
++      "--sysconfdir=/etc"
++      "--with-libgpg-error-prefix=${libgpg-error.dev}"
++      "--with-libgcrypt-prefix=${libgcrypt.dev}"
++      "--with-libassuan-prefix=${libassuan.dev}"
++      "--with-ksba-prefix=${libksba.dev}"
++      "GPGRT_CONFIG=${lib.getDev libgpg-error}/bin/gpgrt-config"
++    ]
++    ++ lib.optional guiSupport "--with-pinentry-pgm=${pinentry}/${
++      pinentry.binaryPath or "bin/pinentry"
++    }"
++    ++ lib.optional withTpm2Tss "--with-tss=intel"
++    ++ lib.optional stdenv.hostPlatform.isDarwin "--disable-ccid-driver";
+ 
+-  postInstall = if enableMinimal
+-  then ''
+-    rm -r $out/{libexec,sbin,share}
+-    for f in $(find $out/bin -type f -not -name gpg)
+-    do
+-      rm $f
+-    done
+-  '' else ''
+-    # add gpg2 symlink to make sure git does not break when signing commits
+-    ln -s $out/bin/gpg $out/bin/gpg2
++  postInstall =
++    if enableMinimal then
++      ''
++        rm -r $out/{libexec,sbin,share}
++        for f in $(find $out/bin -type f -not -name gpg)
++        do
++          rm $f
++        done
++      ''
++    else
++      ''
++        # add gpg2 symlink to make sure git does not break when signing commits
++        ln -s $out/bin/gpg $out/bin/gpg2
+ 
+-    # Make libexec tools available in PATH
+-    for f in $out/libexec/; do
+-      if [[ "$(basename $f)" == "gpg-wks-client" ]]; then continue; fi
+-      ln -s $f $out/bin/$(basename $f)
+-    done
++        # Make libexec tools available in PATH
++        for f in $out/libexec/; do
++          if [[ "$(basename $f)" == "gpg-wks-client" ]]; then continue; fi
++          ln -s $f $out/bin/$(basename $f)
++        done
+ 
+-    for f in $out/libexec/; do
+-      if [[ "$(basename $f)" == "gpg-wks-client" ]]; then continue; fi
+-      ln -s $f $out/bin/$(basename $f)
+-    done
+-  '';
++        for f in $out/libexec/; do
++          if [[ "$(basename $f)" == "gpg-wks-client" ]]; then continue; fi
++          ln -s $f $out/bin/$(basename $f)
++        done
++      '';
+ 
+   enableParallelBuilding = true;
+ 
+@@ -99,7 +147,10 @@ stdenv.mkDerivation rec {
+       frontend applications and libraries are available.  Version 2 of GnuPG
+       also provides support for S/MIME.
+     '';
+-    maintainers = with maintainers; [ fpletz sgo ];
++    maintainers = with maintainers; [
++      fpletz
++      sgo
++    ];
+     platforms = platforms.all;
+     mainProgram = "gpg";
+   };

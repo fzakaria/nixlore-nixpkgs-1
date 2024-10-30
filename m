@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NovaViper" <coder.nova99@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] libinput-gestures: fix rev link
-Date: Wed, 30 Oct 2024 03:36:36 +0000
-Message-ID: <352268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libinput-gestures: fix rev link Previous commit forgot an `s` in `refs`, making the link 404
+Date: Wed, 30 Oct 2024 03:36:37 +0000
+Message-ID: <352268.patch.d68e4cd12384@nixpkgs.nixlore.dev>
+In-Reply-To: <352268@nixpkgs.nixlore.dev>
+References: <352268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352268/commits/d68e4cd1238422371e8d27b6abb40e6f52237f54
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #352240.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Co-authored-by: Eman Resu <78693624+llakala@users.noreply.github.com>
+(cherry picked from commit 7294f7567aeda6a47d72c864ce7496d6db35ab8c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/352268
-base-commit: 55e691a21e4e22fdd8a66101e38007f294cd9835
+ pkgs/tools/inputmethods/libinput-gestures/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/inputmethods/libinput-gestures/default.nix b/pkgs/tools/inputmethods/libinput-gestures/default.nix
+index d8439d6c1468..07489693e1d3 100644
+--- a/pkgs/tools/inputmethods/libinput-gestures/default.nix
++++ b/pkgs/tools/inputmethods/libinput-gestures/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "bulletmark";
+     repo = "libinput-gestures";
+-    rev = "ref/tags/${finalAttrs.version}";
++    rev = "refs/tags/${finalAttrs.version}";
+     hash = "sha256-eMXNlSgQSuN+/5SXJQjsylC1ygHS87sIEmnVGFk3pzA=";
+   };
+   patches = [

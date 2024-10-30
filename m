@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-patchelf: avoid filesets
-Date: Wed, 30 Oct 2024 23:37:47 +0000
-Message-ID: <352491.c2448675377@nixpkgs.nixlore.dev>
-In-Reply-To: <352491@nixpkgs.nixlore.dev>
-References: <352491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.ocrmypdf: 16.5.0 -> 16.6.2
+Date: Wed, 30 Oct 2024 23:41:39 +0000
+Message-ID: <352270.c2448678974@nixpkgs.nixlore.dev>
+In-Reply-To: <352270@nixpkgs.nixlore.dev>
+References: <352270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352491#issuecomment-2448675377
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352270#issuecomment-2448678974
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we can’t work around it in Nixpkgs then I think we really do have to just ban the use of filesets in‐tree for now, preferably enforced by CI. Any package that uses filesets and ends up being in the closure of the systems set up by the installer image wreaks havoc and it’s painful to track down the failures. Eval breaking under chroot stores is a pretty big correctness problem too, after all 😅
+This breaks paperless-ngx's test `src/paperless_tesseract/tests/test_parser.py::TestParser.test_signed`:
+```
+documents.parsers.ParseError: DigitalSignatureError: Input PDF has a digital signature. OCR would alter the document, invalidating the signature.
+```
+@leona-ya @SuperSandro2000 @erikarvstedt

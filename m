@@ -1,27 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/scx: init module
-Date: Wed, 30 Oct 2024 18:30:03 +0000
-Message-ID: <352300.rc1823186514@nixpkgs.nixlore.dev>
-In-Reply-To: <352300.patch.3e710e6d15bd@nixpkgs.nixlore.dev>
-References: <352300@nixpkgs.nixlore.dev> <352300.patch.3e710e6d15bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.05] mpg123: 1.32.6 -> 1.32.7
+Date: Wed, 30 Oct 2024 18:30:14 +0000
+Message-ID: <352435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352300#discussion_r1823186514
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352435
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/scheduling/scx.nix b/nixos/modules/services/scheduling/scx.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +    # Kernel should at least be built with the following options
-> +    system.requiredKernelConfig = with config.lib.kernelConfig; [
-> +      (isYes "SCHED_CLASS_EXT")
-> +      (isYes "BPF")
-> +      (isYes "BPF_SYSCALL")
-> +      (isYes "BPF_JIT")
-> +      (isYes "BPF_JIT_DEFAULT_ON")
-> +      (isYes "DEBUG_INFO_BTF")
+Bot-based backport to `staging-24.05`, triggered by a label in #333085.
 
-https://cateee.net/lkddb/web-lkddb/SCHED_CLASS_EXT.html
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352435
+base-commit: 190365f9c70d3edef54d94d1cf1990eff75d4c36

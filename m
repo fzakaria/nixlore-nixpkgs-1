@@ -1,41 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.homematicip_local: 1.68.1 -> 1.69.0
-Date: Wed, 30 Oct 2024 22:31:56 +0000
-Message-ID: <352476.patch.cbc15ac3068b@nixpkgs.nixlore.dev>
-In-Reply-To: <352476@nixpkgs.nixlore.dev>
-References: <352476@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_nvidia_updates_need_backported_due_to_CVE=E2=80=912024?= =?utf-8?q?=E2=80=910126?=
+Date: Wed, 30 Oct 2024 22:33:02 +0000
+Message-ID: <352445.c2448581723@nixpkgs.nixlore.dev>
+In-Reply-To: <352445@nixpkgs.nixlore.dev>
+References: <352445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352476/commits/cbc15ac3068b0a398ec7f17ca8af71ac16056078
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352445#issuecomment-2448581723
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/danielperna84/custom_homematic/compare/refs/tags/1.68.1...1.69.0
+> it breaks all the userspace nvidia libraries due to version mismatches
 
-Changelog: https://github.com/danielperna84/custom_homematic/blob/1.69.0/changelog.md
----
- .../custom-components/homematicip_local/package.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-index fc4479ed7053..ffdd4f185840 100644
---- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-@@ -7,13 +7,13 @@
- buildHomeAssistantComponent rec {
-   owner = "danielperna84";
-   domain = "homematicip_local";
--  version = "1.68.1";
-+  version = "1.69.0";
- 
-   src = fetchFromGitHub {
-     owner = "danielperna84";
-     repo = "custom_homematic";
-     rev = "refs/tags/${version}";
--    hash = "sha256-LRsLSMtPxc/v+zu//I+huGeFaa9i+NGtOLWmEiSwg9g=";
-+    hash = "sha256-WDppel1nbl35oKiJfudhdU9LU9ZATwju1nALtDBefYk=";
-   };
- 
-   dependencies = [
+So all that is needed is a reboot? I think security trumps the necessity of a reboot.

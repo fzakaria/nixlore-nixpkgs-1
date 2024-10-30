@@ -1,26 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "qtdyn" <qtdyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epson-escpr2: 1.2.18 -> 1.2.20
-Date: Wed, 30 Oct 2024 18:04:05 +0000
-Message-ID: <352429.c2447960658@nixpkgs.nixlore.dev>
-In-Reply-To: <352429@nixpkgs.nixlore.dev>
-References: <352429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aioconsole: 0.8.0 -> 0.8.1
+Date: Wed, 30 Oct 2024 18:04:39 +0000
+Message-ID: <352424.r2405836160@nixpkgs.nixlore.dev>
+In-Reply-To: <352424@nixpkgs.nixlore.dev>
+References: <352424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352429#issuecomment-2447960658
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352424#pullrequestreview-2405836160
+X-GitHub-Login: qtdyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352429`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- epson-escpr2
+Reviewed-by: qtdyn <qtdyn@users.noreply.github.com>

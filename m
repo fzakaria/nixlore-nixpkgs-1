@@ -1,35 +1,50 @@
-From: "ixhbinphoenix" <ixhbinphoenix@users.noreply.github.com>
+From: "Balssh" <Balssh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/ntfy-sh: Add options for secrets files
-Date: Wed, 30 Oct 2024 21:04:56 +0000
-Message-ID: <352461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.blink-cmp: 0.4.1 -> 0.5.0
+Date: Wed, 30 Oct 2024 21:06:58 +0000
+Message-ID: <352462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352461
-X-GitHub-Login: ixhbinphoenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352462
+X-GitHub-Login: Balssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Updated vimPlugins.blink-cmp from v0.4.1 to v0.5.0.
 
-The ntfy server has a few secrets inside it's configuration that are set as string values, for example the `smtp-sender-pass` and the `web-push-private-key`. For my setup tho, and every other setup that uses either sops-nix or agenix, secrets are stored in encrypted files that are decrypted only at runtime, making it impossible to declaratively set them at build time. To work around this, some services have options to set a file path to a secret, which is then read and injected at runtime through the preStart script of the systemd service. An example of this is [forgejo on 24.05](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/nixos/modules/services/misc/forgejo.nix#L551) with the database.passwordFile (they switched their method on unstable).
+Full changelog: https://github.com/Saghen/blink.cmp/compare/v0.4.1...v0.5.0
+0.5.0 changelog: https://github.com/Saghen/blink.cmp/releases/tag/v0.5.0
 
-It would help me, and hopefully many others, greatly to see such options implemented for ntfy's secrets.
-I could probably do this myself, but i'm not familiar with the nixpkgs contribution process yet and would probably need some assistance.
+## Things done
 
-## Notify maintainers
-@arjan-s @fpletz 
-
-## Technical details
-```
-$ nix run nixpkgs#nix-info -- -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.5-zen1, NixOS, 24.11 (Vicuna), 24.11.20241025.18536bf`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - nixpkgs: `/nix/store/wb6agba4kfsxpbnb5hzlq58vkjzvbsk6-source`
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/352461
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352462
+base-commit: 9aa6de663bcf2ade2a79d88a2d527c2a9986631c

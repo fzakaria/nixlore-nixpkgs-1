@@ -1,37 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "crabdancing" <crabdancing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpcs3: 0.0.33-16999-938306a7b -> 0.0.33-17070-8b8396b94
-Date: Wed, 30 Oct 2024 00:29:33 +0000
-Message-ID: <352238.patch.df207b5eb72c@nixpkgs.nixlore.dev>
-In-Reply-To: <352238@nixpkgs.nixlore.dev>
-References: <352238@nixpkgs.nixlore.dev>
+Subject: Package request: GPT-SoVITS
+Date: Wed, 30 Oct 2024 00:30:08 +0000
+Message-ID: <352239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352238/commits/df207b5eb72c25c78a404bf61daa0a5f70039b82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352239
+X-GitHub-Login: crabdancing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rp/rpcs3/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
-index 12942225207d..deaeac82bda8 100644
---- a/pkgs/by-name/rp/rpcs3/package.nix
-+++ b/pkgs/by-name/rp/rpcs3/package.nix
-@@ -33,10 +33,10 @@
- 
- let
-   # Keep these separate so the update script can regex them
--  rpcs3GitVersion = "16999-938306a7b";
--  rpcs3Version = "0.0.33-16999-938306a7b";
--  rpcs3Revision = "938306a7bc86edd0dfdd995d28e818f36240bf8f";
--  rpcs3Hash = "sha256-5XufzJ3LmhBpLiIscIW3KBgj/R9aSDD5zFiBo/D+p34=";
-+  rpcs3GitVersion = "17070-8b8396b94";
-+  rpcs3Version = "0.0.33-17070-8b8396b94";
-+  rpcs3Revision = "8b8396b9455394486656660c960d420c5b6c446c";
-+  rpcs3Hash = "sha256-LUgKUzoBNY4ZemRBsLOjtXxLXHyRkPivtdSSgUGw5h4=";
- 
-   inherit (qt6Packages) qtbase qtmultimedia wrapQtAppsHook qtwayland;
- in
+Few shot nearly human-indistinguishable TTS (Text To Speech). Has an officially supported WebUI in the git repo. Example cases show good inference for tone of voice from speech context.
+
+A video reviewing model capabilities can be found [here](https://www.youtube.com/watch?v=Sj883Kea_KM).
+
+**Metadata**
+
+* homepage URL: https://github.com/RVC-Boss/GPT-SoVITS
+* source URL: https://github.com/RVC-Boss/GPT-SoVITS
+* license: mit
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352239

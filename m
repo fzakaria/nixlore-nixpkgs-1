@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fd" <fd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.numcodecs: 0.12.1 -> 0.13.1
-Date: Wed, 30 Oct 2024 07:58:10 +0000
-Message-ID: <352301.closed.1730275090@nixpkgs.nixlore.dev>
-In-Reply-To: <352301@nixpkgs.nixlore.dev>
-References: <352301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopify-cli: 3.67.1 -> 3.69.3
+Date: Wed, 30 Oct 2024 07:58:41 +0000
+Message-ID: <352241.c2446103066@nixpkgs.nixlore.dev>
+In-Reply-To: <352241@nixpkgs.nixlore.dev>
+References: <352241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352301
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352241#issuecomment-2446103066
+X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge

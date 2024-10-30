@@ -1,19 +1,24 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dbt-core: relax dbt-common dependency
-Date: Wed, 30 Oct 2024 04:32:56 +0000
-Message-ID: <352226.r2403575993@nixpkgs.nixlore.dev>
-In-Reply-To: <352226@nixpkgs.nixlore.dev>
-References: <352226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] darwin: set the minimum version to macOS 11.3; nixos/doc/rl-2505: announce macOS version support policy
+Date: Wed, 30 Oct 2024 04:33:40 +0000
+Message-ID: <352129.rc1821857519@nixpkgs.nixlore.dev>
+In-Reply-To: <352129.patch.af82e115592a@nixpkgs.nixlore.dev>
+References: <352129@nixpkgs.nixlore.dev> <352129.patch.af82e115592a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352226#pullrequestreview-2403575993
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129#discussion_r1821857519
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cc/cctools/meson.build b/pkgs/by-name/cc/cctools/meson.build
+> @@ -553,7 +539,7 @@ install_man('man/strings.1')
+>  strip = executable(
+>      f'@target_prefix@strip',
+>      c_args : ['-DTRIE_SUPPORT'],
+> -    dependencies : [libcodedirectory, libprunetrie],
+> +    dependencies : [libcxx, libcodedirectory, libprunetrie],
 
-LGTM
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+weird. I only see strip needed to link with lib stuff
+https://github.com/apple-oss-distributions/cctools/blob/7a5450708479bbff61527d5e0c32a3f7b7e4c1d0/cctools.xcodeproj/project.pbxproj#L2221-L2228

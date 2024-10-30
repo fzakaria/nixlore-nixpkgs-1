@@ -1,15 +1,27 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "whtsht" <whtsht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] libinput-gestures: 2.76 -> 2.77
-Date: Wed, 30 Oct 2024 00:39:50 +0000
-Message-ID: <351818.c2445576569@nixpkgs.nixlore.dev>
-In-Reply-To: <351818@nixpkgs.nixlore.dev>
-References: <351818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ecsk: init at 0.9.3
+Date: Wed, 30 Oct 2024 01:01:30 +0000
+Message-ID: <351894.rc1821711836@nixpkgs.nixlore.dev>
+In-Reply-To: <351894.rc1820248206@nixpkgs.nixlore.dev>
+References: <351894@nixpkgs.nixlore.dev> <351894.rc1820248206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351818#issuecomment-2445576569
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351894#discussion_r1821711836
+X-GitHub-Login: whtsht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's an issue with the base PR, the `rev` change results in a 404 when trying to install the package. Created a PR to fix the issue and should be included with this backport: #352240
+> diff --git a/pkgs/by-name/ec/ecsk/package.nix b/pkgs/by-name/ec/ecsk/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "CLI tool that you can interactively call Amazon ECS APIs, copy files between ECS and local, and view logs.";
+> +    license = licenses.mit;
+> +    mainProgram = "ecsk";
+> +    maintainers = with maintainers; [ whtsht ];
+> +  };
+
+Added Github link as homepage

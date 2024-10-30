@@ -1,27 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/scx: init module
-Date: Wed, 30 Oct 2024 16:08:18 +0000
-Message-ID: <352300.rc1822949108@nixpkgs.nixlore.dev>
-In-Reply-To: <352300.rc1822822684@nixpkgs.nixlore.dev>
-References: <352300@nixpkgs.nixlore.dev> <352300.rc1822822684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser: 14.0 -> 14.0.1
+Date: Wed, 30 Oct 2024 16:09:42 +0000
+Message-ID: <352160.r2405481484@nixpkgs.nixlore.dev>
+In-Reply-To: <352160@nixpkgs.nixlore.dev>
+References: <352160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352300#discussion_r1822949108
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352160#pullrequestreview-2405481484
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/scheduling/scx.nix b/nixos/modules/services/scheduling/scx.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +        Generally, each scheduler has its own set of options. and they are
-> +        incompatible with each other.
-> +        :::
-> +      '';
-> +    };
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
+Approved.
 
-Yes, that.
+Reviewed-by: felschr <felschr@users.noreply.github.com>

@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go2rtc: 1.9.5 -> 1.9.6
-Date: Wed, 30 Oct 2024 09:28:55 +0000
-Message-ID: <352324.c2446317946@nixpkgs.nixlore.dev>
-In-Reply-To: <352324@nixpkgs.nixlore.dev>
-References: <352324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cargo-modules: 0.16.8 -> 0.19.1
+Date: Wed, 30 Oct 2024 09:30:21 +0000
+Message-ID: <352112.merged.1730280621@nixpkgs.nixlore.dev>
+In-Reply-To: <352112@nixpkgs.nixlore.dev>
+References: <352112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352324#issuecomment-2446317946
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352112
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352324`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :white_check_mark: 1 package built:
-
-- go2rtc
+Merged into master as 51a4daf922677c96368476983840c7ef9bfdef34.

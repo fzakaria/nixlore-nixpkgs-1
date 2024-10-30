@@ -1,18 +1,17 @@
-From: "emendir" <emendir@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gotify-Server: Rename provided program from `server` to `gotify-server`
-Date: Wed, 30 Oct 2024 19:27:34 +0000
-Message-ID: <352447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-tor-exporter: remove
+Date: Wed, 30 Oct 2024 19:27:54 +0000
+Message-ID: <352438.r2406074294@nixpkgs.nixlore.dev>
+In-Reply-To: <352438@nixpkgs.nixlore.dev>
+References: <352438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352447
-X-GitHub-Login: emendir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352438#pullrequestreview-2406074294
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-For the `gotify-server` package, the provided program name is simply `server`
-A much more appropriate name for the provided program is `gotify-server`
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/352447
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

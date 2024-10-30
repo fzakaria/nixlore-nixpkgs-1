@@ -1,15 +1,15 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agnos: init at 0.1.0, nixos/agnos: init
-Date: Wed, 30 Oct 2024 12:36:38 +0000
-Message-ID: <351678.c2446992700@nixpkgs.nixlore.dev>
-In-Reply-To: <351678@nixpkgs.nixlore.dev>
-References: <351678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jellyfin: 10.9.11 -> 10.10.0
+Date: Wed, 30 Oct 2024 12:36:47 +0000
+Message-ID: <351966.c2446993003@nixpkgs.nixlore.dev>
+In-Reply-To: <351966@nixpkgs.nixlore.dev>
+References: <351966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351678#issuecomment-2446992700
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351966#issuecomment-2446993003
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to [v0.1.0](https://github.com/krtab/agnos/releases/tag/v0.1.0).
+Built and running fine on my aarch64 system.

@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.webrtc-models: init at 0.1.0, python312Packages.go2rtc-client: init at 0.0.1b2
-Date: Wed, 30 Oct 2024 08:38:32 +0000
-Message-ID: <352320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.webrtc-models: init at 0.1.0
+Date: Wed, 30 Oct 2024 08:38:33 +0000
+Message-ID: <352320.patch.e90dd85230c9@nixpkgs.nixlore.dev>
+In-Reply-To: <352320@nixpkgs.nixlore.dev>
+References: <352320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352320/commits/e90dd85230c9532c66e676239f66637b59d65349
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,87 @@ Content-Transfer-Encoding: 8bit
 WebRTC models as Python dataclasses with mashumaro
 
 https://github.com/home-assistant-libs/python-webrtc-models
-
-Module for interacting with go2rtc
-
-https://github.com/home-assistant-libs/python-go2rtc-client
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/webrtc-models/default.nix  | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/webrtc-models/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352320
-base-commit: 44fe5978f7961f43374b39823a88fb46cef30602
+diff --git a/pkgs/development/python-modules/webrtc-models/default.nix b/pkgs/development/python-modules/webrtc-models/default.nix
+new file mode 100644
+index 000000000000..d03d77ca4924
+--- /dev/null
++++ b/pkgs/development/python-modules/webrtc-models/default.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  mashumaro,
++  orjson,
++  pytest-asyncio,
++  pytest-cov-stub,
++  pytestCheckHook,
++  pythonOlder,
++  syrupy,
++}:
++
++buildPythonPackage rec {
++  pname = "webrtc-models";
++  version = "0.1.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.12";
++
++  src = fetchFromGitHub {
++    owner = "home-assistant-libs";
++    repo = "python-webrtc-models";
++    rev = "refs/tags/${version}";
++    hash = "sha256-Wmz+P4FFJJZujWF0SR6HVERNNO7xSM1iCayg6tmVyso=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'version = "0.0.0"' 'version = "${version}"'
++  '';
++
++  pythonRelaxDeps = [ "orjson" ];
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    mashumaro
++    orjson
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-cov-stub
++    pytestCheckHook
++    syrupy
++  ];
++
++  pythonImportsCheck = [ "webrtc_models" ];
++
++  meta = {
++    description = "WebRTC models as Python dataclasses with mashumaro";
++    homepage = "https://github.com/home-assistant-libs/python-webrtc-models";
++    changelog = "https://github.com/home-assistant-libs/python-webrtc-models/releases/tag/${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f201fad95c5f..0a0b98e0f6a1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17514,6 +17514,8 @@ self: super: with self; {
+ 
+   webob = callPackage ../development/python-modules/webob { };
+ 
++  webrtc-models = callPackage ../development/python-modules/webrtc-models { };
++
+   webrtc-noise-gain = callPackage ../development/python-modules/webrtc-noise-gain { };
+ 
+   webrtcvad = callPackage ../development/python-modules/webrtcvad { };

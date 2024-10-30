@@ -1,17 +1,16 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libuv: 1.48.0 -> 1.49.2
-Date: Wed, 30 Oct 2024 11:09:01 +0000
-Message-ID: <344438.r2404468547@nixpkgs.nixlore.dev>
-In-Reply-To: <344438@nixpkgs.nixlore.dev>
-References: <344438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] NixOS `apply` script
+Date: Wed, 30 Oct 2024 13:45:38 +0000
+Message-ID: <344407.c2447214285@nixpkgs.nixlore.dev>
+In-Reply-To: <344407@nixpkgs.nixlore.dev>
+References: <344407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344438#pullrequestreview-2404468547
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344407#issuecomment-2447214285
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dasJ <dasJ@users.noreply.github.com>
+That somehow reminded me that we could make this work with `nix run` now.
+- https://github.com/NixOS/nixpkgs/pull/352374

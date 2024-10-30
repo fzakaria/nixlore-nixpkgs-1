@@ -1,19 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conserver: fix cross compilation
-Date: Wed, 30 Oct 2024 20:10:49 +0000
-Message-ID: <352378.c2448271665@nixpkgs.nixlore.dev>
-In-Reply-To: <352378@nixpkgs.nixlore.dev>
-References: <352378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/scx: init module
+Date: Wed, 30 Oct 2024 20:11:29 +0000
+Message-ID: <352300.rc1823326487@nixpkgs.nixlore.dev>
+In-Reply-To: <352300.rc1823269547@nixpkgs.nixlore.dev>
+References: <352300@nixpkgs.nixlore.dev> <352300.rc1823269547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352378#issuecomment-2448271665
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352300#discussion_r1823326487
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @NickCao are you planning to open a PR back to upstream regarding this?
-> 
-> I'm not even sure if this should be considered a coreutils bug.
+> diff --git a/nixos/modules/services/scheduling/scx.nix b/nixos/modules/services/scheduling/scx.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +        This service requires a kernel with the Sched-ext feature. Generally, kernel version 6.12 and later are supported. See
+> +        [kernel documentation](https://www.kernel.org/doc/html/v6.12-rc1/scheduler/sched-ext.html#switching-to-and-from-sched-ext)
+> +        for details.
+> +        :::
+> +      '';
+> +    };
+> +
+> +    package = lib.mkOption {
 
-Or our `install` should be wrapped with `--strip-program`
+This just makes it more complex for no reason IMO.

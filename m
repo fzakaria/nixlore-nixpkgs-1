@@ -1,17 +1,17 @@
-From: "aidanmaney" <aidanmaney@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gamescope cannot be used to launch Steam games
-Date: Wed, 30 Oct 2024 20:22:49 +0000
-Message-ID: <351516.c2448297221@nixpkgs.nixlore.dev>
-In-Reply-To: <351516@nixpkgs.nixlore.dev>
-References: <351516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dsda-doom: 0.28.1 -> 0.28.2; add nix-update-script
+Date: Wed, 30 Oct 2024 21:36:34 +0000
+Message-ID: <351195.r2406372107@nixpkgs.nixlore.dev>
+In-Reply-To: <351195@nixpkgs.nixlore.dev>
+References: <351195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351516#issuecomment-2448297221
-X-GitHub-Login: aidanmaney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351195#pullrequestreview-2406372107
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this happen to all games, or only specific ones? If specific ones, which?
+Approved.
 
-Yes, it seems to happen with all games (tested with Deadlock, Terraria, Blender, and Don't Starve Together).
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

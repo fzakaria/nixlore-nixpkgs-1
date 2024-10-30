@@ -1,17 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nvidia_updates_need_backported_due_to_CVE=E2=80=912024?= =?utf-8?q?=E2=80=910126?=
-Date: Wed, 30 Oct 2024 20:19:23 +0000
-Message-ID: <352445.c2448286657@nixpkgs.nixlore.dev>
-In-Reply-To: <352445@nixpkgs.nixlore.dev>
-References: <352445@nixpkgs.nixlore.dev>
+Subject: Re: [staging-next] xar: cannot build on x86_64-linux
+Date: Wed, 30 Oct 2024 20:20:19 +0000
+Message-ID: <352453.c2448288254@nixpkgs.nixlore.dev>
+In-Reply-To: <352453@nixpkgs.nixlore.dev>
+References: <352453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352445#issuecomment-2448286657
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352453#issuecomment-2448288254
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating the nvidia driver is a breaking change and I'm not sure it qualifies under the exceptions: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases
+@tie ported it to Linux in https://github.com/NixOS/nixpkgs/pull/329721. I guess they added more use of macOS APIs in the version bump. I’ll see if I can take a look.
 
-Perhaps @NixOS/security has guidance for this situation?
+Out of curiosity, what do you use that depends on this on Linux?

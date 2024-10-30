@@ -1,96 +1,37 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] lgpio: init at 0.2.2
-Date: Wed, 30 Oct 2024 07:56:18 +0000
-Message-ID: <352308.patch.201c4b07578e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python312Packages.lgpio: init at 0.2.2
+Date: Wed, 30 Oct 2024 07:56:19 +0000
+Message-ID: <352308.patch.456568f99eeb@nixpkgs.nixlore.dev>
 In-Reply-To: <352308@nixpkgs.nixlore.dev>
 References: <352308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352308/commits/201c4b07578e53eedf4020a079974a8c93946e5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352308/commits/456568f99eeb3886e793d06ce32c66c4f473e1a1
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lg/lgpio/package.nix | 71 +++++++++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 pkgs/by-name/lg/lgpio/package.nix
+ pkgs/top-level/python-packages.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/lg/lgpio/package.nix b/pkgs/by-name/lg/lgpio/package.nix
-new file mode 100644
-index 000000000000..a472ceff3136
---- /dev/null
-+++ b/pkgs/by-name/lg/lgpio/package.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  swig,
-+  # If we build the python packages, these two are not null
-+  buildPythonPackage ? null,
-+  lgpioWithoutPython ? null,
-+  # When building a python Packages, this specifies the python subproject
-+  pyProject ? "",
-+}:
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e9f913506703..42cebe34084f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7791,6 +7791,14 @@ self: super: with self; {
+ 
+   lexilang = callPackage ../development/python-modules/lexilang { };
+ 
++  lgpio = toPythonModule (
++    pkgs.lgpio.override {
++      inherit buildPythonPackage;
++      pyProject = "PY_LGPIO";
++      lgpioWithoutPython = pkgs.lgpio;
++    }
++  );
 +
-+let
-+  mkDerivation = if pyProject == "" then stdenv.mkDerivation else buildPythonPackage;
-+in
-+mkDerivation rec {
-+  pname = "lgpio";
-+  version = "0.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "joan2937";
-+    repo = "lg";
-+    tag = "v${version}";
-+    hash = "sha256-92lLV+EMuJj4Ul89KIFHkpPxVMr/VvKGEocYSW2tFiE=";
-+  };
-+
-+  nativeBuildInputs = lib.optionals (pyProject == "PY_LGPIO") [
-+    swig
-+  ];
-+
-+  preConfigure =
-+    if pyProject != "" then
-+      ''
-+        cd ${pyProject}
-+      ''
-+    else
-+      "";
-+  # Emulate ldconfig when building the C API
-+  postConfigure =
-+    if pyProject == "" then
-+      ''
-+        substituteInPlace Makefile \
-+          --replace ldconfig 'echo ldconfig'
-+      ''
-+    else
-+      "";
-+
-+  preBuild =
-+    if pyProject == "PY_LGPIO" then
-+      ''
-+        swig -python lgpio.i
-+      ''
-+    else
-+      "";
-+
-+  buildInputs = [
-+    lgpioWithoutPython
-+  ];
-+
-+  makeFlags = [
-+    "prefix=$(out)"
-+  ];
-+
-+  meta = {
-+    description = "Linux C libraries and Python modules for manipulating GPIO";
-+    homepage = "https://github.com/joan2937/lg";
-+    license = with lib.licenses; [ unlicense ];
-+    maintainers = with lib.maintainers; [ doronbehar ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+   lhapdf = toPythonModule (pkgs.lhapdf.override { python3 = python; });
+ 
+   lib4package = callPackage ../development/python-modules/lib4package { };

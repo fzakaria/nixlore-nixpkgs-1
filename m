@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "outfoxxed" <outfoxxed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] envision: init at 0-unstable-2024-06-23
-Date: Tue, 29 Oct 2024 08:13:27 +0000
-Message-ID: <339599.merged.1730189607@nixpkgs.nixlore.dev>
-In-Reply-To: <339599@nixpkgs.nixlore.dev>
-References: <339599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6.qtdeclarative: re-enable qml caching
+Date: Wed, 30 Oct 2024 08:29:41 +0000
+Message-ID: <339706.c2446170930@nixpkgs.nixlore.dev>
+In-Reply-To: <339706@nixpkgs.nixlore.dev>
+References: <339706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339599
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339706#issuecomment-2446170930
+X-GitHub-Login: outfoxxed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 6aa8749b515f9dec000b24794b2787b64037db51.
+Should I add myself to qtdeclarative's maintainers for this patch as well?

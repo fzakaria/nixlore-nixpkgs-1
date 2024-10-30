@@ -1,36 +1,30 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pygame-ce: 2.5.1 -> 2.5.2
-Date: Wed, 30 Oct 2024 04:40:54 +0000
-Message-ID: <352150.c2445832850@nixpkgs.nixlore.dev>
-In-Reply-To: <352150@nixpkgs.nixlore.dev>
-References: <352150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.climate_group: init at 1.0.7
+Date: Wed, 30 Oct 2024 04:41:39 +0000
+Message-ID: <352265.rc1821864441@nixpkgs.nixlore.dev>
+In-Reply-To: <352265.patch.1568fe94f2e8@nixpkgs.nixlore.dev>
+References: <352265@nixpkgs.nixlore.dev> <352265.patch.1568fe94f2e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352150#issuecomment-2445832850
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352265#discussion_r1821864441
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 352150` at a944e83f run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/home-assistant/custom-components/climate_group/package.nix b/pkgs/servers/home-assistant/custom-components/climate_group/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +buildHomeAssistantComponent rec {
+> +  owner = "bjrnptrsn";
+> +  domain = "climate_group";
+> +  version = "1.0.7";
+> +
+> +  src = fetchFromGitHub {
+> +    inherit owner;
+> +    repo = domain;
 
-  :x: 2 packages failed to build:
-
-- python311Packages.pygame-gui <https://gist.github.com/natsukium/7273e2d5ae16fc5782692ecff34dd115>
-- python312Packages.pygame-gui <https://gist.github.com/natsukium/c1d95d786bf0e472389f5a08db8e4bdb>
-
-  :white_check_mark: 2 packages built:
-
-- python311Packages.pygame-ce
-- python312Packages.pygame-ce
-
---------
-
-Result of `nixpkgs-review pr 352150` at a944e83f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.pygame-ce
-- python311Packages.pygame-gui
-- python312Packages.pygame-ce
-- python312Packages.pygame-gui
+```suggestion
+    repo = "climate_group";
+```
+#277994

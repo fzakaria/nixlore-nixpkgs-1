@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pidgin3: init at 2.92.1
-Date: Wed, 30 Oct 2024 13:57:05 +0000
-Message-ID: <350411.c2447256788@nixpkgs.nixlore.dev>
-In-Reply-To: <350411@nixpkgs.nixlore.dev>
-References: <350411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] factorio: give advice on how to retain source tarball
+Date: Wed, 30 Oct 2024 14:10:09 +0000
+Message-ID: <350475.rc1822724982@nixpkgs.nixlore.dev>
+In-Reply-To: <350475.patch.36534d1172c9@nixpkgs.nixlore.dev>
+References: <350475@nixpkgs.nixlore.dev> <350475.patch.36534d1172c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350411#issuecomment-2447256788
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350475#discussion_r1822724982
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't we normally not want to ship prerelease versions?
+> diff --git a/pkgs/by-name/fa/factorio/package.nix b/pkgs/by-name/fa/factorio/package.nix
+> @@ -70,6 +70,15 @@ let
+>        nix-prefetch-url file://\''$HOME/Downloads/factorio_\''${releaseType}_x64_\''${version}.tar.xz --name factorio_\''${releaseType}_x64-\''${version}.tar.xz
+>  
+>      Note the ultimate "_" is replaced with "-" in the --name arg!
+> +
+> +    If you go this route you might want to tell nix to explicitly hold on to the
+> +    source tarball. Otherwise it could get GC'd from the nix store and you'd
+
+nix -> Nix

@@ -1,49 +1,131 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc-arm-embedded-{11,12,13}: remove broken Python scripting support for GDB
-Date: Wed, 30 Oct 2024 16:10:06 +0000
-Message-ID: <352408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc-arm-embedded-{11,12,13}: remove broken Python scripting support for GDB
+Date: Wed, 30 Oct 2024 16:10:07 +0000
+Message-ID: <352408.patch.a876886ab4a8@nixpkgs.nixlore.dev>
+In-Reply-To: <352408@nixpkgs.nixlore.dev>
+References: <352408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352408/commits/a876886ab4a8d6ed6fab08692ae50200da1a7639
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://github.com/NixOS/nixpkgs/issues/303651
-
-creating as draft to do more testing
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gc/gcc-arm-embedded-11/package.nix | 13 -------------
+ pkgs/by-name/gc/gcc-arm-embedded-12/package.nix | 13 -------------
+ pkgs/by-name/gc/gcc-arm-embedded-13/package.nix | 13 -------------
+ 3 files changed, 39 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352408
-base-commit: 82967c6709a9771c9d6ea1d525eb509f286809d5
+diff --git a/pkgs/by-name/gc/gcc-arm-embedded-11/package.nix b/pkgs/by-name/gc/gcc-arm-embedded-11/package.nix
+index 8cbc326a3f48..25ee446d68f6 100644
+--- a/pkgs/by-name/gc/gcc-arm-embedded-11/package.nix
++++ b/pkgs/by-name/gc/gcc-arm-embedded-11/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchurl,
+   ncurses5,
+-  python39,
+   libxcrypt-legacy,
+   runtimeShell,
+ }:
+@@ -50,24 +49,12 @@ stdenv.mkDerivation rec {
+           "$out"
+           stdenv.cc.cc
+           ncurses5
+-          python39
+           libxcrypt-legacy
+         ]
+       } "$f" || true
+     done
+   '';
+ 
+-  postFixup = ''
+-    mv $out/bin/arm-none-eabi-gdb $out/bin/arm-none-eabi-gdb-unwrapped
+-    cat <<EOF > $out/bin/arm-none-eabi-gdb
+-    #!${runtimeShell}
+-    export PYTHONPATH=${python39}/lib/python3.9
+-    export PYTHONHOME=${python39.interpreter}
+-    exec $out/bin/arm-none-eabi-gdb-unwrapped "\$@"
+-    EOF
+-    chmod +x $out/bin/arm-none-eabi-gdb
+-  '';
+-
+   meta = with lib; {
+     description = "Pre-built GNU toolchain from ARM Cortex-M & Cortex-R processors";
+     homepage = "https://developer.arm.com/open-source/gnu-toolchain/gnu-rm";
+diff --git a/pkgs/by-name/gc/gcc-arm-embedded-12/package.nix b/pkgs/by-name/gc/gcc-arm-embedded-12/package.nix
+index 97a122f3034e..39a4ca82291c 100644
+--- a/pkgs/by-name/gc/gcc-arm-embedded-12/package.nix
++++ b/pkgs/by-name/gc/gcc-arm-embedded-12/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchurl,
+   ncurses5,
+-  python39,
+   libxcrypt-legacy,
+   runtimeShell,
+ }:
+@@ -52,24 +51,12 @@ stdenv.mkDerivation rec {
+           "$out"
+           stdenv.cc.cc
+           ncurses5
+-          python39
+           libxcrypt-legacy
+         ]
+       } "$f" || true
+     done
+   '';
+ 
+-  postFixup = ''
+-    mv $out/bin/arm-none-eabi-gdb $out/bin/arm-none-eabi-gdb-unwrapped
+-    cat <<EOF > $out/bin/arm-none-eabi-gdb
+-    #!${runtimeShell}
+-    export PYTHONPATH=${python39}/lib/python3.9
+-    export PYTHONHOME=${python39.interpreter}
+-    exec $out/bin/arm-none-eabi-gdb-unwrapped "\$@"
+-    EOF
+-    chmod +x $out/bin/arm-none-eabi-gdb
+-  '';
+-
+   meta = with lib; {
+     description = "Pre-built GNU toolchain from ARM Cortex-M & Cortex-R processors";
+     homepage = "https://developer.arm.com/open-source/gnu-toolchain/gnu-rm";
+diff --git a/pkgs/by-name/gc/gcc-arm-embedded-13/package.nix b/pkgs/by-name/gc/gcc-arm-embedded-13/package.nix
+index 6eac3bc060ca..0b71a688fef1 100644
+--- a/pkgs/by-name/gc/gcc-arm-embedded-13/package.nix
++++ b/pkgs/by-name/gc/gcc-arm-embedded-13/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchurl,
+   ncurses5,
+-  python39,
+   libxcrypt-legacy,
+   runtimeShell,
+ }:
+@@ -53,24 +52,12 @@ stdenv.mkDerivation rec {
+           "$out"
+           stdenv.cc.cc
+           ncurses5
+-          python39
+           libxcrypt-legacy
+         ]
+       } "$f" || true
+     done
+   '';
+ 
+-  postFixup = ''
+-    mv $out/bin/arm-none-eabi-gdb $out/bin/arm-none-eabi-gdb-unwrapped
+-    cat <<EOF > $out/bin/arm-none-eabi-gdb
+-    #!${runtimeShell}
+-    export PYTHONPATH=${python39}/lib/python3.9
+-    export PYTHONHOME=${python39.interpreter}
+-    exec $out/bin/arm-none-eabi-gdb-unwrapped "\$@"
+-    EOF
+-    chmod +x $out/bin/arm-none-eabi-gdb
+-  '';
+-
+   meta = with lib; {
+     description = "Pre-built GNU toolchain from ARM Cortex-M & Cortex-R processors";
+     homepage = "https://developer.arm.com/open-source/gnu-toolchain/gnu-rm";

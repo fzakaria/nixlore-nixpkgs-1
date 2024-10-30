@@ -1,15 +1,17 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_dart-sass_1.77.6_=E2=86=92_1.79.2?=
-Date: Wed, 30 Oct 2024 11:22:58 +0000
-Message-ID: <343290.closed.1730287378@nixpkgs.nixlore.dev>
-In-Reply-To: <343290@nixpkgs.nixlore.dev>
-References: <343290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bitsandbytes: 0.43.1 -> 0.43.3
+Date: Wed, 30 Oct 2024 14:32:50 +0000
+Message-ID: <343246.c2447356156@nixpkgs.nixlore.dev>
+In-Reply-To: <343246@nixpkgs.nixlore.dev>
+References: <343246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343290
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343246#issuecomment-2447356156
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> However, I am not sure that the cuda-native-redist and cuda-common-redist are as lean as they can be.
+
+That matters fairly little when using `symlinkJoin`: the closure will be huge regardless.

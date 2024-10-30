@@ -1,19 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sagemaker-core: 1.0.10 -> 1.0.11
-Date: Wed, 30 Oct 2024 22:12:33 +0000
-Message-ID: <352405.r2406492731@nixpkgs.nixlore.dev>
-In-Reply-To: <352405@nixpkgs.nixlore.dev>
-References: <352405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.reolink-aio: 0.10.0 -> 0.10.1
+Date: Wed, 30 Oct 2024 22:12:34 +0000
+Message-ID: <352436.c2448554398@nixpkgs.nixlore.dev>
+In-Reply-To: <352436@nixpkgs.nixlore.dev>
+References: <352436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352405#pullrequestreview-2406492731
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352436#issuecomment-2448554398
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Command: `nixpkgs-review pr 352436`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.reolink
+- python311Packages.reolink-aio
+- python311Packages.reolink-aio.dist
+- python312Packages.reolink-aio
+- python312Packages.reolink-aio.dist

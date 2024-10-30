@@ -1,36 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ffmpeg: add avs2/3 options
-Date: Wed, 30 Oct 2024 16:36:40 +0000
-Message-ID: <337010.rc1823004983@nixpkgs.nixlore.dev>
-In-Reply-To: <337010.rc1822660825@nixpkgs.nixlore.dev>
-References: <337010@nixpkgs.nixlore.dev> <337010.rc1822660825@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 16:39:56 +0000
+Message-ID: <337010.rc1823011588@nixpkgs.nixlore.dev>
+In-Reply-To: <337010.patch.2d6d7a58d88b@nixpkgs.nixlore.dev>
+References: <337010@nixpkgs.nixlore.dev> <337010.patch.2d6d7a58d88b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337010#discussion_r1823004983
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337010#discussion_r1823011588
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/davs2/package.nix b/pkgs/by-name/da/davs2/package.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/by-name/xa/xavs2/package.nix b/pkgs/by-name/xa/xavs2/package.nix
+> @@ -0,0 +1,70 @@
 > [...]
-> +    "out"
-> +    "lib"
-> +    "dev"
+> +  configureFlags = lib.optionals (!stdenv.hostPlatform.isStatic) [
+> +    (lib.enableFeature true "shared")
+> +    "--system-libxavs2"
 > +  ];
 > +
-> +  nativeBuildInputs = [
-> +    nasm
-> +    pkgsBuildBuild.binutils-unwrapped
+> +  postInstall = lib.optionalString (!stdenv.hostPlatform.isStatic) ''
+> +    rm $lib/lib/*.a
+> +  '';
 
-Well no. It only uses the `strings` utility:
-```
-    if (${cross_prefix}strings -a conftest.o | grep -q BIGE) && (${cross_prefix}strings -a conftest.o | grep -q FPendian) ; then
-        define WORDS_BIGENDIAN
-        CPU_ENDIAN="big-endian"
-    elif !(${cross_prefix}strings -a conftest.o | grep -q EGIB && ${cross_prefix}strings -a conftest.o | grep -q naidnePF) ; then
-        die "endian test failed"
-    fi
-```
-In fact it may be easier to just substitute the proper path to strings there.
+Do we normally delete static libraries entirely like this? I thought `isStatic` was about whether executables were linked statically.

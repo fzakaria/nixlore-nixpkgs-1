@@ -1,15 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dconf: fix building without emulation available
-Date: Wed, 30 Oct 2024 14:37:02 +0000
-Message-ID: <347710.merged.1730299022@nixpkgs.nixlore.dev>
-In-Reply-To: <347710@nixpkgs.nixlore.dev>
-References: <347710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmware-guest: allow the user to override the open-vm-tools package
+Date: Wed, 30 Oct 2024 15:20:11 +0000
+Message-ID: <347939.rc1822859611@nixpkgs.nixlore.dev>
+In-Reply-To: <347939.rc1822743304@nixpkgs.nixlore.dev>
+References: <347939@nixpkgs.nixlore.dev> <347939.rc1822743304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347710
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347939#discussion_r1822859611
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 85d60c6e4f6b3552ca93bc20d28cc234fb849c7e.
+> diff --git a/nixos/tests/vmware-guest.nix b/nixos/tests/vmware-guest.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +      headless.wait_for_unit("default.target")
+> +      headless.succeed("[ $EXPECTED_VMWARE_TOOLS_PATH = $VMWARE_TOOLS_PATH ]")
+> +
+> +      full.wait_for_unit("default.target")
+> +      full.succeed("[ $EXPECTED_VMWARE_TOOLS_PATH = $VMWARE_TOOLS_PATH ]")
+> +
+> +      custom.wait_for_unit("default.target")
+> +      custom.succeed("[ $EXPECTED_VMWARE_TOOLS_PATH = $VMWARE_TOOLS_PATH ]")
+
+> Also I think we are just testing the module system here.
+
+Correct. I just wanted to make sure that my changes actually worked.

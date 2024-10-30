@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "camillemndn" <camillemndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] telegram-bot-api: 7.3 -> 7.10
-Date: Wed, 30 Oct 2024 09:30:55 +0000
-Message-ID: <352099.merged.1730280655@nixpkgs.nixlore.dev>
-In-Reply-To: <352099@nixpkgs.nixlore.dev>
-References: <352099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rockbox-utility: 1.4.1 -> 1.5.1
+Date: Wed, 30 Oct 2024 09:36:24 +0000
+Message-ID: <352122.rc1822219853@nixpkgs.nixlore.dev>
+In-Reply-To: <352122.rc1822153572@nixpkgs.nixlore.dev>
+References: <352122@nixpkgs.nixlore.dev> <352122.rc1822153572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352099
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352122#discussion_r1822219853
+X-GitHub-Login: camillemndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44fe5978f7961f43374b39823a88fb46cef30602.
+> diff --git a/pkgs/by-name/ro/rockbox-utility/package.nix b/pkgs/by-name/ro/rockbox-utility/package.nix
+> @@ -1,74 +1,56 @@
+> [...]
+> +  withEspeak ? false,
+>  }:
+>  
+> -stdenv.mkDerivation  rec {
+> -  pname = "rockbox-utility";
+> -  version = "1.4.1";
+> +stdenv.mkDerivation rec {
+> +  pname = "rbutil";
+
+I was hoping this would fix `nixpkgs-update` which uses repology.org, where the package is called `rbutil`, but I don't know whether the package name or the attribute name prevails.

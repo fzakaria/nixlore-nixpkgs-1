@@ -1,17 +1,20 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aiac: 5.2.1 -> 5.3.0
-Date: Wed, 30 Oct 2024 08:26:47 +0000
-Message-ID: <352251.r2403981253@nixpkgs.nixlore.dev>
-In-Reply-To: <352251@nixpkgs.nixlore.dev>
-References: <352251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] redmine: Update vulnerable gems where possible
+Date: Wed, 30 Oct 2024 08:27:14 +0000
+Message-ID: <352318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352251#pullrequestreview-2403981253
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352318
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #352106.
 
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352318
+base-commit: 1d8758c4c510eea51f16aa8bd41ce1e2f2ed70d7

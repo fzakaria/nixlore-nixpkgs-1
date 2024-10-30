@@ -1,35 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "a1ois" <a1ois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gremlin-console: 3.7.2 -> 3.7.3
+Subject: Update request: edb 1.4.0 -> 1.5.0
 Date: Wed, 30 Oct 2024 01:27:44 +0000
-Message-ID: <352246.patch.8c1e22f0d035@nixpkgs.nixlore.dev>
-In-Reply-To: <352246@nixpkgs.nixlore.dev>
-References: <352246@nixpkgs.nixlore.dev>
+Message-ID: <352247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352246/commits/8c1e22f0d035ae5aa03eaae712cc5f0ec2459586
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352247
+X-GitHub-Login: a1ois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gremlin-console/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+{ pkgs ? import <nixpkgs> { } }:
 
-diff --git a/pkgs/applications/misc/gremlin-console/default.nix b/pkgs/applications/misc/gremlin-console/default.nix
-index eccb7df29166..9024589c297a 100644
---- a/pkgs/applications/misc/gremlin-console/default.nix
-+++ b/pkgs/applications/misc/gremlin-console/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gremlin-console";
--  version = "3.7.2";
-+  version = "3.7.3";
-   src = fetchzip {
-     url = "https://downloads.apache.org/tinkerpop/${version}/apache-tinkerpop-gremlin-console-${version}-bin.zip";
--    sha256 = "sha256-lIrqMvI/sYGu36X3jNptoIz7mPVomk8YCIR/6y8mpEc=";
-+    sha256 = "sha256-27S1ukq9rHncFuPBZmwIP/bKuPYm3AxdBK3PliYTGEQ=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+pkgs.stdenv.mkDerivation {
+  pname = "edb";
+  version = "1.5.0";
+
+  src = pkgs.fetchurl {
+    url = "https://github.com/eteran/edb-debugger/releases/download/1.5.0/edb-debugger-1.5.0.tgz";
+    hash = "sha256-BDgkhaYOtYX336cpk+4t0nU1ZFVqSrv9dH7ESAmgrQw=";
+  };
+
+  nativeBuildInputs = [
+    pkgs.cmake
+    pkgs.pkg-config
+    pkgs.gcc
+  ];
+
+  buildInputs = [
+    pkgs.graphviz
+    pkgs.capstone
+    pkgs.libsForQt5.full
+    pkgs.qtcreator
+    # pkgs.xorg.libxcb
+    # pkgs.xorg.xcbutil
+  ];
+
+  meta = with pkgs.lib; {
+    description = "Cross platform AArch32/x86/x86-64 debugger";
+    license = licenses.gpl3;
+    platforms = platforms.linux;
+  };
+}
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352247

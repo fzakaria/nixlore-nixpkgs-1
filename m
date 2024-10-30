@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.3.32 -> 0.3.35
-Date: Wed, 30 Oct 2024 07:49:32 +0000
-Message-ID: <351022.merged.1730274572@nixpkgs.nixlore.dev>
-In-Reply-To: <351022@nixpkgs.nixlore.dev>
-References: <351022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clever-tools: 3.8.3 -> 3.9.0
+Date: Wed, 30 Oct 2024 08:41:11 +0000
+Message-ID: <350990.c2446196825@nixpkgs.nixlore.dev>
+In-Reply-To: <350990@nixpkgs.nixlore.dev>
+References: <350990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351022
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350990#issuecomment-2446196825
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as a37eba4c96ca51a50a2fb9ce70729f928a18034a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4774

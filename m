@@ -1,100 +1,27 @@
-From: "aleksana" <me@aleksana.moe>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] toot: 0.42.0 -> 0.45.0
-Date: Wed, 30 Oct 2024 12:07:17 +0000
-Message-ID: <352361.patch.2d3e8a86f857@nixpkgs.nixlore.dev>
-In-Reply-To: <352361@nixpkgs.nixlore.dev>
-References: <352361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ycmd: correct gopls package and link path
+Date: Wed, 30 Oct 2024 12:07:47 +0000
+Message-ID: <352222.c2446910414@nixpkgs.nixlore.dev>
+In-Reply-To: <352222@nixpkgs.nixlore.dev>
+References: <352222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352361/commits/2d3e8a86f857fc0d39fdb0a3b2612cc6b29d7677
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352222#issuecomment-2446910414
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ihabunek/toot/compare/0.42.0...0.45.0
-Changelog:
-https://github.com/ihabunek/toot/releases/tag/0.45.0
-https://github.com/ihabunek/toot/releases/tag/0.44.1
-https://github.com/ihabunek/toot/releases/tag/0.44.0
-https://github.com/ihabunek/toot/releases/tag/0.43.0
----
- pkgs/by-name/to/toot/package.nix | 49 +++++++++++++++++++++++---------
- 1 file changed, 35 insertions(+), 14 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/to/toot/package.nix b/pkgs/by-name/to/toot/package.nix
-index 496644ff4d42..0f1b5ce9ed1b 100644
---- a/pkgs/by-name/to/toot/package.nix
-+++ b/pkgs/by-name/to/toot/package.nix
-@@ -1,36 +1,57 @@
--{ lib, fetchFromGitHub, python3Packages, nixosTests }:
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+  nixosTests,
-+}:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "toot";
--  version = "0.42.0";
-+  version = "0.45.0";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
--    owner  = "ihabunek";
--    repo   = "toot";
-+    owner = "ihabunek";
-+    repo = "toot";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-FxA/loJzb/DBI1vWC71IFqdFcwjwIezhBJCGNeBzRoU=";
-+    hash = "sha256-xBpqB81LSOq+eGVwEL6fAxBR8UXCduf5syzCdwydW4Q=";
-   };
- 
-   nativeCheckInputs = with python3Packages; [ pytest ];
- 
--  propagatedBuildInputs = with python3Packages;
--  [
--    requests beautifulsoup4 future wcwidth
--    urwid urwidgets psycopg2 tomlkit click
-+  build-system = with python3Packages; [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    requests
-+    beautifulsoup4
-+    wcwidth
-+    urwid
-+    urwidgets
-+    tomlkit
-+    click
-+    pillow
-+    term-image
-   ];
- 
-   checkPhase = ''
-+    runHook preCheck
-     py.test
-+    runHook postCheck
-   '';
- 
-   passthru.tests.toot = nixosTests.pleroma;
- 
--  meta = with lib; {
-+  meta = {
-     description = "Mastodon CLI interface";
-     mainProgram = "toot";
--    homepage    = "https://github.com/ihabunek/toot";
--    license     = licenses.gpl3;
--    maintainers = [ maintainers.matthiasbeyer ];
-+    homepage = "https://github.com/ihabunek/toot";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [
-+      matthiasbeyer
-+      aleksana
-+    ];
-   };
--
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352222`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.YouCompleteMe
+- ycmd

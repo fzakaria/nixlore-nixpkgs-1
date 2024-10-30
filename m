@@ -1,15 +1,15 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libinput-gestures: 2.76 -> 2.77
-Date: Tue, 29 Oct 2024 22:05:58 +0000
-Message-ID: <346289.c2445415668@nixpkgs.nixlore.dev>
-In-Reply-To: <346289@nixpkgs.nixlore.dev>
-References: <346289@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_kitsas_4.0.5_=E2=86=92_5.7?=
+Date: Wed, 30 Oct 2024 07:53:40 +0000
+Message-ID: <346448.closed.1730274820@nixpkgs.nixlore.dev>
+In-Reply-To: <346448@nixpkgs.nixlore.dev>
+References: <346448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346289#issuecomment-2445415668
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346448
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And going to the link directly also results in a 404 screen on my end aswell
+Closed.

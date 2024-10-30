@@ -1,53 +1,53 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] xorg.xf86videor128: 6.12.1 -> 6.13.0
-Date: Wed, 30 Oct 2024 08:00:14 +0000
-Message-ID: <352310.patch.a24bbc04f8e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] xorg.bdftopcf: 1.1.1 -> 1.1.2
+Date: Wed, 30 Oct 2024 08:00:15 +0000
+Message-ID: <352310.patch.8312bb0b55cd@nixpkgs.nixlore.dev>
 In-Reply-To: <352310@nixpkgs.nixlore.dev>
 References: <352310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352310/commits/a24bbc04f8e60c4b9f0c86166a2e45d83e22983e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352310/commits/8312bb0b55cd633cfaa6d655b0bb262188da105c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/xorg/driver/xf86-video-r128/-/compare/xf86-video-r128-6.12.1...xf86-video-r128-6.13.0
-(cherry picked from commit 3848778b3c71fb9eda09fc69805f4f44748dc2a1)
+Diff: https://gitlab.freedesktop.org/xorg/util/bdftopcf/-/compare/bdftopcf-1.1.1...bdftopcf-1.1.2
+(cherry picked from commit 2e85991f1ebf49ba27e1c874b273d92d77491864)
 ---
  pkgs/servers/x11/xorg/default.nix   | 6 +++---
  pkgs/servers/x11/xorg/tarballs.list | 2 +-
  2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 82b82e6bec61..b65161b00b26 100644
+index b65161b00b26..6d5bf4847c4c 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -3238,11 +3238,11 @@ self: with self; {
+@@ -28,11 +28,11 @@ self: with self; {
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xf86videor128 = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, libdrm, libpciaccess, xorgserver, testers }: stdenv.mkDerivation (finalAttrs: {
-     pname = "xf86-video-r128";
--    version = "6.12.1";
-+    version = "6.13.0";
+   bdftopcf = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, testers }: stdenv.mkDerivation (finalAttrs: {
+     pname = "bdftopcf";
+-    version = "1.1.1";
++    version = "1.1.2";
      builder = ./builder.sh;
      src = fetchurl {
--      url = "mirror://xorg/individual/driver/xf86-video-r128-6.12.1.tar.xz";
--      sha256 = "0hf7h54wxgs8njavp0kgadjq1787fhbd588j7pj685hz2wmkq0kx";
-+      url = "mirror://xorg/individual/driver/xf86-video-r128-6.13.0.tar.xz";
-+      sha256 = "0igpfgls5nx4sz8a7yppr42qi37prqmxsy08zqbxbv81q9dfs2zj";
+-      url = "mirror://xorg/individual/util/bdftopcf-1.1.1.tar.xz";
+-      sha256 = "026rzs92h9jsc7r0kvvyvwhm22q0805gp38rs14x6ghg7kam7j8i";
++      url = "mirror://xorg/individual/util/bdftopcf-1.1.2.tar.xz";
++      sha256 = "0fjjn1z0cbsmhxkms93w73j2jbzf9f3xgbnjvnisl3rk0icvwq5w";
      };
      hardeningDisable = [ "bindnow" "relro" ];
      strictDeps = true;
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index a854a5aa89e1..a643d7d83c33 100644
+index a643d7d83c33..7a20a7d9023c 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -107,7 +107,7 @@ mirror://xorg/individual/driver/xf86-video-nv-2.1.23.tar.xz
- mirror://xorg/individual/driver/xf86-video-omap-0.4.5.tar.bz2
- mirror://xorg/individual/driver/xf86-video-openchrome-0.6.0.tar.bz2
- mirror://xorg/individual/driver/xf86-video-qxl-0.1.6.tar.xz
--mirror://xorg/individual/driver/xf86-video-r128-6.12.1.tar.xz
-+mirror://xorg/individual/driver/xf86-video-r128-6.13.0.tar.xz
- mirror://xorg/individual/driver/xf86-video-rendition-4.2.7.tar.bz2
- mirror://xorg/individual/driver/xf86-video-s3virge-1.11.1.tar.xz
- mirror://xorg/individual/driver/xf86-video-savage-2.4.1.tar.xz
+@@ -211,7 +211,7 @@ mirror://xorg/individual/lib/xcb-util-cursor-0.1.5.tar.xz
+ mirror://xorg/individual/lib/xtrans-1.5.0.tar.xz
+ mirror://xorg/individual/proto/xcb-proto-1.17.0.tar.xz
+ mirror://xorg/individual/proto/xorgproto-2024.1.tar.xz
+-mirror://xorg/individual/util/bdftopcf-1.1.1.tar.xz
++mirror://xorg/individual/util/bdftopcf-1.1.2.tar.xz
+ mirror://xorg/individual/util/gccmakedep-1.0.4.tar.xz
+ mirror://xorg/individual/util/imake-1.0.10.tar.xz
+ mirror://xorg/individual/util/lndir-1.0.5.tar.xz

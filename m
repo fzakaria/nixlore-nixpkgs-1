@@ -1,17 +1,17 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "prit342" <prit342@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] k3s_1_31: 1.31.1+k3s1 -> 1.31.2+k3s1
-Date: Wed, 30 Oct 2024 19:55:05 +0000
-Message-ID: <352182.r2406162172@nixpkgs.nixlore.dev>
-In-Reply-To: <352182@nixpkgs.nixlore.dev>
-References: <352182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nilaway: 0-unstable-2024-06-29 -> 0-unstable-2024-10-10
+Date: Wed, 30 Oct 2024 19:56:03 +0000
+Message-ID: <352388.r2406163952@nixpkgs.nixlore.dev>
+In-Reply-To: <352388@nixpkgs.nixlore.dev>
+References: <352388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352182#pullrequestreview-2406162172
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352388#pullrequestreview-2406163952
+X-GitHub-Login: prit342
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: rorosen <rorosen@users.noreply.github.com>
+Reviewed-by: prit342 <prit342@users.noreply.github.com>

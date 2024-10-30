@@ -1,31 +1,35 @@
 From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] kotatogram-desktop.tg_owt: use hash
-Date: Wed, 30 Oct 2024 11:51:26 +0000
-Message-ID: <352359.patch.94da61f36b0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] telegram-desktop: stop overriding abseil-cpp
+Date: Wed, 30 Oct 2024 11:51:27 +0000
+Message-ID: <352359.patch.1ba6efe78729@nixpkgs.nixlore.dev>
 In-Reply-To: <352359@nixpkgs.nixlore.dev>
 References: <352359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352359/commits/94da61f36b0c5183dbe6aa35c18dc678144d065b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352359/commits/1ba6efe7872964fa970512f4bb887cc9d0ee21e1
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It works just fine without that nowadays
 ---
- .../instant-messengers/telegram/kotatogram-desktop/tg_owt.nix   | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../instant-messengers/telegram/telegram-desktop/default.nix  | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/tg_owt.nix
-index 9b6f64cbbd59..40dda5c25347 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/tg_owt.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/tg_owt.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation {
-     owner = "desktop-app";
-     repo = "tg_owt";
-     rev = "c9cc4390ab951f2cbc103ff783a11f398b27660b";
--    sha256 = "sha256-FfWmSYaeryTDbsGJT3R7YK1oiyJcrR7YKKBOF+9PmpY=";
-+    hash = "sha256-FfWmSYaeryTDbsGJT3R7YK1oiyJcrR7YKKBOF+9PmpY=";
-     fetchSubmodules = true;
-   };
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+index 6f6246702894..bbfb477acf5d 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+@@ -55,10 +55,8 @@
  
+ let
+   tg_owt = callPackage ./tg_owt.nix {
++    # tg_owt should use the same compiler
+     inherit stdenv;
+-    abseil-cpp = abseil-cpp.override {
+-      cxxStandard = "20";
+-    };
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {

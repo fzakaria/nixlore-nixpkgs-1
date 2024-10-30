@@ -1,15 +1,37 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 14.0.0 -> 14.0.3
-Date: Mon, 28 Oct 2024 15:12:24 +0000
-Message-ID: <325416.merged.1730128344@nixpkgs.nixlore.dev>
-In-Reply-To: <325416@nixpkgs.nixlore.dev>
-References: <325416@nixpkgs.nixlore.dev>
+Subject: Re: OpenCL doesn't work with Nvidia
+Date: Wed, 30 Oct 2024 21:58:33 +0000
+Message-ID: <325378.c2448507651@nixpkgs.nixlore.dev>
+In-Reply-To: <325378@nixpkgs.nixlore.dev>
+References: <325378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325416
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325378#issuecomment-2448507651
+X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 710eb8e56e262e8f710bcd5d296442748fc536e6.
+For the record, this is what solved the problem for me in the end:
+
+```
+  boot.kernelParams = [
+    # Required to make OpenCL (and Davinci Resolve) work
+    # https://github.com/NixOS/nixpkgs/issues/325378#issuecomment-2212732797
+    # https://github.com/NixOS/nixpkgs/issues/324252#issuecomment-2205385051
+    "nvidia.NVreg_EnableGpuFirmware=0"
+  ];
+
+  hardware.nvidia = {
+    powerManagement = {
+      enable = true;
+      finegrained = true;
+    };
+
+    # Required to make OpenCL (and Davinci Resolve) work
+    open = false;
+
+    # Required for Wayland
+    modesetting.enable = true;
+  };
+```

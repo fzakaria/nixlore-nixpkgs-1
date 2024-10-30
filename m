@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jupyterlab-git: 0.50.1 -> 0.50.2
-Date: Wed, 30 Oct 2024 20:43:41 +0000
-Message-ID: <352276.merged.1730321021@nixpkgs.nixlore.dev>
-In-Reply-To: <352276@nixpkgs.nixlore.dev>
-References: <352276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qt6.wrapQtAppsHook: add `qtwayland` to `propagatedBuildInputs`
+Date: Wed, 30 Oct 2024 20:44:12 +0000
+Message-ID: <352419.rc1823366904@nixpkgs.nixlore.dev>
+In-Reply-To: <352419.rc1823071494@nixpkgs.nixlore.dev>
+References: <352419@nixpkgs.nixlore.dev> <352419.rc1823071494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352276
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419#discussion_r1823366904
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b369be325a5063a1b14a94d2167c71544ed6d10f.
+> diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+> @@ -167,10 +167,19 @@ let
+> [...]
+>  
+>        wrapQtAppsHook = callPackage
+> -        ({ makeBinaryWrapper }: makeSetupHook
+> +        ({ makeBinaryWrapper, qtwayland }: makeSetupHook
+>            {
+>              name = "wrap-qt6-apps-hook";
+>              propagatedBuildInputs = [ makeBinaryWrapper ];
+> +            depsTargetTargetPropagated = lib.optionals (lib.meta.availableOn stdenv.targetPlatform qtwayland) [ qtwayland.dev ];
+
+It seems fine just to propagate `qtbase.out` and `qtwayland.out` for now, right? I doubt the closure size from the header files matters much?

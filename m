@@ -1,31 +1,27 @@
-From: "AwesomeQubic" <ThatQubicWah@protonmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sherlock: update homepage
-Date: Wed, 30 Oct 2024 20:02:25 +0000
-Message-ID: <352451.patch.685745c5dea1@nixpkgs.nixlore.dev>
-In-Reply-To: <352451@nixpkgs.nixlore.dev>
-References: <352451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/scx: init module
+Date: Wed, 30 Oct 2024 20:02:45 +0000
+Message-ID: <352300.rc1823317108@nixpkgs.nixlore.dev>
+In-Reply-To: <352300.rc1823269547@nixpkgs.nixlore.dev>
+References: <352300@nixpkgs.nixlore.dev> <352300.rc1823269547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352451/commits/685745c5dea1931ffac988c870aa0dece12ae876
-X-GitHub-Login: AwesomeQubic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352300#discussion_r1823317108
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/sherlock/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/scheduling/scx.nix b/nixos/modules/services/scheduling/scx.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +        This service requires a kernel with the Sched-ext feature. Generally, kernel version 6.12 and later are supported. See
+> +        [kernel documentation](https://www.kernel.org/doc/html/v6.12-rc1/scheduler/sched-ext.html#switching-to-and-from-sched-ext)
+> +        for details.
+> +        :::
+> +      '';
+> +    };
+> +
+> +    package = lib.mkOption {
 
-diff --git a/pkgs/by-name/sh/sherlock/package.nix b/pkgs/by-name/sh/sherlock/package.nix
-index 50421ff991b6..84f9fe58d35e 100644
---- a/pkgs/by-name/sh/sherlock/package.nix
-+++ b/pkgs/by-name/sh/sherlock/package.nix
-@@ -74,7 +74,7 @@ python3.pkgs.buildPythonApplication rec {
-   ];
- 
-   meta = {
--    homepage = "https://sherlock-project.github.io/";
-+    homepage = "https://sherlockproject.xyz/";
-     description = "Hunt down social media accounts by username across social networks";
-     license = lib.licenses.mit;
-     mainProgram = "sherlock";
+Ah, sorry: the correct way is `lib.mkPackageOption pkgs "friendly name" { default = [ "scx" "full" ]; }`. Anyway, doesn’t matter.

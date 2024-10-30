@@ -1,53 +1,36 @@
-From: "robinkrahl" <robinkrahl@users.noreply.github.com>
+From: "Robin Krahl" <robin.krahl@ireas.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nitrokey-udev-rules: init at 1.0.0
-Date: Wed, 30 Oct 2024 22:50:22 +0000
-Message-ID: <352481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add robinkrahl
+Date: Wed, 30 Oct 2024 22:50:23 +0000
+Message-ID: <352481.patch.8ffcca7fd0a0@nixpkgs.nixlore.dev>
+In-Reply-To: <352481@nixpkgs.nixlore.dev>
+References: <352481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352481/commits/8ffcca7fd0a026abd76db0a113dc4633a863e415
 X-GitHub-Login: robinkrahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds the nitrokey-udev-rules package that contains udev rules for Nitrokey devices (previously included in libnitrokey).  It also updates the hardware.nitrokey module to use the new package.
-
-Fixes: https://github.com/NixOS/nixpkgs/issues/351921
-
-Open questions:
-- [ ] Should we also remove the udev rules from libnitrokey?
-- [ ] During testing I noticed that the rules for the Nitrokey 3 NFC bootloader do not work.  It seems like the reason is the packaged hidapi Python module.  When installing pynitrokey or nitrokey-sdk-py from PyPI, it works fine.  The problem is also present in the current rules from libnitrokey so I would move on with this PR despite this issue.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352481
-base-commit: d4c7cea44f256a5afeb85c9afb9919dff262856f
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b9d764cd96b..546d1c17d593 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18604,6 +18604,13 @@
+     githubId = 521306;
+     name = "Rob Glossop";
+   };
++  robinkrahl = {
++    email = "nix@ireas.org";
++    github = "robinkrahl";
++    githubId = 165115;
++    keys = [ { fingerprint = "EC7E F0F9 B681 4C24 6236  3842 B755 6972 702A FD45"; } ];
++    name = "Robin Krahl";
++  };
+   roblabla = {
+     email = "robinlambertz+dev@gmail.com";
+     github = "roblabla";

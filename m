@@ -1,27 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qt6.wrapQtAppsHook: add `qtwayland` to `propagatedBuildInputs`
-Date: Wed, 30 Oct 2024 17:54:09 +0000
-Message-ID: <352419.rc1823132984@nixpkgs.nixlore.dev>
-In-Reply-To: <352419.rc1823071494@nixpkgs.nixlore.dev>
-References: <352419@nixpkgs.nixlore.dev> <352419.rc1823071494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6Packages.qtbase: remove obsolete Darwin {patch,flags}
+Date: Wed, 30 Oct 2024 17:54:10 +0000
+Message-ID: <352395.r2405808234@nixpkgs.nixlore.dev>
+In-Reply-To: <352395@nixpkgs.nixlore.dev>
+References: <352395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419#discussion_r1823132984
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352395#pullrequestreview-2405808234
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
-> @@ -167,10 +167,19 @@ let
-> [...]
->  
->        wrapQtAppsHook = callPackage
-> -        ({ makeBinaryWrapper }: makeSetupHook
-> +        ({ makeBinaryWrapper, qtwayland }: makeSetupHook
->            {
->              name = "wrap-qt6-apps-hook";
->              propagatedBuildInputs = [ makeBinaryWrapper ];
-> +            depsTargetTargetPropagated = lib.optionals (lib.meta.availableOn stdenv.targetPlatform qtwayland) [ qtwayland.dev ];
+Approved.
 
-I think qtbase is still necessary, so the plugins from it can be found.
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

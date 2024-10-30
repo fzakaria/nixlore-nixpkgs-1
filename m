@@ -1,43 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SchahinRohani" <SchahinRohani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.uiprotect: 6.3.1 -> 6.3.2
-Date: Wed, 30 Oct 2024 23:24:10 +0000
-Message-ID: <352495.patch.d48c5ad56f12@nixpkgs.nixlore.dev>
-In-Reply-To: <352495@nixpkgs.nixlore.dev>
-References: <352495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulumi: 3.122.0 -> 3.137.0
+Date: Wed, 30 Oct 2024 23:24:36 +0000
+Message-ID: <352221.c2448659048@nixpkgs.nixlore.dev>
+In-Reply-To: <352221@nixpkgs.nixlore.dev>
+References: <352221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352495/commits/d48c5ad56f1270e9f0244b9f71ab1dd196b55fe2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352221#issuecomment-2448659048
+X-GitHub-Login: SchahinRohani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/uilibs/uiprotect/compare/refs/tags/v6.3.1...v6.3.2
+Yes sure, here it is:
 
-Changelog: https://github.com/uilibs/uiprotect/blob/refs/tags/v6.3.2/CHANGELOG.md
----
- pkgs/development/python-modules/uiprotect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
-index 45cf6ce2e967..afc8c2588024 100644
---- a/pkgs/development/python-modules/uiprotect/default.nix
-+++ b/pkgs/development/python-modules/uiprotect/default.nix
-@@ -39,7 +39,7 @@
- 
- buildPythonPackage rec {
-   pname = "uiprotect";
--  version = "6.3.1";
-+  version = "6.3.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
-     owner = "uilibs";
-     repo = "uiprotect";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-42rxRD3mXgMLz3mADF0ksDLpw2di5MyVL7+6iW41nI8=";
-+    hash = "sha256-qODr3MM1nBna3gBZhq/uAYUpKHrvoB3lebKsusxw9yE=";
-   };
- 
-   build-system = [ poetry-core ];
+```bash
+--- FAIL: TestPulumiNewSetsTemplateTag (0.01s)
+    --- FAIL: TestPulumiNewSetsTemplateTag/typescript (0.01s)
+        new_test.go:1121: 
+                Error Trace:    /build/pulumi/pkg/cmd/pulumi/new_test.go:1121
+                Error:          Received unexpected error:
+                                cloning templates repo: Get "https://github.com/pulumi/templates.git/info/refs?service=>
+                Test:           TestPulumiNewSetsTemplateTag/typescript
+        new_acceptance_test.go:254: 
+                Error Trace:    /build/pulumi/pkg/cmd/pulumi/new_acceptance_test.go:254
+                                                        /build/pulumi/pkg/cmd/pulumi/new_test.go:1123
+                Error:          Received unexpected error:
+                                no Pulumi.yaml project file found (searching upwards from /build/TestPulumiNewSetsTempl>
+                Test:           TestPulumiNewSetsTemplateTag/typescript
+panic: fatal: A precondition has failed for path: must not be empty [recovered]
+        panic: fatal: A precondition has failed for path: must not be empty
+ ```

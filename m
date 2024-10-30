@@ -1,25 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: lolcommits
-Date: Wed, 30 Oct 2024 20:48:26 +0000
-Message-ID: <352458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: fix macOS sandbox escape via builtin builders
+Date: Wed, 30 Oct 2024 20:49:27 +0000
+Message-ID: <352455.c2448348191@nixpkgs.nixlore.dev>
+In-Reply-To: <352455@nixpkgs.nixlore.dev>
+References: <352455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352458
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352455#issuecomment-2448348191
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> I believe the fallback paths need updating.
 
-lolcommits: selfies for software developers! lolcommits takes a snapshot with your webcam every time you git commit code, and archives a lolcat style image with it. git blame has never been so much fun.
-
-**Metadata**
-
-* homepage URL: https://lolcommits.github.io/
-* source URL: https://github.com/lolcommits/lolcommits
-* license: lgpl-3.0
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/352458
+We can't update those yet without a release. We can update them after the release went through hydra. However fallback paths shouldn't be used for a normal system anyway apart from upgrades. and where this issue applies.

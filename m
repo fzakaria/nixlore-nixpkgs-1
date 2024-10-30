@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] grpc: add coments about updating related python packages for compatibility
-Date: Wed, 30 Oct 2024 09:03:35 +0000
-Message-ID: <349050.merged.1730279015@nixpkgs.nixlore.dev>
-In-Reply-To: <349050@nixpkgs.nixlore.dev>
-References: <349050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-10-15
+Date: Wed, 30 Oct 2024 22:57:58 +0000
+Message-ID: <348827.c2448622210@nixpkgs.nixlore.dev>
+In-Reply-To: <348827@nixpkgs.nixlore.dev>
+References: <348827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349050
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348827#issuecomment-2448622210
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb8162b2cb774ddb3650a33fdff4beac86b2c981.
+According to https://github.com/NixOS/nixpkgs/issues/339153, this PR is to be merged today. When should I expect this to be merged?

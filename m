@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: fix cross build
-Date: Wed, 30 Oct 2024 16:01:45 +0000
-Message-ID: <348566.c2447642449@nixpkgs.nixlore.dev>
-In-Reply-To: <348566@nixpkgs.nixlore.dev>
-References: <348566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-bench: 0.8.0 -> 0.9.0
+Date: Wed, 30 Oct 2024 16:25:26 +0000
+Message-ID: <348750.r2405543943@nixpkgs.nixlore.dev>
+In-Reply-To: <348750@nixpkgs.nixlore.dev>
+References: <348750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348566#issuecomment-2447642449
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348750#pullrequestreview-2405543943
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix
+Approved.
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

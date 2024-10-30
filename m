@@ -1,39 +1,27 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.bsdiff4: 1.2.4 -> 1.2.5
-Date: Wed, 30 Oct 2024 20:02:57 +0000
-Message-ID: <352452.patch.2280b9bf4a98@nixpkgs.nixlore.dev>
-In-Reply-To: <352452@nixpkgs.nixlore.dev>
-References: <352452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qt6.wrapQtAppsHook: add `qtwayland` to `propagatedBuildInputs`
+Date: Wed, 30 Oct 2024 20:03:10 +0000
+Message-ID: <352419.rc1823317635@nixpkgs.nixlore.dev>
+In-Reply-To: <352419.rc1823071494@nixpkgs.nixlore.dev>
+References: <352419@nixpkgs.nixlore.dev> <352419.rc1823071494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352452/commits/2280b9bf4a98a9c3fd0e29ced17494e774b1e87f
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419#discussion_r1823317635
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bsdiff4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+> @@ -167,10 +167,19 @@ let
+> [...]
+>  
+>        wrapQtAppsHook = callPackage
+> -        ({ makeBinaryWrapper }: makeSetupHook
+> +        ({ makeBinaryWrapper, qtwayland }: makeSetupHook
+>            {
+>              name = "wrap-qt6-apps-hook";
+>              propagatedBuildInputs = [ makeBinaryWrapper ];
+> +            depsTargetTargetPropagated = lib.optionals (lib.meta.availableOn stdenv.targetPlatform qtwayland) [ qtwayland.dev ];
 
-diff --git a/pkgs/development/python-modules/bsdiff4/default.nix b/pkgs/development/python-modules/bsdiff4/default.nix
-index 1ad855c1a11a..5d3bf14d7506 100644
---- a/pkgs/development/python-modules/bsdiff4/default.nix
-+++ b/pkgs/development/python-modules/bsdiff4/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "bsdiff4";
--  version = "1.2.4";
-+  version = "1.2.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-HXEpqBIYYHMejM4pAdMYPhSuxwJE9k6PdFYyddw4gGc=";
-+    hash = "sha256-zdg/gg7Ljx72ek5fCxUsYdMnyver81qpp2NBORWyE2g=";
-   };
- 
-   pythonImportsCheck = [ "bsdiff4" ];
+It would be good if we only propagated the plugins dir

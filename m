@@ -1,41 +1,53 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] qt6.wrapQtAppsNoGuiHook: init
-Date: Wed, 30 Oct 2024 17:07:53 +0000
-Message-ID: <352419.patch.b7cd0d3c885a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] qt6.qtwayland: set meta.{platforms,badPlatforms}
+Date: Wed, 30 Oct 2024 17:07:54 +0000
+Message-ID: <352419.patch.f542c493ada9@nixpkgs.nixlore.dev>
 In-Reply-To: <352419@nixpkgs.nixlore.dev>
 References: <352419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419/commits/b7cd0d3c885afc3e087ea54ed568baaee0bee7ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419/commits/f542c493ada97abfc785a33bf2eb61b7516f2b52
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unlike wrapQtAppsHook, wrapQtAppsNoGuiHook does not propagate qtwayland,
-to reduce closure size for CLI or other non-GUI applications.
-
-Co-authored-by: eclairevoyant <contactmeongithubinstead@proton.me>
 ---
- pkgs/development/libraries/qt-6/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/libraries/qt-6/default.nix           | 2 +-
+ pkgs/development/libraries/qt-6/modules/qtwayland.nix | 8 +++++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
-index 036b4d6eea70..34774144f876 100644
+index 34774144f876..b9d3c0e56ced 100644
 --- a/pkgs/development/libraries/qt-6/default.nix
 +++ b/pkgs/development/libraries/qt-6/default.nix
-@@ -172,6 +172,14 @@ let
+@@ -168,7 +168,7 @@ let
+           {
+             name = "wrap-qt6-apps-hook";
+             propagatedBuildInputs = [ makeBinaryWrapper ];
+-            depsTargetTargetPropagated = lib.optionals stdenv.isLinux [ qtwayland.out ];
++            depsTargetTargetPropagated = lib.optionals (lib.meta.availableOn stdenv.targetPlatform qtwayland) [ qtwayland.out ];
            } ./hooks/wrap-qt-apps-hook.sh)
          { };
  
-+      wrapQtAppsNoGuiHook = callPackage
-+        ({ makeBinaryWrapper }: makeSetupHook
-+          {
-+            name = "wrap-qt6-apps-no-gui-hook";
-+            propagatedBuildInputs = [ makeBinaryWrapper ];
-+          } ./hooks/wrap-qt-apps-hook.sh)
-+        { };
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwayland.nix b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
+index 54346345e4e3..d3d55685f5fb 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtwayland.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
+@@ -1,4 +1,5 @@
+-{ qtModule
++{ lib
++, qtModule
+ , qtbase
+ , qtdeclarative
+ , wayland
+@@ -22,4 +23,9 @@ qtModule {
+   postPatch = ''
+     cp ${wayland-scanner}/share/wayland/wayland.xml src/3rdparty/protocol/wayland/wayland.xml
+   '';
 +
-       qmake = callPackage
-         ({ qtbase }: makeSetupHook
-           {
++  meta = {
++    platforms = lib.platforms.unix;
++    badPlatforms = lib.platforms.darwin;
++  };
+ }

@@ -1,34 +1,37 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.webrtc-models: init at 0.1.0
-Date: Wed, 30 Oct 2024 08:38:33 +0000
-Message-ID: <352320.patch.e90dd85230c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.go2rtc-client: init at 0.0.1b2
+Date: Wed, 30 Oct 2024 08:38:34 +0000
+Message-ID: <352320.patch.b3dbc9eb0ff9@nixpkgs.nixlore.dev>
 In-Reply-To: <352320@nixpkgs.nixlore.dev>
 References: <352320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352320/commits/e90dd85230c9532c66e676239f66637b59d65349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352320/commits/b3dbc9eb0ff9a3c8264bdfd78172572b8c46bc9f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WebRTC models as Python dataclasses with mashumaro
+Module for interacting with go2rtc
 
-https://github.com/home-assistant-libs/python-webrtc-models
+https://github.com/home-assistant-libs/python-go2rtc-client
 ---
- .../python-modules/webrtc-models/default.nix  | 59 +++++++++++++++++++
+ .../python-modules/go2rtc-client/default.nix  | 67 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/webrtc-models/default.nix
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/python-modules/go2rtc-client/default.nix
 
-diff --git a/pkgs/development/python-modules/webrtc-models/default.nix b/pkgs/development/python-modules/webrtc-models/default.nix
+diff --git a/pkgs/development/python-modules/go2rtc-client/default.nix b/pkgs/development/python-modules/go2rtc-client/default.nix
 new file mode 100644
-index 000000000000..d03d77ca4924
+index 000000000000..e370d262b090
 --- /dev/null
-+++ b/pkgs/development/python-modules/webrtc-models/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/python-modules/go2rtc-client/default.nix
+@@ -0,0 +1,67 @@
 +{
 +  lib,
++  aiohttp,
++  aioresponses,
++  awesomeversion,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  hatchling,
@@ -39,20 +42,21 @@ index 000000000000..d03d77ca4924
 +  pytestCheckHook,
 +  pythonOlder,
 +  syrupy,
++  webrtc-models,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "webrtc-models";
-+  version = "0.1.0";
++  pname = "go2rtc-client";
++  version = "0.0.1b2";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.12";
 +
 +  src = fetchFromGitHub {
 +    owner = "home-assistant-libs";
-+    repo = "python-webrtc-models";
++    repo = "python-go2rtc-client";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-Wmz+P4FFJJZujWF0SR6HVERNNO7xSM1iCayg6tmVyso=";
++    hash = "sha256-q1NDHauYy8C3tlIpt6J0iMj0TNtBv2j9aU/IE5CgBjg=";
 +  };
 +
 +  postPatch = ''
@@ -65,37 +69,41 @@ index 000000000000..d03d77ca4924
 +  build-system = [ hatchling ];
 +
 +  dependencies = [
++    aiohttp
++    awesomeversion
 +    mashumaro
 +    orjson
++    webrtc-models
 +  ];
 +
 +  nativeCheckInputs = [
++    aioresponses
 +    pytest-asyncio
 +    pytest-cov-stub
 +    pytestCheckHook
 +    syrupy
 +  ];
 +
-+  pythonImportsCheck = [ "webrtc_models" ];
++  pythonImportsCheck = [ "go2rtc_client" ];
 +
 +  meta = {
-+    description = "WebRTC models as Python dataclasses with mashumaro";
-+    homepage = "https://github.com/home-assistant-libs/python-webrtc-models";
-+    changelog = "https://github.com/home-assistant-libs/python-webrtc-models/releases/tag/${version}";
++    description = "Module for interacting with go2rtc";
++    homepage = "https://github.com/home-assistant-libs/python-go2rtc-client";
++    changelog = "https://github.com/home-assistant-libs/python-go2rtc-client/releases/tag/${version}";
 +    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
++    maintainers = with lib.maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f201fad95c5f..0a0b98e0f6a1 100644
+index 0a0b98e0f6a1..d51d39017472 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17514,6 +17514,8 @@ self: super: with self; {
+@@ -5160,6 +5160,8 @@ self: super: with self; {
  
-   webob = callPackage ../development/python-modules/webob { };
+   gnureadline = callPackage ../development/python-modules/gnureadline { };
  
-+  webrtc-models = callPackage ../development/python-modules/webrtc-models { };
++  go2rtc-client = callPackage ../development/python-modules/go2rtc-client { };
 +
-   webrtc-noise-gain = callPackage ../development/python-modules/webrtc-noise-gain { };
+   goalzero = callPackage ../development/python-modules/goalzero { };
  
-   webrtcvad = callPackage ../development/python-modules/webrtcvad { };
+   gocardless-pro = callPackage ../development/python-modules/gocardless-pro { };

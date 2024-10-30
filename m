@@ -1,12 +1,12 @@
 From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/victoriametrics: harden systemd unit, add more options.
-Date: Wed, 30 Oct 2024 18:25:36 +0000
-Message-ID: <350737.rc1823180270@nixpkgs.nixlore.dev>
-In-Reply-To: <350737.patch.89b4cb7299c6@nixpkgs.nixlore.dev>
-References: <350737@nixpkgs.nixlore.dev> <350737.patch.89b4cb7299c6@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2024 19:12:21 +0000
+Message-ID: <350737.rc1823239280@nixpkgs.nixlore.dev>
+In-Reply-To: <350737.rc1823180270@nixpkgs.nixlore.dev>
+References: <350737@nixpkgs.nixlore.dev> <350737.rc1823180270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350737#discussion_r1823180270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350737#discussion_r1823239280
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        AmbientCapabilities = lib.mkIf (cfg.port < 1024) [ "CAP_NET_BIND_SERVICE" ];
 > +        CapabilityBoundingSet = if (cfg.port < 1024) then [ "CAP_NET_BIND_SERVICE" ] else [ "" ];
 
-we are missing that port option now if i see it correctly.
-
-I assume something like https://github.com/Shawn8901/nixpkgs/commit/9d62a026738222652cb5a3c7c820b62ec167b9b6 are the needed changes for the port missing.
-
-Tho i receive an error on serviceConfig Building  (~still investigating~ that might fix overall eval https://github.com/NixOS/nixpkgs/commit/3c42e6f2b12ad25122c449b29e7db149d3a8832a)
+in case we want to keep the port option change (i dont dislike it), we might want to add a changelog for that, it did at least break my setup as i was using the listenAddress to configure the grafana datasource provisioning, leading to a broken alerting afterwards.

@@ -1,52 +1,75 @@
-From: "4ever2" <4ever2@users.noreply.github.com>
+From: "4ever2" <3417013+4ever2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] coqPackages.metacoq: add split packages
-Date: Wed, 30 Oct 2024 14:45:42 +0000
-Message-ID: <352394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Add MetaCoq sub-packages to coq-packages
+Date: Wed, 30 Oct 2024 14:45:43 +0000
+Message-ID: <352394.patch.38ecaba036f5@nixpkgs.nixlore.dev>
+In-Reply-To: <352394@nixpkgs.nixlore.dev>
+References: <352394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352394/commits/38ecaba036f5b56a4e4c9177538f03dac5b99ac3
 X-GitHub-Login: 4ever2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MetaCoq was split into several packages a while back but the new packages were not added to `coq-packages.nix`.
-
-This PR adds those packages and adds the metacoq-translations package.
-
-The pull request also removes unnecessary dependencies between the different MetaCoq packages.
-The dependencies should now be the same as in the equivalent opam packages.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/coq-modules/metacoq/default.nix | 14 ++++++++++----
+ pkgs/top-level/coq-packages.nix                  | 14 ++++++++++----
+ 2 files changed, 20 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352394
-base-commit: 838f2f70e0e44d957009bf5a4fc0aa9c931b680e
+diff --git a/pkgs/development/coq-modules/metacoq/default.nix b/pkgs/development/coq-modules/metacoq/default.nix
+index c79261aa174f..bc87c7111352 100644
+--- a/pkgs/development/coq-modules/metacoq/default.nix
++++ b/pkgs/development/coq-modules/metacoq/default.nix
+@@ -39,9 +39,7 @@ let
+   releaseRev = v: "v${v}";
+ 
+   # list of core metacoq packages sorted by dependency order
+-  packages = if lib.versionAtLeast coq.coq-version "8.17" || coq.coq-version == "dev"
+-     then [ "utils" "common" "template-coq" "pcuic" "safechecker" "template-pcuic" "erasure" "quotation" "safechecker-plugin" "erasure-plugin" "all" ]
+-     else [ "template-coq" "pcuic" "safechecker" "erasure" "all" ];
++  packages = [ "utils" "common" "template-coq" "pcuic" "safechecker" "template-pcuic" "erasure" "quotation" "safechecker-plugin" "erasure-plugin" "all" ];
+ 
+   template-coq = metacoq_ "template-coq";
+ 
+@@ -105,6 +103,14 @@ let
+           {
+             propagatedBuildInputs = o.propagatedBuildInputs ++ lib.optional requiresOcamlStdlibShims coq.ocamlPackages.stdlib-shims;
+           });
+-  in derivation;
++      # utils, common, template-pcuic, quotation, safechecker-plugin, and erasure-plugin
++      # packages didn't exist before 1.2, so bulding nothing in that case
++      patched-derivation = derivation.overrideAttrs (o:
++        lib.optionalAttrs (o.pname != null &&
++          lib.elem package [ "utils" "common" "template-pcuic" "quotation" "safechecker-plugin" "erasure-plugin" ] &&
++          o.version != null && o.version != "dev" && lib.versions.isLt "1.2" o.version)
++        { patchPhase = ""; configurePhase = ""; preBuild = ""; buildPhase = "echo doing nothing"; installPhase = "echo doing nothing"; }
++      );
++  in patched-derivation;
+ in
+ metacoq_ (if single then "single" else "all")
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index cfc8bcd289da..a4e75a9bf95a 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -115,10 +115,16 @@ let
+       mathcomp-zify = callPackage ../development/coq-modules/mathcomp-zify {};
+       MenhirLib = callPackage ../development/coq-modules/MenhirLib {};
+       metacoq = callPackage ../development/coq-modules/metacoq { };
+-      metacoq-template-coq = self.metacoq.template-coq;
+-      metacoq-pcuic        = self.metacoq.pcuic;
+-      metacoq-safechecker  = self.metacoq.safechecker;
+-      metacoq-erasure      = self.metacoq.erasure;
++      metacoq-utils              = self.metacoq.utils;
++      metacoq-common             = self.metacoq.common;
++      metacoq-template-coq       = self.metacoq.template-coq;
++      metacoq-pcuic              = self.metacoq.pcuic;
++      metacoq-safechecker        = self.metacoq.safechecker;
++      metacoq-template-pcuic     = self.metacoq.template-pcuic;
++      metacoq-erasure            = self.metacoq.erasure;
++      metacoq-quotation          = self.metacoq.quotation;
++      metacoq-safechecker-plugin = self.metacoq.safechecker-plugin;
++      metacoq-erasure-plugin     = self.metacoq.erasure-plugin;
+       metalib = callPackage ../development/coq-modules/metalib { };
+       mtac2 = callPackage ../development/coq-modules/mtac2 {};
+       multinomials = callPackage ../development/coq-modules/multinomials {};

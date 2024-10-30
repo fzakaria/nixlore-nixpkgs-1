@@ -1,15 +1,21 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: opentelemetry-proto
-Date: Wed, 30 Oct 2024 04:54:42 +0000
-Message-ID: <349361.c2445845809@nixpkgs.nixlore.dev>
-In-Reply-To: <349361@nixpkgs.nixlore.dev>
-References: <349361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easyeda2kicad: init at 0.8.0
+Date: Wed, 30 Oct 2024 10:40:28 +0000
+Message-ID: <349429.rc1822342526@nixpkgs.nixlore.dev>
+In-Reply-To: <349429.patch.eee259d67086@nixpkgs.nixlore.dev>
+References: <349429@nixpkgs.nixlore.dev> <349429.patch.eee259d67086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349361#issuecomment-2445845809
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349429#discussion_r1822342526
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@devzero, if you need to something running sooner, you could copy the affected packages from `staging` and use them as overlays. Here are [changes on my local machine](https://github.com/womfoo/dotfiles/blob/7dd7d403a6fff68270f35167d7a50ff74b56a4e3/nix/homelab/overlays/overlay-x86_64.nix#L4-L9) to get `open-webui` running on unstable.
+> diff --git a/pkgs/by-name/ea/easyeda2kicad/package.nix b/pkgs/by-name/ea/easyeda2kicad/package.nix
+> @@ -0,0 +1,29 @@
+> +{
+> +  python3Packages,
+> +  pythonPackages,
+
+You should probably refer to `fetchPypi` by directly including it here in the inputs, and remove `pythonPackages` which you don't need (it's for python2).

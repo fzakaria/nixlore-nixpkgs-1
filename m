@@ -1,24 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Sanskarzz" <Sanskarzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] darwin: set the minimum version to macOS 11.3; nixos/doc/rl-2505: announce macOS version support policy
-Date: Wed, 30 Oct 2024 04:33:40 +0000
-Message-ID: <352129.rc1821857519@nixpkgs.nixlore.dev>
-In-Reply-To: <352129.patch.af82e115592a@nixpkgs.nixlore.dev>
-References: <352129@nixpkgs.nixlore.dev> <352129.patch.af82e115592a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kyverno-chainsaw: 0.2.8 -> 0.2.11
+Date: Wed, 30 Oct 2024 04:34:17 +0000
+Message-ID: <352203.c2445826091@nixpkgs.nixlore.dev>
+In-Reply-To: <352203@nixpkgs.nixlore.dev>
+References: <352203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129#discussion_r1821857519
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352203#issuecomment-2445826091
+X-GitHub-Login: Sanskarzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cc/cctools/meson.build b/pkgs/by-name/cc/cctools/meson.build
-> @@ -553,7 +539,7 @@ install_man('man/strings.1')
->  strip = executable(
->      f'@target_prefix@strip',
->      c_args : ['-DTRIE_SUPPORT'],
-> -    dependencies : [libcodedirectory, libprunetrie],
-> +    dependencies : [libcxx, libcodedirectory, libprunetrie],
-
-weird. I only see strip needed to link with lib stuff
-https://github.com/apple-oss-distributions/cctools/blob/7a5450708479bbff61527d5e0c32a3f7b7e4c1d0/cctools.xcodeproj/project.pbxproj#L2221-L2228
+No problem @yurrriq , Please assign it to me

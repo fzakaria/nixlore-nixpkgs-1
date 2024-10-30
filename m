@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gui-for-clash: init at 1.8.9
-Date: Wed, 30 Oct 2024 09:08:42 +0000
-Message-ID: <351924.merged.1730279322@nixpkgs.nixlore.dev>
-In-Reply-To: <351924@nixpkgs.nixlore.dev>
-References: <351924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enchant: compile with Voikko support
+Date: Wed, 30 Oct 2024 09:34:40 +0000
+Message-ID: <351937.r2404161339@nixpkgs.nixlore.dev>
+In-Reply-To: <351937@nixpkgs.nixlore.dev>
+References: <351937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351924
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351937#pullrequestreview-2404161339
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed1100c54f9be7d92be1c4589778beb7f16d7ba5.
+LGTM. You may want to target `staging` due to the number of rebuilds.

@@ -1,77 +1,46 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrangler: fix darwin builds
-Date: Wed, 30 Oct 2024 07:47:48 +0000
-Message-ID: <352305.patch.32abce05f165@nixpkgs.nixlore.dev>
-In-Reply-To: <352305@nixpkgs.nixlore.dev>
-References: <352305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.scipy: 1.14.0 -> 1.14.1
+Date: Wed, 30 Oct 2024 07:48:25 +0000
+Message-ID: <352306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352305/commits/32abce05f165cfc4de15bb6f9c1db4b2924f32b0
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352306
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove unnecessary deps, update platforms.
----
- pkgs/by-name/wr/wrangler/package.nix | 40 ++++++++++++++++------------
- 1 file changed, 23 insertions(+), 17 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/wr/wrangler/package.nix b/pkgs/by-name/wr/wrangler/package.nix
-index 65845f5dc131..41db1bf4a379 100644
---- a/pkgs/by-name/wr/wrangler/package.nix
-+++ b/pkgs/by-name/wr/wrangler/package.nix
-@@ -27,19 +27,25 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-8EItfBV2n2rnXPCTYjDZlr/tdlEn8YOdIzOsj35w5gQ=";
-   };
- 
--  buildInputs = [
--    llvmPackages.libcxx
--    llvmPackages.libunwind
--    musl
--    xorg.libX11
--  ];
-+  buildInputs =
-+    [
-+      llvmPackages.libcxx
-+      llvmPackages.libunwind
-+    ]
-+    ++ lib.optionals (stdenv.isLinux) [
-+      musl # not used, but requires extra work to remove
-+      xorg.libX11 # for the clipboardy package
-+    ];
- 
--  nativeBuildInputs = [
--    autoPatchelfHook
--    makeWrapper
--    nodejs
--    pnpm_9.configHook
--  ];
-+  nativeBuildInputs =
-+    [
-+      makeWrapper
-+      nodejs
-+      pnpm_9.configHook
-+    ]
-+    ++ lib.optionals (stdenv.isLinux) [
-+      autoPatchelfHook
-+    ];
- 
-   # @cloudflare/vitest-pool-workers wanted to run a server as part of the build process
-   # so I simply removed it
-@@ -91,10 +97,10 @@ stdenv.mkDerivation (finalAttrs: {
-       ryand56
-     ];
-     mainProgram = "wrangler";
--    # cpp is required for building workerd.
--    # workerd is used for some wrangler subcommands.
--    # non-linux platforms may experience errors
--    # on certain subcommands due to this issue.
--    platforms = [ "x86_64-linux" ];
-+    # Tunneling and other parts of wrangler, which require workerd won't run on
-+    # other systems where precompiled binaries are not provided, but most
-+    # commands are will still work everywhere.
-+    # Potential improvements: build workerd from source instead.
-+    inherit (nodejs.meta) platforms;
-   };
- })
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352306
+base-commit: 27e5ad03d2c54cbfbd29616dca1a75d4291beb5f

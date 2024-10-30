@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github: Add a "Module requests" issue template
-Date: Wed, 30 Oct 2024 10:03:22 +0000
-Message-ID: <342713.rc1822266753@nixpkgs.nixlore.dev>
-In-Reply-To: <342713.patch.b156e982136d@nixpkgs.nixlore.dev>
-References: <342713@nixpkgs.nixlore.dev> <342713.patch.b156e982136d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.05] tzdata: disable network access
+Date: Wed, 30 Oct 2024 10:23:06 +0000
+Message-ID: <342975.merged.1730283786@nixpkgs.nixlore.dev>
+In-Reply-To: <342975@nixpkgs.nixlore.dev>
+References: <342975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342713#discussion_r1822266753
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342975
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/ISSUE_TEMPLATE/module_request.md b/.github/ISSUE_TEMPLATE/module_request.md
-> @@ -0,0 +1,19 @@
-> [...]
-> +assignees: ''
-> +
-> +---
-> +
-> +**Description**
-> +
-> +
-> +
-
-I would add a note to tag the maintainers of affected packages.
+Merged into staging-24.05 as 993019424c1d8be3662d131efcf8522e21dc63b5.

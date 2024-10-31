@@ -1,62 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.botorch: disable failing test on aarch64-darwin
-Date: Thu, 31 Oct 2024 14:33:57 +0000
-Message-ID: <352613.c2450042590@nixpkgs.nixlore.dev>
-In-Reply-To: <352613@nixpkgs.nixlore.dev>
-References: <352613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-watcom-bin: do an unattended instead of a scripted install
+Date: Thu, 31 Oct 2024 14:34:51 +0000
+Message-ID: <352609.r2408156590@nixpkgs.nixlore.dev>
+In-Reply-To: <352609@nixpkgs.nixlore.dev>
+References: <352609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352613#issuecomment-2450042590
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352609#pullrequestreview-2408156590
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Built successfully on `x86_64-linux`, and seems a lot simpler than using `expect`.
 
-Command: `nixpkgs-review pr 352613`
-
----
-### `x86_64-linux`
-
----
-### `aarch64-linux`
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
-  :x: 4 packages failed to build:
-
-- python311Packages.ax-platform
-- python311Packages.ax-platform.dist
-- python312Packages.ax-platform
-- python312Packages.ax-platform.dist
-
-  :white_check_mark: 14 packages built:
-
-- python311Packages.botorch
-- python311Packages.botorch.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pyannote-pipeline
-- python311Packages.pyannote-pipeline.dist
-- python312Packages.botorch
-- python312Packages.botorch.dist
-- python312Packages.optuna
-- python312Packages.optuna.dist
-- python312Packages.pyannote-pipeline
-- python312Packages.pyannote-pipeline.dist
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libtinfo: init at 6.4
-Date: Wed, 30 Oct 2024 06:27:28 +0000
-Message-ID: <285347.closed.1730269648@nixpkgs.nixlore.dev>
-In-Reply-To: <285347@nixpkgs.nixlore.dev>
-References: <285347@nixpkgs.nixlore.dev>
+Subject: Re: Package request: hiddify-next
+Date: Thu, 31 Oct 2024 01:56:18 +0000
+Message-ID: <285375.closed.1730339778@nixpkgs.nixlore.dev>
+In-Reply-To: <285375@nixpkgs.nixlore.dev>
+References: <285375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285347
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285375
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

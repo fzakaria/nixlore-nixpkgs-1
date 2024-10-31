@@ -1,70 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.onnxconverter-common: use python package for protobuf
-Date: Thu, 31 Oct 2024 10:44:08 +0000
-Message-ID: <352577.patch.d1380ab059dc@nixpkgs.nixlore.dev>
-In-Reply-To: <352577@nixpkgs.nixlore.dev>
-References: <352577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pritunl-client: 1.3.4026.10 -> 1.3.4066.51
+Date: Thu, 31 Oct 2024 10:45:01 +0000
+Message-ID: <352578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352577/commits/d1380ab059dcf86944d95ab8dcdd1805ea7f12bc
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352578
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/onnxconverter-common/default.nix   | 11 +++++++++--
- pkgs/top-level/python-packages.nix                    |  4 +---
- 2 files changed, 10 insertions(+), 5 deletions(-)
+Bump printunl-client packages.
+Also, add nix-update-script to derivations (to try to get this auto-updated by @r-ryantm
 
-diff --git a/pkgs/development/python-modules/onnxconverter-common/default.nix b/pkgs/development/python-modules/onnxconverter-common/default.nix
-index 94cc0b881351..87d83797fbfd 100644
---- a/pkgs/development/python-modules/onnxconverter-common/default.nix
-+++ b/pkgs/development/python-modules/onnxconverter-common/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools,
-   numpy,
-   packaging,
-   protobuf,
-@@ -14,7 +15,7 @@ buildPythonPackage rec {
-   pname = "onnxconverter-common";
-   version = "1.14.0";
- 
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-@@ -23,7 +24,13 @@ buildPythonPackage rec {
-     hash = "sha256-NbHyjLcr/Gq1zRiJW3ZBpEVQGVQGhp7SmfVd5hBIi2o=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  pythonRelaxDeps = [ "protobuf" ];
-+
-+  dependencies = [
-     numpy
-     packaging
-     protobuf
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c273612e2ec3..d58a319e95ef 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9340,9 +9340,7 @@ self: super: with self; {
- 
-   onnx = callPackage ../development/python-modules/onnx { };
- 
--  onnxconverter-common = callPackage ../development/python-modules/onnxconverter-common {
--    inherit (pkgs) protobuf;
--  };
-+  onnxconverter-common = callPackage ../development/python-modules/onnxconverter-common { };
- 
-   onnxmltools = callPackage ../development/python-modules/onnxmltools { };
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352578
+base-commit: 88f31ac8837ab15748102da8bbc6e96a9330be0d

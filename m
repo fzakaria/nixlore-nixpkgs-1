@@ -1,49 +1,79 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] execline: add `withDocs` flag, `execline-minimal` variant; lib/systems: use `execline-minimal` for emulator
-Date: Thu, 31 Oct 2024 18:22:18 +0000
-Message-ID: <352682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] execline: add `withDocs` flag, `execline-minimal` variant
+Date: Thu, 31 Oct 2024 18:22:19 +0000
+Message-ID: <352682.patch.6d26fe7beb85@nixpkgs.nixlore.dev>
+In-Reply-To: <352682@nixpkgs.nixlore.dev>
+References: <352682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352682/commits/6d26fe7beb85fc18c9953000b3a06a740307bb1a
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Considerably reduces the closure size of things that use emulators for non‐cross.
-
-(Can’t be merged until the periodic merge goes through.)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/skaware-packages/default.nix |  1 +
+ .../skaware-packages/execline/default.nix     | 20 +++++++++++--------
+ pkgs/top-level/all-packages.nix               |  1 +
+ 3 files changed, 14 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352682
-base-commit: 336ffcf0e4b22b198fec3bc9dbcb410c67e17947
+diff --git a/pkgs/development/skaware-packages/default.nix b/pkgs/development/skaware-packages/default.nix
+index 4800b6e6a854..8e4c1af6362f 100644
+--- a/pkgs/development/skaware-packages/default.nix
++++ b/pkgs/development/skaware-packages/default.nix
+@@ -10,6 +10,7 @@ lib.makeScope pkgs.newScope (self:
+ 
+   # execline
+   execline = callPackage ./execline { };
++  execline-minimal = callPackage ./execline { withDocs = false; };
+ 
+   # servers & tools
+   mdevd = callPackage ./mdevd { };
+diff --git a/pkgs/development/skaware-packages/execline/default.nix b/pkgs/development/skaware-packages/execline/default.nix
+index a99f1f589264..033fc0bd6cc9 100644
+--- a/pkgs/development/skaware-packages/execline/default.nix
++++ b/pkgs/development/skaware-packages/execline/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, skawarePackages, skalibs }:
++{ lib, skawarePackages, skalibs, withDocs ? true }:
+ 
+ let
+   version = "2.9.6.1";
+@@ -14,13 +14,17 @@ in skawarePackages.buildPackage {
+   # upstream $version he tags manpages release as ${version}.1, and,
+   # in case of extra fixes to manpages, new tags in form ${version}.2,
+   # ${version}.3 and so on are created.
+-  manpages = skawarePackages.buildManPages {
+-    pname = "execline-man-pages";
+-    version = "2.9.6.0.1";
+-    sha256 = "sha256-0lyX3rIUZ2JqWioRSm22uDS+q9ONkwIZxfR5E2pSDC4=";
+-    description = "Port of the documentation for the execline suite to mdoc";
+-    maintainers = [ lib.maintainers.sternenseemann ];
+-  };
++  manpages =
++    if withDocs then
++      skawarePackages.buildManPages {
++        pname = "execline-man-pages";
++        version = "2.9.6.0.1";
++        sha256 = "sha256-0lyX3rIUZ2JqWioRSm22uDS+q9ONkwIZxfR5E2pSDC4=";
++        description = "Port of the documentation for the execline suite to mdoc";
++        maintainers = [ lib.maintainers.sternenseemann ];
++      }
++    else
++      null;
+ 
+   description = "Small scripting language, to be used in place of a shell in non-interactive scripts";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e15dae715d48..969fc44d6ab4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22862,6 +22862,7 @@ with pkgs;
+ 
+   inherit (skawarePackages)
+     execline
++    execline-minimal
+     execline-man-pages
+     mdevd
+     nsss

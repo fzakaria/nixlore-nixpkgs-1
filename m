@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audacity: 3.6.4 -> 3.7.0
-Date: Thu, 31 Oct 2024 20:03:43 +0000
-Message-ID: <352518.merged.1730405023@nixpkgs.nixlore.dev>
-In-Reply-To: <352518@nixpkgs.nixlore.dev>
-References: <352518@nixpkgs.nixlore.dev>
+Subject: Re: lmstudio: does not default to Wayland on NixOS despite NIXOS_OZONE_WL flag
+Date: Thu, 31 Oct 2024 20:07:13 +0000
+Message-ID: <352459.c2450723414@nixpkgs.nixlore.dev>
+In-Reply-To: <352459@nixpkgs.nixlore.dev>
+References: <352459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352518
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352459#issuecomment-2450723414
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59c5d1689db30c3fd725b14fa2c5bd2ce129a513.
+The package simply doesn't have the NixOS-specific wrapping applied that makes the env var work in other packages. This is expected behaviour but support for `NIXOS_OZONE_WL` could be added.

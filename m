@@ -1,96 +1,47 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pythonPackages.pyscard
-Date: Thu, 31 Oct 2024 12:53:59 +0000
-Message-ID: <352598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/etcd: undo explicit network declaration
+Date: Thu, 31 Oct 2024 12:55:02 +0000
+Message-ID: <352599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352598
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352599
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+as mentioned in this <a href='https://github.com/NixOS/nixpkgs/pull/350937/files#r1824376784'>review</a> explicit network declaration ain't required, it fixes that
 
-Steps to reproduce the behavior:
-1. build *python312Packages.pycard*
+## Things done
 
-### Build log
-```
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing pypa-build-hook
-Using pypaBuildPhase
-Sourcing python-runtime-deps-check-hook
-Using pythonRuntimeDepsCheckHook
-Sourcing pypa-install-hook
-Using pypaInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing pytest-check-hook
-Using pytestCheckPhase
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/maq7s5q6k10y75cjxag1kb8i26kfzj5s-source
-source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/tox.ini
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-substituteStream() in derivation python3.12-pyscard-2.1.1: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'setup.py')
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Executing pypaBuildPhase
-Creating a wheel...
-* Getting build dependencies for wheel...
-/nix/store/nxgx33hs40fc9qrrn3y9g4wv0db8pmhy-python3.12-setuptools-75.1.0/lib/python3.12/site-packages/setuptools/_distutils/dist.py:261: UserWarning: Unknown distribution option: 'test_suite'
-  warnings.warn(msg)
-running egg_info
-creating pyscard.egg-info
-writing pyscard.egg-info/PKG-INFO
-writing dependency_links to pyscard.egg-info/dependency_links.txt
-writing requirements to pyscard.egg-info/requires.txt
-writing top-level names to pyscard.egg-info/top_level.txt
-writing manifest file 'pyscard.egg-info/SOURCES.txt'
-reading manifest file 'pyscard.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-warning: no files found matching '*.html' under directory 'smartcard/doc'
-warning: no files found matching '*.css' under directory 'smartcard/doc'
-warning: no files found matching '*.js' under directory 'smartcard/doc'
-warning: no files found matching '*.txt' under directory 'smartcard/doc'
-adding license file 'LICENSE'
-writing manifest file 'pyscard.egg-info/SOURCES.txt'
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-ERROR Missing dependencies:
-	swig
-```
-### Notify maintainers
-
-@layus
-
-### Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.5, NixOS, 24.11 (Vicuna), 24.11.20241029.4e9ddbc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/z7nwbkp1kqj9502mzlqaxy9ijgxz9sah-source`
- ```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/352598
+GitHub: https://github.com/NixOS/nixpkgs/pull/352599
+base-commit: c2863402320821460b82dd03226e440a185d0530

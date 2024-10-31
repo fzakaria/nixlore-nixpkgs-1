@@ -1,33 +1,22 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uesave: init at 0.5.0
-Date: Thu, 31 Oct 2024 13:11:27 +0000
-Message-ID: <312965.rc1824431731@nixpkgs.nixlore.dev>
-In-Reply-To: <312965.patch.c42f38cf542b@nixpkgs.nixlore.dev>
-References: <312965@nixpkgs.nixlore.dev> <312965.patch.c42f38cf542b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baidupcs-go: init at 3.9.5
+Date: Thu, 31 Oct 2024 13:11:53 +0000
+Message-ID: <312973.r2407901008@nixpkgs.nixlore.dev>
+In-Reply-To: <312973@nixpkgs.nixlore.dev>
+References: <312973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312965#discussion_r1824431731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312973#pullrequestreview-2407901008
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ue/uesave/package.nix b/pkgs/by-name/ue/uesave/package.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +  cargoHash = "sha256-sSiiMtCuSic0PQn4m1Udv2UbEwHUy0VldpGMYSDGh8g=";
-> +
-> +  meta = with lib; {
-> +    maintainers = with lib.maintainers; [ xddxdd ];
-> +    description = "A library for reading and writing Unreal Engine save files (commonly referred to as GVAS).";
-> +    homepage = "https://github.com/trumank/uesave-rs";
-> +    license = licenses.mit;
+Changes requested.
 
-```suggestion
-  meta = {
-    maintainers = with lib.maintainers; [ xddxdd ];
-    description = "Library for reading and writing Unreal Engine save files (commonly referred to as GVAS)";
-    homepage = "https://github.com/trumank/uesave-rs";
-    license = lib.licenses.mit;
+Build fails
+```
+Building subPackage .
+# github.com/qjfoidnh/BaiduPCS-Go
+link: github.com/qjfoidnh/BaiduPCS-Go/pcsutil/cachepool: invalid reference to runtime.rawbyteslice
 ```

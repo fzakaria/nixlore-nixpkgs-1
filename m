@@ -1,51 +1,31 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] treewide: handle *Phases variables __structuredAttrs-agnostically (round 2)
-Date: Thu, 31 Oct 2024 20:41:18 +0000
-Message-ID: <352709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] wrapGAppsHook: append *Phases with appendToVar
+Date: Thu, 31 Oct 2024 20:41:19 +0000
+Message-ID: <352709.patch.9e4756b6869d@nixpkgs.nixlore.dev>
+In-Reply-To: <352709@nixpkgs.nixlore.dev>
+References: <352709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352709/commits/9e4756b6869d49b5443aa1c96e9b0e810f3fb7b1
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR clears the remaining non-`__structuredAttrs`-agnostic appending to the `*Phase` list not caught by #339117.
-
-For the "insert the new phase before certain phase" operation, this commit adds a new Bash function `replaceElement` to `setup.sh` to provide a more graceful solution to the string-replacement hack in #339117 and previous implementations. (Previous discussion: https://github.com/NixOS/nixpkgs/pull/339117#issuecomment-2334961783).
-
-Cc: @philiptaron @wolfgangwalther
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh              | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352709
-base-commit: 973b8299b1d04dfb61ee048610c64fa430629dff
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
+index 0acf4a8e6f8d..b2e52f574a52 100644
+--- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
+@@ -34,7 +34,7 @@ gappsWrapperArgsHook() {
+     done
+ }
+ 
+-preFixupPhases+=" gappsWrapperArgsHook"
++appendToVar preFixupPhases gappsWrapperArgsHook
+ 
+ wrapGApp() {
+     local program="$1"

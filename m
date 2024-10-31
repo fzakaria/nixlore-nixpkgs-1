@@ -1,57 +1,67 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsi686Linux.swtpm: pull upstream 64-bit file api fix
-Date: Thu, 31 Oct 2024 22:14:00 +0000
-Message-ID: <352722.patch.5b136316aaca@nixpkgs.nixlore.dev>
-In-Reply-To: <352722@nixpkgs.nixlore.dev>
-References: <352722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qogir-kde: 0-unstable-2024-09-21 -> 0-unstable-2024-10-30
+Date: Thu, 31 Oct 2024 22:22:39 +0000
+Message-ID: <352723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352722/commits/5b136316aacadd0447dc24ba04c449d287ca8cea
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352723
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build of `pkgsi686Linux.swtpm` fails on
-filesystems with 64-bit inodes as:
+Update [qogir-kde](https://github.com/vinceliuice/Qogir-kde) to version 0-unstable-2024-10-30
 
-   FAIL: test_parameters
-   FAIL: test_swtpm_setup_file_backend
-   FAIL: test_swtpm_setup_overwrite
-   FAIL: test_tpm2_swtpm_setup_create_cert
-   FAIL: test_tpm2_swtpm_setup_overwrite
-   FAIL: test_swtpm_setup_create_cert
-   FAIL: test_tpm2_parameters
+**NOTE**
+
+In order to use the Qogir sddm theme, the packages `kdePackages.plasma-desktop` and `kdePackages.qtsvg` should be added to the option `services.displayManager.sddm.extraPackages` of the `sddm` module:
+``` nix
+environment.systemPackages = with pkgs; [
+  qogir-kde
+];
+
+services.displayManager.sddm = {
+  enable = true;
+  package = pkgs.kdePackages.sddm;
+  theme = "Qogir";
+  extraPackages = with pkgs; [
+    kdePackages.plasma-desktop
+    kdePackages.qtsvg
+  ];
+};
+```
+![image](https://github.com/user-attachments/assets/7f550931-9287-4525-8007-7001c42e5b15)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/swtpm/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/tools/security/swtpm/default.nix b/pkgs/tools/security/swtpm/default.nix
-index 6b1bdb4c03ab..0332de516e8d 100644
---- a/pkgs/tools/security/swtpm/default.nix
-+++ b/pkgs/tools/security/swtpm/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , autoreconfHook
- , pkg-config
- , libtasn1, openssl, fuse, glib, libseccomp, json-glib
-@@ -25,6 +26,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-48/BOzGPoKr/BGEXFo3FXWr6ZoPB+ixZIvv78g6L294=";
-   };
- 
-+  patches = [
-+    # Enable 64-bit file API on 32-bit systems:
-+    #   https://github.com/stefanberger/swtpm/pull/941
-+    (fetchpatch {
-+      name = "64-bit-file-api.patch";
-+      url = "https://github.com/stefanberger/swtpm/commit/599e2436d4f603ef7c83fad11d76b5546efabefc.patch";
-+      hash = "sha256-cS/BByOJeNNevQ1B3Ij1kykJwixVwGoikowx7j9gRmA=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     pkg-config unixtools.netstat expect socat
-     perl # for pod2man
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352723
+base-commit: 9ba2a6c661916f7997e15614a26fc7d16fb502aa

@@ -1,19 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] key: 2.10.0 -> 2.12.2
-Date: Thu, 31 Oct 2024 14:45:55 +0000
-Message-ID: <350313.r2408185342@nixpkgs.nixlore.dev>
-In-Reply-To: <350313@nixpkgs.nixlore.dev>
-References: <350313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonmail-bridge-gui: patch source to support Qt 6.8
+Date: Thu, 31 Oct 2024 14:46:47 +0000
+Message-ID: <350283.c2450072872@nixpkgs.nixlore.dev>
+In-Reply-To: <350283@nixpkgs.nixlore.dev>
+References: <350283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350313#pullrequestreview-2408185342
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350283#issuecomment-2450072872
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-As mentioned before, lgtm 💖 I'll merge this after Borgo passes.
-
-Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
+Looks like the next release will be patched to support building with Qt 6.8 https://github.com/ProtonMail/proton-bridge/pull/502#issuecomment-2442442521

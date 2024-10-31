@@ -1,35 +1,27 @@
-From: "Stefan Kuznetsov" <neosloth@sent.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add neosloth
-Date: Thu, 31 Oct 2024 09:17:51 +0000
-Message-ID: <352570.patch.1c3150126862@nixpkgs.nixlore.dev>
-In-Reply-To: <352570@nixpkgs.nixlore.dev>
-References: <352570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] tclPackages.jimlib: init at 0.16.0
+Date: Thu, 31 Oct 2024 09:18:22 +0000
+Message-ID: <352558.rc1824128638@nixpkgs.nixlore.dev>
+In-Reply-To: <352558.r2407424590@nixpkgs.nixlore.dev>
+References: <352558@nixpkgs.nixlore.dev> <352558.r2407424590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352570/commits/1c315012686267c958deaad7a5815d7c14513f89
-X-GitHub-Login: theneosloth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352558#discussion_r1824128638
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/tcl-modules/by-name/ji/jimlib/package.nix b/pkgs/development/tcl-modules/by-name/ji/jimlib/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  lib,
+> +  fetchFromGitLab,
+> +  mkTclDerivation,
+> +}:
+> +
+> +mkTclDerivation rec {
+> +  pname = "jimlib";
+> +  version = "0.15.0-unstable-2024-10-31";
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 574e5564730a..4963d89aa140 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15253,6 +15253,12 @@
-     githubId = 1771772;
-     name = "Alexander Ben Nasrallah";
-   };
-+  neosloth = {
-+    email = "neosloth@sent.com";
-+    github = "theneosloth";
-+    githubId = 1973649;
-+    name = "Stefan Kuznetsov";
-+  };
-   nequissimus = {
-     email = "tim@nequissimus.com";
-     github = "NeQuissimus";
+Why do we need the unstable version?

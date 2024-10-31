@@ -1,12 +1,12 @@
 From: "DavSanchez" <DavSanchez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kontroll: 1.0.1 -> 1.0.3
-Date: Wed, 30 Oct 2024 23:29:49 +0000
-Message-ID: <348518.rc1823591908@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 00:01:33 +0000
+Message-ID: <348518.rc1823612329@nixpkgs.nixlore.dev>
 In-Reply-To: <348518.rc1823225583@nixpkgs.nixlore.dev>
 References: <348518@nixpkgs.nixlore.dev> <348518.rc1823225583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348518#discussion_r1823591908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348518#discussion_r1823612329
 X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +      AppKit
 > +      Vision
 
-It built with this one and refused to do so when it was not present, logging what exact framework was missing. Let me try again.
+Just tried, sharing output. Check the last 10 lines or so for the relevant failure info.
+
+The one that fails is one of the examples, but this should be available as a Darwin framework anyways no?
+
+```console
+$ nix build .#kontroll -L
+```
+
+[nix-build-kontroll.log](https://github.com/user-attachments/files/17580224/nix-build-kontroll.log)

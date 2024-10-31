@@ -1,21 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.hahomematic: 2024.10.14 -> 2024.10.17
-Date: Thu, 31 Oct 2024 20:41:05 +0000
-Message-ID: <352476.c2450778560@nixpkgs.nixlore.dev>
-In-Reply-To: <352476@nixpkgs.nixlore.dev>
-References: <352476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] darwin: set the minimum version to macOS 11.3; nixos/doc/rl-2505: announce macOS version support policy
+Date: Thu, 31 Oct 2024 20:51:31 +0000
+Message-ID: <352129.c2450794594@nixpkgs.nixlore.dev>
+In-Reply-To: <352129@nixpkgs.nixlore.dev>
+References: <352129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352476#issuecomment-2450778560
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129#issuecomment-2450794594
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 352476` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  3 packages built:
-
-- home-assistant-custom-components.homematicip_local
-- python312Packages.hahomematic
-- python312Packages.hahomematic.dist
+https://discourse.nixos.org/t/the-darwin-sdks-have-been-updated/55295/8

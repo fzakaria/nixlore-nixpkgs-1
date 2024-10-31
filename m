@@ -1,77 +1,45 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] btop: switch to apple-sdk_11
-Date: Thu, 31 Oct 2024 15:01:55 +0000
-Message-ID: <352630.patch.749ed8cfbab8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] btop: apple-sdk_11 -> apple-sdk_15
+Date: Thu, 31 Oct 2024 15:01:56 +0000
+Message-ID: <352630.patch.e04f0c4897cc@nixpkgs.nixlore.dev>
 In-Reply-To: <352630@nixpkgs.nixlore.dev>
 References: <352630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352630/commits/749ed8cfbab817706ba8e85fca14ba7f50a1a004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352630/commits/e04f0c4897cc264c4e1a9457fd06ff2c1ff511e1
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/btop/default.nix | 42 ++++++++++++++++--------------
- 1 file changed, 22 insertions(+), 20 deletions(-)
+ pkgs/tools/system/btop/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/system/btop/default.nix b/pkgs/tools/system/btop/default.nix
-index f49f77f6e22c..6d4444e3204b 100644
+index 6d4444e3204b..ffcf0b6be42e 100644
 --- a/pkgs/tools/system/btop/default.nix
 +++ b/pkgs/tools/system/btop/default.nix
-@@ -1,16 +1,17 @@
--{ lib
--, config
--, stdenv
--, fetchFromGitHub
--, cmake
--, darwin
--, removeReferencesTo
--, btop
--, testers
--, autoAddDriverRunpath
--, cudaSupport ? config.cudaSupport
--, rocmSupport ? config.rocmSupport
--, rocmPackages
-+{
-+  lib,
-+  config,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  removeReferencesTo,
-+  btop,
-+  testers,
-+  autoAddDriverRunpath,
-+  apple-sdk_11,
-+  cudaSupport ? config.cudaSupport,
-+  rocmSupport ? config.rocmSupport,
-+  rocmPackages,
+@@ -8,10 +8,11 @@
+   btop,
+   testers,
+   autoAddDriverRunpath,
+-  apple-sdk_11,
++  apple-sdk_15,
+   cudaSupport ? config.cudaSupport,
+   rocmSupport ? config.rocmSupport,
+   rocmPackages,
++  darwinMinVersionHook,
  }:
  
  stdenv.mkDerivation rec {
-@@ -24,15 +25,16 @@ stdenv.mkDerivation rec {
-     hash = "sha256-A5hOBxj8tKlkHd8zDHfDoU6fIu8gDpt3/usbiDk0/G0=";
-   };
- 
--  nativeBuildInputs = [
--    cmake
--  ] ++ lib.optionals cudaSupport [
--    autoAddDriverRunpath
--  ];
-+  nativeBuildInputs =
-+    [
-+      cmake
-+    ]
-+    ++ lib.optionals cudaSupport [
-+      autoAddDriverRunpath
-+    ];
+@@ -34,7 +35,8 @@ stdenv.mkDerivation rec {
+     ];
  
    buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
--    darwin.apple_sdk_11_0.frameworks.CoreFoundation
--    darwin.apple_sdk_11_0.frameworks.IOKit
-+    apple-sdk_11
+-    apple-sdk_11
++    apple-sdk_15
++    (darwinMinVersionHook "10.15")
    ];
  
    installFlags = [ "PREFIX=$(out)" ];

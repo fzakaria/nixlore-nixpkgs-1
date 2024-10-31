@@ -1,15 +1,23 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] gitlab: 17.2.9 -> 17.3.6
-Date: Thu, 31 Oct 2024 08:59:38 +0000
-Message-ID: <351854.merged.1730365178@nixpkgs.nixlore.dev>
-In-Reply-To: <351854@nixpkgs.nixlore.dev>
-References: <351854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages.*Hook: support `__structuredAttrs = true` (the easier ones)
+Date: Thu, 31 Oct 2024 09:00:07 +0000
+Message-ID: <351734.rc1824105756@nixpkgs.nixlore.dev>
+In-Reply-To: <351734.rc1818168019@nixpkgs.nixlore.dev>
+References: <351734@nixpkgs.nixlore.dev> <351734.rc1818168019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351854
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734#discussion_r1824105756
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 909113064eb54fe97e47119963f72e8ead638339.
+> diff --git a/pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh b/pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh
+> @@ -21,4 +24,4 @@ EOF
+>      echo "Finished executing pythonOutputDistPhase"
+>  }
+>  
+> -preFixupPhases+=" pythonOutputDistPhase"
+> +appendToVar preFixupPhases pythonOutputDistPhase
+
+I'll clean them in another PR.

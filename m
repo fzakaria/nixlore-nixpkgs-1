@@ -1,19 +1,19 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] key: 2.10.0 -> 2.12.2
-Date: Thu, 31 Oct 2024 06:35:14 +0000
-Message-ID: <350313.r2407002603@nixpkgs.nixlore.dev>
-In-Reply-To: <350313@nixpkgs.nixlore.dev>
-References: <350313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angular-language-server: init at 18.2.0
+Date: Thu, 31 Oct 2024 07:51:37 +0000
+Message-ID: <350257.c2449250331@nixpkgs.nixlore.dev>
+In-Reply-To: <350257@nixpkgs.nixlore.dev>
+References: <350257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350313#pullrequestreview-2407002603
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350257#issuecomment-2449250331
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think this is ready to merge. 
 
-Lgtm, except for one nitpick you're free to ignore. In particular, thank you for noticing that upstream uses a newer Gradle!
+Pinging @wegank and @SuperSandro2000 with merge rights. 
 
-Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
+Btw: Is there a better general approach to ping people with merge rights? E.g. is there a nixos group with merge rights?

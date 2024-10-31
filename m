@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
-Date: Thu, 31 Oct 2024 01:47:15 +0000
-Message-ID: <348025.rc1823673371@nixpkgs.nixlore.dev>
-In-Reply-To: <348025.rc1821912604@nixpkgs.nixlore.dev>
-References: <348025@nixpkgs.nixlore.dev> <348025.rc1821912604@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 01:49:52 +0000
+Message-ID: <348025.rc1823674804@nixpkgs.nixlore.dev>
+In-Reply-To: <348025.rc1821914625@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev> <348025.rc1821914625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1823673371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1823674804
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,20 @@ Content-Transfer-Encoding: 8bit
 > @@ -741,6 +741,34 @@ stdenv.mkDerivation {
 > [...]
 > +
-> +Nixpkgs provides two tools for this task: [`testers.testVersion`](#tester-testVersion) and [`versionCheckHook`](#versioncheckhook).
+> +  On the other hand, `versionCheckHook` will be executed as a regular phase during the build time of the derivation, therefore it will be indirectly catched by ofBorg, working around this limitation.
 > +
-> +#### Comparison between `versionCheckHook` and `testers.testVersion`
+> +- Sometimes a package triggers no errors while being built - especially when the upstream provides no unit tests-, however it fails at runtime. When such a package is not used in a regular basis, it leaves room for a silent breakage that rots in the system / profile configuration, not being noticed for long periods of time until the next usage of this package.
 > +
-> +The most notable difference between `versionCheckHook` and `testers.testVersion` is that `versionCheckHook` runs at the build time of the package, while `passthru.tests.versions` executes a whole derivation that depends on the package.
+> +  Although `passthru.tests` fills the same purpose, it is more prone to be forgotten by human beings; on the other hand, `versionCheckHook` will be executed as a regular phase during the build time of the derivation, therefore it will not be accidentally ignored.
 > +
-> +The advantages of `testers.testVersion` over `versionCheckHook` are listed at [Package tests](#var-passthru-tests-packages) already. Below we will list some advantages of `versionCheckHook` over `testers.testVersion`:
+> +Despite having an almost identical functioning and a huge overlap, `versionCheckHook` and `testers.testVersion` have complementary roles, and there are no impediments for using both at the same time.
 
-[You suggested to put the comparison in pkgs/README](https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1807456582) before.
+> Why would someone make an effort to use both? 
 
-Do you think this comparison should be in versionCheckHook.md instead?
+I don't know. Maybe stress-testing.
+
+> Why can't we agree that either of them fits most cases?
+
+Because there is no objective metric for this right now.
+
+On the other hand, I can delete this last line.

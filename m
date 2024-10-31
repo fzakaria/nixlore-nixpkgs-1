@@ -1,15 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] arrow-cpp: 17.0.0 -> 18.0.0
-Date: Thu, 31 Oct 2024 15:58:20 +0000
-Message-ID: <351868.c2450241588@nixpkgs.nixlore.dev>
-In-Reply-To: <351868@nixpkgs.nixlore.dev>
-References: <351868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfce4-dev-tools: Remove unused xdtEnvHook
+Date: Thu, 31 Oct 2024 16:00:08 +0000
+Message-ID: <351781.merged.1730390408@nixpkgs.nixlore.dev>
+In-Reply-To: <351781@nixpkgs.nixlore.dev>
+References: <351781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868#issuecomment-2450241588
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351781
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A good chunk of the failures are coming from runtime dependency version check failures, none of which seem related to this PR.
+Merged into master as bdd6bd90729ef998bd643ae76902fd2e40449791.

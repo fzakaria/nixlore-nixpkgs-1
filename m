@@ -1,47 +1,56 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] skhd: darwin sdk refactor
-Date: Thu, 31 Oct 2024 14:41:54 +0000
-Message-ID: <352625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] skhd: darwin sdk refactor
+Date: Thu, 31 Oct 2024 14:41:55 +0000
+Message-ID: <352625.patch.6d2334ef2289@nixpkgs.nixlore.dev>
+In-Reply-To: <352625@nixpkgs.nixlore.dev>
+References: <352625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352625/commits/6d2334ef22898e18404db2028655ca1d2d44e4ed
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-SDK rework with new apple-sdk pattern. Upstream has a minimum dependency on 10.13 symbols.
-Add versionCheckHook to check version on build.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Requires 10.13 minimum
 ---
+ pkgs/by-name/sk/skhd/package.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352625
-base-commit: 6fb9c58356773f245b01beda9e42a994792238c3
+diff --git a/pkgs/by-name/sk/skhd/package.nix b/pkgs/by-name/sk/skhd/package.nix
+index 1876a43916a7..6612e3b0137f 100644
+--- a/pkgs/by-name/sk/skhd/package.nix
++++ b/pkgs/by-name/sk/skhd/package.nix
+@@ -1,18 +1,13 @@
+ {
+   lib,
+-  overrideSDK,
+   stdenv,
+-  darwin,
+   fetchFromGitHub,
+   testers,
++  darwinMinVersionHook,
+   nix-update-script,
++  apple-sdk_11,
+ }:
+-let
+-  inherit (darwin.apple_sdk_11_0.frameworks) Carbon Cocoa;
+-
+-  stdenv' = if stdenv.hostPlatform.isDarwin then overrideSDK stdenv "11.0" else stdenv;
+-in
+-stdenv'.mkDerivation (finalAttrs: {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "skhd";
+   version = "0.3.9";
+ 
+@@ -24,8 +19,8 @@ stdenv'.mkDerivation (finalAttrs: {
+   };
+ 
+   buildInputs = [
+-    Carbon
+-    Cocoa
++    apple-sdk_11
++    (darwinMinVersionHook "10.13")
+   ];
+ 
+   makeFlags = [ "BUILD_PATH=$(out)/bin" ];

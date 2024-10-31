@@ -1,15 +1,25 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "kskarthik05" <kskarthik05@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] allmark: fix build
-Date: Thu, 31 Oct 2024 15:23:13 +0000
-Message-ID: <352579.c2450159335@nixpkgs.nixlore.dev>
-In-Reply-To: <352579@nixpkgs.nixlore.dev>
-References: <352579@nixpkgs.nixlore.dev>
+Subject: Package request: Etterna
+Date: Thu, 31 Oct 2024 15:23:57 +0000
+Message-ID: <352639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352579#issuecomment-2450159335
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352639
+X-GitHub-Login: kskarthik05
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa Done.
+**Project description**
+
+ Advanced cross-platform rhythm game focused on keyboard play 
+
+**Metadata**
+
+* homepage URL: https://etternaonline.com/
+* source URL: https://github.com/etternagame/etterna
+* license: mit
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352639

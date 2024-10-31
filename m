@@ -1,47 +1,79 @@
-From: "m1-s" <m1-s@users.noreply.github.com>
+From: "Michael Schneider" <michi@aegidien.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresql: remove `withoutJit` passthru
-Date: Thu, 31 Oct 2024 18:19:34 +0000
-Message-ID: <352679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql: remove withoutJit passthru
+Date: Thu, 31 Oct 2024 18:19:35 +0000
+Message-ID: <352679.patch.7228f60dc956@nixpkgs.nixlore.dev>
+In-Reply-To: <352679@nixpkgs.nixlore.dev>
+References: <352679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352679/commits/7228f60dc956bd3f401d8a7fc2980972d125bf64
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having this option over complicates the interface. If you dont want jit, use the normal postgresql. There is no point in having this option as a toggle.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/services/databases/postgresql.nix |  2 +-
+ pkgs/servers/sql/postgresql/generic.nix       | 23 +++++++------------
+ 2 files changed, 9 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352679
-base-commit: a01836a86006aff0474e8f531a7c76dbff72a27e
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index ceaccde813a0..a1525c6cd8b8 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -38,7 +38,7 @@ let
+       #     package = pkgs.postgresql_<major>;
+       #   };
+       # works.
+-      base = if cfg.enableJIT then cfg.package.withJIT else cfg.package.withoutJIT;
++      base = if cfg.enableJIT then cfg.package.withJIT else cfg.package;
+     in
+     if cfg.extraPlugins == []
+       then base
+diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+index decaedc5f85f..db6715b02359 100644
+--- a/pkgs/servers/sql/postgresql/generic.nix
++++ b/pkgs/servers/sql/postgresql/generic.nix
+@@ -252,17 +252,13 @@ let
+ 
+     passthru = let
+       this = self.callPackage generic args;
+-      jitToggle = this.override {
+-        jitSupport = !jitSupport;
+-      };
+     in
+     {
+       inherit dlSuffix;
+ 
+       psqlSchema = lib.versions.major version;
+ 
+-      withJIT = if jitSupport then this else jitToggle;
+-      withoutJIT = if jitSupport then jitToggle else this;
++      withJIT = this.override { jitSupport = true; };
+ 
+       pkgs = let
+         scope = {
+@@ -347,16 +343,13 @@ let
+ 
+     pathsToLink = ["/"];
+ 
+-    passthru.version = postgresql.version;
+-    passthru.psqlSchema = postgresql.psqlSchema;
+-    passthru.withJIT = postgresqlWithPackages {
+-      inherit buildEnv;
+-      postgresql = postgresql.withJIT;
+-    } f;
+-    passthru.withoutJIT = postgresqlWithPackages {
+-      inherit buildEnv;
+-      postgresql = postgresql.withoutJIT;
+-    } f;
++    passthru = {
++      inherit (postgresql) version psqlSchema;
++      withJIT = postgresqlWithPackages {
++        inherit buildEnv;
++        postgresql = postgresql.withJIT;
++      } f;
++    };
+   };
+ 
+ in

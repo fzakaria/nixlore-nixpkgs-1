@@ -1,15 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aw-client: 0.5.13 -> 0.5.14
-Date: Thu, 31 Oct 2024 00:32:37 +0000
-Message-ID: <351960.c2448737492@nixpkgs.nixlore.dev>
-In-Reply-To: <351960@nixpkgs.nixlore.dev>
-References: <351960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-cloud: 0.133.0 -> 0.136.0
+Date: Thu, 31 Oct 2024 01:17:25 +0000
+Message-ID: <351779.r2406752246@nixpkgs.nixlore.dev>
+In-Reply-To: <351779@nixpkgs.nixlore.dev>
+References: <351779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351960#issuecomment-2448737492
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351779#pullrequestreview-2406752246
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, in a dependent project that is broken before this change already.
+Approved.
+
+Reviewed-by: tie <tie@users.noreply.github.com>

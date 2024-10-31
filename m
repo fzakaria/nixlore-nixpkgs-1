@@ -1,15 +1,26 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixos/home-assistant:_I_can't_parse_a_string_in_=E2=80=9Cui?= =?utf-8?q?=5Flovelace.yaml=E2=80=9D_with_an_exclamation_mark_in_it.?=
-Date: Thu, 31 Oct 2024 20:04:25 +0000
-Message-ID: <352651.c2450719048@nixpkgs.nixlore.dev>
-In-Reply-To: <352651@nixpkgs.nixlore.dev>
-References: <352651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fretboard: v7.1 -> v8.0
+Date: Thu, 31 Oct 2024 20:10:13 +0000
+Message-ID: <352678.c2450728198@nixpkgs.nixlore.dev>
+In-Reply-To: <352678@nixpkgs.nixlore.dev>
+References: <352678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352651#issuecomment-2450719048
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352678#issuecomment-2450728198
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @mweinelt
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352678`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fretboard

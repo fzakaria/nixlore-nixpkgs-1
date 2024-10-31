@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mfsch" <mfsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] supercell-wx: init at 0.4.8
-Date: Mon, 28 Oct 2024 07:34:28 +0000
-Message-ID: <316266.r2398152336@nixpkgs.nixlore.dev>
-In-Reply-To: <316266@nixpkgs.nixlore.dev>
-References: <316266@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xdg-utils with mimiSupport
+Date: Thu, 31 Oct 2024 01:22:31 +0000
+Message-ID: <316399.c2448812658@nixpkgs.nixlore.dev>
+In-Reply-To: <316399@nixpkgs.nixlore.dev>
+References: <316399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316266#pullrequestreview-2398152336
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316399#issuecomment-2448812658
+X-GitHub-Login: mfsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Support for mimi was removed in #340161

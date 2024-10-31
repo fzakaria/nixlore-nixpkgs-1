@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bisq2: init at 2.1.2
-Date: Thu, 31 Oct 2024 01:36:47 +0000
-Message-ID: <347160.rc1823667579@nixpkgs.nixlore.dev>
-In-Reply-To: <347160.rc1817407804@nixpkgs.nixlore.dev>
-References: <347160@nixpkgs.nixlore.dev> <347160.rc1817407804@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 01:43:45 +0000
+Message-ID: <347160.merged.1730339025@nixpkgs.nixlore.dev>
+In-Reply-To: <347160@nixpkgs.nixlore.dev>
+References: <347160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347160#discussion_r1823667579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347160
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bisq/package.nix b/pkgs/by-name/bi/bisq/package.nix
-> @@ -0,0 +1,157 @@
-> [...]
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/bisq-network/${pname}/releases/download/v${version}/Bisq-${version}.deb";
-> +    sha256 = "0zgv70xlz3c9mrwmiaa1dgagbc441ppk2vrkgard8zjrvk8rg7va";
-> +
-> +    # Verify the upstream Debian package prior to extraction.
-> +    # See https://bisq.wiki/Downloading_and_installing#Verify_installer_file
-> +    # This ensures that a successful build of this Nix package requires the Debian
-
-Does it factor in that the signing was done before the key expired?
+Merged into master as 5bc988413407c2c25b97608b098c4455168ad5d2.

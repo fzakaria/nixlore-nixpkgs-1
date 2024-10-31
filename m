@@ -1,219 +1,44 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "emmertex" <emmertex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python312Packages.monai-label: init at 0.8.4
-Date: Thu, 31 Oct 2024 04:51:48 +0000
-Message-ID: <352534.patch.26e1ac49cb59@nixpkgs.nixlore.dev>
-In-Reply-To: <352534@nixpkgs.nixlore.dev>
-References: <352534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Immich update -> 1.119.1
+Date: Thu, 31 Oct 2024 05:04:25 +0000
+Message-ID: <352535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352534/commits/26e1ac49cb59f4b464efb4c6616b2fde7ae52543
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352535
+X-GitHub-Login: emmertex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/monai-label/default.nix    | 180 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 182 insertions(+)
- create mode 100644 pkgs/development/python-modules/monai-label/default.nix
+Update immich and related for 1.119.1
 
-diff --git a/pkgs/development/python-modules/monai-label/default.nix b/pkgs/development/python-modules/monai-label/default.nix
-new file mode 100644
-index 000000000000..2d39d3c6acb5
---- /dev/null
-+++ b/pkgs/development/python-modules/monai-label/default.nix
-@@ -0,0 +1,180 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
-+  # build:
-+  ninja,
-+  setuptools,
-+
-+  # dependencies:
-+  torch,
-+  bcrypt,
-+  cachetools,
-+  dicomweb-client,
-+  einops,
-+  expiring-dict,
-+  expiringdict,
-+  fastapi,
-+  filelock,
-+  girder-client,
-+  google-auth,
-+  httpx,
-+  monai,
-+  passlib,
-+  pydantic,
-+  pydantic-settings,
-+  pydicom,
-+  pydicom-seg,
-+  pyjwt,
-+  pynetdicom,
-+  pynrrd,
-+  python-dotenv,
-+  python-multipart,
-+  pyyaml,
-+  requests,
-+  requests-toolbelt,
-+  schedule,
-+  scikit-learn,
-+  scipy,
-+  shapely,
-+  timeloop,
-+  urllib3,
-+  uvicorn,
-+  watchdog,
-+
-+  # test
-+  pytestCheckHook,
-+  parameterized,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "monai-label";
-+  version = "0.8.4";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "Project-MONAI";
-+    repo = "MONAILabel";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-4XhL8zdYz33UIyIk9aih8GsFj2ktSt07sCKk0mgpXFw=";
-+  };
-+
-+  postPatch = ''
-+    patchShebangs monailabel/scripts/monailabel
-+  '';
-+
-+  build-system = [
-+    ninja
-+    setuptools
-+  ];
-+
-+  dependencies =
-+    [
-+      bcrypt
-+      cachetools
-+      dicomweb-client
-+      einops
-+      expiring-dict
-+      expiringdict
-+      fastapi
-+      filelock
-+      girder-client
-+      google-auth
-+      httpx
-+      monai
-+      passlib
-+      pydantic
-+      pydantic-settings
-+      pydicom
-+      pydicom-seg
-+      pyjwt
-+      pynetdicom
-+      pynrrd
-+      python-dotenv
-+      python-multipart
-+      pyyaml
-+      requests
-+      requests-toolbelt
-+      schedule
-+      scikit-learn
-+      scipy
-+      shapely
-+      timeloop
-+      torch
-+      urllib3
-+      uvicorn
-+      watchdog
-+    ]
-+    ++ (
-+      let
-+        d = monai.optional-dependencies;
-+      in
-+      lib.flatten [
-+        d.fire
-+        d.gdown
-+        d.ignite
-+        d.itk
-+        d.lmdb
-+        d.mlflow
-+        d.nibabel
-+        d.numpymaxflow
-+        d.openslide
-+        d.pillow
-+        d.psutil
-+        d.scikit-image
-+        d.tensorboard
-+        d.torchvision
-+        d.tqdm
-+      ]
-+    );
-+
-+  pythonRelaxDeps = true;
-+
-+  pythonImportsCheck = [
-+    "monailabel"
-+    "monailabel.app"
-+    "monailabel.config"
-+    "monailabel.main"
-+    "monailabel.client"
-+    "monailabel.datastore"
-+    "monailabel.deepedit"
-+    "monailabel.interfaces"
-+    "monailabel.scribbles"
-+    "monailabel.tasks"
-+    "monailabel.transform"
-+    "monailabel.utils"
-+  ];
-+
-+  doCheck = true;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    parameterized
-+  ];
-+
-+  preCheck = ''rm -rf monailabel/'';
-+
-+  disabledTestPaths = [
-+    "plugins/cellprofiler/test_runvista2d.py" # needs cellprofiler, not in nixpkgs
-+    "tests/integration/monaibundle/detection" # plugin issue
-+
-+    # try to download data/access nonexistent data:
-+    "tests/integration/pathology/test_info.py"
-+    "tests/integration/radiology"
-+    "tests/unit/datastore"
-+    "tests/unit/deepedit/test_planner.py"
-+    "tests/unit/endpoints"
-+    "tests/unit/test_main.py" # also some sort of plugin issue
-+    "tests/unit/utils/test_sessions.py"
-+  ];
-+
-+  meta = {
-+    description = "Tool/framework for labeling and deep learning in medical imaging";
-+    homepage = "https://docs.monai.io/projects/label";
-+    changelog = "https://github.com/Project-MONAI/MONAILabel/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ bcdarwin ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d14be329803d..2135df705d75 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8283,6 +8283,8 @@ self: super: with self; {
- 
-   monai-deploy = callPackage ../development/python-modules/monai-deploy { };
- 
-+  monai-label = callPackage ../development/python-modules/monai-label { };
-+
-   monero = callPackage ../development/python-modules/monero { };
- 
-   mongomock = callPackage ../development/python-modules/mongomock { };
+Running on my nixos-unstable x86-64 server
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [-] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)  (running now, sorry, my first contribution)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+![CleanShot 2024-10-31 at 16 02 20](https://github.com/user-attachments/assets/b09abceb-20ae-4fe4-a6f8-77f2b76fb845)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352535
+base-commit: 8c7be35ba5d40d8fbd3c05549fe8480e23722d92

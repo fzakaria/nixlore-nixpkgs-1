@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugit: init at 5.8
-Date: Wed, 30 Oct 2024 09:23:00 +0000
-Message-ID: <330925.merged.1730280180@nixpkgs.nixlore.dev>
-In-Reply-To: <330925@nixpkgs.nixlore.dev>
-References: <330925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish-lsp: init at 1.0.8-1
+Date: Thu, 31 Oct 2024 23:09:09 +0000
+Message-ID: <330996.c2450998660@nixpkgs.nixlore.dev>
+In-Reply-To: <330996@nixpkgs.nixlore.dev>
+References: <330996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330925
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330996#issuecomment-2450998660
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a053f605262f05827024bc7603ee5040788fb3ba.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4785

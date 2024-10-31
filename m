@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bazarr: set systemd config KillSignal to SIGINT to fix timeout
-Date: Sun, 27 Oct 2024 19:13:41 +0000
-Message-ID: <334675.c2440141838@nixpkgs.nixlore.dev>
-In-Reply-To: <334675@nixpkgs.nixlore.dev>
-References: <334675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/binfmt: Add option to use static emulators when available
+Date: Thu, 31 Oct 2024 20:06:40 +0000
+Message-ID: <334859.c2450722556@nixpkgs.nixlore.dev>
+In-Reply-To: <334859@nixpkgs.nixlore.dev>
+References: <334859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334675#issuecomment-2440141838
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334859#issuecomment-2450722556
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging someone with commit permissions was the right thing :D
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/docker-ignoring-platform-when-run-in-nixos/21120/18

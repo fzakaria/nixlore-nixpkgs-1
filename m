@@ -1,12 +1,12 @@
 From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] arrow-cpp: 17.0.0 -> 18.0.0
-Date: Thu, 31 Oct 2024 15:04:54 +0000
-Message-ID: <351868.c2450116160@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 15:40:27 +0000
+Message-ID: <351868.c2450200101@nixpkgs.nixlore.dev>
 In-Reply-To: <351868@nixpkgs.nixlore.dev>
 References: <351868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868#issuecomment-2450116160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868#issuecomment-2450200101
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -54,9 +54,8 @@ Command: `nixpkgs-review pr 351868`
 - tts
 - tts.dist
 
-  :x: 143 packages failed to build:
+  :x: 142 packages failed to build:
 
-- apacheHttpdPackages.mod_tile
 - databricks-sql-cli
 - databricks-sql-cli.dist
 - dbx
@@ -200,10 +199,11 @@ Command: `nixpkgs-review pr 351868`
 - quickgui.pubcache
 - t-rex
 
-  :white_check_mark: 570 packages built:
+  :white_check_mark: 571 packages built:
 
 - aider-chat
 - aider-chat.dist
+- apacheHttpdPackages.mod_tile
 - arrow-cpp
 - arrow-glib
 - browsr

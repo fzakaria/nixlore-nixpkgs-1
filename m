@@ -1,58 +1,405 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] azure-cli: rewrite extensions-tool in python
-Date: Thu, 31 Oct 2024 17:21:05 +0000
-Message-ID: <352668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] azure-cli: rewrite extensions-tool in python
+Date: Thu, 31 Oct 2024 17:21:06 +0000
+Message-ID: <352668.patch.331bd4004649@nixpkgs.nixlore.dev>
+In-Reply-To: <352668@nixpkgs.nixlore.dev>
+References: <352668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352668/commits/331bd4004649dc479cea10066adbbf6646ae0417
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/342214
-Migrates the package set to SRI hash (https://github.com/NixOS/nixpkgs/issues/325892)
-
-Really big thanks to @skowalak and @urbas who hacked together with me on this at NixCon.
-
-I transformed the existing set manually to ensure this is a zero-rebuild PR. You can run the update locally to check its functionality:
-```
-nix run .#azure-cli.generate-extensions
-```
-The updates that are currently found will then be made in a separate PR.
-
-As follow up, we can also implement update of single, manually-packaged extensions in the python script.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Matej Urbas <matej.urbas@gmail.com>
+Co-authored-by: Sebastian Kowalak <skowalak@users.noreply.github.com>
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
+ pkgs/by-name/az/azure-cli/extensions-tool.py | 319 +++++++++++++++++++
+ pkgs/by-name/az/azure-cli/package.nix        |  39 +++
+ 2 files changed, 358 insertions(+)
+ create mode 100644 pkgs/by-name/az/azure-cli/extensions-tool.py
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352668
-base-commit: 81bc750cc903d7003f125da7349adee739e8c152
+diff --git a/pkgs/by-name/az/azure-cli/extensions-tool.py b/pkgs/by-name/az/azure-cli/extensions-tool.py
+new file mode 100644
+index 000000000000..3ba7c3636f40
+--- /dev/null
++++ b/pkgs/by-name/az/azure-cli/extensions-tool.py
+@@ -0,0 +1,319 @@
++#!/usr/bin/env python
++
++import argparse
++import base64
++import datetime
++import json
++import logging
++import os
++import sys
++from dataclasses import asdict, dataclass, replace
++from pathlib import Path
++from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
++from urllib.request import Request, urlopen
++
++import git
++from packaging.version import Version, parse
++
++INDEX_URL = "https://azcliextensionsync.blob.core.windows.net/index1/index.json"
++
++logger = logging.getLogger(__name__)
++
++
++@dataclass(frozen=True)
++class Ext:
++    pname: str
++    version: Version
++    url: str
++    hash: str
++    description: str
++
++
++def _read_cached_index(path: Path) -> Tuple[datetime.datetime, Any]:
++    with open(path, "r") as f:
++        data = f.read()
++
++    j = json.loads(data)
++    cache_date_str = j["cache_date"]
++    if cache_date_str:
++        cache_date = datetime.datetime.fromisoformat(cache_date_str)
++    else:
++        cache_date = datetime.datetime.min
++    return cache_date, data
++
++
++def _write_index_to_cache(data: Any, path: Path):
++    j = json.loads(data)
++    j["cache_date"] = datetime.datetime.now().isoformat()
++    with open(path, "w") as f:
++        json.dump(j, f, indent=2)
++
++
++def _fetch_remote_index():
++    r = Request(INDEX_URL)
++    with urlopen(r) as resp:
++        return resp.read()
++
++
++def get_extension_index(cache_dir: Path) -> Set[Ext]:
++    index_file = cache_dir / "index.json"
++    os.makedirs(cache_dir, exist_ok=True)
++
++    try:
++        index_cache_date, index_data = _read_cached_index(index_file)
++    except FileNotFoundError:
++        logger.info("index has not been cached, downloading from source")
++        logger.info("creating index cache in %s", index_file)
++        _write_index_to_cache(_fetch_remote_index(), index_file)
++        return get_extension_index(cache_dir)
++
++    if (
++        index_cache_date
++        and datetime.datetime.now() - index_cache_date > datetime.timedelta(days=1)
++    ):
++        logger.info(
++            "cache is outdated (%s), refreshing",
++            datetime.datetime.now() - index_cache_date,
++        )
++        _write_index_to_cache(_fetch_remote_index(), index_file)
++        return get_extension_index(cache_dir)
++
++    logger.info("using index cache from %s", index_file)
++    return json.loads(index_data)
++
++
++def _read_extension_set(extensions_generated: Path) -> Set[Ext]:
++    with open(extensions_generated, "r") as f:
++        data = f.read()
++
++    parsed_exts = {Ext(**json_ext) for _pname, json_ext in json.loads(data).items()}
++    parsed_exts_with_ver = set()
++    for ext in parsed_exts:
++        ext2 = replace(ext, version=parse(ext.version))
++        parsed_exts_with_ver.add(ext2)
++
++    return parsed_exts_with_ver
++
++
++def _write_extension_set(extensions_generated: Path, extensions: Set[Ext]) -> None:
++    set_without_ver = {replace(ext, version=str(ext.version)) for ext in extensions}
++    ls = list(set_without_ver)
++    ls.sort(key=lambda e: e.pname)
++    with open(extensions_generated, "w") as f:
++        json.dump({ext.pname: asdict(ext) for ext in ls}, f, indent=2)
++
++
++def _convert_hash_digest_from_hex_to_b64_sri(s: str) -> str:
++    try:
++        b = bytes.fromhex(s)
++    except ValueError as err:
++        logger.error("not a hex value: %s", str(err))
++        raise err
++
++    return f"sha256-{base64.b64encode(b).decode('utf-8')}"
++
++
++def _commit(repo: git.Repo, message: str, files: List[Path]) -> None:
++    repo.index.add([str(f.resolve()) for f in files])
++    if repo.index.diff("HEAD"):
++        logger.info(f'committing to nixpkgs "{message}"')
++        repo.index.commit(message)
++    else:
++        logger.warning("no changes in working tree to commit")
++
++
++def _filter_invalid(o: Dict[str, Any]) -> bool:
++    if "metadata" not in o:
++        logger.warning("extension without metadata")
++        return False
++    metadata = o["metadata"]
++    if "name" not in metadata:
++        logger.warning("extension without name")
++        return False
++    if "version" not in metadata:
++        logger.warning(f"{metadata['name']} without version")
++        return False
++    if "azext.minCliCoreVersion" not in metadata:
++        logger.warning(
++            f"{metadata['name']} {metadata['version']} does not have azext.minCliCoreVersion"
++        )
++        return False
++    if "summary" not in metadata:
++        logger.info(f"{metadata['name']} {metadata['version']} without summary")
++        return False
++    if "downloadUrl" not in o:
++        logger.warning(f"{metadata['name']} {metadata['version']} without downloadUrl")
++        return False
++    if "sha256Digest" not in o:
++        logger.warning(f"{metadata['name']} {metadata['version']} without sha256Digest")
++        return False
++
++    return True
++
++
++def _filter_compatible(o: Dict[str, Any], cli_version: Version) -> bool:
++    minCliVersion = parse(o["metadata"]["azext.minCliCoreVersion"])
++    return cli_version >= minCliVersion
++
++
++def _transform_dict_to_obj(o: Dict[str, Any]) -> Ext:
++    m = o["metadata"]
++    return Ext(
++        pname=m["name"],
++        version=parse(m["version"]),
++        url=o["downloadUrl"],
++        hash=_convert_hash_digest_from_hex_to_b64_sri(o["sha256Digest"]),
++        description=m["summary"].rstrip("."),
++    )
++
++
++def _get_latest_version(versions: dict) -> dict:
++    return max(versions, key=lambda e: parse(e["metadata"]["version"]), default=None)
++
++
++def processExtension(
++    extVersions: dict,
++    cli_version: Version,
++    ext_name: Optional[str] = None,
++    requirements: bool = False,
++) -> Optional[Ext]:
++    versions = filter(_filter_invalid, extVersions)
++    versions = filter(lambda v: _filter_compatible(v, cli_version), versions)
++    latest = _get_latest_version(versions)
++    if not latest:
++        return None
++    if ext_name and latest["metadata"]["name"] != ext_name:
++        return None
++    if not requirements and "run_requires" in latest["metadata"]:
++        return None
++
++    return _transform_dict_to_obj(latest)
++
++
++def _diff_sets(
++    set_local: Set[Ext], set_remote: Set[Ext]
++) -> Tuple[Set[Ext], Set[Ext], Set[Tuple[Ext, Ext]]]:
++    local_exts = {ext.pname: ext for ext in set_local}
++    remote_exts = {ext.pname: ext for ext in set_remote}
++    only_local = local_exts.keys() - remote_exts.keys()
++    only_remote = remote_exts.keys() - local_exts.keys()
++    both = remote_exts.keys() & local_exts.keys()
++    return (
++        {local_exts[pname] for pname in only_local},
++        {remote_exts[pname] for pname in only_remote},
++        {(local_exts[pname], remote_exts[pname]) for pname in both},
++    )
++
++
++def _filter_updated(e: Tuple[Ext, Ext]) -> bool:
++    prev, new = e
++    return prev != new
++
++
++def main() -> None:
++    sh = logging.StreamHandler(sys.stderr)
++    sh.setFormatter(
++        logging.Formatter(
++            "[%(asctime)s] [%(levelname)8s] --- %(message)s (%(filename)s:%(lineno)s)",
++            "%Y-%m-%d %H:%M:%S",
++        )
++    )
++    logging.basicConfig(level=logging.INFO, handlers=[sh])
++
++    parser = argparse.ArgumentParser(
++        prog="azure-cli.extensions-tool",
++        description="Script to handle Azure CLI extension updates",
++    )
++    parser.add_argument(
++        "--cli-version", type=str, help="version of azure-cli (required)"
++    )
++    parser.add_argument("--extension", type=str, help="name of extension to query")
++    parser.add_argument(
++        "--cache-dir",
++        type=Path,
++        help="path where to cache the extension index",
++        default=Path(os.getenv("XDG_CACHE_HOME", Path.home() / ".cache"))
++        / "azure-cli-extensions-tool",
++    )
++    parser.add_argument(
++        "--requirements",
++        action=argparse.BooleanOptionalAction,
++        help="whether to list extensions that have requirements",
++    )
++    parser.add_argument(
++        "--commit",
++        action=argparse.BooleanOptionalAction,
++        help="whether to commit changes to git",
++    )
++    args = parser.parse_args()
++
++    repo = git.Repo(Path(".").resolve(), search_parent_directories=True)
++
++    index = get_extension_index(args.cache_dir)
++    assert index["formatVersion"] == "1"  # only support formatVersion 1
++    extensions_remote = index["extensions"]
++
++    cli_version = parse(args.cli_version)
++
++    extensions_remote_filtered = set()
++    for _ext_name, extension in extensions_remote.items():
++        extension = processExtension(extension, cli_version, args.extension)
++        if extension:
++            extensions_remote_filtered.add(extension)
++
++    extension_file = (
++        Path(repo.working_dir) / "pkgs/by-name/az/azure-cli/extensions-generated.json"
++    )
++    extensions_local = _read_extension_set(extension_file)
++    extensions_local_filtered = set()
++    if args.extension:
++        extensions_local_filtered = filter(
++            lambda ext: args.extension == ext.pname, extensions_local
++        )
++    else:
++        extensions_local_filtered = extensions_local
++
++    removed, init, updated = _diff_sets(
++        extensions_local_filtered, extensions_remote_filtered
++    )
++    updated = set(filter(_filter_updated, updated))
++
++    logger.info("initialized extensions:")
++    for ext in init:
++        logger.info(f"  {ext.pname} {ext.version}")
++    logger.info("removed extensions:")
++    for ext in removed:
++        logger.info(f"  {ext.pname} {ext.version}")
++    logger.info("updated extensions:")
++    for prev, new in updated:
++        logger.info(f"  {prev.pname} {prev.version} -> {new.version}")
++
++    for ext in removed:
++        extensions_local.remove(ext)
++        # TODO: Add additional check why this is removed
++        # TODO: Add an alias to extensions manual?
++        commit_msg = f"azure-cli-extensions.{ext.pname}: remove"
++        _write_extension_set(extension_file, extensions_local)
++        if args.commit:
++            _commit(repo, commit_msg, [extension_file])
++
++    for ext in init:
++        extensions_local.add(ext)
++        commit_msg = f"azure-cli-extensions.{ext.pname}: init at {ext.version}"
++        _write_extension_set(extension_file, extensions_local)
++        if args.commit:
++            _commit(repo, commit_msg, [extension_file])
++
++    for prev, new in updated:
++        extensions_local.remove(prev)
++        extensions_local.add(new)
++        commit_msg = (
++            f"azure-cli-extension.{prev.pname}: {prev.version} -> {new.version}"
++        )
++        _write_extension_set(extension_file, extensions_local)
++        if args.commit:
++            _commit(repo, commit_msg, [extension_file])
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/pkgs/by-name/az/azure-cli/package.nix b/pkgs/by-name/az/azure-cli/package.nix
+index a9167380ccaf..7f05a9e75e0b 100644
+--- a/pkgs/by-name/az/azure-cli/package.nix
++++ b/pkgs/by-name/az/azure-cli/package.nix
+@@ -10,6 +10,11 @@
+   python3,
+   writeScriptBin,
+ 
++  black,
++  isort,
++  mypy,
++  makeWrapper,
++
+   # Whether to include patches that enable placing certain behavior-defining
+   # configuration files in the Nix store.
+   withImmutableConfig ? true,
+@@ -387,6 +392,40 @@ py.pkgs.toPythonApplication (
+         echo "Extension was saved to \"extensions-generated.nix\" file."
+         echo "Move it to \"{nixpkgs}/pkgs/by-name/az/azure-cli/extensions-generated.nix\"."
+       '';
++
++      extensions-tool =
++        runCommand "azure-cli-extensions-tool"
++          {
++            src = ./extensions-tool.py;
++            nativeBuildInputs = [
++              black
++              isort
++              makeWrapper
++              mypy
++              python3
++            ];
++            meta.mainProgram = "extensions-tool";
++          }
++          ''
++            black --check --diff $src
++            # mypy --strict $src
++            isort --profile=black --check --diff $src
++
++            install -Dm755 $src $out/bin/extensions-tool
++
++            patchShebangs --build $out
++            wrapProgram $out/bin/extensions-tool \
++              --set PYTHONPATH "${
++                python3.pkgs.makePythonPath (
++                  with python3.pkgs;
++                  [
++                    packaging
++                    semver
++                    gitpython
++                  ]
++                )
++              }"
++          '';
+     };
+ 
+     meta = {

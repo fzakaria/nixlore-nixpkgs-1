@@ -1,44 +1,62 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sketchybar: apple_sdk-11 -> apple_sdk-15
-Date: Thu, 31 Oct 2024 14:33:45 +0000
-Message-ID: <352620.patch.52ba81f6c06e@nixpkgs.nixlore.dev>
-In-Reply-To: <352620@nixpkgs.nixlore.dev>
-References: <352620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.botorch: disable failing test on aarch64-darwin
+Date: Thu, 31 Oct 2024 14:33:57 +0000
+Message-ID: <352613.c2450042590@nixpkgs.nixlore.dev>
+In-Reply-To: <352613@nixpkgs.nixlore.dev>
+References: <352613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352620/commits/52ba81f6c06e69f53922b9ee24dc1c68ee627d7b
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352613#issuecomment-2450042590
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream uses availability checks for different features. Lets not hold
-back functionality by building with latest SDK available.
----
- pkgs/by-name/sk/sketchybar/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sk/sketchybar/package.nix b/pkgs/by-name/sk/sketchybar/package.nix
-index b08e4ca81607..c6c83ca298cd 100644
---- a/pkgs/by-name/sk/sketchybar/package.nix
-+++ b/pkgs/by-name/sk/sketchybar/package.nix
-@@ -3,8 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   nix-update-script,
--  apple-sdk_11,
--  darwinMinVersionHook,
-+  apple-sdk_15,
-   versionCheckHook,
- }:
- 
-@@ -30,8 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   buildInputs = [
--    apple-sdk_11
--    (darwinMinVersionHook "10.13")
-+    apple-sdk_15
-   ];
- 
-   makeFlags = [ target ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352613`
+
+---
+### `x86_64-linux`
+
+---
+### `aarch64-linux`
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+  :x: 4 packages failed to build:
+
+- python311Packages.ax-platform
+- python311Packages.ax-platform.dist
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+
+  :white_check_mark: 14 packages built:
+
+- python311Packages.botorch
+- python311Packages.botorch.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pyannote-pipeline
+- python311Packages.pyannote-pipeline.dist
+- python312Packages.botorch
+- python312Packages.botorch.dist
+- python312Packages.optuna
+- python312Packages.optuna.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist

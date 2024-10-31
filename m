@@ -1,24 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-doc: allow building without plugin
-Date: Sat, 05 Oct 2024 18:38:41 +0000
-Message-ID: <296523.c2395153227@nixpkgs.nixlore.dev>
-In-Reply-To: <296523@nixpkgs.nixlore.dev>
-References: <296523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beyond-all-reason: init at 1.2988.0
+Date: Thu, 31 Oct 2024 09:35:23 +0000
+Message-ID: <296531.rc1824150618@nixpkgs.nixlore.dev>
+In-Reply-To: <296531.patch.27be3069ae32@nixpkgs.nixlore.dev>
+References: <296531@nixpkgs.nixlore.dev> <296531.patch.27be3069ae32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296523#issuecomment-2395153227
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296531#discussion_r1824150618
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/be/beyond-all-reason/package.nix b/pkgs/by-name/be/beyond-all-reason/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  };
+> +
+> +  extraInstallCommands = let
+> +    appimageContents = appimageTools.extract { inherit name src; };
+> +    in ''
+> +      install -m 444 -D ${appimageContents}/${name}.desktop -t $out/share/applications
+> +      substituteInPlace $out/share/applications/${name}.desktop \
+> +        --replace 'Exec=AppRun' 'Exec=${name}'
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-296523-to-release-24.05 origin/release-24.05
-cd .worktree/backport-296523-to-release-24.05
-git switch --create backport-296523-to-release-24.05
-git cherry-pick -x ea4eb0d5743edddb8d92171a8505fb6209340772
+```suggestion
+        --replace-fail 'Exec=AppRun' 'Exec=${name}'
 ```

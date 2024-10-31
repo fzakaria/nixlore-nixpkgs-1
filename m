@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ispc: drop impure Xcode dependency
-Date: Thu, 31 Oct 2024 14:26:56 +0000
-Message-ID: <351544.c2450021096@nixpkgs.nixlore.dev>
-In-Reply-To: <351544@nixpkgs.nixlore.dev>
-References: <351544@nixpkgs.nixlore.dev>
+Subject: Re: Build failure on `staging-next`: `virtualboxHardened`
+Date: Thu, 31 Oct 2024 14:34:58 +0000
+Message-ID: <351413.closed.1730385298@nixpkgs.nixlore.dev>
+In-Reply-To: <351413@nixpkgs.nixlore.dev>
+References: <351413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351544#issuecomment-2450021096
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351413
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/title-the-darwin-sdks-have-been-updated/55295/1
+Closed.

@@ -1,15 +1,15 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] tree-wide: switch initrd generators back to gnu cpio
-Date: Thu, 31 Oct 2024 01:37:00 +0000
-Message-ID: <352498.merged.1730338620@nixpkgs.nixlore.dev>
-In-Reply-To: <352498@nixpkgs.nixlore.dev>
-References: <352498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cconv: link -liconv on darwin
+Date: Thu, 31 Oct 2024 01:38:02 +0000
+Message-ID: <352512.merged.1730338682@nixpkgs.nixlore.dev>
+In-Reply-To: <352512@nixpkgs.nixlore.dev>
+References: <352512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352512
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 216529c3c91599b553d0d4ace6e875261cf218ca.
+Merged into staging-next as 5a2dbe92de39725e302384e1033545da75207e95.

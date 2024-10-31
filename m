@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] python312Packages.mypy-boto3-appsync: 1.35.12 -> 1.35.52
-Date: Thu, 31 Oct 2024 14:42:28 +0000
-Message-ID: <352626.patch.cbaf55cbaee5@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] python312Packages.mypy-boto3-cleanrooms: 1.35.0 -> 1.35.51
+Date: Thu, 31 Oct 2024 14:42:29 +0000
+Message-ID: <352626.patch.2c6c149deb17@nixpkgs.nixlore.dev>
 In-Reply-To: <352626@nixpkgs.nixlore.dev>
 References: <352626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352626/commits/cbaf55cbaee5f169a3cbf011af44ae60a0aec2ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352626/commits/2c6c149deb175c89ba419ba32bde01dfa3310c62
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index b1aad1915273..1895d17a09f9 100644
+index 1895d17a09f9..a4f4d85819b6 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -134,8 +134,8 @@ rec {
-       "sha256-HK2Eh7uNihu+st+A51z+3uYlPacOkpp7Ic3+xIWHhJ0=";
+@@ -210,8 +210,8 @@ rec {
+       "sha256-O7mrqn+S0rDcOnhxXI10mB/NHzI+f23HqNXoO5gxiPc=";
  
-   mypy-boto3-appsync =
--    buildMypyBoto3Package "appsync" "1.35.12"
--      "sha256-mHIUStFvFUTvHYWdZUNcIIOI//vNACI0veXXNLAAOVY=";
-+    buildMypyBoto3Package "appsync" "1.35.52"
-+      "sha256-KT61EeM5e0ZioxRrWW0EbKdmDuEgsWbuZoWz9FGLIt0=";
+   mypy-boto3-cleanrooms =
+-    buildMypyBoto3Package "cleanrooms" "1.35.0"
+-      "sha256-+RAqaRHKax8sUaOoIaaT+HvW/EGir2daS+aqDWNoDwA=";
++    buildMypyBoto3Package "cleanrooms" "1.35.51"
++      "sha256-InSA/7IwpeCcIaPa/S+a3l+POGmcL1O5RG+ANPFfqrE=";
  
-   mypy-boto3-arc-zonal-shift =
-     buildMypyBoto3Package "arc-zonal-shift" "1.35.0"
+   mypy-boto3-cloud9 =
+     buildMypyBoto3Package "cloud9" "1.35.0"

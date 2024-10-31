@@ -1,15 +1,17 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] telegram-desktop: port derivation improvements from kotatogram-desktop
-Date: Thu, 31 Oct 2024 12:37:33 +0000
-Message-ID: <352359.c2449746264@nixpkgs.nixlore.dev>
-In-Reply-To: <352359@nixpkgs.nixlore.dev>
-References: <352359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita: 22 -> 22.2
+Date: Thu, 31 Oct 2024 12:37:45 +0000
+Message-ID: <352228.c2449746616@nixpkgs.nixlore.dev>
+In-Reply-To: <352228@nixpkgs.nixlore.dev>
+References: <352228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352359#issuecomment-2449746264
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352228#issuecomment-2449746616
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao would be nice if you give a review, I want to get this sooner to start working on rebasing telegram and kotatogram to the new macOS SDK handling before branch off so 24.11 includes all the features currently commented in macos.patch.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4783

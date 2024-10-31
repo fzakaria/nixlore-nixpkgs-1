@@ -1,47 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.158.2 -> 0.159.5
-Date: Thu, 31 Oct 2024 08:49:42 +0000
-Message-ID: <352420.c2449341896@nixpkgs.nixlore.dev>
-In-Reply-To: <352420@nixpkgs.nixlore.dev>
-References: <352420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] _389-ds-base: 2.4.6 -> 3.1.1
+Date: Thu, 31 Oct 2024 08:59:42 +0000
+Message-ID: <352353.c2449359493@nixpkgs.nixlore.dev>
+In-Reply-To: <352353@nixpkgs.nixlore.dev>
+References: <352353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352420#issuecomment-2449341896
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352353#issuecomment-2449359493
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352420`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zed-editor
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zed-editor
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- zed-editor
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- zed-editor
+@ofborg build _389-ds-base

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] galaxy-buds-client: mark package as broken
-Date: Thu, 31 Oct 2024 09:21:15 +0000
-Message-ID: <348520.c2449397752@nixpkgs.nixlore.dev>
-In-Reply-To: <348520@nixpkgs.nixlore.dev>
-References: <348520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.simple-websocket: 1.0.0 -> 1.1.0
+Date: Thu, 31 Oct 2024 10:56:57 +0000
+Message-ID: <348362.c2449575336@nixpkgs.nixlore.dev>
+In-Reply-To: <348362@nixpkgs.nixlore.dev>
+References: <348362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348520#issuecomment-2449397752
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348362#issuecomment-2449575336
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But it only fails on aarch64-linux?
+Cherry-picked into https://github.com/NixOS/nixpkgs/pull/349064

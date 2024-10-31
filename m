@@ -1,68 +1,51 @@
-From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lsyncd: update xnu include path; fix darwin
-Date: Thu, 31 Oct 2024 00:35:46 +0000
-Message-ID: <352506.patch.0da0d8f50841@nixpkgs.nixlore.dev>
-In-Reply-To: <352506@nixpkgs.nixlore.dev>
-References: <352506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xar: fix Linux build on staging-next
+Date: Thu, 31 Oct 2024 00:37:52 +0000
+Message-ID: <352507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352506/commits/0da0d8f508416a8067cf0a0d65d93c5e0c0d95d0
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352507
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/sync/lsyncd/default.nix | 13 ++++++++++---
- pkgs/top-level/all-packages.nix                     |  1 -
- 2 files changed, 10 insertions(+), 4 deletions(-)
+Adds an alternate implementation of `F_GETPATH` for Linux. Avoids rebuilds on Darwin. Fixes failure on staging-next https://github.com/NixOS/nixpkgs/pull/348827. I tested that it builds. It would be good if a Linux user could confirm this is the right approach.
 
-diff --git a/pkgs/applications/networking/sync/lsyncd/default.nix b/pkgs/applications/networking/sync/lsyncd/default.nix
-index 66fa5665ccaf..8468749b7eaa 100644
---- a/pkgs/applications/networking/sync/lsyncd/default.nix
-+++ b/pkgs/applications/networking/sync/lsyncd/default.nix
-@@ -1,6 +1,9 @@
- { lib, stdenv, fetchFromGitHub, cmake, lua, pkg-config, rsync,
--  asciidoc, libxml2, docbook_xml_dtd_45, docbook_xsl, libxslt, xnu }:
-+asciidoc, libxml2, docbook_xml_dtd_45, docbook_xsl, libxslt, apple-sdk_11 }:
- 
-+let
-+  xnu = apple-sdk_11.sourceRelease "xnu";
-+in
- stdenv.mkDerivation rec {
-   pname = "lsyncd";
-   version = "2.3.1";
-@@ -19,7 +22,11 @@ stdenv.mkDerivation rec {
- 
-   # Special flags needed on Darwin:
-   # https://github.com/axkibe/lsyncd/blob/42413cabbedca429d55a5378f6e830f191f3cc86/INSTALL#L51
--  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [ "-DWITH_INOTIFY=OFF" "-DWITH_FSEVENTS=ON" "-DXNU_DIR=${xnu}/include" ];
-+  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    "-DWITH_INOTIFY=OFF"
-+    "-DWITH_FSEVENTS=ON"
-+    "-DXNU_DIR=${xnu}"
-+  ];
- 
-   dontUseCmakeBuildDir = true;
- 
-@@ -28,7 +35,7 @@ stdenv.mkDerivation rec {
-     rsync
-     lua
-     asciidoc libxml2 docbook_xml_dtd_45 docbook_xsl libxslt
--  ];
-+  ] ++ lib.optional stdenv.hostPlatform.isDarwin apple-sdk_11;
- 
-   meta = with lib; {
-     homepage = "https://github.com/axkibe/lsyncd";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e62ac36a9367..c4078b2e648b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9144,7 +9144,6 @@ with pkgs;
-   lsdvd = callPackage ../tools/cd-dvd/lsdvd { };
- 
-   lsyncd = callPackage ../applications/networking/sync/lsyncd {
--    inherit (darwin) xnu;
-     lua = lua5_2_compat;
-   };
- 
+- https://hydra.nixos.org/build/275380931
+
+Closes #352453.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352507
+base-commit: 8e8f317319386b8df07e5008e38aa6efb136dbba

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hiddify-app: init at 2.5.7-unstable-2024-10-30
-Date: Thu, 31 Oct 2024 01:56:16 +0000
-Message-ID: <352012.merged.1730339776@nixpkgs.nixlore.dev>
-In-Reply-To: <352012@nixpkgs.nixlore.dev>
-References: <352012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jellyfin: 10.9.11 -> 10.10.0
+Date: Thu, 31 Oct 2024 04:29:39 +0000
+Message-ID: <351966.c2448990073@nixpkgs.nixlore.dev>
+In-Reply-To: <351966@nixpkgs.nixlore.dev>
+References: <351966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352012
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351966#issuecomment-2448990073
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f1754a74e079e8173fa794443088913a6f6102d.
+Yea I think my nix store is messed up :p oh well.

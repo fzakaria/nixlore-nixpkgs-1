@@ -1,41 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.python-ipmi: 0.5.5 -> 0.5.7
-Date: Thu, 31 Oct 2024 22:41:38 +0000
-Message-ID: <352730.patch.fd0bb4f5d422@nixpkgs.nixlore.dev>
-In-Reply-To: <352730@nixpkgs.nixlore.dev>
-References: <352730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jankyborders: switch to apple-sdk_11
+Date: Thu, 31 Oct 2024 22:43:38 +0000
+Message-ID: <352631.c2450974991@nixpkgs.nixlore.dev>
+In-Reply-To: <352631@nixpkgs.nixlore.dev>
+References: <352631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352730/commits/fd0bb4f5d42290abbd0d5d044d05e8fb6a6a7404
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352631#issuecomment-2450974991
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kontron/python-ipmi/compare/refs/tags/0.5.5...0.5.7
----
- pkgs/development/python-modules/python-ipmi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python-ipmi/default.nix b/pkgs/development/python-modules/python-ipmi/default.nix
-index 2e644fa1dc82..af7cd125befb 100644
---- a/pkgs/development/python-modules/python-ipmi/default.nix
-+++ b/pkgs/development/python-modules/python-ipmi/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-ipmi";
--  version = "0.5.5";
-+  version = "0.5.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "kontron";
-     repo = "python-ipmi";
-     rev = "refs/tags/${version}";
--    hash = "sha256-G5FcFHtyN8bXMjj/yfJgzcfmV1mxQ9lu3GM3XMeTWVU=";
-+    hash = "sha256-vwjVUkTeVC1On1I1BtM0kBbne6CbX/6Os1+HA8WN9jU=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352631`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jankyborders
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jankyborders

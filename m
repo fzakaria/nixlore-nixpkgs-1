@@ -1,17 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2024-10-15
-Date: Thu, 31 Oct 2024 12:04:37 +0000
-Message-ID: <348827.c2449688111@nixpkgs.nixlore.dev>
-In-Reply-To: <348827@nixpkgs.nixlore.dev>
-References: <348827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lzfse: modernize derivation
+Date: Thu, 31 Oct 2024 12:44:39 +0000
+Message-ID: <348766.rc1824390474@nixpkgs.nixlore.dev>
+In-Reply-To: <348766.patch.6540042e2767@nixpkgs.nixlore.dev>
+References: <348766@nixpkgs.nixlore.dev> <348766.patch.6540042e2767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348827#issuecomment-2449688111
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348766#discussion_r1824390474
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `virtualbox*` are broken, blocking the nixos-unstable channel, I'm afraid.
-  https://hydra.nixos.org/build/276715853
-  maintainers: @svanderburg, @friedrichaltheide, @blitz
+> diff --git a/pkgs/by-name/lz/lzfse/package.nix b/pkgs/by-name/lz/lzfse/package.nix
+> @@ -1,29 +1,33 @@
+> [...]
+>    version = "1.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "lzfse";
+>      repo = "lzfse";
+> -    rev = "lzfse-${version}";
+> -    sha256 = "1mfh6y6vpvxsdwmqmfbkqkwvxc0pz2dqqc72c6fk9sbsrxxaghd5";
+> +    rev = "88e2d2788b4021d0b2eb9fe2d97352ae9190f128";
+
+```suggestion
+    rev = "lzfse-${finalAttrs.version}";
+```

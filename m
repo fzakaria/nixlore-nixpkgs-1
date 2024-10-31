@@ -1,47 +1,53 @@
-From: "AveryanAlex" <AveryanAlex@users.noreply.github.com>
+From: "AveryanAlex" <alex@averyan.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sphinx-sitemap: 2.5.1 -> 2.6.0
-Date: Thu, 31 Oct 2024 17:59:45 +0000
-Message-ID: <352676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sphinx-sitemap: 2.5.1 -> 2.6.0
+Date: Thu, 31 Oct 2024 17:59:46 +0000
+Message-ID: <352676.patch.515d8061f0e3@nixpkgs.nixlore.dev>
+In-Reply-To: <352676@nixpkgs.nixlore.dev>
+References: <352676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352676/commits/515d8061f0e3c6fa1086c5bb3b739c7026c884b9
 X-GitHub-Login: AveryanAlex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jdillard/sphinx-sitemap/releases/tag/v2.6.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/sphinx-sitemap/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352676
-base-commit: e99719836d6a3aff0cf4b601339427e2cd91404c
+diff --git a/pkgs/development/python-modules/sphinx-sitemap/default.nix b/pkgs/development/python-modules/sphinx-sitemap/default.nix
+index 918282c97679..f2ad32e67a43 100644
+--- a/pkgs/development/python-modules/sphinx-sitemap/default.nix
++++ b/pkgs/development/python-modules/sphinx-sitemap/default.nix
+@@ -5,11 +5,12 @@
+   setuptools,
+   sphinx,
+   sphinx-pytest,
++  defusedxml,
+   pytestCheckHook,
+ }:
+ let
+   pname = "sphinx-sitemap";
+-  version = "2.5.1";
++  version = "2.6.0";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -19,7 +20,7 @@ buildPythonPackage {
+     owner = "jdillard";
+     repo = "sphinx-sitemap";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-R8nAaEPd2vQs9Z0Fa5yvTP0KP3O+DnIJLPeISZ10Xtk=";
++    hash = "sha256-RERa+/MVug2OQ/FAXS4LOQHB4eEuIW2rwcdZUOrr6g8=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];
+@@ -29,6 +30,7 @@ buildPythonPackage {
+   nativeCheckInputs = [
+     pytestCheckHook
+     sphinx-pytest
++    defusedxml
+   ];
+ 
+   meta = with lib; {

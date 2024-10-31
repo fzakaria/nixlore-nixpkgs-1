@@ -1,30 +1,41 @@
-From: "Mikhail Klementev" <root@dumpstack.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/auto-upgrade: add bash to path
-Date: Thu, 31 Oct 2024 08:48:26 +0000
-Message-ID: <352569.patch.9d2abb5dfea4@nixpkgs.nixlore.dev>
-In-Reply-To: <352569@nixpkgs.nixlore.dev>
-References: <352569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apptainer: 1.3.4 -> 1.3.5
+Date: Thu, 31 Oct 2024 08:58:56 +0000
+Message-ID: <352568.c2449358188@nixpkgs.nixlore.dev>
+In-Reply-To: <352568@nixpkgs.nixlore.dev>
+References: <352568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352569/commits/9d2abb5dfea4a5c5f49dadc4f70fc6e978d8f941
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352568#issuecomment-2449358188
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/auto-upgrade.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-index c995016d85c7..273fa664b126 100644
---- a/nixos/modules/tasks/auto-upgrade.nix
-+++ b/nixos/modules/tasks/auto-upgrade.nix
-@@ -194,6 +194,7 @@ in {
-       } // config.networking.proxy.envVars;
- 
-       path = with pkgs; [
-+        bash
-         coreutils
-         gnutar
-         xz.bin
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352568`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- apptainer
+- apptainer-overriden-nixos
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- apptainer
+- apptainer-overriden-nixos
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

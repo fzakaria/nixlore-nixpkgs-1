@@ -1,47 +1,30 @@
-From: "haruki-nikaidou" <haruki-nikaidou@users.noreply.github.com>
+From: "haruki-nikaidou" <nharuki@tuta.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sea-orm-cli: add NikaidouHaruki as a maintainer
-Date: Thu, 31 Oct 2024 18:29:19 +0000
-Message-ID: <352685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sea-orm-cli: add NikaidouHaruki as a maintainer
+Date: Thu, 31 Oct 2024 18:29:20 +0000
+Message-ID: <352685.patch.7b7150da159c@nixpkgs.nixlore.dev>
+In-Reply-To: <352685@nixpkgs.nixlore.dev>
+References: <352685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352685/commits/7b7150da159ca8608168767d5e5103e68dada3f4
 X-GitHub-Login: haruki-nikaidou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just add myself into the maintainers of `sea-orm-cli`. I had maintained this package a few days before.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/sea-orm-cli/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352685
-base-commit: 9c8b5395e7ba0c8e37ffe3940b2f67e786ca3675
+diff --git a/pkgs/development/tools/sea-orm-cli/default.nix b/pkgs/development/tools/sea-orm-cli/default.nix
+index 6e9df125e3bb..9766fff58f54 100644
+--- a/pkgs/development/tools/sea-orm-cli/default.nix
++++ b/pkgs/development/tools/sea-orm-cli/default.nix
+@@ -26,6 +26,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://www.sea-ql.org/SeaORM";
+     description = " Command line utility for SeaORM";
+     license = with licenses; [ mit /* or */ asl20 ];
+-    maintainers = with maintainers; [ traxys ];
++    maintainers = with maintainers; [ traxys NikaidouHaruki ];
+   };
+ }

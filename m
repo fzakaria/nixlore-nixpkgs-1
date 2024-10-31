@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emmertex" <emmertex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.uiprotect: 6.3.1 -> 6.3.2
-Date: Thu, 31 Oct 2024 08:15:10 +0000
-Message-ID: <352495.merged.1730362510@nixpkgs.nixlore.dev>
-In-Reply-To: <352495@nixpkgs.nixlore.dev>
-References: <352495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Immich update -> 1.119.1
+Date: Thu, 31 Oct 2024 08:15:30 +0000
+Message-ID: <352535.c2449285510@nixpkgs.nixlore.dev>
+In-Reply-To: <352535@nixpkgs.nixlore.dev>
+References: <352535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352495
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352535#issuecomment-2449285510
+X-GitHub-Login: emmertex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d3afcb70a2c8f473378187211deb2c6a13df3bc.
+https://github.com/NixOS/nixpkgs/pull/352155 
+Sorry, did not see this.

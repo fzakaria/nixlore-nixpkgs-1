@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gamescope cannot be used to launch Steam games
-Date: Thu, 31 Oct 2024 08:02:52 +0000
-Message-ID: <351516.c2449265865@nixpkgs.nixlore.dev>
-In-Reply-To: <351516@nixpkgs.nixlore.dev>
-References: <351516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprsunset: init at 0-unstable-2024-10-08
+Date: Thu, 31 Oct 2024 08:04:14 +0000
+Message-ID: <351466.c2449268023@nixpkgs.nixlore.dev>
+In-Reply-To: <351466@nixpkgs.nixlore.dev>
+References: <351466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351516#issuecomment-2449265865
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351466#issuecomment-2449268023
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the issue is likely that you're mixing channels. You can't do that right now with graphical applications. Please build your entire system from one channel.
+It is already available in nixos-unstable, as can be seen here https://nixpk.gs/pr-tracker.html?pr=351466.
+
+> Also, any news on `home-manager` support? I have made a [request](https://github.com/nix-community/home-manager/issues/5983)
+
+This will happen if anyone has the need and the time to implement it. You can give it a shot in the meantime.

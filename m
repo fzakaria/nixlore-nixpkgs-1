@@ -1,47 +1,56 @@
-From: "Yaya" <github@uwu.is>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/22] electron-chromedriver_32: 32.1.1 -> 32.1.2
-Date: Thu, 31 Oct 2024 19:10:41 +0000
-Message-ID: <352693.patch.965983145c14@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/22] electron-chromedriver_33: init at 33.0.0
+Date: Thu, 31 Oct 2024 19:10:42 +0000
+Message-ID: <352693.patch.839a871567ba@nixpkgs.nixlore.dev>
 In-Reply-To: <352693@nixpkgs.nixlore.dev>
 References: <352693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352693/commits/965983145c14a4343b6d4fbd4b34dc013edcaf65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352693/commits/839a871567ba954068d29821b5f8120ea93451b6
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v32.1.2
-- Diff: https://github.com/electron/electron/compare/refs/tags/v32.1.1...v32.1.2
-
-(cherry picked from commit c6ce5bd4ab657df958ebd6f38723f81c5546a661)
+(cherry picked from commit 34c5e9c983b61b8ccaf54f7ce11c5885a84cf61a)
 ---
- .../tools/electron/chromedriver/info.json          | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../development/tools/electron/chromedriver/info.json | 11 +++++++++++
+ pkgs/top-level/all-packages.nix                       |  4 +++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index f80b67c66eaf..3cb6b6a756c5 100644
+index 3cb6b6a756c5..19d501b36dd1 100644
 --- a/pkgs/development/tools/electron/chromedriver/info.json
 +++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -34,13 +34,13 @@
-     },
-     "32": {
-         "hashes": {
--            "aarch64-darwin": "3fff987133294dcc18420500292bdfc32b452cfcf72f2e89af96404aa566aa27",
--            "aarch64-linux": "cfd75fdd5ec2bc86483b0779f241f98f775b74e4b75407a08b3755103304421a",
--            "armv7l-linux": "469d23434bca0f8bd4def7d3d9d3e9ff30dfa29e65450bac88cbbc0ae1ffc09c",
--            "headers": "0gw7yvj9i3kwmxbjj6w4l442saac3pcn3g7m42kvbpbwbfds1h4d",
--            "x86_64-darwin": "2b0e23c214580716dbeedd7b6bccc2b8994cbaa7827fa34208ed22ccb4ccdf77",
--            "x86_64-linux": "5d824770f97216138a209f268fbcab3de64bc967046ed9ad92ec0059abef184f"
-+            "aarch64-darwin": "7fb7b8736fcd9dbde92628e4aa951fd2c54d3136bf20c1821ce2a1b85fef3046",
-+            "aarch64-linux": "405664c1b6529cd6c2af65778f2c84bfe262ad0b8d9d044a39d2eff2ed218828",
-+            "armv7l-linux": "32682f487ed9307d0f40d35c4b998cee75272effd228093be3e008ca7b39e16e",
-+            "headers": "19x1hyrzkakcrq49sfvzhhz05hi1iagzl2i3h4rfijrhy9jcv4sk",
-+            "x86_64-darwin": "a9e43916cbe91c9a905f2bf38d326d5dc462c3d8a7d88f52c25c1e7c1b9ce7cc",
-+            "x86_64-linux": "d98aa7a90ebfe519700e47fa6bcb94a157483fac615920c5ee467dcc41c46702"
+@@ -42,5 +42,16 @@
+             "x86_64-linux": "d98aa7a90ebfe519700e47fa6bcb94a157483fac615920c5ee467dcc41c46702"
          },
--        "version": "32.1.1"
-+        "version": "32.1.2"
+         "version": "32.1.2"
++    },
++    "33": {
++        "hashes": {
++            "aarch64-darwin": "c0717f7dc5a2e3f99688389e643e9dc2e513a948df537abadc24230e1c93a1a3",
++            "aarch64-linux": "32887c18a8acb0d36eba6e3d9d9f763dda9155f98a948958b446681b9da63ed3",
++            "armv7l-linux": "c52961bcc5d2764d8a144a4fc2b9c25e904c8345deec9253dcaca7d560508a56",
++            "headers": "0hzlsjay23hl6sn2gk87cqx8mra13y1ldjq6lgxy041xwfingv7f",
++            "x86_64-darwin": "13086ff2417512f9c87982857e67f25ee05f55e3bb18b5d373264c153a50e166",
++            "x86_64-linux": "b07f166b53bdf64282e8ba73bf6a6bc86844dd38c183ee7ecbad5d281ee380ea"
++        },
++        "version": "33.0.0"
      }
  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f8005465d199..28cfdc210bfe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17989,7 +17989,9 @@ with pkgs;
+     electron-chromedriver_29
+     electron-chromedriver_30
+     electron-chromedriver_31
+-    electron-chromedriver_32;
++    electron-chromedriver_32
++    electron-chromedriver_33
++    ;
+ 
+   electron_24 = electron_24-bin;
+   electron_27 = electron_27-bin;

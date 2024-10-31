@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qt6.qtModule: support finalAttrs
-Date: Thu, 31 Oct 2024 19:52:03 +0000
-Message-ID: <352466.rc1825090475@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 19:53:04 +0000
+Message-ID: <352466.rc1825091445@nixpkgs.nixlore.dev>
 In-Reply-To: <352466.rc1823758871@nixpkgs.nixlore.dev>
 References: <352466@nixpkgs.nixlore.dev> <352466.rc1823758871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352466#discussion_r1825090475
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352466#discussion_r1825091445
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      mkdir -p "$out/lib/qt-6/plugins"
 > +      ln -s "${finalAttrs.finalPackage}/lib/qt-6/plugins" "$out/lib/qt-6/plugins"
 
-`qtwayland` exposes an API for writing Wayland compositors that at least one thing in the tree uses, so we do risk undeclared dependencies if we propagate all of it.
+That's a risk we can take.

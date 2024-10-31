@@ -1,58 +1,60 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] ride: use apple-sdk_11
-Date: Thu, 31 Oct 2024 19:36:30 +0000
-Message-ID: <352699.patch.c7af6b765b7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] en-croissant: use apple-sdk_11
+Date: Thu, 31 Oct 2024 19:36:31 +0000
+Message-ID: <352699.patch.f0a0f60e2597@nixpkgs.nixlore.dev>
 In-Reply-To: <352699@nixpkgs.nixlore.dev>
 References: <352699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352699/commits/c7af6b765b7bf822d288096f9824af9ca0f02396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352699/commits/f0a0f60e2597140c6933fb150925004d4b103237
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ri/ride/package.nix | 20 +++++++-------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
+ pkgs/by-name/en/en-croissant/package.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/ri/ride/package.nix b/pkgs/by-name/ri/ride/package.nix
-index 360a3bfcb164..f2f8ca1a978a 100644
---- a/pkgs/by-name/ri/ride/package.nix
-+++ b/pkgs/by-name/ri/ride/package.nix
-@@ -12,7 +12,7 @@
-   copyDesktopItems,
-   makeDesktopItem,
-   electron,
--  cctools,
+diff --git a/pkgs/by-name/en/en-croissant/package.nix b/pkgs/by-name/en/en-croissant/package.nix
+index 31bd99b51b8f..e29246d2a5d5 100644
+--- a/pkgs/by-name/en/en-croissant/package.nix
++++ b/pkgs/by-name/en/en-croissant/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   stdenv,
+-  overrideSDK,
+   rustPlatform,
+   fetchFromGitHub,
+ 
+@@ -16,15 +15,10 @@
+   libsoup,
+   webkitgtk_4_0,
+   gst_all_1,
+-  darwin,
 +  apple-sdk_11,
  }:
  
- buildNpmPackage rec {
-@@ -65,20 +65,14 @@ buildNpmPackage rec {
-     popd
-   '';
+-let
+-  buildRustPackage = rustPlatform.buildRustPackage.override {
+-    stdenv = if stdenv.hostPlatform.isDarwin then overrideSDK stdenv "11.0" else stdenv;
+-  };
+-in
+-buildRustPackage rec {
++rustPlatform.buildRustPackage rec {
+   pname = "en-croissant";
+   version = "0.11.1";
  
--  nativeBuildInputs =
--    [
--      zip
--      makeWrapper
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [ copyDesktopItems ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ];
-+  nativeBuildInputs = [
-+    zip
-+    makeWrapper
-+  ] ++ lib.optionals stdenv.hostPlatform.isLinux [ copyDesktopItems ];
+@@ -72,10 +66,7 @@ buildRustPackage rec {
+       gst_all_1.gst-plugins-bad
+       gst_all_1.gst-plugins-good
+     ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      darwin.apple_sdk_11_0.frameworks.Cocoa
+-      darwin.apple_sdk_11_0.frameworks.WebKit
+-    ];
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_11 ];
  
--  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_11 ];
+   doCheck = false; # many scoring tests fail
  
--  # Fix error: no member named 'aligned_alloc' in the global namespace
--  env.NIX_CFLAGS_COMPILE = lib.optionalString (
--    stdenv.hostPlatform.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinSdkVersion "11.0"
--  ) "-D_LIBCPP_HAS_NO_LIBRARY_ALIGNED_ALLOCATION=1";
-+  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
-   # our patch adds the platform detecting build option
-   npmBuildFlags = "self";

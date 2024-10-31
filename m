@@ -1,17 +1,15 @@
-From: "ibbem" <ibbem@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-generate-config: Use the Firefox module
-Date: Thu, 31 Oct 2024 19:16:54 +0000
-Message-ID: <287614.c2450644493@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 20:40:38 +0000
+Message-ID: <287614.merged.1730407238@nixpkgs.nixlore.dev>
 In-Reply-To: <287614@nixpkgs.nixlore.dev>
 References: <287614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287614#issuecomment-2450644493
-X-GitHub-Login: ibbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287614
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, for the late response, I haven't had the time yet.
-
-Thanks for rebasing @Scrumplex.
+Merged into master as b92edf1104c47016385e85c87c2d953cf5cd2f98.

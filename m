@@ -1,82 +1,56 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] libsForQt5.accounts-qml-module: Enable qdoc docs
-Date: Thu, 31 Oct 2024 13:07:56 +0000
-Message-ID: <352601.patch.4442e5ac9161@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] lomiri.u1db-qt: Enable qdoc docs
+Date: Thu, 31 Oct 2024 13:07:57 +0000
+Message-ID: <352601.patch.eeea8d648db2@nixpkgs.nixlore.dev>
 In-Reply-To: <352601@nixpkgs.nixlore.dev>
 References: <352601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352601/commits/4442e5ac9161ba2379297fb39bd8b56ef3855bd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352601/commits/eeea8d648db2f1bf64daf3efda503c56d673fd12
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/accounts-qml-module/default.nix | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ pkgs/desktops/lomiri/development/u1db-qt/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/accounts-qml-module/default.nix b/pkgs/development/libraries/accounts-qml-module/default.nix
-index 858f9c0d57b8..cf0a5b7e8d0b 100644
---- a/pkgs/development/libraries/accounts-qml-module/default.nix
-+++ b/pkgs/development/libraries/accounts-qml-module/default.nix
-@@ -7,6 +7,7 @@
- , qmake
- , qtbase
- , qtdeclarative
-+, qttools
- , signond
- , xvfb-run
+diff --git a/pkgs/desktops/lomiri/development/u1db-qt/default.nix b/pkgs/desktops/lomiri/development/u1db-qt/default.nix
+index 9bba0d914c7a..536b4f9c78dd 100644
+--- a/pkgs/desktops/lomiri/development/u1db-qt/default.nix
++++ b/pkgs/desktops/lomiri/development/u1db-qt/default.nix
+@@ -10,6 +10,7 @@
+   pkg-config,
+   qtbase,
+   qtdeclarative,
++  qttools,
  }:
-@@ -22,11 +23,20 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-ZpnkZauowLPBnO3DDDtG/x07XoQGVNqEF8AQB5TZK84=";
-   };
  
-+  outputs = [
-+    "out"
+ stdenv.mkDerivation (finalAttrs: {
+@@ -26,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+   outputs = [
+     "out"
+     "dev"
 +    "doc"
-+  ];
-+
-   postPatch = ''
-     substituteInPlace src/src.pro \
-       --replace '$$[QT_INSTALL_BINS]/qmlplugindump' 'qmlplugindump' \
-       --replace '$$[QT_INSTALL_QML]' '${placeholder "out"}/${qtbase.qtQmlPrefix}'
+     "examples"
+   ];
  
-+    # Find qdoc
-+    substituteInPlace doc/doc.pri \
-+      --replace-fail 'QDOC = $$[QT_INSTALL_BINS]/qdoc' 'QDOC = qdoc'
-+
-     # Don't install test binary
-     sed -i tests/tst_plugin.pro \
-       -e '/TARGET = tst_plugin/a INSTALLS -= target'
-@@ -41,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -56,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
      pkg-config
-     qmake
      qtdeclarative # qmlplugindump
 +    qttools # qdoc
    ];
  
    buildInputs = [
-@@ -57,11 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -66,8 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeCheckInputs = [ dbus-test-runner ];
+ 
+   cmakeFlags = [
+-    # Needs qdoc, see https://github.com/NixOS/nixpkgs/pull/245379
+-    (lib.cmakeBool "BUILD_DOCS" false)
++    (lib.cmakeBool "BUILD_DOCS" true)
+   ];
  
    dontWrapQtApps = true;
- 
--  qmakeFlags = [
--    # Needs qdoc, https://github.com/NixOS/nixpkgs/pull/245379
--    "CONFIG+=no_docs"
--  ];
--
-   postConfigure = ''
-     make qmake_all
-   '';
-@@ -78,6 +84,10 @@ stdenv.mkDerivation (finalAttrs: {
-     export QT_PLUGIN_PATH=${lib.getBin qtbase}/${qtbase.qtPluginPrefix}
-   '';
- 
-+  postFixup = ''
-+    moveToOutput share/accounts-qml-module/doc $doc
-+  '';
-+
-   meta = with lib; {
-     description = "QML bindings for libaccounts-qt + libsignon-qt";
-     homepage = "https://gitlab.com/accounts-sso/accounts-qml-module";

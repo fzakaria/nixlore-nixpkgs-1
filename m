@@ -1,35 +1,34 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] neovim: improve lpeg patch for darwin
-Date: Thu, 31 Oct 2024 12:54:02 +0000
-Message-ID: <351423.c2449776237@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 12:54:11 +0000
+Message-ID: <351423.c2449776511@nixpkgs.nixlore.dev>
 In-Reply-To: <351423@nixpkgs.nixlore.dev>
 References: <351423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351423#issuecomment-2449776237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351423#issuecomment-2449776511
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### `x86_64-darwin`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 351423`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 5 packages marked as broken and skipped:
+  :fast_forward: 4 packages marked as broken and skipped:
 
 - lua52Packages.neotest
 - lua53Packages.neotest
 - lua54Packages.neotest
-- lua54Packages.sqlite
 - luajitPackages.neotest
 
-  :white_check_mark: 1982 packages built:
+  :x: 4 packages failed to build:
+
+- vimPlugins.vimproc-vim
+- vimPlugins.vimshell-vim
+- vimPluginsUpdater
+- vimacs
+
+  :white_check_mark: 1971 packages built:
 
 - gnvim
 - lua51Packages.haskell-tools-nvim
@@ -50,6 +49,7 @@ Command: `nixpkgs-review pr 351423`
 - lua53Packages.nlua
 - lua53Packages.sqlite
 - lua54Packages.nlua
+- lua54Packages.sqlite
 - luajitPackages.haskell-tools-nvim
 - luajitPackages.lz-n
 - luajitPackages.lze
@@ -63,14 +63,10 @@ Command: `nixpkgs-review pr 351423`
 - luajitPackages.rustaceanvim
 - luajitPackages.sqlite
 - lunarvim
-- neovide
 - neovim
 - neovim-qt
 - neovim-qt-unwrapped
-- neovim-remote
-- neovim-remote.dist
 - neovim-unwrapped
-- neovim-unwrapped.debug
 - nvimpager
 - panvimdoc
 - vim-startuptime
@@ -733,7 +729,6 @@ Command: `nixpkgs-review pr 351423`
 - vimPlugins.molten-nvim
 - vimPlugins.monokai-pro-nvim
 - vimPlugins.moonscript-vim
-- vimPlugins.moveline-nvim
 - vimPlugins.mru
 - vimPlugins.multicursors-nvim
 - vimPlugins.nabla-nvim
@@ -865,7 +860,6 @@ Command: `nixpkgs-review pr 351423`
 - vimPlugins.nvim-dap-rr
 - vimPlugins.nvim-dap-ui
 - vimPlugins.nvim-dap-virtual-text
-- vimPlugins.nvim-dbee
 - vimPlugins.nvim-docs-view
 - vimPlugins.nvim-expand-expr
 - vimPlugins.nvim-fzf
@@ -1407,7 +1401,6 @@ Command: `nixpkgs-review pr 351423`
 - vimPlugins.statuscol-nvim
 - vimPlugins.stay-centered-nvim
 - vimPlugins.styler-nvim
-- vimPlugins.stylish-nvim
 - vimPlugins.substitute-nvim
 - vimPlugins.substrata-nvim
 - vimPlugins.supermaven-nvim
@@ -1944,7 +1937,6 @@ Command: `nixpkgs-review pr 351423`
 - vimPlugins.vim-wordmotion
 - vimPlugins.vim-wordy
 - vimPlugins.vim-xdebug
-- vimPlugins.vim-xkbswitch
 - vimPlugins.vim-xtabline
 - vimPlugins.vim-yaml
 - vimPlugins.vim-yapf
@@ -1961,9 +1953,7 @@ Command: `nixpkgs-review pr 351423`
 - vimPlugins.vimfiler-vim
 - vimPlugins.vimoutliner
 - vimPlugins.vimpreviewpandoc
-- vimPlugins.vimproc-vim
 - vimPlugins.vimsence
-- vimPlugins.vimshell-vim
 - vimPlugins.vimspector
 - vimPlugins.vimtex
 - vimPlugins.vimux
@@ -2011,21 +2001,26 @@ Command: `nixpkgs-review pr 351423`
 - vimPlugins.zk-nvim
 - vimPlugins.zoomwintab-vim
 - vimPlugins.zoxide-vim
-- vimPluginsUpdater
-- vimacs
 
 ---
-### `aarch64-linux`
+### `aarch64-darwin`
 
-  :fast_forward: 5 packages marked as broken and skipped:
+  :fast_forward: 4 packages marked as broken and skipped:
 
 - lua52Packages.neotest
 - lua53Packages.neotest
 - lua54Packages.neotest
-- lua54Packages.sqlite
 - luajitPackages.neotest
 
-  :white_check_mark: 1979 packages built:
+  :x: 5 packages failed to build:
+
+- neovide
+- vimPlugins.vimproc-vim
+- vimPlugins.vimshell-vim
+- vimPluginsUpdater
+- vimacs
+
+  :white_check_mark: 1971 packages built:
 
 - gnvim
 - lua51Packages.haskell-tools-nvim
@@ -2046,6 +2041,7 @@ Command: `nixpkgs-review pr 351423`
 - lua53Packages.nlua
 - lua53Packages.sqlite
 - lua54Packages.nlua
+- lua54Packages.sqlite
 - luajitPackages.haskell-tools-nvim
 - luajitPackages.lz-n
 - luajitPackages.lze
@@ -2059,14 +2055,10 @@ Command: `nixpkgs-review pr 351423`
 - luajitPackages.rustaceanvim
 - luajitPackages.sqlite
 - lunarvim
-- neovide
 - neovim
 - neovim-qt
 - neovim-qt-unwrapped
-- neovim-remote
-- neovim-remote.dist
 - neovim-unwrapped
-- neovim-unwrapped.debug
 - nvimpager
 - panvimdoc
 - vim-startuptime
@@ -2253,6 +2245,7 @@ Command: `nixpkgs-review pr 351423`
 - vimPlugins.cmp-snippy
 - vimPlugins.cmp-spell
 - vimPlugins.cmp-tabby
+- vimPlugins.cmp-tabnine
 - vimPlugins.cmp-tmux
 - vimPlugins.cmp-treesitter
 - vimPlugins.cmp-under-comparator
@@ -2331,12 +2324,14 @@ Command: `nixpkgs-review pr 351423`
 - vimPlugins.committia-vim
 - vimPlugins.compe-conjure
 - vimPlugins.compe-latex-symbols
+- vimPlugins.compe-tabnine
 - vimPlugins.compe-zsh
 - vimPlugins.competitest-nvim
 - vimPlugins.compiler-explorer-nvim
 - vimPlugins.compiler-nvim
 - vimPlugins.completion-buffers
 - vimPlugins.completion-nvim
+- vimPlugins.completion-tabnine
 - vimPlugins.completion-treesitter
 - vimPlugins.concealedyank-vim
 - vimPlugins.conflict-marker-vim
@@ -2726,7 +2721,6 @@ Command: `nixpkgs-review pr 351423`
 - vimPlugins.molten-nvim
 - vimPlugins.monokai-pro-nvim
 - vimPlugins.moonscript-vim
-- vimPlugins.moveline-nvim
 - vimPlugins.mru
 - vimPlugins.multicursors-nvim
 - vimPlugins.nabla-nvim
@@ -2858,7 +2852,6 @@ Command: `nixpkgs-review pr 351423`
 - vimPlugins.nvim-dap-rr
 - vimPlugins.nvim-dap-ui
 - vimPlugins.nvim-dap-virtual-text
-- vimPlugins.nvim-dbee
 - vimPlugins.nvim-docs-view
 - vimPlugins.nvim-expand-expr
 - vimPlugins.nvim-fzf
@@ -3400,7 +3393,6 @@ Command: `nixpkgs-review pr 351423`
 - vimPlugins.statuscol-nvim
 - vimPlugins.stay-centered-nvim
 - vimPlugins.styler-nvim
-- vimPlugins.stylish-nvim
 - vimPlugins.substitute-nvim
 - vimPlugins.substrata-nvim
 - vimPlugins.supermaven-nvim
@@ -3937,7 +3929,6 @@ Command: `nixpkgs-review pr 351423`
 - vimPlugins.vim-wordmotion
 - vimPlugins.vim-wordy
 - vimPlugins.vim-xdebug
-- vimPlugins.vim-xkbswitch
 - vimPlugins.vim-xtabline
 - vimPlugins.vim-yaml
 - vimPlugins.vim-yapf
@@ -3954,9 +3945,7 @@ Command: `nixpkgs-review pr 351423`
 - vimPlugins.vimfiler-vim
 - vimPlugins.vimoutliner
 - vimPlugins.vimpreviewpandoc
-- vimPlugins.vimproc-vim
 - vimPlugins.vimsence
-- vimPlugins.vimshell-vim
 - vimPlugins.vimspector
 - vimPlugins.vimtex
 - vimPlugins.vimux
@@ -4004,5 +3993,3 @@ Command: `nixpkgs-review pr 351423`
 - vimPlugins.zk-nvim
 - vimPlugins.zoomwintab-vim
 - vimPlugins.zoxide-vim
-- vimPluginsUpdater
-- vimacs

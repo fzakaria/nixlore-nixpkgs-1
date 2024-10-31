@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylyzer: 0.0.67 -> 0.0.68
-Date: Thu, 31 Oct 2024 13:42:33 +0000
-Message-ID: <349970.merged.1730382153@nixpkgs.nixlore.dev>
-In-Reply-To: <349970@nixpkgs.nixlore.dev>
-References: <349970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libsidplayfp: 2.9.0 -> 2.10.1, modernise
+Date: Thu, 31 Oct 2024 16:40:03 +0000
+Message-ID: <349889.merged.1730392803@nixpkgs.nixlore.dev>
+In-Reply-To: <349889@nixpkgs.nixlore.dev>
+References: <349889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349970
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349889
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 870ac8293a3614e9280c95d0e92374113d508b09.
+Merged into master as e84e2650b12c568055e9b422a4236fc4fcab0ae2.

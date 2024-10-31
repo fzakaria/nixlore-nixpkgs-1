@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.climate_group: init at 1.0.7
-Date: Thu, 31 Oct 2024 00:26:08 +0000
-Message-ID: <352265.merged.1730334368@nixpkgs.nixlore.dev>
-In-Reply-To: <352265@nixpkgs.nixlore.dev>
-References: <352265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Transmission: add `darwin` .dmg and .app
+Date: Thu, 31 Oct 2024 00:27:45 +0000
+Message-ID: <352502.c2448732199@nixpkgs.nixlore.dev>
+In-Reply-To: <352502@nixpkgs.nixlore.dev>
+References: <352502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352265
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352502#issuecomment-2448732199
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61c7ae416c34701a465fb343997f243752ab5414.
+Do we not build the macOS UI for Transmission? I think it should be quite easy to do so, and I would prefer it to bifurcating things with a new binary package like this, which tends to cause issues (the Signal packaging is quite a pain to deal with right now).

@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libsidplayfp: 2.9.0 -> 2.10.1, modernise
-Date: Thu, 31 Oct 2024 16:40:03 +0000
-Message-ID: <349889.merged.1730392803@nixpkgs.nixlore.dev>
-In-Reply-To: <349889@nixpkgs.nixlore.dev>
-References: <349889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tutanota-desktop: 235.240718.0 -> 250.241025.0
+Date: Thu, 31 Oct 2024 17:19:00 +0000
+Message-ID: <349778.merged.1730395140@nixpkgs.nixlore.dev>
+In-Reply-To: <349778@nixpkgs.nixlore.dev>
+References: <349778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349889
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349778
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e84e2650b12c568055e9b422a4236fc4fcab0ae2.
+Merged into master as 81bc750cc903d7003f125da7349adee739e8c152.

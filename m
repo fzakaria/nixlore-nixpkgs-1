@@ -1,49 +1,75 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/release{,-combined}: drop the VirtualBox OVA
-Date: Thu, 31 Oct 2024 13:38:17 +0000
-Message-ID: <352603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/release{,-combined}: drop the VirtualBox OVA
+Date: Thu, 31 Oct 2024 13:38:18 +0000
+Message-ID: <352603.patch.c0aaeb7ff3e0@nixpkgs.nixlore.dev>
+In-Reply-To: <352603@nixpkgs.nixlore.dev>
+References: <352603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352603/commits/c0aaeb7ff3e0a707e4fd966c1c121cb8f4c6f97b
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-VirtualBox has been broken for over a week on `staging-next`.
-
-See https://github.com/NixOS/nixos-channel-scripts/pull/75.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../installing-virtualbox-guest.section.md        |  6 ++----
+ nixos/release-combined.nix                        |  1 -
+ nixos/release.nix                                 | 15 ---------------
+ 3 files changed, 2 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352603
-base-commit: c520c086d7d4e4fd6990038c2da497cc810f7017
+diff --git a/nixos/doc/manual/installation/installing-virtualbox-guest.section.md b/nixos/doc/manual/installation/installing-virtualbox-guest.section.md
+index 415119bd8c89..a887a923e57f 100644
+--- a/nixos/doc/manual/installation/installing-virtualbox-guest.section.md
++++ b/nixos/doc/manual/installation/installing-virtualbox-guest.section.md
+@@ -1,10 +1,8 @@
+ # Installing in a VirtualBox guest {#sec-installing-virtualbox-guest}
+ 
+ Installing NixOS into a VirtualBox guest is convenient for users who
+-want to try NixOS without installing it on bare metal. If you want to
+-use a pre-made VirtualBox appliance, it is available at [the downloads
+-page](https://nixos.org/download/#nixos-virtualbox). If you want to set
+-up a VirtualBox guest manually, follow these instructions:
++want to try NixOS without installing it on bare metal. If you want to set
++up a VirtualBox guest, follow these instructions:
+ 
+ 1.  Add a New Machine in VirtualBox with OS Type "Linux / Other Linux"
+ 
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index 0724d51b1971..06403e0fe81e 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -53,7 +53,6 @@ in rec {
+         (onFullSupported "nixos.iso_plasma6")
+         (onFullSupported "nixos.iso_gnome")
+         (onFullSupported "nixos.manual")
+-        (onSystems ["x86_64-linux"] "nixos.ova")
+         (onSystems ["aarch64-linux"] "nixos.sd_image")
+         (onFullSupported "nixos.tests.acme")
+         (onSystems ["x86_64-linux"] "nixos.tests.boot.biosCdrom")
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 797a07ec575e..67fb96740007 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -230,21 +230,6 @@ in rec {
+     inherit system;
+   });
+ 
+-  # A bootable VirtualBox virtual appliance as an OVA file (i.e. packaged OVF).
+-  ova = forMatchingSystems [ "x86_64-linux" ] (system:
+-
+-    with import ./.. { inherit system; };
+-
+-    hydraJob ((import lib/eval-config.nix {
+-      inherit system;
+-      modules =
+-        [ versionModule
+-          ./modules/installer/virtualbox-demo.nix
+-        ];
+-    }).config.system.build.virtualBoxOVA)
+-
+-  );
+-
+   # KVM image for proxmox in VMA format
+   proxmoxImage = forMatchingSystems [ "x86_64-linux" ] (system:
+     with import ./.. { inherit system; };

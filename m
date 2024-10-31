@@ -1,49 +1,38 @@
-From: "wfdewith" <wfdewith@users.noreply.github.com>
+From: "Wim de With" <wf@dewith.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix NixOS tests for various Prometheus exporters
-Date: Thu, 31 Oct 2024 13:11:34 +0000
-Message-ID: <352602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] prometheus-pgbouncer-exporter: 0.10.0 -> 0.10.2
+Date: Thu, 31 Oct 2024 13:11:35 +0000
+Message-ID: <352602.patch.bde2af72dda7@nixpkgs.nixlore.dev>
+In-Reply-To: <352602@nixpkgs.nixlore.dev>
+References: <352602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352602/commits/bde2af72dda75741d883c66065614f9590cd190d
 X-GitHub-Login: wfdewith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* [prometheus-pgbouncer-exporter: 0.10.0 -> 0.10.2](https://github.com/NixOS/nixpkgs/commit/bde2af72dda75741d883c66065614f9590cd190d): solves an issue with PostgreSQL compatibility.
-* [prometheus-surfboard-exporter: fix module vendoring](https://github.com/NixOS/nixpkgs/commit/1b6b600470842ea582814b468a17d622ed7dadd4): replaces Go module trick that no longer works in Go 1.23.
-* [nixos/tests/prometheus-exporters/lnd: fix bitcoind configuration](https://github.com/NixOS/nixpkgs/commit/44b35795df5f6834c6b17fa8fd43600c57620122): fixes the `bitcoind` configuration to avoid a breaking change.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/monitoring/prometheus/pgbouncer-exporter.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352602
-base-commit: fb6cb137b6face921f93e64c64ac502e10b71089
+diff --git a/pkgs/servers/monitoring/prometheus/pgbouncer-exporter.nix b/pkgs/servers/monitoring/prometheus/pgbouncer-exporter.nix
+index 4bb0c595162f..d55bebea8aef 100644
+--- a/pkgs/servers/monitoring/prometheus/pgbouncer-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/pgbouncer-exporter.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "pgbouncer-exporter";
+-  version = "0.10.0";
++  version = "0.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "prometheus-community";
+     repo = "pgbouncer_exporter";
+     rev = "v${version}";
+-    hash = "sha256-9Sa9BimyKwYTjh0ELlDlUS3kc5gnkK1i7xiO84vVPYA=";
++    hash = "sha256-8ChYYJIHdzH2vWxqnzS6sz9fDeLe+Y29fzia3/aBkgc=";
+   };
+ 
+   vendorHash = "sha256-PjoS56MdYpDOuSTHHo5lGL9KlWlu3ycA08qim8jrnSU=";

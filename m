@@ -1,17 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling Geoclue2 should enable services.avahi
-Date: Wed, 30 Oct 2024 23:55:02 +0000
-Message-ID: <329522.c2448693154@nixpkgs.nixlore.dev>
-In-Reply-To: <329522@nixpkgs.nixlore.dev>
-References: <329522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] borgmatic-exporter: init at 0.2.5
+Date: Thu, 31 Oct 2024 15:31:54 +0000
+Message-ID: <329180.r2408308977@nixpkgs.nixlore.dev>
+In-Reply-To: <329180@nixpkgs.nixlore.dev>
+References: <329180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329522#issuecomment-2448693154
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329180#pullrequestreview-2408308977
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original problem was #321121, but it looks like this can still be handled better. Maybe NMEA should be disabled by default, since most desktops & laptops don't have GPS tracking. It would at least get rid of this misleading error for most users.
+Approved.
 
-Then if GPS support is really needed, and NMEA is explicitly enabled, Avahi could be automatically enabled.
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

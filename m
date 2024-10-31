@@ -1,37 +1,57 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_04/10]_gnome-sudoku:_47.0_=E2=86=92_47.1.1?=
-Date: Thu, 31 Oct 2024 15:16:27 +0000
-Message-ID: <352637.patch.67fc4abb7e80@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] totem: Require libx11 1.8
+Date: Thu, 31 Oct 2024 15:16:28 +0000
+Message-ID: <352637.patch.534a10253460@nixpkgs.nixlore.dev>
 In-Reply-To: <352637@nixpkgs.nixlore.dev>
 References: <352637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352637/commits/67fc4abb7e8090f2a5a1b9635e06c21751bf9bb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352637/commits/534a10253460398bcec01e539fc84ed38eccfb18
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-sudoku/-/compare/47.0...47.1.1
+I assume the version requirement is the only reason we revert these patches.
 ---
- pkgs/by-name/gn/gnome-sudoku/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/to/totem/package.nix | 20 --------------------
+ 1 file changed, 20 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-sudoku/package.nix b/pkgs/by-name/gn/gnome-sudoku/package.nix
-index bf33b00d976d..62aba7d70d4c 100644
---- a/pkgs/by-name/gn/gnome-sudoku/package.nix
-+++ b/pkgs/by-name/gn/gnome-sudoku/package.nix
-@@ -22,11 +22,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-sudoku";
--  version = "47.0";
-+  version = "47.1.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-sudoku/${lib.versions.major version}/gnome-sudoku-${version}.tar.xz";
--    hash = "sha256-sTu+wgi/LgD+O3Ux+oTyZQqSItXLTD4L4JfTsi81clw=";
-+    hash = "sha256-RyW0KDZGaysqzF5RZrU9jrEczd4lh9tofK+MjUc+uIk=";
+diff --git a/pkgs/by-name/to/totem/package.nix b/pkgs/by-name/to/totem/package.nix
+index 8baa3f884c80..e2f3434a6c15 100644
+--- a/pkgs/by-name/to/totem/package.nix
++++ b/pkgs/by-name/to/totem/package.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchurl
+-, fetchpatch
+ , meson
+ , ninja
+ , gettext
+@@ -39,25 +38,6 @@ stdenv.mkDerivation rec {
+     hash = "sha256-s202VZKLWJZGKk05+Dtq1m0328nJnc6wLqii43OUpB4=";
    };
  
+-  patches = [
+-    # Lower X11 dependency version since we do not have it.
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/totem/-/commit/140d9eea70c3101ef3234abb4de5974cb84b13db.patch";
+-      hash = "sha256-ohppxqMiH8Ksc9B2e3AXighfM6KVN+RNXYL+fLELSN8=";
+-      revert = true;
+-    })
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/totem/-/commit/2610b4536f73493587e4a5a38e01c9961fcabb96.patch";
+-      hash = "sha256-nPfzS+LQuAlyQOz67hCdtx93w2frhgWlg1KGX5bEU38=";
+-      revert = true;
+-    })
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/totem/-/commit/5b871aee5292f25bbf39dca18045732e979e7a68.patch";
+-      hash = "sha256-LqQLdgyZkIVc+/hQ5sdBLqhtjCVIMDSs9tjVXwMFodg=";
+-      revert = true;
+-    })
+-  ];
+-
    nativeBuildInputs = [
+     meson
+     ninja

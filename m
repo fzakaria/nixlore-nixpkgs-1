@@ -1,24 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] telegram-desktop: port derivation improvements from kotatogram-desktop
-Date: Thu, 31 Oct 2024 19:54:28 +0000
-Message-ID: <352359.rc1825092734@nixpkgs.nixlore.dev>
-In-Reply-To: <352359.rc1825064270@nixpkgs.nixlore.dev>
-References: <352359@nixpkgs.nixlore.dev> <352359.rc1825064270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qt6.qtModule: support finalAttrs
+Date: Thu, 31 Oct 2024 20:00:27 +0000
+Message-ID: <352466.rc1825098627@nixpkgs.nixlore.dev>
+In-Reply-To: <352466.rc1823758871@nixpkgs.nixlore.dev>
+References: <352466@nixpkgs.nixlore.dev> <352466.rc1823758871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352359#discussion_r1825092734
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352466#discussion_r1825098627
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-> @@ -54,36 +56,50 @@ stdenv.mkDerivation {
->      })
->    ];
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
+> @@ -257,6 +258,13 @@ stdenv.mkDerivation rec {
 >  
-> +  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-> +    substituteInPlace src/modules/desktop_capture/linux/wayland/egl_dmabuf.cc \
-> +      --replace '"libEGL.so.1"' '"${libGL}/lib/libEGL.so.1"' \
+>    dontWrapQtApps = true;
+>  
+> +  passthru = {
+> +    plugins = runCommand "${finalAttrs.finalPackage.name}-only-plugins" { } ''
+> +      mkdir -p "$out/lib/qt-6/plugins"
+> +      ln -s "${finalAttrs.finalPackage}/lib/qt-6/plugins" "$out/lib/qt-6/plugins"
 
-`lib.getLib` always selects the correct _lib_ output (that is falling back to `out` if `lib` is not there)
+I can move the symlinking directly in to the wrapper if this is not wanted, if we propagate just out as it currently is we might propagating a partially broken package
+
+Please remember env bloat is bad

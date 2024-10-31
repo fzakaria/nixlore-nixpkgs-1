@@ -1,27 +1,53 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "kjkent" <kjkent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprsome: init at 0.1.12
-Date: Thu, 31 Oct 2024 19:45:35 +0000
-Message-ID: <352677.r2408918680@nixpkgs.nixlore.dev>
-In-Reply-To: <352677@nixpkgs.nixlore.dev>
-References: <352677@nixpkgs.nixlore.dev>
+Subject: sshd prevents adding options to user
+Date: Thu, 31 Oct 2024 19:47:52 +0000
+Message-ID: <352702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352677#pullrequestreview-2408918680
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352702
+X-GitHub-Login: kjkent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Their own [README.md](https://github.com/sopa0/hyprsome/blob/master/README.md#alternatives) says:
-> ### Alternatives
-> https://github.com/Duckonaut/split-monitor-workspaces leverages the plugin system, is more feature rich and seems better maintained
+_Apologies in advance if this is intended behavior or my lack of Nix understanding._
 
-And [split-monitor-workspaces](https://github.com/Duckonaut/split-monitor-workspaces#special-thanks):
-> [hyprsome](https://github.com/sopa0/hyprsome): An earlier project of similar nature
+### Describe the bug
 
-Sure you don't want to add the other one? ;)
+Adding options to a user causes NixOS to fail to build with:
+```text
+ error: The option `users.users' in module `/nix/store/wb6agba4kfsxpbnb5hzlq58vkjzvbsk6-source/nixos/modules/services/networking/ssh/sshd.nix' would be a parent of the following options, but its type `attribute set of (submodule)' does not support nested options.
+        - option(s) with prefix `users.users.kjkent' in module `/nix/store/hmdz2jljr24d6aassl32j4fdq6ycvgbn-source/user'
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add the following to NixOS flake config
+```Nix
+options = {
+    users.users.${user} = with lib; {
+      email = mkOption { type = types.str; };
+    };
+};
+```
+### Expected behavior
+sshd does not interfere with adding an option to a user spec
 
-How can I check version 0.1.12 is `rev = "985e1a3b03b5118c98c03983f60ea9f74775858c";`?
+### Screenshots
+If applicable, add screenshots to help explain your problem.
 
-You missed https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
-> When adding yourself as maintainer in the same pull request, make a separate commit with the message maintainers: add <handle>. Add the commit before those making changes to the package or module. See Nixpkgs Maintainers for details.
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352702

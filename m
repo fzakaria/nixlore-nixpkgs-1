@@ -1,34 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Transmission: add `darwin` .dmg and .app
-Date: Thu, 31 Oct 2024 10:13:17 +0000
-Message-ID: <352502.rc1824207436@nixpkgs.nixlore.dev>
-In-Reply-To: <352502.r2407552107@nixpkgs.nixlore.dev>
-References: <352502@nixpkgs.nixlore.dev> <352502.r2407552107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.158.2 -> 0.159.5
+Date: Thu, 31 Oct 2024 10:14:12 +0000
+Message-ID: <352420.c2449500151@nixpkgs.nixlore.dev>
+In-Reply-To: <352420@nixpkgs.nixlore.dev>
+References: <352420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352502#discussion_r1824207436
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352420#issuecomment-2449500151
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/transmission_4-macos-bin/package.nix b/pkgs/by-name/tr/transmission_4-macos-bin/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    license = with licenses; [
-> +      gpl2Plus
-> +      mit
-> +    ];
-> +    maintainers = with maintainers; [ fbettag ];
-> +    platforms = platforms.darwin;
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> +  };
+> Builds fine for me on aarch64-darwin:
 
-I think there is value in re-using the `transmission` packages `meta`:
-```suggestion
-  meta = transmission.meta // (with lib; {
-    maintainers = with maintainers; [ fbettag ];
-    platforms = platforms.darwin;
-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-  });
-```
+Thanks ! I'll merge then.

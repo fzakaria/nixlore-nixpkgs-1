@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] epson-escpr2: 1.2.18 -> 1.2.20
-Date: Thu, 31 Oct 2024 13:28:38 +0000
-Message-ID: <352572.merged.1730381318@nixpkgs.nixlore.dev>
-In-Reply-To: <352572@nixpkgs.nixlore.dev>
-References: <352572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lacuscore: 1.11.0 -> 1.11.3
+Date: Thu, 31 Oct 2024 13:31:38 +0000
+Message-ID: <352563.merged.1730381498@nixpkgs.nixlore.dev>
+In-Reply-To: <352563@nixpkgs.nixlore.dev>
+References: <352563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352572
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352563
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 9706f4dd0e516de529fbd15bb8337e4a10d53307.
+Merged into master as a4b0daa0e5697107ffd100e97ca9a3f3a1eff74d.

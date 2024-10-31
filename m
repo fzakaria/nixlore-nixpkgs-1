@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsForQt5.qtbase: fix Darwin build by removing obsolete patches
-Date: Thu, 31 Oct 2024 14:26:59 +0000
-Message-ID: <351984.c2450021276@nixpkgs.nixlore.dev>
-In-Reply-To: <351984@nixpkgs.nixlore.dev>
-References: <351984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: switch to apple-sdk_13
+Date: Thu, 31 Oct 2024 14:27:00 +0000
+Message-ID: <351778.c2450021351@nixpkgs.nixlore.dev>
+In-Reply-To: <351778@nixpkgs.nixlore.dev>
+References: <351778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351984#issuecomment-2450021276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351778#issuecomment-2450021351
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

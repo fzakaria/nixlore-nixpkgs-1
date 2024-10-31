@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xorg crashes at startup, starting graphical session impossible
-Date: Thu, 31 Oct 2024 20:16:08 +0000
-Message-ID: <352328.c2450737949@nixpkgs.nixlore.dev>
-In-Reply-To: <352328@nixpkgs.nixlore.dev>
-References: <352328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.eigenpy: 3.10.0 -> 3.10.1
+Date: Thu, 31 Oct 2024 20:17:51 +0000
+Message-ID: <352449.merged.1730405871@nixpkgs.nixlore.dev>
+In-Reply-To: <352449@nixpkgs.nixlore.dev>
+References: <352449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352328#issuecomment-2450737949
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352449
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please `nixos-rebuild boot` and then reboot.
-
-Are you mixing nixpkgs revisions?
+Merged into master as ff01e150af9988a907164e5c5ba937dfb5e53d5c.

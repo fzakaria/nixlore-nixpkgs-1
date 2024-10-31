@@ -1,47 +1,94 @@
-From: "pta2002" <pta2002@users.noreply.github.com>
+From: "Pedro Alves" <pta2002@pta2002.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-lovelace-components.bubble-card: init at 2.2.4
-Date: Thu, 31 Oct 2024 12:09:17 +0000
-Message-ID: <352588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bubble-card: init at 2.2.4
+Date: Thu, 31 Oct 2024 12:09:18 +0000
+Message-ID: <352588.patch.a6b938fef5dc@nixpkgs.nixlore.dev>
+In-Reply-To: <352588@nixpkgs.nixlore.dev>
+References: <352588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352588/commits/a6b938fef5dc1b16c7e9f38bad1221ba7ffb30d6
 X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaged [bubble-card](https://github.com/Clooos/Bubble-Card), a custom home assistant lovelace component.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix               |  6 +++
+ .../bubble-card/default.nix                   | 37 +++++++++++++++++++
+ .../custom-lovelace-modules/default.nix       |  2 +
+ 3 files changed, 45 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352588
-base-commit: c2863402320821460b82dd03226e440a185d0530
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c5fa6ec444af..c8d4731ae2b1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17596,6 +17596,12 @@
+     githubId = 43755002;
+     name = "Dmitriy P";
+   };
++  pta2002 = {
++    email = "pta2002@pta2002.com";
++    github = "pta2002";
++    githubId = 7443916;
++    name = "Pedro Alves";
++  };
+   ptival = {
+     email = "valentin.robert.42@gmail.com";
+     github = "Ptival";
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/default.nix
+new file mode 100644
+index 000000000000..dfd8d36061fa
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/default.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "bubble-card";
++  version = "2.2.4";
++
++  dontBuild = true;
++
++  src = fetchFromGitHub {
++    owner = "Clooos";
++    repo = "Bubble-Card";
++    rev = "v${version}";
++    hash = "sha256-vsgu1hvtlppADvaFLeB4xQHbP3wBc6H4p5HbeS3JY80=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    install -m0644 dist/bubble-card.js $out
++    install -m0644 dist/bubble-pop-up-fix.js $out
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    changelog = "https://github.com/Clooos/bubble-card/releases/tag/v${version}";
++    description = "Bubble Card is a minimalist card collection for Home Assistant with a nice pop-up touch.";
++    homepage = "https://github.com/Clooos/Bubble-Card";
++    license = licenses.mit;
++    maintainers = with maintainers; [ pta2002 ];
++  };
++}
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
+index 6271c3681bb1..29260ceb90d6 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
+@@ -9,6 +9,8 @@
+ 
+   atomic-calendar-revive = callPackage ./atomic-calendar-revive { };
+ 
++  bubble-card = callPackage ./bubble-card { };
++
+   button-card = callPackage ./button-card { };
+ 
+   card-mod = callPackage ./card-mod { };

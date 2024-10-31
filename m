@@ -1,19 +1,31 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zfp: fix build
-Date: Thu, 31 Oct 2024 11:55:44 +0000
-Message-ID: <352340.c2449673091@nixpkgs.nixlore.dev>
-In-Reply-To: <352340@nixpkgs.nixlore.dev>
-References: <352340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: 0.4.1 -> 0.5.0
+Date: Thu, 31 Oct 2024 11:58:05 +0000
+Message-ID: <352462.r2407745923@nixpkgs.nixlore.dev>
+In-Reply-To: <352462@nixpkgs.nixlore.dev>
+References: <352462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352340#issuecomment-2449673091
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352462#pullrequestreview-2407745923
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zi3m5f distutils was moved to setuptools from python312.
+Approved.
 
-https://docs.python.org/zh-cn/3.10/library/distutils.html
+## `nixpkgs-review` result
 
-Some submodule of distutils are moved to other place and distutils itself was moved to setuptools._distutils
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352462`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.blink-cmp
+- vimPluginsUpdater
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

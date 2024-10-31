@@ -1,19 +1,21 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "ahirner" <ahirner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprsunset: init at 0-unstable-2024-10-08
-Date: Thu, 31 Oct 2024 08:04:14 +0000
-Message-ID: <351466.c2449268023@nixpkgs.nixlore.dev>
-In-Reply-To: <351466@nixpkgs.nixlore.dev>
-References: <351466@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_edgedb:_5.4.1_=E2=86=92_5.5.2?=
+Date: Thu, 31 Oct 2024 08:06:32 +0000
+Message-ID: <351464.c2449271774@nixpkgs.nixlore.dev>
+In-Reply-To: <351464@nixpkgs.nixlore.dev>
+References: <351464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351466#issuecomment-2449268023
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351464#issuecomment-2449271774
+X-GitHub-Login: ahirner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is already available in nixos-unstable, as can be seen here https://nixpk.gs/pr-tracker.html?pr=351466.
+@samueltardieu Thx!
+Can you amend the commit by including the Diff: https://github.com/edgedb/edgedb-cli/compare/v5.4.1...v5.5.2?
+C.f.: https://github.com/NixOS/nixpkgs/pull/304413#issuecomment-2058185193
 
-> Also, any news on `home-manager` support? I have made a [request](https://github.com/nix-community/home-manager/issues/5983)
+> ofborg-eval-darwin failed
 
-This will happen if anyone has the need and the time to implement it. You can give it a shot in the meantime.
+PR works on darwin x86. I don't know enough about offborg. Maybe it's just flaky and works next time.

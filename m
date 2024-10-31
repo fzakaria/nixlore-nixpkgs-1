@@ -1,38 +1,17 @@
-From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apbs: add libutil for darwin
-Date: Thu, 31 Oct 2024 01:48:13 +0000
-Message-ID: <352515.patch.8fa1386a9869@nixpkgs.nixlore.dev>
-In-Reply-To: <352515@nixpkgs.nixlore.dev>
-References: <352515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.ocrmypdf: 16.5.0 -> 16.6.2
+Date: Thu, 31 Oct 2024 01:49:02 +0000
+Message-ID: <352270.c2448853128@nixpkgs.nixlore.dev>
+In-Reply-To: <352270@nixpkgs.nixlore.dev>
+References: <352270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352515/commits/8fa1386a9869a03da4ecd9ffc00b629c910a086e
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352270#issuecomment-2448853128
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/apbs/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Upstream doesn't support that version yet https://github.com/paperless-ngx/paperless-ngx/blob/702ab1b77aa643a508702d180efe3c19aced50ce/Pipfile#L40 but I assume they will probably soonish. Not sure if that breaks things but I could imagine it. Since paperless-ngx has an option to archive the originals, I would think the devs would disable or ignore this behavior. 
 
-diff --git a/pkgs/applications/science/chemistry/apbs/default.nix b/pkgs/applications/science/chemistry/apbs/default.nix
-index 766e4dcbd557..87cd5fed1373 100644
---- a/pkgs/applications/science/chemistry/apbs/default.nix
-+++ b/pkgs/applications/science/chemistry/apbs/default.nix
-@@ -8,6 +8,7 @@
- , python3
- , libintl
- , libiconv
-+, darwin
- }:
- let
-   # this is a fork version of fetk (http://www.fetk.org/)
-@@ -87,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     libintl
-     libiconv
-+    darwin.libutil
-   ];
- 
-   cmakeFlags = [
+Edit: so we would want to set invalidate_digital_signatures. Lets rather wait a bit or fix it upstream then ignoring the test.

@@ -1,15 +1,29 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bambu-studio: 01.09.00.70 -> 01.09.07.52
-Date: Wed, 30 Oct 2024 22:37:50 +0000
-Message-ID: <348091.merged.1730327870@nixpkgs.nixlore.dev>
-In-Reply-To: <348091@nixpkgs.nixlore.dev>
-References: <348091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trilium-next: init at 0.90.4
+Date: Thu, 31 Oct 2024 08:14:45 +0000
+Message-ID: <348144.rc1824049757@nixpkgs.nixlore.dev>
+In-Reply-To: <348144.patch.d891e2f1d258@nixpkgs.nixlore.dev>
+References: <348144@nixpkgs.nixlore.dev> <348144.patch.d891e2f1d258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348091
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348144#discussion_r1824049757
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0b2f3b50a69ea21397fa8d7078306206fe7e28f.
+> diff --git a/pkgs/applications/office/trilium-next/desktop.nix b/pkgs/applications/office/trilium-next/desktop.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +    installPhase = ''
+> +      mkdir -p $out/Applications
+> +      cp -r *.app $out/Applications
+> +    '';
+> +  };
+> +
+> +in
+> +if stdenv.isDarwin then darwin else linux
+
+```suggestion
+if stdenv.hostPlatform.isDarwin then darwin else linux
+```

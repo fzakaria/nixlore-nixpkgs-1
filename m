@@ -1,56 +1,49 @@
-From: "Collin Diekvoss" <Collin@Diekvoss.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update surrealdb options for v2
-Date: Thu, 31 Oct 2024 18:21:25 +0000
-Message-ID: <352681.patch.1b82e17fcab8@nixpkgs.nixlore.dev>
-In-Reply-To: <352681@nixpkgs.nixlore.dev>
-References: <352681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] execline: add `withDocs` flag, `execline-minimal` variant; lib/systems: use `execline-minimal` for emulator
+Date: Thu, 31 Oct 2024 18:22:18 +0000
+Message-ID: <352682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352681/commits/1b82e17fcab8f77abdbd2acc0f95508307af00ec
-X-GitHub-Login: ToyVo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352682
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/surrealdb.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+Considerably reduces the closure size of things that use emulators for non‐cross.
 
-diff --git a/nixos/modules/services/databases/surrealdb.nix b/nixos/modules/services/databases/surrealdb.nix
-index b88129ebc6f4..d38b7b311f1f 100644
---- a/nixos/modules/services/databases/surrealdb.nix
-+++ b/nixos/modules/services/databases/surrealdb.nix
-@@ -14,9 +14,9 @@ in {
-         type = lib.types.str;
-         description = ''
-           The path that surrealdb will write data to. Use null for in-memory.
--          Can be one of "memory", "file://:path", "tikv://:addr".
-+          Can be one of "memory", "rocksdb://:path", "surrealkv://:path", "tikv://:addr", "fdb://:addr".
-         '';
--        default = "file:///var/lib/surrealdb/";
-+        default = "rocksdb:///var/lib/surrealdb/";
-         example = "memory";
-       };
- 
-@@ -41,10 +41,9 @@ in {
-       extraFlags = lib.mkOption {
-         type = lib.types.listOf lib.types.str;
-         default = [];
--        example = [ "--allow-all" "--auth" "--user root" "--pass root" ];
-+        example = [ "--allow-all" "--user" "root" "--pass" "root" ];
-         description = ''
--          Specify a list of additional command line flags,
--          which get escaped and are then passed to surrealdb.
-+          Specify a list of additional command line flags.
-         '';
-       };
-     };
-@@ -61,7 +60,7 @@ in {
-       after = [ "network.target" ];
- 
-       serviceConfig = {
--        ExecStart = "${cfg.package}/bin/surreal start --bind ${cfg.host}:${toString cfg.port} ${lib.escapeShellArgs cfg.extraFlags} -- ${cfg.dbPath}";
-+        ExecStart = "${cfg.package}/bin/surreal start --bind ${cfg.host}:${toString cfg.port} ${lib.strings.concatStringsSep " " cfg.extraFlags} -- ${cfg.dbPath}";
-         DynamicUser = true;
-         Restart = "on-failure";
-         StateDirectory = "surrealdb";
+(Can’t be merged until the periodic merge goes through.)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352682
+base-commit: 336ffcf0e4b22b198fec3bc9dbcb410c67e17947

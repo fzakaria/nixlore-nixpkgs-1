@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pythonqwt: init at 0.12.7
-Date: Mon, 21 Oct 2024 02:18:05 +0000
-Message-ID: <327446.merged.1729477085@nixpkgs.nixlore.dev>
-In-Reply-To: <327446@nixpkgs.nixlore.dev>
-References: <327446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/qemu-common: fix cross to x86_64
+Date: Thu, 31 Oct 2024 13:59:15 +0000
+Message-ID: <327349.r2408063319@nixpkgs.nixlore.dev>
+In-Reply-To: <327349@nixpkgs.nixlore.dev>
+References: <327349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327446
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327349#pullrequestreview-2408063319
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4a6d8806a4f08919bcd7f935a35252dcff0e711.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

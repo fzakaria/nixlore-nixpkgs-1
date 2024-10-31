@@ -1,47 +1,44 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liburing: 2.7 -> 2.8
-Date: Thu, 31 Oct 2024 14:37:11 +0000
-Message-ID: <352622@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] yabai: modernize
+Date: Thu, 31 Oct 2024 14:37:12 +0000
+Message-ID: <352621.patch.550d4a2af43d@nixpkgs.nixlore.dev>
+In-Reply-To: <352621@nixpkgs.nixlore.dev>
+References: <352621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352622
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352621/commits/550d4a2af43d74f0fded665f01f3b4651af835d7
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes musl, among other things.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ya/yabai/package.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352622
-base-commit: f00f17fe6a4d5d94ac704e922426e476c3b6c29e
+diff --git a/pkgs/by-name/ya/yabai/package.nix b/pkgs/by-name/ya/yabai/package.nix
+index c2386ab526d7..89b6f4fe197c 100644
+--- a/pkgs/by-name/ya/yabai/package.nix
++++ b/pkgs/by-name/ya/yabai/package.nix
+@@ -20,11 +20,6 @@ stdenv.mkDerivation (finalAttrs: {
+     finalAttrs.passthru.sources.${stdenv.hostPlatform.system}
+       or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+-  env = {
+-    # silence service.h error
+-    NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
+-  };
+-
+   nativeBuildInputs =
+     [ installShellFiles ]
+     ++ lib.optionals stdenv.hostPlatform.isx86_64 [
+@@ -58,8 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+         # Since multilib doesn't work on darwin i dont know of a better way of handling this.
+         substituteInPlace makefile \
+         --replace-fail "-arch arm64e" "" \
+-        --replace-fail "-arch arm64" "" \
+-        --replace-fail "clang" "${stdenv.cc.targetPrefix}clang"
++        --replace-fail "-arch arm64" ""
+       '';
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];

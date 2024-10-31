@@ -1,147 +1,17 @@
-From: "wxt" <3264117476@qq.com>
+From: "lub-dub" <lub-dub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] allmark: fix build
-Date: Thu, 31 Oct 2024 10:48:50 +0000
-Message-ID: <352579.patch.b97216bee63b@nixpkgs.nixlore.dev>
-In-Reply-To: <352579@nixpkgs.nixlore.dev>
-References: <352579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scitokens-cpp: 1.1.1 -> 1.1.2
+Date: Thu, 31 Oct 2024 10:56:44 +0000
+Message-ID: <352557.r2407640976@nixpkgs.nixlore.dev>
+In-Reply-To: <352557@nixpkgs.nixlore.dev>
+References: <352557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352579/commits/b97216bee63baf13557fdc739f2138c1e328e2a5
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352557#pullrequestreview-2407640976
+X-GitHub-Login: lub-dub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../al/allmark/0001-Add-go.mod-go.sum.patch   | 86 +++++++++++++++++++
- pkgs/by-name/al/allmark/package.nix           | 14 +--
- 2 files changed, 95 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/by-name/al/allmark/0001-Add-go.mod-go.sum.patch
+Approved.
 
-diff --git a/pkgs/by-name/al/allmark/0001-Add-go.mod-go.sum.patch b/pkgs/by-name/al/allmark/0001-Add-go.mod-go.sum.patch
-new file mode 100644
-index 000000000000..3235f3484b16
---- /dev/null
-+++ b/pkgs/by-name/al/allmark/0001-Add-go.mod-go.sum.patch
-@@ -0,0 +1,86 @@
-+From b68287d3770fd1d2ba2c83a0de6b9b9bc550bee2 Mon Sep 17 00:00:00 2001
-+From: wxt <3264117476@qq.com>
-+Date: Sat, 2 Nov 2024 18:17:20 +0800
-+Subject: [PATCH] Add go.mod & go.sum; remove vendor
-+
-+---
-+ go.mod | 27 +++++++++++++++++++++++++++
-+ go.sum | 32 ++++++++++++++++++++++++++++++++
-+ 2 files changed, 59 insertions(+)
-+ create mode 100644 go.mod
-+ create mode 100644 go.sum
-+
-+diff --git a/go.mod b/go.mod
-+new file mode 100644
-+index 0000000..21b33b1
-+--- /dev/null
-++++ b/go.mod
-+@@ -0,0 +1,27 @@
-++module github.com/andreaskoch/allmark
-++
-++go 1.19
-++
-++require (
-++	github.com/abbot/go-http-auth v0.4.0
-++	github.com/andreaskoch/fulltext v0.0.0-20150721192424-05ab8b1eab52
-++	github.com/andreaskoch/go-fswatch v1.0.0
-++	github.com/gorilla/handlers v1.5.2
-++	github.com/gorilla/mux v1.8.1
-++	github.com/kyokomi/emoji v1.5.1
-++	github.com/mitchellh/go-homedir v1.1.0
-++	github.com/nfnt/resize v0.0.0-20180221191011-83c6a9932646
-++	github.com/russross/blackfriday v1.6.0
-++	github.com/skratchdot/open-golang v0.0.0-20200116055534-eef842397966
-++	github.com/spf13/afero v1.11.0
-++	golang.org/x/net v0.26.0
-++)
-++
-++require (
-++	github.com/felixge/httpsnoop v1.0.3 // indirect
-++	github.com/jbarham/go-cdb v0.0.0-20200301055225-9d6f6caadef0 // indirect
-++	golang.org/x/crypto v0.24.0 // indirect
-++	golang.org/x/text v0.16.0 // indirect
-++)
-++
-++replace github.com/jbarham/go-cdb => github.com/jbarham/cdb v0.0.0-20200301055225-9d6f6caadef0
-+diff --git a/go.sum b/go.sum
-+new file mode 100644
-+index 0000000..0dc9e58
-+--- /dev/null
-++++ b/go.sum
-+@@ -0,0 +1,32 @@
-++github.com/abbot/go-http-auth v0.4.0 h1:QjmvZ5gSC7jm3Zg54DqWE/T5m1t2AfDu6QlXJT0EVT0=
-++github.com/abbot/go-http-auth v0.4.0/go.mod h1:Cz6ARTIzApMJDzh5bRMSUou6UMSp0IEXg9km/ci7TJM=
-++github.com/andreaskoch/fulltext v0.0.0-20150721192424-05ab8b1eab52 h1:Qp0ffUn2ZJsi5GXcE89Hk6QuZnSfFfgxm1+zzSJ45ak=
-++github.com/andreaskoch/fulltext v0.0.0-20150721192424-05ab8b1eab52/go.mod h1:zETSTZmtSh/XxEkD4vIlbf1Ih/gKC+10kcpBO6mv3iE=
-++github.com/andreaskoch/go-fswatch v1.0.0 h1:la8nP/HiaFCxP2IM6NZNUCoxgLWuyNFgH0RligBbnJU=
-++github.com/andreaskoch/go-fswatch v1.0.0/go.mod h1:r5/iV+4jfwoY2sYqBkg8vpF04ehOvEl4qPptVGdxmqo=
-++github.com/felixge/httpsnoop v1.0.3 h1:s/nj+GCswXYzN5v2DpNMuMQYe+0DDwt5WVCU6CWBdXk=
-++github.com/felixge/httpsnoop v1.0.3/go.mod h1:m8KPJKqk1gH5J9DgRY2ASl2lWCfGKXixSwevea8zH2U=
-++github.com/gorilla/handlers v1.5.2 h1:cLTUSsNkgcwhgRqvCNmdbRWG0A3N4F+M2nWKdScwyEE=
-++github.com/gorilla/handlers v1.5.2/go.mod h1:dX+xVpaxdSw+q0Qek8SSsl3dfMk3jNddUkMzo0GtH0w=
-++github.com/gorilla/mux v1.8.1 h1:TuBL49tXwgrFYWhqrNgrUNEY92u81SPhu7sTdzQEiWY=
-++github.com/gorilla/mux v1.8.1/go.mod h1:AKf9I4AEqPTmMytcMc0KkNouC66V3BtZ4qD5fmWSiMQ=
-++github.com/jbarham/cdb v0.0.0-20200301055225-9d6f6caadef0 h1:UfCOnKxwt2dxueylTrrjjyMsaXPHTSJJygePRYaRntE=
-++github.com/jbarham/cdb v0.0.0-20200301055225-9d6f6caadef0/go.mod h1:ColEidrii1lqlFhoEckJfZsa0mWxC0I2+f7G/5hZWsw=
-++github.com/kyokomi/emoji v1.5.1 h1:qp9dub1mW7C4MlvoRENH6EAENb9skEFOvIEbp1Waj38=
-++github.com/kyokomi/emoji v1.5.1/go.mod h1:mZ6aGCD7yk8j6QY6KICwnZ2pxoszVseX1DNoGtU2tBA=
-++github.com/mitchellh/go-homedir v1.1.0 h1:lukF9ziXFxDFPkA1vsr5zpc1XuPDn/wFntq5mG+4E0Y=
-++github.com/mitchellh/go-homedir v1.1.0/go.mod h1:SfyaCUpYCn1Vlf4IUYiD9fPX4A5wJrkLzIz1N1q0pr0=
-++github.com/nfnt/resize v0.0.0-20180221191011-83c6a9932646 h1:zYyBkD/k9seD2A7fsi6Oo2LfFZAehjjQMERAvZLEDnQ=
-++github.com/nfnt/resize v0.0.0-20180221191011-83c6a9932646/go.mod h1:jpp1/29i3P1S/RLdc7JQKbRpFeM1dOBd8T9ki5s+AY8=
-++github.com/russross/blackfriday v1.6.0 h1:KqfZb0pUVN2lYqZUYRddxF4OR8ZMURnJIG5Y3VRLtww=
-++github.com/russross/blackfriday v1.6.0/go.mod h1:ti0ldHuxg49ri4ksnFxlkCfN+hvslNlmVHqNRXXJNAY=
-++github.com/skratchdot/open-golang v0.0.0-20200116055534-eef842397966 h1:JIAuq3EEf9cgbU6AtGPK4CTG3Zf6CKMNqf0MHTggAUA=
-++github.com/skratchdot/open-golang v0.0.0-20200116055534-eef842397966/go.mod h1:sUM3LWHvSMaG192sy56D9F7CNvL7jUJVXoqM1QKLnog=
-++github.com/spf13/afero v1.11.0 h1:WJQKhtpdm3v2IzqG8VMqrr6Rf3UYpEF239Jy9wNepM8=
-++github.com/spf13/afero v1.11.0/go.mod h1:GH9Y3pIexgf1MTIWtNGyogA5MwRIDXGUr+hbWNoBjkY=
-++golang.org/x/crypto v0.24.0 h1:mnl8DM0o513X8fdIkmyFE/5hTYxbwYOjDS/+rK6qpRI=
-++golang.org/x/crypto v0.24.0/go.mod h1:Z1PMYSOR5nyMcyAVAIQSKCDwalqy85Aqn1x3Ws4L5DM=
-++golang.org/x/net v0.26.0 h1:soB7SVo0PWrY4vPW/+ay0jKDNScG2X9wFeYlXIvJsOQ=
-++golang.org/x/net v0.26.0/go.mod h1:5YKkiSynbBIh3p6iOc/vibscux0x38BZDkn8sCUPxHE=
-++golang.org/x/text v0.16.0 h1:a94ExnEXNtEwYLGJSIUxnWoxoRz/ZcCsV63ROupILh4=
-++golang.org/x/text v0.16.0/go.mod h1:GhwF1Be+LQoKShO3cGOHzqOgRrGaYc9AvblQOmPVHnI=
-+-- 
-+2.46.1
-+
-diff --git a/pkgs/by-name/al/allmark/package.nix b/pkgs/by-name/al/allmark/package.nix
-index 1fcdfce5f6bd..6f11a067b15c 100644
---- a/pkgs/by-name/al/allmark/package.nix
-+++ b/pkgs/by-name/al/allmark/package.nix
-@@ -10,21 +10,25 @@ buildGoModule rec {
- 
-   src = fetchFromGitHub {
-     owner = "andreaskoch";
--    repo = pname;
-+    repo = "allmark";
-     rev = "v${version}";
-     hash = "sha256-JfNn/e+cSq1pkeXs7A2dMsyhwOnh7x2bwm6dv6NOjLU=";
-   };
- 
--  postPatch = ''
--    go mod init github.com/andreaskoch/allmark
--  '';
-+  vendorHash = "sha256-dEmI+COrWhXdqtTkLIjyiUapHtjezCEuY9jLDqxkBBg=";
-+
-+  deleteVendor = true;
- 
--  vendorHash = null;
-+  patches = [
-+    ./0001-Add-go.mod-go.sum.patch # Add go.mod, go.sum, remove vendor
-+  ];
- 
-   postInstall = ''
-     mv $out/bin/{cli,allmark}
-   '';
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Cross-platform markdown web server";
-     homepage = "https://github.com/andreaskoch/allmark";
+Reviewed-by: lub-dub <lub-dub@users.noreply.github.com>

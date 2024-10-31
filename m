@@ -1,38 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.renson-endura-delta: refactor
-Date: Thu, 31 Oct 2024 22:44:29 +0000
-Message-ID: <352731.patch.5e9e432e0638@nixpkgs.nixlore.dev>
-In-Reply-To: <352731@nixpkgs.nixlore.dev>
-References: <352731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pysyncobj: 0.3.12 -> 0.3.13
+Date: Thu, 31 Oct 2024 22:44:38 +0000
+Message-ID: <352728.c2450975929@nixpkgs.nixlore.dev>
+In-Reply-To: <352728@nixpkgs.nixlore.dev>
+References: <352728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352731/commits/5e9e432e063889cf0696126da2e44f68d9c72cf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352728#issuecomment-2450975929
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/renson-endura-delta/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/renson-endura-delta/default.nix b/pkgs/development/python-modules/renson-endura-delta/default.nix
-index 03914c36dba2..0e1a5d7fb9e6 100644
---- a/pkgs/development/python-modules/renson-endura-delta/default.nix
-+++ b/pkgs/development/python-modules/renson-endura-delta/default.nix
-@@ -25,12 +25,12 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "'pytest-runner'" ""
-+      --replace-fail "'pytest-runner'" ""
-   '';
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [ requests ];
-+  dependencies = [ requests ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352728`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- patroni
+- patroni.dist
+- python311Packages.pysyncobj
+- python311Packages.pysyncobj.dist
+- python312Packages.pysyncobj
+- python312Packages.pysyncobj.dist

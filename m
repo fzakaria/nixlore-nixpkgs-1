@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xrgears: incompatible with SteamVR due to openxr-loader update to 1.1.x
-Date: Mon, 28 Oct 2024 20:22:15 +0000
-Message-ID: <320596.closed.1730146935@nixpkgs.nixlore.dev>
-In-Reply-To: <320596@nixpkgs.nixlore.dev>
-References: <320596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] WIP: python311Packages.nerfstudio: init at 1.1.2
+Date: Thu, 31 Oct 2024 01:08:05 +0000
+Message-ID: <320599.rc1823649680@nixpkgs.nixlore.dev>
+In-Reply-To: <320599.patch.85036cabd2c3@nixpkgs.nixlore.dev>
+References: <320599@nixpkgs.nixlore.dev> <320599.patch.85036cabd2c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320596
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320599#discussion_r1823649680
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/op/open3d/package.nix b/pkgs/by-name/op/open3d/package.nix
+
+One blocker less, seems like https://github.com/isl-org/Open3D/pull/6809 was merged

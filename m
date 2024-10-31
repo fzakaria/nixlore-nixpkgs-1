@@ -1,59 +1,47 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] yabai: add versionCheckHook
+Subject: [PATCH 0/1] liburing: 2.7 -> 2.8
 Date: Thu, 31 Oct 2024 14:37:11 +0000
-Message-ID: <352621.patch.b2607dee1628@nixpkgs.nixlore.dev>
-In-Reply-To: <352621@nixpkgs.nixlore.dev>
-References: <352621@nixpkgs.nixlore.dev>
+Message-ID: <352622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352621/commits/b2607dee162817714049169785310ea52684cb0f
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352622
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yabai/package.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+Fixes musl, among other things.
 
-diff --git a/pkgs/by-name/ya/yabai/package.nix b/pkgs/by-name/ya/yabai/package.nix
-index 8d2375576b46..c2386ab526d7 100644
---- a/pkgs/by-name/ya/yabai/package.nix
-+++ b/pkgs/by-name/ya/yabai/package.nix
-@@ -3,15 +3,14 @@
-   stdenv,
-   fetchFromGitHub,
-   fetchzip,
--  installShellFiles,
--  testers,
--  writeShellScript,
-+  apple-sdk_15,
-   common-updater-scripts,
-   curl,
-+  installShellFiles,
-   jq,
-+  versionCheckHook,
-+  writeShellScript,
-   xxd,
--  yabai,
--  apple-sdk_15,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yabai";
-@@ -63,12 +62,11 @@ stdenv.mkDerivation (finalAttrs: {
-         --replace-fail "clang" "${stdenv.cc.targetPrefix}clang"
-       '';
- 
--  passthru = {
--    tests.version = testers.testVersion {
--      package = yabai;
--      version = "yabai-v${finalAttrs.version}";
--    };
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
- 
-+  passthru = {
-     sources = {
-       # Unfortunately compiling yabai from source on aarch64-darwin is a bit complicated. We use the precompiled binary instead for now.
-       # See the comments on https://github.com/NixOS/nixpkgs/pull/188322 for more information.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352622
+base-commit: f00f17fe6a4d5d94ac704e922426e476c3b6c29e

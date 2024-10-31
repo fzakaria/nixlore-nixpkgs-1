@@ -1,19 +1,32 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: 2.2.6 -> 2.3.0-rc2
-Date: Thu, 31 Oct 2024 08:42:09 +0000
-Message-ID: <352111.c2449328594@nixpkgs.nixlore.dev>
-In-Reply-To: <352111@nixpkgs.nixlore.dev>
-References: <352111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.158.2 -> 0.159.5
+Date: Thu, 31 Oct 2024 08:43:45 +0000
+Message-ID: <352420.c2449331369@nixpkgs.nixlore.dev>
+In-Reply-To: <352420@nixpkgs.nixlore.dev>
+References: <352420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352111#issuecomment-2449328594
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352420#issuecomment-2449331369
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right. If you take it to the extreme then we have to shut everything down to be "perfectly" secure. I fondly remember the security practices that become asinine and counter-productive even for their primary goals: where everyone keeps working against the security practices because nobody can get their job done (and go home on a Friday afternoon).
+As `staging-next` landed in `master` a few hours ago, I rebased this branch locally and tried to build `zed-editor` on darwin.
+Unfortunately it's not possible in the sandbox:
+```
+these 2 derivations will be built:
+  /nix/store/4pc4264zadx6icf77vbivwq7x80cm9dw-cargo-vendor-dir.drv
+  /nix/store/s8lz04gfiqbghxlzvfh8m7wx26gnm7cm-zed-editor-0.159.5.drv
+cargo-vendor-dir-aarch64-darwin> building '/nix/store/4pc4264zadx6icf77vbivwq7x80cm9dw-cargo-vendor-dir.drv' on 'ssh://glepage@darwin-build-box.nix-community.org'
+copying 0 paths
+error: build of '/nix/store/4pc4264zadx6icf77vbivwq7x80cm9dw-cargo-vendor-dir.drv' on 'ssh://glepage@darwin-build-box.nix-community.org' failed: error:
+              … while waiting for the build environment for '/nix/store/4pc4264zadx6icf77vbivwq7x80cm9dw-cargo-vendor-dir.drv' to initialize (failed with exit code 1, previous messages: sandbox initialization failed: pattern serialization length 70435 exceeds maximum (65535)|failed to configure sandbox: pattern seriali
+zation length 70435 exceeds maximum (65535))
 
-I'm adding this discussion to my list of examples where we can do better.
+              error: unexpected EOF reading a line
+error: builder for '/nix/store/4pc4264zadx6icf77vbivwq7x80cm9dw-cargo-vendor-dir.drv' failed with exit code 1
+error: 1 dependencies of derivation '/nix/store/s8lz04gfiqbghxlzvfh8m7wx26gnm7cm-zed-editor-0.159.5.drv' failed to build
+```
 
-A big differentiator that I see is dealing with unstable and stable. Unstable can be more aggressive removing things but does need to take care to let people have a path forward from stable to stable+1.
+@niklaskorz can you try building it locally please ?

@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq2: init at 2.1.2
-Date: Thu, 31 Oct 2024 14:05:58 +0000
-Message-ID: <347160.c2449933585@nixpkgs.nixlore.dev>
-In-Reply-To: <347160@nixpkgs.nixlore.dev>
-References: <347160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] qt{5,6}: update for the new Darwin SDK
+Date: Thu, 31 Oct 2024 14:26:58 +0000
+Message-ID: <347216.c2450021232@nixpkgs.nixlore.dev>
+In-Reply-To: <347216@nixpkgs.nixlore.dev>
+References: <347216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347160#issuecomment-2449933585
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347216#issuecomment-2450021232
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emmanuelrosa, you can open another PR reverting the revert (or just re‐adding it) and redirecting the JDK to 23 if that works. Sorry for not being clearer in my original comment that this should have targeted `staging-next` to be able to use a JDK not pending removal.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/title-the-darwin-sdks-have-been-updated/55295/1

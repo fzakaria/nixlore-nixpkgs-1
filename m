@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nym: 2024.10-caramello -> 2024.12-aero
-Date: Thu, 31 Oct 2024 09:06:06 +0000
-Message-ID: <351184.merged.1730365566@nixpkgs.nixlore.dev>
-In-Reply-To: <351184@nixpkgs.nixlore.dev>
-References: <351184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprsunset: init at 0-unstable-2024-10-08
+Date: Thu, 31 Oct 2024 09:10:14 +0000
+Message-ID: <351466.c2449378577@nixpkgs.nixlore.dev>
+In-Reply-To: <351466@nixpkgs.nixlore.dev>
+References: <351466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351184
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351466#issuecomment-2449378577
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c11eb0cb251febb079eb422b3f6a77fb0263979c.
+> This will happen if anyone has the need and the time to implement it. You can give it a shot in the meantime.
+
+Didn't mean to push, just wondering if somebody is doing it or not. I will just install at the system level for now

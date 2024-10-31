@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsrm: init at 0-unstable-2020-11-05
-Date: Thu, 31 Oct 2024 01:36:26 +0000
-Message-ID: <343085.closed.1730338586@nixpkgs.nixlore.dev>
-In-Reply-To: <343085@nixpkgs.nixlore.dev>
-References: <343085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sblast: init at 0.7.0
+Date: Thu, 31 Oct 2024 08:10:05 +0000
+Message-ID: <343460.r2407313089@nixpkgs.nixlore.dev>
+In-Reply-To: <343460@nixpkgs.nixlore.dev>
+References: <343460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343085
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343460#pullrequestreview-2407313089
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

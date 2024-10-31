@@ -1,83 +1,80 @@
-From: "Daylin Morgan" <me@dayl.in>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nimble: 0-unstable-2024-05-14 -> 0.16.2
-Date: Thu, 31 Oct 2024 16:12:44 +0000
-Message-ID: <352652.patch.ffce0da54528@nixpkgs.nixlore.dev>
-In-Reply-To: <352652@nixpkgs.nixlore.dev>
-References: <352652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.botorch: disable failing test on aarch64-darwin
+Date: Thu, 31 Oct 2024 16:14:01 +0000
+Message-ID: <352613.c2450279263@nixpkgs.nixlore.dev>
+In-Reply-To: <352613@nixpkgs.nixlore.dev>
+References: <352613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352652/commits/ffce0da54528e8df7a5652fb3d8aa4d6a01744e1
-X-GitHub-Login: daylinmorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352613#issuecomment-2450279263
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nimble/lock.json   | 24 +++++++++++++-----------
- pkgs/by-name/ni/nimble/package.nix |  6 +++---
- 2 files changed, 16 insertions(+), 14 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ni/nimble/lock.json b/pkgs/by-name/ni/nimble/lock.json
-index 5fe2cca79da1..14fde9f99106 100644
---- a/pkgs/by-name/ni/nimble/lock.json
-+++ b/pkgs/by-name/ni/nimble/lock.json
-@@ -2,25 +2,27 @@
-   "depends": [
-     {
-       "method": "fetchzip",
-+      "path": "/nix/store/6aph9sfwcws7pd2725fwjnibdfrv7qmw-source",
-+      "rev": "f8f6bd34bfa3fe12c64b919059ad856a96efcba0",
-+      "sha256": "11m1rb6rzk70kvskppf97ddzgf5fnh9crjziqc6hib0jgsm5d615",
-+      "srcDir": "src",
-+      "url": "https://github.com/nim-lang/checksums/archive/f8f6bd34bfa3fe12c64b919059ad856a96efcba0.tar.gz",
-+      "subDir": "",
-       "packages": [
-         "checksums"
--      ],
--      "path": "/nix/store/z6799507gzbw46lzbi1i8mwm0nbvrvnx-source",
--      "rev": "7ff0b762332d2591bbeb65df9bb86d52ea44ec01",
--      "sha256": "11612prr2wwbx414ip0zjh1fv638dgfvzxfd6v2f432n0wfwhjhj",
--      "srcDir": "src",
--      "url": "https://github.com/nim-lang/checksums/archive/7ff0b762332d2591bbeb65df9bb86d52ea44ec01.tar.gz"
-+      ]
-     },
-     {
-       "method": "fetchzip",
--      "packages": [
--        "sat"
--      ],
-       "path": "/nix/store/lwg9fm34h5xv0dvxij9r5m2y6pn1zsvx-source",
--      "rev": "a53d9d6e0470f78f8ba14652d981e7bcdbcd579f",
-+      "rev": "faf1617f44d7632ee9601ebc13887644925dcc01",
-       "sha256": "1dxbc41wbvkpdp6q3qz1r38lpn32447qkkgyh2s12ym6bx4ynni4",
-       "srcDir": "src",
--      "url": "https://github.com/nim-lang/sat/archive/a53d9d6e0470f78f8ba14652d981e7bcdbcd579f.tar.gz"
-+      "url": "https://github.com/nim-lang/sat/archive/faf1617f44d7632ee9601ebc13887644925dcc01.tar.gz",
-+      "subDir": "",
-+      "packages": [
-+        "sat"
-+      ]
-     }
-   ]
- }
-diff --git a/pkgs/by-name/ni/nimble/package.nix b/pkgs/by-name/ni/nimble/package.nix
-index 213f621fd866..1854c005b0e9 100644
---- a/pkgs/by-name/ni/nimble/package.nix
-+++ b/pkgs/by-name/ni/nimble/package.nix
-@@ -10,13 +10,13 @@
- buildNimPackage (
-   final: prev: {
-     pname = "nimble";
--    version = "0-unstable-2024-05-14";
-+    version = "0.16.2";
- 
-     src = fetchFromGitHub {
-       owner = "nim-lang";
-       repo = "nimble";
--      rev = "f8bd7b5fa6ea7a583b411b5959b06e6b5eb23667";
--      hash = "sha256-aRDaucD6wOUPtXLIrahvK0vBfurdgFrk+swzqzMA09w=";
-+      rev = "v${final.version}";
-+      hash = "sha256-MVHf19UbOWk8Zba2scj06PxdYYOJA6OXrVyDQ9Ku6Us=";
-     };
- 
-     lockFile = ./lock.json;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352613`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.ax-platform
+- python311Packages.ax-platform.dist
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.ax-platform
+- python311Packages.ax-platform.dist
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.ax-platform
+- python311Packages.ax-platform.dist
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+  :white_check_mark: 18 packages built:
+
+- python311Packages.ax-platform
+- python311Packages.ax-platform.dist
+- python311Packages.botorch
+- python311Packages.botorch.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pyannote-pipeline
+- python311Packages.pyannote-pipeline.dist
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.botorch
+- python312Packages.botorch.dist
+- python312Packages.optuna
+- python312Packages.optuna.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist

@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "polarmutex" <polarmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zfs: teach to override devNodes per pool
-Date: Thu, 31 Oct 2024 12:35:01 +0000
-Message-ID: <352393.c2449741576@nixpkgs.nixlore.dev>
-In-Reply-To: <352393@nixpkgs.nixlore.dev>
-References: <352393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beancount-language-server: 1.3.5 -> 1.3.6
+Date: Thu, 31 Oct 2024 12:36:07 +0000
+Message-ID: <352472.r2407813976@nixpkgs.nixlore.dev>
+In-Reply-To: <352472@nixpkgs.nixlore.dev>
+References: <352472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352393#issuecomment-2449741576
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352472#pullrequestreview-2407813976
+X-GitHub-Login: polarmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you explain a bit more, or maybe update the option help, to clarify what this change accomplishes? Sorry, it's unclear to me on first review.
+Approved.
+
+Reviewed-by: polarmutex <polarmutex@users.noreply.github.com>

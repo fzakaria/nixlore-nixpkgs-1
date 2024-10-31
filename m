@@ -1,13 +1,13 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vmware-guest: allow the user to override the open-vm-tools package
-Date: Wed, 30 Oct 2024 15:22:13 +0000
-Message-ID: <347939.rc1822863523@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 01:31:33 +0000
+Message-ID: <347939.rc1823664994@nixpkgs.nixlore.dev>
 In-Reply-To: <347939.rc1822743304@nixpkgs.nixlore.dev>
 References: <347939@nixpkgs.nixlore.dev> <347939.rc1822743304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347939#discussion_r1822863523
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347939#discussion_r1823664994
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      custom.wait_for_unit("default.target")
 > +      custom.succeed("[ $EXPECTED_VMWARE_TOOLS_PATH = $VMWARE_TOOLS_PATH ]")
 
-I can drop the tests if that makes more sense to you.
+Yeah, since we can't fully test open-vm-tools due to the lacking host it is probably better.

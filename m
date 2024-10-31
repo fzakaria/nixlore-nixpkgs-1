@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/hooks/xfce4-dev-tools: document hook
-Date: Thu, 31 Oct 2024 15:58:42 +0000
-Message-ID: <351512.r2408321437@nixpkgs.nixlore.dev>
-In-Reply-To: <351512@nixpkgs.nixlore.dev>
-References: <351512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dsda-doom: 0.28.1 -> 0.28.2; add nix-update-script
+Date: Thu, 31 Oct 2024 16:39:50 +0000
+Message-ID: <351195.merged.1730392790@nixpkgs.nixlore.dev>
+In-Reply-To: <351195@nixpkgs.nixlore.dev>
+References: <351195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351512#pullrequestreview-2408321437
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351195
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The content looks correct for me, so the content LGTM :joy:
+Merged into master as 82e387f1d860b18e497f0e2a6d79683d2d8f68e1.

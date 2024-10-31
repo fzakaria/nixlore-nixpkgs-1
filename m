@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "flacks" <flacks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbvisualizer: init at 24.2.4
-Date: Thu, 31 Oct 2024 12:35:03 +0000
-Message-ID: <344225.c2449741655@nixpkgs.nixlore.dev>
-In-Reply-To: <344225@nixpkgs.nixlore.dev>
-References: <344225@nixpkgs.nixlore.dev>
+Subject: Re: nixos/iso-image: can't nixos-rebuild switch. Failed to install bootloader
+Date: Thu, 31 Oct 2024 19:59:46 +0000
+Message-ID: <344535.c2450711730@nixpkgs.nixlore.dev>
+In-Reply-To: <344535@nixpkgs.nixlore.dev>
+References: <344535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344225#issuecomment-2449741655
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344535#issuecomment-2450711730
+X-GitHub-Login: flacks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@boldikoller Please run `nix build /path/to/nixpkgs#package-name` to check whether it can pass build.
+@kazikcz's solution works for me on my pinephone as a short-term workaround, thank you!

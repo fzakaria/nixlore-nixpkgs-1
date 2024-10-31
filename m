@@ -1,38 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python312Packages.microsoft-kiota-abstractions: 1.3.3 -> 1.6.0
-Date: Thu, 31 Oct 2024 17:44:58 +0000
-Message-ID: <352671.patch.3f5c0caec219@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python312Packages.microsoft-kiota-http: 1.3.3 -> 1.6.0
+Date: Thu, 31 Oct 2024 17:44:59 +0000
+Message-ID: <352671.patch.9134607224e0@nixpkgs.nixlore.dev>
 In-Reply-To: <352671@nixpkgs.nixlore.dev>
 References: <352671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352671/commits/3f5c0caec2198912d439bb590bd006b536e58642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352671/commits/9134607224e0244deab019a67f30f290f8a8c6ff
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../microsoft-kiota-abstractions/default.nix       | 14 ++++++++------
+ .../microsoft-kiota-http/default.nix               | 14 ++++++++------
  1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix b/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix
-index dfe65b63c454..6c43d0030ca2 100644
---- a/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/microsoft-kiota-http/default.nix b/pkgs/development/python-modules/microsoft-kiota-http/default.nix
+index 09261b23023a..a6784b30183c 100644
+--- a/pkgs/development/python-modules/microsoft-kiota-http/default.nix
++++ b/pkgs/development/python-modules/microsoft-kiota-http/default.nix
+@@ -2,11 +2,11 @@
    lib,
    buildPythonPackage,
    fetchFromGitHub,
 -  flit-core,
-+  poetry-core,
+   httpx,
+   microsoft-kiota-abstractions,
    opentelemetry-api,
    opentelemetry-sdk,
++  poetry-core,
    pytest-asyncio,
-@@ -14,19 +14,21 @@
+   pytest-mock,
+   pytestCheckHook,
+@@ -16,19 +16,21 @@
  
  buildPythonPackage rec {
-   pname = "microsoft-kiota-abstractions";
+   pname = "microsoft-kiota-http";
 -  version = "1.3.3";
 +  version = "1.6.0";
    pyproject = true;
@@ -41,18 +45,18 @@ index dfe65b63c454..6c43d0030ca2 100644
  
    src = fetchFromGitHub {
      owner = "microsoft";
--    repo = "kiota-abstractions-python";
+-    repo = "kiota-http-python";
 -    rev = "refs/tags/v${version}";
--    hash = "sha256-TgHj5Ga6Aw/sN2Hobn0OocFB/iGRHTKEeOa2j2aqnRY=";
+-    hash = "sha256-dtSTrsLVDNJ+s5B3wLvZ9qGerZ8fdYpEsqrBoPf7Lrk=";
 +    repo = "kiota-python";
 +    rev = "refs/tags/${pname}-v${version}";
 +    hash = "sha256-OlQ4Goz/cVAshBv0KUVBnBLMvSk982QFIgh25SJCSwM=";
    };
  
 -  build-system = [ flit-core ];
-+  sourceRoot = "source/packages/abstractions/";
++  sourceRoot = "source/packages/http/httpx/";
 +
 +  build-system = [ poetry-core ];
  
    dependencies = [
-     opentelemetry-api
+     httpx

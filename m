@@ -1,15 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencomposite: 0-unstable-2024-10-02 -> 0-unstable-2024-10-28
-Date: Thu, 31 Oct 2024 18:24:11 +0000
-Message-ID: <352611.merged.1730399051@nixpkgs.nixlore.dev>
-In-Reply-To: <352611@nixpkgs.nixlore.dev>
-References: <352611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: remove `withoutJit` passthru
+Date: Thu, 31 Oct 2024 18:24:22 +0000
+Message-ID: <352679.c2450555114@nixpkgs.nixlore.dev>
+In-Reply-To: <352679@nixpkgs.nixlore.dev>
+References: <352679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352611
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352679#issuecomment-2450555114
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50ce27acd73c25c6922f608492c5877b45cf6cd4.
+This is there for a reason - to prevent `cfg.enableJIT` and the postgresql's package JIT-iness to get out of sync.
+
+If you set `enableJIT = false;`, but provide a `package = postgresql_jit;` you will still have JIT with your change.
+
+So I don't think we should change this.

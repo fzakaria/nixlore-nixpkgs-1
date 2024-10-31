@@ -1,15 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-desktop: 7.29.0 -> 7.31.0; signal-desktop-beta: 7.30.0-beta.2-> 7.32.0-beta.1
-Date: Thu, 31 Oct 2024 14:37:11 +0000
-Message-ID: <352218.merged.1730385431@nixpkgs.nixlore.dev>
-In-Reply-To: <352218@nixpkgs.nixlore.dev>
-References: <352218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaylock-plugin: init at unstable-2025-01-28
+Date: Thu, 31 Oct 2024 14:42:58 +0000
+Message-ID: <352330.rc1824599256@nixpkgs.nixlore.dev>
+In-Reply-To: <352330.rc1824221641@nixpkgs.nixlore.dev>
+References: <352330@nixpkgs.nixlore.dev> <352330.rc1824221641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352218
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352330#discussion_r1824599256
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f00f17fe6a4d5d94ac704e922426e476c3b6c29e.
+> diff --git a/pkgs/by-name/sw/swaylock-plugin/package.nix b/pkgs/by-name/sw/swaylock-plugin/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  libxkbcommon,
+> +  cairo,
+> +  gdk-pixbuf,
+> +  pam,
+> +  nix-update-script,
+> +}:
+> +
+> +stdenv.mkDerivation (final: {
+
+See below. Dismissing this as `nitpick` without discussion seems kind of "I know it better and don't have to reason about it" :-1:

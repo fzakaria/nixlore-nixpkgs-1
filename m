@@ -1,84 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.types-requests: 2.32.0.20240914 -> 2.32.0.20241016
-Date: Thu, 31 Oct 2024 08:06:02 +0000
-Message-ID: <349418.c2449270927@nixpkgs.nixlore.dev>
-In-Reply-To: <349418@nixpkgs.nixlore.dev>
-References: <349418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easyeda2kicad: init at 0.8.0
+Date: Thu, 31 Oct 2024 08:06:37 +0000
+Message-ID: <349429.rc1824041209@nixpkgs.nixlore.dev>
+In-Reply-To: <349429.patch.87da7424c4ba@nixpkgs.nixlore.dev>
+References: <349429@nixpkgs.nixlore.dev> <349429.patch.87da7424c4ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349418#issuecomment-2449270927
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349429#discussion_r1824041209
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -941,11 +941,7 @@
+> [...]
+>      matrix = "@albertodvp:matrix.org";
+>      name = "Alberto Fanton";
+> -    keys = [
+> -      {
+> -        fingerprint = "63FD 3A4F 4832 946C B808  8E3C C852 4052 69E7 A087";
+> -      }
+> -    ];
+> +    keys = [ { fingerprint = "63FD 3A4F 4832 946C B808  8E3C C852 4052 69E7 A087"; } ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 349418`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.tabcmd
-- python311Packages.tabcmd.dist
-- python312Packages.tabcmd
-- python312Packages.tabcmd.dist
-
-  :x: 2 packages failed to build:
-
-- cwltool
-- cwltool.dist
-
-  :white_check_mark: 47 packages built:
-
-- gphotos-sync
-- gphotos-sync.dist
-- home-assistant-component-tests.vicare
-- python311Packages.cohere
-- python311Packages.cohere.dist
-- python311Packages.cwl-upgrader
-- python311Packages.cwl-upgrader.dist
-- python311Packages.cwl-utils
-- python311Packages.cwl-utils.dist
-- python311Packages.djangorestframework-stubs
-- python311Packages.djangorestframework-stubs.dist
-- python311Packages.jsonargparse
-- python311Packages.jsonargparse.dist
-- python311Packages.llmx
-- python311Packages.llmx.dist
-- python311Packages.pyarr
-- python311Packages.pyarr.dist
-- python311Packages.pyvicare-neo
-- python311Packages.pyvicare-neo.dist
-- python311Packages.schema-salad
-- python311Packages.schema-salad.dist
-- python311Packages.types-requests
-- python311Packages.types-requests.dist
-- python311Packages.unstructured-api-tools
-- python311Packages.unstructured-api-tools.dist
-- python312Packages.cohere
-- python312Packages.cohere.dist
-- python312Packages.cwl-upgrader
-- python312Packages.cwl-upgrader.dist
-- python312Packages.cwl-utils
-- python312Packages.cwl-utils.dist
-- python312Packages.djangorestframework-stubs
-- python312Packages.djangorestframework-stubs.dist
-- python312Packages.jsonargparse
-- python312Packages.jsonargparse.dist
-- python312Packages.llmx
-- python312Packages.llmx.dist
-- python312Packages.pyarr
-- python312Packages.pyarr.dist
-- python312Packages.pyvicare-neo
-- python312Packages.pyvicare-neo.dist
-- python312Packages.schema-salad
-- python312Packages.schema-salad.dist
-- python312Packages.types-requests
-- python312Packages.types-requests.dist
-- python312Packages.unstructured-api-tools
-- python312Packages.unstructured-api-tools.dist
+Please undo these unrelated formatting changes.

@@ -1,15 +1,25 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: fix macOS sandbox escape via builtin builders
-Date: Thu, 31 Oct 2024 15:37:07 +0000
-Message-ID: <352455.c2450192489@nixpkgs.nixlore.dev>
-In-Reply-To: <352455@nixpkgs.nixlore.dev>
-References: <352455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qt6.qtModule: support finalAttrs
+Date: Thu, 31 Oct 2024 16:18:33 +0000
+Message-ID: <352466.rc1824770780@nixpkgs.nixlore.dev>
+In-Reply-To: <352466.rc1823758871@nixpkgs.nixlore.dev>
+References: <352466@nixpkgs.nixlore.dev> <352466.rc1823758871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352455#issuecomment-2450192489
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352466#discussion_r1824770780
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like 2.18.9 just got released, so we should be able to bump everything on both release branches. Do you know when we can expect an official advisory and public announcement?
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
+> @@ -257,6 +258,13 @@ stdenv.mkDerivation rec {
+>  
+>    dontWrapQtApps = true;
+>  
+> +  passthru = {
+> +    plugins = runCommand "${finalAttrs.finalPackage.name}-only-plugins" { } ''
+> +      mkdir -p "$out/lib/qt-6/plugins"
+> +      ln -s "${finalAttrs.finalPackage}/lib/qt-6/plugins" "$out/lib/qt-6/plugins"
+
+For now yep unless others have more ideas for their use

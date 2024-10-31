@@ -1,42 +1,33 @@
-From: "Maxime Brunet" <max@brnt.mx>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-docs: 0.18.0 -> 0.19.0
-Date: Thu, 31 Oct 2024 03:04:53 +0000
-Message-ID: <352524.patch.a77539db707b@nixpkgs.nixlore.dev>
-In-Reply-To: <352524@nixpkgs.nixlore.dev>
-References: <352524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] viddy: 1.1.5 -> 1.2.0
+Date: Thu, 31 Oct 2024 03:17:00 +0000
+Message-ID: <352525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352524/commits/a77539db707be39f030fb5d840b53f1978736f08
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352525
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terraform-docs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I used `gh pr create --fill` so lost the template.
 
-diff --git a/pkgs/by-name/te/terraform-docs/package.nix b/pkgs/by-name/te/terraform-docs/package.nix
-index 6a395109426f..33c9620d541b 100644
---- a/pkgs/by-name/te/terraform-docs/package.nix
-+++ b/pkgs/by-name/te/terraform-docs/package.nix
-@@ -7,16 +7,16 @@
- }:
- buildGoModule rec {
-   pname = "terraform-docs";
--  version = "0.18.0";
-+  version = "0.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "terraform-docs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-XZS+mGp2QsrKS3fPZd0ja4w/CAfPcyzSgwolQ+StER0=";
-+    hash = "sha256-NOI9/2zGimsHMvdi2lGwl6YLVGpOET6g9C/l0xUZ/pI=";
-   };
- 
--  vendorHash = "sha256-aweKTHQBYYqSp8CymwhnVv1WNQ7cZ1/bJNz7DSo7PKc=";
-+  vendorHash = "sha256-/56Y3VE4h//8IlyP8ocMFiorgw/4ee32J5FQYxFCIU8=";
- 
-   excludedPackages = [ "scripts" ];
- 
+But it built on
+- [x] x86_64-linux
+  - /nix/store/pm592n682d0gmagm9vb3xsfi4csn3dx9-viddy-1.2.0
+- [x] aarch64-linux (cross compiled and binfmt ran)
+  - /nix/store/g97zs1ximpifbpvq4xjys4kd3kmb9xmr-viddy-aarch64-unknown-linux-gnu-1.2.0
+
+nixpkgs-review
+```console
+$ nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"
+....
+1 package updated:
+viddy (1.1.5 → 1.2.0)
+```
+
+Also fixes update script. It was default.nix before moving it to `pkgs/by-name/package.nix`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352525
+base-commit: 4221944fb98f65cea18add1b6b0c90a8d3ce4748

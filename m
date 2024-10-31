@@ -1,85 +1,55 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Initial
-Date: Thu, 31 Oct 2024 05:04:26 +0000
-Message-ID: <352535.patch.b96eb1c94f48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] immich: 1.119.0 -> 1.119.1 -- Includes commit 74e0f237ea3fa5877560a376fef5e07d1917027b from @dotlambda for 1.118.2 -> 1.119.0
+Date: Thu, 31 Oct 2024 05:04:27 +0000
+Message-ID: <352535.patch.9a2e6a64b31d@nixpkgs.nixlore.dev>
 In-Reply-To: <352535@nixpkgs.nixlore.dev>
 References: <352535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352535/commits/b96eb1c94f48f61f1fc6cda1d1d9750d9f3a7a3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352535/commits/9a2e6a64b31d18eee431fad86f38f0f4ce3476c3
 X-GitHub-Login: emmertex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/immich.nix |  2 +-
- pkgs/by-name/im/immich/package.nix         |  4 ++--
- pkgs/by-name/im/immich/sources.json        | 20 ++++++++++----------
- 3 files changed, 13 insertions(+), 13 deletions(-)
+ pkgs/by-name/im/immich/sources.json | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-index 4222b52515e5..c5820049c215 100644
---- a/nixos/modules/services/web-apps/immich.nix
-+++ b/nixos/modules/services/web-apps/immich.nix
-@@ -258,7 +258,7 @@ in
-       postgresEnv
-       // redisEnv
-       // {
--        HOST = cfg.host;
-+        IMMICH_HOST = cfg.host;
-         IMMICH_PORT = toString cfg.port;
-         IMMICH_MEDIA_LOCATION = cfg.mediaLocation;
-         IMMICH_MACHINE_LEARNING_URL = "http://localhost:3003";
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index fcbfb2607f02..e4c862250b40 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -101,8 +101,8 @@ let
- 
-   web = buildNpmPackage' {
-     pname = "immich-web";
--    inherit version;
--    src = "${src}/web";
-+    inherit version src;
-+    sourceRoot = "${src.name}/web";
-     inherit (sources.components.web) npmDepsHash;
- 
-     preBuild = ''
 diff --git a/pkgs/by-name/im/immich/sources.json b/pkgs/by-name/im/immich/sources.json
-index b39c08613c49..27044f2a25f4 100644
+index 27044f2a25f4..f60803518f8d 100644
 --- a/pkgs/by-name/im/immich/sources.json
 +++ b/pkgs/by-name/im/immich/sources.json
 @@ -1,22 +1,22 @@
  {
--  "version": "1.118.2",
--  "hash": "sha256-u2/Xs1SdAzmQ02pyXD9+ncamIKFcq8qMijnx7KFtrmU=",
-+  "version": "1.119.0",
-+  "hash": "sha256-mflVxz+Pxv7xS4onsjRQ1lMZ43U/rkuqO6vPRon7Gms=",
+-  "version": "1.119.0",
+-  "hash": "sha256-mflVxz+Pxv7xS4onsjRQ1lMZ43U/rkuqO6vPRon7Gms=",
++  "version": "1.119.1",
++  "hash": "sha256-AH3p9Qzoy9VkniHaGf2Ia4LrtP24SiKqENpdZnWi1QQ=",
    "components": {
      "cli": {
--      "npmDepsHash": "sha256-RwfGq0fDPYo+ZP2xv+sMKmr3Tf8szbB8506c1PqiMM0=",
--      "version": "2.2.26"
-+      "npmDepsHash": "sha256-QClG/WQK2MbVKuR0Wk9+TdSTAbemtFeg7GkKjvEjC4c=",
-+      "version": "2.2.27"
+-      "npmDepsHash": "sha256-QClG/WQK2MbVKuR0Wk9+TdSTAbemtFeg7GkKjvEjC4c=",
+-      "version": "2.2.27"
++      "npmDepsHash": "sha256-dvHkRbiXTEf5d+GeuHrCQyH+ATxaI+kp52n4gB4arN4=",
++      "version": "2.2.28"
      },
      "server": {
--      "npmDepsHash": "sha256-4jPvLCsI2gz+maBU3ZtrWZzJ6Zp2PTQwaCuCKr1hK/o=",
--      "version": "1.118.2"
-+      "npmDepsHash": "sha256-9mMnOiKsTTO4PJUKYN668yjIELeFUgdqSx6Gf87UYVU=",
-+      "version": "1.119.0"
+-      "npmDepsHash": "sha256-9mMnOiKsTTO4PJUKYN668yjIELeFUgdqSx6Gf87UYVU=",
+-      "version": "1.119.0"
++      "npmDepsHash": "sha256-HWuFjH1OCJAn1xRXlqxjNFz3wl2iWcVw7K5Jk1gZKao=",
++      "version": "1.119.1"
      },
      "web": {
--      "npmDepsHash": "sha256-j6+EkcfwpaCP048v/kZv1xthp0DSylraJTeU4+LcDbw=",
--      "version": "1.118.2"
-+      "npmDepsHash": "sha256-ieTGMywR26msYqmQOK/q/l3O6/Vkmu0TLFn956kK/xE=",
-+      "version": "1.119.0"
+-      "npmDepsHash": "sha256-ieTGMywR26msYqmQOK/q/l3O6/Vkmu0TLFn956kK/xE=",
+-      "version": "1.119.0"
++      "npmDepsHash": "sha256-1ezw1dXrNlA535LQmWfEhoJrmukBls/wqayVVmDeEXM=",
++      "version": "1.119.1"
      },
      "open-api/typescript-sdk": {
--      "npmDepsHash": "sha256-e+7BEFc46scLZDqCJNRhrczOEydSoiK9m7vSj/2ECaE=",
--      "version": "1.118.2"
-+      "npmDepsHash": "sha256-NLvuHTVWuzv5G0ONu3S3K8AgyliTZowYQN0fzYhWtUQ=",
-+      "version": "1.119.0"
+-      "npmDepsHash": "sha256-NLvuHTVWuzv5G0ONu3S3K8AgyliTZowYQN0fzYhWtUQ=",
+-      "version": "1.119.0"
++      "npmDepsHash": "sha256-pWEJIhKx1xlW7ljd4vSZcVpxpMxqKLZzTc9qFKU/S7A=",
++      "version": "1.119.1"
      }
    }
  }

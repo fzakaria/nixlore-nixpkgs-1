@@ -1,19 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mfcl5750dw: init at 3.5.1-1
-Date: Thu, 31 Oct 2024 01:31:21 +0000
-Message-ID: <277781.r2406771913@nixpkgs.nixlore.dev>
-In-Reply-To: <277781@nixpkgs.nixlore.dev>
-References: <277781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.torch: unroll recursive git retrieval
+Date: Thu, 31 Oct 2024 21:13:20 +0000
+Message-ID: <277789.r2409085286@nixpkgs.nixlore.dev>
+In-Reply-To: <277789@nixpkgs.nixlore.dev>
+References: <277789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277781#pullrequestreview-2406771913
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277789#pullrequestreview-2409085286
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-While I'm not particularly happy with the way the derivation is organized, it doesn't require any changes.
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+There is a merge conflict

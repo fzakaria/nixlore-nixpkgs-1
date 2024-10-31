@@ -1,63 +1,29 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "theneosloth" <theneosloth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: colcon-common-extensions
-Date: Thu, 31 Oct 2024 17:58:22 +0000
-Message-ID: <352674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] tclPackages.jimlib: init at 0.16.0
+Date: Thu, 31 Oct 2024 17:58:41 +0000
+Message-ID: <352558.rc1824929231@nixpkgs.nixlore.dev>
+In-Reply-To: <352558.rc1824125111@nixpkgs.nixlore.dev>
+References: <352558@nixpkgs.nixlore.dev> <352558.rc1824125111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352674
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352558#discussion_r1824929231
+X-GitHub-Login: theneosloth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Meta package aggregating colcon-core and common extensions
+> diff --git a/pkgs/development/tcl-modules/by-name/ji/jimlib/package.nix b/pkgs/development/tcl-modules/by-name/ji/jimlib/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    cp $src/jimlib.tcl $out/lib/jimlib/jimlib.tcl
+> +    cp $src/pkgIndex.tcl $out/lib/jimlib/pkgIndex.tcl
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://wiki.tcl-lang.org/page/jimlib";
+> +    description = "Jimlib is a personal standard library for Jim Tcl.";
+> +    license = licenses.mit;
 
-**Metadata**
+Updated the license block. The line mentioning BSD ](https://gitlab.com/dbohdan/jimlib/-/blob/master/jimlib.tcl#L77 ) refers to code reused from tcllib, which is listed as Tcl licensed on nixpkgs.
 
-* homepage URL: http://colcon.readthedocs.io/
-* source URL: https://github.com/colcon/colcon-common-extensions
-* license: Apache-2.0 license
-* platforms: linux,windows,mac
-I would like to submit this default.nix:
-```nix
-{ lib
-, buildPythonPackage
-, fetchFromGitHub
-}:
-
-buildPythonPackage rec {
-  pname = "colcon-common-extensions";
-  version = "0.3.0";
-
-  src = fetchFromGitHub {
-    owner = "colcon";
-    repo = "colcon-common-extensions";
-    rev = version;
-    sha256 = "WgE+33zJb44O7wv1+7vgRnR+Mq7UKn7FFDS6MP8sAjQ=";
-  };
-  build-system = [ setuptools ];
-  # Python 3.12 compatibility
-  pythonImportsCheck = [ "colcon_common_extensions" ];
-  
-  doCheck = true;
-
-  meta = with lib; {
-    description = "Common extensions for the colcon build tool";
-    homepage = "https://github.com/colcon/colcon-common-extensions";
-    license = licenses.asl20;
-    maintainers = [ ];
-    # Add Python 3.12 support
-    pythonSupports = python: python.pythonAtLeast "3.6" && python.pythonOlder "3.13";
-  };
-}
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/352674
+Doesn't seem like there's a full license text included for BSD in either jimlib or upstream tcllib so I omitted it as I can't determine which version it was originally referring to

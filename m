@@ -1,17 +1,15 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vdirsyncer: 0.19.2 -> 0.19.3
-Date: Thu, 31 Oct 2024 07:37:35 +0000
-Message-ID: <351101.r2407221381@nixpkgs.nixlore.dev>
-In-Reply-To: <351101@nixpkgs.nixlore.dev>
-References: <351101@nixpkgs.nixlore.dev>
+Subject: Re: Gamescope cannot be used to launch Steam games
+Date: Thu, 31 Oct 2024 07:39:14 +0000
+Message-ID: <351516.c2449227936@nixpkgs.nixlore.dev>
+In-Reply-To: <351516@nixpkgs.nixlore.dev>
+References: <351516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351101#pullrequestreview-2407221381
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351516#issuecomment-2449227936
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ocfox <ocfox@users.noreply.github.com>
+That's... weird. And this is all of the logs from Steam+gamescope? Does the game process start at all?

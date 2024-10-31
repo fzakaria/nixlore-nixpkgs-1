@@ -1,15 +1,16 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conserver: fix cross compilation
-Date: Thu, 31 Oct 2024 21:00:26 +0000
-Message-ID: <352378.merged.1730408426@nixpkgs.nixlore.dev>
-In-Reply-To: <352378@nixpkgs.nixlore.dev>
-References: <352378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raycast: 1.84.2 -> 1.84.8, move to pkgs/by-name
+Date: Thu, 31 Oct 2024 21:01:55 +0000
+Message-ID: <352202.c2450809661@nixpkgs.nixlore.dev>
+In-Reply-To: <352202@nixpkgs.nixlore.dev>
+References: <352202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352378
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352202#issuecomment-2450809661
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75df28e7f302164af1aed502b0b312616f7e2b06.
+Please change the PR title to reflect the update to `1.84.8`
+Everything else LGTM

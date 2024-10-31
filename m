@@ -1,47 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.159.5 -> 0.159.6
-Date: Thu, 31 Oct 2024 23:43:26 +0000
-Message-ID: <352649.c2451026923@nixpkgs.nixlore.dev>
-In-Reply-To: <352649@nixpkgs.nixlore.dev>
-References: <352649@nixpkgs.nixlore.dev>
+Subject: Re: Linux Mint's Sticky app doesn't re-open after not showing the notes
+Date: Thu, 31 Oct 2024 23:45:30 +0000
+Message-ID: <352696.c2451028755@nixpkgs.nixlore.dev>
+In-Reply-To: <352696@nixpkgs.nixlore.dev>
+References: <352696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352649#issuecomment-2451026923
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352696#issuecomment-2451028755
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> no errors shown
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I don't think it will print anything if it is already running (e.g. check `pgrep -fa sticky`)? To actually get some logs, you will likely need to kill the existing one first I think. And to open the already running sticky I think you will have to open it from the tray (right click on it there is a `Manage Notes` item).
 
-Command: `nixpkgs-review pr 352649`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zed-editor
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zed-editor
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- zed-editor
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- zed-editor
+https://github.com/user-attachments/assets/5e368d3a-21a8-4400-9c5d-f4b2ae8fb196

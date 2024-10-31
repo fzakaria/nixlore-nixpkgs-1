@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viddy: 1.1.5 -> 1.2.0
-Date: Thu, 31 Oct 2024 09:54:00 +0000
-Message-ID: <352525.c2449457108@nixpkgs.nixlore.dev>
-In-Reply-To: <352525@nixpkgs.nixlore.dev>
-References: <352525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coqPackages.metacoq: add split packages
+Date: Thu, 31 Oct 2024 09:57:56 +0000
+Message-ID: <352394.c2449464858@nixpkgs.nixlore.dev>
+In-Reply-To: <352394@nixpkgs.nixlore.dev>
+References: <352394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352525#issuecomment-2449457108
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352394#issuecomment-2449464858
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4781
+@vbgl CI green both here and on https://github.com/coq-community/coq-nix-toolbox/pull/280

@@ -1,30 +1,38 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.moto: add onny as maintainer
-Date: Thu, 31 Oct 2024 06:42:04 +0000
-Message-ID: <352544.patch.42f60c5c2a69@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.moto: reformat
+Date: Thu, 31 Oct 2024 06:42:05 +0000
+Message-ID: <352544.patch.eb9cde0d3a9d@nixpkgs.nixlore.dev>
 In-Reply-To: <352544@nixpkgs.nixlore.dev>
 References: <352544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352544/commits/42f60c5c2a69f10b5be379ca1dd4b847020f16ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352544/commits/eb9cde0d3a9d5598459d77903da58c54ebfb9cf0
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/moto/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/moto/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
-index 99a1f58beb1c..783898d7c88c 100644
+index 783898d7c88c..313624ea3e48 100644
 --- a/pkgs/development/python-modules/moto/default.nix
 +++ b/pkgs/development/python-modules/moto/default.nix
-@@ -259,6 +259,6 @@ buildPythonPackage rec {
+@@ -254,11 +254,11 @@ buildPythonPackage rec {
+     "tests/test_cognitoidp/test_cognitoidp.py"
+   ];
+ 
+-  meta = with lib; {
+-    description = "Module to allow your tests to easily mock out AWS Services";
++  meta = {
++    description = "Allows your tests to easily mock out AWS Services";
      homepage = "https://github.com/getmoto/moto";
      changelog = "https://github.com/getmoto/moto/blob/${version}/CHANGELOG.md";
-     license = licenses.asl20;
--    maintainers = [ ];
-+    maintainers = with maintainers; [ onny ];
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ onny ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ onny ];
    };
  }

@@ -1,17 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shaka-packager: 3.2.0 -> 3.3.0
-Date: Thu, 31 Oct 2024 08:53:58 +0000
-Message-ID: <351014.c2449349505@nixpkgs.nixlore.dev>
-In-Reply-To: <351014@nixpkgs.nixlore.dev>
-References: <351014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: 4.2.7 -> 4.2.8
+Date: Thu, 31 Oct 2024 08:57:20 +0000
+Message-ID: <350912.c2449355335@nixpkgs.nixlore.dev>
+In-Reply-To: <350912@nixpkgs.nixlore.dev>
+References: <350912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351014#issuecomment-2449349505
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350912#issuecomment-2449355335
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nit: can you get rid of the `with lib;` in the `meta` attrs ?
-
-I was trying to find any docs that clear up why this should be avoided, as there are over 20 thousand packages that follow the same pattern, even some by you. Care to elaborate and maybe we can add that elaboration to nixpkgs docs? Also that should be a treewide cleanup if it becomes recommended practice.
+For some reason it didn't fix my bug anyways... So, that's fun. At least this got updated :)

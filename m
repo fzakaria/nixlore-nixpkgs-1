@@ -1,25 +1,43 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/hooks/xfce4-dev-tools: document hook
-Date: Thu, 31 Oct 2024 15:43:17 +0000
-Message-ID: <351512.rc1824704410@nixpkgs.nixlore.dev>
-In-Reply-To: <351512.patch.1eeac533297e@nixpkgs.nixlore.dev>
-References: <351512@nixpkgs.nixlore.dev> <351512.patch.1eeac533297e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sby: 0.45 -> 0.46
+Date: Thu, 31 Oct 2024 15:52:01 +0000
+Message-ID: <351138.c2450226807@nixpkgs.nixlore.dev>
+In-Reply-To: <351138@nixpkgs.nixlore.dev>
+References: <351138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351512#discussion_r1824704410
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351138#issuecomment-2450226807
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/xfce4-dev-tools.section.md b/doc/hooks/xfce4-dev-tools.section.md
-> @@ -0,0 +1,5 @@
-> +# `xfce.xfce4-dev-tools` {#xfce4-dev-tools}
-> +
-> +This setup hook attempts to run `xdt-autogen` in `xdtAutogenPhase`, which is part of `preConfigurePhases`.
-> +
-> +{#dontUseXdtAutogenPhase} This behavior can be disabled by setting `dontUseXdtAutogenPhase` to `true`.
+## `nixpkgs-review` result
 
-For some reason `{#dontUseXdtAutogenPhase}` is rendered as-is for me though I also see this elsewhere, searching `{#` :joy:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/user-attachments/assets/5770ce8e-2a09-49d9-b8b7-2f6f4c158218
+Command: `nixpkgs-review pr 351138`
+
+---
+### `x86_64-linux`
+
+  :x: 14 packages failed to build:
+
+- glasgow
+- glasgow.dist
+- python311Packages.amaranth
+- python311Packages.amaranth-boards
+- python311Packages.amaranth-boards.dist
+- python311Packages.amaranth-soc
+- python311Packages.amaranth-soc.dist
+- python311Packages.amaranth.dist
+- python312Packages.amaranth
+- python312Packages.amaranth-boards
+- python312Packages.amaranth-boards.dist
+- python312Packages.amaranth-soc
+- python312Packages.amaranth-soc.dist
+- python312Packages.amaranth.dist
+
+  :white_check_mark: 1 package built:
+
+- sby

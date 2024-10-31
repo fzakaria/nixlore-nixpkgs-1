@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lomiri.lomiri-url-dispatcher: Split library into separate output
-Date: Thu, 31 Oct 2024 22:11:46 +0000
-Message-ID: <351228.merged.1730412706@nixpkgs.nixlore.dev>
-In-Reply-To: <351228@nixpkgs.nixlore.dev>
-References: <351228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamcontroller: 1.5.0-beta.6-unstable-2024-08-13 -> 1.5.0-beta.7
+Date: Thu, 31 Oct 2024 23:49:49 +0000
+Message-ID: <351526.c2451032331@nixpkgs.nixlore.dev>
+In-Reply-To: <351526@nixpkgs.nixlore.dev>
+References: <351526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351228
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351526#issuecomment-2451032331
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 769a6a566120266b06f86e6c0436ee2b60c0238b.
+I guess it's due to udev rule for Stream Deck Neo missing in upstream, I created a PR to try fix it https://github.com/StreamController/StreamController/pull/269

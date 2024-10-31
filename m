@@ -1,32 +1,17 @@
-From: "4r7if3x" <4r7if3x@users.noreply.github.com>
+From: "m1-s" <m1-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Sticky Notes
-Date: Thu, 31 Oct 2024 18:56:47 +0000
-Message-ID: <352690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: remove `withoutJit` passthru
+Date: Thu, 31 Oct 2024 18:57:51 +0000
+Message-ID: <352679.c2450613372@nixpkgs.nixlore.dev>
+In-Reply-To: <352679@nixpkgs.nixlore.dev>
+References: <352679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352690
-X-GitHub-Login: 4r7if3x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352679#issuecomment-2450613372
+X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> you could imagine a future nixpkgs (or a fork?) setting a default postgresql with jit enabled. If you then want to disable JIT... you don't want an error here.
 
-Sticky Notes is a simple sticky notes app for GNOME. It allows you to create notes and format them.
-
-**Metadata**
-
-* homepage URL: https://flathub.org/apps/com.vixalien.sticky
-* source URL: https://github.com/vixalien/sticky
-* license: MIT
-* platforms: Linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/352690
+If the default postgres becomes the one with jit, then we can provide a `postgres_no_jit` variant which the user can use to opt out `package = postgres_no_jit`.

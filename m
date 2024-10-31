@@ -1,32 +1,15 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-24.05] mullvad-browser: 13.5.7 -> 13.5.9
-Date: Thu, 31 Oct 2024 11:11:26 +0000
-Message-ID: <352486.r2407666455@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 11:11:31 +0000
+Message-ID: <352486.merged.1730373091@nixpkgs.nixlore.dev>
 In-Reply-To: <352486@nixpkgs.nixlore.dev>
 References: <352486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352486#pullrequestreview-2407666455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352486
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Look good to me too, a quick browsing session did not show issues.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352486`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mullvad-browser
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Merged into release-24.05 as 5dfdec55cf1f7b8fa5bcff604bd68f9b9663dd75.

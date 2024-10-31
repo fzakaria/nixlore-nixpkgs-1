@@ -1,30 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minion: init at 3.0.12
-Date: Thu, 31 Oct 2024 09:28:48 +0000
-Message-ID: <350303.rc1824142318@nixpkgs.nixlore.dev>
-In-Reply-To: <350303.patch.1f24e9b5f5ac@nixpkgs.nixlore.dev>
-References: <350303@nixpkgs.nixlore.dev> <350303.patch.1f24e9b5f5ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlite, sqlite-analyzer: 3.46.1 -> 3.47.0, sqlite-rsync: init at 3.47.0
+Date: Thu, 31 Oct 2024 12:57:27 +0000
+Message-ID: <350406.r2407865997@nixpkgs.nixlore.dev>
+In-Reply-To: <350406@nixpkgs.nixlore.dev>
+References: <350406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350303#discussion_r1824142318
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350406#pullrequestreview-2407865997
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/minion/package.nix b/pkgs/by-name/mi/minion/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  makeBinaryWrapper,
-> +}:
-> +
-> +let
-> +  openjfx = openjfx21.override { withWebKit = true; };
-> +  openjdk = openjdk21.override {
-> +    enableJavaFX = true;
-> +    inherit openjfx;
+Approved.
 
-The JDK derivation was changed recently, and the override doesn't eval anymore.
-```suggestion
-    openjfx_jdk = openjfx;
-```
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.scienceplots: init at 2.1.1
-Date: Thu, 31 Oct 2024 14:06:55 +0000
-Message-ID: <318346.rc1824540079@nixpkgs.nixlore.dev>
-In-Reply-To: <318346.patch.37ffc6ef5dd5@nixpkgs.nixlore.dev>
-References: <318346@nixpkgs.nixlore.dev> <318346.patch.37ffc6ef5dd5@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 14:47:55 +0000
+Message-ID: <318346.rc1824607360@nixpkgs.nixlore.dev>
+In-Reply-To: <318346.rc1824540079@nixpkgs.nixlore.dev>
+References: <318346@nixpkgs.nixlore.dev> <318346.rc1824540079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318346#discussion_r1824540079
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318346#discussion_r1824607360
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pythonImportsCheck = [ "scienceplots" ];
 > +
 
-```suggestion
-  # no tests
-  doCheck = false;
-```
-We highly recommend that you enable the test.
-Please explicitly disable it with comments if you cannot run it.
-
-> Make sure the tests are enabled using for example [pytestCheckHook](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pytestcheckhook) and, in the case of libraries, are passing for all interpreters. If certain tests fail they can be disabled individually. Try to avoid disabling the tests altogether. In any case, when you disable tests, leave a comment explaining why.
-
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines-contributing-guidelines
+We should note that the practice of disabling empty tests almost only has a positive effect on Rust, since it will recompile anyway. In other cases, running the relevant hooks does not take much time.

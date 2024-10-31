@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.openssh: fix build
-Date: Tue, 29 Oct 2024 12:13:40 +0000
-Message-ID: <278079.merged.1730204020@nixpkgs.nixlore.dev>
-In-Reply-To: <278079@nixpkgs.nixlore.dev>
-References: <278079@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_keybase/kbfs/keybase-gui_6.2.3_=E2=86=92_6.?= =?utf-8?q?2.4?=
+Date: Thu, 31 Oct 2024 10:42:24 +0000
+Message-ID: <278277.c2449549637@nixpkgs.nixlore.dev>
+In-Reply-To: <278277@nixpkgs.nixlore.dev>
+References: <278277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278079
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278277#issuecomment-2449549637
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1669786f1bbfe932f865f188fb9268a55e1000b.
+Can this issue be closed? Seems to be solved

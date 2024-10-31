@@ -1,49 +1,82 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] libsForQt5.accounts-qml-module,lomiri.*: Enable qdoc docs
-Date: Thu, 31 Oct 2024 13:07:55 +0000
-Message-ID: <352601@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] libsForQt5.accounts-qml-module: Enable qdoc docs
+Date: Thu, 31 Oct 2024 13:07:56 +0000
+Message-ID: <352601.patch.4442e5ac9161@nixpkgs.nixlore.dev>
+In-Reply-To: <352601@nixpkgs.nixlore.dev>
+References: <352601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352601/commits/4442e5ac9161ba2379297fb39bd8b56ef3855bd8
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With #245379 merged & [in master/unstable](https://nixpk.gs/pr-tracker.html?pr=245379), we can now enable the QML documentation in abunch of stuff.
-
-And as usual, doing nixfmt & other maintenance stuff where possible.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/accounts-qml-module/default.nix | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352601
-base-commit: fb6cb137b6face921f93e64c64ac502e10b71089
+diff --git a/pkgs/development/libraries/accounts-qml-module/default.nix b/pkgs/development/libraries/accounts-qml-module/default.nix
+index 858f9c0d57b8..cf0a5b7e8d0b 100644
+--- a/pkgs/development/libraries/accounts-qml-module/default.nix
++++ b/pkgs/development/libraries/accounts-qml-module/default.nix
+@@ -7,6 +7,7 @@
+ , qmake
+ , qtbase
+ , qtdeclarative
++, qttools
+ , signond
+ , xvfb-run
+ }:
+@@ -22,11 +23,20 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-ZpnkZauowLPBnO3DDDtG/x07XoQGVNqEF8AQB5TZK84=";
+   };
+ 
++  outputs = [
++    "out"
++    "doc"
++  ];
++
+   postPatch = ''
+     substituteInPlace src/src.pro \
+       --replace '$$[QT_INSTALL_BINS]/qmlplugindump' 'qmlplugindump' \
+       --replace '$$[QT_INSTALL_QML]' '${placeholder "out"}/${qtbase.qtQmlPrefix}'
+ 
++    # Find qdoc
++    substituteInPlace doc/doc.pri \
++      --replace-fail 'QDOC = $$[QT_INSTALL_BINS]/qdoc' 'QDOC = qdoc'
++
+     # Don't install test binary
+     sed -i tests/tst_plugin.pro \
+       -e '/TARGET = tst_plugin/a INSTALLS -= target'
+@@ -41,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     qmake
+     qtdeclarative # qmlplugindump
++    qttools # qdoc
+   ];
+ 
+   buildInputs = [
+@@ -57,11 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   dontWrapQtApps = true;
+ 
+-  qmakeFlags = [
+-    # Needs qdoc, https://github.com/NixOS/nixpkgs/pull/245379
+-    "CONFIG+=no_docs"
+-  ];
+-
+   postConfigure = ''
+     make qmake_all
+   '';
+@@ -78,6 +84,10 @@ stdenv.mkDerivation (finalAttrs: {
+     export QT_PLUGIN_PATH=${lib.getBin qtbase}/${qtbase.qtPluginPrefix}
+   '';
+ 
++  postFixup = ''
++    moveToOutput share/accounts-qml-module/doc $doc
++  '';
++
+   meta = with lib; {
+     description = "QML bindings for libaccounts-qt + libsignon-qt";
+     homepage = "https://gitlab.com/accounts-sso/accounts-qml-module";

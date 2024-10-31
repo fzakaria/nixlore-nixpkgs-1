@@ -1,15 +1,33 @@
-From: "mi-ael" <mi-ael@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openvas-smb on Darwin
-Date: Thu, 31 Oct 2024 09:24:09 +0000
-Message-ID: <349285.c2449402555@nixpkgs.nixlore.dev>
-In-Reply-To: <349285@nixpkgs.nixlore.dev>
-References: <349285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.pygmars: 0.8.1 -> 0.9.0
+Date: Thu, 31 Oct 2024 10:49:00 +0000
+Message-ID: <349421.c2449561271@nixpkgs.nixlore.dev>
+In-Reply-To: <349421@nixpkgs.nixlore.dev>
+References: <349421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349285#issuecomment-2449402555
-X-GitHub-Login: mi-ael
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349421#issuecomment-2449561271
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Target platform is now limited to Linux on master.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349421`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.pygmars
+- python311Packages.pygmars.dist
+- python311Packages.scancode-toolkit
+- python311Packages.scancode-toolkit.dist
+- python312Packages.pygmars
+- python312Packages.pygmars.dist
+- python312Packages.scancode-toolkit
+- python312Packages.scancode-toolkit.dist

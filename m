@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] binsider: 0.2.0 -> 0.2.1
-Date: Thu, 31 Oct 2024 23:01:45 +0000
-Message-ID: <352740.patch.67d4f4645c9b@nixpkgs.nixlore.dev>
-In-Reply-To: <352740@nixpkgs.nixlore.dev>
-References: <352740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] yabai: refactor new sdk pattern; switch to apple-sdk_15; 7.1.4 -> 7.1.5
+Date: Thu, 31 Oct 2024 23:03:29 +0000
+Message-ID: <352621.rc1825265980@nixpkgs.nixlore.dev>
+In-Reply-To: <352621.rc1825262491@nixpkgs.nixlore.dev>
+References: <352621@nixpkgs.nixlore.dev> <352621.rc1825262491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352740/commits/67d4f4645c9bf9a2eaa5bbeb7e75a971495c5e67
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352621#discussion_r1825265980
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/binsider/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ya/yabai/package.nix b/pkgs/by-name/ya/yabai/package.nix
+> @@ -56,38 +53,23 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -        --replace-fail "clang" "${stdenv.cc.targetPrefix}clang"
+> -      '';
+> +  postPatch = # bash
+> +    ''
+> +      # aarch64 code is compiled on all targets, which causes our Apple SDK headers to error out.
+> +      # Since multilib doesn't work on darwin i dont know of a better way of handling this.
+> +      substituteInPlace makefile \
+> +      --replace-fail "-arch arm64e" "" \
 
-diff --git a/pkgs/by-name/bi/binsider/package.nix b/pkgs/by-name/bi/binsider/package.nix
-index 02d29d61ee6d..74b5b0e38e42 100644
---- a/pkgs/by-name/bi/binsider/package.nix
-+++ b/pkgs/by-name/bi/binsider/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "binsider";
--  version = "0.2.0";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "binsider";
-     rev = "v${version}";
--    hash = "sha256-VnWLslelEAXuSy7XnxrdgSkXqTrd+Ni7lQFsB2P+ILs=";
-+    hash = "sha256-FNaYMp+vrFIziBzZ8//+ppq7kwRjBJypqsxg42XwdEs=";
-   };
- 
--  cargoHash = "sha256-eBZ7zUOucarzdxTjHecUxGqUsKTQPaaotOfs/v0MxHk=";
-+  cargoHash = "sha256-EGqoHMkBPIhKV/PozArQ62bH/Gqc92S6ZabTjmIbQeE=";
- 
-   buildNoDefaultFeatures = !stdenv.isLinux;
- 
+My replaces in there are just to remove arm64e/x86 and replace it with arm64 basically. Is there a better way of doing this now?

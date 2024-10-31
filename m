@@ -1,26 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] telegram-desktop: port derivation improvements from kotatogram-desktop
-Date: Thu, 31 Oct 2024 21:35:14 +0000
-Message-ID: <352359.rc1825187653@nixpkgs.nixlore.dev>
-In-Reply-To: <352359.patch.44e8a1e25af2@nixpkgs.nixlore.dev>
-References: <352359@nixpkgs.nixlore.dev> <352359.patch.44e8a1e25af2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-mgmt-automation: init at 1.0.0
+Date: Thu, 31 Oct 2024 21:46:51 +0000
+Message-ID: <352108.c2450866928@nixpkgs.nixlore.dev>
+In-Reply-To: <352108@nixpkgs.nixlore.dev>
+References: <352108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352359#discussion_r1825187653
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352108#issuecomment-2450866928
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-> @@ -198,6 +200,14 @@ stdenv.mkDerivation (finalAttrs: {
->      ln -s $out/{Applications/${finalAttrs.meta.mainProgram}.app/Contents/MacOS,bin}
->    '';
->  
-> +  preFixup = ''
-> +    remove-references-to \
-> +      -t ${stdenv.cc.cc} \
-> +      -t ${microsoft-gsl} \
-> +      -t ${tg_owt.dev} \
+## `nixpkgs-review` result
 
-Strange, telegram-desktop doesn't seem to depend on these paths on current master.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352108`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.azure-mgmt-automation
+- python311Packages.azure-mgmt-automation.dist
+- python312Packages.azure-mgmt-automation
+- python312Packages.azure-mgmt-automation.dist

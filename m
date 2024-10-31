@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: remove absolute path in desktop entry
-Date: Wed, 30 Oct 2024 18:45:21 +0000
-Message-ID: <348601.r2405969520@nixpkgs.nixlore.dev>
-In-Reply-To: <348601@nixpkgs.nixlore.dev>
-References: <348601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2-modules: Add a README explaining that Python 2 is no longer supported
+Date: Thu, 31 Oct 2024 09:18:45 +0000
+Message-ID: <348583.r2407440772@nixpkgs.nixlore.dev>
+In-Reply-To: <348583@nixpkgs.nixlore.dev>
+References: <348583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348601#pullrequestreview-2405969520
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348583#pullrequestreview-2407440772
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

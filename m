@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mashumaro: 3.13.1 -> 3.14
-Date: Thu, 31 Oct 2024 16:41:41 +0000
-Message-ID: <352411.merged.1730392901@nixpkgs.nixlore.dev>
-In-Reply-To: <352411@nixpkgs.nixlore.dev>
-References: <352411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-patchelf: avoid filesets
+Date: Thu, 31 Oct 2024 16:44:56 +0000
+Message-ID: <352491.c2450346666@nixpkgs.nixlore.dev>
+In-Reply-To: <352491@nixpkgs.nixlore.dev>
+References: <352491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352411
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352491#issuecomment-2450346666
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9a5ef676e665d8662971085c4d0a34ae0b52ffe.
+Might this be caused by https://github.com/NixOS/nix/issues/11503 ?

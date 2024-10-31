@@ -1,15 +1,31 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Transmission: add `darwin` .dmg and .app
-Date: Thu, 31 Oct 2024 10:24:20 +0000
-Message-ID: <352502.c2449518029@nixpkgs.nixlore.dev>
-In-Reply-To: <352502@nixpkgs.nixlore.dev>
-References: <352502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaylock-plugin: init at unstable-2025-01-28
+Date: Thu, 31 Oct 2024 10:25:07 +0000
+Message-ID: <352330.rc1824221641@nixpkgs.nixlore.dev>
+In-Reply-To: <352330.patch.40386f1a37ac@nixpkgs.nixlore.dev>
+References: <352330@nixpkgs.nixlore.dev> <352330.patch.40386f1a37ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352502#issuecomment-2449518029
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352330#discussion_r1824221641
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ℹ️ another thing I noticed with this PR, @fbettag, is that your GitHub account `fbettag` is missing in the `maintainers/maintainer-list.nix`, please add your self to it in a separate commit (with the message `maintainers: add fbettag`) to this PR (see 92d81bef329e3244d8e021013fa76d323f59e797 as an example).
+> diff --git a/pkgs/by-name/sw/swaylock-plugin/package.nix b/pkgs/by-name/sw/swaylock-plugin/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  libxkbcommon,
+> +  cairo,
+> +  gdk-pixbuf,
+> +  pam,
+> +  nix-update-script,
+> +}:
+> +
+> +stdenv.mkDerivation (final: {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+
+lets all use the same name for this pattern :)

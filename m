@@ -1,56 +1,45 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apptainer: 1.3.4 -> 1.3.5
-Date: Thu, 31 Oct 2024 16:57:21 +0000
-Message-ID: <352568.r2408557810@nixpkgs.nixlore.dev>
-In-Reply-To: <352568@nixpkgs.nixlore.dev>
-References: <352568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blueutil: use the new apple-sdk
+Date: Thu, 31 Oct 2024 16:57:45 +0000
+Message-ID: <352660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352568#pullrequestreview-2408557810
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352660
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-```
-nixpkgs_factor-lang on  HEAD (8bd3374) [$] 
-❯ nix run .#apptainer -- exec "$(nix build --print-out-paths .#apptainer.tests.image-hello-cowsay)" hello | LANG=C.UTF-8 nix run .#apptainer -- exec "$(nix build --print-out-paths .#apptainer.tests.image-hello-cowsay)" cowsay
-INFO:    gocryptfs not found, will not be able to use gocryptfs
-INFO:    gocryptfs not found, will not be able to use gocryptfs
-WARNING: passwd file doesn't exist in container, not updating
-WARNING: group file doesn't exist in container, not updating
-WARNING: passwd file doesn't exist in container, not updating
-WARNING: group file doesn't exist in container, not updating
- _______________
-< Hello, world! >
- ---------------
-        \   ^__^
-         \  (oo)\_______
-            (__)\       )\/\
-                ||----w |
-                ||     ||
-```
-```
-nixpkgs_factor-lang on  HEAD (8bd3374) [$] 
-❯ nix-prefetch-github apptainer apptainer --rev v1.3.5
-{
-    "owner": "apptainer",
-    "repo": "apptainer",
-    "rev": "4382a1b71c8e0a22360b8098060ac4699ecdd084",
-    "hash": "sha256-yBUCUHc9vgyKFqAOHXQjAYQnmN0yXSIvkpR/s3LNAmk="
-}
-```
-```
-nixpkgs_factor-lang on  HEAD (8bd3374) [$] took 5s 
-❯ nix-prefetch --expr "{ sha256 }: ((import ./. { }).apptainer.overrideAttrs { vendorHash = sha256; }).goModules"
-The fetcher will be called as follows:
-> <unnamed> {
->   sha256 = "sha256:0000000000000000000000000000000000000000000000000000";
-> }
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-sha256-W853++SSvkAYYUczbl8vnoBQZnimUdsAEXp4MCkLPBU=
-```
+---
 
-Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352660
+base-commit: c7c5aaef203550efc74826d41a9dfcdeb7a40e45

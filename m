@@ -1,31 +1,63 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "4r7if3x" <4r7if3x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dask-awkward: disable flaky test
-Date: Thu, 31 Oct 2024 19:16:12 +0000
-Message-ID: <352695.patch.5df02a403a5d@nixpkgs.nixlore.dev>
-In-Reply-To: <352695@nixpkgs.nixlore.dev>
-References: <352695@nixpkgs.nixlore.dev>
+Subject: Linux Mint's Sticky app doesn't re-open after not showing the notes
+Date: Thu, 31 Oct 2024 19:26:26 +0000
+Message-ID: <352696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352695/commits/5df02a403a5d8acb032d869d0450c6b3ac05bff6
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352696
+X-GitHub-Login: 4r7if3x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dask-awkward/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/dask-awkward/default.nix b/pkgs/development/python-modules/dask-awkward/default.nix
-index 8f14ceb76e1f..18bf0952ca2b 100644
---- a/pkgs/development/python-modules/dask-awkward/default.nix
-+++ b/pkgs/development/python-modules/dask-awkward/default.nix
-@@ -71,6 +71,8 @@ buildPythonPackage rec {
-     "test_from_text"
-     # ValueError: not a ROOT file: first four bytes...
-     "test_basic_root_works"
-+    # Flaky. https://github.com/dask-contrib/dask-awkward/issues/506.
-+    "test_distance_behavior"
-   ];
- 
-   __darwinAllowLocalNetworking = true;
+The app opened once without showing any of the notes. Once I closed the app, I could not open it again, no errors shown.
+
+### Steps To Reproduce
+
+1. Install the `sticky` package via Home-Manager:
+
+    ```nix
+    { ... }:
+
+    {
+      home.packages = with pkgs; [
+        sticky
+      ];
+    }
+    ```
+
+2. Try to open the app.
+3. If opened, see if notes are visible.
+
+### Expected behavior
+
+The app should open when its icon in the launcher is clicked on, or when `sticky` command is ran into the Shell. Once opened, the notes should be visible both detached and inside the main window.
+
+### Notify maintainers
+
+@linsui @bobby285271 @collinss @clefebvre
+
+### Metadata
+
+```bash
+[user@host:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.58, NixOS, 24.11 (Vicuna), 24.11.20241023.2768c7d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/store/m8u4z9t2q1b3e5j6f0r7w8y2x9c4v6b1-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352696

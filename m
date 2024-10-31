@@ -1,15 +1,49 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-client: change tests to attrset
-Date: Thu, 31 Oct 2024 18:13:02 +0000
-Message-ID: <350004.merged.1730398382@nixpkgs.nixlore.dev>
-In-Reply-To: <350004@nixpkgs.nixlore.dev>
-References: <350004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.flask-compress: 1.15 -> 1.17
+Date: Thu, 31 Oct 2024 19:28:45 +0000
+Message-ID: <349878.c2450663851@nixpkgs.nixlore.dev>
+In-Reply-To: <349878@nixpkgs.nixlore.dev>
+References: <349878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350004
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349878#issuecomment-2450663851
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a01836a86006aff0474e8f531a7c76dbff72a27e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349878`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- alerta-server
+- alerta-server.dist
+- archivy
+- archivy.dist
+- changedetection-io
+- changedetection-io.dist
+- flexget
+- flexget.dist
+- gdbgui
+- gdbgui.dist
+- onionshare
+- onionshare-gui
+- onionshare-gui.dist
+- onionshare.dist
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- pyload-ng
+- pyload-ng.dist
+- python311Packages.flask-compress
+- python311Packages.flask-compress.dist
+- python312Packages.flask-compress
+- python312Packages.flask-compress.dist

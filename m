@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.05] nifi: 1.26.0 -> 1.28.0
-Date: Thu, 31 Oct 2024 11:43:43 +0000
-Message-ID: <352483.merged.1730375023@nixpkgs.nixlore.dev>
-In-Reply-To: <352483@nixpkgs.nixlore.dev>
-References: <352483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zfp: fix build
+Date: Thu, 31 Oct 2024 11:48:07 +0000
+Message-ID: <352340.c2449660581@nixpkgs.nixlore.dev>
+In-Reply-To: <352340@nixpkgs.nixlore.dev>
+References: <352340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352483
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352340#issuecomment-2449660581
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as e9d969bf963e749a3cb07640c0ea846fc5387d59.
+@Aleksanaa  Was there some time pressure I was not aware of or why got this merged without further discussion? :laughing: 
+
+@Bot-wxt1221  I think following upstream and simply adding `python3Packages.distutils` to `buildInputs` instead of diverging from them with a local patch would have been the better solution but I guess it works :man_shrugging:

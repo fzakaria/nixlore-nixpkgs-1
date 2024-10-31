@@ -1,33 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrythm: 1.0.0-rc.1 -> 1.0.0-rc.2
-Date: Thu, 31 Oct 2024 17:49:30 +0000
-Message-ID: <352582.r2408678190@nixpkgs.nixlore.dev>
-In-Reply-To: <352582@nixpkgs.nixlore.dev>
-References: <352582@nixpkgs.nixlore.dev>
+Subject: Re: Building an oci container image with babashka results in > 600 megabyte image
+Date: Thu, 31 Oct 2024 17:50:00 +0000
+Message-ID: <352635.c2450479486@nixpkgs.nixlore.dev>
+In-Reply-To: <352635@nixpkgs.nixlore.dev>
+References: <352635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352582#pullrequestreview-2408678190
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352635#issuecomment-2450479486
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> The :deps entry is managed by deps.clj and requires a java installation to resolve and download dependencies.
 
-1 package built:
-zrythm
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352582`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zrythm
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+The JDK. Babashka requires a java installation to resolve and download dependencies

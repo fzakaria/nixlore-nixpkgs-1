@@ -1,47 +1,83 @@
-From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
+From: "Daylin Morgan" <me@dayl.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nimble: 0-unstable-2024-05-14 -> 0.16.2
-Date: Thu, 31 Oct 2024 16:12:43 +0000
-Message-ID: <352652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nimble: 0-unstable-2024-05-14 -> 0.16.2
+Date: Thu, 31 Oct 2024 16:12:44 +0000
+Message-ID: <352652.patch.ffce0da54528@nixpkgs.nixlore.dev>
+In-Reply-To: <352652@nixpkgs.nixlore.dev>
+References: <352652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352652/commits/ffce0da54528e8df7a5652fb3d8aa4d6a01744e1
 X-GitHub-Login: daylinmorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release Notes](https://github.com/nim-lang/nimble/releases/tag/v0.16.2)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nimble/lock.json   | 24 +++++++++++++-----------
+ pkgs/by-name/ni/nimble/package.nix |  6 +++---
+ 2 files changed, 16 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352652
-base-commit: a84cba70db0d9a726eb0f6b07a6e6abc9274e1f2
+diff --git a/pkgs/by-name/ni/nimble/lock.json b/pkgs/by-name/ni/nimble/lock.json
+index 5fe2cca79da1..14fde9f99106 100644
+--- a/pkgs/by-name/ni/nimble/lock.json
++++ b/pkgs/by-name/ni/nimble/lock.json
+@@ -2,25 +2,27 @@
+   "depends": [
+     {
+       "method": "fetchzip",
++      "path": "/nix/store/6aph9sfwcws7pd2725fwjnibdfrv7qmw-source",
++      "rev": "f8f6bd34bfa3fe12c64b919059ad856a96efcba0",
++      "sha256": "11m1rb6rzk70kvskppf97ddzgf5fnh9crjziqc6hib0jgsm5d615",
++      "srcDir": "src",
++      "url": "https://github.com/nim-lang/checksums/archive/f8f6bd34bfa3fe12c64b919059ad856a96efcba0.tar.gz",
++      "subDir": "",
+       "packages": [
+         "checksums"
+-      ],
+-      "path": "/nix/store/z6799507gzbw46lzbi1i8mwm0nbvrvnx-source",
+-      "rev": "7ff0b762332d2591bbeb65df9bb86d52ea44ec01",
+-      "sha256": "11612prr2wwbx414ip0zjh1fv638dgfvzxfd6v2f432n0wfwhjhj",
+-      "srcDir": "src",
+-      "url": "https://github.com/nim-lang/checksums/archive/7ff0b762332d2591bbeb65df9bb86d52ea44ec01.tar.gz"
++      ]
+     },
+     {
+       "method": "fetchzip",
+-      "packages": [
+-        "sat"
+-      ],
+       "path": "/nix/store/lwg9fm34h5xv0dvxij9r5m2y6pn1zsvx-source",
+-      "rev": "a53d9d6e0470f78f8ba14652d981e7bcdbcd579f",
++      "rev": "faf1617f44d7632ee9601ebc13887644925dcc01",
+       "sha256": "1dxbc41wbvkpdp6q3qz1r38lpn32447qkkgyh2s12ym6bx4ynni4",
+       "srcDir": "src",
+-      "url": "https://github.com/nim-lang/sat/archive/a53d9d6e0470f78f8ba14652d981e7bcdbcd579f.tar.gz"
++      "url": "https://github.com/nim-lang/sat/archive/faf1617f44d7632ee9601ebc13887644925dcc01.tar.gz",
++      "subDir": "",
++      "packages": [
++        "sat"
++      ]
+     }
+   ]
+ }
+diff --git a/pkgs/by-name/ni/nimble/package.nix b/pkgs/by-name/ni/nimble/package.nix
+index 213f621fd866..1854c005b0e9 100644
+--- a/pkgs/by-name/ni/nimble/package.nix
++++ b/pkgs/by-name/ni/nimble/package.nix
+@@ -10,13 +10,13 @@
+ buildNimPackage (
+   final: prev: {
+     pname = "nimble";
+-    version = "0-unstable-2024-05-14";
++    version = "0.16.2";
+ 
+     src = fetchFromGitHub {
+       owner = "nim-lang";
+       repo = "nimble";
+-      rev = "f8bd7b5fa6ea7a583b411b5959b06e6b5eb23667";
+-      hash = "sha256-aRDaucD6wOUPtXLIrahvK0vBfurdgFrk+swzqzMA09w=";
++      rev = "v${final.version}";
++      hash = "sha256-MVHf19UbOWk8Zba2scj06PxdYYOJA6OXrVyDQ9Ku6Us=";
+     };
+ 
+     lockFile = ./lock.json;

@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pods: 2.0.1-unstable-2024-08-11 -> 2.1.2
-Date: Thu, 31 Oct 2024 09:05:05 +0000
-Message-ID: <343501.r2407414528@nixpkgs.nixlore.dev>
-In-Reply-To: <343501@nixpkgs.nixlore.dev>
-References: <343501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cuberite: init at 0-unstable-2024-09-08
+Date: Thu, 31 Oct 2024 09:05:23 +0000
+Message-ID: <343336.r2407415104@nixpkgs.nixlore.dev>
+In-Reply-To: <343336@nixpkgs.nixlore.dev>
+References: <343336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343501#pullrequestreview-2407414528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343336#pullrequestreview-2407415104
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

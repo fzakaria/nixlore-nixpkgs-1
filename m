@@ -1,48 +1,68 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/22] electron_32-bin: 32.2.1 -> 32.2.2
-Date: Thu, 31 Oct 2024 19:10:48 +0000
-Message-ID: <352693.patch.4a35d449e094@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/22] electron-source.electron_31: 31.6.0 -> 31.7.2
+Date: Thu, 31 Oct 2024 19:10:49 +0000
+Message-ID: <352693.patch.ce7e79ea4bc1@nixpkgs.nixlore.dev>
 In-Reply-To: <352693@nixpkgs.nixlore.dev>
 References: <352693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352693/commits/4a35d449e0949bde0ed03bf4569cd55477407ff6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352693/commits/ce7e79ea4bc105c7f464db8f71cc0d03118d5098
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v32.2.2
-- Diff: https://github.com/electron/electron/compare/refs/tags/v32.2.1...v32.2.2
+- Changelog:
+  https://github.com/electron/electron/releases/tag/v31.7.2
+      - Diff:
+        https://github.com/electron/electron/compare/refs/tags/v31.6.0...v31.7.2
 
-(cherry picked from commit b743d8cc8c795b6a512fda9a28d05d01778c085c)
+(cherry picked from commit d7ebab2154e993543812034dbf0083363183c84b)
 ---
- pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
+ pkgs/development/tools/electron/info.json | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index d98bf4040d61..c2b23ebf129a 100644
---- a/pkgs/development/tools/electron/binary/info.json
-+++ b/pkgs/development/tools/electron/binary/info.json
-@@ -67,14 +67,14 @@
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 046de00cf35e..fbd3edaf42d4 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -964,10 +964,10 @@
+             },
+             "src/electron": {
+                 "fetcher": "fetchFromGitHub",
+-                "hash": "sha256-dw2WLjkHCt/uYXT+eZpaJ1bdB6DdMcJLjnscREp4YU8=",
++                "hash": "sha256-OlnSVTCfhl8Gl6DHG6JBi/x0G9cXar1KC3mfxcZ3y1Y=",
+                 "owner": "electron",
+                 "repo": "electron",
+-                "rev": "v31.6.0"
++                "rev": "v31.7.2"
+             },
+             "src/media/cdm/api": {
+                 "fetcher": "fetchFromGitiles",
+@@ -1211,10 +1211,10 @@
+             },
+             "src/third_party/electron_node": {
+                 "fetcher": "fetchFromGitHub",
+-                "hash": "sha256-fYx771gbZTsgEmHQf4mj3qSqmFHs8YVg4sVyUnfsmqI=",
++                "hash": "sha256-gm0mJNq6RVWfSsy7vxz44zz0OKjoH50APKOkOnI+Is8=",
+                 "owner": "nodejs",
+                 "repo": "node",
+-                "rev": "v20.17.0"
++                "rev": "v20.18.0"
+             },
+             "src/third_party/emoji-segmenter/src": {
+                 "fetcher": "fetchFromGitiles",
+@@ -1852,10 +1852,10 @@
+                 "url": "https://chromium.googlesource.com/v8/v8.git"
+             }
+         },
+-        "electron_yarn_hash": "12pcq3zzx6627igdfd5bgyismz9n21093smpd43c4aall2mn6194",
++        "electron_yarn_hash": "0mkq703idswn1qdmrm21ra58pa69hz79hyhaqnigyc854qf4k6w2",
+         "modules": "125",
+-        "node": "20.17.0",
+-        "version": "31.6.0"
++        "node": "20.18.0",
++        "version": "31.7.2"
      },
      "32": {
-         "hashes": {
--            "aarch64-darwin": "906fbf9e7a5ee6d49ea107fdfd0e98bc80884fbf1f6ff38d824453f58c6ec259",
--            "aarch64-linux": "6500fdbff988e0cda909643ba8439660a207c9a2d393fa63f680a0337e530342",
--            "armv7l-linux": "7ffcce19ebdb30a9db78671c7f222edde66181a37c895834682d224e459200fc",
--            "headers": "1z2khnsi8ngg762zfbdvy8g6vn87nj211xvv808isfca0lsd1fxm",
--            "x86_64-darwin": "56e2e4252b4d4e92075345f0b9dbefc8db49bdc6a4c45a87000f3cc705057907",
--            "x86_64-linux": "4fc58e6e79e5b5793ec9b5d35c8926fcad5352b6a1b21b3edf42343487c90185"
-+            "aarch64-darwin": "c3fd68b5bdf0346c99b7c6bf41804dcaa74701847f5bbc58d25c261d33056967",
-+            "aarch64-linux": "5587eeed9c507fc0f62006cb5206b37cd335d34ad0ae692d1c44b8009e2c0ab7",
-+            "armv7l-linux": "cd44653e3602136a9dabef1db9305df8b1a24e77ace24f0cccbeed1fc041ce2c",
-+            "headers": "1gh4cgpfxi9mv0l17wki21hd0rhrrvk68a7f2wksmhmsnj4yqyxi",
-+            "x86_64-darwin": "4ee209cdf27df4af79fad026a24b3df120ff9c89c2bdbc68ab5478fa7f32f5d7",
-+            "x86_64-linux": "0b515f5ba76e919540af17251a4ce4bc355fdb497fcd7bd47d689872a1aae82c"
-         },
--        "version": "32.2.1"
-+        "version": "32.2.2"
-     },
-     "33": {
-         "hashes": {
+         "chrome": "128.0.6613.186",

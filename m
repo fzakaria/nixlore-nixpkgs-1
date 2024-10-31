@@ -1,16 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fbettag" <fbettag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.76.1 -> 1.76.3
-Date: Thu, 31 Oct 2024 10:53:56 +0000
-Message-ID: <352522.c2449569932@nixpkgs.nixlore.dev>
-In-Reply-To: <352522@nixpkgs.nixlore.dev>
-References: <352522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jameica: add `arch64-darwin` support
+Date: Thu, 31 Oct 2024 11:04:01 +0000
+Message-ID: <352519.c2449588255@nixpkgs.nixlore.dev>
+In-Reply-To: <352519@nixpkgs.nixlore.dev>
+References: <352519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352522#issuecomment-2449569932
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352519#issuecomment-2449588255
+X-GitHub-Login: fbettag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mfrw merge not permitted (#305350): 
-pr author is not in restricted authors list, in the list are: r-ryantm
+now **also** bundles the .app nicely an only on mac.
+
+tested on Seqoia aarch64 (m1)

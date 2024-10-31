@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Azelphur" <Azelphur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/komga: introduce 'settings' option
-Date: Thu, 31 Oct 2024 10:27:50 +0000
-Message-ID: <345594.c2449524007@nixpkgs.nixlore.dev>
-In-Reply-To: <345594@nixpkgs.nixlore.dev>
-References: <345594@nixpkgs.nixlore.dev>
+Subject: Re: Orca slicer not working
+Date: Thu, 31 Oct 2024 11:38:13 +0000
+Message-ID: <345590.c2449644798@nixpkgs.nixlore.dev>
+In-Reply-To: <345590@nixpkgs.nixlore.dev>
+References: <345590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345594#issuecomment-2449524007
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345590#issuecomment-2449644798
+X-GitHub-Login: Azelphur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Please try removing (or backing up somewhere else) the config under `~/.config/OrcaSlicer`. For me it fixed the issue
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4782
+Even more weird, I have this exact webkit rendering issue (got the traceback in gdb). I backed up my config and then started orca-slicer from a fresh config, worked fine, then I put that exact same old config back that was previously crashing every time, and now it is working. :confused:

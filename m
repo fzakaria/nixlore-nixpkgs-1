@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] limesctl: 3.3.2 -> 3.4.0
-Date: Thu, 31 Oct 2024 14:17:07 +0000
-Message-ID: <352612.patch.e9329d8fa434@nixpkgs.nixlore.dev>
-In-Reply-To: <352612@nixpkgs.nixlore.dev>
-References: <352612@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_lib/licenses:_mark_`watcom`_as_non=E2=80=90Free?=
+Date: Thu, 31 Oct 2024 14:19:07 +0000
+Message-ID: <352608.c2449988625@nixpkgs.nixlore.dev>
+In-Reply-To: <352608@nixpkgs.nixlore.dev>
+References: <352608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352612/commits/e9329d8fa434c635d6a90443d86e495074d4adef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352608#issuecomment-2449988625
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/limesctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I see no such onerous publication requirement in the current version of the licence text, at least.
 
-diff --git a/pkgs/applications/misc/limesctl/default.nix b/pkgs/applications/misc/limesctl/default.nix
-index 00323a259db2..f18c015577e9 100644
---- a/pkgs/applications/misc/limesctl/default.nix
-+++ b/pkgs/applications/misc/limesctl/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "limesctl";
--  version = "3.3.2";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "sapcc";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-UYQe2C50tB1uc5ij8oh+RBaFg9UYWwPmJ77LCJ11Ml4=";
-+    hash = "sha256-iWj/mielX4FbR+yjUykHj4zbTA6Is7NfEbbtqXV/obk=";
-   };
- 
-   vendorHash = null;
+> When the maintainer asks you (in any way) for a copy of the modified Vim you distributed, you must make your changes, including source code, available to the maintainer without fee.
+
+https://spdx.org/licenses/Vim.html
+
+Which is probably why in [Debian wiki](https://wiki.debian.org/DesertIslandTest) they say:
+
+> For example, if the vim maintainer flies over the island and drops down a message saying "you must hereby send me your changes", how are the people down below to comply?
+
+> given that Debian continue to ship it.
+
+So that either Debian is wrong ... or Debian is wrong?

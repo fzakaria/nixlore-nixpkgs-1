@@ -1,29 +1,21 @@
 From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wooting-udev-rules: add rules for Wooting 80HE
-Date: Thu, 31 Oct 2024 18:19:13 +0000
-Message-ID: <344009.c2450545532@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 18:20:51 +0000
+Message-ID: <344009.c2450548261@nixpkgs.nixlore.dev>
 In-Reply-To: <344009@nixpkgs.nixlore.dev>
 References: <344009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344009#issuecomment-2450545532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344009#issuecomment-2450548261
 X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@justinas 
+@IanHollow
 
-> Would love input from maintainers or users of Wooting devices on whether we should switch to the official ruleset. Among another things, it should make maintenance easier, as we won't have to add every new device.
+> @justinas I noticed that these changes did not seem to work for me. Have go the wootility to detect your wooting 80he. If so how did you get it to work. I have tried chromium and the wootility app which both have failed for me.
 
-Regarding the uaccess approach, I think it would be good probably to switch to that.
+Did you also make sure to add your user to the "input" group?
 
-As for explicit rules for each device, In the PR I made (which I referenced earlier), I decided to follow the style used here in nixpkgs rather than the one provided by wooting for a couple of reasons:
-
-1. More explicit rules might be better in some corner cases where one needs to for some reason exclude some IDs, so might as well not throw away the extra information we have.
-
-2. The Wooting vendor ID is not the same for the very early devices, so it's conceivable that it might change again at some point. In that case, it would probably be better to just keep the explicit rules.
-
-However, I do think it might be a good idea to add one final catch-all rule with the current Wooting IDs to allow newer devices to work without users having to tinker too much.
-
-I think I would still be in favor of adding the explicit rules for new devices when possible still too.
+I can confirm that the similar changes from my PR do in fact work with the 80HE and allow full configuration from chrome with wootility v5 web app.

@@ -1,26 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naabu: 2.3.1 -> 2.3.2
-Date: Thu, 31 Oct 2024 07:54:00 +0000
-Message-ID: <352553.c2449253523@nixpkgs.nixlore.dev>
-In-Reply-To: <352553@nixpkgs.nixlore.dev>
-References: <352553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: 2.60.1 -> 2.60.2
+Date: Thu, 31 Oct 2024 08:01:54 +0000
+Message-ID: <352537.r2407299622@nixpkgs.nixlore.dev>
+In-Reply-To: <352537@nixpkgs.nixlore.dev>
+References: <352537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352553#issuecomment-2449253523
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352537#pullrequestreview-2407299622
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352553`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- naabu
+Reviewed-by: Daholli <Daholli@users.noreply.github.com>

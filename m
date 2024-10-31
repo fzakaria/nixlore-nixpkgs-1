@@ -1,15 +1,15 @@
-From: "wilhelmines" <wilhelmines@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] versatiles: 0.12.10 -> 0.13.0
-Date: Thu, 31 Oct 2024 08:45:42 +0000
-Message-ID: <352542.c2449334726@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 08:45:50 +0000
+Message-ID: <352542.c2449335015@nixpkgs.nixlore.dev>
 In-Reply-To: <352542@nixpkgs.nixlore.dev>
 References: <352542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352542#issuecomment-2449334726
-X-GitHub-Login: wilhelmines
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352542#issuecomment-2449335015
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+One or more checks are still pending, please retry after they are done. darwin checks can be ignored.

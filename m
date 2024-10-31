@@ -1,47 +1,23 @@
-From: "Friedrich Altheide" <11352905+FriedrichAltheide@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtualbox/virtualboxGuestAdditions: update/fix license to gpl3Only
-Date: Thu, 31 Oct 2024 15:25:51 +0000
-Message-ID: <352640.patch.9a825a321aba@nixpkgs.nixlore.dev>
-In-Reply-To: <352640@nixpkgs.nixlore.dev>
-References: <352640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/etcd: undo explicit network declaration
+Date: Thu, 31 Oct 2024 15:26:11 +0000
+Message-ID: <352599.c2450166157@nixpkgs.nixlore.dev>
+In-Reply-To: <352599@nixpkgs.nixlore.dev>
+References: <352599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352640/commits/9a825a321aba947a47e1a6e0e788d4b974e7cc94
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352599#issuecomment-2450166157
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.virtualbox.org/wiki/Download_Old_Builds_7_0
-https://www.virtualbox.org/wiki/Licensing_FAQ
----
- pkgs/applications/virtualization/virtualbox/default.nix         | 2 +-
- .../virtualization/virtualbox/guest-additions/default.nix       | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+The commit message title is still not right:
 
-diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index b1c04d305393..a06d91df079d 100644
---- a/pkgs/applications/virtualization/virtualbox/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -392,7 +392,7 @@ stdenv.mkDerivation (finalAttrs: {
-       fromSource
-       binaryNativeCode
-     ];
--    license = lib.licenses.gpl2;
-+    license = lib.licenses.gpl3Only;
-     homepage = "https://www.virtualbox.org/";
-     maintainers = with lib.maintainers; [
-       sander
-diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
-index e213860a7584..a5502ef61929 100644
---- a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
-@@ -134,7 +134,7 @@ stdenv.mkDerivation {
-       host/guest clipboard support.
-     '';
-     sourceProvenance = with lib.sourceTypes; [ fromSource ];
--    license = lib.licenses.gpl2;
-+    license = lib.licenses.gpl3Only;
-     maintainers = [
-       lib.maintainers.sander
-       lib.maintainers.friedrichaltheide
+![image](https://github.com/user-attachments/assets/c2e5e80c-0c95-45b7-8db8-4a428063aac3)
+
+Correct version:
+
+> nixos/tests/etcd: undo explicit network declaration
+
+(Which I had pointed out in my previous message.)

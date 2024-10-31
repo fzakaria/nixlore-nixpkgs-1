@@ -1,13 +1,13 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fuse-t: init at 1.0.42
-Date: Thu, 31 Oct 2024 17:51:50 +0000
-Message-ID: <348804.rc1824913754@nixpkgs.nixlore.dev>
-In-Reply-To: <348804.patch.bd7f9aeb1299@nixpkgs.nixlore.dev>
-References: <348804@nixpkgs.nixlore.dev> <348804.patch.bd7f9aeb1299@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 17:58:03 +0000
+Message-ID: <348804.rc1824927832@nixpkgs.nixlore.dev>
+In-Reply-To: <348804.rc1824913754@nixpkgs.nixlore.dev>
+References: <348804@nixpkgs.nixlore.dev> <348804.rc1824913754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348804#discussion_r1824913754
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348804#discussion_r1824927832
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      # free for non-commercial use, see: https://github.com/macos-fuse-t/fuse-t/blob/main/License.txt
 > +      lib.licenses.unfreeRedistributable
 
-I'm a bit concerned about including the unfree NFS server. I believe Hydra doesn't build unfreeRedistributable packages. Wouldn't this cause more popular packages to be dropped from the Darwin binary cache as more packages switch to FUSE-T?
+AIUI packages will only link to the stubs, which are FOSS (as they have to be, because FUSE is LGPL).
 
-https://github.com/NixOS/nixpkgs/issues/83884
+(Will try to find the time to review the rest of this soon.)

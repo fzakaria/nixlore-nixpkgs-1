@@ -1,98 +1,43 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/22] electron-source.electron_33: 33.0.0 -> 33.0.2
-Date: Thu, 31 Oct 2024 19:10:53 +0000
-Message-ID: <352693.patch.788b512ae17a@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/22] electron-chromedriver_33: 33.0.0 -> 33.0.2
+Date: Thu, 31 Oct 2024 19:10:54 +0000
+Message-ID: <352693.patch.f90b984558b6@nixpkgs.nixlore.dev>
 In-Reply-To: <352693@nixpkgs.nixlore.dev>
 References: <352693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352693/commits/788b512ae17aa3d8795a5020eda7dc07382d4d20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352693/commits/f90b984558b60e6258e0ddefd60e1a061a1ae060
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog:
-  https://github.com/electron/electron/releases/tag/v33.0.2
-- Diff:
-  https://github.com/electron/electron/compare/refs/tags/v33.0.0...v33.0.2
-
-(cherry picked from commit 282801342d38f6acffae53981f7b7a65737bb743)
+(cherry picked from commit 96f372efd0f8a62975481b8a79205764a6a6f85f)
 ---
- pkgs/development/tools/electron/info.json | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ .../tools/electron/chromedriver/info.json          | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index e59023b25a4a..aad3cfba4009 100644
---- a/pkgs/development/tools/electron/info.json
-+++ b/pkgs/development/tools/electron/info.json
-@@ -2799,7 +2799,7 @@
-         "version": "32.2.2"
+diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
+index c8a3c86604f9..2ff177f3567a 100644
+--- a/pkgs/development/tools/electron/chromedriver/info.json
++++ b/pkgs/development/tools/electron/chromedriver/info.json
+@@ -45,13 +45,13 @@
      },
      "33": {
--        "chrome": "130.0.6723.44",
-+        "chrome": "130.0.6723.59",
-         "chromium": {
-             "deps": {
-                 "gn": {
-@@ -2809,15 +2809,15 @@
-                     "version": "2024-09-09"
-                 }
-             },
--            "version": "130.0.6723.44"
-+            "version": "130.0.6723.59"
+         "hashes": {
+-            "aarch64-darwin": "c0717f7dc5a2e3f99688389e643e9dc2e513a948df537abadc24230e1c93a1a3",
+-            "aarch64-linux": "32887c18a8acb0d36eba6e3d9d9f763dda9155f98a948958b446681b9da63ed3",
+-            "armv7l-linux": "c52961bcc5d2764d8a144a4fc2b9c25e904c8345deec9253dcaca7d560508a56",
+-            "headers": "0hzlsjay23hl6sn2gk87cqx8mra13y1ldjq6lgxy041xwfingv7f",
+-            "x86_64-darwin": "13086ff2417512f9c87982857e67f25ee05f55e3bb18b5d373264c153a50e166",
+-            "x86_64-linux": "b07f166b53bdf64282e8ba73bf6a6bc86844dd38c183ee7ecbad5d281ee380ea"
++            "aarch64-darwin": "31b21d4f0798b0a91e7b41fd354c8d6b64345668db2948a8b0ebe9dc33992102",
++            "aarch64-linux": "d79008c5024612d94bb03c20c753fc93e66cbc49fa4d56438e249b1e3bfb4d68",
++            "armv7l-linux": "b2afa0b00e88dd5bb5bffafa8ffbb0501fbcc0bb7d67eacda46026bf92d92590",
++            "headers": "1fiwmpfvjlyiixngb4rl6yrbm0sf0xrj13mprfg78a5kan9mwi7c",
++            "x86_64-darwin": "aeeca15c1925c57fa91f71b56781270549eb4cd7a82ed423335cb5a2e92fa0b0",
++            "x86_64-linux": "ace2073bfe2e9c340255b6a33ad2df61070e002bea645ce522b63a466428bd5e"
          },
-         "chromium_npm_hash": "sha256-4w5m/bTMygidlb4TZHMx1Obp784DLxMwrfe1Uvyyfp8=",
-         "deps": {
-             "src": {
-                 "fetcher": "fetchFromGitiles",
--                "hash": "sha256-zCyzVI6qbI1qTT0QBpVxLgNF5+L/Ym8WF6175/hv9k0=",
-+                "hash": "sha256-8AsyUWYjYNczlybVCsvR5YEaL+Ak4Sth7ZA5n6gUjss=",
-                 "postFetch": "rm -r $out/third_party/blink/web_tests; rm -r $out/third_party/hunspell/tests; rm -r $out/content/test/data; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
--                "rev": "130.0.6723.44",
-+                "rev": "130.0.6723.59",
-                 "url": "https://chromium.googlesource.com/chromium/src.git"
-             },
-             "src/chrome/test/data/perf/canvas_bench": {
-@@ -2846,10 +2846,10 @@
-             },
-             "src/electron": {
-                 "fetcher": "fetchFromGitHub",
--                "hash": "sha256-8Y6jzjaLseSR4JPurofSG8Bs0m7wJucn4cwIc+z89sM=",
-+                "hash": "sha256-0Ftjs2hvO7ySECm9U3JFOBtb/VgEHchTfnAoo45sOj8=",
-                 "owner": "electron",
-                 "repo": "electron",
--                "rev": "v33.0.0"
-+                "rev": "v33.0.2"
-             },
-             "src/media/cdm/api": {
-                 "fetcher": "fetchFromGitiles",
-@@ -2877,8 +2877,8 @@
-             },
-             "src/third_party/angle": {
-                 "fetcher": "fetchFromGitiles",
--                "hash": "sha256-B/xH9kMuOcExMyp5wtk/CeJtUogmnwmMpfaTDpE3pio=",
--                "rev": "3cabe8c25ad30b0761ee74bc4d9f455cb5ba84c7",
-+                "hash": "sha256-k9moMf40yao+FxWT6c/JBu0z/oI+U26LnqUwoweA0SU=",
-+                "rev": "21e4b689c009a93f66d61989a713d52bceaf2979",
-                 "url": "https://chromium.googlesource.com/angle/angle.git"
-             },
-             "src/third_party/angle/third_party/VK-GL-CTS/src": {
-@@ -3075,8 +3075,8 @@
-             },
-             "src/third_party/devtools-frontend/src": {
-                 "fetcher": "fetchFromGitiles",
--                "hash": "sha256-GUpeszdPsCfN+RSg6vRTyfxwD0/TEtWmBEIcIUwYhBg=",
--                "rev": "88446977cb017f143f1ff6963d384b05a4414f54",
-+                "hash": "sha256-brsMWPV8xleRMMUnrONL23kJyy3C98p59nPkGCMUTM0=",
-+                "rev": "b99303161bf24247ed677a5be454dab24ebdced5",
-                 "url": "https://chromium.googlesource.com/devtools/devtools-frontend"
-             },
-             "src/third_party/dom_distiller_js/dist": {
-@@ -3749,6 +3749,6 @@
-         "electron_yarn_hash": "0x3hk02diq4ss2405m44r4nb144h213vqr5hr4gmy04p6drk76qv",
-         "modules": "130",
-         "node": "20.18.0",
 -        "version": "33.0.0"
 +        "version": "33.0.2"
      }

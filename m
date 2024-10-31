@@ -1,15 +1,27 @@
-From: "hufman" <hufman@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mopidy-argos: init at version 1.15.0
-Date: Thu, 31 Oct 2024 15:01:05 +0000
-Message-ID: <273471.c2450106941@nixpkgs.nixlore.dev>
-In-Reply-To: <273471@nixpkgs.nixlore.dev>
-References: <273471@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 20:16:17 +0000
+Message-ID: <273471.rc1825113876@nixpkgs.nixlore.dev>
+In-Reply-To: <273471.patch.84500a07429c@nixpkgs.nixlore.dev>
+References: <273471@nixpkgs.nixlore.dev> <273471.patch.84500a07429c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273471#issuecomment-2450106941
-X-GitHub-Login: hufman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273471#discussion_r1825113876
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Figured out the new nixfmt requirement :+1:
+> diff --git a/pkgs/applications/audio/mopidy/argos.nix b/pkgs/applications/audio/mopidy/argos.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  fetchFromGitHub,
+> +  pkg-config,
+> +  meson,
+> +  ninja,
+> +  appstream-glib,
+> +  desktop-file-utils,
+> +  python3,
+> +  wrapGAppsHook,
+
+Needs to be either hook version 3 or 4

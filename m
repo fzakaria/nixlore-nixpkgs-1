@@ -1,17 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq2: init at 2.1.2
-Date: Thu, 31 Oct 2024 15:38:44 +0000
-Message-ID: <347160.c2450196244@nixpkgs.nixlore.dev>
-In-Reply-To: <347160@nixpkgs.nixlore.dev>
-References: <347160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.orbax-checkpoint: 0.6.4 -> 0.10.2
+Date: Thu, 31 Oct 2024 15:47:16 +0000
+Message-ID: <347112.rc1824710732@nixpkgs.nixlore.dev>
+In-Reply-To: <347112.patch.8fcee6fad69a@nixpkgs.nixlore.dev>
+References: <347112@nixpkgs.nixlore.dev> <347112.patch.8fcee6fad69a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347160#issuecomment-2450196244
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347112#discussion_r1824710732
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not know the state of staging-next at any given time and if a compiler version is going to be removed there. When I merged it, it was recently still there.
+> diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
+> @@ -91,7 +91,7 @@ buildPythonPackage rec {
+>    meta = {
+>      description = "Orbax provides common utility libraries for JAX users";
+>      homepage = "https://github.com/google/orbax/tree/main/checkpoint";
+> -    changelog = "https://github.com/google/orbax/releases/tag/v${version}";
+> +    changelog = "https://github.com/google/orbax/blob/${lib.removePrefix "refs/tags" src.rev}/checkpoint/CHANGELOG.md";
 
-Also from a contributor perspective I would find this very discouraging.
+```suggestion
+    changelog = "https://github.com/google/orbax/blob/${lib.removePrefix "refs/tags/" src.rev}/checkpoint/CHANGELOG.md";
+```

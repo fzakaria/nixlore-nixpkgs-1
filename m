@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubefirst: 2.5.11 -> 2.7.3
-Date: Thu, 31 Oct 2024 19:01:02 +0000
-Message-ID: <352023.r2408870899@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 19:01:07 +0000
+Message-ID: <352023.merged.1730401267@nixpkgs.nixlore.dev>
 In-Reply-To: <352023@nixpkgs.nixlore.dev>
 References: <352023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352023#pullrequestreview-2408870899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352023
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as bb785f22527bed6ed0728157e10b6bff8e84ce0e.

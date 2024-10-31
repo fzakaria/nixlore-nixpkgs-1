@@ -1,21 +1,21 @@
-From: "ahirner" <ahirner@users.noreply.github.com>
+From: "aidanmaney" <aidanmaney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_edgedb:_5.4.1_=E2=86=92_5.5.2?=
-Date: Thu, 31 Oct 2024 08:06:32 +0000
-Message-ID: <351464.c2449271774@nixpkgs.nixlore.dev>
-In-Reply-To: <351464@nixpkgs.nixlore.dev>
-References: <351464@nixpkgs.nixlore.dev>
+Subject: Re: Gamescope cannot be used to launch Steam games
+Date: Thu, 31 Oct 2024 08:08:15 +0000
+Message-ID: <351516.c2449274499@nixpkgs.nixlore.dev>
+In-Reply-To: <351516@nixpkgs.nixlore.dev>
+References: <351516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351464#issuecomment-2449271774
-X-GitHub-Login: ahirner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351516#issuecomment-2449274499
+X-GitHub-Login: aidanmaney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueltardieu Thx!
-Can you amend the commit by including the Diff: https://github.com/edgedb/edgedb-cli/compare/v5.4.1...v5.5.2?
-C.f.: https://github.com/NixOS/nixpkgs/pull/304413#issuecomment-2058185193
+> Yeah, the issue is likely that you're mixing channels. You can't do that right now with graphical applications. Please build your entire system from one channel.
 
-> ofborg-eval-darwin failed
-
-PR works on darwin x86. I don't know enough about offborg. Maybe it's just flaky and works next time.
+Do you mean these lines:  
+```
+inputs.wezterm.packages.${pkgs.system}.default
+inputs.roc.packages.${pkgs.system}.full
+```

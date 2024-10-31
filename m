@@ -1,65 +1,49 @@
-From: "wxt" <3264117476@qq.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cargo-deb: fix build
-Date: Thu, 31 Oct 2024 13:05:53 +0000
-Message-ID: <352600.patch.2fc55960016b@nixpkgs.nixlore.dev>
-In-Reply-To: <352600@nixpkgs.nixlore.dev>
-References: <352600@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] libsForQt5.accounts-qml-module,lomiri.*: Enable qdoc docs
+Date: Thu, 31 Oct 2024 13:07:55 +0000
+Message-ID: <352601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352600/commits/2fc55960016bbaee80bbdbeaaf314976ad304885
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352601
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ...-workspace.resolver-1-for-cargo-1.82.patch | 24 +++++++++++++++++++
- pkgs/by-name/ca/cargo-deb/package.nix         |  4 ++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/ca/cargo-deb/0001-fix-build-set-workspace.resolver-1-for-cargo-1.82.patch
+With #245379 merged & [in master/unstable](https://nixpk.gs/pr-tracker.html?pr=245379), we can now enable the QML documentation in abunch of stuff.
 
-diff --git a/pkgs/by-name/ca/cargo-deb/0001-fix-build-set-workspace.resolver-1-for-cargo-1.82.patch b/pkgs/by-name/ca/cargo-deb/0001-fix-build-set-workspace.resolver-1-for-cargo-1.82.patch
-new file mode 100644
-index 000000000000..70ea31df6195
---- /dev/null
-+++ b/pkgs/by-name/ca/cargo-deb/0001-fix-build-set-workspace.resolver-1-for-cargo-1.82.patch
-@@ -0,0 +1,24 @@
-+From 20d5a681eb0f731c1c18c0a91158f7afb30f19e0 Mon Sep 17 00:00:00 2001
-+From: wxt <3264117476@qq.com>
-+Date: Thu, 31 Oct 2024 20:58:25 +0800
-+Subject: [PATCH] fix(build): set workspace.resolver = 1 for cargo 1.82
-+
-+---
-+ Cargo.toml | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+diff --git a/Cargo.toml b/Cargo.toml
-+index 9d4ceb5..d6daa7f 100644
-+--- a/Cargo.toml
-++++ b/Cargo.toml
-+@@ -89,6 +89,7 @@ rstest = { version = "0.22", default-features = false }
-+ lazy_static = "1.5.0"
-+ 
-+ [workspace]
-++resolver = "1"
-+ exclude = ["example", "tests/*", "test-resources"]
-+ 
-+ [package.metadata.docs.rs]
-+-- 
-+2.46.1
-+
-diff --git a/pkgs/by-name/ca/cargo-deb/package.nix b/pkgs/by-name/ca/cargo-deb/package.nix
-index 7f60cff5e1c2..0a0e5d85d881 100644
---- a/pkgs/by-name/ca/cargo-deb/package.nix
-+++ b/pkgs/by-name/ca/cargo-deb/package.nix
-@@ -17,6 +17,10 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-ReXDrbFY2qY/0TUYD+EiP9Qa9KwMGb9iLL+tdfDLSpc=";
-   };
- 
-+  patches = [
-+    ./0001-fix-build-set-workspace.resolver-1-for-cargo-1.82.patch
-+  ];
-+
-   cargoHash = "sha256-yBMeiYWsb+D8WzWRDDi9JFZTFvQAQ7QUeGDb6yFelD8=";
- 
-   nativeBuildInputs = [
+And as usual, doing nixfmt & other maintenance stuff where possible.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352601
+base-commit: fb6cb137b6face921f93e64c64ac502e10b71089

@@ -1,101 +1,56 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.spatialmath-python: 1.1.11 -> 1.1.13
-Date: Thu, 31 Oct 2024 16:57:07 +0000
-Message-ID: <352659.patch.3de49c67ac13@nixpkgs.nixlore.dev>
-In-Reply-To: <352659@nixpkgs.nixlore.dev>
-References: <352659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apptainer: 1.3.4 -> 1.3.5
+Date: Thu, 31 Oct 2024 16:57:21 +0000
+Message-ID: <352568.r2408557810@nixpkgs.nixlore.dev>
+In-Reply-To: <352568@nixpkgs.nixlore.dev>
+References: <352568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352659/commits/3de49c67ac13d23492f7f99f3cf1204f4471e99d
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352568#pullrequestreview-2408557810
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../spatialmath-python/default.nix            | 35 ++++++++-----------
- 1 file changed, 14 insertions(+), 21 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/spatialmath-python/default.nix b/pkgs/development/python-modules/spatialmath-python/default.nix
-index 16c43e079c30..48314a348209 100644
---- a/pkgs/development/python-modules/spatialmath-python/default.nix
-+++ b/pkgs/development/python-modules/spatialmath-python/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchPypi,
-   pythonOlder,
-@@ -10,18 +11,12 @@
-   numpy,
-   scipy,
-   typing-extensions,
--  coverage,
--  flake8,
--  pytest,
--  pytest-timeout,
--  pytest-xvfb,
--  sympy,
-   pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "spatialmath-python";
--  version = "1.1.11";
-+  version = "1.1.13";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -29,17 +24,19 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "spatialmath_python";
-     inherit version;
--    hash = "sha256-9EUlDGkpV/a73XWvrbtZLK8wrR8Am5EOkv3iSf9J4rM=";
-+    hash = "sha256-BhIB4VapnARkzyhps8xRWnQTAlRB8aVPDpNuN/FNezo=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     oldest-supported-numpy
-     setuptools
-   ];
- 
-   pythonRemoveDeps = [ "pre-commit" ];
- 
--  propagatedBuildInputs = [
-+  pythonRelaxDeps = [ "matplotlib" ];
-+
-+  dependencies = [
-     ansitable
-     matplotlib
-     numpy
-@@ -47,21 +44,17 @@ buildPythonPackage rec {
-     typing-extensions
-   ];
- 
--  optional-dependencies = {
--    dev = [
--      coverage
--      flake8
--      pytest
--      pytest-timeout
--      pytest-xvfb
--      sympy
--    ];
--  };
--
-   pythonImportsCheck = [ "spatialmath" ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  disabledTestPaths = [
-+    # tests hang
-+    "tests/test_spline.py"
-+  ];
-+
-+  env.MPLBACKEND = lib.optionalString stdenv.hostPlatform.isDarwin "Agg";
-+
-   meta = with lib; {
-     description = "Provides spatial maths capability for Python";
-     homepage = "https://pypi.org/project/spatialmath-python/";
+```
+nixpkgs_factor-lang on  HEAD (8bd3374) [$] 
+❯ nix run .#apptainer -- exec "$(nix build --print-out-paths .#apptainer.tests.image-hello-cowsay)" hello | LANG=C.UTF-8 nix run .#apptainer -- exec "$(nix build --print-out-paths .#apptainer.tests.image-hello-cowsay)" cowsay
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+WARNING: passwd file doesn't exist in container, not updating
+WARNING: group file doesn't exist in container, not updating
+WARNING: passwd file doesn't exist in container, not updating
+WARNING: group file doesn't exist in container, not updating
+ _______________
+< Hello, world! >
+ ---------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+```
+```
+nixpkgs_factor-lang on  HEAD (8bd3374) [$] 
+❯ nix-prefetch-github apptainer apptainer --rev v1.3.5
+{
+    "owner": "apptainer",
+    "repo": "apptainer",
+    "rev": "4382a1b71c8e0a22360b8098060ac4699ecdd084",
+    "hash": "sha256-yBUCUHc9vgyKFqAOHXQjAYQnmN0yXSIvkpR/s3LNAmk="
+}
+```
+```
+nixpkgs_factor-lang on  HEAD (8bd3374) [$] took 5s 
+❯ nix-prefetch --expr "{ sha256 }: ((import ./. { }).apptainer.overrideAttrs { vendorHash = sha256; }).goModules"
+The fetcher will be called as follows:
+> <unnamed> {
+>   sha256 = "sha256:0000000000000000000000000000000000000000000000000000";
+> }
+
+sha256-W853++SSvkAYYUczbl8vnoBQZnimUdsAEXp4MCkLPBU=
+```
+
+Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>

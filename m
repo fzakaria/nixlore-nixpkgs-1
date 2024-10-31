@@ -1,26 +1,17 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mieru: init at 3.7.0
-Date: Wed, 30 Oct 2024 04:57:58 +0000
-Message-ID: <295634.c2445848953@nixpkgs.nixlore.dev>
-In-Reply-To: <295634@nixpkgs.nixlore.dev>
-References: <295634@nixpkgs.nixlore.dev>
+Subject: Re: RD image overlaps OS image
+Date: Thu, 31 Oct 2024 14:42:40 +0000
+Message-ID: <295660.c2450063183@nixpkgs.nixlore.dev>
+In-Reply-To: <295660@nixpkgs.nixlore.dev>
+References: <295660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295634#issuecomment-2445848953
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295660#issuecomment-2450063183
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 295634`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mieru
+https://discourse.nixos.org/t/nixos-on-rock64pro/50514/13

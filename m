@@ -1,15 +1,16 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure on `staging-next`: `virtualboxHardened`
-Date: Thu, 31 Oct 2024 13:39:28 +0000
-Message-ID: <351413.c2449868528@nixpkgs.nixlore.dev>
-In-Reply-To: <351413@nixpkgs.nixlore.dev>
-References: <351413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] haskellPackages: update stackage and hackage
+Date: Thu, 31 Oct 2024 14:17:47 +0000
+Message-ID: <351154.c2449983055@nixpkgs.nixlore.dev>
+In-Reply-To: <351154@nixpkgs.nixlore.dev>
+References: <351154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351413#issuecomment-2449868528
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351154#issuecomment-2449983055
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is blocking the channel, so I’ve opened https://github.com/NixOS/nixpkgs/pull/352603 to remove it as a blocker.
+- [x] eval errors
+- [x] large-hashable (I'll do that)

@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marwaita: 22 -> 22.2
-Date: Thu, 31 Oct 2024 12:37:45 +0000
-Message-ID: <352228.c2449746616@nixpkgs.nixlore.dev>
-In-Reply-To: <352228@nixpkgs.nixlore.dev>
-References: <352228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita-mint: 21 -> 22.2
+Date: Thu, 31 Oct 2024 12:37:46 +0000
+Message-ID: <352229.c2449746638@nixpkgs.nixlore.dev>
+In-Reply-To: <352229@nixpkgs.nixlore.dev>
+References: <352229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352228#issuecomment-2449746616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352229#issuecomment-2449746638
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

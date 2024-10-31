@@ -1,49 +1,52 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jasp-desktop: add patch to fix crash when using qt 6.8
-Date: Thu, 31 Oct 2024 00:33:48 +0000
-Message-ID: <352505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jasp-desktop: add patch to fix crash when using qt 6.8
+Date: Thu, 31 Oct 2024 00:33:49 +0000
+Message-ID: <352505.patch.ac976c912dfb@nixpkgs.nixlore.dev>
+In-Reply-To: <352505@nixpkgs.nixlore.dev>
+References: <352505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352505/commits/ac976c912dfb054039f2589fa6d3b291a323001f
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applies https://github.com/jasp-stats/jasp-desktop/commit/d96a35d262312f72081ac3f96ae8c2ae7c796b0 to the current version of the package to make it actually run without crashing.
-
-Also, small other cleanup: use `replaceVars` instead of `substituteAll`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ja/jasp-desktop/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352505
-base-commit: 44cb05c5e6f21e8f80333d7c9eebae456d595f57
+diff --git a/pkgs/by-name/ja/jasp-desktop/package.nix b/pkgs/by-name/ja/jasp-desktop/package.nix
+index 08fd1425fc39..2fb25136e503 100644
+--- a/pkgs/by-name/ja/jasp-desktop/package.nix
++++ b/pkgs/by-name/ja/jasp-desktop/package.nix
+@@ -2,9 +2,10 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   buildEnv,
+   linkFarm,
+-  substituteAll,
++  replaceVars,
+   R,
+   rPackages,
+   cmake,
+@@ -58,10 +59,15 @@ stdenv.mkDerivation {
+ 
+   patches = [
+     # remove unused cmake deps, ensure boost is dynamically linked, patch readstat path
+-    (substituteAll {
+-      src = ./cmake.patch;
++    (replaceVars ./cmake.patch {
+       inherit readstat;
+     })
++
++    (fetchpatch {
++      name = "fix-qt-6.8-crash.patch";
++      url = "https://github.com/jasp-stats/jasp-desktop/commit/d96a35d262312f72081ac3f96ae8c2ae7c796b0.patch";
++      hash = "sha256-KcsFy1ImPTHwDKN5Umfoa9CbtQn7B3FNu/Srr0dEJGA=";
++    })
+   ];
+ 
+   cmakeFlags = [

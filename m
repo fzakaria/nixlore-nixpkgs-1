@@ -1,45 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] python312Packages.llama-index-core: 0.11.16 -> 0.11.20
-Date: Thu, 31 Oct 2024 21:21:35 +0000
-Message-ID: <352714@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] python312Packages.llama-index-core: 0.11.16 -> 0.11.20
+Date: Thu, 31 Oct 2024 21:21:36 +0000
+Message-ID: <352714.patch.6ce64dedbad8@nixpkgs.nixlore.dev>
+In-Reply-To: <352714@nixpkgs.nixlore.dev>
+References: <352714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352714/commits/6ce64dedbad8e6dfa0b0ab70b608f0d8fdf79102
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/run-llama/llama_index/compare/refs/tags/v0.11.16...v0.11.20
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/run-llama/llama_index/blob/0.11.20/CHANGELOG.md
 ---
+ .../development/python-modules/llama-index-core/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352714
-base-commit: 1a69921212769ac33b42661ad174965575c7040e
+diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
+index 782d908b7333..7a43ff20d2f5 100644
+--- a/pkgs/development/python-modules/llama-index-core/default.nix
++++ b/pkgs/development/python-modules/llama-index-core/default.nix
+@@ -35,7 +35,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "llama-index-core";
+-  version = "0.11.16";
++  version = "0.11.20";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -44,7 +44,7 @@ buildPythonPackage rec {
+     owner = "run-llama";
+     repo = "llama_index";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-t4hQMlORpdWXkbKQhVSxD/pdxFtu+sJ4FQQxIXLoH94=";
++    hash = "sha256-r4xedtxoYv6CcxtDrgwau9LY3kOBg3jXlQm1g59L7x4=";
+   };
+ 
+   sourceRoot = "${src.name}/${pname}";
+@@ -63,6 +63,8 @@ buildPythonPackage rec {
+     cp -r ${nltk-data.punkt}/tokenizers/punkt/* llama_index/core/_static/nltk_cache/tokenizers/punkt/
+   '';
+ 
++  pythonRelaxDeps = [ "tenacity" ];
++
+   build-system = [ poetry-core ];
+ 
+   dependencies = [

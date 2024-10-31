@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.alembic: 1.13.1 -> 1.13.3
-Date: Thu, 31 Oct 2024 08:10:59 +0000
-Message-ID: <346409.c2449278752@nixpkgs.nixlore.dev>
-In-Reply-To: <346409@nixpkgs.nixlore.dev>
-References: <346409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procs: fix cross compilation
+Date: Thu, 31 Oct 2024 08:47:30 +0000
+Message-ID: <346310.r2407381407@nixpkgs.nixlore.dev>
+In-Reply-To: <346310@nixpkgs.nixlore.dev>
+References: <346310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346409#issuecomment-2449278752
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346310#pullrequestreview-2407381407
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4780
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

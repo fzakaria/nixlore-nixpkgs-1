@@ -1,15 +1,35 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "saiintbrisson" <saiintbrisson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espup: 0.12.2 -> 0.13.0
-Date: Thu, 31 Oct 2024 12:09:26 +0000
-Message-ID: <352396.merged.1730376566@nixpkgs.nixlore.dev>
-In-Reply-To: <352396@nixpkgs.nixlore.dev>
-References: <352396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulumi: 3.122.0 -> 3.137.0
+Date: Thu, 31 Oct 2024 12:11:49 +0000
+Message-ID: <352221.c2449700476@nixpkgs.nixlore.dev>
+In-Reply-To: <352221@nixpkgs.nixlore.dev>
+References: <352221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352396
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352221#issuecomment-2449700476
+X-GitHub-Login: saiintbrisson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6de9e22f26d8ec1b78cefb0049a57b695b4679fc.
+> Yes sure, here it is:
+> 
+> ```shell
+> --- FAIL: TestPulumiNewSetsTemplateTag (0.01s)
+>     --- FAIL: TestPulumiNewSetsTemplateTag/typescript (0.01s)
+>         new_test.go:1121: 
+>                 Error Trace:    /build/pulumi/pkg/cmd/pulumi/new_test.go:1121
+>                 Error:          Received unexpected error:
+>                                 cloning templates repo: Get "https://github.com/pulumi/templates.git/info/refs?service=>
+>                 Test:           TestPulumiNewSetsTemplateTag/typescript
+>         new_acceptance_test.go:254: 
+>                 Error Trace:    /build/pulumi/pkg/cmd/pulumi/new_acceptance_test.go:254
+>                                                         /build/pulumi/pkg/cmd/pulumi/new_test.go:1123
+>                 Error:          Received unexpected error:
+>                                 no Pulumi.yaml project file found (searching upwards from /build/TestPulumiNewSetsTempl>
+>                 Test:           TestPulumiNewSetsTemplateTag/typescript
+> panic: fatal: A precondition has failed for path: must not be empty [recovered]
+>         panic: fatal: A precondition has failed for path: must not be empty
+> ```
+
+It seems like there's more to the right of `cloning templates repo: Get "https://github.com/pulumi/templates.git/info/refs?service=>`. I was unable to reproduce the error here.

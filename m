@@ -1,19 +1,37 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: fix license generation
-Date: Thu, 31 Oct 2024 17:24:42 +0000
-Message-ID: <352654.rc1824879776@nixpkgs.nixlore.dev>
-In-Reply-To: <352654.patch.c69d708f634a@nixpkgs.nixlore.dev>
-References: <352654@nixpkgs.nixlore.dev> <352654.patch.c69d708f634a@nixpkgs.nixlore.dev>
+Subject: Update request: pdm 2.19.3 -> 2.20.1
+Date: Thu, 31 Oct 2024 17:24:50 +0000
+Message-ID: <352669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352654#discussion_r1824879776
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352669
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zed-editor/0001-generate-licenses.patch b/pkgs/by-name/ze/zed-editor/0001-generate-licenses.patch
-> @@ -14,4 +14,8 @@ index 43b2f5c458..c740a3afa2 100755
->  -fi
+- Package name: pdm
+- Latest released version: 2.20.0.post1
 
-Is this line supposed to be removed?
+- Current version on the unstable channel: 2.19.3
+- Current version on the stable/release channel: 2.15.3
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+@cpcloud @natsukium
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352669

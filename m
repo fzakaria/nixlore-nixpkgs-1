@@ -1,15 +1,15 @@
-From: "V3ntus" <V3ntus@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] wazuh-agent: init at 4.7.3
-Date: Tue, 29 Oct 2024 15:42:29 +0000
-Message-ID: <309573.closed.1730216549@nixpkgs.nixlore.dev>
-In-Reply-To: <309573@nixpkgs.nixlore.dev>
-References: <309573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml-server: remove unnecessary systemd option path
+Date: Thu, 31 Oct 2024 09:43:40 +0000
+Message-ID: <309893.c2449436996@nixpkgs.nixlore.dev>
+In-Reply-To: <309893@nixpkgs.nixlore.dev>
+References: <309893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309573
-X-GitHub-Login: V3ntus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309893#issuecomment-2449436996
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg test plantuml-server

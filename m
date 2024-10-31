@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tatl: init at 1.0
-Date: Thu, 31 Oct 2024 08:33:13 +0000
-Message-ID: <345648.rc1824073424@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 08:47:54 +0000
+Message-ID: <345648.rc1824090431@nixpkgs.nixlore.dev>
 In-Reply-To: <345648.rc1824063432@nixpkgs.nixlore.dev>
 References: <345648@nixpkgs.nixlore.dev> <345648.rc1824063432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345648#discussion_r1824073424
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345648#discussion_r1824090431
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchzip {
 > +    url = "https://atila.ibisc.univ-evry.fr/tableau_ATL_star/bin/tatl_star.tar.gz";
 
-I suppose we could ask the developers whether they would be willing to version their archives. I'd guess the program hasn't seen that many updates yet.
+Ok. I'll see if I can track down the developers, ask them, and possibly also license the tool while they're at it.

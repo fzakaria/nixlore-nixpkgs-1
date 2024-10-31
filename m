@@ -1,17 +1,17 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alioth: 0.5.0 -> 0.6.0
-Date: Thu, 31 Oct 2024 17:26:36 +0000
-Message-ID: <352375.r2408631973@nixpkgs.nixlore.dev>
-In-Reply-To: <352375@nixpkgs.nixlore.dev>
-References: <352375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authelia: 4.38.15 -> 4.38.17
+Date: Thu, 31 Oct 2024 18:06:58 +0000
+Message-ID: <352504.r2408740532@nixpkgs.nixlore.dev>
+In-Reply-To: <352504@nixpkgs.nixlore.dev>
+References: <352504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352375#pullrequestreview-2408631973
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352504#pullrequestreview-2408740532
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: astro <astro@users.noreply.github.com>
+Reviewed-by: nicomem <nicomem@users.noreply.github.com>

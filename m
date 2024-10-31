@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apkeditor: init at 1.4.1
-Date: Thu, 31 Oct 2024 16:14:27 +0000
-Message-ID: <349470.c2450280429@nixpkgs.nixlore.dev>
-In-Reply-To: <349470@nixpkgs.nixlore.dev>
-References: <349470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.pygmars: 0.8.1 -> 0.9.0
+Date: Thu, 31 Oct 2024 16:48:08 +0000
+Message-ID: <349421.merged.1730393288@nixpkgs.nixlore.dev>
+In-Reply-To: <349421@nixpkgs.nixlore.dev>
+References: <349421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349470#issuecomment-2450280429
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349421
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gradle_6` was dropped yesterday: https://github.com/NixOS/nixpkgs/pull/352490. You'll have to make it work with `gradle_7` or newer.
+Merged into master as 090dc12a22f7bef2fd08516883a9f8cbdbb05b8b.

@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xidel: fix for darwin
-Date: Thu, 31 Oct 2024 07:17:02 +0000
-Message-ID: <352488.merged.1730359022@nixpkgs.nixlore.dev>
-In-Reply-To: <352488@nixpkgs.nixlore.dev>
-References: <352488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sphinx-jsonschema: init at 1.19.1
+Date: Thu, 31 Oct 2024 07:19:13 +0000
+Message-ID: <352098.rc1823910236@nixpkgs.nixlore.dev>
+In-Reply-To: <352098.rc1823185006@nixpkgs.nixlore.dev>
+References: <352098@nixpkgs.nixlore.dev> <352098.rc1823185006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352488
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352098#discussion_r1823910236
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0232b1d3bae0f60b5aeed7c3ccbf25c0a7233486.
+> diff --git a/pkgs/development/python-modules/sphinx-jsonschema/default.nix b/pkgs/development/python-modules/sphinx-jsonschema/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "A Sphinx extension to display a JSON Schema";
+> +    homepage = "https://github.com/lnoor/sphinx-jsonschema";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [
+> +      JulianFP
+> +    ];
+> +  };
+
+See #208242. I think it might also impact evaluation performance slightly.

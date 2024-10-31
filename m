@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pysyncobj: 0.3.12 -> 0.3.13
-Date: Thu, 31 Oct 2024 22:44:38 +0000
-Message-ID: <352728.c2450975929@nixpkgs.nixlore.dev>
-In-Reply-To: <352728@nixpkgs.nixlore.dev>
-References: <352728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fastfetch: switch to apple-sdk_15
+Date: Thu, 31 Oct 2024 22:45:14 +0000
+Message-ID: <352623.c2450976474@nixpkgs.nixlore.dev>
+In-Reply-To: <352623@nixpkgs.nixlore.dev>
+References: <352623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352728#issuecomment-2450975929
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352623#issuecomment-2450976474
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 352728`
+Command: `nixpkgs-review pr 352623`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 2 packages built:
 
-- patroni
-- patroni.dist
-- python311Packages.pysyncobj
-- python311Packages.pysyncobj.dist
-- python312Packages.pysyncobj
-- python312Packages.pysyncobj.dist
+- fastfetch
+- fastfetch.man
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- fastfetch
+- fastfetch.man

@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {bintools-wrapper,cc-wrapper}: export Darwin SDK variables
-Date: Thu, 31 Oct 2024 14:26:51 +0000
-Message-ID: <351718.c2450020759@nixpkgs.nixlore.dev>
-In-Reply-To: <351718@nixpkgs.nixlore.dev>
-References: <351718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsForQt5.qtbase: fix Darwin build by removing obsolete patches
+Date: Thu, 31 Oct 2024 14:26:59 +0000
+Message-ID: <351984.c2450021276@nixpkgs.nixlore.dev>
+In-Reply-To: <351984@nixpkgs.nixlore.dev>
+References: <351984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351718#issuecomment-2450020759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351984#issuecomment-2450021276
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_serd:_0.30.16_=E2=86=92_0.32.2?=
-Date: Thu, 31 Oct 2024 00:14:19 +0000
-Message-ID: <351223.merged.1730333659@nixpkgs.nixlore.dev>
-In-Reply-To: <351223@nixpkgs.nixlore.dev>
-References: <351223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastnetmon-advanced: 2.0.363 -> 2.0.367
+Date: Thu, 31 Oct 2024 00:50:34 +0000
+Message-ID: <351123.merged.1730335834@nixpkgs.nixlore.dev>
+In-Reply-To: <351123@nixpkgs.nixlore.dev>
+References: <351123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351223
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351123
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b3b427028eb47dc3f2e35c05e741a32c4bb8d5bd.
+Merged into master as 0573737d5bc37ba3966910d4e9789c5301e21c0f.

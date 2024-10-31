@@ -1,25 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.botorch: disable failing test on aarch64-darwin
-Date: Thu, 31 Oct 2024 19:13:43 +0000
-Message-ID: <352613.rc1825051127@nixpkgs.nixlore.dev>
-In-Reply-To: <352613.patch.afd185164c5c@nixpkgs.nixlore.dev>
-References: <352613@nixpkgs.nixlore.dev> <352613.patch.afd185164c5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: add patch to fix `$PATH` for nix-darwin
+Date: Thu, 31 Oct 2024 19:13:45 +0000
+Message-ID: <352666.c2450639504@nixpkgs.nixlore.dev>
+In-Reply-To: <352666@nixpkgs.nixlore.dev>
+References: <352666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352613#discussion_r1825051127
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352666#issuecomment-2450639504
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ax-platform/default.nix b/pkgs/development/python-modules/ax-platform/default.nix
-> @@ -66,6 +68,10 @@ buildPythonPackage rec {
->      "--ignore=ax/service/tests/test_scheduler.py"
->      "--ignore=ax/service/tests/test_with_db_settings_base.py"
->      "--ignore=ax/storage"
-> +    # E   sqlalchemy.exc.ArgumentError: Type annotation for "SQAMetric.scalarized_objective_children_metrics"
-> +    # can't be correctly interpreted for Annotated Declarative Table form.
-> +    # (Background on this error at: https://sqlalche.me/e/20/zlpr)
-> +    "--ignore=ax/core/tests/test_experiment.py"
-
-This means that sqlalchemy 2+ is not supported, see #264724
+Moved the conditional to a more appropriate place.

@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] qt6.wrapQtAppsHook: add `qtwayland` to `propagatedBuildInputs`
-Date: Thu, 31 Oct 2024 01:57:48 +0000
-Message-ID: <352419.c2448861424@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 01:59:58 +0000
+Message-ID: <352419.c2448863421@nixpkgs.nixlore.dev>
 In-Reply-To: <352419@nixpkgs.nixlore.dev>
 References: <352419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419#issuecomment-2448861424
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419#issuecomment-2448863421
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I suspect there are extremely few users of the Qt Wayland Compositor API in‐tree, maybe even zero. But `nixpkgs-review` and `git log` can answer these questions.
-
-Oh, they wouldn't be mixed into buildInputs and cause impurities? That would be perfect for a treewide cleanup.
+@Artturin is separating out the plugins in the other PR, so if that’s merged and we use that separate output then there shouldn’t be any risk of the non‐plugin APIs leaking.

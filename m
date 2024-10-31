@@ -1,15 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] treewide: handle `*Phases` variables `__structuredAttrs`-agnostically
-Date: Thu, 31 Oct 2024 23:05:39 +0000
-Message-ID: <339117.c2450995558@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2024 23:33:40 +0000
+Message-ID: <339117.c2451018698@nixpkgs.nixlore.dev>
 In-Reply-To: <339117@nixpkgs.nixlore.dev>
 References: <339117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339117#issuecomment-2450995558
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339117#issuecomment-2451018698
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might have caused https://github.com/NixOS/nixpkgs/pull/351010 `"${mingw-patch}/*.patch"` to break
+> This might have caused #351010 `"${mingw-patch}/*.patch"` to break
+
+This PR changed the semantics of the `__structuredAttrs = false` packages only when changing from `fooPhases+=(myPhase)` to `appendToVar fooPhases myPhase`.
+
+The breakage of `patches = [ "${mingw-patch}/*patch" ]` seems like an issue of the globbing handling of `patches`, but the diff of this PR hasn't touched the code processing `patches`.
+
+Does `patches = [ "${mingw-patch}/*patch" ]` work before the merging commit of this PR but break afterward?

@@ -1,55 +1,55 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/home-assistant: escape yaml functions in lovelace config
-Date: Thu, 31 Oct 2024 23:48:44 +0000
-Message-ID: <352746.patch.0924dfae805a@nixpkgs.nixlore.dev>
-In-Reply-To: <352746@nixpkgs.nixlore.dev>
-References: <352746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] darwin.libpcap: disable condition on PRIVATE to expose symbol; mullvad: fix darwin build
+Date: Thu, 31 Oct 2024 23:52:51 +0000
+Message-ID: <352747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352746/commits/0924dfae805a4f18646a72b20842cedfe472c856
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352747
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and improve the documentation around this topic by a large margin.
+CC @reckenrode
 
-Closes: #352651
+One of the symbols of `darwin.libpcap` was locked behind an `#if PRIVATE`, so I just replaced `#if PRIVATE` with `#if 1`.
+(The symbol was `_pcap_set_want_pktap`)
+
+I don't really know what `PRIVATE` is supposed to be...
+This was the only occurrence of `PRIVATE` in the entire source code.
+
+I could have used `unifdef`, similarly to how it was done with the `privateHeaders` above. Would that have been better?
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../home-automation/home-assistant.nix        | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-index c7b28b910515..d5af0bcd5e91 100644
---- a/nixos/modules/services/home-automation/home-assistant.nix
-+++ b/nixos/modules/services/home-automation/home-assistant.nix
-@@ -6,17 +6,21 @@ let
-   cfg = config.services.home-assistant;
-   format = pkgs.formats.yaml {};
- 
--  # Render config attribute sets to YAML
--  # Values that are null will be filtered from the output, so this is one way to have optional
--  # options shown in settings.
--  # We post-process the result to add support for YAML functions, like secrets or includes, see e.g.
-+  # Post-process YAML output to add support for YAML functions, like
-+  # secrets or includes, by naively unquoting strings with leading bangs
-+  # and at least one space-separated parameter.
-   # https://www.home-assistant.io/docs/configuration/secrets/
--  filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! elem v [ null ])) (lib.recursiveUpdate customLovelaceModulesResources (cfg.config or {}));
--  configFile = pkgs.runCommandLocal "configuration.yaml" { } ''
--    cp ${format.generate "configuration.yaml" filteredConfig} $out
-+  renderYAMLFile = fn: yaml: pkgs.runCommandLocal fn { } ''
-+    cp ${format.generate fn yaml} $out
-     sed -i -e "s/'\!\([a-z_]\+\) \(.*\)'/\!\1 \2/;s/^\!\!/\!/;" $out
-   '';
--  lovelaceConfigFile = format.generate "ui-lovelace.yaml" cfg.lovelaceConfig;
-+
-+  # Filter null values from the configuration, so that we can still advertise
-+  # optional options in the config attribute.
-+  filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! elem v [ null ])) (lib.recursiveUpdate customLovelaceModulesResources (cfg.config or {}));
-+  configFile = renderYAMLFile "configuration.yaml" filteredConfig;
-+
-+  lovelaceConfigFile = renderYAMLFile "ui-lovelace.yaml" cfg.lovelaceConfig;
- 
-   # Components advertised by the home-assistant package
-   availableComponents = cfg.package.availableComponents;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352747
+base-commit: 21106b446262c4fca8ca00025227eae956324c38

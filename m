@@ -1,47 +1,86 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python312Packages.monai-label: init at 0.8.4
-Date: Thu, 31 Oct 2024 04:51:43 +0000
-Message-ID: <352534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python312Packages.numpymaxflow: init at 0.0.7
+Date: Thu, 31 Oct 2024 04:51:44 +0000
+Message-ID: <352534.patch.57b61bafd4ca@nixpkgs.nixlore.dev>
+In-Reply-To: <352534@nixpkgs.nixlore.dev>
+References: <352534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352534/commits/57b61bafd4caa550b3ea047d5a7b0b1b347ab32f
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Init `python311Packages.monai-label`, a [package for medical image labelling with deep learning](https://docs.monai.io/projects/label), and its dependencies, `python312Packages.{numpymaxflow,girder-client,timeloop}`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/numpymaxflow/default.nix   | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/numpymaxflow/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352534
-base-commit: a7d269c59c316be5d2cd9b34801b7413e1f62e41
+diff --git a/pkgs/development/python-modules/numpymaxflow/default.nix b/pkgs/development/python-modules/numpymaxflow/default.nix
+new file mode 100644
+index 000000000000..83fc852994ac
+--- /dev/null
++++ b/pkgs/development/python-modules/numpymaxflow/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  buildPythonPackage,
++  pythonOlder,
++  fetchFromGitHub,
++  python,
++  numpy,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "numpymaxflow";
++  version = "0.0.7";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "masadcv";
++    repo = "numpymaxflow";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-s1Pbab3vK0Co1KQev+/4+IRqyLzqUXBixz4b0ndq+5k=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml --replace-fail "numpy==1.26.0" "numpy"
++  '';
++
++  build-system = [
++    numpy
++    setuptools
++  ];
++
++  dependencies = [ numpy ];
++
++  pythonImportsCheck = [ "numpymaxflow" ];
++
++  doCheck = false; # no tests
++
++  meta = {
++    description = "Numpy-based implementation of max-flow/min-cut (graphcut) for 2D/3D data";
++    homepage = "https://github.com/masadcv/numpymaxflow";
++    changelog = "https://github.com/masadcv/numpymaxflow/releases/tag/v${version}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 63be75ca0110..2b79a753fb66 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9267,6 +9267,8 @@ self: super: with self; {
+   numpy_2 = callPackage ../development/python-modules/numpy/2.nix { };
+   numpy = if self.pythonOlder "3.13" then numpy_1 else numpy_2;
+ 
++  numpymaxflow = callPackage ../development/python-modules/numpymaxflow { };
++
+   numpy-groupies = callPackage ../development/python-modules/numpy-groupies { };
+ 
+   numpy-stl = callPackage ../development/python-modules/numpy-stl { };

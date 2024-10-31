@@ -1,39 +1,51 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] darwin.libpcap: disable condition on PRIVATE to expose symbol
-Date: Thu, 31 Oct 2024 23:52:52 +0000
-Message-ID: <352747.patch.20863d466801@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mullvad: fix darwin build
+Date: Thu, 31 Oct 2024 23:52:53 +0000
+Message-ID: <352747.patch.2ff2261bd1b0@nixpkgs.nixlore.dev>
 In-Reply-To: <352747@nixpkgs.nixlore.dev>
 References: <352747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352747/commits/20863d46680149af58124e108d9f248cc312fb5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352747/commits/2ff2261bd1b01ccfb01740728145d861534d9516
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../darwin/apple-source-releases/libpcap/package.nix           | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/mullvad/mullvad.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/libpcap/package.nix b/pkgs/os-specific/darwin/apple-source-releases/libpcap/package.nix
-index 223dc3858a94..243f66f56d6b 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/libpcap/package.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/libpcap/package.nix
-@@ -4,7 +4,6 @@
-   apple-sdk_15,
-   bison,
-   bluez,
--  fetchFromGitHub,
-   flex,
-   mkAppleDerivation,
-   stdenv,
-@@ -92,6 +91,8 @@ mkAppleDerivation {
-   postPatch = ''
-     substituteInPlace libpcap/Makefile.in \
-       --replace-fail '@PLATFORM_C_SRC@' '@PLATFORM_C_SRC@ pcap-darwin.c pcap-util.c pcapng.c'
-+    substituteInPlace libpcap/pcap/pcap.h \
-+      --replace-fail '#if PRIVATE' '#if 1'
-   '';
+diff --git a/pkgs/applications/networking/mullvad/mullvad.nix b/pkgs/applications/networking/mullvad/mullvad.nix
+index 478c66282133..a069a8b65f42 100644
+--- a/pkgs/applications/networking/mullvad/mullvad.nix
++++ b/pkgs/applications/networking/mullvad/mullvad.nix
+@@ -10,6 +10,7 @@
+ , libnftnl
+ , libmnl
+ , libwg
++, darwin
+ , enableOpenvpn ? true
+ , openvpn-mullvad
+ , shadowsocks-rust
+@@ -55,11 +56,15 @@ rustPlatform.buildRustPackage rec {
+     fakeGoCopyLibwg
+   ];
  
-   configureFlags = [
+-  buildInputs = [
+-    dbus.dev
+-    libnftnl
+-    libmnl
+-  ];
++  buildInputs =
++    lib.optionals stdenv.hostPlatform.isLinux [
++      dbus.dev
++      libnftnl
++      libmnl
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      darwin.libpcap
++    ];
+ 
+   postInstall = ''
+     compdir=$(mktemp -d)

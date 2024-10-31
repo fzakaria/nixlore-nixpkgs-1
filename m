@@ -1,15 +1,27 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] key: 2.10.0 -> 2.12.2
-Date: Thu, 31 Oct 2024 21:02:58 +0000
-Message-ID: <350313.merged.1730408578@nixpkgs.nixlore.dev>
-In-Reply-To: <350313@nixpkgs.nixlore.dev>
-References: <350313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenvAdapters.extendMkDerivationArgs: move from let-in
+Date: Thu, 31 Oct 2024 21:07:25 +0000
+Message-ID: <350350.rc1825164744@nixpkgs.nixlore.dev>
+In-Reply-To: <350350.patch.3a78ad640d18@nixpkgs.nixlore.dev>
+References: <350350@nixpkgs.nixlore.dev> <350350.patch.3a78ad640d18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350313
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350350#discussion_r1825164744
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22f235290d125aed683d6edf47d91bc6fa1700e8.
+> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+> @@ -189,13 +196,11 @@ rec {
+> [...]
+> -    mkDerivationFromStdenv = extendMkDerivationArgs old (_: extraAttrs);
+> -  });
+> +  addAttrsToDerivation = extraAttrs: extendMkDerivationArgs (_: extraAttrs);
+>  
+>  
+>    /* Use the trace output to report all processed derivations with their
+> -     license name.
+> +     licen:se name.
+
+Bad find/replace?

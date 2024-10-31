@@ -1,47 +1,60 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosmic-wallpapers: 1.0.0-alpha.2 -> 1.0.0-alpha.3
-Date: Thu, 31 Oct 2024 19:43:43 +0000
-Message-ID: <352701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosmic-wallpapers: 1.0.0-alpha.2 -> 1.0.0-alpha.3
+Date: Thu, 31 Oct 2024 19:43:44 +0000
+Message-ID: <352701.patch.e1385bd56eec@nixpkgs.nixlore.dev>
+In-Reply-To: <352701@nixpkgs.nixlore.dev>
+References: <352701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352701/commits/e1385bd56eecf4db00aa7625fc045c21b1f01cb6
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes an unintentionally unlicensed wallpaper and adds a licence for system76's own wallpaper.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/cosmic-wallpapers/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352701
-base-commit: 7717a902b126ebec24faedeb69314971910ffec2
+diff --git a/pkgs/by-name/co/cosmic-wallpapers/package.nix b/pkgs/by-name/co/cosmic-wallpapers/package.nix
+index d98223acbb1f..50b7a15ba526 100644
+--- a/pkgs/by-name/co/cosmic-wallpapers/package.nix
++++ b/pkgs/by-name/co/cosmic-wallpapers/package.nix
+@@ -8,7 +8,7 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "cosmic-wallpapers";
+-  version = "1.0.0-alpha.2";
++  version = "1.0.0-alpha.3";
+ 
+   src = fetchFromGitHub {
+     owner = "pop-os";
+@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     rev = "epoch-${finalAttrs.version}";
+     forceFetchGit = true;
+     fetchLFS = true;
+-    hash = "sha256-9abkb9dECE7qVq547DkpIUvaYLXLGfkRlTgLCbQtSPw=";
++    hash = "sha256-Exrps3DicL/G/g0kbSsCvoFhiJn1k3v8I09GhW7EwNM=";
+   };
+ 
+   patches = [
+@@ -39,9 +39,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     description = "Wallpapers for the COSMIC Desktop Environment";
+     homepage = "https://system76.com/cosmic";
+     license = with lib.licenses; [
+-      unfree # https://github.com/pop-os/cosmic-wallpapers/issues/1 https://github.com/pop-os/cosmic-wallpapers/issues/3
+-      cc-by-40 # https://www.esa.int/ESA_Multimedia/Images/2017/06/A_stormy_stellar_nursery (A_stormy_stellar_nursery_esa_379309.jpg)
+-      publicDomain # https://earthobservatory.nasa.gov/image-use-policy (otherworldly_earth_nasa_ISS064-E-29444.jpg, phytoplankton_bloom_nasa_oli2_20240121.jpg); https://hubblesite.org/copyright (orion_nebula_nasa_heic0601a.jpg); https://webbtelescope.org/copyright (tarantula_nebula_nasa_PIA23646.jpg); https://www.planetary.org/space-images/the-solar-systems-round-moons (round_moons_nasa.jpg)
++      # A_stormy_stellar_nursery_esa_379309.jpg: https://www.esa.int/ESA_Multimedia/Images/2017/06/A_stormy_stellar_nursery
++      # webb-inspired-wallpaper-system76.jpg
++      cc-by-40
++
++      # otherworldly_earth_nasa_ISS064-E-29444.jpg: https://earthobservatory.nasa.gov/image-use-policy
++      # phytoplankton_bloom_nasa_oli2_20240121.jpg: https://earthobservatory.nasa.gov/image-use-policy
++      # orion_nebula_nasa_heic0601a.jpg: https://hubblesite.org/copyright
++      # tarantula_nebula_nasa_PIA23646.jpg: https://webbtelescope.org/copyright
++      # round_moons_nasa.jpg: https://www.planetary.org/space-images/the-solar-systems-round-moons
++      publicDomain
+     ];
+     maintainers = with lib.maintainers; [ pandapip1 ];
+     platforms = lib.platforms.unix;

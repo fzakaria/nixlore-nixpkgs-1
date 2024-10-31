@@ -1,15 +1,17 @@
-From: "michaelglass" <michaelglass@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mydumper: 0.14.1-1 -> 0.16.9-1
-Date: Tue, 29 Oct 2024 12:05:42 +0000
-Message-ID: <325566.c2444025914@nixpkgs.nixlore.dev>
-In-Reply-To: <325566@nixpkgs.nixlore.dev>
-References: <325566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/nginx-sso: allow using file-based secrets
+Date: Thu, 31 Oct 2024 10:27:49 +0000
+Message-ID: <325838.c2449523977@nixpkgs.nixlore.dev>
+In-Reply-To: <325838@nixpkgs.nixlore.dev>
+References: <325838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325566#issuecomment-2444025914
-X-GitHub-Login: michaelglass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325838#issuecomment-2449523977
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-whoops didn't check against linux this time. Now it looks like it works (and one of the old CFLAGS doesn't appear to be necessary anymore)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4782

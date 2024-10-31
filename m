@@ -1,30 +1,16 @@
-From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cconv: link -liconv on darwin
-Date: Thu, 31 Oct 2024 01:06:02 +0000
-Message-ID: <352512.patch.339ec4579516@nixpkgs.nixlore.dev>
-In-Reply-To: <352512@nixpkgs.nixlore.dev>
-References: <352512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raycast: 1.84.2 -> 1.84.8, move to pkgs/by-name
+Date: Thu, 31 Oct 2024 01:17:04 +0000
+Message-ID: <352202.c2448808160@nixpkgs.nixlore.dev>
+In-Reply-To: <352202@nixpkgs.nixlore.dev>
+References: <352202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352512/commits/339ec457951643ac3d57d4301b098ca94418c321
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352202#issuecomment-2448808160
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/cconv/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/text/cconv/default.nix b/pkgs/tools/text/cconv/default.nix
-index 872db0a44970..c47b6371d345 100644
---- a/pkgs/tools/text/cconv/default.nix
-+++ b/pkgs/tools/text/cconv/default.nix
-@@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ libiconv ];
-+  configureFlags = lib.optional stdenv.hostPlatform.isDarwin "LDFLAGS=-liconv";
- 
-   meta = with lib; {
-     description = "Iconv based simplified-traditional chinese conversion tool";
+I think this might be a good time to migrate the package to `by-name`
+What do you think?

@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: fix macOS sandbox escape via builtin builders
-Date: Thu, 31 Oct 2024 15:15:00 +0000
-Message-ID: <352455.c2450140079@nixpkgs.nixlore.dev>
-In-Reply-To: <352455@nixpkgs.nixlore.dev>
-References: <352455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certdump: unstable-2023-07-12 -> 0-unstable-2023-12-25
+Date: Thu, 31 Oct 2024 15:26:10 +0000
+Message-ID: <352540.r2408294451@nixpkgs.nixlore.dev>
+In-Reply-To: <352540@nixpkgs.nixlore.dev>
+References: <352540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352455#issuecomment-2450140079
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352540#pullrequestreview-2408294451
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix 2.18 is still missing.
+Approved.
+
+Reviewed-by: baloo <baloo@users.noreply.github.com>

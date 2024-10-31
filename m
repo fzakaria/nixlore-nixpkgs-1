@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ols: 0-unstable-2024-10-12 -> 0-unstable-2024-10-27
-Date: Thu, 31 Oct 2024 11:45:00 +0000
-Message-ID: <352583.patch.e902bd273774@nixpkgs.nixlore.dev>
-In-Reply-To: <352583@nixpkgs.nixlore.dev>
-References: <352583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rustls-ffi: 0.13.0 -> 0.14.1
+Date: Thu, 31 Oct 2024 11:45:02 +0000
+Message-ID: <352584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352583/commits/e902bd273774a9d399f7842a63be095a6480253e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352584
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ols/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes:
+https://github.com/rustls/rustls-ffi/releases/tag/v0.14.0
+https://github.com/rustls/rustls-ffi/releases/tag/v0.14.1
 
-diff --git a/pkgs/by-name/ol/ols/package.nix b/pkgs/by-name/ol/ols/package.nix
-index d6f7e9664dc2..da4692dee37e 100644
---- a/pkgs/by-name/ol/ols/package.nix
-+++ b/pkgs/by-name/ol/ols/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "ols";
--  version = "0-unstable-2024-10-12";
-+  version = "0-unstable-2024-10-27";
- 
-   src = fetchFromGitHub {
-     owner = "DanielGavin";
-     repo = "ols";
--    rev = "834ec9ad3f50add0ee8e44071275c318a9f35abb";
--    hash = "sha256-K32coqh6eCId+Rdfbu9TnN2RHDlvxF+BDsxAoP3Xk30=";
-+    rev = "a3b090c7ef9604b0d6630caedb9c204a708828ac";
-+    hash = "sha256-pmxdfS8GyJneuf+ADkGyj7DZVqiyQgyNILjztxMFC0c=";
-   };
- 
-   postPatch = ''
+Apache mod_tls support has been removed, it has been moved into a independent module, see https://github.com/apache/httpd/commit/988f4496320604225900061e696c7201db8e9d03
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352584
+base-commit: b22490d198831dad6bde19ac8ae2c8af22d2a521

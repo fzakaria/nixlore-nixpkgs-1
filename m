@@ -1,45 +1,280 @@
-From: "CherryKitten" <sammy@cherrykitten.dev>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotosocial: 0.17.0 -> 0.17.3
-Date: Thu, 31 Oct 2024 15:09:13 +0000
-Message-ID: <352632.patch.e91aa22bf5c9@nixpkgs.nixlore.dev>
-In-Reply-To: <352632@nixpkgs.nixlore.dev>
-References: <352632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.onnx: remove useless pkgs.protobuf from inputs
+Date: Thu, 31 Oct 2024 15:09:20 +0000
+Message-ID: <352577.c2450126758@nixpkgs.nixlore.dev>
+In-Reply-To: <352577@nixpkgs.nixlore.dev>
+References: <352577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352632/commits/e91aa22bf5c9040434f21e4b592914de32c0e62e
-X-GitHub-Login: CherryKitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352577#issuecomment-2450126758
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gotosocial/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gotosocial/package.nix b/pkgs/by-name/go/gotosocial/package.nix
-index ef7646e9dd4a..4e3ced2cb0a3 100644
---- a/pkgs/by-name/go/gotosocial/package.nix
-+++ b/pkgs/by-name/go/gotosocial/package.nix
-@@ -9,11 +9,11 @@ let
-   owner = "superseriousbusiness";
-   repo = "gotosocial";
- 
--  version = "0.17.0";
-+  version = "0.17.3";
- 
-   web-assets = fetchurl {
-     url = "https://github.com/${owner}/${repo}/releases/download/v${version}/${repo}_${version}_web-assets.tar.gz";
--    hash = "sha256-ASqPIf98qdnkh3j72ifQN3mWnzNCTRcUegmrStvQ08Q=";
-+    hash = "sha256-85CmcWjcX8a+hZxkyRTfXErmkIx64R2scaaS2Fpf668";
-   };
- in
- buildGoModule rec {
-@@ -23,7 +23,7 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     inherit owner repo;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-uyqP3zhjcXKejGFAwZoTn2kY8IpX0QAAXNzb1VG6ve8=";
-+    hash = "sha256-ql0tDaMc/1NgsLUpPHZB6GoXJj9DwUpadTX3AYufR/o=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352577`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+- rocmPackages.migraphx
+- rocmPackages.mivisionx
+- rocmPackages.mivisionx-cpu
+- rocmPackages.mivisionx-hip
+- rocmPackages_5.mivisionx
+- rocmPackages_5.mivisionx-cpu
+- rocmPackages_5.mivisionx-hip
+- rocmPackages_5.mivisionx-opencl
+
+  :x: 9 packages failed to build:
+
+- python311Packages.ffcv
+- python311Packages.ffcv.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.pytorch-pfn-extras
+- python311Packages.pytorch-pfn-extras.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- rocmPackages_5.migraphx
+
+  :white_check_mark: 44 packages built:
+
+- deface
+- deface.dist
+- exo
+- exo.dist
+- immich-machine-learning
+- immich-machine-learning.dist
+- python311Packages.fastembed
+- python311Packages.fastembed.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.onnx
+- python311Packages.onnx.dist
+- python311Packages.onnxconverter-common
+- python311Packages.onnxconverter-common.dist
+- python311Packages.onnxmltools
+- python311Packages.onnxmltools.dist
+- python311Packages.onnxruntime-tools
+- python311Packages.onnxruntime-tools.dist
+- python311Packages.skl2onnx
+- python311Packages.skl2onnx.dist
+- python311Packages.sparsezoo
+- python311Packages.sparsezoo.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.onnx
+- python312Packages.onnx.dist
+- python312Packages.onnxconverter-common
+- python312Packages.onnxconverter-common.dist
+- python312Packages.onnxmltools
+- python312Packages.onnxmltools.dist
+- python312Packages.onnxruntime-tools
+- python312Packages.onnxruntime-tools.dist
+- python312Packages.pytorch-pfn-extras
+- python312Packages.pytorch-pfn-extras.dist
+- python312Packages.skl2onnx
+- python312Packages.skl2onnx.dist
+- python312Packages.sparsezoo
+- python312Packages.sparsezoo.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- deface
+- deface.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- rocmPackages.migraphx
+- rocmPackages_5.migraphx
+
+  :x: 4 packages failed to build:
+
+- python311Packages.ffcv
+- python311Packages.ffcv.dist
+- python311Packages.pytorch-pfn-extras
+- python311Packages.pytorch-pfn-extras.dist
+
+  :white_check_mark: 38 packages built:
+
+- exo
+- exo.dist
+- immich-machine-learning
+- immich-machine-learning.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.onnx
+- python311Packages.onnx.dist
+- python311Packages.onnxconverter-common
+- python311Packages.onnxconverter-common.dist
+- python311Packages.onnxmltools
+- python311Packages.onnxmltools.dist
+- python311Packages.onnxruntime-tools
+- python311Packages.onnxruntime-tools.dist
+- python311Packages.skl2onnx
+- python311Packages.skl2onnx.dist
+- python311Packages.sparsezoo
+- python311Packages.sparsezoo.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.onnx
+- python312Packages.onnx.dist
+- python312Packages.onnxconverter-common
+- python312Packages.onnxconverter-common.dist
+- python312Packages.onnxmltools
+- python312Packages.onnxmltools.dist
+- python312Packages.onnxruntime-tools
+- python312Packages.onnxruntime-tools.dist
+- python312Packages.pytorch-pfn-extras
+- python312Packages.pytorch-pfn-extras.dist
+- python312Packages.skl2onnx
+- python312Packages.skl2onnx.dist
+- python312Packages.sparsezoo
+- python312Packages.sparsezoo.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 8 packages marked as broken and skipped:
+
+- python311Packages.ffcv
+- python311Packages.ffcv.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+
+  :x: 2 packages failed to build:
+
+- python311Packages.pytorch-pfn-extras
+- python311Packages.pytorch-pfn-extras.dist
+
+  :white_check_mark: 36 packages built:
+
+- deface
+- deface.dist
+- python311Packages.fastembed
+- python311Packages.fastembed.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.onnx
+- python311Packages.onnx.dist
+- python311Packages.onnxconverter-common
+- python311Packages.onnxconverter-common.dist
+- python311Packages.onnxmltools
+- python311Packages.onnxmltools.dist
+- python311Packages.onnxruntime-tools
+- python311Packages.onnxruntime-tools.dist
+- python311Packages.skl2onnx
+- python311Packages.skl2onnx.dist
+- python311Packages.sparsezoo
+- python311Packages.sparsezoo.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.onnx
+- python312Packages.onnx.dist
+- python312Packages.onnxconverter-common
+- python312Packages.onnxconverter-common.dist
+- python312Packages.onnxmltools
+- python312Packages.onnxmltools.dist
+- python312Packages.onnxruntime-tools
+- python312Packages.onnxruntime-tools.dist
+- python312Packages.pytorch-pfn-extras
+- python312Packages.pytorch-pfn-extras.dist
+- python312Packages.skl2onnx
+- python312Packages.skl2onnx.dist
+- python312Packages.sparsezoo
+- python312Packages.sparsezoo.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 14 packages marked as broken and skipped:
+
+- exo
+- exo.dist
+- python311Packages.ffcv
+- python311Packages.ffcv.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+
+  :x: 2 packages failed to build:
+
+- python311Packages.pytorch-pfn-extras
+- python311Packages.pytorch-pfn-extras.dist
+
+  :white_check_mark: 36 packages built:
+
+- deface
+- deface.dist
+- python311Packages.fastembed
+- python311Packages.fastembed.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.onnx
+- python311Packages.onnx.dist
+- python311Packages.onnxconverter-common
+- python311Packages.onnxconverter-common.dist
+- python311Packages.onnxmltools
+- python311Packages.onnxmltools.dist
+- python311Packages.onnxruntime-tools
+- python311Packages.onnxruntime-tools.dist
+- python311Packages.skl2onnx
+- python311Packages.skl2onnx.dist
+- python311Packages.sparsezoo
+- python311Packages.sparsezoo.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.onnx
+- python312Packages.onnx.dist
+- python312Packages.onnxconverter-common
+- python312Packages.onnxconverter-common.dist
+- python312Packages.onnxmltools
+- python312Packages.onnxmltools.dist
+- python312Packages.onnxruntime-tools
+- python312Packages.onnxruntime-tools.dist
+- python312Packages.pytorch-pfn-extras
+- python312Packages.pytorch-pfn-extras.dist
+- python312Packages.skl2onnx
+- python312Packages.skl2onnx.dist
+- python312Packages.sparsezoo
+- python312Packages.sparsezoo.dist

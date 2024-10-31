@@ -1,44 +1,39 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] yabai: modernize
+Subject: [PATCH 1/1] liburing: 2.7 -> 2.8
 Date: Thu, 31 Oct 2024 14:37:12 +0000
-Message-ID: <352621.patch.550d4a2af43d@nixpkgs.nixlore.dev>
-In-Reply-To: <352621@nixpkgs.nixlore.dev>
-References: <352621@nixpkgs.nixlore.dev>
+Message-ID: <352622.patch.9eb25e49b7b8@nixpkgs.nixlore.dev>
+In-Reply-To: <352622@nixpkgs.nixlore.dev>
+References: <352622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352621/commits/550d4a2af43d74f0fded665f01f3b4651af835d7
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352622/commits/9eb25e49b7b8a8aded5be72995a66b39355227df
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes musl, among other things.
 ---
- pkgs/by-name/ya/yabai/package.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ pkgs/development/libraries/liburing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yabai/package.nix b/pkgs/by-name/ya/yabai/package.nix
-index c2386ab526d7..89b6f4fe197c 100644
---- a/pkgs/by-name/ya/yabai/package.nix
-+++ b/pkgs/by-name/ya/yabai/package.nix
-@@ -20,11 +20,6 @@ stdenv.mkDerivation (finalAttrs: {
-     finalAttrs.passthru.sources.${stdenv.hostPlatform.system}
-       or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+diff --git a/pkgs/development/libraries/liburing/default.nix b/pkgs/development/libraries/liburing/default.nix
+index c35df57b6052..931cbd77b041 100644
+--- a/pkgs/development/libraries/liburing/default.nix
++++ b/pkgs/development/libraries/liburing/default.nix
+@@ -6,13 +6,13 @@
  
--  env = {
--    # silence service.h error
--    NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
--  };
--
-   nativeBuildInputs =
-     [ installShellFiles ]
-     ++ lib.optionals stdenv.hostPlatform.isx86_64 [
-@@ -58,8 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-         # Since multilib doesn't work on darwin i dont know of a better way of handling this.
-         substituteInPlace makefile \
-         --replace-fail "-arch arm64e" "" \
--        --replace-fail "-arch arm64" "" \
--        --replace-fail "clang" "${stdenv.cc.targetPrefix}clang"
-+        --replace-fail "-arch arm64" ""
-       '';
+ stdenv.mkDerivation rec {
+   pname = "liburing";
+-  version = "2.7";
++  version = "2.8";
  
-   nativeInstallCheckInputs = [ versionCheckHook ];
+   src = fetchFromGitHub {
+     owner = "axboe";
+     repo = "liburing";
+     rev = "refs/tags/liburing-${version}";
+-    hash = "sha256-WhNlO2opPM7v4LOLWpmzPv31++zmn5Hmb6Su9IQBDH8=";
++    hash = "sha256-10zmoMDzO41oNRVXE/6FzDGPVRVJTJTARVUmc1b7f+o=";
+   };
+ 
+   separateDebugInfo = true;

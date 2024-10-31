@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-ipmi: 0.5.5 -> 0.5.7
-Date: Thu, 31 Oct 2024 22:46:03 +0000
-Message-ID: <352730.c2450977299@nixpkgs.nixlore.dev>
-In-Reply-To: <352730@nixpkgs.nixlore.dev>
-References: <352730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] btop: switch to apple-sdk_15
+Date: Thu, 31 Oct 2024 22:46:35 +0000
+Message-ID: <352630.c2450977815@nixpkgs.nixlore.dev>
+In-Reply-To: <352630@nixpkgs.nixlore.dev>
+References: <352630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352730#issuecomment-2450977299
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352630#issuecomment-2450977815
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 352730`
+Command: `nixpkgs-review pr 352630`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :fast_forward: 1 package marked as broken and skipped:
 
-- python311Packages.python-ipmi
-- python311Packages.python-ipmi.dist
-- python312Packages.python-ipmi
-- python312Packages.python-ipmi.dist
+- btop-rocm
+
+  :white_check_mark: 1 package built:
+
+- btop
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- btop-rocm
+
+  :white_check_mark: 1 package built:
+
+- btop

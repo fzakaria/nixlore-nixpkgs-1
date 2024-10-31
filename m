@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] imagemagick: 7.1.1-38 -> 7.1.1-39
-Date: Thu, 31 Oct 2024 20:27:36 +0000
-Message-ID: <347306.merged.1730406456@nixpkgs.nixlore.dev>
-In-Reply-To: <347306@nixpkgs.nixlore.dev>
-References: <347306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: Create cryptographically secure htpasswd file
+Date: Thu, 31 Oct 2024 21:14:36 +0000
+Message-ID: <347266.r2409087681@nixpkgs.nixlore.dev>
+In-Reply-To: <347266@nixpkgs.nixlore.dev>
+References: <347266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347306
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347266#pullrequestreview-2409087681
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as a5000348c6576f9bd9c09e97d986a23ebbbef51e.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,23 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "kik4444" <kik4444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awk-language-server: init at 0.10.5
-Date: Wed, 30 Oct 2024 16:47:25 +0000
-Message-ID: <346009.rc1823025373@nixpkgs.nixlore.dev>
-In-Reply-To: <346009.rc1822428557@nixpkgs.nixlore.dev>
-References: <346009@nixpkgs.nixlore.dev> <346009.rc1822428557@nixpkgs.nixlore.dev>
+Subject: Re: Dolphin doesn't show all (WEBP) image previews
+Date: Thu, 31 Oct 2024 06:20:55 +0000
+Message-ID: <345723.c2449081097@nixpkgs.nixlore.dev>
+In-Reply-To: <345723@nixpkgs.nixlore.dev>
+References: <345723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346009#discussion_r1823025373
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345723#issuecomment-2449081097
+X-GitHub-Login: kik4444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/composition.nix b/pkgs/development/node-packages/composition.nix
-> @@ -8,7 +8,7 @@ let
->    nodeEnv = import ./node-env.nix {
->      inherit (pkgs) stdenv lib python2 runCommand writeTextFile writeShellScript;
->      inherit pkgs nodejs;
-> -    libtool = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.cctools or pkgs.darwin.cctools else null;
-> +    libtool = if pkgs.stdenv.isDarwin then pkgs.cctools or pkgs.darwin.cctools else null;
-
-Done
+How long until it hits unstable?

@@ -1,73 +1,71 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.timeloop: init at 1.0.2
-Date: Thu, 31 Oct 2024 04:51:46 +0000
-Message-ID: <352534.patch.818961e9747b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python312Packages.monai: add minimal set of optional-dependencies needed for monai-label
+Date: Thu, 31 Oct 2024 04:51:47 +0000
+Message-ID: <352534.patch.80a18dc37f1a@nixpkgs.nixlore.dev>
 In-Reply-To: <352534@nixpkgs.nixlore.dev>
 References: <352534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352534/commits/818961e9747b4d96d1a5557d4effdb1ab975db1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352534/commits/80a18dc37f1af9cf08681efc398832e07f7f4e98
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/timeloop/default.nix       | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/timeloop/default.nix
+ .../python-modules/monai/default.nix          | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
-diff --git a/pkgs/development/python-modules/timeloop/default.nix b/pkgs/development/python-modules/timeloop/default.nix
-new file mode 100644
-index 000000000000..0ba44830107a
---- /dev/null
-+++ b/pkgs/development/python-modules/timeloop/default.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+}:
+diff --git a/pkgs/development/python-modules/monai/default.nix b/pkgs/development/python-modules/monai/default.nix
+index 1119f0b7993c..7132733e1332 100644
+--- a/pkgs/development/python-modules/monai/default.nix
++++ b/pkgs/development/python-modules/monai/default.nix
+@@ -10,6 +10,23 @@
+   pybind11,
+   torch,
+   which,
 +
-+buildPythonPackage rec {
-+  pname = "timeloop";
-+  version = "1.0.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "sankalpjonn";
-+    repo = "timeloop";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-HHbhqMH+xN6LRWQe48lDP1A0mwbhK8i0EnATXfxcrQ0=";
++  # optional dependencies (incomplete; for monai-label):
++  fire,
++  gdown,
++  ignite,
++  itk,
++  lmdb,
++  nibabel,
++  numpymaxflow,
++  mlflow,
++  openslide,
++  pillow,
++  psutil,
++  scikit-image,
++  tensorboard,
++  torchvision,
++  tqdm,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -45,6 +62,24 @@ buildPythonPackage rec {
+     torch
+   ];
+ 
++  optional-dependencies = {
++    fire = [ fire ];
++    gdown = [ gdown ];
++    ignite = [ ignite ];
++    itk = [ itk ];
++    lmdb = [ lmdb ];
++    mlflow = [ mlflow ];
++    nibabel = [ nibabel ];
++    numpymaxflow = [ numpymaxflow ];
++    openslide = [ openslide ];
++    pillow = [ pillow ];
++    psutil = [ psutil ];
++    scikit-image = [ scikit-image ];
++    tensorboard = [ tensorboard ];
++    torchvision = [ torchvision ];
++    tqdm = [ tqdm ];
 +  };
 +
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  pythonImportsCheck = [ "timeloop" ];
-+
-+  doCheck = false; # no tests
-+
-+  meta = {
-+    description = "Elegant periodic task executor";
-+    homepage = "https://github.com/sankalpjonn/timeloop";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ bcdarwin ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ca6c1b68d376..d14be329803d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15900,6 +15900,8 @@ self: super: with self; {
+   env.BUILD_MONAI = 1;
  
-   timelib = callPackage ../development/python-modules/timelib { };
- 
-+  timeloop = callPackage ../development/python-modules/timeloop { };
-+
-   time-machine = callPackage ../development/python-modules/time-machine { };
- 
-   timeout-decorator = callPackage ../development/python-modules/timeout-decorator { };
+   doCheck = false; # takes too long; tries to download data

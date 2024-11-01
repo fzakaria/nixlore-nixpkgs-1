@@ -1,47 +1,51 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] PHP packages & extensions ZHF
-Date: Fri, 01 Nov 2024 18:18:30 +0000
-Message-ID: <352945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] php83Extensions.couchbase: mark as broken
+Date: Fri, 01 Nov 2024 18:18:31 +0000
+Message-ID: <352945.patch.97addf2aff58@nixpkgs.nixlore.dev>
+In-Reply-To: <352945@nixpkgs.nixlore.dev>
+References: <352945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352945/commits/97addf2aff58acd74a049cd06b81482337117c4c
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marks a bunch of things as broken and fixes `psysh` and `php84Extensions.soap`.
+ZHF #352882
 
-## Things done
+Doesn't compile with PHP 8.3: https://hydra.nixos.org/build/276605925
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+We actually want to use the `couchbase-php-client`[1] repo. I briefly
+tried to package it, but given that I don't care a bit about this
+specific extension and it was far too annoying (vendored C++ libraries,
+.gitattributes removing CMake files from the GitHub tarball, a random
+CMake "package manager" is used) I decided to not bother.
 
+If nobody steps up, I'd suggest to throw it out when PHP 8.2 becomes
+EOL.
+
+[1] https://github.com/couchbase/couchbase-php-client/
 ---
+ pkgs/development/php-packages/couchbase/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352945
-base-commit: 7115c093cad812bebcabaad7bae4385054c153c6
+diff --git a/pkgs/development/php-packages/couchbase/default.nix b/pkgs/development/php-packages/couchbase/default.nix
+index 2ed284fe6079..381ec3734243 100644
+--- a/pkgs/development/php-packages/couchbase/default.nix
++++ b/pkgs/development/php-packages/couchbase/default.nix
+@@ -5,6 +5,7 @@
+   libcouchbase,
+   zlib,
+   substituteAll,
++  php,
+ }:
+ let
+   pname = "couchbase";
+@@ -40,5 +41,6 @@ buildPecl {
+     license = licenses.asl20;
+     homepage = "https://docs.couchbase.com/php-sdk/current/project-docs/sdk-release-notes.html";
+     maintainers = teams.php.members;
++    broken = lib.versionAtLeast php.version "8.3";
+   };
+ }

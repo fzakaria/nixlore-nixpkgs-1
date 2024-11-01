@@ -1,24 +1,15 @@
-From: "pjungkamp" <pjungkamp@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-db: Add `--with-col` to `configureFlags`
-Date: Fri, 01 Nov 2024 15:08:26 +0000
-Message-ID: <351862.rc1825932871@nixpkgs.nixlore.dev>
-In-Reply-To: <351862.rc1825579458@nixpkgs.nixlore.dev>
-References: <351862@nixpkgs.nixlore.dev> <351862.rc1825579458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peazip: 9.9.1 -> 10.0.0
+Date: Fri, 01 Nov 2024 15:20:52 +0000
+Message-ID: <351702.merged.1730474452@nixpkgs.nixlore.dev>
+In-Reply-To: <351702@nixpkgs.nixlore.dev>
+References: <351702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351862#discussion_r1825932871
-X-GitHub-Login: pjungkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351702
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
-> @@ -58,6 +59,7 @@ stdenv.mkDerivation rec {
->      "--with-systemdtmpfilesdir=${placeholder "out"}/lib/tmpfiles.d"
->      "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
->      "--with-pager=less"
-> +    "--with-col=${util-linuxMinimal}/bin/col"
-
-> I mean less somehow makes it work, too.
-
-I also think that `less` is a fundamentally different case from col since it's only required/added to the processing pipeline of `man` for interactive use, whereas `col` impacts non-interactive uses of `man`.
+Merged into master as 9023fd43dda8a5d5d25605da0b0e41c83ebb61d4.

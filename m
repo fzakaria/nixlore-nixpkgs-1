@@ -1,26 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next-24.05 iteration 6 - 2024-11-01
-Date: Fri, 01 Nov 2024 06:57:29 +0000
-Message-ID: <352800@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python312: 3.12.5 -> 3.12.6
+Date: Fri, 01 Nov 2024 06:57:30 +0000
+Message-ID: <352800.patch.2193887893d8@nixpkgs.nixlore.dev>
+In-Reply-To: <352800@nixpkgs.nixlore.dev>
+References: <352800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352800/commits/2193887893d81bd02a36aa4e51550fd00ee9b2c3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-24.05/unstable#tabs-constituents
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-24.05
-  https://hydra.nixos.org/jobset/nixos/staging-next-24.05-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-24.05 PR: https://github.com/NixOS/nixpkgs/pull/341173
-- - - 
-##### Significant breakages
-(will be edited based on progress)
-
+https://docs.python.org/release/3.12.6/whatsnew/changelog.html
+(cherry picked from commit 9550eb8922a4ff28fcdc14b32bd28553d050dd8c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/352800
-base-commit: 2ba8523afc9e66e8a11fd76170b16d6d17d4fe42
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 211da13c7926..65b01cd19b72 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -79,10 +79,10 @@ in {
+     sourceVersion = {
+       major = "3";
+       minor = "12";
+-      patch = "5";
++      patch = "6";
+       suffix = "";
+     };
+-    hash = "sha256-+oouEsXmILCfU+ZbzYdVDS5aHi4Ev4upkdzFUROHY5c=";
++    hash = "sha256-GZllgpjPL7g33/7Y/zwDPvDJjvIM9zxdX2a+1auJaXw=";
+     inherit (darwin) configd;
+     inherit passthruFun;
+   };

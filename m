@@ -1,27 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] WIP: python311Packages.nerfstudio: init at 1.1.2
-Date: Thu, 31 Oct 2024 13:43:13 +0000
-Message-ID: <320599.rc1824488398@nixpkgs.nixlore.dev>
-In-Reply-To: <320599.rc1824132006@nixpkgs.nixlore.dev>
-References: <320599@nixpkgs.nixlore.dev> <320599.rc1824132006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] trivial-builders: add missing passthru argument
+Date: Fri, 01 Nov 2024 16:07:04 +0000
+Message-ID: <320973.r2410372773@nixpkgs.nixlore.dev>
+In-Reply-To: <320973@nixpkgs.nixlore.dev>
+References: <320973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320599#discussion_r1824488398
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320973#pullrequestreview-2410372773
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nerfacc/default.nix b/pkgs/development/python-modules/nerfacc/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    };
-> +
-> +  pythonImportsCheck = [ "nerfacc" ];
-> +
-> +  meta = {
-> +    description = "A General NeRF Acceleration Toolbox in PyTorch";
-> +    homepage = "https://github.com/nerfstudio-project/nerfacc";
-> +    changelog = "https://github.com/nerfstudio-project/nerfacc/blob/${src.rev}/CHANGELOG.md";
+Approved.
 
-this fix only applies to release pages, not for blobs
+Likely there are other spots that need the same treatment.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

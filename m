@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-directory-connector-cli: 2024.9.0 -> 2024.10.0
-Date: Fri, 01 Nov 2024 11:15:01 +0000
-Message-ID: <352801.closed.1730459701@nixpkgs.nixlore.dev>
-In-Reply-To: <352801@nixpkgs.nixlore.dev>
-References: <352801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-wallpapers: 1.0.0-alpha.2 -> 1.0.0-alpha.3
+Date: Fri, 01 Nov 2024 11:15:19 +0000
+Message-ID: <352701.c2451711698@nixpkgs.nixlore.dev>
+In-Reply-To: <352701@nixpkgs.nixlore.dev>
+References: <352701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352801
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352701#issuecomment-2451711698
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Pandapip1 
+The alpha.3 tag is out since yesterday.
+Would using that be sufficient?

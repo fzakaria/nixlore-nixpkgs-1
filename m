@@ -1,136 +1,49 @@
-From: "fbettag" <franz@bett.ag>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre-bin: adds binary release
-Date: Fri, 01 Nov 2024 12:14:21 +0000
-Message-ID: <352851.patch.9d7425b5be57@nixpkgs.nixlore.dev>
-In-Reply-To: <352851@nixpkgs.nixlore.dev>
-References: <352851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.duckdb-engine: 0.13.2 -> 0.13.4
+Date: Fri, 01 Nov 2024 12:15:55 +0000
+Message-ID: <352852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352851/commits/9d7425b5be57ae5babc9950139127ae10f82711b
-X-GitHub-Login: fbettag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352852
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/calibre-bin/package.nix | 87 +++++++++++++++++++++++++
- pkgs/by-name/ca/calibre-bin/update.sh   | 16 +++++
- 2 files changed, 103 insertions(+)
- create mode 100644 pkgs/by-name/ca/calibre-bin/package.nix
- create mode 100755 pkgs/by-name/ca/calibre-bin/update.sh
+Bump duckdb-engine to the latest release.
 
-diff --git a/pkgs/by-name/ca/calibre-bin/package.nix b/pkgs/by-name/ca/calibre-bin/package.nix
-new file mode 100644
-index 000000000000..1c1a4b6d4503
---- /dev/null
-+++ b/pkgs/by-name/ca/calibre-bin/package.nix
-@@ -0,0 +1,87 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchurl,
-+  xz,
-+  _7zz,
-+}:
-+
-+let
-+  pname = "calibre-bin";
-+  version = "7.20.0";
-+
-+  sources = {
-+    x86_64-linux = {
-+      url = "https://github.com/kovidgoyal/calibre/releases/download/v${version}/calibre-${version}-x86_64.txz";
-+      hash = "sha256-yw+Uly6uI+eiWZjFHdXJr4bP41EnW8JOY11CLc9Yb78=";
-+    };
-+    aarch64-linux = {
-+      url = "https://github.com/kovidgoyal/calibre/releases/download/v${version}/calibre-${version}-arm64.txz";
-+      hash = "sha256-hyW8BIy23nRxckTdw8x+Piqy3/aU/lI9/k/3BsLgAKk=";
-+    };
-+    universal-darwin = {
-+      url = "https://github.com/kovidgoyal/calibre/releases/download/v${version}/calibre-${version}.dmg";
-+      hash = "sha256-kEbxO2K9Fo7CplxBn0IxPIwh88xKTY/udiLjC1Z4JVw=";
-+    };
-+  };
-+in
-+stdenv.mkDerivation {
-+  inherit pname version;
-+
-+  src = fetchurl (
-+    sources.${if stdenv.hostPlatform.isDarwin then "universal-darwin" else stdenv.hostPlatform.system}
-+      or (throw "Unsupported system: ${stdenv.hostPlatform.system}")
-+  );
-+
-+  sourceRoot = ".";
-+  nativeBuildInputs = lib.optionals stdenv.isLinux [ xz ] ++ lib.optionals stdenv.isDarwin [ _7zz ];
-+  # the extra flag is required for the 7zz binary to extract properly
-+  unpackCmd = lib.strings.optionalString stdenv.isDarwin ''
-+    7zz x -snld $curSrc
-+  '';
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase =
-+    lib.strings.optionalString stdenv.isDarwin ''
-+      runHook preInstall
-+
-+      mkdir -p $out/Applications
-+      cp -r Calibre.app $out/Applications
-+
-+      runHook postInstall
-+    ''
-+    + lib.strings.optionalString stdenv.isLinux ''
-+      runHook preInstall
-+
-+      mkdir -p $out
-+      cp -r . $out/
-+
-+      runHook postInstall
-+    '';
-+
-+  passthru = {
-+    updateScript = ./update.sh;
-+  };
-+
-+  meta = {
-+    description = "E-book manager";
-+    longDescription = ''
-+      Calibre is a free and open source e-book library management application
-+      developed by users of e-books for users of e-books.
-+    '';
-+    homepage = "https://calibre-ebook.com";
-+    downloadPage = "https://calibre-ebook.com/download";
-+    changelog = "https://calibre-ebook.com/whats-new";
-+    license = with lib.licenses; [ gpl3Plus ];
-+    maintainers = with lib.maintainers; [ fbettag ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+    ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+}
-diff --git a/pkgs/by-name/ca/calibre-bin/update.sh b/pkgs/by-name/ca/calibre-bin/update.sh
-new file mode 100755
-index 000000000000..23bd83daca08
---- /dev/null
-+++ b/pkgs/by-name/ca/calibre-bin/update.sh
-@@ -0,0 +1,16 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -I nixpkgs=./. -i bash -p curl jq common-updater-scripts
-+#shellcheck shell=bash
-+
-+set -eu -o pipefail
-+
-+version=$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
-+    https://api.github.com/repos/kovidgoyal/calibre/releases/latest | jq -e -r .tag_name | sed 's/^v//')
-+old_version=$(nix-instantiate --eval -A calibre-bin.version | jq -e -r)
-+
-+if [[ $version == "$old_version" ]]; then
-+    echo "New version same as old version, nothing to do." >&2
-+    exit 0
-+fi
-+
-+update-source-version calibre-bin "$version"
+`jupysql` (which has duckdb-engine as dependency) will continue to fail, and is failing with the existing duckdb-engine release (0.13.2).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352852
+base-commit: 5d3e027d1d654786b06dd4065335fb5e5cb4504b

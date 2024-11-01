@@ -1,15 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.semaphore-compat: 1.0.1 -> 1.0.2
-Date: Fri, 01 Nov 2024 13:20:38 +0000
-Message-ID: <344447.merged.1730467238@nixpkgs.nixlore.dev>
-In-Reply-To: <344447@nixpkgs.nixlore.dev>
-References: <344447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types: attrsWith named placeholder
+Date: Fri, 01 Nov 2024 13:32:11 +0000
+Message-ID: <344216.c2451879170@nixpkgs.nixlore.dev>
+In-Reply-To: <344216@nixpkgs.nixlore.dev>
+References: <344216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344447
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344216#issuecomment-2451879170
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea0dcd7feab51f155d14bba9ad8ea7fbe16aa866.
+Could we perhaps merge the changes that are mere refactors first? Unfortunately the first commit already introduces a new feature.
+
+Just having a very basic `attrsWith { lazy? }` merged would simplify the diff and unblock #351888.

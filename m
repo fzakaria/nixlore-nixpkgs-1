@@ -1,44 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Anillc" <Anillc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.werkzeug: 3.0.4 -> 3.0.6
-Date: Fri, 01 Nov 2024 17:52:00 +0000
-Message-ID: <352937.patch.6e97365e566b@nixpkgs.nixlore.dev>
-In-Reply-To: <352937@nixpkgs.nixlore.dev>
-References: <352937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] telegram-bot-api: 7.10 -> 7.11
+Date: Fri, 01 Nov 2024 17:52:32 +0000
+Message-ID: <352843.r2410607562@nixpkgs.nixlore.dev>
+In-Reply-To: <352843@nixpkgs.nixlore.dev>
+References: <352843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352937/commits/6e97365e566bb6c476f710116fb8ba6ffb18af37
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352843#pullrequestreview-2410607562
+X-GitHub-Login: Anillc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://werkzeug.palletsprojects.com/en/3.0.x/changes/#version-3-0-6
-https://github.com/advisories/GHSA-q34m-jh98-gwm2
-https://github.com/advisories/GHSA-f9vj-2wh5-fj8j
+Approved.
 
-Fixes: CVE-2024-49766, CVE-2024-49767
----
- pkgs/development/python-modules/werkzeug/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
-index 6da0b68c6c05..feafb29bcbd3 100644
---- a/pkgs/development/python-modules/werkzeug/default.nix
-+++ b/pkgs/development/python-modules/werkzeug/default.nix
-@@ -29,14 +29,14 @@
- 
- buildPythonPackage rec {
-   pname = "werkzeug";
--  version = "3.0.4";
-+  version = "3.0.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-NPI3FQayUN9NT4S/57CSHkdiUldiu9k2YUkJ/iXNcwY=";
-+    hash = "sha256-qN1Z1N4oynBHGjTLp5vtX37y4Danazqwg1R0JG60H40=";
-   };
- 
-   build-system = [ flit-core ];
+Reviewed-by: Anillc <Anillc@users.noreply.github.com>

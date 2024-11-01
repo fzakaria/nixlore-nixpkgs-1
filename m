@@ -1,53 +1,49 @@
-From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: commix: No module named 'src.thirdparty.six.moves'
-Date: Fri, 01 Nov 2024 14:06:09 +0000
-Message-ID: <352878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] warp-terminal: 0.2024.10.23.14.49.stable_00 -> 0.2024.10.29.08.02.stable_02
+Date: Fri, 01 Nov 2024 14:06:34 +0000
+Message-ID: <352879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352878
-X-GitHub-Login: Mag1cByt3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352879
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The python module six / six.moves seems to be missing from the package commix. I found the same issue on Kali Linux here: https://gitlab.com/kalilinux/packages/commix/-/issues/2. On Kali the issue was fixed by this commit: https://gitlab.com/kalilinux/packages/commix/-/commit/1947c44d8219ed63b5c0426479c58ead34670fd0
+Closes: https://github.com/NixOS/nixpkgs/issues/352841
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install commix
-2. run commix with any parameter or no parameters at all
-3. get the error:
-```bash
-Traceback (most recent call last):
-  File "/nix/store/bmn5h3kcrp7jc1j2qdfcjw48xw92wlgi-commix-3.9/bin/.commix-wrapped", line 6, in <module>
-    from src.core.main import entry_point
-  File "/nix/store/bmn5h3kcrp7jc1j2qdfcjw48xw92wlgi-commix-3.9/lib/python3.12/site-packages/src/core/main.py", line 20, in <module>
-    from src.thirdparty.six.moves import http_client as _http_client
-ModuleNotFoundError: No module named 'src.thirdparty.six.moves'
-```
-### Expected behavior
-commix should be able to import the python module `six.moves` without issues.
+Changelog: https://docs.warp.dev/getting-started/changelog#id-2024.10.31-v0.2024.10.29.08.02
 
-### Notify maintainers
+## Things done
 
-@fabaff
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.58, Red Flake, rolling, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - nixpkgs: `/nix/store/m68ikm8045fj7ys7qvgr608z9l70hh1k-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/352878
+GitHub: https://github.com/NixOS/nixpkgs/pull/352879
+base-commit: fd9c142f7949e6314a6c02cfe3b67be7044905d9

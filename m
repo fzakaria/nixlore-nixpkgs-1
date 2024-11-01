@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-scissors: init at 2024-10-30
-Date: Fri, 01 Nov 2024 14:29:26 +0000
-Message-ID: <352245.r2410183147@nixpkgs.nixlore.dev>
-In-Reply-To: <352245@nixpkgs.nixlore.dev>
-References: <352245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] corectrl: adopt and modernize
+Date: Fri, 01 Nov 2024 14:35:05 +0000
+Message-ID: <352151.merged.1730471705@nixpkgs.nixlore.dev>
+In-Reply-To: <352151@nixpkgs.nixlore.dev>
+References: <352151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352245#pullrequestreview-2410183147
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352151
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks !
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 796d87a639d1dad921af0440b9221845cd1e6bfc.

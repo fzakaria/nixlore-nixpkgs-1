@@ -1,59 +1,43 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] tzdata: 2024a -> 2024b
-Date: Fri, 01 Nov 2024 06:57:47 +0000
-Message-ID: <352800.patch.d385ce1df7af@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] pipewire: 1.0.7 -> 1.0.8
+Date: Fri, 01 Nov 2024 06:57:48 +0000
+Message-ID: <352800.patch.c664307c7f73@nixpkgs.nixlore.dev>
 In-Reply-To: <352800@nixpkgs.nixlore.dev>
 References: <352800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352800/commits/d385ce1df7afdc22e0ddadd1606c1c9d58adc5f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352800/commits/c664307c7f73b02f5dc6d80994e6451b7240b8fd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/eggert/tz/blob/2024b/NEWS
-(cherry picked from commit d71d9e86b1f9ff0e979276f0a9afa3774db48d39)
----
- pkgs/data/misc/tzdata/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+Diff: https://gitlab.freedesktop.org/pipewire/pipewire/-/compare/1.0.7...1.0.8
 
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index 522b2da68ca5..939b75218f4f 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -2,16 +2,16 @@
+Changelog: https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/1.0.8
+---
+ pkgs/development/libraries/pipewire/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index c3532d93683d..0a28e8cde424 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -75,7 +75,7 @@ assert ldacbtSupport -> bluezSupport;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tzdata";
--  version = "2024a";
-+  version = "2024b";
+ stdenv.mkDerivation(finalAttrs: {
+   pname = "pipewire";
+-  version = "1.0.7";
++  version = "1.0.8";
  
-   srcs = [
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzdata${finalAttrs.version}.tar.gz";
--      hash = "sha256-DQQ0RZrL0gWaeo2h8zBKhKhlkfbtacYkj/+lArbt/+M=";
-+      hash = "sha256-cOdU2xJqjQ2z0W1rTLX37B4E1fJhJV5FWKZ/6S055VA=";
-     })
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzcode${finalAttrs.version}.tar.gz";
--      hash = "sha256-gAcolK3/WkWPHRQ+FuTKHYsqEiycU5naSCy2jLpqH/g=";
-+      hash = "sha256-XkOPxEliSQavFqGP9Fc3OfDNqYYuXsKNO8sZy67Q9nI=";
-     })
-   ];
+   outputs = [
+     "out"
+@@ -91,7 +91,7 @@ stdenv.mkDerivation(finalAttrs: {
+     owner = "pipewire";
+     repo = "pipewire";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-YzI+hkX1ZdeTfxuKaw5P9OYPtkWtUg9cNo32wLCgjNU=";
++    sha256 = "sha256-/b69DJRxzZjMPnM3gi/sMt+Ret+nWnr9i9y+trOeQGU=";
+   };
  
-@@ -45,11 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "CFLAGS+=-DRESERVE_STD_EXT_IDS"
-   ];
- 
-+  enableParallelBuilding = true;
-+
-   doCheck = true;
--  # everything except for:
--  # - check_web, because that needs curl and wants to talk to https://validator.w3.org
--  # - check_now, because that depends on the current time
--  checkTarget = "check_back check_character_set check_white_space check_links check_name_lengths check_slashed_abbrs check_sorted check_tables check_ziguard check_zishrink check_tzs";
-+  checkTarget = "check";
- 
-   installFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-     "zic=${buildPackages.tzdata.bin}/bin/zic"
+   patches = [

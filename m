@@ -1,38 +1,26 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_ogre_14.3.0_=E2=86=92_14.3.1?=
-Date: Fri, 01 Nov 2024 15:20:21 +0000
-Message-ID: <352895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] valent: 1.0.0.alpha.46 -> 1.0.0.alpha.46-unstable-2024-10-26
+Date: Fri, 01 Nov 2024 15:21:07 +0000
+Message-ID: <352892.c2452058496@nixpkgs.nixlore.dev>
+In-Reply-To: <352892@nixpkgs.nixlore.dev>
+References: <352892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352895
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352892#issuecomment-2452058496
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: ogre
-- Latest released version: 14.3.1
-- Current version on the unstable channel: 14.3.0
-- Current version on the stable/release channel: 14.2.5
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Note that valent doesn't display some plugins when enabled, I guess this is because my local tracker version doesn't match tinysparql?
 
-**Notify maintainers**
+screenshot
+Updated:
 
-@7c6f434c  
-@wegank
+![image](https://github.com/user-attachments/assets/3686304c-d248-476e-b04a-790cbe978cd9)
 
-https://github.com/OGRECave/ogre/releases/tag/v14.3.1
+Old:
 
------
+![image](https://github.com/user-attachments/assets/79a87da5-a8c4-4581-bd0b-f308cb8c510b)
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/352895
+This needs to be tested with newer GNOME, if possible.

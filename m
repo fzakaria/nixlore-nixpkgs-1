@@ -1,15 +1,15 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] telegram-desktop: port derivation improvements from kotatogram-desktop
-Date: Fri, 01 Nov 2024 13:57:53 +0000
-Message-ID: <352359.c2451917457@nixpkgs.nixlore.dev>
-In-Reply-To: <352359@nixpkgs.nixlore.dev>
-References: <352359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coppwr: 1.6.0 -> 1.6.1
+Date: Fri, 01 Nov 2024 14:09:31 +0000
+Message-ID: <352368.merged.1730470171@nixpkgs.nixlore.dev>
+In-Reply-To: <352368@nixpkgs.nixlore.dev>
+References: <352368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352359#issuecomment-2451917457
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352368
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should build now
+Merged into master as b74e53f9a51653b7c3373b28c6cd2849edbf87bd.

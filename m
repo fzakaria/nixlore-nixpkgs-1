@@ -1,15 +1,26 @@
-From: "flacks" <flacks@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/iso-image: can't nixos-rebuild switch. Failed to install bootloader
-Date: Thu, 31 Oct 2024 19:59:46 +0000
-Message-ID: <344535.c2450711730@nixpkgs.nixlore.dev>
-In-Reply-To: <344535@nixpkgs.nixlore.dev>
-References: <344535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakatime-cli: 1.98.5 -> 1.102.3
+Date: Fri, 01 Nov 2024 01:46:02 +0000
+Message-ID: <344517.c2451138724@nixpkgs.nixlore.dev>
+In-Reply-To: <344517@nixpkgs.nixlore.dev>
+References: <344517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344535#issuecomment-2450711730
-X-GitHub-Login: flacks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344517#issuecomment-2451138724
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kazikcz's solution works for me on my pinephone as a short-term workaround, thank you!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 344517`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- wakatime-cli

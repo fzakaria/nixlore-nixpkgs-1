@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.4.33 -> 6.4.34
-Date: Fri, 01 Nov 2024 11:28:29 +0000
-Message-ID: <352813.c2451726641@nixpkgs.nixlore.dev>
-In-Reply-To: <352813@nixpkgs.nixlore.dev>
-References: <352813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pritunl-client: 1.3.4026.10 -> 1.3.4066.51
+Date: Fri, 01 Nov 2024 11:32:30 +0000
+Message-ID: <352578.c2451731128@nixpkgs.nixlore.dev>
+In-Reply-To: <352578@nixpkgs.nixlore.dev>
+References: <352578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352813#issuecomment-2451726641
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352578#issuecomment-2451731128
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352813`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- armitage
-- metasploit
-- msfpc
-- social-engineer-toolkit
+@NickCao could you please help review this one?

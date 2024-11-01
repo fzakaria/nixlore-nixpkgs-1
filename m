@@ -1,27 +1,29 @@
-From: "m1-s" <m1-s@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: remove `withoutJit` passthru
-Date: Fri, 01 Nov 2024 15:00:56 +0000
-Message-ID: <352679.rc1825924188@nixpkgs.nixlore.dev>
-In-Reply-To: <352679.rc1825853642@nixpkgs.nixlore.dev>
-References: <352679@nixpkgs.nixlore.dev> <352679.rc1825853642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyamlboot.tests: fix the eval
+Date: Fri, 01 Nov 2024 15:02:15 +0000
+Message-ID: <352825.rc1825925803@nixpkgs.nixlore.dev>
+In-Reply-To: <352825.patch.1301e4f0b024@nixpkgs.nixlore.dev>
+References: <352825@nixpkgs.nixlore.dev> <352825.patch.1301e4f0b024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352679#discussion_r1825924188
-X-GitHub-Login: m1-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352825#discussion_r1825925803
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -38,7 +38,7 @@ let
->        #     package = pkgs.postgresql_<major>;
->        #   };
->        # works.
-> -      base = if cfg.enableJIT then cfg.package.withJIT else cfg.package.withoutJIT;
-> +      base = if cfg.enableJIT then cfg.package.withJIT else cfg.package;
+> diff --git a/pkgs/by-name/py/pyamlboot/package.nix b/pkgs/by-name/py/pyamlboot/package.nix
+> @@ -27,9 +28,9 @@ python3Packages.buildPythonApplication rec {
+>    ];
+>  
+>    passthru.tests.version = testers.testVersion {
+> -    package = "pyamlboot";
+> +    package = pyamlboot;
+>      command = "boot.py -v";
+> -    version = "boot.py ${version}";
+> +    version = "boot.py 1.0";
 
-Ok. I see that the contents of my PR is not what we want.
-
-I am still having a hard time to understand the motivation for providing 2 ways to enable Jit instead of just one. As we have seen above, having 2 ways introduces ambiguity. When looking at the module documentation, where can I see that the value specified via `enableJit` overrides the jitiness that I have specified via `package`?
-
-Can you help me find a fix so that I can improve this PR?
+```suggestion
+    version = "boot.py ${lib.versions.majorMinor version}";
+```
+?

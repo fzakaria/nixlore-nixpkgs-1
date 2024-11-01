@@ -1,50 +1,59 @@
-From: "liaowang11" <liaowang11@users.noreply.github.com>
+From: "Wang Liao" <lwlw1988@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty: use makeBinaryWrapper to wrap kitty executable
-Date: Fri, 01 Nov 2024 06:20:06 +0000
-Message-ID: <352795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty: Binary wrap kitty, and sign on darwin
+Date: Fri, 01 Nov 2024 06:20:07 +0000
+Message-ID: <352795.patch.e510e227beaf@nixpkgs.nixlore.dev>
+In-Reply-To: <352795@nixpkgs.nixlore.dev>
+References: <352795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352795/commits/e510e227beafdd3bcb5b4a3c0f6feefcb0d40c21
 X-GitHub-Login: liaowang11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default `wrapProgram` no longer works on macos 15.1, `makeBinaryWrapper` is recommended in the manual to wrap executables on darwin.
-
-The error reported for troubleshooting:
-`_LSOpenURLsWithCompletionHandler() failed with error -54.`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Using shell to wrap is slow and not recommended, this alsos fixes issue
+on aarch64-darwin sequoia 15.1.
+Also auto sign kitty to prevent permission error on x86_64-darwin.
 ---
+ pkgs/applications/terminal-emulators/kitty/default.nix | 4 ++++
+ pkgs/top-level/all-packages.nix                        | 1 +
+ 2 files changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352795
-base-commit: 90988b77fdb411865429860cbce3a2c33384b1fb
+diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+index cab3a2103a54..70bb01e9346f 100644
+--- a/pkgs/applications/terminal-emulators/kitty/default.nix
++++ b/pkgs/applications/terminal-emulators/kitty/default.nix
+@@ -28,6 +28,8 @@
+ , go_1_23
+ , buildGo123Module
+ , nix-update-script
++, makeBinaryWrapper
++, autoSignDarwinBinariesHook
+ }:
+ 
+ with python3Packages;
+@@ -85,9 +87,11 @@ buildPythonApplication rec {
+     sphinx-inline-tabs
+     go_1_23
+     fontconfig
++    makeBinaryWrapper
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     imagemagick
+     libicns  # For the png2icns tool.
++    autoSignDarwinBinariesHook
+   ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+     wayland-scanner
+   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 55968eed1355..14e646fc3db3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2813,6 +2813,7 @@ with pkgs;
+ 
+   kitty = darwin.apple_sdk_11_0.callPackage ../applications/terminal-emulators/kitty {
+     harfbuzz = harfbuzz.override { withCoreText = stdenv.hostPlatform.isDarwin; };
++    inherit (darwin) autoSignDarwinBinariesHook;
+     inherit (darwin.apple_sdk_11_0) Libsystem;
+     inherit (darwin.apple_sdk_11_0.frameworks)
+       Cocoa

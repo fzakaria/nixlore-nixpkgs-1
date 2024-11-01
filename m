@@ -1,15 +1,23 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gzdoom: 4.13.1 -> 4.13.2
-Date: Fri, 01 Nov 2024 09:49:09 +0000
-Message-ID: <352607.merged.1730454549@nixpkgs.nixlore.dev>
-In-Reply-To: <352607@nixpkgs.nixlore.dev>
-References: <352607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: update own packages to the new apple-sdk pattern
+Date: Fri, 01 Nov 2024 09:53:19 +0000
+Message-ID: <352719.rc1825648548@nixpkgs.nixlore.dev>
+In-Reply-To: <352719.rc1825212025@nixpkgs.nixlore.dev>
+References: <352719@nixpkgs.nixlore.dev> <352719.rc1825212025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352607
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352719#discussion_r1825648548
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03b6d7f18323bb6b4b41ea2272c245772caefee3.
+> diff --git a/pkgs/games/shipwright/default.nix b/pkgs/games/shipwright/default.nix
+> @@ -65,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+>      lsb-release
+>      copyDesktopItems
+> -  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +  ] ++ lib.optional stdenv.hostPlatform.isDarwin [
+
+Fixed, thank you!

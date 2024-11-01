@@ -1,31 +1,15 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/26] rPackages.b64: fixed build
-Date: Fri, 01 Nov 2024 00:23:40 +0000
-Message-ID: <352754.patch.751b5940f344@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/26] rPackages.cpp11qpdf: fixed build (#368579)
+Date: Fri, 01 Nov 2024 00:23:41 +0000
+Message-ID: <352754.patch.3dee09bcb4fb@nixpkgs.nixlore.dev>
 In-Reply-To: <352754@nixpkgs.nixlore.dev>
 References: <352754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352754/commits/751b5940f34486844da0f16f527033a8302c1edd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352754/commits/3dee09bcb4fb2267b5028c0c90b68ed8de431d8d
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 038fc761baec..247d303875bf 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1195,7 +1195,7 @@ let
-     });
- 
-     b64 = old.b64.overrideAttrs (attrs: {
--      nativeBuildInputs = [ pkgs.cargo ] ++ attrs.nativeBuildInputs;
-+      nativeBuildInputs = with pkgs; [ cargo rustc ] ++ attrs.nativeBuildInputs;
-       postPatch = "patchShebangs configure";
-     });
- 
+[nixlore: commit 3dee09bcb4fb2267b5028c0c90b68ed8de431d8d is a merge and has no patch of its own.]

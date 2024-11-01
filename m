@@ -1,49 +1,72 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] ja2-stracciatella: refactor
-Date: Fri, 01 Nov 2024 23:46:08 +0000
-Message-ID: <353027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ja2-stracciatella: remove darwin stubs
+Date: Fri, 01 Nov 2024 23:46:09 +0000
+Message-ID: <353027.patch.4ded76e76e3d@nixpkgs.nixlore.dev>
+In-Reply-To: <353027@nixpkgs.nixlore.dev>
+References: <353027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353027/commits/4ded76e76e3d7f63dcc404d9e535bd32f9f1e834
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this PR, the build was split into 2 parts: the cargo build and the cmake build, and they were patched together to work.
-
-This PR just uses `cargoSetupHook`, which gets rid of the need to split the build up.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+These should be NOOPs.
 ---
+ pkgs/games/ja2-stracciatella/default.nix | 19 ++++++-------------
+ pkgs/top-level/all-packages.nix          |  4 +---
+ 2 files changed, 7 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353027
-base-commit: c85faf3f10bd93a75ef33f7f7059d0b2233e0203
+diff --git a/pkgs/games/ja2-stracciatella/default.nix b/pkgs/games/ja2-stracciatella/default.nix
+index 6ad1f4baa330..312a8c34e81e 100644
+--- a/pkgs/games/ja2-stracciatella/default.nix
++++ b/pkgs/games/ja2-stracciatella/default.nix
+@@ -10,8 +10,6 @@
+   fltk,
+   rapidjson,
+   gtest,
+-  Carbon,
+-  Cocoa,
+ }:
+ let
+   version = "0.17.0";
+@@ -46,17 +44,12 @@ stdenv.mkDerivation {
+     cmake
+     python3
+   ];
+-  buildInputs =
+-    [
+-      SDL2
+-      fltk
+-      rapidjson
+-      gtest
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      Carbon
+-      Cocoa
+-    ];
++  buildInputs = [
++    SDL2
++    fltk
++    rapidjson
++    gtest
++  ];
+ 
+   patches = [
+     ./remove-rust-buildstep.patch
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4c00c5bcb56..3d8256aba770 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16340,9 +16340,7 @@ with pkgs;
+   # used as base package for iortcw forks
+   iortcw_sp = callPackage ../games/iortcw/sp.nix { };
+ 
+-  ja2-stracciatella = callPackage ../games/ja2-stracciatella {
+-    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
+-  };
++  ja2-stracciatella = callPackage ../games/ja2-stracciatella { };
+ 
+   katagoWithCuda = katago.override {
+     backend = "cuda";

@@ -1,86 +1,48 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] valent: format with nixfmt-rfc-style
-Date: Fri, 01 Nov 2024 15:16:16 +0000
-Message-ID: <352892.patch.74d7928a9575@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] valent: 1.0.0.alpha.46 -> 1.0.0.alpha.46-unstable-2024-10-26
+Date: Fri, 01 Nov 2024 15:16:17 +0000
+Message-ID: <352892.patch.7d7b8f81897e@nixpkgs.nixlore.dev>
 In-Reply-To: <352892@nixpkgs.nixlore.dev>
 References: <352892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352892/commits/74d7928a957526155bf5b77955461e23910cd059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352892/commits/7d7b8f81897ea212703abd9fec4167d853221d62
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/va/valent/package.nix | 53 ++++++++++++++++--------------
- 1 file changed, 29 insertions(+), 24 deletions(-)
+ pkgs/by-name/va/valent/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/va/valent/package.nix b/pkgs/by-name/va/valent/package.nix
-index 2b3ad209759a..da08ac7a7dd5 100644
+index da08ac7a7dd5..951ebb5a6069 100644
 --- a/pkgs/by-name/va/valent/package.nix
 +++ b/pkgs/by-name/va/valent/package.nix
-@@ -1,26 +1,27 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, desktop-file-utils
--, meson
--, ninja
--, pkg-config
--, wrapGAppsHook4
--, vala
--, evolution-data-server-gtk4
--, gdk-pixbuf
--, glib
--, glib-networking
--, gnutls
--, gst_all_1
--, json-glib
--, libadwaita
--, libpeas2
--, libphonenumber
--, libportal-gtk4
--, pipewire
--, pulseaudio
--, tinysparql
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  desktop-file-utils,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  wrapGAppsHook4,
-+  vala,
-+  evolution-data-server-gtk4,
-+  gdk-pixbuf,
-+  glib,
-+  glib-networking,
-+  gnutls,
-+  gst_all_1,
-+  json-glib,
-+  libadwaita,
-+  libpeas2,
-+  libphonenumber,
-+  libportal-gtk4,
-+  pipewire,
-+  pulseaudio,
-+  tinysparql,
- }:
+@@ -26,13 +26,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -88,7 +89,11 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://valent.andyholmes.ca";
-     changelog = "https://github.com/andyholmes/valent/blob/${finalAttrs.src.rev}/CHANGELOG.md";
--    license = with lib.licenses; [ gpl3Plus cc0 cc-by-sa-30 ];
-+    license = with lib.licenses; [
-+      gpl3Plus
-+      cc0
-+      cc-by-sa-30
-+    ];
-     maintainers = with lib.maintainers; [ aleksana ];
-     platforms = lib.platforms.linux;
+   pname = "valent";
+-  version = "1.0.0.alpha.46";
++  version = "1.0.0.alpha.46-unstable-2024-10-26";
+ 
+   src = fetchFromGitHub {
+     owner = "andyholmes";
+     repo = "valent";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-DpDHU1l8Pot0RwVR1rL9fIhMHo18eo7nTecnSa3hG2E=";
++    rev = "165a2791d4bf3e7dee69e3dd7885dbe4948265b9";
++    hash = "sha256-7klvOvwyAg+Xno6zWo8UByjaS9OkOuCceuZcAIEgdyU=";
+     fetchSubmodules = true;
    };
+ 
+@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   mesonFlags = [
+-    "-Dplugin_bluez=true"
++    (lib.mesonBool "plugin_bluez" true)
+   ];
+ 
+   meta = {

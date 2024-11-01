@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decker: 1.47 -> 1.50
-Date: Fri, 01 Nov 2024 13:25:43 +0000
-Message-ID: <349242.merged.1730467543@nixpkgs.nixlore.dev>
-In-Reply-To: <349242@nixpkgs.nixlore.dev>
-References: <349242@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fittrackee:_0.8.9_=E2=86=92_0.8.10?=
+Date: Fri, 01 Nov 2024 18:04:38 +0000
+Message-ID: <349074.merged.1730484278@nixpkgs.nixlore.dev>
+In-Reply-To: <349074@nixpkgs.nixlore.dev>
+References: <349074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349242
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349074
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99401c0f20ec43df6835cbb0be08ca8ae4812e78.
+Merged into master as ce1aded276e6ff36e59634db85014c8ecfaa0da2.

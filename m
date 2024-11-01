@@ -1,58 +1,79 @@
-From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcs: 27.0 -> 28.1
-Date: Fri, 01 Nov 2024 12:39:50 +0000
-Message-ID: <352862.patch.cb88a18a5741@nixpkgs.nixlore.dev>
-In-Reply-To: <352862@nixpkgs.nixlore.dev>
-References: <352862@nixpkgs.nixlore.dev>
+Subject: Build failure: pyscard 2.1.1
+Date: Fri, 01 Nov 2024 12:41:28 +0000
+Message-ID: <352863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352862/commits/cb88a18a5741be461a8e7bee0e21c05f84fb21c3
-X-GitHub-Login: eldritch-cookie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352863
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gc/gcs/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+should be fixed by #352828
 
-diff --git a/pkgs/by-name/gc/gcs/package.nix b/pkgs/by-name/gc/gcs/package.nix
-index 20c52faeb4e6..74b122b396fe 100644
---- a/pkgs/by-name/gc/gcs/package.nix
-+++ b/pkgs/by-name/gc/gcs/package.nix
-@@ -22,7 +22,7 @@
- 
- buildGoModule rec {
-   pname = "gcs";
--  version = "5.27.0";
-+  version = "5.28.1";
- 
-   src = fetchFromGitHub {
-     owner = "richardwilkes";
-@@ -43,7 +43,7 @@ buildGoModule rec {
-       . refresh-pdf.js.sh
-     '';
- 
--    hash = "sha256-QVkyemBQ7RrV3dpP3n7Pg0XljdxWtCphZIj2T77nKtU=";
-+    hash = "sha256-ArJ+GveG2Y1PYeCuIFJoQ3eVyqvAi4HEeAEd4X03yu4=";
-   };
- 
-   modPostBuild = ''
-@@ -51,14 +51,15 @@ buildGoModule rec {
-     sed -i 's|-lmupdf[^ ]* |-lmupdf |g' vendor/github.com/richardwilkes/pdf/pdf.go
-   '';
- 
--  vendorHash = "sha256-+vCc1g5noAl/iwEYhNZJYPiScKqKGKlsuruoUO/4tiU=";
-+  vendorHash = "sha256-EmAGkQ+GHzVbSq/nPu0awL79jRmZuMHheBWwanfEgGI=";
- 
-   frontend = buildNpmPackage {
-     name = "${pname}-${version}-frontend";
- 
-     inherit src;
-     sourceRoot = "${src.name}/server/frontend";
--    npmDepsHash = "sha256-VWTJg/pluRYVVBDiJ+t2uhyodRuIFfHpzCZMte1krDM=";
-+
-+    npmDepsHash = "sha256-LqOH3jhp4Mx7JGYSjF29kVUny3xNn7oX0qCYi79SH4w=";
- 
-     installPhase = ''
-       runHook preInstall
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. have `yubikey-manager` in your `environment.systemPackages`
+2. observe it fail because `nix/store/psjyl4xqizd0xhxb06z3ms4gdd4kyr02-python3.12-pyscard-2.1.1.drv` fails
+
+### Build log
+
+```
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Executing pypaBuildPhase
+Creating a wheel...
+* Getting build dependencies for wheel...
+/nix/store/nxgx33hs40fc9qrrn3y9g4wv0db8pmhy-python3.12-setuptools-75.1.0/lib/python3.12/site-packages/setuptools/_distutils/dist.py:261: UserWarning: Unknown distribution option: 'test_suite'
+  warnings.warn(msg)
+running egg_info
+creating pyscard.egg-info
+writing pyscard.egg-info/PKG-INFO
+writing dependency_links to pyscard.egg-info/dependency_links.txt
+writing requirements to pyscard.egg-info/requires.txt
+writing top-level names to pyscard.egg-info/top_level.txt
+writing manifest file 'pyscard.egg-info/SOURCES.txt'
+reading manifest file 'pyscard.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching '*.html' under directory 'smartcard/doc'
+warning: no files found matching '*.css' under directory 'smartcard/doc'
+warning: no files found matching '*.js' under directory 'smartcard/doc'
+warning: no files found matching '*.txt' under directory 'smartcard/doc'
+adding license file 'LICENSE'
+writing manifest file 'pyscard.egg-info/SOURCES.txt'
+
+ERROR Missing dependencies:
+        swig
+```
+
+### Additional context
+
+
+
+### Notify maintainers
+
+
+
+### Metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.58, NixOS, 24.11 (Vicuna), 24.11.20241029.807e915`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - nixpkgs: `/nix/store/m68ikm8045fj7ys7qvgr608z9l70hh1k-source`
+```
+but I'm trying to rebuild after a `nix flake update`, where the nixpkgs rev is `20499cc102964a175b595bd459f447d25abd6130`, from `nixos-unstable-small`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352863

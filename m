@@ -1,47 +1,69 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kanidm: 1.3.3 -> 1.4.0
-Date: Fri, 01 Nov 2024 02:56:10 +0000
-Message-ID: <352773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kanidm: 1.3.3 -> 1.4.0
+Date: Fri, 01 Nov 2024 02:56:11 +0000
+Message-ID: <352773.patch.ff1111666f86@nixpkgs.nixlore.dev>
+In-Reply-To: <352773@nixpkgs.nixlore.dev>
+References: <352773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352773/commits/ff1111666f868673bab1d430b4b79a634643f228
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/kanidm/kanidm/releases/tag/v1.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ka/kanidm/package.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352773
-base-commit: 58c1ad48c0712689a9ce83b266c5bfcc8cab102a
+diff --git a/pkgs/by-name/ka/kanidm/package.nix b/pkgs/by-name/ka/kanidm/package.nix
+index 32b476546244..b802fb8d4159 100644
+--- a/pkgs/by-name/ka/kanidm/package.nix
++++ b/pkgs/by-name/ka/kanidm/package.nix
+@@ -28,16 +28,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "kanidm";
+-  version = "1.3.3";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-W5G7osV4du6w/BfyY9YrDzorcLNizRsoz70RMfO2AbY=";
++    hash = "sha256-hRYHr4r3+LRiaZoJgs3MA5YtDEoKyeg/ohPAIw3OMyo=";
+   };
+ 
+-  cargoHash = "sha256-gJrzOK6vPPBgsQFkKrbMql00XSfKGjgpZhYJLTURxoI=";
++  cargoHash = "sha256-DfTalKTOiReQCreAzbkSjbhMSW5cdOGGg04i/QKPonE=";
+ 
+   KANIDM_BUILD_PROFILE = "release_nixos_${arch}";
+ 
+@@ -55,14 +55,12 @@ rustPlatform.buildRustPackage rec {
+         default_config_path = "/etc/kanidm/server.toml";
+         default_unix_shell_path = "${lib.getBin bashInteractive}/bin/bash";
+         htmx_ui_pkg_path = "@htmx_ui_pkg_path@";
+-        web_ui_pkg_path = "@web_ui_pkg_path@";
+       };
+     in
+     ''
+       cp ${format profile} libs/profiles/${KANIDM_BUILD_PROFILE}.toml
+       substituteInPlace libs/profiles/${KANIDM_BUILD_PROFILE}.toml \
+         --replace-fail '@htmx_ui_pkg_path@' "$out/ui/hpkg" \
+-        --replace-fail '@web_ui_pkg_path@' "$out/ui/pkg"
+     '';
+ 
+   nativeBuildInputs = [
+@@ -80,10 +78,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   # The UI needs to be in place before the tests are run.
+   postBuild = ''
+-    # We don't compile the wasm-part form source, as there isn't a rustc for
+-    # wasm32-unknown-unknown in nixpkgs yet.
+     mkdir -p $out/ui
+-    cp -r server/web_ui/pkg $out/ui/pkg
+     cp -r server/core/static $out/ui/hpkg
+   '';
+ 

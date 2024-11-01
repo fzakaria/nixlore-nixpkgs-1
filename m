@@ -1,15 +1,49 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] Merge staging-next-24.05 into staging-24.05
-Date: Fri, 01 Nov 2024 06:57:59 +0000
-Message-ID: <352800.patch.a2ee98766f62@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.werkzeug: 3.0.3 -> 3.0.4
+Date: Fri, 01 Nov 2024 06:58:00 +0000
+Message-ID: <352800.patch.8e36f6646717@nixpkgs.nixlore.dev>
 In-Reply-To: <352800@nixpkgs.nixlore.dev>
 References: <352800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352800/commits/a2ee98766f62f4613c22e41fbc6c1fc34294ccc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352800/commits/8e36f66467172c0b996eb04a40f5ebb7aa469a92
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a2ee98766f62f4613c22e41fbc6c1fc34294ccc7 is a merge and has no patch of its own.]
+Changelog: https://werkzeug.palletsprojects.com/en/3.0.x/changes/#version-3-0-4
+(cherry picked from commit a9c68ea85747ee9cab28b354bd47ae56808d29d1)
+---
+ pkgs/development/python-modules/werkzeug/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
+index 49d4f1898f83..dbd79284dd6f 100644
+--- a/pkgs/development/python-modules/werkzeug/default.nix
++++ b/pkgs/development/python-modules/werkzeug/default.nix
+@@ -29,19 +29,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "werkzeug";
+-  version = "3.0.3";
+-  format = "pyproject";
++  version = "3.0.4";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-CX5b/anwq6jaa4VFFG3vSB0Gqn0yZudEjizM9n3YvRg=";
++    hash = "sha256-NPI3FQayUN9NT4S/57CSHkdiUldiu9k2YUkJ/iXNcwY=";
+   };
+ 
+-  nativeBuildInputs = [ flit-core ];
++  build-system = [ flit-core ];
+ 
+-  propagatedBuildInputs = [ markupsafe ];
++  dependencies = [ markupsafe ];
+ 
+   passthru.optional-dependencies = {
+     watchdog = lib.optionals (!stdenv.isDarwin) [

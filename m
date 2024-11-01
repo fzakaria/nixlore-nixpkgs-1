@@ -1,27 +1,39 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pytorch-bench: init at unstable-2024-07-18
-Date: Fri, 01 Nov 2024 15:52:41 +0000
-Message-ID: <352827.rc1825983885@nixpkgs.nixlore.dev>
-In-Reply-To: <352827.rc1825885930@nixpkgs.nixlore.dev>
-References: <352827@nixpkgs.nixlore.dev> <352827.rc1825885930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] yabai: refactor new sdk pattern; switch to apple-sdk_15; 7.1.4 -> 7.1.5
+Date: Fri, 01 Nov 2024 15:53:02 +0000
+Message-ID: <352621.c2452112578@nixpkgs.nixlore.dev>
+In-Reply-To: <352621@nixpkgs.nixlore.dev>
+References: <352621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352827#discussion_r1825983885
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352621#issuecomment-2452112578
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchprofile/default.nix b/pkgs/development/python-modules/torchprofile/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "torchprofile"
-> +  ];
-> +
-> +  meta = {
-> +    description = "A general and accurate MACs / FLOPs profiler for PyTorch models";
-> +    homepage = "https://github.com/zhijian-liu/torchprofile";
-> +    license = lib.licenses.mit;
+## `nixpkgs-review` result
 
-Fixed!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352621`
+
+---
+### `x86_64-linux`
+
+---
+### `aarch64-linux`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yabai
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yabai

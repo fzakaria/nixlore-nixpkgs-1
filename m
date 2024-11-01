@@ -1,27 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
-Date: Fri, 01 Nov 2024 11:11:56 +0000
-Message-ID: <348025.rc1825708539@nixpkgs.nixlore.dev>
-In-Reply-To: <348025.patch.ef4531d58347@nixpkgs.nixlore.dev>
-References: <348025@nixpkgs.nixlore.dev> <348025.patch.ef4531d58347@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 11:12:52 +0000
+Message-ID: <348025.rc1825709163@nixpkgs.nixlore.dev>
+In-Reply-To: <348025.patch.c2d89a15ae88@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev> <348025.patch.c2d89a15ae88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1825708539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1825709163
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
-> @@ -169,15 +169,21 @@ The build will fail if `shellcheck` finds any issues.
+> diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
+> @@ -22,14 +24,64 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> -By default, the command to be run will be inferred from the given `package` attribute:
-> -it will check `meta.mainProgram` first, and fall back to `pname` or `name`.
->  The default argument to the command is `--version`, and the version to be checked will be inferred from the given `package` attribute as well.
+>  ```
 >  
-> +Note: see also:
-> +
-> +- [`versionCheckHook`](#versioncheckhook), an independent hook with similar functionality.
-> +  - [A comparison between both](#versioncheckhook-comparison-testversion)
+> -Note that for [`buildPythonPackage`](#buildpythonpackage-function) and [`buildPythonApplication`](#buildpythonapplication-function), `doInstallCheck` is enabled by default.
+> -
+>  It does so in a clean environment (using `env --ignore-environment`), and it checks for the `${version}` string in both the `stdout` and the `stderr` of the command. It will report to you in the build log the output it received and it will fail the build if it failed to find `${version}`.
+>  
+> -The variables that this phase control are:
+> +Note that `doInstallCheck` is enabled by default for [`buildPythonPackage`](#buildpythonpackage-function) and [`buildPythonApplication`](#buildpythonapplication-function).
 
-I find it confusing to mention this alternative and not telling the users right away which approach should be used most of the times.
+That's almost the same sentence..

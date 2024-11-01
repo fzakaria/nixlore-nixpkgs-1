@@ -1,15 +1,17 @@
-From: "specter42" <specter42@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixos/home-assistant:_I_can't_parse_a_string_in_=E2=80=9Cui?= =?utf-8?q?=5Flovelace.yaml=E2=80=9D_with_an_exclamation_mark_in_it.?=
-Date: Fri, 01 Nov 2024 08:22:24 +0000
-Message-ID: <352651.c2451496359@nixpkgs.nixlore.dev>
-In-Reply-To: <352651@nixpkgs.nixlore.dev>
-References: <352651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fastaction-nvim: init at 2024-10-26
+Date: Fri, 01 Nov 2024 08:25:23 +0000
+Message-ID: <352744.r2409692684@nixpkgs.nixlore.dev>
+In-Reply-To: <352744@nixpkgs.nixlore.dev>
+References: <352744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352651#issuecomment-2451496359
-X-GitHub-Login: specter42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352744#pullrequestreview-2409692684
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What a great community! Thank you very much!
+Approved.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>

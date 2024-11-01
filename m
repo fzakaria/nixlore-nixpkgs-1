@@ -1,29 +1,18 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Fri, 01 Nov 2024 08:10:44 +0000
-Message-ID: <294504.c2451482522@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 14:04:26 +0000
+Message-ID: <294504.c2451928163@nixpkgs.nixlore.dev>
 In-Reply-To: <294504@nixpkgs.nixlore.dev>
 References: <294504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-2451482522
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-2451928163
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @kirillrdy Are you on darwin or linux?
-> 
-> > `__structuredAttrs = true;`
-> 
-> Once you take this away, some other settings in the derivation will be affected (I can't pinpoint which exactly, will have to test). So this doesn't need to be about structuredAttrs directly, but possibly about something else that is disabled with it.
+Just to be clear, the absence of `__structuredAttrs = true;` is sufficient to speed this up?
+Which commit did you reproduce that on? Would like to have the same nixpkgs state when trying to reproduce it.
 
-thanks for quick response,
-
-i am on `x86_64-linux`. Yes  it's  `__structuredAttrs`, not sure what it affects, I've tried removing items from     
-```
-outputChecks.lib = {
-      disallowedReferences = [];
-    };
-```
-but no difference.
+I must say, I guess I'll look into it because I really want to know how this could happen :upside_down_face:

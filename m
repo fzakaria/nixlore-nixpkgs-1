@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.werkzeug: 3.0.4 -> 3.0.6
-Date: Fri, 01 Nov 2024 17:54:50 +0000
-Message-ID: <352937.closed.1730483690@nixpkgs.nixlore.dev>
-In-Reply-To: <352937@nixpkgs.nixlore.dev>
-References: <352937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.langgraph: relax `langgraph-sdk` dependency version
+Date: Fri, 01 Nov 2024 17:55:06 +0000
+Message-ID: <352850.c2452325503@nixpkgs.nixlore.dev>
+In-Reply-To: <352850@nixpkgs.nixlore.dev>
+References: <352850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352937
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352850#issuecomment-2452325503
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+What problem are you trying to fix? This might need an upgrade rather than a relaxDeps.

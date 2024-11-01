@@ -1,29 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] splice.nix: make `pkgs` `splicedPackages`
-Date: Fri, 01 Nov 2024 16:58:33 +0000
-Message-ID: <349316.rc1826064971@nixpkgs.nixlore.dev>
-In-Reply-To: <349316.patch.a27e48e1b245@nixpkgs.nixlore.dev>
-References: <349316@nixpkgs.nixlore.dev> <349316.patch.a27e48e1b245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xml-security-c: 2.0.4 -> 3.0.0
+Date: Fri, 01 Nov 2024 18:12:42 +0000
+Message-ID: <349282.c2452351770@nixpkgs.nixlore.dev>
+In-Reply-To: <349282@nixpkgs.nixlore.dev>
+References: <349282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349316#discussion_r1826064971
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349282#issuecomment-2452351770
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+## `nixpkgs-review` result
 
-Oh yeah https://github.com/NixOS/nixpkgs/pull/58327
-If the `pkgs` used in `all-packages.nix` was `__splicedPackages` it would break with infinite recursion
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-nix-repl> pkgsStatic.pkgs1.bash ? __spliced
-false
+Command: `nixpkgs-review pr 349282`
 
-nix-repl> pkgsStatic.pkgs1.pkgs.bash ? __spliced
-true
-```
+---
+### `aarch64-darwin`
 
-The `pkgs` in `patchutils = pkgs.patchutils_0_3_3;` in `all-packages.nix` is coming from this `pkgs:` https://github.com/NixOS/nixpkgs/blob/b6e486730fc875ec79a3dea0f1f46eaf9f6ffa9d/pkgs/top-level/all-packages.nix#L9
-instead of the `pkgs` in `with pkgs;`
+  :white_check_mark: 4 packages built:
+
+- opensaml-cpp
+- shibboleth-sp
+- xml-security-c
+- xml-tooling-c

@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pipdeptree: unbreak by relaxing build dep constriant
-Date: Fri, 01 Nov 2024 17:06:32 +0000
-Message-ID: <352645.merged.1730480792@nixpkgs.nixlore.dev>
-In-Reply-To: <352645@nixpkgs.nixlore.dev>
-References: <352645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: 1.76 -> 1.77
+Date: Fri, 01 Nov 2024 17:08:26 +0000
+Message-ID: <352918.c2452252135@nixpkgs.nixlore.dev>
+In-Reply-To: <352918@nixpkgs.nixlore.dev>
+References: <352918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352645
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352918#issuecomment-2452252135
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f5c26b8945654a93bf53ad6247e0ea1b050024c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352918 --extra-nixpkgs-config '{ allowAliases = false; allowBroken = false; allowUnfree = true; checkMeta = true; cudaSupport = true; cudaCapabilities = [ "7.5" ]; }'`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp

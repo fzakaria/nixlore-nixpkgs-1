@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.onnx: 1.15.0 -> 1.16.0
 Date: Fri, 01 Nov 2024 20:37:24 +0000
-Message-ID: <299313.c2452555196@nixpkgs.nixlore.dev>
+Message-ID: <299313.closed.1730493444@nixpkgs.nixlore.dev>
 In-Reply-To: <299313@nixpkgs.nixlore.dev>
 References: <299313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299313#issuecomment-2452555196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299313
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #348985.
+Closed without merging.

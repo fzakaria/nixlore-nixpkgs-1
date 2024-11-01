@@ -1,17 +1,20 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "AnnaGraphic" <AnnaGraphic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcs: 27.0 -> 28.1
-Date: Fri, 01 Nov 2024 19:55:30 +0000
-Message-ID: <352862.c2452501542@nixpkgs.nixlore.dev>
-In-Reply-To: <352862@nixpkgs.nixlore.dev>
-References: <352862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/bluetooth: reference bluez doc in descriptions
+Date: Fri, 01 Nov 2024 19:56:40 +0000
+Message-ID: <352965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352862#issuecomment-2452501542
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352965
+X-GitHub-Login: AnnaGraphic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/351952
+Include link to the full list of values for:
+- hardware.bluetooth.settings
+- hardware.bluetooth.input
+- hardware.bluetooth.network
 
-(Also, the commit message/PR title is missing the `5.` from the version)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352965
+base-commit: 0d528e47723f1da9045d77378968b1a63dfdff3a

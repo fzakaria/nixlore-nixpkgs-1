@@ -1,10 +1,12 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "Charlie Root" <charlie@charlieroot.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rmpc: 0.4.0 -> 0.6.0
-Date: Fri, 01 Nov 2024 20:26:58 +0000
-Message-ID: <352977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rmpc: 0.4.0 -> 0.6.0
+Date: Fri, 01 Nov 2024 20:26:59 +0000
+Message-ID: <352977.patch.623598bd74b9@nixpkgs.nixlore.dev>
+In-Reply-To: <352977@nixpkgs.nixlore.dev>
+References: <352977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352977/commits/623598bd74b9568723c505609acca4b75aca4c8d
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Bump the rmpc version to 0.6.0, since 0.4.0 is over two months old
 already.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/mierak/rmpc/blob/master/CHANGELOG.md#060---2024-10-28
 ---
+ pkgs/by-name/rm/rmpc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352977
-base-commit: 10b6280a20484d9cd8945c7d29a3a52b7e8b9407
+diff --git a/pkgs/by-name/rm/rmpc/package.nix b/pkgs/by-name/rm/rmpc/package.nix
+index 6efe7b07a43a..9df67d7d44a8 100644
+--- a/pkgs/by-name/rm/rmpc/package.nix
++++ b/pkgs/by-name/rm/rmpc/package.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rmpc";
+-  version = "0.4.0";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mierak";
+     repo = "rmpc";
+     rev = "v${version}";
+-    hash = "sha256-eWscMWOjTGmFCNGwf/6lMU0JbULC7/AFCPbznGQYRQI=";
++    hash = "sha256-hQhcNeGNxUxJ9hO/ukmt6V8V8zQHQLvejeu692pKTwg=";
+   };
+ 
+-  cargoHash = "sha256-PieGA8/C7d8Q5rdu7oRdVuCLNhwGp5LZYz/rM4agqng=";
++  cargoHash = "sha256-Y+NmBAcp6lu1dmMo1Gpozmm/YvNYM7mUAvU2C7iO0ew=";
+ 
+   nativeBuildInputs = [
+     installShellFiles

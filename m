@@ -1,29 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emmy-lua-code-style: init at 1.5.7
-Date: Fri, 01 Nov 2024 11:36:06 +0000
-Message-ID: <323401.rc1825724943@nixpkgs.nixlore.dev>
-In-Reply-To: <323401.patch.6154b41419f3@nixpkgs.nixlore.dev>
-References: <323401@nixpkgs.nixlore.dev> <323401.patch.6154b41419f3@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 11:37:15 +0000
+Message-ID: <323401.r2409918333@nixpkgs.nixlore.dev>
+In-Reply-To: <323401@nixpkgs.nixlore.dev>
+References: <323401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323401#discussion_r1825724943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323401#pullrequestreview-2409918333
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/emmy-lua-code-style/package.nix b/pkgs/by-name/em/emmy-lua-code-style/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  passthru.updateScript = nix-update-script {};
-> +
-> +  meta = {
-> +    homepage = "https://github.com/CppCXY/EmmyLuaCodeStyle";
-> +    changelog = "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/tag/${self.version}";
-> +    description = "fast, powerful, and feature-rich Lua formatting and checking tool.";
-
-```suggestion
-    description = "Fast, powerful, and feature-rich Lua formatting and checking tool";
-```
+LGTM besides the description

@@ -1,24 +1,29 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron-fiddle: 0.32.6 -> 0.36.4, fix build and refactor
-Date: Fri, 01 Nov 2024 11:23:14 +0000
-Message-ID: <338158.r2409904534@nixpkgs.nixlore.dev>
-In-Reply-To: <338158@nixpkgs.nixlore.dev>
-References: <338158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
+Date: Fri, 01 Nov 2024 11:59:26 +0000
+Message-ID: <338264.rc1825741520@nixpkgs.nixlore.dev>
+In-Reply-To: <338264.rc1817917603@nixpkgs.nixlore.dev>
+References: <338264@nixpkgs.nixlore.dev> <338264.rc1817917603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338158#pullrequestreview-2409904534
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#discussion_r1825741520
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
+> @@ -117,8 +101,161 @@ let
+> [...]
+> +        if stdenv.hostPlatform.system == "x86_64-linux" then
+> +          "sha256-II5R2YjaIejcO4Topdcz1H268eplYsYrW2oLJHKEkYw="
+> +        else if stdenv.hostPlatform.system == "aarch64-linux" then
+> +          "sha256-n8RMKf8OxJsEkcxLe7xZgMu9RyeU58NESFF9F0nLNC4="
+> +        else if stdenv.hostPlatform.system == "aarch64-darwin" then
+> +          "sha256-E6j31Sl+aGs6+Xdx+c0Xi6ryfYZ/ms5/HzIyc3QpMHY="
+> +        else
+> +          # x86_64-darwin
 
-Build fails
-```
-Running phase: configurePhase
-no configure script, doing nothing
-/build/source/electron-dist /build/source
-/build/source
-substitute(): ERROR: file 'node_modules/@electron/packager/dist/packager.js' does not exist
-```
+What I meant is it's ok to only support most popular platforms, but there are more direct ways to express it:
+- here instead of "else # assume x86_64-darwin" do "else if ...darwin case... else fail"
+- and/or platforms meta attribute https://ryantm.github.io/nixpkgs/stdenv/meta/#var-meta-platforms

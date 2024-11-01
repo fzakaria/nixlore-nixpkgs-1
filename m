@@ -1,30 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-auth: fix build failure because of wrong icon path
-Date: Fri, 01 Nov 2024 13:42:07 +0000
-Message-ID: <352749.c2451893738@nixpkgs.nixlore.dev>
-In-Reply-To: <352749@nixpkgs.nixlore.dev>
-References: <352749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scx.csheds -> scx.cscheds: fix typo in name
+Date: Fri, 01 Nov 2024 13:44:58 +0000
+Message-ID: <352811.merged.1730468698@nixpkgs.nixlore.dev>
+In-Reply-To: <352811@nixpkgs.nixlore.dev>
+References: <352811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352749#issuecomment-2451893738
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352811
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > install: cannot stat '/nix/store/q0ckhxy060rb82714z391xl0gfisqrsp-ente-auth-4.0.2/app/data/flutter_assets/assets/icons/auth-icon.png': No such file or directory
-> 
-> I get this error also with `nix` on both `nixos-unstable-small` and `master`. Tested with:
-> 
->     * nix-2.18.8
-> 
->     * nix-2.24.9
-> 
->     * lix-2.90.0
-> 
->     * lix-2.91.1
-> 
-> 
-> (I am also a `lix` user but tested and build in `nix-shell -p nixVersions.nix_2_18` etc)
-
-Spawning a shell is insufficient. The Nix daemon is unaffected by this.
+Merged into master as e867be4f0bf8d45d73de979e15900a5a21e65b60.

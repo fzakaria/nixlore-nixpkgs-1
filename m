@@ -1,8 +1,8 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scx.csheds -> scx.cscheds: fix typo in name
-Date: Fri, 01 Nov 2024 08:08:25 +0000
-Message-ID: <352811.closed.1730448505@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 08:08:30 +0000
+Message-ID: <352811.reopened.1730448510@nixpkgs.nixlore.dev>
 In-Reply-To: <352811@nixpkgs.nixlore.dev>
 References: <352811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

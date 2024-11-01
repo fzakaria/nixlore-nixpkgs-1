@@ -1,15 +1,30 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python312Packages.llama-index-core: 0.11.16 -> 0.11.20
-Date: Fri, 01 Nov 2024 20:32:56 +0000
-Message-ID: <352714.merged.1730493176@nixpkgs.nixlore.dev>
-In-Reply-To: <352714@nixpkgs.nixlore.dev>
-References: <352714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aioflo: refactor
+Date: Fri, 01 Nov 2024 20:33:26 +0000
+Message-ID: <352972.c2452550059@nixpkgs.nixlore.dev>
+In-Reply-To: <352972@nixpkgs.nixlore.dev>
+References: <352972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352972#issuecomment-2452550059
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d90e72a5a7bcc57835a8e0324d461aecb679126.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352972`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.flo
+- python311Packages.aioflo
+- python311Packages.aioflo.dist
+- python312Packages.aioflo
+- python312Packages.aioflo.dist

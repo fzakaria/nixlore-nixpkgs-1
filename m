@@ -1,69 +1,47 @@
-From: "4r7if3x" <4r7if3x@users.noreply.github.com>
+From: "jhol" <jhol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `pip-on-top` GNOME extension doesn't work
-Date: Fri, 01 Nov 2024 16:48:44 +0000
-Message-ID: <352920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] conan: 2.5.0 -> 2.9.1
+Date: Fri, 01 Nov 2024 16:49:10 +0000
+Message-ID: <352921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352920
-X-GitHub-Login: 4r7if3x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352921
+X-GitHub-Login: jhol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Changelog: https://github.com/conan-io/conan/releases/tag/2.9.1
 
-The GNOME extension doesn't do what it's made for.
+## Things done
 
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. Install `pip-on-top` GNOME extension via Home-Manager:
-
-    ```nix
-    { ... }:
-
-    {
-      home.packages = with pkgs; [
-        gnomeExtensions.pip-on-top
-      ];
-    }
-    ```
-
-2. Enable the extension.
-3. Enable "Show on all workspaces" in the extension settings.
-4. Open the web browser, Firefox in my case.
-5. Open YouTube and play a video.
-6. Change your browser tab.
-    - **NOTE:** This too is a problem. Switching Workspaces alone or Changing Windows won't turn on the Picture-in-Picture mode.
-
-### Expected behavior
-
-After following the steps above, the Picture-in-Picture mode of the browser should be automatically turn on and continue to show you the playing video in a pop-up window.
-
-### Notify maintainers
-
-@honnip @Rafostar
-
-### Metadata
-
-```bash
-[user@host:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.58, NixOS, 24.11 (Vicuna), 24.11.20241023.2768c7d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/nix/store/jsy7c2d1alj2gkxj36h794kk43d5601l-source`
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/352920
+GitHub: https://github.com/NixOS/nixpkgs/pull/352921
+base-commit: 043ebd74f6cf5e5cf1085a5bedeba07ed5651d9d

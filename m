@@ -1,15 +1,23 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pnpm.fetchDeps: multiple workspaces; better pnpmInstallFlags
-Date: Fri, 01 Nov 2024 11:20:50 +0000
-Message-ID: <350751.c2451718184@nixpkgs.nixlore.dev>
-In-Reply-To: <350751@nixpkgs.nixlore.dev>
-References: <350751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edopro: Fixups
+Date: Fri, 01 Nov 2024 11:56:47 +0000
+Message-ID: <350820.c2451757177@nixpkgs.nixlore.dev>
+In-Reply-To: <350820@nixpkgs.nixlore.dev>
+References: <350820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350751#issuecomment-2451718184
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350820#issuecomment-2451757177
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar `pnpmDeps` hashes were changed for most of the packages, see https://github.com/NixOS/nixpkgs/pull/349093#issuecomment-2421873637
+> Do you not see the review above?
+
+No.
+
+![image](https://github.com/user-attachments/assets/9f2d28d7-b6b1-4663-92ed-1cbbfe45eedf)
+
+Are you sure you actually submitted the review, and didn't just leave it as a draft?
+
+![image](https://github.com/user-attachments/assets/918da606-3f22-42ae-a2ae-f102f16b5137)

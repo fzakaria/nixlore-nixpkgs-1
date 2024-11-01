@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellarium: make qtwebengine an optional dependency
-Date: Fri, 01 Nov 2024 02:53:05 +0000
-Message-ID: <349497.c2451197594@nixpkgs.nixlore.dev>
-In-Reply-To: <349497@nixpkgs.nixlore.dev>
-References: <349497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easyeda2kicad: init at 0.8.0
+Date: Fri, 01 Nov 2024 07:07:21 +0000
+Message-ID: <349429.merged.1730444841@nixpkgs.nixlore.dev>
+In-Reply-To: <349429@nixpkgs.nixlore.dev>
+References: <349429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349497#issuecomment-2451197594
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349429
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It still doesn't build on darwin. Also please rebase to latest master before you test on your branch, because there's some significant change in darwin toolchain.
+Merged into master as ff2a59dd020b5edd69564c1c3dd7fa110dc8f7f2.

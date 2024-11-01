@@ -1,141 +1,86 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] uade: Modernise
-Date: Fri, 01 Nov 2024 13:10:11 +0000
-Message-ID: <352867.patch.cb171c5233e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] uade: 3.02 -> 3.05
+Date: Fri, 01 Nov 2024 13:10:12 +0000
+Message-ID: <352867.patch.35a5b6028f53@nixpkgs.nixlore.dev>
 In-Reply-To: <352867@nixpkgs.nixlore.dev>
 References: <352867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352867/commits/cb171c5233e87c12b28af729d47fcdeb23867b12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352867/commits/35a5b6028f53d808f634267a40f145fbc0bdaf89
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ua/uade/package.nix | 56 +++++++++++++++++---------------
- 1 file changed, 29 insertions(+), 27 deletions(-)
+ pkgs/by-name/ua/uade/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ua/uade/package.nix b/pkgs/by-name/ua/uade/package.nix
-index f74102e2038f..e8b8b23d3884 100644
+index e8b8b23d3884..8b539d25056a 100644
 --- a/pkgs/by-name/ua/uade/package.nix
 +++ b/pkgs/by-name/ua/uade/package.nix
-@@ -2,62 +2,63 @@
+@@ -2,10 +2,12 @@
    lib,
    stdenv,
    fetchFromGitLab,
-+  bencodetools,
-+  flac,
-+  lame,
-+  libao,
-+  makeWrapper,
++  gitUpdater,
+   bencodetools,
+   flac,
+   lame,
+   libao,
++  libzakalwe,
+   makeWrapper,
    python3,
    pkg-config,
--  which,
--  makeWrapper,
--  libao,
--  bencodetools,
-   sox,
--  lame,
--  flac,
-   vorbis-tools,
-+  which,
- }:
+@@ -16,13 +18,13 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
    pname = "uade";
-   version = "3.02";
+-  version = "3.02";
++  version = "3.05";
  
    src = fetchFromGitLab {
      owner = "uade-music-player";
      repo = "uade";
--    rev = "uade-${version}";
-+    rev = "uade-${finalAttrs.version}";
-     hash = "sha256-skPEXBQwyr326zCmZ2jwGxcBoTt3Y/h2hagDeeqbMpw=";
+     rev = "uade-${finalAttrs.version}";
+-    hash = "sha256-skPEXBQwyr326zCmZ2jwGxcBoTt3Y/h2hagDeeqbMpw=";
++    hash = "sha256-k6t8EQ/G8PbfRrBMXubn1XfBPvw1qDoMGh5xJKrcX+E=";
    };
  
    postPatch = ''
-     patchShebangs configure
--    substituteInPlace configure \
--      --replace 'PYTHON_SETUP_ARGS=""' 'PYTHON_SETUP_ARGS="--prefix=$out"'
-+
-     substituteInPlace src/frontends/mod2ogg/mod2ogg2.sh.in \
--      --replace '-e stat' '-n stat' \
--      --replace '/usr/local' "$out"
-+      --replace-fail '-e stat' '-n stat' \
-+      --replace-fail '/usr/local' "$out"
-+
+@@ -34,10 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
      substituteInPlace python/uade/generate_oscilloscope_view.py \
--      --replace "default='uade123'" "default='$out/bin/uade123'"
-+      --replace-fail "default='uade123'" "default='$out/bin/uade123'"
-+
-     # https://gitlab.com/uade-music-player/uade/-/issues/37
-     substituteInPlace write_audio/Makefile.in \
--      --replace 'g++' '${stdenv.cc.targetPrefix}c++'
-+      --replace-fail 'g++' '${stdenv.cc.targetPrefix}c++'
+       --replace-fail "default='uade123'" "default='$out/bin/uade123'"
+-
+-    # https://gitlab.com/uade-music-player/uade/-/issues/37
+-    substituteInPlace write_audio/Makefile.in \
+-      --replace-fail 'g++' '${stdenv.cc.targetPrefix}c++'
    '';
  
    nativeBuildInputs = [
-+    makeWrapper
-     pkg-config
-     which
--    makeWrapper
-   ];
- 
-   buildInputs = [
--    libao
-     bencodetools
--    sox
--    lame
+@@ -51,12 +49,14 @@ stdenv.mkDerivation (finalAttrs: {
      flac
-+    lame
-+    libao
-+    sox
+     lame
+     libao
++    libzakalwe
+     sox
      vorbis-tools
    ];
  
    configureFlags = [
      "--bencode-tools-prefix=${bencodetools}"
--    "--with-text-scope"
--    "--without-write-audio"
-+    (lib.strings.withFeature true "text-scope")
-+    (lib.strings.withFeature false "write-audio")
++    "--libzakalwe-prefix=${libzakalwe}"
+     (lib.strings.withFeature true "text-scope")
+     (lib.strings.withFeature false "write-audio")
    ];
- 
-   enableParallelBuilding = true;
-@@ -68,26 +69,27 @@ stdenv.mkDerivation rec {
-     wrapProgram $out/bin/mod2ogg2.sh \
-       --prefix PATH : $out/bin:${
-         lib.makeBinPath [
--          sox
--          lame
-           flac
-+          lame
-+          sox
-           vorbis-tools
-         ]
-       }
-+
-     # This is an old script, don't break expectations by renaming it
+@@ -80,6 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
      ln -s $out/bin/mod2ogg2{.sh,}
    '';
  
--  meta = with lib; {
-+  meta = {
++  passthru.updateScript = gitUpdater { rev-prefix = "uade-"; };
++
+   meta = {
      description = "Plays old Amiga tunes through UAE emulation and cloned m68k-assembler Eagleplayer API";
      homepage = "https://zakalwe.fi/uade/";
-     # It's a mix of licenses. "GPL", Public Domain, "LGPL", GPL2+, BSD, LGPL21+ and source code with unknown licenses. E.g.
-     # - hippel-coso player is "[not] under any Open Source certified license"
-     # - infogrames player is disassembled from Andi Silvas player, unknown license
-     # Let's make it easy and flag the whole package as unfree.
--    license = licenses.unfree;
--    maintainers = with maintainers; [ OPNA2608 ];
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ OPNA2608 ];
-     mainProgram = "uade123";
--    platforms = platforms.unix;
-+    platforms = lib.platforms.unix;
-   };
--}
-+})

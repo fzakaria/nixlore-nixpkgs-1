@@ -1,44 +1,15 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-auth: fix build failure because of wrong icon path
-Date: Fri, 01 Nov 2024 13:46:43 +0000
-Message-ID: <352749.c2451900316@nixpkgs.nixlore.dev>
-In-Reply-To: <352749@nixpkgs.nixlore.dev>
-References: <352749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: fix gc-related hypellfrob.pyx test failure
+Date: Fri, 01 Nov 2024 13:47:29 +0000
+Message-ID: <352810.merged.1730468849@nixpkgs.nixlore.dev>
+In-Reply-To: <352810@nixpkgs.nixlore.dev>
+References: <352810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352749#issuecomment-2451900316
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352810
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > install: cannot stat '/nix/store/q0ckhxy060rb82714z391xl0gfisqrsp-ente-auth-4.0.2/app/data/flutter_assets/assets/icons/auth-icon.png': No such file or directory
-> > 
-> > 
-> > I get this error also with `nix` on both `nixos-unstable-small` and `master`. Tested with:
-> > ```
-> > * nix-2.18.8
-> > 
-> > * nix-2.24.9
-> > 
-> > * lix-2.90.0
-> > 
-> > * lix-2.91.1
-> > ```
-> > 
-> > 
-> >     
-> >       
-> >     
-> > 
-> >       
-> >     
-> > 
-> >     
-> >   
-> > (I am also a `lix` user but tested and build in `nix-shell -p nixVersions.nix_2_18` etc)
-> 
-> Spawning a shell is insufficient. The Nix daemon is unaffected by this.
-
-Sorry, didn't think.
-I tested an fedora, my daemon is from `nix-2.21.2` :man_shrugging:
+Merged into master as 2a1725e211535076816fbb5e3733414bdccc746c.

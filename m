@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Kernel updates for 2024-11-01
-Date: Fri, 01 Nov 2024 14:43:30 +0000
-Message-ID: <352789.merged.1730472210@nixpkgs.nixlore.dev>
-In-Reply-To: <352789@nixpkgs.nixlore.dev>
-References: <352789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pritunl-client: 1.3.4026.10 -> 1.3.4066.51
+Date: Fri, 01 Nov 2024 14:43:34 +0000
+Message-ID: <352578.r2410211399@nixpkgs.nixlore.dev>
+In-Reply-To: <352578@nixpkgs.nixlore.dev>
+References: <352578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352789
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352578#pullrequestreview-2410211399
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9118f0d0d583ecb6fe0a0150b97730efc640032.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

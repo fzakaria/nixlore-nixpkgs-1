@@ -1,36 +1,26 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenvAdapters: set default_both_libraries for meson in makeStaticLibrary
-Date: Fri, 01 Nov 2024 17:22:51 +0000
-Message-ID: <352934.patch.bd121768887e@nixpkgs.nixlore.dev>
-In-Reply-To: <352934@nixpkgs.nixlore.dev>
-References: <352934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-contribs: init at 0.9.0
+Date: Fri, 01 Nov 2024 17:22:55 +0000
+Message-ID: <352927.c2452274227@nixpkgs.nixlore.dev>
+In-Reply-To: <352927@nixpkgs.nixlore.dev>
+References: <352927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352934/commits/bd121768887ec4d97a0245faaa0bf6eaba96e2b8
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352927#issuecomment-2452274227
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default value of `default_both_libraries` is 'shared'. This change
-supplements the existing `default_library` flag for static builds.
----
- pkgs/stdenv/adapters.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index c5815d483bde..46bb76fc9d6e 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -130,7 +130,10 @@ rec {
-           "--disable-shared"
-         ];
-         cmakeFlags = (args.cmakeFlags or []) ++ [ "-DBUILD_SHARED_LIBS:BOOL=OFF" ];
--        mesonFlags = (args.mesonFlags or []) ++ [ "-Ddefault_library=static" ];
-+        mesonFlags = (args.mesonFlags or []) ++ [
-+          "-Ddefault_library=static"
-+          "-Ddefault_both_libraries=static"
-+        ];
-       });
-     });
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352927`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gh-contribs

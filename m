@@ -1,23 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/postgresql: set up sandboxing
-Date: Fri, 01 Nov 2024 14:46:16 +0000
-Message-ID: <344925.r2410216551@nixpkgs.nixlore.dev>
-In-Reply-To: <344925@nixpkgs.nixlore.dev>
-References: <344925@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 14:52:03 +0000
+Message-ID: <344925.rc1825913606@nixpkgs.nixlore.dev>
+In-Reply-To: <344925.patch.70a6092f1e77@nixpkgs.nixlore.dev>
+References: <344925@nixpkgs.nixlore.dev> <344925.patch.70a6092f1e77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#pullrequestreview-2410216551
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#discussion_r1825913606
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+> @@ -364,6 +364,23 @@ postgresql.withJIT.pname
+> [...]
+> +
+> +* Memory pages must not be both writable and executable (this only applies to non-JIT setups).
+> +* A system call filter (see {manpage}`systemd.exec(5)` for details on `@system-service`).
+> +* A stricter default UMask (`0027`).
+> +* Only sockets of type `AF_INET`/`AF_INET6`/`AF_NETLINK`/`AF_UNIX` allowed.
+> +* Restricted filesystem access (private `/tmp`, most of the file-system hierachy is mounted read-only, only process directories in `/proc` that are owned by the same user).
+> +
+> +Extensions from `nixpkgs` automatically adjust these settings if needed. If an extension
 
-Pushed a commit mentioning the change in the release notes and the manual.
+> Extensions from `nixpkgs` automatically adjust these settings if needed.
 
-I'd say we got for it in 24.11: I'm using this for quite a while on my own and haven't encountered any issues (short of the JIT issue at the very beginning, heh). Since we got no feedback about potential breakage with extensions, I don't consider this a breaking change.
-
-Would you be OK with that @mweinelt @wolfgangwalther
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Is this really happening?

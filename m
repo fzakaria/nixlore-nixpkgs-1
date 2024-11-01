@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brave: 1.71.118 -> 1.71.121
-Date: Fri, 01 Nov 2024 14:51:33 +0000
-Message-ID: <352736.r2410226326@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 14:51:37 +0000
+Message-ID: <352736.merged.1730472697@nixpkgs.nixlore.dev>
 In-Reply-To: <352736@nixpkgs.nixlore.dev>
 References: <352736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352736#pullrequestreview-2410226326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352736
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 27ecdc1beaf48d216ee990f74f186d657f63716a.

@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.renson-endura-delta: refactor
-Date: Fri, 01 Nov 2024 20:39:57 +0000
-Message-ID: <352731.closed.1730493597@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 20:40:01 +0000
+Message-ID: <352731.reopened.1730493601@nixpkgs.nixlore.dev>
 In-Reply-To: <352731@nixpkgs.nixlore.dev>
 References: <352731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

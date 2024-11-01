@@ -1,17 +1,19 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "ineol" <ineol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-wallpapers: 1.0.0-alpha.2 -> 1.0.0-alpha.3
-Date: Fri, 01 Nov 2024 11:15:19 +0000
-Message-ID: <352701.c2451711698@nixpkgs.nixlore.dev>
-In-Reply-To: <352701@nixpkgs.nixlore.dev>
-References: <352701@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.stdpp:_1.10.0_=E2=86=92_1.11.0;_iri?= =?utf-8?q?s:_4.2.0_=E2=86=92_4.3.0?=
+Date: Fri, 01 Nov 2024 11:19:38 +0000
+Message-ID: <352707.r2409900940@nixpkgs.nixlore.dev>
+In-Reply-To: <352707@nixpkgs.nixlore.dev>
+References: <352707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352701#issuecomment-2451711698
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352707#pullrequestreview-2409900940
+X-GitHub-Login: ineol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pandapip1 
-The alpha.3 tag is out since yesterday.
-Would using that be sufficient?
+Approved.
+
+Looks good!
+
+Reviewed-by: ineol <ineol@users.noreply.github.com>

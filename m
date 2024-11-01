@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zxtune: 5072 -> 5075
-Date: Fri, 01 Nov 2024 11:55:53 +0000
-Message-ID: <346760.merged.1730462153@nixpkgs.nixlore.dev>
-In-Reply-To: <346760@nixpkgs.nixlore.dev>
-References: <346760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deskflow: init at 1.17.1
+Date: Fri, 01 Nov 2024 12:52:01 +0000
+Message-ID: <346698.c2451823861@nixpkgs.nixlore.dev>
+In-Reply-To: <346698@nixpkgs.nixlore.dev>
+References: <346698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346760
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346698#issuecomment-2451823861
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76d12b398d7a8eae1a8b00a43a309f75d7315285.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4788

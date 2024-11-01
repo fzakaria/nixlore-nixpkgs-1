@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boxbuddy: 2.2.13 -> 2.3.1
-Date: Fri, 01 Nov 2024 22:02:07 +0000
-Message-ID: <353001.patch.56fc1592a92c@nixpkgs.nixlore.dev>
-In-Reply-To: <353001@nixpkgs.nixlore.dev>
-References: <353001@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] python3Packages.{langchain,langgraph}-* fix build errors introduced by mass update
+Date: Fri, 01 Nov 2024 22:05:46 +0000
+Message-ID: <353002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353001/commits/56fc1592a92cb61d50936868f2d6f34032b47bd9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353002
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/boxbuddy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+#345326 was a mass update that tried to fix duplicate code downloads by setting the versions of all langchain and langgraph packages equal to their underlying "core" package in their source monorepos. Unfortunately, this breaks dependency checking widely and thus broke many  downstream packages. (The various packages in these monorepos have wildly diverging lifetimes and version numbers.)
 
-diff --git a/pkgs/by-name/bo/boxbuddy/package.nix b/pkgs/by-name/bo/boxbuddy/package.nix
-index 34c3cd1911ac..eb0682542036 100644
---- a/pkgs/by-name/bo/boxbuddy/package.nix
-+++ b/pkgs/by-name/bo/boxbuddy/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "boxbuddy";
--  version = "2.2.13";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "Dvlv";
-     repo = "BoxBuddyRS";
-     rev = version;
--    hash = "sha256-47LOwBm7ql3Nvx6PZ2+x5aR9LSpzc8xuixdvKGdNS94=";
-+    hash = "sha256-s0StSMpLNRwiI+T78ySfW2DQ3s5A9kuclC9f32UDkiI=";
-   };
- 
--  cargoHash = "sha256-W4W2tnnNgBcGD0/t5pobj4ca/YrRkHE1l5dIVe21KPU=";
-+  cargoHash = "sha256-WJ35lxo4h91xtcfUuevLsWNBvulxq5ZaAVE3u9BbtzI=";
- 
-   # The software assumes it is installed either in flatpak or in the home directory
-   # so the xdg data path needs to be patched here
+At the same time, langchain-ai released upgrades to both the langchain and langgraph ecosystem to fix versioning of the langchain-core library.
+
+This update fixes both:
+1. Reverts changes from #345326 including version numbers and checkout paths
+2. Applies updates as needed to bring up to a consistent, current set.
+
+Fixes #352974
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353002
+base-commit: c013e8c1dab10df4895adde4e58706378233ab7c

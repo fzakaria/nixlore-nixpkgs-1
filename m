@@ -1,15 +1,27 @@
-From: "GnRlLeclerc" <GnRlLeclerc@users.noreply.github.com>
+From: "JulianFP" <JulianFP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix `python312Packages.cfn-lint` (3 failing pytests)
-Date: Fri, 01 Nov 2024 11:11:35 +0000
-Message-ID: <352092.closed.1730459495@nixpkgs.nixlore.dev>
-In-Reply-To: <352092@nixpkgs.nixlore.dev>
-References: <352092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sphinx-jsonschema: init at 1.19.1
+Date: Fri, 01 Nov 2024 11:51:07 +0000
+Message-ID: <352098.rc1825735570@nixpkgs.nixlore.dev>
+In-Reply-To: <352098.rc1823184716@nixpkgs.nixlore.dev>
+References: <352098@nixpkgs.nixlore.dev> <352098.rc1823184716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352092
-X-GitHub-Login: GnRlLeclerc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352098#discussion_r1825735570
+X-GitHub-Login: JulianFP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/sphinx-jsonschema/default.nix b/pkgs/development/python-modules/sphinx-jsonschema/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  jsonpointer,
+> +  pyyaml,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "sphinx-jsonschema";
+> +  version = "1.19.1";
+> +
+
+makes sense, added it now

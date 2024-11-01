@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ayla-iot-unofficial: 1.3.1 -> 1.4.0
-Date: Fri, 01 Nov 2024 21:36:28 +0000
-Message-ID: <340905.closed.1730496988@nixpkgs.nixlore.dev>
-In-Reply-To: <340905@nixpkgs.nixlore.dev>
-References: <340905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.dissect-util: 3.17 -> 3.18
+Date: Fri, 01 Nov 2024 21:37:34 +0000
+Message-ID: <341053.c2452625682@nixpkgs.nixlore.dev>
+In-Reply-To: <341053@nixpkgs.nixlore.dev>
+References: <341053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341053#issuecomment-2452625682
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in https://github.com/NixOS/nixpkgs/commit/77be7502f07bea9ee899a92172cd1b52f7429e6d.

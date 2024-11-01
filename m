@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3: proper syntax for Windows patches
-Date: Fri, 01 Nov 2024 19:12:15 +0000
-Message-ID: <351010.rc1826202868@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 19:56:30 +0000
+Message-ID: <351010.rc1826242407@nixpkgs.nixlore.dev>
 In-Reply-To: <351010.rc1825266242@nixpkgs.nixlore.dev>
 References: <351010@nixpkgs.nixlore.dev> <351010.rc1825266242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351010#discussion_r1826202868
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351010#discussion_r1826242407
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,13 @@ Content-Transfer-Encoding: 8bit
 > -  in [
 > -    "${mingw-patch}/*.patch"
 
-It must've broke within 30 days
+Doing a `git bisect` between the current head of master and the one you linked above (ignoring the failures from `mpdecimal` being flagged non-Windows) brings me to this commit:
+```
+commit 6c04557835ebfd0fa90dd5037b7422a9d4300a81 (HEAD)
+Merge: fba309020fb2 fe944df56f83
+Author: Vladimír Čunát <v@cunat.cz>
+Date:   Sun Oct 13 09:45:55 2024 +0200
+
+    staging-next 2024-09-21 (#343421)
+```
+That doesn't seem like such a very helpful commit. I did run the bisect with `--first-parent`.

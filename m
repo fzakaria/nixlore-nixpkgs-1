@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fprintd: 1.94.3 -> 1.94.4
-Date: Fri, 01 Nov 2024 15:14:47 +0000
-Message-ID: <348770.merged.1730474087@nixpkgs.nixlore.dev>
-In-Reply-To: <348770@nixpkgs.nixlore.dev>
-References: <348770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.proxmoxer: add pynacl to check inputs to fix tests
+Date: Fri, 01 Nov 2024 16:25:20 +0000
+Message-ID: <348945.c2452169173@nixpkgs.nixlore.dev>
+In-Reply-To: <348945@nixpkgs.nixlore.dev>
+References: <348945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348770
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348945#issuecomment-2452169173
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64053b4eeb74d95a69f3383c1bbd304980040e00.
+This shouldn't be needed anymore with staging-next being merged.

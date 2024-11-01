@@ -1,55 +1,110 @@
 From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.blockfrost-python: patch version number
-Date: Fri, 01 Nov 2024 03:09:31 +0000
-Message-ID: <352776.patch.f473d461cced@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.pycardano: 0.11.1 -> 0.12.0
+Date: Fri, 01 Nov 2024 03:09:32 +0000
+Message-ID: <352776.patch.ba113f1827af@nixpkgs.nixlore.dev>
 In-Reply-To: <352776@nixpkgs.nixlore.dev>
 References: <352776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352776/commits/f473d461cced6399ebecf2e74754f52ee15ea7fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352776/commits/ba113f1827afdf85fed48fc2cee7333f2cc24768
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/blockfrost-python/default.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ .../blockfrost-python/default.nix             |  3 +--
+ .../python-modules/pycardano/default.nix      | 25 +++++++++++++------
+ 2 files changed, 19 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/python-modules/blockfrost-python/default.nix b/pkgs/development/python-modules/blockfrost-python/default.nix
-index 7afc1b091952..5ed77e624adb 100644
+index 5ed77e624adb..4e62fa272d65 100644
 --- a/pkgs/development/python-modules/blockfrost-python/default.nix
 +++ b/pkgs/development/python-modules/blockfrost-python/default.nix
+@@ -11,8 +11,7 @@
+ buildPythonPackage rec {
+   pname = "blockfrost-python";
+   version = "0.6.0";
+-
+-  format = "pyproject";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "blockfrost";
+diff --git a/pkgs/development/python-modules/pycardano/default.nix b/pkgs/development/python-modules/pycardano/default.nix
+index 973b84f4c035..10653f821193 100644
+--- a/pkgs/development/python-modules/pycardano/default.nix
++++ b/pkgs/development/python-modules/pycardano/default.nix
 @@ -2,6 +2,7 @@
    lib,
    buildPythonPackage,
    fetchFromGitHub,
-+  fetchpatch2,
++  pytestCheckHook,
    # Python deps
-   requests,
+   blockfrost-python,
+   cachetools,
+@@ -12,12 +13,15 @@
+   frozendict,
+   frozenlist,
+   mnemonic,
++  ogmios,
+   poetry-core,
+   pprintpp,
+   pynacl,
++  requests,
    setuptools,
-@@ -20,11 +21,22 @@ buildPythonPackage rec {
-     hash = "sha256-mN26QXxizDR+o2V5C2MlqVEbRns1BTmwZdUnnHNcFzw=";
+   typeguard,
+   websocket-client,
++  websockets,
+ }:
+ 
+ let
+@@ -34,18 +38,21 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "pycardano";
+-  version = "0.11.1";
+-
+-  format = "pyproject";
++  version = "0.12.0";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Python-Cardano";
+     repo = "pycardano";
+     rev = "v${version}";
+-    hash = "sha256-OWm6ztt3s3DUbxDZqpvwTO6XwdY/57AI6Bc6x6kxH7k=";
++    hash = "sha256-0r1UP0HE1mI1+Z0L0vd+eKC7ZPreZasuyv4FC9/pw0o=";
    };
  
 -  propagatedBuildInputs = [
--    requests
-+  patches = [
-+    (fetchpatch2 {
-+      name = "blockfrost-python-fix-version";
-+      url = "https://github.com/blockfrost/blockfrost-python/commit/02fdc67ff6d1333c0855e740114585852bbfa0bc.patch?full_index=1";
-+      hash = "sha256-070tnWxOnVNsCYXmBFo39JUgQDqphdpqx3A9OIuC94U=";
-+    })
++  build-system = [
++    setuptools
 +  ];
 +
-+  build-system = [
-     setuptools
++  dependencies = [
+     blockfrost-python
+     cachetools
+     cbor2
+@@ -55,15 +62,19 @@ buildPythonPackage rec {
+     frozendict
+     frozenlist
+     mnemonic
++    ogmios
+     poetry-core
+     pprintpp
+     pynacl
+-    setuptools
++    requests
+     typeguard
+     websocket-client
++    websockets
    ];
  
-+  dependencies = [
-+    requests
+-  pythonRelaxDeps = [ "typeguard" ];
++  nativeCheckInputs = [
++    pytestCheckHook
 +  ];
-+
-   pythonImportsCheck = [ "blockfrost" ];
  
-   meta = with lib; {
+   pythonImportsCheck = [ "pycardano" ];
+ 

@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pytorch-bench: init at unstable-2024-07-18
-Date: Fri, 01 Nov 2024 22:16:48 +0000
-Message-ID: <352827.c2452662485@nixpkgs.nixlore.dev>
-In-Reply-To: <352827@nixpkgs.nixlore.dev>
-References: <352827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] virtualbox: restore ability to build with Open Watcom (off by default)
+Date: Fri, 01 Nov 2024 22:17:00 +0000
+Message-ID: <352914.c2452662651@nixpkgs.nixlore.dev>
+In-Reply-To: <352914@nixpkgs.nixlore.dev>
+References: <352914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352827#issuecomment-2452662485
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352914#issuecomment-2452662651
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's maybe wait for ogborg
+Well… yeah, but the compiler we’re using to build them is itself sourced from binaries, hence the package name, so I don’t think it’s really any better from a bootstrapping perspective :) Still, fine to have this if it’s useful.

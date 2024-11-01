@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.pano: 22 -> v23-alpha3
-Date: Fri, 01 Nov 2024 15:39:11 +0000
-Message-ID: <352899.c2452089922@nixpkgs.nixlore.dev>
-In-Reply-To: <352899@nixpkgs.nixlore.dev>
-References: <352899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brave: darwin support, add darwin maintainer
+Date: Fri, 01 Nov 2024 15:39:33 +0000
+Message-ID: <352880.r2410321282@nixpkgs.nixlore.dev>
+In-Reply-To: <352880@nixpkgs.nixlore.dev>
+References: <352880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352899#issuecomment-2452089922
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352880#pullrequestreview-2410321282
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/pano-extension-outdated-pkgs-gnomeextensions-pano/52784/8
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

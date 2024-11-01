@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.hyppo: 0.5.0 -> 0.5.1
-Date: Fri, 01 Nov 2024 19:27:24 +0000
-Message-ID: <352959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.hyppo: 0.5.0 -> 0.5.1
+Date: Fri, 01 Nov 2024 19:27:25 +0000
+Message-ID: <352959.patch.5d1c122dc9d2@nixpkgs.nixlore.dev>
+In-Reply-To: <352959@nixpkgs.nixlore.dev>
+References: <352959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352959/commits/5d1c122dc9d2673ad5cad7849e97717428c9973c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,64 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/neurodata/hyppo/compare/refs/tags/v0.5.0...v0.5.1
 
 Changelog: https://github.com/neurodata/hyppo/releases/tag/v0.5.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/hyppo/default.nix          | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352959
-base-commit: 664c5ad690e074c8339cd20ebc40ca29574724ed
+diff --git a/pkgs/development/python-modules/hyppo/default.nix b/pkgs/development/python-modules/hyppo/default.nix
+index 58415779bcf7..5288be1c30a3 100644
+--- a/pkgs/development/python-modules/hyppo/default.nix
++++ b/pkgs/development/python-modules/hyppo/default.nix
+@@ -1,31 +1,32 @@
+ {
+   lib,
++  autograd,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchFromGitHub,
+-  setuptools,
+-  pytestCheckHook,
+-  autograd,
++  future,
++  matplotlib,
+   numba,
+   numpy,
++  pytestCheckHook,
++  pythonOlder,
+   scikit-learn,
+   scipy,
+-  matplotlib,
+   seaborn,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "hyppo";
+-  version = "0.5.0";
++  version = "0.5.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "neurodata";
+-    repo = pname;
++    repo = "hyppo";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-7ZDzmSnieXz6E0x7mOL4109+hyeEQ0AW0Qhc4IwBM18=";
++    hash = "sha256-bYxqYSOOifQE3gbw8vNk/A13D5TPx7ERSgFvRHMXKGM=";
+   };
+ 
+   # some of the doctests (4/21) are broken, e.g. unbound variables, nondeterministic with insufficient tolerance, etc.
+@@ -36,8 +37,9 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     autograd
++    future
+     numba
+     numpy
+     scikit-learn

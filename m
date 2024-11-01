@@ -1,27 +1,55 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sketchybar: switch to apple-sdk_15
-Date: Fri, 01 Nov 2024 19:59:34 +0000
-Message-ID: <352620.c2452506995@nixpkgs.nixlore.dev>
-In-Reply-To: <352620@nixpkgs.nixlore.dev>
-References: <352620@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] postgresql: improve passthru.tests
+Date: Fri, 01 Nov 2024 20:00:33 +0000
+Message-ID: <352966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352620#issuecomment-2452506995
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352966
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I see the confusion. Okay, let’s have a crack at explaining this again – and I do appreciate getting the opportunity to do so, because we need to figure out how to explain this to packagers!:
+`postgresql` and `postgresqlPackages`'s tests currently have the following problems:
+- some of the nixosTests are missing as passthru tests for the postgresql package
+- most extension's passthru tests always run with the default postgresql version, e.g. `postgresql_12_jit.pkgs.postgis.tests` actually tests the extension compiled again `postgresql_16`.
 
-* The *SDK version* determines what APIs are available. `apple-sdk_n` requests the SDK for macOS *n* at minimum, which contains definitions for APIs supported by versions up to and including macOS *n*. Thus, with `apple-sdk_n` you cannot target APIs introduced in macOS *n* + 1, even based on runtime checks.
+This PR fixes that - and more. The general approach is to provide a `passthru.override` function from each of the postgresql related nixosTests - and then use that to override the `postgresqlPackage` from the derivation/extension.
 
-* The *deployment target* or *minimum version* determines what macOS version is *assumed*. It gets noted in executable files, and – critically – *disables* availability checks. So, for instance, if you set the minimum version to 14.0, then you are telling the compiler that you have no interest in running the executable on macOS 13; `if (@available(macOS 14, *))` will be a no‐op, and rather than the APIs you use inside such a block being weakly linked and conditioned at runtime based on the running OS version, the executable will simply fail to load on macOS 13 due to missing symbols. If you unconditionally use an API that requires a macOS version newer than your deployment target, you get a compiler warning, but it goes through (and the executable will fail to load on those old versions, unless you do your own weak linking tricks and runtime checks – MoltenVK does this).
+Furthermore, some tests (postgis and apache_datasketches) were simple enough to easily migrate them to `postgresqlTestExtension` - which doesn't need any VM, but just runs the tests via `postgresqlTestHook`. This is much more portable, as it should also work for darwin (do nixosTests work there, normally?) or could also work for `pkgsMusl.postgresql...` (didn't test, though).
 
-* There is also some kind of notion of a *maximum version*, but I don’t really know why. It means that using APIs newer than that one will error out, I believe. In practice this is always set to the SDK version for us.
+Most importantly.. it would have allowed to run all those tests against the new PostgreSQL version, when we added that in #351253. Instead, they were all still running against the default version in that PR.
 
-If you want to support building with the macOS 11 SDK, deploying down to 10.15, but optionally using APIs up to macOS 13, then you need to guard your `if (@available(macOS 13, *))` blocks with something like `#ifdef MAC_OS_VERSION_13_0`, because otherwise building with the macOS 12 SDK will fail due to the lack of definitions for those macOS 13 APIs. Sometimes this will look like `#if defined(MAC_OS_VERSION_13_0) && MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_VERSION_13_0` when people want to respect the maximum version thing.
+## Things done
 
-tl;dr: Set the SDK so that all used APIs are available, even if they’re behind `#ifdef`/`@available`/`__builtin_available` checks; set the minimum version as low as it can go (whatever upstream says, or failing that the default if it will work, but if there are warnings about using newer APIs without an availability check then you should bump it unless you know they do their own separate runtime checks). Generally you will need to specify the SDK version more often than you need to specify the minimum runtime version.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Please do let me know if anything is still confusing, because honestly it’s fairly confusing and we need to figure out how to explain it to people.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352966
+base-commit: 3bf6a063b3c72976c608d723f7d0b78bdfbaec0b

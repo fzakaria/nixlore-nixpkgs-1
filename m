@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: exodus ("The requested URL returned error: 403")
-Date: Mon, 28 Oct 2024 16:35:15 +0000
-Message-ID: <313548.closed.1730133315@nixpkgs.nixlore.dev>
-In-Reply-To: <313548@nixpkgs.nixlore.dev>
-References: <313548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.elevenlabs: init at 1.2.2
+Date: Fri, 01 Nov 2024 21:32:50 +0000
+Message-ID: <313087.c2452620884@nixpkgs.nixlore.dev>
+In-Reply-To: <313087@nixpkgs.nixlore.dev>
+References: <313087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313548
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313087#issuecomment-2452620884
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done in https://github.com/NixOS/nixpkgs/commit/d9910c17aab10b5b914d637340f964ea2e7aafd4.

@@ -1,26 +1,19 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] team-list: establish java team
-Date: Fri, 01 Nov 2024 23:56:52 +0000
-Message-ID: <352938.rc1826385553@nixpkgs.nixlore.dev>
-In-Reply-To: <352938.patch.c04d7170e047@nixpkgs.nixlore.dev>
-References: <352938@nixpkgs.nixlore.dev> <352938.patch.c04d7170e047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itk: Adds RTK remote crate
+Date: Fri, 01 Nov 2024 23:57:11 +0000
+Message-ID: <353018.r2411007756@nixpkgs.nixlore.dev>
+In-Reply-To: <353018@nixpkgs.nixlore.dev>
+References: <353018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352938#discussion_r1826385553
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353018#pullrequestreview-2411007756
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/OWNERS b/ci/OWNERS
-> @@ -206,6 +206,11 @@ pkgs/data/misc/cacert/ @ajs124 @lukegb @mweinelt
->  pkgs/development/libraries/nss/ @ajs124 @lukegb @mweinelt
->  pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
->  
-> +# Java
-> +/doc/languages-frameworks/java.section.md @NixOS/java
+Definitely a useful module to enable.
 
-```suggestion
-/doc/languages-frameworks/java.section.md @NixOS/java
-/doc/languages-frameworks/gradle.section.md @NixOS/java
-```
+Some formatting nits:
+ - please consider renaming to `rtkSrc` to match the other fixed-output derivations in this expression
+ - please move to above `swigUnstable` next to the other fixed-output derivations and add an extra linebreak (unfortunately `nixfmt` doesn't deal with this)

@@ -1,26 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyaudiosync: 1.1.1 -> 1.1.2
-Date: Fri, 01 Nov 2024 17:29:26 +0000
-Message-ID: <352924.c2452285002@nixpkgs.nixlore.dev>
-In-Reply-To: <352924@nixpkgs.nixlore.dev>
-References: <352924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.10.23.14.49.stable_00 -> 0.2024.10.29.08.02.stable_02
+Date: Fri, 01 Nov 2024 17:30:51 +0000
+Message-ID: <352879.r2410571111@nixpkgs.nixlore.dev>
+In-Reply-To: <352879@nixpkgs.nixlore.dev>
+References: <352879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352924#issuecomment-2452285002
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352879#pullrequestreview-2410571111
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352924`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- easyaudiosync
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

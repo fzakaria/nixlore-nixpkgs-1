@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Development shell with a pinned nixfmt
-Date: Tue, 29 Oct 2024 11:54:36 +0000
-Message-ID: <322512.c2444004156@nixpkgs.nixlore.dev>
-In-Reply-To: <322512@nixpkgs.nixlore.dev>
-References: <322512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iio-oscilloscope: init at 0.17
+Date: Fri, 01 Nov 2024 11:35:07 +0000
+Message-ID: <322262.c2451733944@nixpkgs.nixlore.dev>
+In-Reply-To: <322262@nixpkgs.nixlore.dev>
+References: <322262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322512#issuecomment-2444004156
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322262#issuecomment-2451733944
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it got even worse with Nix 2.24: https://github.com/NixOS/nix/issues/11699
+Another PR for the same package: #280521

@@ -1,83 +1,70 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] libzakalwe: init at 1.0.0-unstable-2024-02-26
-Date: Fri, 01 Nov 2024 13:10:08 +0000
-Message-ID: <352867.patch.1068fc949e40@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] uade: Drop write-audio tools building
+Date: Fri, 01 Nov 2024 13:10:09 +0000
+Message-ID: <352867.patch.403816132082@nixpkgs.nixlore.dev>
 In-Reply-To: <352867@nixpkgs.nixlore.dev>
 References: <352867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352867/commits/1068fc949e406ca3a3b71b60eaebde4104646aad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352867/commits/4038161320825f3641ac63aeabb7b80750acbdde
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Newest python makes "setup.py install" not work anymore.
 ---
- pkgs/by-name/li/libzakalwe/package.nix | 58 ++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/li/libzakalwe/package.nix
+ pkgs/by-name/ua/uade/package.nix | 14 --------------
+ 1 file changed, 14 deletions(-)
 
-diff --git a/pkgs/by-name/li/libzakalwe/package.nix b/pkgs/by-name/li/libzakalwe/package.nix
-new file mode 100644
-index 000000000000..912eae924579
---- /dev/null
-+++ b/pkgs/by-name/li/libzakalwe/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitLab,
-+  unstableGitUpdater,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libzakalwe";
-+  version = "1.0.0-unstable-2024-02-26";
-+
-+  src = fetchFromGitLab {
-+    owner = "hors";
-+    repo = "libzakalwe";
-+    rev = "c7eba014ba14dc6fa145f6e71e75cca2b65bbc8a";
-+    hash = "sha256-2a30ztFnemCgGW/I5S6Dz4eC1Y6K2aV9dPvysvQtBxo=";
-+  };
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  postPatch =
-+    ''
-+      substituteInPlace Makefile.in \
-+        --replace-fail 'libzakalwe.so' "libzakalwe${stdenv.hostPlatform.extensions.sharedLibrary}"
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      substituteInPlace Makefile.in \
-+        --replace-fail '-soname' '-install_name'
-+    '';
-+
-+  strictDeps = true;
-+
-+  enableParallelBuilding = true;
-+
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-D_DARWIN_C_SOURCE";
-+
-+  # Darwin: Assertion failed at thread_util_test_0:52: tr != NULL
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform && (!stdenv.hostPlatform.isDarwin);
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  preInstall = ''
-+    mkdir -p $out/lib
-+  '';
-+
-+  passthru.updateScript = unstableGitUpdater { tagPrefix = "v"; };
-+
-+  meta = {
-+    description = "Library for functions shared across zakalwe projects";
-+    homepage = "https://gitlab.com/hors/libzakalwe";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ OPNA2608 ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+diff --git a/pkgs/by-name/ua/uade/package.nix b/pkgs/by-name/ua/uade/package.nix
+index b435bba66b96..e83e50b9de57 100644
+--- a/pkgs/by-name/ua/uade/package.nix
++++ b/pkgs/by-name/ua/uade/package.nix
+@@ -11,8 +11,6 @@
+ , lame
+ , flac
+ , vorbis-tools
+-# https://gitlab.com/uade-music-player/uade/-/issues/38
+-, withWriteAudio ? !stdenv.hostPlatform.isDarwin
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -44,8 +42,6 @@ stdenv.mkDerivation rec {
+     pkg-config
+     which
+     makeWrapper
+-  ] ++ lib.optionals withWriteAudio [
+-    python3
+   ];
+ 
+   buildInputs = [
+@@ -55,18 +51,11 @@ stdenv.mkDerivation rec {
+     lame
+     flac
+     vorbis-tools
+-  ] ++ lib.optionals withWriteAudio [
+-    (python3.withPackages (p: with p; [
+-      pillow
+-      tqdm
+-      more-itertools
+-    ]))
+   ];
+ 
+   configureFlags = [
+     "--bencode-tools-prefix=${bencodetools}"
+     "--with-text-scope"
+-  ] ++ lib.optionals (!withWriteAudio) [
+     "--without-write-audio"
+   ];
+ 
+@@ -79,9 +68,6 @@ stdenv.mkDerivation rec {
+       --prefix PATH : $out/bin:${lib.makeBinPath [ sox lame flac vorbis-tools ]}
+     # This is an old script, don't break expectations by renaming it
+     ln -s $out/bin/mod2ogg2{.sh,}
+-  '' + lib.optionalString withWriteAudio ''
+-    wrapProgram $out/bin/generate_amiga_oscilloscope_view \
+-      --prefix PYTHONPATH : "$PYTHONPATH:$out/${python3.sitePackages}"
+   '';
+ 
+   meta = with lib; {

@@ -1,30 +1,33 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/26] rPackages.rhdf5: fix build
-Date: Fri, 01 Nov 2024 00:23:27 +0000
-Message-ID: <352754.patch.51755d45fa7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/26] rPackages.arcgisutils: fixed build
+Date: Fri, 01 Nov 2024 00:23:28 +0000
+Message-ID: <352754.patch.a2daa05aac56@nixpkgs.nixlore.dev>
 In-Reply-To: <352754@nixpkgs.nixlore.dev>
 References: <352754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352754/commits/51755d45fa7aebbd41533aeb4d3f26db974609d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352754/commits/a2daa05aac564a01cf7b570b18571d1de1841a5a
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/r-modules/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 1e5420467e12..d7a5e1917bc9 100644
+index d7a5e1917bc9..f97e92aad67f 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1822,6 +1822,7 @@ let
- 
-     rhdf5= old.rhdf5.overrideAttrs (attrs: {
-       patches = [ ./patches/rhdf5.patch ];
-+      env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
+@@ -1150,6 +1150,10 @@ let
+       postPatch = "patchShebangs configure";
      });
  
-     rmarkdown = old.rmarkdown.overrideAttrs (_: {
++    arcgisutils = old.arcgisutils.overrideAttrs (_: {
++      postPatch = "patchShebangs configure";
++    });
++
+    gmailr = old.gmailr.overrideAttrs (attrs: {
+       postPatch = "patchShebangs configure";
+     });

@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runit: 2.1.2 -> 2.2.0
-Date: Fri, 01 Nov 2024 11:58:00 +0000
-Message-ID: <348279.merged.1730462280@nixpkgs.nixlore.dev>
-In-Reply-To: <348279@nixpkgs.nixlore.dev>
-References: <348279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmidiarp: 0.7.0 -> 0.7.1
+Date: Fri, 01 Nov 2024 12:01:03 +0000
+Message-ID: <348277.merged.1730462463@nixpkgs.nixlore.dev>
+In-Reply-To: <348277@nixpkgs.nixlore.dev>
+References: <348277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348277
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dea4abb8ba764920453cec83ef5d8e188f4c6a21.
+Merged into master as c034a96848b941fd334d33d5b1c58c8b611adc3a.

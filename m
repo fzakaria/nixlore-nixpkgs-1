@@ -1,15 +1,28 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/os-release: add additional info
-Date: Thu, 31 Oct 2024 21:09:55 +0000
-Message-ID: <338461.merged.1730408995@nixpkgs.nixlore.dev>
-In-Reply-To: <338461@nixpkgs.nixlore.dev>
-References: <338461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libogg: allow dependents to find it with cmake
+Date: Fri, 01 Nov 2024 00:48:04 +0000
+Message-ID: <338338.c2451085585@nixpkgs.nixlore.dev>
+In-Reply-To: <338338@nixpkgs.nixlore.dev>
+References: <338338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338461
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338338#issuecomment-2451085585
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 846ec9d5ef660fda248015e9fc7fa1ffeddf080d.
+Hi @doronbehar, I believe this change removes the shared libraries from the output and breaks `citrix_workspace` as a result.
+
+> ## Building with CMake ##
+> 
+> [...]
+>
+> Note that by default cmake generates projects that will build static libraries.
+> To generate projects that will build dynamic library use `BUILD_SHARED_LIBS` option like this:
+> 
+>     cmake -G YOUR-PROJECT-GENERATOR -DBUILD_SHARED_LIBS=1 ..
+> 
+> After projects are generated use them as usual
+
+https://gitlab.archlinux.org/archlinux/packaging/packages/libogg/-/blob/main/PKGBUILD?ref_type=heads#L30

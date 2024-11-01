@@ -1,27 +1,21 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive: 2023-final -> 2024.20241027
-Date: Fri, 01 Nov 2024 18:33:32 +0000
-Message-ID: <351790.rc1826166969@nixpkgs.nixlore.dev>
-In-Reply-To: <351790.rc1819197138@nixpkgs.nixlore.dev>
-References: <351790@nixpkgs.nixlore.dev> <351790.rc1819197138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: switch to apple-sdk_13
+Date: Fri, 01 Nov 2024 20:03:19 +0000
+Message-ID: <351778.c2452511754@nixpkgs.nixlore.dev>
+In-Reply-To: <351778@nixpkgs.nixlore.dev>
+References: <351778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351790#discussion_r1826166969
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351778#issuecomment-2452511754
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-> @@ -40,10 +40,10 @@ let
-> [...]
->        urls = [
-> -        "http://ftp.math.utah.edu/pub/tex/historic/systems/texlive/${year}/texlive-${year}0313-source.tar.xz"
-> -              "ftp://tug.ctan.org/pub/tex/historic/systems/texlive/${year}/texlive-${year}0313-source.tar.xz"
-> +        "http://ftp.math.utah.edu/pub/tex/historic/systems/texlive/${year}/texlive-${year}0312-source.tar.xz"
-> +              "ftp://tug.ctan.org/pub/tex/historic/systems/texlive/${year}/texlive-${year}0312-source.tar.xz"
->        ];
-> -      hash = "sha256-OHiqDh7QMBwFOw4u5OmtmZxEE0X0iC55vdHI9M6eebk=";
-> +      hash = "sha256-e22HzwFmFnD6xFyTEmvtl7mEMTntUQ+XXQR+qTi2/pY=";
+> Strangely I noticed tests started failing in accelerate-package, which depends on torch, after this change
 
-This is now implemented (via `fetchFromGitHub`). Thanks for the pointers!
+Interesting, do you have logs for these failures?
+
+> I'm wondering should I just create additional package called torchWithMps, in similar fashion than there now exists torchWithCuda and torchWithRocm. The MPS should then be explicitly disabled in basic torch package, as it gets automatically detected now that the change to use apple-sdk_13 as buildInput was made
+
+Not the craziest idea ever, but I feel like it would be simpler to avoid adding another derivation flag and alias if at all possible

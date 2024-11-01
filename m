@@ -1,30 +1,20 @@
-From: "Matteo Pacini" <m@matteopacini.me>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] brave: add darwin maintainer
-Date: Fri, 01 Nov 2024 14:09:13 +0000
-Message-ID: <352880.patch.c00f07313fb0@nixpkgs.nixlore.dev>
-In-Reply-To: <352880@nixpkgs.nixlore.dev>
-References: <352880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-auth: fix build failure because of wrong icon path
+Date: Fri, 01 Nov 2024 14:10:36 +0000
+Message-ID: <352749.r2410133461@nixpkgs.nixlore.dev>
+In-Reply-To: <352749@nixpkgs.nixlore.dev>
+References: <352749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352880/commits/c00f07313fb04e9d2233273fa5067065c5ffd9d1
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352749#pullrequestreview-2410133461
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brave/make-brave.nix | 1 +
- 1 file changed, 1 insertion(+)
+Building this PR fails for me:
 
-diff --git a/pkgs/by-name/br/brave/make-brave.nix b/pkgs/by-name/br/brave/make-brave.nix
-index 709e5326f5f5..48b1ad51bb10 100644
---- a/pkgs/by-name/br/brave/make-brave.nix
-+++ b/pkgs/by-name/br/brave/make-brave.nix
-@@ -310,6 +310,7 @@ stdenv.mkDerivation {
-       jefflabonte
-       nasirhm
-       buckley310
-+      matteopacini
-     ];
-     platforms = [
-       "aarch64-linux"
+```
+       > install: cannot stat '/nix/store/dxgqlaxsjydgxshh29f0qsz7jszlkdgs-ente-auth-4.0.2/app/ente-auth/data/flutter_assets/assets/icons/auth-icon.png': No such file or directory
+       For full logs, run 'nix log /nix/store/xsw15jfkniv34zbvlqc8s0d0hcg7ldml-ente-auth-4.0.2.drv'.
+```

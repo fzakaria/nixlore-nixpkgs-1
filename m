@@ -1,19 +1,29 @@
-From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python311Packages.openusd
-Date: Fri, 01 Nov 2024 14:25:26 +0000
-Message-ID: <352873.c2451962664@nixpkgs.nixlore.dev>
-In-Reply-To: <352873@nixpkgs.nixlore.dev>
-References: <352873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytorch-bench: init at unstable-2024-07-18
+Date: Fri, 01 Nov 2024 14:27:54 +0000
+Message-ID: <352827.rc1825885316@nixpkgs.nixlore.dev>
+In-Reply-To: <352827.patch.41c9bb7209f9@nixpkgs.nixlore.dev>
+References: <352827@nixpkgs.nixlore.dev> <352827.patch.41c9bb7209f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352873#issuecomment-2451962664
-X-GitHub-Login: ShaddyDC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352827#discussion_r1825885316
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I guess it's this update here https://github.com/NixOS/nixpkgs/commit/211e2f9f97256c1c27f6d8c4aa964e8bae3d988f
+> diff --git a/pkgs/development/python-modules/torchprofile/default.nix b/pkgs/development/python-modules/torchprofile/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  pname = "torchprofile";
+> +  version = "0.0.3";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "zhijian-liu";
+> +    repo = "torchprofile";
+> +    rev = "v${version}";
 
-I missed that when opening my own PR to update openusd a couple of days ago: https://github.com/NixOS/nixpkgs/pull/351902
-
-I suspect it only needs to update the patch commit like in my PR, but I can look into it more in a couple of days.
+```suggestion
+    rev = "refs/tags/v${version}";
+```

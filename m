@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.openstep-plist: 0.3.1 -> 0.4.0
-Date: Fri, 01 Nov 2024 15:28:41 +0000
-Message-ID: <349606.merged.1730474921@nixpkgs.nixlore.dev>
-In-Reply-To: <349606@nixpkgs.nixlore.dev>
-References: <349606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: 1.5.57 -> 1.6.30
+Date: Fri, 01 Nov 2024 16:23:25 +0000
+Message-ID: <349683.c2452166295@nixpkgs.nixlore.dev>
+In-Reply-To: <349683@nixpkgs.nixlore.dev>
+References: <349683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349606
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349683#issuecomment-2452166295
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa8104a645f1018629d951d4b4c4ab1e2d5adb06.
+@emilazy would you mind taking another look at this one? we think we found a way to move forward on Deno 2.

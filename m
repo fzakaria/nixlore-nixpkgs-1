@@ -1,30 +1,29 @@
-From: "nartsisss" <nartsiss+git@proton.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] telegram-bot-api: add maintainer nartsiss
-Date: Fri, 01 Nov 2024 11:22:48 +0000
-Message-ID: <352843.patch.aafc60a9e79a@nixpkgs.nixlore.dev>
-In-Reply-To: <352843@nixpkgs.nixlore.dev>
-References: <352843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.4.33 -> 6.4.34
+Date: Fri, 01 Nov 2024 11:28:29 +0000
+Message-ID: <352813.c2451726641@nixpkgs.nixlore.dev>
+In-Reply-To: <352813@nixpkgs.nixlore.dev>
+References: <352813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352843/commits/aafc60a9e79ae6fee63f75beda74bac41dfacafa
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352813#issuecomment-2451726641
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/telegram-bot-api/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/telegram-bot-api/package.nix b/pkgs/by-name/te/telegram-bot-api/package.nix
-index c82364d2c6ca..e87de1d53f5e 100644
---- a/pkgs/by-name/te/telegram-bot-api/package.nix
-+++ b/pkgs/by-name/te/telegram-bot-api/package.nix
-@@ -36,6 +36,7 @@ stdenv.mkDerivation {
-     maintainers = with lib.maintainers; [
-       Anillc
-       Forden
-+      nartsiss
-     ];
-     platforms = lib.platforms.all;
-     mainProgram = "telegram-bot-api";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352813`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- armitage
+- metasploit
+- msfpc
+- social-engineer-toolkit

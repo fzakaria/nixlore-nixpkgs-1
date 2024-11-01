@@ -1,44 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cdcs: disable failing test
-Date: Fri, 01 Nov 2024 20:28:22 +0000
-Message-ID: <352975.c2452543505@nixpkgs.nixlore.dev>
-In-Reply-To: <352975@nixpkgs.nixlore.dev>
-References: <352975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 3.5.1 -> 4.0.1
+Date: Fri, 01 Nov 2024 20:29:56 +0000
+Message-ID: <352928.c2452545407@nixpkgs.nixlore.dev>
+In-Reply-To: <352928@nixpkgs.nixlore.dev>
+References: <352928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352975#issuecomment-2452543505
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352928#issuecomment-2452545407
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+4.0.1 includes breaking changes.
+Do not merge this PR when breaking changes are not allowed, see https://github.com/NixOS/nixpkgs/issues/339153.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352975`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- python311Packages.atomman
-- python311Packages.atomman.dist
-- python312Packages.atomman
-- python312Packages.atomman.dist
-
-  :white_check_mark: 12 packages built:
-
-- python311Packages.cdcs
-- python311Packages.cdcs.dist
-- python311Packages.potentials
-- python311Packages.potentials.dist
-- python311Packages.yabadaba
-- python311Packages.yabadaba.dist
-- python312Packages.cdcs
-- python312Packages.cdcs.dist
-- python312Packages.potentials
-- python312Packages.potentials.dist
-- python312Packages.yabadaba
-- python312Packages.yabadaba.dist
+(Breaking changes are not allowed until November 8, sry if you're going to wait for this PR to be merged)

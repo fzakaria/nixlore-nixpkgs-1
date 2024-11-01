@@ -1,26 +1,15 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-contribs: init at 0.9.0
-Date: Fri, 01 Nov 2024 17:22:55 +0000
-Message-ID: <352927.c2452274227@nixpkgs.nixlore.dev>
-In-Reply-To: <352927@nixpkgs.nixlore.dev>
-References: <352927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] execline: add `withDocs` flag, `execline-minimal` variant; lib/systems: use `execline-minimal` for emulator
+Date: Fri, 01 Nov 2024 17:25:49 +0000
+Message-ID: <352682.c2452279766@nixpkgs.nixlore.dev>
+In-Reply-To: <352682@nixpkgs.nixlore.dev>
+References: <352682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352927#issuecomment-2452274227
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352682#issuecomment-2452279766
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352927`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gh-contribs
+It seems like they used to be in separate (Nixpkgs) packages but were then merged? I agree it’s a little odd but I figured maintainers wouldn’t want to reverse that decision so I just did the simplest thing to avoid it pulling in a bunch of stuff into closures.

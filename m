@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.camlpdf: 2.7 -> 2.7.1
-Date: Fri, 01 Nov 2024 20:51:34 +0000
-Message-ID: <330077.closed.1730494294@nixpkgs.nixlore.dev>
-In-Reply-To: <330077@nixpkgs.nixlore.dev>
-References: <330077@nixpkgs.nixlore.dev>
+Subject: Re: kpcli: missing KDBX4 support
+Date: Fri, 01 Nov 2024 22:37:00 +0000
+Message-ID: <330177.c2452678305@nixpkgs.nixlore.dev>
+In-Reply-To: <330177@nixpkgs.nixlore.dev>
+References: <330177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330077
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330177#issuecomment-2452678305
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+PR: #348984

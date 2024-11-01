@@ -1,28 +1,34 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
-Date: Fri, 01 Nov 2024 00:50:54 +0000
-Message-ID: <348025.rc1825316488@nixpkgs.nixlore.dev>
-In-Reply-To: <348025.rc1821912604@nixpkgs.nixlore.dev>
-References: <348025@nixpkgs.nixlore.dev> <348025.rc1821912604@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 00:55:49 +0000
+Message-ID: <348025.rc1825318548@nixpkgs.nixlore.dev>
+In-Reply-To: <348025.rc1821886696@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev> <348025.rc1821886696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1825316488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1825318548
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -741,6 +741,34 @@ stdenv.mkDerivation {
+> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+> @@ -169,15 +169,18 @@ The build will fail if `shellcheck` finds any issues.
 > [...]
-> +
-> +Nixpkgs provides two tools for this task: [`testers.testVersion`](#tester-testVersion) and [`versionCheckHook`](#versioncheckhook).
-> +
-> +#### Comparison between `versionCheckHook` and `testers.testVersion`
-> +
-> +The most notable difference between `versionCheckHook` and `testers.testVersion` is that `versionCheckHook` runs at the build time of the package, while `passthru.tests.versions` executes a whole derivation that depends on the package.
-> +
-> +The advantages of `testers.testVersion` over `versionCheckHook` are listed at [Package tests](#var-passthru-tests-packages) already. Below we will list some advantages of `versionCheckHook` over `testers.testVersion`:
+>  
+> -NOTE: In most cases, [`versionCheckHook`](#versioncheckhook) should be preferred, but this function is provided and documented here anyway. The motivation for adding either tests would be:
+> +Although being very simple and naive, this test is useful:
+>  
+> -- Catch dynamic linking errors and such and missing environment variables that should be added by wrapping.
+> -- Probable protection against accidentally building the wrong version, for example when using an "old" hash in a fixed-output derivation.
+> +- It assures the main program can run.
+> +- It catches dynamic linking errors, missing or malformed environment variables and other runtime errors.
 
-`pkgs/readme.md` does not work.
-For now I will move this to versioncheckhook docs
+[You approved that wording before](https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1807456082).
+
+Further, I don't think this difference matters here.
+
+`passthru.tests.version` catches errors when executed.
+`versionCheckHook` catches errors when executed.
+
+The difference is `passthru.tests.version` is executed directly when called e.g. via commandline, while `versionCheckHook` is executed  indirectly when the package containing it is built.

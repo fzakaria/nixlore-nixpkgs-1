@@ -1,47 +1,96 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinnwand: 1.5.0 -> 1.6.0
-Date: Fri, 01 Nov 2024 13:16:53 +0000
-Message-ID: <352869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinnwand: 1.5.0 -> 1.6.0
+Date: Fri, 01 Nov 2024 13:16:54 +0000
+Message-ID: <352869.patch.771d9030faf5@nixpkgs.nixlore.dev>
+In-Reply-To: <352869@nixpkgs.nixlore.dev>
+References: <352869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352869/commits/771d9030faf5f61213b30f04528d46517def345f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/supakeen/pinnwand/releases/tag/v1.6.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/pinnwand/default.nix | 37 ++++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352869
-base-commit: fd9c142f7949e6314a6c02cfe3b67be7044905d9
+diff --git a/pkgs/servers/pinnwand/default.nix b/pkgs/servers/pinnwand/default.nix
+index bbed9967c2ac..1b7ac24eadfb 100644
+--- a/pkgs/servers/pinnwand/default.nix
++++ b/pkgs/servers/pinnwand/default.nix
+@@ -1,40 +1,24 @@
+ { lib
+ , python3
+ , fetchFromGitHub
+-, fetchpatch2
+ , nixosTests
+ }:
+ 
+ with python3.pkgs; buildPythonApplication rec {
+   pname = "pinnwand";
+-  version = "1.5.0";
++  version = "1.6.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "supakeen";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-1Q/jRjFUoJb1S3cGF8aVuguWMJwYrAtXdKpZV8nRK0k=";
++    hash = "sha256-oB7Dd1iVzGqr+5nG7BfZuwOQUgUnmg6ptQDZPGH7P5E=";
+   };
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      # fix entrypoint
+-      url = "https://github.com/supakeen/pinnwand/commit/7868b4b4dcd57066dd0023b5a3cbe91fc5a0a858.patch";
+-      hash = "sha256-Fln9yJNRvNPHZ0JIgzmwwjUpAHMu55NaEb8ZVDWhLyE=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    pdm-pep517
+-  ];
++  build-system = [ pdm-pep517 ];
+ 
+-  pythonRelaxDeps = [
+-    "docutils"
+-    "sqlalchemy"
+-  ];
+-
+-  propagatedBuildInputs = [
++  dependencies = [
+     click
+     docutils
+     pygments
+@@ -47,7 +31,19 @@ with python3.pkgs; buildPythonApplication rec {
+   ];
+ 
+   nativeCheckInputs = [
++    gitpython
++    pytest-asyncio
++    pytest-cov-stub
++    pytest-html
++    pytest-playwright
+     pytestCheckHook
++    toml
++    urllib3
++  ];
++
++  disabledTestPaths = [
++    # out-of-date browser tests
++    "test/e2e"
+   ];
+ 
+   __darwinAllowLocalNetworking = true;
+@@ -61,6 +57,7 @@ with python3.pkgs; buildPythonApplication rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ hexa ];
+     mainProgram = "pinnwand";
++    platforms = platforms.linux;
+   };
+ }
+ 

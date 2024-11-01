@@ -1,27 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/taler: init module
-Date: Thu, 31 Oct 2024 22:20:30 +0000
-Message-ID: <332699.rc1825241144@nixpkgs.nixlore.dev>
-In-Reply-To: <332699@nixpkgs.nixlore.dev>
-References: <332699@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 11:22:37 +0000
+Message-ID: <332699.rc1825715538@nixpkgs.nixlore.dev>
+In-Reply-To: <332699.rc1825214050@nixpkgs.nixlore.dev>
+References: <332699@nixpkgs.nixlore.dev> <332699.rc1825214050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1825241144
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1825715538
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/taler/module.nix b/nixos/modules/services/taler/module.nix
-> @@ -0,0 +1,108 @@
+> diff --git a/nixos/modules/services/libeufin/common.nix b/nixos/modules/services/libeufin/common.nix
+> @@ -0,0 +1,161 @@
 > [...]
-> +        in
-> +        pkgs.runCommand "taler.conf" { } ''
-> +          cat ${includes} > $out
-> +          echo >> $out
-> +          echo >> $out
-> +          cat ${generatedConfig} >> $out
-> +        '';
-> +    };
+> +              # only register initial accounts once
+> +              if [ ! -e /var/lib/${serviceName}/init ]; then
+> +                ${initialAccountRegistration}
+> +
+> +                touch /var/lib/${serviceName}/init
+> +                echo "Bank initialisation complete"
+> +              fi
+> +            '';
 
-I think it would be better if this was taken out of `options` and passed to `common.nix` via other means, since it doesn't look like something the module user should be touching directly. Since you're already adding it to `environment.etc`, maybe you could reference this value in `common.nix` instead?
+It does make sense, but in that case the service should always start, even when both databases are remote and no initialization happens.

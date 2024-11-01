@@ -1,15 +1,17 @@
-From: "4r7if3x" <4r7if3x@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Sticky Notes
-Date: Fri, 01 Nov 2024 13:49:18 +0000
-Message-ID: <352690.c2451904140@nixpkgs.nixlore.dev>
-In-Reply-To: <352690@nixpkgs.nixlore.dev>
-References: <352690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] csvtk: 0.30.0 -> 0.31.0
+Date: Fri, 01 Nov 2024 13:51:53 +0000
+Message-ID: <352877.r2410111586@nixpkgs.nixlore.dev>
+In-Reply-To: <352877@nixpkgs.nixlore.dev>
+References: <352877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352690#issuecomment-2451904140
-X-GitHub-Login: 4r7if3x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352877#pullrequestreview-2410111586
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry guys, my bad! I had to look into the unstable packages as well... Thank you!
+Approved.
+
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>

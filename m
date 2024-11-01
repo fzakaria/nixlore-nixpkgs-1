@@ -1,47 +1,151 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evillimiter: modernize
-Date: Fri, 01 Nov 2024 20:02:38 +0000
-Message-ID: <352969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evillimiter: modernize
+Date: Fri, 01 Nov 2024 20:02:39 +0000
+Message-ID: <352969.patch.5b787fd860ab@nixpkgs.nixlore.dev>
+In-Reply-To: <352969@nixpkgs.nixlore.dev>
+References: <352969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352969/commits/5b787fd860ab40521bbdfb9854426dc76afe94cd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #352882
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ev/evillimiter/package.nix       | 50 +++++++++++++++++
+ pkgs/tools/networking/evillimiter/default.nix | 54 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 50 insertions(+), 56 deletions(-)
+ create mode 100644 pkgs/by-name/ev/evillimiter/package.nix
+ delete mode 100644 pkgs/tools/networking/evillimiter/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352969
-base-commit: 2b2a8530a8c6461205e0a2c7b839d5c7502454c1
+diff --git a/pkgs/by-name/ev/evillimiter/package.nix b/pkgs/by-name/ev/evillimiter/package.nix
+new file mode 100644
+index 000000000000..9f4fb0bfc2f4
+--- /dev/null
++++ b/pkgs/by-name/ev/evillimiter/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  fetchFromGitHub,
++  iproute2,
++  iptables,
++  python3Packages,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "evillimiter";
++  version = "1.5.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "bitbrute";
++    repo = "evillimiter";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-h6BReZcDW2UYaYYVQVgV0T91/+CsGuZf+J+boUhjCtA=";
++  };
++
++  build-system = with python3Packages; [ setuptools-scm ];
++
++  dependencies = with python3Packages; [
++    colorama
++    iproute2
++    iptables
++    netaddr
++    netifaces
++    scapy
++    terminaltables
++    tqdm
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++   meta = with lib; {
++    description = "Tool that monitors, analyzes and limits the bandwidth";
++    longDescription = ''
++      A tool to monitor, analyze and limit the bandwidth (upload/download) of
++      devices on your local network without physical or administrative access.
++      evillimiter employs ARP spoofing and traffic shaping to throttle the
++      bandwidth of hosts on the network.
++    '';
++    homepage = "https://github.com/bitbrute/evillimiter";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++    mainProgram = "evillimiter";
++  };
++}
+diff --git a/pkgs/tools/networking/evillimiter/default.nix b/pkgs/tools/networking/evillimiter/default.nix
+deleted file mode 100644
+index a96151a3355f..000000000000
+--- a/pkgs/tools/networking/evillimiter/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{ lib
+-, buildPythonApplication
+-, fetchFromGitHub
+-, colorama
+-, iproute2
+-, iptables
+-, netaddr
+-, netifaces
+-, scapy
+-, terminaltables
+-, tqdm
+-}:
+-
+-buildPythonApplication rec {
+-  pname = "evillimiter";
+-  version = "1.5.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "bitbrute";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1l0acd4a36wzz1gyc6mcw3zpagyi2mc425c6d4c6anq3jxwm3847";
+-  };
+-
+-  propagatedBuildInputs = [
+-    colorama
+-    iproute2
+-    iptables
+-    netaddr
+-    netifaces
+-    scapy
+-    terminaltables
+-    tqdm
+-  ];
+-
+-  # no tests present
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "evillimiter.evillimiter" ];
+-
+-  meta = with lib; {
+-    description = "Tool that monitors, analyzes and limits the bandwidth";
+-    mainProgram = "evillimiter";
+-    longDescription = ''
+-      A tool to monitor, analyze and limit the bandwidth (upload/download) of
+-      devices on your local network without physical or administrative access.
+-      evillimiter employs ARP spoofing and traffic shaping to throttle the
+-      bandwidth of hosts on the network.
+-    '';
+-    homepage = "https://github.com/bitbrute/evillimiter";
+-    license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ fab ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a060ec069721..13e2c5a9939e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7328,8 +7328,6 @@ with pkgs;
+ 
+   eventstat = callPackage ../os-specific/linux/eventstat { };
+ 
+-  evillimiter = python3Packages.callPackage ../tools/networking/evillimiter { };
+-
+   evtest = callPackage ../applications/misc/evtest { };
+ 
+   evtest-qt = libsForQt5.callPackage ../applications/misc/evtest-qt { };

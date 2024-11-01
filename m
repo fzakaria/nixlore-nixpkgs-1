@@ -1,19 +1,30 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clangd 18 is missing an include directory that is supposed to be installed
-Date: Fri, 01 Nov 2024 11:15:12 +0000
-Message-ID: <351962.c2451711564@nixpkgs.nixlore.dev>
-In-Reply-To: <351962@nixpkgs.nixlore.dev>
-References: <351962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pure-maps: 3.3.0 -> 3.4.0
+Date: Fri, 01 Nov 2024 11:27:33 +0000
+Message-ID: <351558.c2451725585@nixpkgs.nixlore.dev>
+In-Reply-To: <351558@nixpkgs.nixlore.dev>
+References: <351558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351962#issuecomment-2451711564
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351558#issuecomment-2451725585
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please can you share details about exactly how you are invoking clangd? What is the full path to the clangd you are invoking?
+## `nixpkgs-review` result
 
-I note that `nixpkgs#clang-tools` provides a wrapper which puts the `resource-root` into `CPATH`. But you'll only get that if you're invoking clangd via wrapper provided by the `clang-tools` derivation -- and not if you get the one which happens to live the clang derivation's `/bin` directory.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/blob/8dedccea6cea1e65bf74fc6c7f35e0aadf832a14/pkgs/development/compilers/llvm/common/clang-tools/wrapper#L21-L22
+Command: `nixpkgs-review pr 351558`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- kdePackages.maplibre-native-qt (qt6Packages.maplibre-native-qt)
+- libsForQt5.mapbox-gl-qml (plasma5Packages.mapbox-gl-qml)
+- libsForQt5.maplibre-native-qt (plasma5Packages.maplibre-native-qt)
+- pure-maps
+- s2geometry

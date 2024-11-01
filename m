@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pipewire with bluezSupport=false
-Date: Sun, 21 Jul 2024 13:02:46 +0000
-Message-ID: <277076.c2241603700@nixpkgs.nixlore.dev>
-In-Reply-To: <277076@nixpkgs.nixlore.dev>
-References: <277076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] termineter: init at 1.0.4
+Date: Fri, 01 Nov 2024 03:10:33 +0000
+Message-ID: <277125.c2451211091@nixpkgs.nixlore.dev>
+In-Reply-To: <277125@nixpkgs.nixlore.dev>
+References: <277125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277076#issuecomment-2241603700
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277125#issuecomment-2451211091
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/a-sad-state-of-nixpkgs/49397/1
+Done in https://github.com/NixOS/nixpkgs/pull/348550

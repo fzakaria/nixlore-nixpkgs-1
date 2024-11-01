@@ -1,46 +1,109 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] balena-cli: switch to apple-sdk_12
-Date: Fri, 01 Nov 2024 16:11:30 +0000
-Message-ID: <352909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] balena-cli: format
+Date: Fri, 01 Nov 2024 16:11:31 +0000
+Message-ID: <352909.patch.65cac1fc8cfe@nixpkgs.nixlore.dev>
+In-Reply-To: <352909@nixpkgs.nixlore.dev>
+References: <352909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352909/commits/65cac1fc8cfee8b15f8c86efc51733b86dd1b250
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Switching to new apple-sdk pattern and matching sdk to the one upstream uses in CI for validation.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/balena-cli/default.nix | 61 ++++++++++++++-----------
+ 1 file changed, 35 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352909
-base-commit: 1ae562447f7c128c516350605c6a5684cdbfa85f
+diff --git a/pkgs/tools/admin/balena-cli/default.nix b/pkgs/tools/admin/balena-cli/default.nix
+index e4bb9ba3ae2d..7c93a23fb181 100644
+--- a/pkgs/tools/admin/balena-cli/default.nix
++++ b/pkgs/tools/admin/balena-cli/default.nix
+@@ -1,15 +1,16 @@
+-{ lib
+-, stdenv
+-, buildNpmPackage
+-, overrideSDK
+-, fetchFromGitHub
+-, testers
+-, balena-cli
+-, node-gyp
+-, python3
+-, udev
+-, cctools
+-, darwin
++{
++  lib,
++  stdenv,
++  buildNpmPackage,
++  overrideSDK,
++  fetchFromGitHub,
++  testers,
++  balena-cli,
++  node-gyp,
++  python3,
++  udev,
++  cctools,
++  darwin,
+ }:
+ 
+ let
+@@ -17,7 +18,8 @@ let
+   buildNpmPackage' = buildNpmPackage.override {
+     stdenv = if stdenv.hostPlatform.isDarwin then overrideSDK stdenv "11.0" else stdenv;
+   };
+-in buildNpmPackage' rec {
++in
++buildNpmPackage' rec {
+   pname = "balena-cli";
+   version = "19.0.13";
+ 
+@@ -35,19 +37,23 @@ in buildNpmPackage' rec {
+   '';
+   makeCacheWritable = true;
+ 
+-  nativeBuildInputs = [
+-    node-gyp
+-    python3
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    cctools
+-  ];
++  nativeBuildInputs =
++    [
++      node-gyp
++      python3
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      cctools
++    ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+-    udev
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk.frameworks.Foundation
+-    darwin.apple_sdk.frameworks.Cocoa
+-  ];
++  buildInputs =
++    lib.optionals stdenv.hostPlatform.isLinux [
++      udev
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      darwin.apple_sdk.frameworks.Foundation
++      darwin.apple_sdk.frameworks.Cocoa
++    ];
+ 
+   passthru.tests.version = testers.testVersion {
+     package = balena-cli;
+@@ -69,7 +75,10 @@ in buildNpmPackage' rec {
+     homepage = "https://github.com/balena-io/balena-cli";
+     changelog = "https://github.com/balena-io/balena-cli/blob/v${version}/CHANGELOG.md";
+     license = licenses.asl20;
+-    maintainers = [ maintainers.kalebpace maintainers.doronbehar ];
++    maintainers = [
++      maintainers.kalebpace
++      maintainers.doronbehar
++    ];
+     mainProgram = "balena";
+   };
+ }

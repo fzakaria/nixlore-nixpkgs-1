@@ -1,27 +1,34 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logpipe: init at 0.0.5
-Date: Sat, 26 Oct 2024 19:38:02 +0000
-Message-ID: <304596.rc1817917839@nixpkgs.nixlore.dev>
-In-Reply-To: <304596.rc1817878650@nixpkgs.nixlore.dev>
-References: <304596@nixpkgs.nixlore.dev> <304596.rc1817878650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-omada-exporter: initial commit of package
+Date: Fri, 01 Nov 2024 11:44:10 +0000
+Message-ID: <304688.rc1825730471@nixpkgs.nixlore.dev>
+In-Reply-To: <304688.patch.8aa766b3e662@nixpkgs.nixlore.dev>
+References: <304688@nixpkgs.nixlore.dev> <304688.patch.8aa766b3e662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304596#discussion_r1817917839
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304688#discussion_r1825730471
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/logpipe/package.nix b/pkgs/by-name/lo/logpipe/package.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/by-name/pr/prometheus-omada-exporter/package.nix b/pkgs/by-name/pr/prometheus-omada-exporter/package.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +        inherit version name;
-> +        license = "MIT";
-> +        bin = {
-> +          "${pname}" = "index.mjs";
-> +        };
-> +      };
-> +    };
-> +  };
+> +
+> +  vendorHash = "sha256-m4zc2/BVvhCuk+WWxBu283qF/kdeRZdYGv3N3zIslgU=";
+> +
+> +  meta = with lib; {
+> +    description = "Exporter for metrics from TP-Link Omada SDN Controller";
+> +    homepage = "https://github.com/charlie-haley/omada_exporter";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ crutonjohn ];
 
-What I meant was to generate one and just add your own generated `package-lock.json` next to the `package.nix`
+```suggestion
+  meta = {
+    description = "Exporter for metrics from TP-Link Omada SDN Controller";
+    homepage = "https://github.com/charlie-haley/omada_exporter";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ crutonjohn ];
+    mainProgram = "omada_exporter";
+```

@@ -1,27 +1,23 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "RedEtherbloom" <RedEtherbloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] posting: init at 2.0.1
-Date: Fri, 01 Nov 2024 12:55:32 +0000
-Message-ID: <352663.rc1825788111@nixpkgs.nixlore.dev>
-In-Reply-To: <352663.patch.3acd82ec7443@nixpkgs.nixlore.dev>
-References: <352663@nixpkgs.nixlore.dev> <352663.patch.3acd82ec7443@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_git-sync:_unstable-2022-03-20_=E2=86=92_unstabl?= =?utf-8?q?e-2024-02-15_(#352760)?=
+Date: Fri, 01 Nov 2024 12:56:06 +0000
+Message-ID: <352779.rc1825788589@nixpkgs.nixlore.dev>
+In-Reply-To: <352779.rc1825694550@nixpkgs.nixlore.dev>
+References: <352779@nixpkgs.nixlore.dev> <352779.rc1825694550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352663#discussion_r1825788111
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352779#discussion_r1825788589
+X-GitHub-Login: RedEtherbloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/posting/package.nix b/pkgs/by-name/po/posting/package.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +      };
-> +
-> +      nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ py-pkgs.typing-extensions ];
-> +    })
-> +  );
-> +
-> +  # Not available in nixpkgs
-> +  textual-autocomplete = py-pkgs.buildPythonPackage rec {
+> diff --git a/pkgs/applications/version-management/git-sync/default.nix b/pkgs/applications/version-management/git-sync/default.nix
+> @@ -2,13 +2,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "git-sync";
+> -  version = "unstable-2022-03-20";
+> +  version = "unstable-2024-02-15";
 
-Could you provide this as a distinct derivation (in `pkgs/development/python`)
+Thank you!

@@ -1,15 +1,24 @@
-From: "timKraeuter" <timKraeuter@users.noreply.github.com>
+From: "AchmadFathoni" <AchmadFathoni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maude: 3.3.1 -> 3.4
-Date: Thu, 31 Oct 2024 08:24:43 +0000
-Message-ID: <331988.c2449300196@nixpkgs.nixlore.dev>
-In-Reply-To: <331988@nixpkgs.nixlore.dev>
-References: <331988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hunspellDicts.id_ID: init at 24.8.0.2
+Date: Fri, 01 Nov 2024 02:28:12 +0000
+Message-ID: <331917.rc1825360939@nixpkgs.nixlore.dev>
+In-Reply-To: <331917.rc1804832493@nixpkgs.nixlore.dev>
+References: <331917@nixpkgs.nixlore.dev> <331917.rc1804832493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331988#issuecomment-2449300196
-X-GitHub-Login: timKraeuter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331917#discussion_r1825360939
+X-GitHub-Login: AchmadFathoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good. When that is merged we can move forward with this pull-request.
+> diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
+> @@ -846,6 +846,31 @@ rec {
+>      };
+>    };
+>  
+> +  /* INDONESIA */
+> +
+> +  id_ID = mkDict rec {
+
+Done, thank you for the assist @FliegendeWurst

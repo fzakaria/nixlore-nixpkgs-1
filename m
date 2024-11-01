@@ -1,27 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] daggerfall-unity: init at 1.1.1
-Date: Thu, 31 Oct 2024 19:10:59 +0000
-Message-ID: <350177.rc1825048367@nixpkgs.nixlore.dev>
-In-Reply-To: <350177.rc1822700853@nixpkgs.nixlore.dev>
-References: <350177@nixpkgs.nixlore.dev> <350177.rc1822700853@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.12-fabric
+Date: Fri, 01 Nov 2024 01:03:51 +0000
+Message-ID: <350160.c2451103140@nixpkgs.nixlore.dev>
+In-Reply-To: <350160@nixpkgs.nixlore.dev>
+References: <350160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350177#discussion_r1825048367
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350160#issuecomment-2451103140
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/daggerfall-unity/package.nix b/pkgs/by-name/da/daggerfall-unity/package.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +    vulkan-loader
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir --parents "$out"
-> +    cp --recursive * "$out"
-
-I disagree. The long options are more beginner-friendly, because they are self-documenting.
+Anyone would know, when would the fix be expected to land in nixpkgs unstable from staging next ?

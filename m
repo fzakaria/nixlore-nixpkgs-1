@@ -1,51 +1,38 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] supercollider: fix build with emacs support
-Date: Fri, 01 Nov 2024 21:54:34 +0000
-Message-ID: <352996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] supercollider: fix build with emacs support
+Date: Fri, 01 Nov 2024 21:54:35 +0000
+Message-ID: <352996.patch.37847c5a11ce@nixpkgs.nixlore.dev>
+In-Reply-To: <352996@nixpkgs.nixlore.dev>
+References: <352996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352996/commits/37847c5a11ce694d2cd45fbc5c252e96b86cbe55
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/276235934/nixlog/3
-
-emacs support requires the binary at build time: https://github.com/supercollider/scel/blob/d8296a9af54d145703726328e22b9e89a08476af/el/CMakeLists.txt#L21-L24
-
-ZHF: #352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/development/interpreters/supercollider/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352996
-base-commit: 3aa8a1d04fd35cc98eb735957d280231ae33f2d7
+diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
+index 344d00703164..eeca83414a6c 100644
+--- a/pkgs/development/interpreters/supercollider/default.nix
++++ b/pkgs/development/interpreters/supercollider/default.nix
+@@ -26,11 +26,11 @@ mkDerivation rec {
+ 
+   strictDeps = true;
+ 
+-  nativeBuildInputs = [ cmake pkg-config qttools ];
++  nativeBuildInputs = [ cmake pkg-config qttools ]
++    ++ lib.optionals useSCEL [ emacs ];
+ 
+   buildInputs = [ gcc libjack2 libsndfile fftw curl libXt qtbase qtwebengine qtwebsockets readline ]
+-    ++ lib.optional (!stdenv.hostPlatform.isDarwin) alsa-lib
+-    ++ lib.optional useSCEL emacs;
++    ++ lib.optional (!stdenv.hostPlatform.isDarwin) alsa-lib;
+ 
+   hardeningDisable = [ "stackprotector" ];
+ 

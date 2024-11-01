@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jellyfin: 10.9.11 -> 10.10.0
-Date: Fri, 01 Nov 2024 07:00:18 +0000
-Message-ID: <351966.c2451403486@nixpkgs.nixlore.dev>
-In-Reply-To: <351966@nixpkgs.nixlore.dev>
-References: <351966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.enaml: 0.17.0 -> 0.18.0
+Date: Fri, 01 Nov 2024 07:02:36 +0000
+Message-ID: <351979.merged.1730444556@nixpkgs.nixlore.dev>
+In-Reply-To: <351979@nixpkgs.nixlore.dev>
+References: <351979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351966#issuecomment-2451403486
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351979
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to merge later today if there are no objections.
+Merged into master as 49b7c226905a83ab410f1a720ef9d8858ec99d54.

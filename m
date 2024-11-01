@@ -1,17 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc-arm-embedded-13: Python in gdb is broken, `import subprocess` fails
-Date: Wed, 30 Oct 2024 16:47:56 +0000
-Message-ID: <303651.c2447782297@nixpkgs.nixlore.dev>
-In-Reply-To: <303651@nixpkgs.nixlore.dev>
-References: <303651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.vulcan-api: 2.3.2 -> 2.4.0
+Date: Fri, 01 Nov 2024 20:39:46 +0000
+Message-ID: <303966.closed.1730493586@nixpkgs.nixlore.dev>
+In-Reply-To: <303966@nixpkgs.nixlore.dev>
+References: <303966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303651#issuecomment-2447782297
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303966
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But what if one needs python support? (I do)
-
-Then you are free to go and fix it (currently it does not work at all either).
+Closed without merging.

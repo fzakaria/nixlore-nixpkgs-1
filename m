@@ -1,38 +1,39 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/26] R: 4.4.1 -> 4.4.2
-Date: Fri, 01 Nov 2024 00:23:24 +0000
-Message-ID: <352754.patch.36f1e00474ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/26] rPackages: fixed script to generate rPackages set
+Date: Fri, 01 Nov 2024 00:23:25 +0000
+Message-ID: <352754.patch.5228a3f83a47@nixpkgs.nixlore.dev>
 In-Reply-To: <352754@nixpkgs.nixlore.dev>
 References: <352754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352754/commits/36f1e00474ab38f508d96d36e2145c6faccb63d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352754/commits/5228a3f83a476a50b3be5b674ce12d2f16673b59
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/R/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/r-modules/generate-r-packages.R | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-index 33ea13322db6..5f2ad1b74b96 100644
---- a/pkgs/applications/science/math/R/default.nix
-+++ b/pkgs/applications/science/math/R/default.nix
-@@ -15,13 +15,13 @@ assert (!blas.isILP64) && (!lapack.isILP64);
+diff --git a/pkgs/development/r-modules/generate-r-packages.R b/pkgs/development/r-modules/generate-r-packages.R
+index fb15ec40ad22..57f55a6eb65b 100755
+--- a/pkgs/development/r-modules/generate-r-packages.R
++++ b/pkgs/development/r-modules/generate-r-packages.R
+@@ -16,9 +16,9 @@ locale <- Sys.setlocale(locale = "C")
+ biocVersion <- BiocManager:::.version_map()
+ biocVersion <- biocVersion[biocVersion$R == getRversion()[, 1:2],c("Bioc", "BiocStatus")]
+ if ("release" %in% biocVersion$BiocStatus) {
+-  biocVersion <-  as.numeric(as.character(biocVersion[biocVersion$BiocStatus == "release", "Bioc"]))
++  biocVersion <-  as.character(biocVersion[biocVersion$BiocStatus == "release", "Bioc"])
+ } else {
+-  biocVersion <-  max(as.numeric(as.character(biocVersion$Bioc)))
++  biocVersion <-  max(as.character(biocVersion$Bioc))
+ }
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "R";
--  version = "4.4.1";
-+  version = "4.4.2";
- 
-   src = let
-     inherit (finalAttrs) pname version;
-   in fetchurl {
-     url = "https://cran.r-project.org/src/base/R-${lib.versions.major version}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-tMtnXequtymdOyZdIYzeQ/GSlRzluJt7saUUijay2U0=";
-+    sha256 = "sha256-FXjNYD6NhmtYdD5J2L+ZxWnoEHm2pgzzPN973/64F+w=";
-   };
- 
-   outputs = [ "out" "tex" ];
+ mirrorUrls <- list( bioc=paste0("http://bioconductor.org/packages/", biocVersion, "/bioc/src/contrib/")
+@@ -115,4 +115,3 @@ if (mirrorType != "cran") {
+ cat(toJSON(list(extraArgs=extraArgs, packages=c(pkgs, brokenPkgs)), pretty=TRUE))
+ cat("\n")
+ write("done", stderr())
+-

@@ -1,27 +1,30 @@
-From: "tobifroe" <tobifroe@users.noreply.github.com>
+From: "felipelalli" <felipelalli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-blueprint: init at 0.8.1
-Date: Fri, 01 Nov 2024 07:17:11 +0000
-Message-ID: <352704.rc1825499886@nixpkgs.nixlore.dev>
-In-Reply-To: <352704.rc1825421216@nixpkgs.nixlore.dev>
-References: <352704@nixpkgs.nixlore.dev> <352704.rc1825421216@nixpkgs.nixlore.dev>
+Subject: Package request: i2pd-tools from PurpleI2P
+Date: Fri, 01 Nov 2024 07:21:44 +0000
+Message-ID: <352803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352704#discussion_r1825499886
-X-GitHub-Login: tobifroe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352803
+X-GitHub-Login: felipelalli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-blueprint/package.nix b/pkgs/by-name/go/go-blueprint/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +  vendorHash = "sha256-WBzToupC1/O70OYHbKk7S73OEe7XRLAAbY5NoLL7xvw=";
-> +
-> +  meta = {
-> +    description = "Initialize Go projects using popular frameworks";
-> +    homepage = "https://github.com/Melkeydev/go-blueprint";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ tobifroe ];
+**Project description**
 
-Fixed
+Tools that supplement i2pd.
+
+**Metadata**
+
+* source URL: https://github.com/PurpleI2P/i2pd-tools
+* license: BSD 3
+* platforms: linux
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352803

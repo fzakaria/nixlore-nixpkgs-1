@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alfaview: 9.14.0 -> 9.17.0
-Date: Fri, 01 Nov 2024 13:04:07 +0000
-Message-ID: <349134.merged.1730466247@nixpkgs.nixlore.dev>
-In-Reply-To: <349134@nixpkgs.nixlore.dev>
-References: <349134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yquake2: 8.40 -> 8.41
+Date: Fri, 01 Nov 2024 13:05:53 +0000
+Message-ID: <349135.merged.1730466353@nixpkgs.nixlore.dev>
+In-Reply-To: <349135@nixpkgs.nixlore.dev>
+References: <349135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349135
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a2dea422175e18424294b564f59c74b854a8ed7.
+Merged into master as e4cae015edbb579bb069e41ad3209560d9db3b09.

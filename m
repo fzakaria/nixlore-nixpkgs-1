@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/taler: init module
-Date: Fri, 01 Nov 2024 12:27:40 +0000
-Message-ID: <332699.rc1825764959@nixpkgs.nixlore.dev>
-In-Reply-To: <332699.rc1825236623@nixpkgs.nixlore.dev>
-References: <332699@nixpkgs.nixlore.dev> <332699.rc1825236623@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 12:39:43 +0000
+Message-ID: <332699.rc1825774412@nixpkgs.nixlore.dev>
+In-Reply-To: <332699.rc1825236882@nixpkgs.nixlore.dev>
+References: <332699@nixpkgs.nixlore.dev> <332699.rc1825236882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1825764959
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1825774412
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/taler/module.nix b/nixos/modules/services/taler/module.nix
 > @@ -0,0 +1,108 @@
 > [...]
-> +              default = "\${CACHE_DIRECTORY}/";
-> +            };
-> +            TALER_RUNTIME_DIR = lib.mkOption {
-> +              type = lib.types.str;
 > +              internal = true;
 > +              default = cfg.runtimeDir;
 > +            };
 > +          };
+> +          taler = {
+> +            CURRENCY = lib.mkOption {
+> +              type = lib.types.str;
+> +              defaultText = "None, you must set this yourself.";
 
-I'm a bit wary of setting things so that the upstream users cannot modify them whatsoever. People tend to have weird usecases for things that I hadn't thought about before. Like for example, someone might want to store the `DATA_HOME` on a different drive and for some reason can't resort to bindmounts, or want to store their cache in an in-memory disk.
-
-If you remove the `lib.mkDefault`, people would have to use `mkForce` as if to say "I know what I'm doing". How does that sound?
+The defaultText was intentional set to explicitly inform the user that they must set this setting.

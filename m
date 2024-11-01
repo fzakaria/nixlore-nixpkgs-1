@@ -1,15 +1,26 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: stalwart-mail.webadmin
-Date: Fri, 01 Nov 2024 16:50:54 +0000
-Message-ID: <352874.c2452214561@nixpkgs.nixlore.dev>
-In-Reply-To: <352874@nixpkgs.nixlore.dev>
-References: <352874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photofield: 0.13.0 -> 0.17.0, fix build
+Date: Fri, 01 Nov 2024 16:52:05 +0000
+Message-ID: <352675.c2452216428@nixpkgs.nixlore.dev>
+In-Reply-To: <352675@nixpkgs.nixlore.dev>
+References: <352675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352874#issuecomment-2452214561
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352675#issuecomment-2452216428
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@onny why are we using `trunk-ng` and not `trunk`? This seems to be a fork of `trunk` but at least in nixpkgs it hasn't been update.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352675`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- photofield

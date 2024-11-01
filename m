@@ -1,47 +1,54 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "kevinkrouse" <kevinkrouse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] febio-studio: fix qt 6.8 build
-Date: Fri, 01 Nov 2024 18:07:14 +0000
-Message-ID: <352943.patch.2e61f3236def@nixpkgs.nixlore.dev>
-In-Reply-To: <352943@nixpkgs.nixlore.dev>
-References: <352943@nixpkgs.nixlore.dev>
+Subject: Build failure: GitKraken 10.4.1 hash mismatch failure on darwin
+Date: Fri, 01 Nov 2024 18:10:51 +0000
+Message-ID: <352944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352943/commits/2e61f3236def89fc736995fd52555fe952cf5ac5
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352944
+X-GitHub-Login: kevinkrouse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use a commit from upstream that hasn't been released to support qt 6.8
----
- pkgs/by-name/fe/febio-studio/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/fe/febio-studio/package.nix b/pkgs/by-name/fe/febio-studio/package.nix
-index e7f6f35f01b7..a875cfb0e635 100644
---- a/pkgs/by-name/fe/febio-studio/package.nix
-+++ b/pkgs/by-name/fe/febio-studio/package.nix
-@@ -11,6 +11,7 @@
-   glew,
-   apple-sdk_11,
-   darwinMinVersionHook,
-+  fetchpatch,
-   sshSupport ? true,
-   openssl,
-   libssh,
-@@ -35,7 +36,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-ggIzz6bvNjqlI8s31EVnbM0TOspBSc9/myKpWukS3MU=";
-   };
+Steps to reproduce the behavior:
+1. build GitKraken 10.4.1 on darwin
+
+### Build log
+
+```
+error: hash mismatch in fixed-output derivation '/nix/store/n1rr6vmij4bg52zr7n4mym26vsmsz7q6-source.drv':
+         specified: sha256-21VwDFw2dyySoc4NC/RR3k/VtksqaZ5vkdx0z5MKqLc=
+            got:    sha256-fPvEItavxFwUbk3WsTBvzRMu7fjnm5HxybEueHn//Q4=
+error: 1 dependencies of derivation '/nix/store/l7dp2442ssrpf8yj3sb54b3layxmi54a-gitkraken-10.4.1.drv' failed to build
+```
+
+### Additional context
+I believe this was caused by the change in #350785.
+
+### Notify maintainers
+cc @nicolas-goudry 
+
+### Metadata
+```sh
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 23.6.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(kevink): `"darwin, home-manager"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/lryfc8mhk1czqsa421di2y5nzz5c3b8m-source`
+```
  
--  patches = [ ./cmake-install.patch ];
-+  patches = [
-+    ./cmake-install.patch
-+    # Fix qt 6.8 compile, can be removed after next release
-+    (fetchpatch {
-+      url = "https://github.com/febiosoftware/FEBioStudio/commit/15524d958a6f5ef81ccee58b4efa1ea25de91543.patch";
-+      hash = "sha256-LRToK1/RQC+bLXgroDTQOV6H8pI+IZ38Y0nsl/Fz1WE=";
-+    })
-+  ];
- 
-   cmakeFlags =
-     [ (lib.cmakeFeature "Qt_Root" "${qt6Packages.qtbase}") ]
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352944

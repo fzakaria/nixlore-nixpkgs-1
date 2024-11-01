@@ -1,60 +1,27 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "jorikvanveen" <jorikvanveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: stalwart-mail.webadmin
-Date: Fri, 01 Nov 2024 13:38:44 +0000
-Message-ID: <352874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] posting: init at 2.0.1
+Date: Fri, 01 Nov 2024 13:39:57 +0000
+Message-ID: <352663.rc1825830370@nixpkgs.nixlore.dev>
+In-Reply-To: <352663.rc1825788680@nixpkgs.nixlore.dev>
+References: <352663@nixpkgs.nixlore.dev> <352663.rc1825788680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352874
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352663#discussion_r1825830370
+X-GitHub-Login: jorikvanveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/by-name/po/posting/package.nix b/pkgs/by-name/po/posting/package.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +    rev = "refs/tags/${version}";
+> +    sha256 = "sha256-6KtC5VuG3x07VTenpyDAJr9KO4jdTCFk1u/pSoyYPsc=";
+> +  };
+> +
+> +  # We patch the pyproject.toml to allow a slightly outdated watchfiles dependency.
+> +  # The correct version is not in nixpkgs yet and overriding the version is not trivial.
+> +  # (i tried)
+> +  patches = [ ./allow-watchfiles-v22.patch ];
 
-Steps to reproduce the behavior:
-1. `nix build .#stalwart-mail.webadmin`
-
-### Build log
-
-```
-error: builder for '/nix/store/snfda1ymaya1m3lygfd602iqlwnm7njf-webadmin-0.1.17.drv' failed with exit code 1;
-       last 10 log lines:
-       > error from build pipeline
-       >
-       > Caused by:
-       >     0: error from asset pipeline
-       >     1: couldn't find application wasm-bindgen
-       > Error: error from build pipeline
-       >
-       > Caused by:
-       >     0: error from asset pipeline
-       >     1: couldn't find application wasm-bindgen
-```
-
-__Full log__: https://gist.github.com/pacien/c1c93a36f6af51496ae75e53217b9ed7
-
-
-### Additional context
-
-/
-
-### Notify maintainers
-
-@onny @Shawn8901 
-
-
-### Metadata
-
-Failing on master at 'github:NixOS/nixpkgs/807e9154dcb16384b1b765ebe9cd2bba2ac287fd'.
-
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/352874
+Most requirements could probably be patched to the current nixpkgs version. Is this preferred over making sure the standard pyproject.toml is satisfied?

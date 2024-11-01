@@ -1,27 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postgresql: set up sandboxing
-Date: Fri, 01 Nov 2024 15:40:53 +0000
-Message-ID: <344925.rc1825970914@nixpkgs.nixlore.dev>
-In-Reply-To: <344925.rc1825913606@nixpkgs.nixlore.dev>
-References: <344925@nixpkgs.nixlore.dev> <344925.rc1825913606@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 24.11 - Feature Freeze & Release Blockers
+Date: Fri, 01 Nov 2024 15:42:30 +0000
+Message-ID: <344920.c2452095445@nixpkgs.nixlore.dev>
+In-Reply-To: <344920@nixpkgs.nixlore.dev>
+References: <344920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#discussion_r1825970914
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344920#issuecomment-2452095445
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
-> @@ -364,6 +364,23 @@ postgresql.withJIT.pname
-> [...]
-> +
-> +* Memory pages must not be both writable and executable (this only applies to non-JIT setups).
-> +* A system call filter (see {manpage}`systemd.exec(5)` for details on `@system-service`).
-> +* A stricter default UMask (`0027`).
-> +* Only sockets of type `AF_INET`/`AF_INET6`/`AF_NETLINK`/`AF_UNIX` allowed.
-> +* Restricted filesystem access (private `/tmp`, most of the file-system hierachy is mounted read-only, only process directories in `/proc` that are owned by the same user).
-> +
-> +Extensions from `nixpkgs` automatically adjust these settings if needed. If an extension
+Regarding Ada, I've been working on updating all packages released by AdaCore to their 25.0.0 version: #352856. This would get rid of the dependency on Python 3.9, but I don't think that's a priority for 24.11?! Unfortunately that causes quite a few undiagnosed regressions. Consequently, I don't think this is a good fit for 24.11.
 
-Yes, thanks!
+What we could do for 24.11, is upgrading the default gnat version to 13 to match gcc: #352894.
+
+Edit: Done.

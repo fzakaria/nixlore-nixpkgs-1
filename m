@@ -1,15 +1,39 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-watcom-bin: do an unattended instead of a scripted install
-Date: Fri, 01 Nov 2024 16:36:57 +0000
-Message-ID: <352609.c2452191224@nixpkgs.nixlore.dev>
-In-Reply-To: <352609@nixpkgs.nixlore.dev>
-References: <352609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] balena-cli: switch to apple-sdk_12
+Date: Fri, 01 Nov 2024 16:37:00 +0000
+Message-ID: <352909.c2452191489@nixpkgs.nixlore.dev>
+In-Reply-To: <352909@nixpkgs.nixlore.dev>
+References: <352909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352609#issuecomment-2452191224
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352909#issuecomment-2452191489
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@skeuchel Thanks for fixing this! Btw, we can probably do `unzip` instead of running the installer, because it's just a self-extracting ZIP. The only thing needed would be to fix the file permissions afterwards. Binaries are not executable otherwise.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352909`
+
+---
+### `x86_64-linux`
+
+---
+### `aarch64-linux`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- balena-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- balena-cli

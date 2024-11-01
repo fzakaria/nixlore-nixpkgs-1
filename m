@@ -1,13 +1,13 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] s7: init at 11.2-unstable-2024-11-02
-Date: Fri, 01 Nov 2024 14:45:20 +0000
-Message-ID: <326772.rc1825905836@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 20:25:06 +0000
+Message-ID: <326772.rc1826265023@nixpkgs.nixlore.dev>
 In-Reply-To: <326772.rc1825755351@nixpkgs.nixlore.dev>
 References: <326772@nixpkgs.nixlore.dev> <326772.rc1825755351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326772#discussion_r1825905836
-X-GitHub-Login: rc-zb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326772#discussion_r1826265023
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        -DWITH_NOTCURSES -lnotcurses-core \
 > +        -DS7_LOAD_PATH=\"$out/share/s7/scm\"
 
-s7 has two REPLs. `WITH_MAIN` only it builds the older one, `WITH_NOTCURSES` in addition it builds the newer one. The older one has runtime dependencies, which is built with itself in the later commands.
+This is a good comment for in the derivation itself to be fair

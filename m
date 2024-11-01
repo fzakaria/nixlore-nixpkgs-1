@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qrtool: 0.11.5 -> 0.11.6
-Date: Fri, 01 Nov 2024 15:51:56 +0000
-Message-ID: <352335.merged.1730476316@nixpkgs.nixlore.dev>
-In-Reply-To: <352335@nixpkgs.nixlore.dev>
-References: <352335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmer: 4.4.0 -> 5.0.0
+Date: Fri, 01 Nov 2024 15:53:45 +0000
+Message-ID: <352227.c2452113693@nixpkgs.nixlore.dev>
+In-Reply-To: <352227@nixpkgs.nixlore.dev>
+References: <352227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352335
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352227#issuecomment-2452113693
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 524989f6d9bb349c980c1c8785480c93564d5e46.
+Tested running cowsay with various backends.

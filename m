@@ -1,17 +1,33 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/binfmt: Add option to use static emulators when available
-Date: Thu, 31 Oct 2024 20:06:40 +0000
-Message-ID: <334859.c2450722556@nixpkgs.nixlore.dev>
-In-Reply-To: <334859@nixpkgs.nixlore.dev>
-References: <334859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.Ordinal: init at 0.5.3
+Date: Fri, 01 Nov 2024 11:28:51 +0000
+Message-ID: <334904.rc1825720081@nixpkgs.nixlore.dev>
+In-Reply-To: <334904.patch.096986f8d878@nixpkgs.nixlore.dev>
+References: <334904@nixpkgs.nixlore.dev> <334904.patch.096986f8d878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334859#issuecomment-2450722556
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334904#discussion_r1825720081
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/coq-modules/Ordinal/default.nix b/pkgs/development/coq-modules/Ordinal/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  installPhase = ''
+> +    make -f Makefile.coq COQMF_COQLIB=$out/lib/coq/${coq.coq-version}/ install
+> +  '';
+> +  meta = with lib; {
+> +    homepage = "https://github.com/snu-sf/Ordinal";
+> +    description = "Ordinal Numbers in Coq";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ damhiya ];
 
-https://discourse.nixos.org/t/docker-ignoring-platform-when-run-in-nixos/21120/18
+```suggestion
+  meta = {
+    homepage = "https://github.com/snu-sf/Ordinal";
+    description = "Ordinal Numbers in Coq";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ damhiya ];
+```

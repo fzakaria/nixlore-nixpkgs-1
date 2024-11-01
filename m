@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] libarchive: 3.7.4 -> 3.7.6
-Date: Fri, 01 Nov 2024 06:58:58 +0000
-Message-ID: <352800.patch.1803bbe22530@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] Merge release-24.05 into staging-next-24.05
+Date: Fri, 01 Nov 2024 06:58:59 +0000
+Message-ID: <352800.patch.f49b82cea14d@nixpkgs.nixlore.dev>
 In-Reply-To: <352800@nixpkgs.nixlore.dev>
 References: <352800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352800/commits/1803bbe22530813bb8f9b6fe1ebe3986e0140c96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352800/commits/f49b82cea14ddb35741ade5505ca0de465980bf7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3cd51572e3de79080e6ab7da2f6bafd66681f5e5)
----
- pkgs/development/libraries/libarchive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
-index 5e37255d235b..5e4f329e939f 100644
---- a/pkgs/development/libraries/libarchive/default.nix
-+++ b/pkgs/development/libraries/libarchive/default.nix
-@@ -28,13 +28,13 @@
- assert xarSupport -> libxml2 != null;
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libarchive";
--  version = "3.7.4";
-+  version = "3.7.6";
- 
-   src = fetchFromGitHub {
-     owner = "libarchive";
-     repo = "libarchive";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-czNKXHoEn1x4deNErnqp/NZfCglF1CxNoLtZ8tcl394=";
-+    hash = "sha256-smj8JV5irW/StUx/Zp62w5cnlKbF6GRIOSh8i4ocJ8s=";
-   };
- 
-   outputs = [ "out" "lib" "dev" ];
+[nixlore: commit f49b82cea14ddb35741ade5505ca0de465980bf7 is a merge and has no patch of its own.]

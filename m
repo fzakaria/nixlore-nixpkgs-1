@@ -1,10 +1,12 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proxsuite-nlp: 0.8.0 -> 0.10.0
-Date: Fri, 01 Nov 2024 21:01:15 +0000
-Message-ID: <352987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proxsuite-nlp: 0.8.0 -> 0.10.0
+Date: Fri, 01 Nov 2024 21:01:16 +0000
+Message-ID: <352987.patch.c0c69179b51c@nixpkgs.nixlore.dev>
+In-Reply-To: <352987@nixpkgs.nixlore.dev>
+References: <352987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352987/commits/c0c69179b51c32abac167349f055ce7449c99aa7
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,51 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Simple-Robotics/proxsuite-nlp/compare/v0.8.0...v0.10.0
 
 Changelog: https://github.com/Simple-Robotics/proxsuite-nlp/blob/v0.10.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/proxsuite-nlp/package.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352987
-base-commit: 2f02bdd010024c0664650e3fd31f23ed733459a8
+diff --git a/pkgs/by-name/pr/proxsuite-nlp/package.nix b/pkgs/by-name/pr/proxsuite-nlp/package.nix
+index 194ff2fe967d..f522a4c9618a 100644
+--- a/pkgs/by-name/pr/proxsuite-nlp/package.nix
++++ b/pkgs/by-name/pr/proxsuite-nlp/package.nix
+@@ -4,7 +4,6 @@
+   eigenrand,
+   example-robot-data,
+   fetchFromGitHub,
+-  fetchpatch,
+   fmt,
+   fontconfig,
+   graphviz,
+@@ -19,13 +18,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "proxsuite-nlp";
+-  version = "0.8.0";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Simple-Robotics";
+     repo = "proxsuite-nlp";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Dy8+pPTv/B6vVdpGndVOV16WSLiENJfaIrn1+FYwcI0=";
++    hash = "sha256-JWMvPIxmZ5vSVS3nSlhFyNu8hLSVTc7Hdvd4YmE/pI8=";
+   };
+ 
+   outputs = [
+@@ -33,15 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "doc"
+   ];
+ 
+-  patches = [
+-    # Fix use of system jrl-cmakemodules
+-    # This patch was merged upstream and can be removed on next release
+-    (fetchpatch {
+-      url = "https://github.com/Simple-Robotics/proxsuite-nlp/pull/109/commits/9bf741ce6010052a773071472891f42adc6cbbea.patch";
+-      hash = "sha256-sluMVrTw7EXLFa0dqkoZTkpGjKe7zODqIqbJxCdfSwY=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     doxygen

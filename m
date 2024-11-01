@@ -1,34 +1,66 @@
 From: "Philippe Loctaux" <p@philippeloctaux.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add deadbaed
-Date: Fri, 01 Nov 2024 18:37:37 +0000
-Message-ID: <352951.patch.4eceb5ba2fef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bootterm: init at 0.5
+Date: Fri, 01 Nov 2024 18:37:38 +0000
+Message-ID: <352951.patch.d90f320eb26d@nixpkgs.nixlore.dev>
 In-Reply-To: <352951@nixpkgs.nixlore.dev>
 References: <352951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352951/commits/4eceb5ba2fefb816cc6e03970a28d07d646df7e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352951/commits/d90f320eb26dd0f744e060b594175b7ff5479cc5
 X-GitHub-Login: deadbaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/bo/bootterm/package.nix | 41 ++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/bo/bootterm/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 12e0a6996dfa..417c4ed58ebe 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5109,6 +5109,11 @@
-     githubId = 130508846;
-     name = "Elliot Cameron";
-   };
-+  deadbaed = {
-+    name = "Philippe Loctaux";
-+    github = "deadbaed";
-+    githubId = 8809909;
+diff --git a/pkgs/by-name/bo/bootterm/package.nix b/pkgs/by-name/bo/bootterm/package.nix
+new file mode 100644
+index 000000000000..d5eab948805e
+--- /dev/null
++++ b/pkgs/by-name/bo/bootterm/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  testers,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "bootterm";
++  version = "0.5";
++
++  src = fetchFromGitHub {
++    owner = "wtarreau";
++    repo = "bootterm";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-AYpO2Xcd51B2qVUWoyI190BV0pIdA3HfuQJPzJ4yT/U=";
 +  };
-   dearrude = {
-     name = "Ebrahim Nejati";
-     email = "dearrude@tfwno.gf";
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  passthru.tests = {
++    version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      command = "${finalAttrs.meta.mainProgram} -V";
++    };
++  };
++
++  meta = {
++    description = "Simple, reliable and powerful terminal to ease connection to serial ports";
++    longDescription = ''
++      BootTerm is a simple, reliable and powerful terminal designed to
++      ease connection to ephemeral serial ports as found on various SBCs,
++      and typically USB-based ones.
++    '';
++    homepage = "https://github.com/wtarreau/bootterm";
++    license = lib.licenses.mit;
++    mainProgram = "bt";
++    maintainers = with lib.maintainers; [ deadbaed ];
++    platforms = lib.platforms.unix;
++  };
++})

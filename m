@@ -1,54 +1,39 @@
-From: "RedEtherbloom" <RedEtherbloom@users.noreply.github.com>
+From: "RedEtherbloom" <etherbloom+github@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_git-sync:_unstable-2022-03-20_=E2=86=92_unstable-20?= =?utf-8?q?24-02-15_(#352760)?=
-Date: Fri, 01 Nov 2024 03:24:38 +0000
-Message-ID: <352779@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_git-sync:_unstable-2022-03-20_=E2=86=92_unstable-20?= =?utf-8?q?24-02-15_(#352760)?=
+Date: Fri, 01 Nov 2024 03:24:39 +0000
+Message-ID: <352779.patch.9d9d717c3c35@nixpkgs.nixlore.dev>
+In-Reply-To: <352779@nixpkgs.nixlore.dev>
+References: <352779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352779/commits/9d9d717c3c35b53e05fe3056a629e36dc1f7afea
 X-GitHub-Login: RedEtherbloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated version and hash of git-sync to most recent commit(software has no releases).
-
-One of the changes included is a rewrite of the repository cloning and mkdir logic.
-The current version of the package still has the problem that it can't properly clone to locations which contain a whitespace.
-This issue gets fixed via this update.
-
-Closes #352760.
-Affects home-managerr bug [#6023](https://github.com/nix-community/home-manager/issues/6023).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable: (package has no tests)
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).(Unsure if I'm supposed to check this myself. I've read most relevant sections for the PR/commit procedure)
-
 ---
+ pkgs/applications/version-management/git-sync/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352779
-base-commit: 10309cd7f9dea49e8e2738858ced992a36c531ac
+diff --git a/pkgs/applications/version-management/git-sync/default.nix b/pkgs/applications/version-management/git-sync/default.nix
+index 01ac29cf8c56..1534cfb81c1e 100644
+--- a/pkgs/applications/version-management/git-sync/default.nix
++++ b/pkgs/applications/version-management/git-sync/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "git-sync";
+-  version = "unstable-2022-03-20";
++  version = "0-unstable-2024-02-15";
+ 
+   src = fetchFromGitHub {
+     owner = "simonthum";
+     repo = "git-sync";
+-    rev = "8466b77a38b3d5e8b4ed9e3cb1b635e475eeb415";
+-    sha256 = "sha256-8rCwpmHV6wgFCLzPJOKzwN5mG8uD5KIlGFwcgQD+SK4=";
++    rev = "493b0155fb974b477b6ea623d6e41e13ddad8500";
++    hash = "sha256-hsq+kpB+akjbFKBeHMsP8ibrtygEG2Yf2QW9vFFIano=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];

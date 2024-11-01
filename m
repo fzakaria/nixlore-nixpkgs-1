@@ -1,19 +1,29 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "tennox" <tennox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 0.42.3 -> 0.42.4
-Date: Fri, 01 Nov 2024 17:46:33 +0000
-Message-ID: <352883.r2410597528@nixpkgs.nixlore.dev>
-In-Reply-To: <352883@nixpkgs.nixlore.dev>
-References: <352883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] task-keeper: init at 0.27.0
+Date: Fri, 01 Nov 2024 17:49:03 +0000
+Message-ID: <352935.rc1826123353@nixpkgs.nixlore.dev>
+In-Reply-To: <352935.rc1826115670@nixpkgs.nixlore.dev>
+References: <352935@nixpkgs.nixlore.dev> <352935.rc1826115670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352883#pullrequestreview-2410597528
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352935#discussion_r1826123353
+X-GitHub-Login: tennox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ta/task-keeper/package.nix b/pkgs/by-name/ta/task-keeper/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    owner = "tennox";
+> +    repo = "task-keeper";
+> +    rev = "4e39d65d01c44b44ae9876d8a3cb37066ce9f3f7";
+> +    hash = "sha256-l/sqYuFrSDJN4Y9NN2fpkEI7AWctezLRi/pNAkPmHRk=";
+> +  };
+> +
+> +  cargoLock = {
+> +    lockFile = "${./.}/Cargo.lock";
 
-Builds correctly and runs as expected, LGTM
+Oh, nice! :grin: 
 
-Reviewed-by: itepastra <itepastra@users.noreply.github.com>
+Simplified this again by using cargoHash: https://github.com/NixOS/nixpkgs/commit/41b1f2152be7256bf0ecdef2755d7c58192f8fb1

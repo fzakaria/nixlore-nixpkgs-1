@@ -1,49 +1,41 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <js@alien8.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] virtualbox: restore ability to build with Open Watcom (off by default)
-Date: Fri, 01 Nov 2024 16:29:23 +0000
-Message-ID: <352914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Revert "virtualbox: do not use open-watcom-bin"
+Date: Fri, 01 Nov 2024 16:29:24 +0000
+Message-ID: <352914.patch.7111740cfa60@nixpkgs.nixlore.dev>
+In-Reply-To: <352914@nixpkgs.nixlore.dev>
+References: <352914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352914/commits/7111740cfa60b34dd7272a877bd3c995842a49ce
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert #352610 and replace it with a simpler mechanism that doesn't remove the ability to build the BIOS sources with Open Watcom. Being able to build the BIOS sources is important, because otherwise there is no sane of patching them. But I agree that we don't need to pull in Open Watcom for the default build.
-
-While I was here I also fixed the `virtualboxKvm` build for 7.0.22.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 67aa62d45f6d271db7e0ed6e255ce93f5a166814.
 ---
+ pkgs/applications/virtualization/virtualbox/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352914
-base-commit: b6e486730fc875ec79a3dea0f1f46eaf9f6ffa9d
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index b1c04d305393..23e93e8fdf2f 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -49,6 +49,9 @@
+   yasm,
+   glslang,
+   nixosTests,
++  # If open-watcom-bin is not passed, VirtualBox will fall back to use
++  # the shipped alternative sources (assembly).
++  open-watcom-bin,
+   makeself,
+   perl,
+   vulkan-loader,
+@@ -292,6 +295,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ${optionalString (!enableHardening) "--disable-hardening"} \
+       ${optionalString (!enable32bitGuests) "--disable-vmmraw"} \
+       ${optionalString enableWebService "--enable-webservice"} \
++      ${optionalString (open-watcom-bin != null) "--with-ow-dir=${open-watcom-bin}"} \
+       ${optionalString (enableKvm) "--with-kvm"} \
+       ${extraConfigureFlags} \
+       --disable-kmods

@@ -1,15 +1,45 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wakatime-cli: 1.98.5 -> 1.102.3
-Date: Fri, 01 Nov 2024 01:49:18 +0000
-Message-ID: <344517.merged.1730425758@nixpkgs.nixlore.dev>
-In-Reply-To: <344517@nixpkgs.nixlore.dev>
-References: <344517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libfprintd: 1.94.6 -> 1.94.8
+Date: Fri, 01 Nov 2024 09:37:23 +0000
+Message-ID: <344384.c2451594373@nixpkgs.nixlore.dev>
+In-Reply-To: <344384@nixpkgs.nixlore.dev>
+References: <344384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344517
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344384#issuecomment-2451594373
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fb9c58356773f245b01beda9e42a994792238c3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 344384`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- fprintd
+- fprintd-tod
+- fprintd-tod.devdoc
+- fprintd.devdoc
+- libfprint
+- libfprint-2-tod1-vfs0090
+- libfprint.devdoc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- fprintd
+- fprintd-tod
+- fprintd-tod.devdoc
+- fprintd.devdoc
+- libfprint
+- libfprint-2-tod1-vfs0090
+- libfprint.devdoc

@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alienarena: 7.71.6 -> 7.71.7
-Date: Fri, 01 Nov 2024 08:38:13 +0000
-Message-ID: <352815.patch.e951dd2eb00d@nixpkgs.nixlore.dev>
-In-Reply-To: <352815@nixpkgs.nixlore.dev>
-References: <352815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] yabai: refactor new sdk pattern; switch to apple-sdk_15; 7.1.4 -> 7.1.5
+Date: Fri, 01 Nov 2024 08:38:25 +0000
+Message-ID: <352621.rc1825585949@nixpkgs.nixlore.dev>
+In-Reply-To: <352621.rc1825262491@nixpkgs.nixlore.dev>
+References: <352621@nixpkgs.nixlore.dev> <352621.rc1825262491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352815/commits/e951dd2eb00d34996b63d7d8094fd969d231b498
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352621#discussion_r1825585949
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/alienarena/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ya/yabai/package.nix b/pkgs/by-name/ya/yabai/package.nix
+> @@ -56,38 +53,23 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -        --replace-fail "clang" "${stdenv.cc.targetPrefix}clang"
+> -      '';
+> +  postPatch = # bash
+> +    ''
+> +      # aarch64 code is compiled on all targets, which causes our Apple SDK headers to error out.
+> +      # Since multilib doesn't work on darwin i dont know of a better way of handling this.
+> +      substituteInPlace makefile \
+> +      --replace-fail "-arch arm64e" "" \
 
-diff --git a/pkgs/games/alienarena/default.nix b/pkgs/games/alienarena/default.nix
-index dbf74aa4f3b0..1788d68221a5 100644
---- a/pkgs/games/alienarena/default.nix
-+++ b/pkgs/games/alienarena/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "alienarena";
--  version = "7.71.6";
-+  version = "7.71.7";
- 
-   src = fetchFromGitHub {
-     owner = "alienarena";
-     repo = "alienarena";
-     rev = version;
--    hash = "sha256-Dml0VY5VQiWLq8LjItBSzNwJB9L4biJ/nJWmEGtG2ZY=";
-+    hash = "sha256-ri0p/0onI5DU7kDxwdFxRyT1LQLVe89VNEYPXPgilOs=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+The scripting addition on aarch64-darwin need arm64e, here is my try https://github.com/azuwis/nixpkgs/commit/2725afe050575d8c463d9d4b0807c78d5556638a, it builds arm64e code, but scripting addition crashes when run.

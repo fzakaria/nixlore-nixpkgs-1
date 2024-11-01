@@ -1,28 +1,27 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "alexflurieagility" <alexflurieagility@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libogg: allow dependents to find it with cmake
-Date: Fri, 01 Nov 2024 00:48:04 +0000
-Message-ID: <338338.c2451085585@nixpkgs.nixlore.dev>
-In-Reply-To: <338338@nixpkgs.nixlore.dev>
-References: <338338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
+Date: Fri, 01 Nov 2024 03:39:19 +0000
+Message-ID: <338264.rc1825393780@nixpkgs.nixlore.dev>
+In-Reply-To: <338264.rc1817912014@nixpkgs.nixlore.dev>
+References: <338264@nixpkgs.nixlore.dev> <338264.rc1817912014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338338#issuecomment-2451085585
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#discussion_r1825393780
+X-GitHub-Login: alexflurieagility
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @doronbehar, I believe this change removes the shared libraries from the output and breaks `citrix_workspace` as a result.
-
-> ## Building with CMake ##
-> 
+> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
+> @@ -117,8 +101,161 @@ let
 > [...]
->
-> Note that by default cmake generates projects that will build static libraries.
-> To generate projects that will build dynamic library use `BUILD_SHARED_LIBS` option like this:
-> 
->     cmake -G YOUR-PROJECT-GENERATOR -DBUILD_SHARED_LIBS=1 ..
-> 
-> After projects are generated use them as usual
+> +    targetPkgs = _: [ bazelBootstrap ];
+> +    runScript = "bazel";
+> +  };
+> +
+> +  # A FOD that vendors the Bazel dependencies using Bazel's new vendor mode.
+> +  # See https://bazel.build/versions/7.3.0/external/vendor for details.
+> +  # Note that it may be possible to vendor less than the full set of deps in
+> +  # the future, as this is approximately 16GB.
 
-https://gitlab.archlinux.org/archlinux/packaging/packages/libogg/-/blob/main/PKGBUILD?ref_type=heads#L30
+At the time that was written, it was vendoring the entire build rather than just the required targets.

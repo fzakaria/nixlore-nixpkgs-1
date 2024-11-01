@@ -1,39 +1,35 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] torque: add missing zlib build input
-Date: Fri, 01 Nov 2024 21:57:15 +0000
-Message-ID: <352998.patch.4c72d25530a3@nixpkgs.nixlore.dev>
-In-Reply-To: <352998@nixpkgs.nixlore.dev>
-References: <352998@nixpkgs.nixlore.dev>
+Subject: Re: `fpc` in a derivation bypasses the linker wrapper on macOS when `sandbox = false`, resulting in link errors
+Date: Fri, 01 Nov 2024 21:59:25 +0000
+Message-ID: <352655.c2452646840@nixpkgs.nixlore.dev>
+In-Reply-To: <352655@nixpkgs.nixlore.dev>
+References: <352655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352998/commits/4c72d25530a3b5421d26980d2242e38e7230c937
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352655#issuecomment-2452646840
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/servers/computing/torque/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Figured out what's going on - on the GitHub runner, Xcode.app is installed (not just the Command Line Tools) and because `sandbox` defaults to `false` on macOS, `fpc` was able to see the linker inside Xcode and use it before even trying the `PATH`. Passing `-FD${lib.getBin stdenv.cc}/bin` (**Edit**: and `-XR/`) to `fpc` seems to override that and make it use the wrappers, even without changing the `sandbox` setting.
 
-diff --git a/pkgs/servers/computing/torque/default.nix b/pkgs/servers/computing/torque/default.nix
-index 9cf0b9ba0b20..440a7196575a 100644
---- a/pkgs/servers/computing/torque/default.nix
-+++ b/pkgs/servers/computing/torque/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, openssl, flex, bison, pkg-config, groff, libxml2, util-linux
--, coreutils, file, libtool, which, boost, autoreconfHook
-+, coreutils, file, libtool, which, boost, zlib, autoreconfHook
- }:
- 
- stdenv.mkDerivation rec {
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook pkg-config flex bison libxml2 ];
-   buildInputs = [
-     openssl groff libxml2 util-linux libtool
--    which boost
-+    which boost zlib
-   ];
- 
-   enableParallelBuilding = true;
+You can make a simple wrapper to automatically add that to every `fpc` call by doing:
+```nix
+let
+    fpc-wrapper = symlinkJoin {
+        name = "${lib.getName fpc}-wrapper-${lib.getVersion fpc}";
+        paths = [fpc];
+        nativeBuildInputs = [makeBinaryWrapper];
+        postBuild = ''
+            wrapProgram "$out"/bin/fpc --add-flags '-FD${lib.getBin stdenv.cc}/bin -XR/'
+        '';
+    };
+in stdenv.mkDerivation {
+    /* ... */
+    nativeBuildInputs = [fpc-wrapper];
+    /* ... */
+}
+```
+
+I'll leave this open in case it's anything you think needs to be handled automatically somehow, but I'll understand if you decide to close as invalid.

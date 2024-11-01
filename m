@@ -1,15 +1,35 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spire: 1.10.1 -> 1.11.0
-Date: Fri, 01 Nov 2024 13:47:45 +0000
-Message-ID: <351568.merged.1730468865@nixpkgs.nixlore.dev>
-In-Reply-To: <351568@nixpkgs.nixlore.dev>
-References: <351568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] WIP: cudaPackages.hasCudaObjects: init
+Date: Fri, 01 Nov 2024 14:46:20 +0000
+Message-ID: <351679.rc1825907077@nixpkgs.nixlore.dev>
+In-Reply-To: <351679.rc1824293298@nixpkgs.nixlore.dev>
+References: <351679@nixpkgs.nixlore.dev> <351679.rc1824293298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351568
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351679#discussion_r1825907077
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c34654aaa4c10e5f5c47c3122e6c5272551b6ac.
+> diff --git a/pkgs/development/cuda-modules/has-cuda-objects.nix b/pkgs/development/cuda-modules/has-cuda-objects.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +          # we run cuobjdump again since --list-ptx interferes with requiredCapabilities
+> +          if cuobjdump --list-ptx "$fname" 1>/dev/null 2>/dev/null; then
+> +            echo "  Has PTX"
+> +          else
+> +            echo "  Does NOT have PTX"
+> +            all_requirements_found=false
+> +          fi
+> +        ''}
+
+Yes. Currently the test in its current form only checks the exit code of cuobjdump, but for librealsense it prints:
+
+```
+PTX file    1: librealsense2.so.2.56.1.sm_52.ptx
+PTX file    2: librealsense2.so.2.56.2.sm_52.ptx
+PTX file    3: librealsense2.so.2.56.3.sm_52.ptx
+```
+
+which targets sm_52, and thus I assume it is not runtime compiled?

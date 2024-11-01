@@ -1,15 +1,31 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx: Create cryptographically secure htpasswd file
-Date: Fri, 01 Nov 2024 08:09:51 +0000
-Message-ID: <347266.merged.1730448591@nixpkgs.nixlore.dev>
-In-Reply-To: <347266@nixpkgs.nixlore.dev>
-References: <347266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] mpc: 0.34 -> 0.35
+Date: Fri, 01 Nov 2024 09:01:16 +0000
+Message-ID: <347387.c2451547382@nixpkgs.nixlore.dev>
+In-Reply-To: <347387@nixpkgs.nixlore.dev>
+References: <347387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347266
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347387#issuecomment-2451547382
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a1e2ab28412b6951d9d70d307394acbdd36ffa7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 347387`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+  :white_check_mark: 2 packages built:
+
+- clerk
+- mpc

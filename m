@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] Merge staging-next-24.05 into staging-24.05
-Date: Fri, 01 Nov 2024 06:57:43 +0000
-Message-ID: <352800.patch.9bee13eeb2e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] ghostscript: 10.03.1 -> 10.04.0
+Date: Fri, 01 Nov 2024 06:57:44 +0000
+Message-ID: <352800.patch.8acdb01eff0c@nixpkgs.nixlore.dev>
 In-Reply-To: <352800@nixpkgs.nixlore.dev>
 References: <352800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352800/commits/9bee13eeb2e2e3efc13ae0ec5b4732ac2c4bf6f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352800/commits/8acdb01eff0c91ab23d3c1860b9da8865f91d9e9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9bee13eeb2e2e3efc13ae0ec5b4732ac2c4bf6f0 is a merge and has no patch of its own.]
+(cherry picked from commit 18459ab73c27e94f326bd79295e25da1e6d341c1)
+---
+ pkgs/misc/ghostscript/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+index 8410f77d2c07..51fa6cda5dee 100644
+--- a/pkgs/misc/ghostscript/default.nix
++++ b/pkgs/misc/ghostscript/default.nix
+@@ -61,11 +61,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "ghostscript${lib.optionalString x11Support "-with-X"}";
+-  version = "10.03.1";
++  version = "10.04.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${lib.replaceStrings ["."] [""] version}/ghostscript-${version}.tar.xz";
+-    hash = "sha256-FXIS7clrjMxAlHXc4uSYM/tEJ/FQxFUlje2WMsEGq+4=";
++    hash = "sha256-Un7vC2zQTs8cjXoReWxppS00/+Nq/KhqQAcpovwByIc=";
+   };
+ 
+   patches = [

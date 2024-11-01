@@ -1,13 +1,13 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3: proper syntax for Windows patches
-Date: Fri, 01 Nov 2024 18:54:18 +0000
-Message-ID: <351010.rc1826186511@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 19:12:15 +0000
+Message-ID: <351010.rc1826202868@nixpkgs.nixlore.dev>
 In-Reply-To: <351010.rc1825266242@nixpkgs.nixlore.dev>
 References: <351010@nixpkgs.nixlore.dev> <351010.rc1825266242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351010#discussion_r1826186511
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351010#discussion_r1826202868
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  in [
 > -    "${mingw-patch}/*.patch"
 
-I'm trying to run a `git bisect` between master and that commit, but it's not easy to say. A few of the builds are failing because of `mpdecimal` having been a build req at one point, and it not being available on mingw. Let's see what the result of the bisect is, though, to know if it helps or if that false negative is going to interrupt it.
+It must've broke within 30 days

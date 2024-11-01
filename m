@@ -1,49 +1,38 @@
-From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.werkzeug: 3.0.3 -> 3.0.4
-Date: Fri, 01 Nov 2024 06:58:00 +0000
-Message-ID: <352800.patch.8e36f6646717@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] libpcap: 1.10.4 -> 1.10.5
+Date: Fri, 01 Nov 2024 06:58:01 +0000
+Message-ID: <352800.patch.9ae4df1c00ec@nixpkgs.nixlore.dev>
 In-Reply-To: <352800@nixpkgs.nixlore.dev>
 References: <352800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352800/commits/8e36f66467172c0b996eb04a40f5ebb7aa469a92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352800/commits/9ae4df1c00ece2015ca3011d88b06fae4cf80faf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://werkzeug.palletsprojects.com/en/3.0.x/changes/#version-3-0-4
-(cherry picked from commit a9c68ea85747ee9cab28b354bd47ae56808d29d1)
+Changes: https://git.tcpdump.org/libpcap/blob/HEAD:/CHANGES
+(cherry picked from commit dc629a75abe995ff0734bcbe769755cb7985bfd6)
 ---
- pkgs/development/python-modules/werkzeug/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/libpcap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
-index 49d4f1898f83..dbd79284dd6f 100644
---- a/pkgs/development/python-modules/werkzeug/default.nix
-+++ b/pkgs/development/python-modules/werkzeug/default.nix
-@@ -29,19 +29,19 @@
+diff --git a/pkgs/development/libraries/libpcap/default.nix b/pkgs/development/libraries/libpcap/default.nix
+index 7256e4922605..6810671dd7b1 100644
+--- a/pkgs/development/libraries/libpcap/default.nix
++++ b/pkgs/development/libraries/libpcap/default.nix
+@@ -23,11 +23,11 @@
  
- buildPythonPackage rec {
-   pname = "werkzeug";
--  version = "3.0.3";
--  format = "pyproject";
-+  version = "3.0.4";
-+  pyproject = true;
+ stdenv.mkDerivation rec {
+   pname = "libpcap";
+-  version = "1.10.4";
++  version = "1.10.5";
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-CX5b/anwq6jaa4VFFG3vSB0Gqn0yZudEjizM9n3YvRg=";
-+    hash = "sha256-NPI3FQayUN9NT4S/57CSHkdiUldiu9k2YUkJ/iXNcwY=";
+   src = fetchurl {
+     url = "https://www.tcpdump.org/release/${pname}-${version}.tar.gz";
+-    hash = "sha256-7RmgOD+tcuOtQ1/SOdfNgNZJFrhyaVUBWdIORxYOvl8=";
++    hash = "sha256-N87ZChmjAqfzLkWCJKAMNlwReQXCzTWsVEtogKgUiPA=";
    };
  
--  nativeBuildInputs = [ flit-core ];
-+  build-system = [ flit-core ];
- 
--  propagatedBuildInputs = [ markupsafe ];
-+  dependencies = [ markupsafe ];
- 
-   passthru.optional-dependencies = {
-     watchdog = lib.optionals (!stdenv.isDarwin) [
+   buildInputs = lib.optionals stdenv.isLinux [ libnl ]

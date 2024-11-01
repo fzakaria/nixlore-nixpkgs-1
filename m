@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonplus: 0.4.13 -> 0.4.17
-Date: Fri, 01 Nov 2024 21:08:03 +0000
-Message-ID: <342129.closed.1730495283@nixpkgs.nixlore.dev>
-In-Reply-To: <342129@nixpkgs.nixlore.dev>
-References: <342129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catch2_3: 3.7.0 -> 3.7.1
+Date: Fri, 01 Nov 2024 21:11:33 +0000
+Message-ID: <342526.c2452597001@nixpkgs.nixlore.dev>
+In-Reply-To: <342526@nixpkgs.nixlore.dev>
+References: <342526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342526#issuecomment-2452597001
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in #344068.

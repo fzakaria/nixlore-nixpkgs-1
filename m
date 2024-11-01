@@ -1,27 +1,15 @@
-From: "aware70" <aware70@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] supercell-wx: init at 0.4.8
-Date: Fri, 01 Nov 2024 17:10:19 +0000
-Message-ID: <316266.rc1826083103@nixpkgs.nixlore.dev>
-In-Reply-To: <316266.rc1818016671@nixpkgs.nixlore.dev>
-References: <316266@nixpkgs.nixlore.dev> <316266.rc1818016671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adwaita-icon-theme: 46.0 -> 46.2
+Date: Fri, 01 Nov 2024 20:48:54 +0000
+Message-ID: <316416.c2452570277@nixpkgs.nixlore.dev>
+In-Reply-To: <316416@nixpkgs.nixlore.dev>
+References: <316416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316266#discussion_r1826083103
-X-GitHub-Login: aware70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316416#issuecomment-2452570277
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/meteorology/supercell-wx/patches/skip-git-versioning.patch b/pkgs/applications/science/meteorology/supercell-wx/patches/skip-git-versioning.patch
-> @@ -0,0 +1,22 @@
-> [...]
-> +-    
-> +-    if not repo.is_dirty(submodules = False):
-> +-        copyrightYear = datetime.datetime.fromtimestamp(repo.head.commit.committed_date).year
-> +-    else:
-> +-        commitString  = commitString + "+dirty"
-> +-        copyrightYear = datetime.date.today().year
-> ++    commitString = "@rev@"
-> ++    copyrightYear = datetime.date.today().year
-
-@FliegendeWurst I have updated this patch to read the copyright year from the license file.
+Done in https://github.com/NixOS/nixpkgs/commit/605dcb9c5e094eb5186800ba3538cff60a54671d.

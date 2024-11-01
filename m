@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-scissors: init at 2024-10-30
-Date: Fri, 01 Nov 2024 21:52:44 +0000
-Message-ID: <352245.merged.1730497964@nixpkgs.nixlore.dev>
-In-Reply-To: <352245@nixpkgs.nixlore.dev>
-References: <352245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keycloak: 26.0.2 -> 26.0.5
+Date: Fri, 01 Nov 2024 21:58:07 +0000
+Message-ID: <352366.r2410933333@nixpkgs.nixlore.dev>
+In-Reply-To: <352366@nixpkgs.nixlore.dev>
+References: <352366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352245
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352366#pullrequestreview-2410933333
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3aa8a1d04fd35cc98eb735957d280231ae33f2d7.
+Approved.
+
+Tested on my instance too.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

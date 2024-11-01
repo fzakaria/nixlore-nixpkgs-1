@@ -1,60 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.deezer-python: switch to pytest-cov-stub
-Date: Fri, 01 Nov 2024 04:30:47 +0000
-Message-ID: <352785.patch.b84994641ebb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.deezer-python: move tornado to nativeCheckInputs
+Date: Fri, 01 Nov 2024 04:30:48 +0000
+Message-ID: <352785.patch.aab8fb80e66b@nixpkgs.nixlore.dev>
 In-Reply-To: <352785@nixpkgs.nixlore.dev>
 References: <352785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352785/commits/b84994641ebb112bd9544d012fa98044312d511c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352785/commits/aab8fb80e66bbcba3f7eda4954102f4c333533ae
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update disabled
 ---
- .../development/python-modules/deezer-python/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/deezer-python/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/deezer-python/default.nix b/pkgs/development/python-modules/deezer-python/default.nix
-index 2525ab15f0fd..2bd84de62eb2 100644
+index 2bd84de62eb2..78d31ec97224 100644
 --- a/pkgs/development/python-modules/deezer-python/default.nix
 +++ b/pkgs/development/python-modules/deezer-python/default.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   httpx,
-   poetry-core,
-+  pytest-cov-stub,
-   pytest-mock,
-   pytest-vcr,
-   pytestCheckHook,
-@@ -17,7 +18,7 @@ buildPythonPackage rec {
-   version = "7.1.0";
-   pyproject = true;
+@@ -29,10 +29,7 @@ buildPythonPackage rec {
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "browniebroke";
-@@ -26,11 +27,6 @@ buildPythonPackage rec {
-     hash = "sha256-d+cN6f6jw8D+noxyYl/TpDAkeTb8Krt+r0/Ai65cvdU=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail " --cov=deezer" ""
--  '';
--
    build-system = [ poetry-core ];
  
-   dependencies = [
-@@ -40,6 +36,7 @@ buildPythonPackage rec {
+-  dependencies = [
+-    httpx
+-    tornado
+-  ];
++  dependencies = [ httpx ];
  
    nativeCheckInputs = [
      environs
-+    pytest-cov-stub
+@@ -40,6 +37,7 @@ buildPythonPackage rec {
      pytest-mock
      pytest-vcr
      pytestCheckHook
++    tornado
+   ];
+ 
+   pythonImportsCheck = [ "deezer" ];

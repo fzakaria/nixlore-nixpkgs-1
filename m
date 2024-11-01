@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swagger-codegen3: 3.0.59 -> 3.0.62
-Date: Fri, 01 Nov 2024 13:01:47 +0000
-Message-ID: <349000.merged.1730466107@nixpkgs.nixlore.dev>
-In-Reply-To: <349000@nixpkgs.nixlore.dev>
-References: <349000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmg2img: 1.6.7 -> 1.6.7-unstable-2020-12-27
+Date: Fri, 01 Nov 2024 14:16:55 +0000
+Message-ID: <348765.r2410157707@nixpkgs.nixlore.dev>
+In-Reply-To: <348765@nixpkgs.nixlore.dev>
+References: <348765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349000
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348765#pullrequestreview-2410157707
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 283d8a01983680836e92265aaf2450c6c459781f.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

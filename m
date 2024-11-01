@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.10.23.14.49.stable_00 -> 0.2024.10.29.08.02.stable_02
-Date: Fri, 01 Nov 2024 17:30:51 +0000
-Message-ID: <352879.r2410571111@nixpkgs.nixlore.dev>
-In-Reply-To: <352879@nixpkgs.nixlore.dev>
-References: <352879@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: stalwart-mail.webadmin
+Date: Fri, 01 Nov 2024 17:34:56 +0000
+Message-ID: <352874.c2452295150@nixpkgs.nixlore.dev>
+In-Reply-To: <352874@nixpkgs.nixlore.dev>
+References: <352874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352879#pullrequestreview-2410571111
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352874#issuecomment-2452295150
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @onny why are we using `trunk-ng` and not `trunk`? This seems to be a fork of `trunk` but at least in nixpkgs it hasn't been update.
 
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+back then i had more success with `trunk-ng`, but not sure if this is still the case. we might want to switch back to `trunk` if it is the tooling used upstream

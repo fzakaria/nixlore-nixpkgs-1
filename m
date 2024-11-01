@@ -1,28 +1,33 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snet: disable flaky test and other enhancements
-Date: Fri, 01 Nov 2024 17:53:46 +0000
-Message-ID: <347643.rc1826128176@nixpkgs.nixlore.dev>
-In-Reply-To: <347643.patch.35cc8ee6c685@nixpkgs.nixlore.dev>
-References: <347643@nixpkgs.nixlore.dev> <347643.patch.35cc8ee6c685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] objection: init at 1.11.0-unstable-2024-09-13
+Date: Fri, 01 Nov 2024 18:26:36 +0000
+Message-ID: <347930.rc1826160279@nixpkgs.nixlore.dev>
+In-Reply-To: <347930.patch.8f2eb9bab855@nixpkgs.nixlore.dev>
+References: <347930@nixpkgs.nixlore.dev> <347930.patch.8f2eb9bab855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347643#discussion_r1826128176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347930#discussion_r1826160279
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/snet/package.nix b/pkgs/by-name/sn/snet/package.nix
-> @@ -13,6 +17,9 @@ buildGoModule rec {
->  
->    vendorHash = "sha256-dubmCLeD8Fwe1msfLN+5WzdbFkfTRnZDU3F49gjWTS4=";
->  
-> +  # flaky test, random failures
-> +  checkFlags = [ "-skip=TestBloomfilter" ];
+> diff --git a/pkgs/by-name/ob/objection/package.nix b/pkgs/by-name/ob/objection/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    litecli
+> +  ];
 > +
->    meta = with lib; {
+> +  meta = with lib; {
+> +    description = "Runtime mobile exploration toolkit, powered by Frida";
+> +    homepage = "https://github.com/sensepost/objection";
+> +    license = licenses.gpl3;
+> +    maintainers = with maintainers; [ exploitoverload ];
 
 ```suggestion
   meta = {
+    description = "Runtime mobile exploration toolkit, powered by Frida";
+    homepage = "https://github.com/sensepost/objection";
+    license = lib.licenses.gpl3;
+    maintainers = with lib.maintainers; [ exploitoverload ];
 ```
-Add `lib.` below.

@@ -1,15 +1,28 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacsPackages: elpa2nix fails with older Emacs versions
-Date: Fri, 01 Nov 2024 16:33:55 +0000
-Message-ID: <352907.c2452184690@nixpkgs.nixlore.dev>
-In-Reply-To: <352907@nixpkgs.nixlore.dev>
-References: <352907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] composefs: 1.0.6 -> 1.0.7
+Date: Fri, 01 Nov 2024 16:34:03 +0000
+Message-ID: <352913.c2452184915@nixpkgs.nixlore.dev>
+In-Reply-To: <352913@nixpkgs.nixlore.dev>
+References: <352913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352907#issuecomment-2452184690
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352913#issuecomment-2452184915
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting this.  I have proposed https://github.com/NixOS/nixpkgs/pull/352915 as a fix.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352913`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- composefs
+- composefs.dev
+- composefs.lib

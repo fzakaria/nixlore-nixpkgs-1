@@ -1,24 +1,37 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql: use team
-Date: Fri, 01 Nov 2024 16:45:51 +0000
-Message-ID: <352905.rc1826051255@nixpkgs.nixlore.dev>
-In-Reply-To: <352905.patch.c65705940af7@nixpkgs.nixlore.dev>
-References: <352905@nixpkgs.nixlore.dev> <352905.patch.c65705940af7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] various: fix darwin builds by adding libutil dependency
+Date: Fri, 01 Nov 2024 16:47:06 +0000
+Message-ID: <352912.c2452208789@nixpkgs.nixlore.dev>
+In-Reply-To: <352912@nixpkgs.nixlore.dev>
+References: <352912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352905#discussion_r1826051255
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352912#issuecomment-2452208789
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -845,9 +845,10 @@ with lib.maintainers;
->    };
->  
->    postgres = {
-> -    members = [ thoughtpolice ];
-> +    members = [ thoughtpolice ma27 wolfgangwalther ];
->      scope = "Maintain the PostgreSQL package and plugins along with the NixOS module.";
+## `nixpkgs-review` result
 
-Since the scope is about package **and** all plugins, we should add the team to the new `ci/OWNERS` file.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352912`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- yosys-synlig
+
+  :white_check_mark: 8 packages built:
+
+- abduco
+- eternal-terminal
+- fnc
+- mg
+- mtm
+- mtm.terminfo
+- surelog
+- uhdm

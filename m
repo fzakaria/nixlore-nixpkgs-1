@@ -1,35 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pjungkamp" <pjungkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] WIP: cudaPackages.hasCudaObjects: init
-Date: Fri, 01 Nov 2024 14:46:20 +0000
-Message-ID: <351679.rc1825907077@nixpkgs.nixlore.dev>
-In-Reply-To: <351679.rc1824293298@nixpkgs.nixlore.dev>
-References: <351679@nixpkgs.nixlore.dev> <351679.rc1824293298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-db: Add `--with-col` to `configureFlags`
+Date: Fri, 01 Nov 2024 15:03:36 +0000
+Message-ID: <351862.rc1825927391@nixpkgs.nixlore.dev>
+In-Reply-To: <351862.rc1825579458@nixpkgs.nixlore.dev>
+References: <351862@nixpkgs.nixlore.dev> <351862.rc1825579458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351679#discussion_r1825907077
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351862#discussion_r1825927391
+X-GitHub-Login: pjungkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/has-cuda-objects.nix b/pkgs/development/cuda-modules/has-cuda-objects.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +          # we run cuobjdump again since --list-ptx interferes with requiredCapabilities
-> +          if cuobjdump --list-ptx "$fname" 1>/dev/null 2>/dev/null; then
-> +            echo "  Has PTX"
-> +          else
-> +            echo "  Does NOT have PTX"
-> +            all_requirements_found=false
-> +          fi
-> +        ''}
+> diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
+> @@ -58,6 +59,7 @@ stdenv.mkDerivation rec {
+>      "--with-systemdtmpfilesdir=${placeholder "out"}/lib/tmpfiles.d"
+>      "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
+>      "--with-pager=less"
+> +    "--with-col=${util-linuxMinimal}/bin/col"
 
-Yes. Currently the test in its current form only checks the exit code of cuobjdump, but for librealsense it prints:
+The fixup commit now:
+- uses `--with-col=col`
+- adds `util-linuxMinimal` to the `nativeCheckInputs` to make the tests pass
+- adds `util-linuxMinimal` to the `makeWrapper` `--prefix PATH` to avoid man errors when there is no `col` in `PATH`
 
-```
-PTX file    1: librealsense2.so.2.56.1.sm_52.ptx
-PTX file    2: librealsense2.so.2.56.2.sm_52.ptx
-PTX file    3: librealsense2.so.2.56.3.sm_52.ptx
-```
+Not having `util-linuxMinimal` in `makeWrapper` makes e.g. `env PATH=/bin man man | cat` fail. This is a real error that might happen if you use `man <something> | <some process>` in a Nix build sandbox, since `col` is not part of `stdenv`.
 
-which targets sm_52, and thus I assume it is not runtime compiled?
+I honestly don't think that this fixup commit makes sense. Specifying `--with-col=...` in the `configurePhase` essentially makes `col` a hard dependency, that's required for many non-interactive `man` invocations (anything that pipes man stdout output to another process). And if `col` is a hard dependency, we might as well use the absolute path to `col` in the `--with-col=` option instead of adding it to `PATH` through `makeWrapper`....

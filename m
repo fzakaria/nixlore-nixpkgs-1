@@ -1,49 +1,57 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlv-app: fix aarch64 patch
-Date: Fri, 01 Nov 2024 21:44:03 +0000
-Message-ID: <352995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlv-app: fix aarch64 patch
+Date: Fri, 01 Nov 2024 21:44:04 +0000
+Message-ID: <352995.patch.14b06b7b7dd5@nixpkgs.nixlore.dev>
+In-Reply-To: <352995@nixpkgs.nixlore.dev>
+References: <352995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352995/commits/14b06b7b7dd57e631fe24cffd719f9aa1323f05b
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #352882
-
-https://hydra.nixos.org/build/276223917/nixlog/3
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/applications/video/mlv-app/aarch64-flags.patch | 8 ++++----
+ pkgs/applications/video/mlv-app/default.nix         | 5 ++++-
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352995
-base-commit: d4f265a2ed7d4f705a214561d4d58ba5b1563b77
+diff --git a/pkgs/applications/video/mlv-app/aarch64-flags.patch b/pkgs/applications/video/mlv-app/aarch64-flags.patch
+index affd85d2b732..4d26bfdd39d0 100644
+--- a/pkgs/applications/video/mlv-app/aarch64-flags.patch
++++ b/pkgs/applications/video/mlv-app/aarch64-flags.patch
+@@ -2,12 +2,12 @@ diff --git a/platform/qt/MLVApp.pro b/platform/qt/MLVApp.pro
+ index ebdc552..3e37573 100644
+ --- a/platform/qt/MLVApp.pro
+ +++ b/platform/qt/MLVApp.pro
+-@@ -84,7 +84,7 @@ win32{
++@@ -120,7 +120,7 @@ win32{
+ 
+  # Linux
+  linux-g++*{
+--    QMAKE_CFLAGS += -O3 -fopenmp -msse4.1 -mssse3 -msse3 -msse2 -msse -std=c99
+-+    QMAKE_CFLAGS += -O3 -fopenmp -std=c99
+-     QMAKE_CXXFLAGS += -fopenmp
++-    QMAKE_CFLAGS += -O3 -fopenmp -msse4.1 -mssse3 -msse3 -msse2 -msse -std=c99 -ftree-vectorize
+++    QMAKE_CFLAGS += -O3 -fopenmp -std=c99 -ftree-vectorize
++     QMAKE_CXXFLAGS += -fopenmp -std=c++11 -ftree-vectorize
+      LIBS += -lgomp
+  }
+diff --git a/pkgs/applications/video/mlv-app/default.nix b/pkgs/applications/video/mlv-app/default.nix
+index da9f4d5807e1..c4f0f984518e 100644
+--- a/pkgs/applications/video/mlv-app/default.nix
++++ b/pkgs/applications/video/mlv-app/default.nix
+@@ -18,7 +18,10 @@ mkDerivation rec {
+     sha256 = "sha256-RfZXHmWSjZBxNFwQ/bzHppsLS0LauURIdnkAzxAIBcU=";
+   };
+ 
+-  patches = if stdenv.hostPlatform.isAarch64 then ./aarch64-flags.patch else null;
++  patches = lib.optionals stdenv.hostPlatform.isAarch64 [
++    # remove optimization flags with x86 only instruction sets
++    ./aarch64-flags.patch
++  ];
+ 
+   installPhase = ''
+     runHook preInstall

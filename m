@@ -1,27 +1,23 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plymouth-blahaj-theme: init at 1.0.0
-Date: Fri, 01 Nov 2024 11:00:43 +0000
-Message-ID: <348061.rc1825700843@nixpkgs.nixlore.dev>
-In-Reply-To: <348061.patch.78d00070372b@nixpkgs.nixlore.dev>
-References: <348061@nixpkgs.nixlore.dev> <348061.patch.78d00070372b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/roundcube: add example for `database.passwordFile`
+Date: Fri, 01 Nov 2024 11:06:45 +0000
+Message-ID: <348166.rc1825705123@nixpkgs.nixlore.dev>
+In-Reply-To: <348166.patch.7467f7d59f13@nixpkgs.nixlore.dev>
+References: <348166@nixpkgs.nixlore.dev> <348166.patch.7467f7d59f13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348061#discussion_r1825700843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348166#discussion_r1825705123
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plymouth-blahaj-theme/package.nix b/pkgs/by-name/pl/plymouth-blahaj-theme/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  ...
-> +}:
-> +
-> +stdenvNoCC.mkDerivation rec {
-> +  pname = "plymouth-blahaj-theme";
-> +  version = "1.0.0";
-> +
-> +  src = fetchurl {
+> diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
+> @@ -55,7 +55,12 @@ in
+>          default = "";
+>        };
+>        passwordFile = lib.mkOption {
+> -        type = lib.types.str;
+> +        type = lib.types.path;
 
-Please use fetchFromGithub, unless the release tarball significantly differs from the repository content
+You changed the type to path, so you have to update the usage below too.

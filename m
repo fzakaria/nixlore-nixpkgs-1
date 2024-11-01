@@ -1,29 +1,32 @@
 From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
-Date: Fri, 01 Nov 2024 11:59:26 +0000
-Message-ID: <338264.rc1825741520@nixpkgs.nixlore.dev>
-In-Reply-To: <338264.rc1817917603@nixpkgs.nixlore.dev>
-References: <338264@nixpkgs.nixlore.dev> <338264.rc1817917603@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 14:43:26 +0000
+Message-ID: <338264.c2451992582@nixpkgs.nixlore.dev>
+In-Reply-To: <338264@nixpkgs.nixlore.dev>
+References: <338264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#discussion_r1825741520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#issuecomment-2451992582
 X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-> @@ -117,8 +101,161 @@ let
-> [...]
-> +        if stdenv.hostPlatform.system == "x86_64-linux" then
-> +          "sha256-II5R2YjaIejcO4Topdcz1H268eplYsYrW2oLJHKEkYw="
-> +        else if stdenv.hostPlatform.system == "aarch64-linux" then
-> +          "sha256-n8RMKf8OxJsEkcxLe7xZgMu9RyeU58NESFF9F0nLNC4="
-> +        else if stdenv.hostPlatform.system == "aarch64-darwin" then
-> +          "sha256-E6j31Sl+aGs6+Xdx+c0Xi6ryfYZ/ms5/HzIyc3QpMHY="
-> +        else
-> +          # x86_64-darwin
+> For some reason I'm hitting
+>
+> ```
+> ERROR: /build/bazel_UkqwKL5c/out/external/rules_java~~toolchains~remote_java_tools/BUILD:154:10: Creating runfiles tree bazel-out/aarch64-opt-exec-ST-fad1763555eb/bin/external/rules_java~~toolchains~remote_java_tools/ijar_cc_binary.runfiles [for tool] failed: build-runfiles failed: error executing <shell command> command 
+> 
+> ...  java.io.IOException: Cannot run program "/build/bazel_UkqwKL5c/archive/build-runfiles" (in directory "/build/bazel_UkqwKL5c/out/execroot/_main"): error=2, No such file or directory: java.io.IOException: Cannot run program "/build/bazel_UkqwKL5c/archive/build-runfiles" (in directory "/build/bazel_UkqwKL5c/out/execroot/_main"): error=2, No such file or directory
+> ```
+>
+> on `aarch64-linux` when building `bazel_7`, will try to debug later
 
-What I meant is it's ok to only support most popular platforms, but there are more direct ways to express it:
-- here instead of "else # assume x86_64-darwin" do "else if ...darwin case... else fail"
-- and/or platforms meta attribute https://ryantm.github.io/nixpkgs/stdenv/meta/#var-meta-platforms
+extra info is that with `breakpointHook`
+```console
+$ cntr exec ls /
+build  dev  etc  nix  proc  tmp  var
+```
+there seems to be no `/bin/sh` and that makes `build-runfiles` from https://github.com/bazelbuild/bazel/blob/master/scripts/bootstrap/compile.sh#L334 fail :thinking:
+
+Shouldn't be a blocker I guess, if it works on Hydra let it work, if not maybe add aarch64-linux to "badPlatforms" for now

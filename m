@@ -1,15 +1,34 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libogg: allow dependents to find it with cmake
-Date: Fri, 01 Nov 2024 11:02:09 +0000
-Message-ID: <338338.c2451696912@nixpkgs.nixlore.dev>
-In-Reply-To: <338338@nixpkgs.nixlore.dev>
-References: <338338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.weather-card: init at 1.5.0
+Date: Fri, 01 Nov 2024 11:20:20 +0000
+Message-ID: <338239.rc1825714077@nixpkgs.nixlore.dev>
+In-Reply-To: <338239.patch.841dd2b1a0d8@nixpkgs.nixlore.dev>
+References: <338239@nixpkgs.nixlore.dev> <338239.patch.841dd2b1a0d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338338#issuecomment-2451696912
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338239#discussion_r1825714077
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for commenting here, I forgot to link to the PR that fixed it, which is https://github.com/NixOS/nixpkgs/pull/349503 . Unfortunately it is still in `staging`. You can track the progress of it in https://nixpk.gs/pr-tracker.html?pr=349503 .
+> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-card/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Weather Card with animated icons for Home Assistant Lovelace";
+> +    homepage = "https://github.com/bramkragten/weather-card";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ matthiasbeyer ];
+> +    platforms = platforms.all;
+
+```suggestion
+  meta = {
+    description = "Weather Card with animated icons for Home Assistant Lovelace";
+    homepage = "https://github.com/bramkragten/weather-card";
+    license = lib.licenses.asl20;
+    maintainers = with lib.maintainers; [ matthiasbeyer ];
+    platforms = lib.platforms.all;
+```

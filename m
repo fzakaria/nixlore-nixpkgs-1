@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ente-auth: fix build failure because of wrong icon path
-Date: Fri, 01 Nov 2024 10:18:48 +0000
-Message-ID: <352749.rc1825668807@nixpkgs.nixlore.dev>
-In-Reply-To: <352749.patch.586a9433b74a@nixpkgs.nixlore.dev>
-References: <352749@nixpkgs.nixlore.dev> <352749.patch.586a9433b74a@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 10:21:29 +0000
+Message-ID: <352749.rc1825670821@nixpkgs.nixlore.dev>
+In-Reply-To: <352749.rc1825668807@nixpkgs.nixlore.dev>
+References: <352749@nixpkgs.nixlore.dev> <352749.rc1825668807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352749#discussion_r1825668807
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352749#discussion_r1825670821
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,8 +23,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >      install -D $FAV $ICO/ente-auth.png
 
-```suggestion
-    install -D $out/app/ente-auth/data/flutter_assets/assets/icons/auth-icon.png -t $out/share/pixmaps
-```
-
-Delete the below lines about imagemagick. These should be useless
+`ICO` and `FAV` are also used in a for loop right below, I think its cleaner to keep those variables.

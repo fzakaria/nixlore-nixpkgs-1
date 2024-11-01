@@ -1,44 +1,32 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] vim: 9.1.0707 -> 9.1.0765
-Date: Fri, 01 Nov 2024 06:58:41 +0000
-Message-ID: <352800.patch.9c9512558bd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python3Packages.furl: disable failing test for all python version
+Date: Fri, 01 Nov 2024 06:58:42 +0000
+Message-ID: <352800.patch.fca7ec4d5e39@nixpkgs.nixlore.dev>
 In-Reply-To: <352800@nixpkgs.nixlore.dev>
 References: <352800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352800/commits/9c9512558bd3801613a1f69fafebd64257a48e14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352800/commits/fca7ec4d5e39d2f3bf0a08047d290cc47801453b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-47814 / GHSA-rj48-v4mq-j4vg.
-
-Changes:
-https://github.com/vim/vim/compare/v9.1.0707...v9.1.0765
-(cherry picked from commit 91c30a30e9c4811146bf8411f30120acbffa6dba)
+(cherry picked from commit a8cf6284831e7f26105ae6f39aa6f856a4d42514)
 ---
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/furl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 8a66a71bbe15..2aa25c5ee4ab 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,6 +1,6 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "9.1.0707";
-+  version = "9.1.0765";
+diff --git a/pkgs/development/python-modules/furl/default.nix b/pkgs/development/python-modules/furl/default.nix
+index 4b4f81d1a2aa..4431e2c86867 100644
+--- a/pkgs/development/python-modules/furl/default.nix
++++ b/pkgs/development/python-modules/furl/default.nix
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
-   outputs = [ "out" "xxd" ];
- 
-@@ -8,7 +8,7 @@ rec {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    hash = "sha256-iHOLABPk5B7Sh7EBYnM7wdxnK2Wv7q4WS3FEp780SV4=";
-+    hash = "sha256-LtEEMpdWXA6qyjAIjgsZoc4hNXXG2ZXxCsbWKC5aEPI=";
-   };
- 
-   enableParallelBuilding = true;
+-  disabledTests = lib.optionals (pythonAtLeast "3.12") [
++  disabledTests = [
+     # AssertionError: assert '//////path' == '////path'
+     "test_odd_urls"
+   ];

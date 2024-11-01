@@ -1,59 +1,45 @@
-From: "cizra" <cizra@users.noreply.github.com>
+From: "fccapria" <fccapria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: cataclysmDDA.git.curses
-Date: Fri, 01 Nov 2024 20:55:17 +0000
-Message-ID: <352985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprgui: init at 0.1.6
+Date: Fri, 01 Nov 2024 20:57:54 +0000
+Message-ID: <352986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352985
-X-GitHub-Login: cizra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352986
+X-GitHub-Login: fccapria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
 
-Steps to reproduce the behavior:
-`$ nix-shell -I channel:nixpkgs-unstable -p cataclysmDDA.git.curses`
-
-### Build log
-
-```
-g++ -isystem src/third-party -DRELEASE -DBACKTRACE -DLOCALIZE -DPREFIX="/nix/store/wl3a885dxkg691733dldg9szg27vl2yz-cataclysm-dda-git-2022-08-20" -DDATA_DIR_PREFIX -DUSE_HOME_DIR -Os -Wodr -Werror -Wall -Wextra -Wformat-signedness -Wlogical-op -Wmissing-declarations -Wmissing-noreturn -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wpedantic -Wsuggest-override -Wunused-macros -Wzero-as-null-pointer-constant -Wno-unknown-warning-option -Wno-dangling-reference -Wredundant-decls    -fsigned-char  -std=c++14 -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=600 -I/nix/store/5fk6fyzbar5hmrhm5hnjdvvk261afms3-ncurses-6.4-dev/include -MMD -MP -Winvalid-pch -include pch/main-pch.hpp -c src/cata_utility.cpp -o obj/cata_utility.o
-src/cata_utility.cpp:26:10: fatal error: zlib.h: No such file or directory
-   26 | #include "zlib.h"
-      |          ^~~~~~~~
-compilation terminated.
-make: *** [Makefile:954: obj/cata_utility.o] Error 1
-make: *** Waiting for unfinished jobs....
-error: builder for '/nix/store/3dp6q26p1cp3zvkiqlfkzzhm2vczp621-cataclysm-dda-git-2022-08-20.drv' failed with exit code 2;
-```
-
-### Additional context
-
-Tiles version works fine. `cataclysmDDA.bn-git.curses` also builds.
-
-### Notify maintainers
-
-@mnacamura @DeeUnderscore @rardiol 
-
-### Metadata
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.58, NixOS, 24.05 (Uakari), 24.05.6043.64b80bfb316b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - channels(root): `"nixos-24.05, unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- ```
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/352985
+GitHub: https://github.com/NixOS/nixpkgs/pull/352986
+base-commit: b2c036cd1f7af31496cbf29aa251ad6878b003da

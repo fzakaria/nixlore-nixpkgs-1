@@ -1,36 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {febio, febio-studio}: darwin sdk refactor; fix qt 6.8 build
-Date: Fri, 01 Nov 2024 18:32:40 +0000
-Message-ID: <352943.c2452381481@nixpkgs.nixlore.dev>
-In-Reply-To: <352943@nixpkgs.nixlore.dev>
-References: <352943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.langgraph: relax `langgraph-sdk` dependency version
+Date: Fri, 01 Nov 2024 18:37:29 +0000
+Message-ID: <352850.c2452396260@nixpkgs.nixlore.dev>
+In-Reply-To: <352850@nixpkgs.nixlore.dev>
+References: <352850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352943#issuecomment-2452381481
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352850#issuecomment-2452396260
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352943`
-
----
-### `x86_64-linux`
-
----
-### `aarch64-linux`
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- febio
-- febio-studio
-
----
-### `aarch64-darwin`
+Really just trying to bump arrow to 18 in #351411, but there are a bunch of downstream failures.

@@ -1,47 +1,51 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] empty-epsilon: 2024.06.20 -> 2024.08.09
-Date: Fri, 01 Nov 2024 22:36:02 +0000
-Message-ID: <353008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] empty-epsilon: 2024.06.20 -> 2024.08.09
+Date: Fri, 01 Nov 2024 22:36:03 +0000
+Message-ID: <353008.patch.b4832813864c@nixpkgs.nixlore.dev>
+In-Reply-To: <353008@nixpkgs.nixlore.dev>
+References: <353008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353008/commits/b4832813864c4d7e84f3cbeed6d6061013c6dc4f
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version bump allows me to play with Debian users.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/em/empty-epsilon/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353008
-base-commit: 6323b54ea0eaa2cb93c385031f40ef4e183e15b2
+diff --git a/pkgs/by-name/em/empty-epsilon/package.nix b/pkgs/by-name/em/empty-epsilon/package.nix
+index 3a9a38992f9e..5408d1f340d9 100644
+--- a/pkgs/by-name/em/empty-epsilon/package.nix
++++ b/pkgs/by-name/em/empty-epsilon/package.nix
+@@ -2,8 +2,8 @@
+ 
+ let
+   version = {
+-    seriousproton = "2024.06.20";
+-    emptyepsilon = "2024.06.20";
++    seriousproton = "2024.08.09";
++    emptyepsilon = "2024.08.09";
+     basis-universal = "v1_15_update2";
+   };
+ 
+@@ -22,7 +22,7 @@ let
+       owner = "daid";
+       repo = "SeriousProton";
+       rev = "EE-${version.seriousproton}";
+-      hash = "sha256-byLk4ukpj+s74+3K+1wzRTXhe4pKkH0pOSYeVs94muc=";
++      hash = "sha256-B7BUe5rtN/eABJwkuSyn+h1lIHuV/tZUNcGXTyaWIr4=";
+     };
+ 
+     nativeBuildInputs = [ cmake ];
+@@ -52,7 +52,7 @@ stdenv.mkDerivation {
+     owner = "daid";
+     repo = "EmptyEpsilon";
+     rev = "EE-${version.emptyepsilon}";
+-    hash = "sha256-YTZliu1o3LFab43DqmSk/cifxRWZMPxdV4gNoNy8LEk=";
++    hash = "sha256-DxaasUyJa8n0ha8RqAfEnqCVELs5Or0zvIOgcK75TnU=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];

@@ -1,39 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] balena-cli: switch to apple-sdk_12
-Date: Fri, 01 Nov 2024 16:37:00 +0000
-Message-ID: <352909.c2452191489@nixpkgs.nixlore.dev>
-In-Reply-To: <352909@nixpkgs.nixlore.dev>
-References: <352909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dependabot-cli: 1.41.0 -> 1.57.0, pin image dependencies
+Date: Fri, 01 Nov 2024 16:38:06 +0000
+Message-ID: <352866.c2452193334@nixpkgs.nixlore.dev>
+In-Reply-To: <352866@nixpkgs.nixlore.dev>
+References: <352866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352909#issuecomment-2452191489
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352866#issuecomment-2452193334
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352909`
-
----
-### `x86_64-linux`
-
----
-### `aarch64-linux`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- balena-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- balena-cli
+Ah yeah that's fair, I guess let's merge this as is for now, but consider doing that in the future if this becomes more complex, or people demand smaller closure sizes :)

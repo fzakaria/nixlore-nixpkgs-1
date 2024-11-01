@@ -1,45 +1,92 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcalcli: 4.4.0 -> 4.5.1
-Date: Fri, 01 Nov 2024 20:45:50 +0000
-Message-ID: <352984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcalcli: 4.4.0 -> 4.5.1
+Date: Fri, 01 Nov 2024 20:45:51 +0000
+Message-ID: <352984.patch.4e8421966535@nixpkgs.nixlore.dev>
+In-Reply-To: <352984@nixpkgs.nixlore.dev>
+References: <352984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352984/commits/4e84219665352871e1335902977438d2984b865e
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [X] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gc/gcalcli/package.nix | 42 ++++++++++++++---------------
+ 1 file changed, 20 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352984
-base-commit: 4aad3e8c772be76cbbc6fd2530204bf6ff993d1b
+diff --git a/pkgs/by-name/gc/gcalcli/package.nix b/pkgs/by-name/gc/gcalcli/package.nix
+index c9c29cd8e007..e1f51abd82f7 100644
+--- a/pkgs/by-name/gc/gcalcli/package.nix
++++ b/pkgs/by-name/gc/gcalcli/package.nix
+@@ -2,49 +2,47 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  nix-update-script,
+   python3Packages,
+   libnotify,
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "gcalcli";
+-  version = "4.4.0";
++  version = "4.5.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "insanum";
+     repo = "gcalcli";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-X9sgnujHMbmrt7cpcBOvTycIKFz3G2QzNDt3me5GUrQ=";
++    hash = "sha256-FU1EHLQ+/2sOGeeGwONsrV786kHTFfMel7ocBcCe+rI=";
+   };
+ 
+-  postPatch =
+-    ''
+-      # dev dependencies
+-      substituteInPlace pyproject.toml \
+-        --replace-fail "\"google-api-python-client-stubs\"," "" \
+-        --replace-fail "\"types-python-dateutil\"," "" \
+-        --replace-fail "\"types-requests\"," "" \
+-        --replace-fail "\"types-vobject\"," ""
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isLinux ''
+-      substituteInPlace gcalcli/argparsers.py \
+-        --replace-fail "'notify-send" "'${lib.getExe libnotify}"
+-    '';
+-
+-  build-system = with python3Packages; [ setuptools ];
++  updateScript = nix-update-script { };
++
++  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
++    substituteInPlace gcalcli/argparsers.py \
++      --replace-fail "'notify-send" "'${lib.getExe libnotify}"
++  '';
++
++  build-system = with python3Packages; [ setuptools-scm ];
+ 
+   dependencies = with python3Packages; [
+     argcomplete
+-    python-dateutil
++    babel
+     gflags
+-    httplib2
+-    parsedatetime
+-    vobject
+     google-api-python-client
+     google-auth-oauthlib
+-    uritemplate
++    httplib2
+     libnotify
++    parsedatetime
++    platformdirs
++    pydantic
++    python-dateutil
++    truststore
++    uritemplate
++    vobject
+   ];
+ 
+   nativeCheckInputs = with python3Packages; [ pytestCheckHook ];

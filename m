@@ -1,47 +1,80 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "Eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] skeditor: add desktopitem
-Date: Fri, 01 Nov 2024 10:53:39 +0000
-Message-ID: <352836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] skeditor: add desktopitem
+Date: Fri, 01 Nov 2024 10:53:40 +0000
+Message-ID: <352836.patch.311c6fa5c06d@nixpkgs.nixlore.dev>
+In-Reply-To: <352836@nixpkgs.nixlore.dev>
+References: <352836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352836/commits/311c6fa5c06d026e79d658487c5bcd99941f4fe2
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added desktop item to skeditor that I forgot from pr #351582.
+skeditor: fixed formatting
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+skeditor: fix icon
 ---
+ pkgs/by-name/sk/skeditor/package.nix | 34 ++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352836
-base-commit: 283d8a01983680836e92265aaf2450c6c459781f
+diff --git a/pkgs/by-name/sk/skeditor/package.nix b/pkgs/by-name/sk/skeditor/package.nix
+index 57ffd6d6b01e..1e71491844bc 100644
+--- a/pkgs/by-name/sk/skeditor/package.nix
++++ b/pkgs/by-name/sk/skeditor/package.nix
+@@ -3,6 +3,9 @@
+   buildDotnetModule,
+   fetchFromGitHub,
+   dotnetCorePackages,
++  makeDesktopItem,
++  copyDesktopItems,
++  iconConvTools,
+ }:
+ buildDotnetModule rec {
+   pname = "skeditor";
+@@ -22,6 +25,36 @@ buildDotnetModule rec {
+   dotnet-sdk = dotnetCorePackages.sdk_8_0;
+   dotnet-runtime = dotnetCorePackages.runtime_8_0;
+ 
++  nativeBuildInputs = [
++    iconConvTools
++    copyDesktopItems
++  ];
++
++  postInstall = ''
++    icoFileToHiColorTheme SkEditor/Assets/SkEditor.ico skeditor $out
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      desktopName = "SkEditor";
++      exec = meta.main-program;
++      icon = "SkEditor";
++      startupWMClass = "SkEditor";
++      genericName = "Skript Editor";
++      keywords = [
++        "skeditor"
++        "SkEditor"
++      ];
++      categories = [
++        "Utility"
++        "TextEditor"
++        "Development"
++        "IDE"
++      ];
++    })
++  ];
++
+   passthru.updateScript = ./update.sh;
+ 
+   meta = {
+@@ -29,6 +62,7 @@ buildDotnetModule rec {
+     homepage = "https://github.com/SkEditorTeam/SkEditor";
+     changelog = "https://github.com/SkEditorTeam/SkEditor/releases/tag/v${version}";
+     license = lib.licenses.mit;
++    main-program = "SkEditor";
+     maintainers = with lib.maintainers; [ eveeifyeve ];
+   };
+ }

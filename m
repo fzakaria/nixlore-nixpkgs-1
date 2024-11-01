@@ -1,49 +1,127 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] akkoma-frontends: use finalAttrs pattern
-Date: Fri, 01 Nov 2024 19:50:29 +0000
-Message-ID: <352964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] akkoma-frontends: use finalAttrs pattern
+Date: Fri, 01 Nov 2024 19:50:30 +0000
+Message-ID: <352964.patch.18331b243985@nixpkgs.nixlore.dev>
+In-Reply-To: <352964@nixpkgs.nixlore.dev>
+References: <352964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352964/commits/18331b243985af35bad029a88ea012fbf42e1588
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use finalAttrs pattern, allowing for easier overriding.
-
-Also replace remaining uses of `with lib;`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also replace remaining uses of with lib;
 ---
+ pkgs/servers/akkoma/admin-fe/default.nix  | 14 +++++++-------
+ pkgs/servers/akkoma/akkoma-fe/default.nix | 18 +++++++++---------
+ 2 files changed, 16 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352964
-base-commit: 2b2a8530a8c6461205e0a2c7b839d5c7502454c1
+diff --git a/pkgs/servers/akkoma/admin-fe/default.nix b/pkgs/servers/akkoma/admin-fe/default.nix
+index 556525675658..c39b8dfd706c 100644
+--- a/pkgs/servers/akkoma/admin-fe/default.nix
++++ b/pkgs/servers/akkoma/admin-fe/default.nix
+@@ -6,7 +6,7 @@
+ , python3, pkg-config, libsass
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "admin-fe";
+   version = "unstable-2024-04-27";
+ 
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   offlineCache = fetchYarnDeps {
+-    yarnLock = src + "/yarn.lock";
++    yarnLock = finalAttrs.src + "/yarn.lock";
+     hash = "sha256-acF+YuWXlMZMipD5+XJS+K9vVFRz3wB2fZqc3Hd0Bjc=";
+   };
+ 
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+ 
+     export HOME="$(mktemp -d)"
+ 
+-    yarn config --offline set yarn-offline-mirror ${lib.escapeShellArg offlineCache}
++    yarn config --offline set yarn-offline-mirror ${lib.escapeShellArg finalAttrs.offlineCache}
+     fixup-yarn-lock yarn.lock
+     substituteInPlace yarn.lock \
+       --replace-fail '"git://github.com/adobe-webplatform/eve.git#eef80ed"' '"https://github.com/adobe-webplatform/eve.git#eef80ed"'
+@@ -73,10 +73,10 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Admin interface for Akkoma";
+     homepage = "https://akkoma.dev/AkkomaGang/akkoma-fe/";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [ mvs ];
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ mvs ];
+   };
+-}
++})
+diff --git a/pkgs/servers/akkoma/akkoma-fe/default.nix b/pkgs/servers/akkoma/akkoma-fe/default.nix
+index 4c3da1ed9d42..1ea4bc34cbec 100644
+--- a/pkgs/servers/akkoma/akkoma-fe/default.nix
++++ b/pkgs/servers/akkoma/akkoma-fe/default.nix
+@@ -5,7 +5,7 @@
+ , jpegoptim, oxipng, nodePackages
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "akkoma-fe";
+   version = "3.11.0";
+ 
+@@ -13,12 +13,12 @@ stdenv.mkDerivation rec {
+     domain = "akkoma.dev";
+     owner = "AkkomaGang";
+     repo = "akkoma-fe";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-Z7psmIyOo8Rvwcip90JgxLhZ5SkkGB94QInEgm8UOjQ=";
+   };
+ 
+   offlineCache = fetchYarnDeps {
+-    yarnLock = src + "/yarn.lock";
++    yarnLock = finalAttrs.src + "/yarn.lock";
+     hash = "sha256-Uet3zdjLdI4qpiuU4CtW2WwWGcFaOhotLLKfnsAUqho=";
+   };
+ 
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     # Build scripts assume to be used within a Git repository checkout
+-    sed -E -i '/^let commitHash =/,/;$/clet commitHash = "${builtins.substring 0 7 src.rev}";' \
++    sed -E -i '/^let commitHash =/,/;$/clet commitHash = "${builtins.substring 0 7 finalAttrs.src.rev}";' \
+       build/webpack.prod.conf.js
+   '';
+ 
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+ 
+     export HOME="$(mktemp -d)"
+ 
+-    yarn config --offline set yarn-offline-mirror ${lib.escapeShellArg offlineCache}
++    yarn config --offline set yarn-offline-mirror ${lib.escapeShellArg finalAttrs.offlineCache}
+     fixup-yarn-lock yarn.lock
+ 
+     yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
+@@ -73,10 +73,10 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Frontend for Akkoma";
+     homepage = "https://akkoma.dev/AkkomaGang/akkoma-fe/";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [ mvs ];
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ mvs ];
+   };
+-}
++})

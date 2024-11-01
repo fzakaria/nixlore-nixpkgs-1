@@ -1,47 +1,45 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] composefs: 1.0.6 -> 1.0.7
-Date: Fri, 01 Nov 2024 16:29:12 +0000
-Message-ID: <352913.patch.214c684c8312@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] composefs: disable static+shared library building
+Date: Fri, 01 Nov 2024 16:29:13 +0000
+Message-ID: <352913.patch.19e7f777db7d@nixpkgs.nixlore.dev>
 In-Reply-To: <352913@nixpkgs.nixlore.dev>
 References: <352913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352913/commits/214c684c831233466676894e7a043523a370bbeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352913/commits/19e7f777db7db02a96835ea9b2df830ede103729
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/composefs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/composefs/package.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/co/composefs/package.nix b/pkgs/by-name/co/composefs/package.nix
-index 3a08789beffb..e4580110c2e1 100644
+index e4580110c2e1..6d9e0eb45321 100644
 --- a/pkgs/by-name/co/composefs/package.nix
 +++ b/pkgs/by-name/co/composefs/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "composefs";
--  version = "1.0.6";
-+  version = "1.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "composefs";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-9YEY7oTjWwVT2KbzTOOc6sJIGEAkdLSKDf1noF1cYuA=";
-+    hash = "sha256-kbXmDdyRrtsERkUomjZUWP3QC2q27AWUTc/J2jCSXg4=";
-   };
- 
+@@ -35,10 +35,18 @@ stdenv.mkDerivation (finalAttrs: {
    strictDeps = true;
-@@ -74,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "File system for mounting container images";
-     homepage = "https://github.com/containers/composefs";
-     changelog = "https://github.com/containers/composefs/releases/tag/v${finalAttrs.version}";
--    license = with lib.licenses; [ gpl3Plus lgpl21Plus ];
-+    license = with lib.licenses; [ gpl2Only asl20 ];
-     maintainers = with lib.maintainers; [ kiskae ];
-     mainProgram = "mkcomposefs";
-     pkgConfigModules = [ "composefs" ];
+   outputs = [ "out" "lib" "dev" ];
+ 
+-  postPatch = lib.optionalString installExperimentalTools ''
+-    substituteInPlace tools/meson.build \
+-      --replace-fail "install : false" "install : true"
+-  '';
++  postPatch =
++    # 'both_libraries' as an install target always builds both versions.
++    #  This results in double disk usage for normal builds and broken static builds,
++    #  so we replace it with the regular library target.
++    ''
++      substituteInPlace libcomposefs/meson.build \
++        --replace-fail "both_libraries" "library"
++    ''
++    + lib.optionalString installExperimentalTools ''
++      substituteInPlace tools/meson.build \
++        --replace-fail "install : false" "install : true"
++    '';
+ 
+   nativeBuildInputs = [ meson ninja go-md2man pkg-config ];
+   buildInputs = [ openssl ]

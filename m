@@ -1,58 +1,15 @@
-From: "Ivan Babrou" <github@ivan.computer>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] rsync: fix missing ipv6 support (again)
-Date: Fri, 01 Nov 2024 06:59:06 +0000
-Message-ID: <352800.patch.d55d82553d4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] Merge release-24.05 into staging-next-24.05
+Date: Fri, 01 Nov 2024 06:59:07 +0000
+Message-ID: <352800.patch.cc035217772b@nixpkgs.nixlore.dev>
 In-Reply-To: <352800@nixpkgs.nixlore.dev>
 References: <352800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352800/commits/d55d82553d4b13a02c4ef0d64fc5253c50157f5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352800/commits/cc035217772be4269bed152a04c0750879586433
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch was removed in 21604e8d2bf4 despite not being included
-in rsync v3.3.0, which broke IPv6 on at least darwin again.
-
-(cherry picked from commit df5bf2f5f08d9c3ddbb611d09f656020b37addb0)
----
- .../rsync/configure.ac-fix-failing-IPv6-check.patch  | 12 ++++++++++++
- pkgs/applications/networking/sync/rsync/default.nix  |  5 +++++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/applications/networking/sync/rsync/configure.ac-fix-failing-IPv6-check.patch
-
-diff --git a/pkgs/applications/networking/sync/rsync/configure.ac-fix-failing-IPv6-check.patch b/pkgs/applications/networking/sync/rsync/configure.ac-fix-failing-IPv6-check.patch
-new file mode 100644
-index 000000000000..3305653d025f
---- /dev/null
-+++ b/pkgs/applications/networking/sync/rsync/configure.ac-fix-failing-IPv6-check.patch
-@@ -0,0 +1,12 @@
-+diff -rup rsync-3.2.7/configure.sh rsync-3.2.7-fixed/configure.sh
-+--- rsync-3.2.7/configure.sh	2022-10-20 17:57:22
-++++ rsync-3.2.7-fixed/configure.sh	2024-01-01 19:51:58
-+@@ -7706,7 +7706,7 @@ else $as_nop
-+ #include <stdlib.h>
-+ #include <sys/types.h>
-+ #include <sys/socket.h>
-+-main()
-++int main()
-+ {
-+    if (socket(AF_INET6, SOCK_STREAM, 0) < 0)
-+      exit(1);
-diff --git a/pkgs/applications/networking/sync/rsync/default.nix b/pkgs/applications/networking/sync/rsync/default.nix
-index 5216617bf4d1..8e8fbe72696f 100644
---- a/pkgs/applications/networking/sync/rsync/default.nix
-+++ b/pkgs/applications/networking/sync/rsync/default.nix
-@@ -30,6 +30,11 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ perl ];
- 
-+  patches = [
-+    # https://github.com/WayneD/rsync/pull/558
-+    ./configure.ac-fix-failing-IPv6-check.patch
-+  ];
-+
-   buildInputs = [ libiconv zlib popt ]
-     ++ lib.optional enableACLs acl
-     ++ lib.optional enableZstd zstd
+[nixlore: commit cc035217772be4269bed152a04c0750879586433 is a merge and has no patch of its own.]

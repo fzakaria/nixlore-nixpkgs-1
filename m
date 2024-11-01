@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zookeeper: 3.9.2 -> 3.9.3
-Date: Fri, 01 Nov 2024 14:14:18 +0000
-Message-ID: <352351.merged.1730470458@nixpkgs.nixlore.dev>
-In-Reply-To: <352351@nixpkgs.nixlore.dev>
-References: <352351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-docs: 0.18.0 -> 0.19.0
+Date: Fri, 01 Nov 2024 14:22:57 +0000
+Message-ID: <352524.merged.1730470977@nixpkgs.nixlore.dev>
+In-Reply-To: <352524@nixpkgs.nixlore.dev>
+References: <352524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352351
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352524
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fc4934ccdcdbeec168b24fb08174e35f1de0a28.
+Merged into master as 43ba6edbb793e6c0ed2ed49f589ed02cd5ed0220.

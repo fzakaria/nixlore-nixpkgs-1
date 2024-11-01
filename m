@@ -1,68 +1,51 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-web: switch to apple-sdk_11
-Date: Fri, 01 Nov 2024 16:55:05 +0000
-Message-ID: <352923.patch.42412a0dba7c@nixpkgs.nixlore.dev>
-In-Reply-To: <352923@nixpkgs.nixlore.dev>
-References: <352923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] easyaudiosync: 1.1.1 -> 1.1.2
+Date: Fri, 01 Nov 2024 16:58:01 +0000
+Message-ID: <352924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352923/commits/42412a0dba7c06b8da215fbd8b657b2f47ad997d
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352924
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jellyfin-web/package.nix | 24 +++++++-----------------
- 1 file changed, 7 insertions(+), 17 deletions(-)
+Updated to the latest available version.
 
-diff --git a/pkgs/by-name/je/jellyfin-web/package.nix b/pkgs/by-name/je/jellyfin-web/package.nix
-index ee5622baabd6..9abd17ba2fd6 100644
---- a/pkgs/by-name/je/jellyfin-web/package.nix
-+++ b/pkgs/by-name/je/jellyfin-web/package.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   stdenv,
--  overrideSDK,
-   fetchFromGitHub,
-   buildNpmPackage,
-   jellyfin,
-@@ -10,22 +9,10 @@
-   xcbuild,
-   pango,
-   giflib,
--  darwin,
-+  apple-sdk_11,
-+  darwinMinVersionHook,
- }:
--let
--  # node-canvas builds code that requires aligned_alloc,
--  # which on Darwin requires at least the 10.15 SDK
--  stdenv' =
--    if stdenv.hostPlatform.isDarwin then
--      overrideSDK stdenv {
--        darwinMinVersion = "10.15";
--        darwinSdkVersion = "11.0";
--      }
--    else
--      stdenv;
--  buildNpmPackage' = buildNpmPackage.override { stdenv = stdenv'; };
--in
--buildNpmPackage' rec {
-+buildNpmPackage rec {
-   pname = "jellyfin-web";
-   version = "10.9.11";
- 
-@@ -48,7 +35,10 @@ buildNpmPackage' rec {
-     [ pango ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       giflib
--      darwin.apple_sdk.frameworks.CoreText
-+      apple-sdk_11
-+      # node-canvas builds code that requires aligned_alloc,
-+      # which on Darwin requires at least the 10.15 SDK
-+      (darwinMinVersionHook "10.15")
-     ];
- 
-   installPhase = ''
+Removed also unneeded patches.
+
+Changelog: https://github.com/complexlogic/EasyAudioSync/compare/v1.1.1...v1.1.2
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352924
+base-commit: b6e486730fc875ec79a3dea0f1f46eaf9f6ffa9d

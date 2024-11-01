@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "specter42" <specter42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] departure-mono: 1.350 -> 1.422
-Date: Fri, 01 Nov 2024 08:20:17 +0000
-Message-ID: <352748.merged.1730449217@nixpkgs.nixlore.dev>
-In-Reply-To: <352748@nixpkgs.nixlore.dev>
-References: <352748@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_nixos/home-assistant:_I_can't_parse_a_string_in_=E2=80=9Cui?= =?utf-8?q?=5Flovelace.yaml=E2=80=9D_with_an_exclamation_mark_in_it.?=
+Date: Fri, 01 Nov 2024 08:22:24 +0000
+Message-ID: <352651.c2451496359@nixpkgs.nixlore.dev>
+In-Reply-To: <352651@nixpkgs.nixlore.dev>
+References: <352651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352748
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352651#issuecomment-2451496359
+X-GitHub-Login: specter42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6715341f6a8dac1743bd9416f4395224bbfb4cac.
+What a great community! Thank you very much!

@@ -1,27 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] posting: init at 2.0.1
-Date: Fri, 01 Nov 2024 02:19:15 +0000
-Message-ID: <352663.c2451168502@nixpkgs.nixlore.dev>
-In-Reply-To: <352663@nixpkgs.nixlore.dev>
-References: <352663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: add patch to fix `$PATH` for nix-darwin
+Date: Fri, 01 Nov 2024 02:36:20 +0000
+Message-ID: <352666.merged.1730428580@nixpkgs.nixlore.dev>
+In-Reply-To: <352666@nixpkgs.nixlore.dev>
+References: <352666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352663#issuecomment-2451168502
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352666
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352663`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- posting
-- posting.dist
+Merged into master as 344111927ac52be76995f91055540a20ab1d485a.

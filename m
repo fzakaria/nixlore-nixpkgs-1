@@ -1,19 +1,31 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sketchybar: switch to apple-sdk_15
-Date: Fri, 01 Nov 2024 19:47:10 +0000
-Message-ID: <352620.c2452490869@nixpkgs.nixlore.dev>
-In-Reply-To: <352620@nixpkgs.nixlore.dev>
-References: <352620@nixpkgs.nixlore.dev>
+Subject: Build failure: nixosTests.gitlab
+Date: Fri, 01 Nov 2024 19:48:54 +0000
+Message-ID: <352963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352620#issuecomment-2452490869
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352963
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If upstream use availability checks why do we need to set a minimum version?
+`nixosTests.gitlab` is blocking the `nixos-unstable` channel since the last staging-next merge https://github.com/NixOS/nixpkgs/pull/348827
 
-Based on our other conversation, I thought the logic was basically "this should be built with the latest SDK available to get all features, but because they have code that relies on SDK 14 it can't be built by anything lower so that's the minimum we set" ? 
+Log e.g.: https://hydra.nixos.org/build/276947171
 
-Does look like Felix sets a bunch of checks though https://github.com/search?q=repo%3AFelixKratz%2FSketchyBar%20__MAC_OS_X_VERSION_MAX_ALLOWED&type=code but I saw these https://github.com/search?q=repo%3AFelixKratz%2FSketchyBar%20__builtin_available(macOS%2014.0%2C%20*)&type=code that matched our reason for setting it to what was gonna compile but it must be fine if we hadn't been building it with a higher SDK before...
+At a glance, maybe changes in `pkgs/development/interpreters/ruby` `pkgs/development/ruby-modules`
+
+### Notify maintainers
+
+@globin @yayayayaka (though already notified [in chat](https://matrix.to/#/!kjdutkOsheZdjqYmqp:nixos.org/$Z6BlZ9eFbUrMPvt3_rXdHzgpoveDE8HJFXFwfz1UMzM?via=nixos.org&via=matrix.org&via=nixos.dev))
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352963

@@ -1,17 +1,22 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add zstd compression support for llvm 15 and above
-Date: Sun, 13 Oct 2024 14:27:29 +0000
-Message-ID: <274166.c2409001085@nixpkgs.nixlore.dev>
-In-Reply-To: <274166@nixpkgs.nixlore.dev>
-References: <274166@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 11:18:21 +0000
+Message-ID: <274166.rc1825712686@nixpkgs.nixlore.dev>
+In-Reply-To: <274166.rc1426759200@nixpkgs.nixlore.dev>
+References: <274166@nixpkgs.nixlore.dev> <274166.rc1426759200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274166#issuecomment-2409001085
-X-GitHub-Login: SaltyKitkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274166#discussion_r1825712686
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a reason you closed it @SaltyKitkat ? Was there some failure preventing us from doing it?
+> diff --git a/pkgs/development/compilers/llvm/git/llvm/default.nix b/pkgs/development/compilers/llvm/git/llvm/default.nix
+> @@ -17,6 +17,7 @@
+>  , version
+>  , release_version
+>  , zlib
+> +, enableZstd ? true zstd
 
-I just have no time on this recently
+Also, dependencies like this can often be removed if needed via `.override { zstd = null; }` which has the effect of making `"${zstd}"` expand to an empty string (and therefore disappear from the build system's perspective).

@@ -1,29 +1,30 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/26] rPackages: CRAN and BioC update
-Date: Fri, 01 Nov 2024 00:23:26 +0000
-Message-ID: <352754.patch.3546c2f64dd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/26] rPackages.rhdf5: fix build
+Date: Fri, 01 Nov 2024 00:23:27 +0000
+Message-ID: <352754.patch.51755d45fa7a@nixpkgs.nixlore.dev>
 In-Reply-To: <352754@nixpkgs.nixlore.dev>
 References: <352754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352754/commits/3546c2f64dd884856c1f424bd664f25a971d5b91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352754/commits/51755d45fa7aebbd41533aeb4d3f26db974609d6
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../r-modules/bioc-annotation-packages.json   |  1000 +-
- .../r-modules/bioc-experiment-packages.json   |  2094 +-
- pkgs/development/r-modules/bioc-packages.json | 12165 +++++----
- pkgs/development/r-modules/cran-packages.json | 21210 ++++++++++------
- 4 files changed, 22052 insertions(+), 14417 deletions(-)
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-[nixlore: this patch is 3048372 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/r-modules/bioc-annotation-packages.json b/pkgs/development/r-modules/bioc-annotation-packages.json
-diff --git a/pkgs/development/r-modules/bioc-experiment-packages.json b/pkgs/development/r-modules/bioc-experiment-packages.json
-diff --git a/pkgs/development/r-modules/bioc-packages.json b/pkgs/development/r-modules/bioc-packages.json
-diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/3546c2f64dd884856c1f424bd664f25a971d5b91.patch
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 1e5420467e12..d7a5e1917bc9 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1822,6 +1822,7 @@ let
+ 
+     rhdf5= old.rhdf5.overrideAttrs (attrs: {
+       patches = [ ./patches/rhdf5.patch ];
++      env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
+     });
+ 
+     rmarkdown = old.rmarkdown.overrideAttrs (_: {

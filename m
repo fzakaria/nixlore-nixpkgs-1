@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fnlfmt: 0.3.1 -> 0.3.2
-Date: Fri, 01 Nov 2024 02:40:53 +0000
-Message-ID: <348190.closed.1730428853@nixpkgs.nixlore.dev>
-In-Reply-To: <348190@nixpkgs.nixlore.dev>
-References: <348190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.jebbs.plantuml: 2.17.4 -> 2.18.1
+Date: Fri, 01 Nov 2024 03:05:54 +0000
+Message-ID: <348227.merged.1730430354@nixpkgs.nixlore.dev>
+In-Reply-To: <348227@nixpkgs.nixlore.dev>
+References: <348227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348190
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348227
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 678e76558a074cf60928b367d562fbeb22b06273.

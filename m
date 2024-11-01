@@ -1,27 +1,28 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] marimo: 0.9.1 -> 0.9.9
-Date: Fri, 01 Nov 2024 23:04:25 +0000
-Message-ID: <348012.rc1826365007@nixpkgs.nixlore.dev>
-In-Reply-To: <348012.rc1800765373@nixpkgs.nixlore.dev>
-References: <348012@nixpkgs.nixlore.dev> <348012.rc1800765373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
+Date: Fri, 01 Nov 2024 23:15:03 +0000
+Message-ID: <348025.rc1826368411@nixpkgs.nixlore.dev>
+In-Reply-To: <348025.rc1825708539@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev> <348025.rc1825708539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348012#discussion_r1826365007
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1826368411
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/narwhals/default.nix b/pkgs/development/python-modules/narwhals/default.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+> @@ -169,15 +169,21 @@ The build will fail if `shellcheck` finds any issues.
 > [...]
-> +  lib,
-> +  buildPythonPackage,
-> +  fetchPypi,
-> +  pythonOlder,
-> +  hatchling,
-> +}:
-> +let
-> +  pname = "narwhals";
+> -By default, the command to be run will be inferred from the given `package` attribute:
+> -it will check `meta.mainProgram` first, and fall back to `pname` or `name`.
+>  The default argument to the command is `--version`, and the version to be checked will be inferred from the given `package` attribute as well.
+>  
+> +Note: see also:
+> +
+> +- [`versionCheckHook`](#versioncheckhook), an independent hook with similar functionality.
+> +  - [A comparison between both](#versioncheckhook-comparison-testversion)
 
-This PR now conflicts with master
+The texts cite each other.
+The comparison chapter is the best fit for this info.

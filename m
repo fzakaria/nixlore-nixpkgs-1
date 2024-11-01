@@ -1,47 +1,97 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eyedropper: 1.0.0 -> 2.0.1
-Date: Fri, 01 Nov 2024 00:14:32 +0000
-Message-ID: <352751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eyedropper: 1.0.0 -> 2.0.1
+Date: Fri, 01 Nov 2024 00:14:33 +0000
+Message-ID: <352751.patch.09b4aa1dce9a@nixpkgs.nixlore.dev>
+In-Reply-To: <352751@nixpkgs.nixlore.dev>
+References: <352751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352751/commits/09b4aa1dce9ada503a06ae8bb20682a70000c199
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/FineFindus/eyedropper/releases
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ey/eyedropper/package.nix | 49 +++++++++++++-------------
+ 1 file changed, 25 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352751
-base-commit: 8df19efae58d8ee8ac6908f9f9d91ce5c948e026
+diff --git a/pkgs/by-name/ey/eyedropper/package.nix b/pkgs/by-name/ey/eyedropper/package.nix
+index efa60ac32826..e18fe2bb88a0 100644
+--- a/pkgs/by-name/ey/eyedropper/package.nix
++++ b/pkgs/by-name/ey/eyedropper/package.nix
+@@ -1,36 +1,37 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, rustPlatform
+-, cargo
+-, pkg-config
+-, meson
+-, ninja
+-, blueprint-compiler
+-, glib
+-, gtk4
+-, libadwaita
+-, rustc
+-, wrapGAppsHook4
+-, appstream-glib
+-, desktop-file-utils
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rustPlatform,
++  cargo,
++  pkg-config,
++  meson,
++  ninja,
++  blueprint-compiler,
++  glib,
++  gtk4,
++  libadwaita,
++  rustc,
++  wrapGAppsHook4,
++  appstream-glib,
++  desktop-file-utils,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "eyedropper";
+-  version = "1.0.0";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "FineFindus";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-PStQC9n+DTTOiNO9fHUjIkwgvKeA2alVbtX5qfqhTYo=";
++    hash = "sha256-FyGj0180Wn8iIDTdDqnNEvFYegwdWCsCq+hmyTTUIo4=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-WRjoyIoVvOYcw2i/cMycE67iziZ8dvQrZ3EfE2v2jkQ=";
++    hash = "sha256-jXo7Aq+pXWySe6MyH9GCTQVNwbboER7RwJe6Asqbxxc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -52,12 +53,12 @@ stdenv.mkDerivation rec {
+     libadwaita
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Pick and format colors";
+-    mainProgram = "eyedropper";
+     homepage = "https://github.com/FineFindus/eyedropper";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ zendo ];
++    mainProgram = "eyedropper";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ zendo ];
+   };
+ }

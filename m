@@ -1,19 +1,27 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "claha" <claha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/glances: init
-Date: Fri, 01 Nov 2024 01:57:31 +0000
-Message-ID: <303320.r2409346874@nixpkgs.nixlore.dev>
-In-Reply-To: <303320@nixpkgs.nixlore.dev>
-References: <303320@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 07:41:10 +0000
+Message-ID: <303320.rc1825541669@nixpkgs.nixlore.dev>
+In-Reply-To: <303320.rc1825342637@nixpkgs.nixlore.dev>
+References: <303320@nixpkgs.nixlore.dev> <303320.rc1825342637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303320#pullrequestreview-2409346874
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303320#discussion_r1825541669
+X-GitHub-Login: claha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/monitoring/glances.nix b/nixos/modules/services/monitoring/glances.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    systemd.services."glances" = {
+> +      description = "Glances";
+> +      after = [ "network.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        User = "root";
 
-requesting changes for specifically service hardening and a more appropriate service user, the rest of my comments are suggestions / questions.
-
-Thank you for working on this!
+I guess that should be possible (and I like it that way too :)) but I guess that would also require to add some specific capabilities to be able to monitor certain things, I'll see what I can find in the glances code/wiki/doc

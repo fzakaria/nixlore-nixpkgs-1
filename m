@@ -1,40 +1,39 @@
 From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] mg: fix darwin build
-Date: Fri, 01 Nov 2024 16:28:39 +0000
-Message-ID: <352912.patch.dd1a1cc582e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] uhdm: fix darwin build
+Date: Fri, 01 Nov 2024 16:28:40 +0000
+Message-ID: <352912.patch.f6ecf9784cbd@nixpkgs.nixlore.dev>
 In-Reply-To: <352912@nixpkgs.nixlore.dev>
 References: <352912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352912/commits/dd1a1cc582e979c489995a0e625d8c63a3011728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352912/commits/f6ecf9784cbd815c393d155cba36cfa98c5647c2
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/mg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/science/logic/uhdm/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/editors/mg/default.nix b/pkgs/applications/editors/mg/default.nix
-index 121d62219db0..70f5dd604296 100644
---- a/pkgs/applications/editors/mg/default.nix
-+++ b/pkgs/applications/editors/mg/default.nix
-@@ -1,6 +1,6 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, ncurses, buildPackages }:
-+{ lib, stdenv, fetchFromGitHub, pkg-config, ncurses, buildPackages, darwin }:
+diff --git a/pkgs/applications/science/logic/uhdm/default.nix b/pkgs/applications/science/logic/uhdm/default.nix
+index 72b55ffbcd7a..eb078d482732 100644
+--- a/pkgs/applications/science/logic/uhdm/default.nix
++++ b/pkgs/applications/science/logic/uhdm/default.nix
+@@ -5,6 +5,7 @@
+ , python3
+ , capnproto
+ , gtest
++, darwin
+ }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "mg";
-   version = "7.3-unstable-2024-06-04";
+ stdenv.mkDerivation (finalAttrs: {
+@@ -28,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   '';
-   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+     capnproto
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.libutil
+   ];
  
--  buildInputs = [ ncurses ];
-+  buildInputs = [ ncurses ] ++ lib.optional stdenv.isDarwin [ darwin.libutil ];
- 
-   meta = with lib; {
-     description = "Micro GNU/emacs, a portable version of the mg maintained by the OpenBSD team";
+   cmakeFlags = [

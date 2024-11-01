@@ -1,15 +1,15 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_fractal_8_=E2=86=92_9?=
-Date: Fri, 01 Nov 2024 19:23:46 +0000
-Message-ID: <352513.c2452460300@nixpkgs.nixlore.dev>
-In-Reply-To: <352513@nixpkgs.nixlore.dev>
-References: <352513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aichat: 0.22.0 -> 0.23.0
+Date: Fri, 01 Nov 2024 21:19:36 +0000
+Message-ID: <352128.merged.1730495976@nixpkgs.nixlore.dev>
+In-Reply-To: <352128@nixpkgs.nixlore.dev>
+References: <352128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352513#issuecomment-2452460300
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352128
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A merge request is on the way : https://github.com/NixOS/nixpkgs/pull/352922
+Merged into master as 5350077d28d2f52c748b5f1f3f08e5894ee402c4.

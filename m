@@ -1,102 +1,99 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.django-app-helper: init at 3.3.4
-Date: Fri, 01 Nov 2024 10:56:35 +0000
-Message-ID: <352837.patch.7516bbce81f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.django-filer: init at 3.2.3
+Date: Fri, 01 Nov 2024 10:56:36 +0000
+Message-ID: <352837.patch.ddbf22f69c3e@nixpkgs.nixlore.dev>
 In-Reply-To: <352837@nixpkgs.nixlore.dev>
 References: <352837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352837/commits/7516bbce81f2c5b576d6474799ab0548041b2fc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352837/commits/ddbf22f69c3ec63886e4b1f5acc4045ce8c7a343
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-app-helper/default.nix             | 63 +++++++++++++++++++
+ .../python-modules/django-filer/default.nix   | 60 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-app-helper/default.nix
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-filer/default.nix
 
-diff --git a/pkgs/development/python-modules/django-app-helper/default.nix b/pkgs/development/python-modules/django-app-helper/default.nix
+diff --git a/pkgs/development/python-modules/django-filer/default.nix b/pkgs/development/python-modules/django-filer/default.nix
 new file mode 100644
-index 000000000000..f0c829ff05b5
+index 000000000000..e87125cd9514
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-app-helper/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/django-filer/default.nix
+@@ -0,0 +1,60 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  django,
 +  pythonOlder,
++  pytestCheckHook,
++  django-polymorphic,
 +  setuptools,
-+  docopt,
-+  dj-database-url,
 +  python,
-+  django-filer,
-+  six,
++  easy-thumbnails,
++  pillow-heif,
 +  django-app-helper,
++  distutils,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-app-helper";
-+  version = "3.3.4";
++  pname = "django-filer";
++  version = "3.2.3";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "nephila";
-+    repo = "django-app-helper";
++    owner = "django-cms";
++    repo = "django-filer";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-4nFg8B1uxGJVY1jcGr0e2Oi14lqXcFOi0HJ+ogE2ikg=";
++    hash = "sha256-PoUBnfNymighCsGoJE+iu31lxA9wqVXimFPCytQtPLg=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    dj-database-url
-+    docopt
-+    six
++    django
++    django-polymorphic
++    easy-thumbnails
 +  ];
 +
-+  checkInputs = [ django-filer ];
-+
-+  # Tests depend on django-filer, which depends on this package.
-+  # To avoid infinite recursion, we only enable tests when building passthru.tests.
-+  doCheck = false;
-+
-+  checkPhase = ''
-+    ${python.interpreter} helper.py
-+  '';
-+
-+  pythonImportsCheck = [ "app_helper" ];
-+
-+  passthru.tests = {
-+    runTests = django-app-helper.overrideAttrs (_: {
-+      doCheck = true;
-+    });
++  optional-dependencies = {
++    heif = [ pillow-heif ];
 +  };
 +
++  checkInputs = [
++    distutils
++    django-app-helper
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++    ${python.interpreter} tests/settings.py
++    runHook postCheck
++  '';
++
 +  meta = {
-+    description = "Helper for Django applications development";
-+    homepage = "https://django-app-helper.readthedocs.io";
-+    changelog = "https://github.com/nephila/django-app-helper/releases/tag/${version}";
-+    license = lib.licenses.gpl2Only;
++    description = "File management application for Django";
++    homepage = "https://github.com/django-cms/django-filer";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.onny ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eb1a12c33f6a..86051f952ded 100644
+index 86051f952ded..6ca55effdd36 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3333,6 +3333,8 @@ self: super: with self; {
+@@ -3415,6 +3415,8 @@ self: super: with self; {
  
-   django-appconf = callPackage ../development/python-modules/django-appconf { };
+   django-extensions = callPackage ../development/python-modules/django-extensions { };
  
-+  django-app-helper = callPackage ../development/python-modules/django-app-helper { };
++  django-filer = callPackage ../development/python-modules/django-filer { };
 +
-   django-auditlog = callPackage ../development/python-modules/django-auditlog { };
+   django-filter = callPackage ../development/python-modules/django-filter { };
  
-   django-auth-ldap = callPackage ../development/python-modules/django-auth-ldap { };
+   django-formtools = callPackage ../development/python-modules/django-formtools { };

@@ -1,49 +1,114 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.marimo: 0.9.1 -> 0.9.14; fix
-Date: Fri, 01 Nov 2024 23:28:28 +0000
-Message-ID: <353022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.marimo: 0.9.1 -> 0.9.14
+Date: Fri, 01 Nov 2024 23:28:29 +0000
+Message-ID: <353022.patch.a85253320530@nixpkgs.nixlore.dev>
+In-Reply-To: <353022@nixpkgs.nixlore.dev>
+References: <353022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353022/commits/a852533205300a814f4713a1aa6662190f9da49e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/marimo-team/marimo/compare/0.9.1...0.9.14
 
 Changelog: https://github.com/marimo-team/marimo/releases/tag/0.9.14
-
-cc @akshayka @dmadisetti
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/marimo/default.nix         | 39 ++++++++++++-------
+ 1 file changed, 24 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353022
-base-commit: adf93f9ede4f1fbc3b30af7462a2f22f25dcb652
+diff --git a/pkgs/development/python-modules/marimo/default.nix b/pkgs/development/python-modules/marimo/default.nix
+index 07bf6ae8c078..3d135bd357f0 100644
+--- a/pkgs/development/python-modules/marimo/default.nix
++++ b/pkgs/development/python-modules/marimo/default.nix
+@@ -2,13 +2,17 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  pythonOlder,
+-  setuptools,
++
++  # build-system
++  hatchling,
++
++  # dependencies
+   click,
+   docutils,
+   itsdangerous,
+   jedi,
+   markdown,
++  narwhals,
+   packaging,
+   psutil,
+   pygments,
+@@ -19,25 +23,25 @@
+   uvicorn,
+   websockets,
+   pyyaml,
+-  pytestCheckHook,
++
++  # tests
++  versionCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "marimo";
+-  version = "0.9.1";
++  version = "0.9.14";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
++  # The github archive does not include the static assets
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-7sG6i1WusNuCpuaojFXhSfPWCA2/nzHXvMF29ApGTDg=";
++    hash = "sha256-Q3dnRuAS8B4cWvF04GGg5OOZtmAJPKa2fHwnoO2DXDs=";
+   };
+ 
+-  build-system = [ setuptools ];
++  build-system = [ hatchling ];
+ 
+-  # ruff is not packaged as a python module in nixpkgs
+-  pythonRemoveDeps = [ "ruff" ];
++  pythonRelaxDeps = [ "websockets" ];
+ 
+   dependencies = [
+     click
+@@ -45,6 +49,7 @@ buildPythonPackage rec {
+     itsdangerous
+     jedi
+     markdown
++    narwhals
+     packaging
+     psutil
+     pygments
+@@ -57,17 +62,21 @@ buildPythonPackage rec {
+     pyyaml
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+   pythonImportsCheck = [ "marimo" ];
+ 
+-  meta = with lib; {
++  # The pypi archive does not contain tests so we do not use `pytestCheckHook`
++  nativeCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = [ "--version" ];
++
++  meta = {
+     description = "Reactive Python notebook that's reproducible, git-friendly, and deployable as scripts or apps";
+     homepage = "https://github.com/marimo-team/marimo";
+     changelog = "https://github.com/marimo-team/marimo/releases/tag/${version}";
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+     mainProgram = "marimo";
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       akshayka
+       dmadisetti
+     ];

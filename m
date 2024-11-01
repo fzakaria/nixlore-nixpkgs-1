@@ -1,26 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql: use team
-Date: Fri, 01 Nov 2024 18:24:08 +0000
-Message-ID: <352905.rc1826157628@nixpkgs.nixlore.dev>
-In-Reply-To: <352905.rc1826051255@nixpkgs.nixlore.dev>
-References: <352905@nixpkgs.nixlore.dev> <352905.rc1826051255@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: GitKraken 10.4.1 hash mismatch failure on darwin
+Date: Fri, 01 Nov 2024 18:25:42 +0000
+Message-ID: <352944.c2452370639@nixpkgs.nixlore.dev>
+In-Reply-To: <352944@nixpkgs.nixlore.dev>
+References: <352944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352905#discussion_r1826157628
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352944#issuecomment-2452370639
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -845,9 +845,10 @@ with lib.maintainers;
->    };
->  
->    postgres = {
-> -    members = [ thoughtpolice ];
-> +    members = [ thoughtpolice ma27 wolfgangwalther ];
->      scope = "Maintain the PostgreSQL package and plugins along with the NixOS module.";
+Oops, I'm really sorry about that.
 
-Ah, I see, I might have mis-understood the term "team".
+Will take a look at it in a bit!
 
-In any case, we could still add all team members manually to the `ci/OWNERS` file - even me as a non-committer, from what I understood with the OWNERS change.
+Thanks for reporting.

@@ -1,15 +1,27 @@
-From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.alembic: 1.13.1 -> 1.13.3
-Date: Thu, 31 Oct 2024 13:52:34 +0000
-Message-ID: <346409.c2449896667@nixpkgs.nixlore.dev>
-In-Reply-To: <346409@nixpkgs.nixlore.dev>
-References: <346409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gruvbox-kvantum: init at 1.1
+Date: Fri, 01 Nov 2024 02:43:22 +0000
+Message-ID: <346494.rc1825368546@nixpkgs.nixlore.dev>
+In-Reply-To: <346494.patch.4e0dbd3f396a@nixpkgs.nixlore.dev>
+References: <346494@nixpkgs.nixlore.dev> <346494.patch.4e0dbd3f396a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346409#issuecomment-2449896667
-X-GitHub-Login: ShaddyDC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346494#discussion_r1825368546
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, my bad, thanks a bunch!
+> diff --git a/pkgs/by-name/gr/gruvbox-kvantum/package.nix b/pkgs/by-name/gr/gruvbox-kvantum/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    '';
+> +
+> +    meta = with lib; {
+> +      description = "Gruvbox themes for kvantum";
+> +      homepage = "https://github.com/sachnr/gruvbox-kvantum-themes";
+> +      license = licenses.gpl3;
+> +      platforms = platforms.linux;
+> +      maintainers = [ ];
+
+new packages must have maintainers. Add yourself to `maintainers/maintainer-list.nix` if you aren't one.

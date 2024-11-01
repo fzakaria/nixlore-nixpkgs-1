@@ -1,27 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nipeharefa" <nipeharefa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mysql-shell-innovation: 8.4.0 -> 9.0.0,mysql-shell_8: init at 8.4.1,mysql-shell: point to mysql-shell_8
-Date: Fri, 01 Nov 2024 16:12:21 +0000
-Message-ID: <324270.rc1826005929@nixpkgs.nixlore.dev>
-In-Reply-To: <324270.patch.7e47a024dcae@nixpkgs.nixlore.dev>
-References: <324270@nixpkgs.nixlore.dev> <324270.patch.7e47a024dcae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deepsource: init at 0.8.6
+Date: Fri, 01 Nov 2024 16:32:26 +0000
+Message-ID: <324286.rc1826033848@nixpkgs.nixlore.dev>
+In-Reply-To: <324286.rc1825654433@nixpkgs.nixlore.dev>
+References: <324286@nixpkgs.nixlore.dev> <324286.rc1825654433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324270#discussion_r1826005929
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324286#discussion_r1826033848
+X-GitHub-Login: nipeharefa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1052,14 +1052,19 @@ with pkgs;
+> diff --git a/pkgs/by-name/de/deepsource/package.nix b/pkgs/by-name/de/deepsource/package.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +      inherit (darwin.apple_sdk.frameworks) CoreServices;
-> +      antlr = antlr4_10;
-> +      icu =  icu73;
-> +      protobuf = protobuf_24;
-> +    };
-> +  })
-> +  mysql-shell_8
-> +  ;
+> +  src = fetchFromGitHub {
+> +    owner = "DeepSourceCorp";
+> +    repo = "cli";
+> +    rev = "v${version}";
+> +    hash = "sha256-6uNb4cQVerrlW/eUkjmlO1i1YKYX3qaVdo0i5cczt+I=";
+> +  };
+> +
+> +  doCheck = false;
 
-Why did you do it like this instead of normally?
+updated

@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iio-oscilloscope: init at 0.17
-Date: Fri, 01 Nov 2024 11:53:55 +0000
-Message-ID: <280521.rc1825737554@nixpkgs.nixlore.dev>
-In-Reply-To: <280521.patch.b2aa67fb8190@nixpkgs.nixlore.dev>
-References: <280521@nixpkgs.nixlore.dev> <280521.patch.b2aa67fb8190@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 11:54:43 +0000
+Message-ID: <280521.rc1825738137@nixpkgs.nixlore.dev>
+In-Reply-To: <280521.rc1825737554@nixpkgs.nixlore.dev>
+References: <280521@nixpkgs.nixlore.dev> <280521.rc1825737554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280521#discussion_r1825737554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280521#discussion_r1825738137
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +# enable9166 ? true,
 > +# libad9166,
 
-Why are these commented out?
+Nevermind, I see now that libad9166 is not packaged in nixpkgs yet.

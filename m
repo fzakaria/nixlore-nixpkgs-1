@@ -1,27 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
-Date: Fri, 01 Nov 2024 23:26:59 +0000
-Message-ID: <348025.rc1826372595@nixpkgs.nixlore.dev>
-In-Reply-To: <348025.rc1821886696@nixpkgs.nixlore.dev>
-References: <348025@nixpkgs.nixlore.dev> <348025.rc1821886696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marimo: 0.9.1 -> 0.9.9
+Date: Fri, 01 Nov 2024 23:40:41 +0000
+Message-ID: <348012.c2452723924@nixpkgs.nixlore.dev>
+In-Reply-To: <348012@nixpkgs.nixlore.dev>
+References: <348012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1826372595
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348012#issuecomment-2452723924
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
-> @@ -169,15 +169,18 @@ The build will fail if `shellcheck` finds any issues.
-> [...]
->  
-> -NOTE: In most cases, [`versionCheckHook`](#versioncheckhook) should be preferred, but this function is provided and documented here anyway. The motivation for adding either tests would be:
-> +Although being very simple and naive, this test is useful:
->  
-> -- Catch dynamic linking errors and such and missing environment variables that should be added by wrapping.
-> -- Probable protection against accidentally building the wrong version, for example when using an "old" hash in a fixed-output derivation.
-> +- It assures the main program can run.
-> +- It catches dynamic linking errors, missing or malformed environment variables and other runtime errors.
+I missed this PR and opened https://github.com/NixOS/nixpkgs/pull/353022.
 
-Please suggest a better phrasing, since this word was present on the document already.
+- I tried using the github source (which contains tests) but most of them fail (most probably because of network access)
+- Also, some static assets seem to only be available in the pypi archive
+- I explicitly disabled the tests (`doCheck = false`)
+
+Feel free to take my changes if you want, or we can also merge #353022 directly, as you prefer.

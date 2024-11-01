@@ -1,12 +1,12 @@
 From: "JulianFP" <JulianFP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.sphinx-jsonschema: init at 1.19.1
-Date: Fri, 01 Nov 2024 11:51:07 +0000
-Message-ID: <352098.rc1825735570@nixpkgs.nixlore.dev>
-In-Reply-To: <352098.rc1823184716@nixpkgs.nixlore.dev>
-References: <352098@nixpkgs.nixlore.dev> <352098.rc1823184716@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 11:51:23 +0000
+Message-ID: <352098.rc1825735749@nixpkgs.nixlore.dev>
+In-Reply-To: <352098.rc1823185006@nixpkgs.nixlore.dev>
+References: <352098@nixpkgs.nixlore.dev> <352098.rc1823185006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352098#discussion_r1825735570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352098#discussion_r1825735749
 X-GitHub-Login: JulianFP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/sphinx-jsonschema/default.nix b/pkgs/development/python-modules/sphinx-jsonschema/default.nix
 > @@ -0,0 +1,36 @@
 > [...]
-> +  jsonpointer,
-> +  pyyaml,
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "sphinx-jsonschema";
-> +  version = "1.19.1";
-> +
+> +  meta = with lib; {
+> +    description = "A Sphinx extension to display a JSON Schema";
+> +    homepage = "https://github.com/lnoor/sphinx-jsonschema";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [
+> +      JulianFP
+> +    ];
+> +  };
 
-makes sense, added it now
+I see, thanks for the link. Removed the with lib now

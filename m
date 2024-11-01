@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_libspelling_0.2.1_=E2=86=92_0.4.3?=
-Date: Fri, 01 Nov 2024 13:21:16 +0000
-Message-ID: <349477.closed.1730467276@nixpkgs.nixlore.dev>
-In-Reply-To: <349477@nixpkgs.nixlore.dev>
-References: <349477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-problem-detector: 0.8.19 -> 0.8.20
+Date: Fri, 01 Nov 2024 13:21:58 +0000
+Message-ID: <349299.merged.1730467318@nixpkgs.nixlore.dev>
+In-Reply-To: <349299@nixpkgs.nixlore.dev>
+References: <349299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349477
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349299
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as e760c77a8b61eea0b633338cf2dcd55d6a708220.

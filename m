@@ -1,21 +1,26 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
-Date: Fri, 01 Nov 2024 15:02:49 +0000
-Message-ID: <338264.r2410248023@nixpkgs.nixlore.dev>
-In-Reply-To: <338264@nixpkgs.nixlore.dev>
-References: <338264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-fiddle: 0.32.6 -> 0.36.4, fix build and refactor
+Date: Fri, 01 Nov 2024 15:47:53 +0000
+Message-ID: <338158.c2452104427@nixpkgs.nixlore.dev>
+In-Reply-To: <338158@nixpkgs.nixlore.dev>
+References: <338158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#pullrequestreview-2410248023
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338158#issuecomment-2452104427
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Build fails
+> 
+> ```
+> Running phase: configurePhase
+> no configure script, doing nothing
+> /build/source/electron-dist /build/source
+> /build/source
+> substitute(): ERROR: file 'node_modules/@electron/packager/dist/packager.js' does not exist
+> ```
 
-Personally don't see why not merge it even in current shape and bump&improve further later
-
-ZHF is also starting so any regressions might be good to address during that campaign
-
-Reviewed-by: boltzmannrain <boltzmannrain@users.noreply.github.com>
+Looks like it broke because of https://github.com/NixOS/nixpkgs/pull/338093
+Should be pretty easy to fix.

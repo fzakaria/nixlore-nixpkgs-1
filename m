@@ -1,17 +1,18 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ente-auth
-Date: Fri, 01 Nov 2024 12:48:52 +0000
-Message-ID: <352616.c2451820039@nixpkgs.nixlore.dev>
-In-Reply-To: <352616@nixpkgs.nixlore.dev>
-References: <352616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.159.5 -> 0.159.6
+Date: Fri, 01 Nov 2024 12:50:13 +0000
+Message-ID: <352649.c2451821673@nixpkgs.nixlore.dev>
+In-Reply-To: <352649@nixpkgs.nixlore.dev>
+References: <352649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352616#issuecomment-2451820039
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352649#issuecomment-2451821673
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this might be a `lix` issue. It builds fine for me using `nix`. The store path is:
+> Builds and runs on aarch64-darwin
 
-    /nix/store/jb55xa5y1asn8crbj5g8m0zh1pgmshcb-ente-auth-4.0.2
+Cool thanks !
+Actually, a new version is already out. They have been going strong lately !

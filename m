@@ -1,15 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/etcd: undo explicit network declaration
-Date: Fri, 01 Nov 2024 13:27:13 +0000
-Message-ID: <352599.merged.1730467633@nixpkgs.nixlore.dev>
-In-Reply-To: <352599@nixpkgs.nixlore.dev>
-References: <352599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-auth: fix build failure because of wrong icon path
+Date: Fri, 01 Nov 2024 13:31:03 +0000
+Message-ID: <352749.c2451877406@nixpkgs.nixlore.dev>
+In-Reply-To: <352749@nixpkgs.nixlore.dev>
+References: <352749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352599
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352749#issuecomment-2451877406
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8013c944eeb2ac511fc96e3ee02ddfe3bc02f4c0.
+> install: cannot stat '/nix/store/q0ckhxy060rb82714z391xl0gfisqrsp-ente-auth-4.0.2/app/data/flutter_assets/assets/icons/auth-icon.png': No such file or directory
+
+I get this error also with `nix` on both `nixos-unstable-small` and `master`. Tested with:
+
+- nix-2.18.8
+- nix-2.24.9
+- lix-2.90.0
+- lix-2.91.1
+
+(I am also a `lix` user but tested and build in `nix-shell -p nixVersions.nix_2_18` etc)

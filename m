@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/postgresql: set up sandboxing
-Date: Fri, 01 Nov 2024 15:32:04 +0000
-Message-ID: <344925.rc1825961397@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 15:40:53 +0000
+Message-ID: <344925.rc1825970914@nixpkgs.nixlore.dev>
 In-Reply-To: <344925.rc1825913606@nixpkgs.nixlore.dev>
 References: <344925@nixpkgs.nixlore.dev> <344925.rc1825913606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#discussion_r1825961397
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#discussion_r1825970914
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +Extensions from `nixpkgs` automatically adjust these settings if needed. If an extension
 
-Done. Does this look better now?
+Yes, thanks!

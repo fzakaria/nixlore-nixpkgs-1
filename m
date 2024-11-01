@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmer: 4.4.0 -> 5.0.0
-Date: Fri, 01 Nov 2024 15:53:51 +0000
-Message-ID: <352227.merged.1730476431@nixpkgs.nixlore.dev>
-In-Reply-To: <352227@nixpkgs.nixlore.dev>
-References: <352227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] telegram-desktop: port derivation improvements from kotatogram-desktop
+Date: Fri, 01 Nov 2024 16:03:23 +0000
+Message-ID: <352359.c2452129549@nixpkgs.nixlore.dev>
+In-Reply-To: <352359@nixpkgs.nixlore.dev>
+References: <352359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352227
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352359#issuecomment-2452129549
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cec51499e66ed095bae41990023f2f3d7e80f05.
+Ok, added a toggle to build without webkitgtk so that just kotatogram can continue to use the wrapper

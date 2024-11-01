@@ -1,27 +1,16 @@
-From: "theneosloth" <theneosloth@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] tclPackages.jimlib: init at 0.16.0
-Date: Fri, 01 Nov 2024 00:41:45 +0000
-Message-ID: <352558.rc1825312329@nixpkgs.nixlore.dev>
-In-Reply-To: <352558.rc1824128638@nixpkgs.nixlore.dev>
-References: <352558@nixpkgs.nixlore.dev> <352558.rc1824128638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sketchybar: use the new apple-sdk
+Date: Fri, 01 Nov 2024 00:56:04 +0000
+Message-ID: <352647.c2451096531@nixpkgs.nixlore.dev>
+In-Reply-To: <352647@nixpkgs.nixlore.dev>
+References: <352647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352558#discussion_r1825312329
-X-GitHub-Login: theneosloth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352647#issuecomment-2451096531
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tcl-modules/by-name/ji/jimlib/package.nix b/pkgs/development/tcl-modules/by-name/ji/jimlib/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  lib,
-> +  fetchFromGitLab,
-> +  mkTclDerivation,
-> +}:
-> +
-> +mkTclDerivation rec {
-> +  pname = "jimlib";
-> +  version = "0.15.0-unstable-2024-10-31";
-
-Updated and set rev to use the new tag
+for some reason i can't select you as a reviewer either
+https://github.com/user-attachments/assets/6c90970d-5206-48e2-a28f-710523e3c637

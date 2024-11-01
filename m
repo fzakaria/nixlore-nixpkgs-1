@@ -1,47 +1,44 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.jupysql: disable broken tests due to duckdb>=1.1.0
-Date: Fri, 01 Nov 2024 12:46:15 +0000
-Message-ID: <352864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.jupysql: disable broken tests due to duckdb>=1.1.0
+Date: Fri, 01 Nov 2024 12:46:16 +0000
+Message-ID: <352864.patch.e7998d1f1f6b@nixpkgs.nixlore.dev>
+In-Reply-To: <352864@nixpkgs.nixlore.dev>
+References: <352864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352864/commits/e7998d1f1f6bb91386e6fa95cac0d13304b48e6e
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable a few tests for `jupysql` seemingly caused by later versions of duckdb (>=1.1.0)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/jupysql/default.nix            | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352864
-base-commit: 5d3e027d1d654786b06dd4065335fb5e5cb4504b
+diff --git a/pkgs/development/python-modules/jupysql/default.nix b/pkgs/development/python-modules/jupysql/default.nix
+index 350c2e43c8f2..01fa1c0f3163 100644
+--- a/pkgs/development/python-modules/jupysql/default.nix
++++ b/pkgs/development/python-modules/jupysql/default.nix
+@@ -84,6 +84,21 @@ buildPythonPackage rec {
+   disabledTests = [
+     # AttributeError: 'DataFrame' object has no attribute 'frame_equal'
+     "test_resultset_polars_dataframe"
++    # all of these are broken with later versions of duckdb; see
++    # https://github.com/ploomber/jupysql/issues/1030
++    "test_resultset_getitem"
++    "test_resultset_dict"
++    "test_resultset_len"
++    "test_resultset_dicts"
++    "test_resultset_dataframe"
++    "test_resultset_csv"
++    "test_resultset_str"
++    "test_resultset_repr_html_when_feedback_is_2"
++    "test_resultset_repr_html_with_reduced_feedback"
++    "test_invalid_operation_error"
++    "test_resultset_config_autolimit_dict"
++    # fails due to strict warnings
++    "test_calling_legacy_plotting_functions_displays_warning"
+   ];
+ 
+   disabledTestPaths = [

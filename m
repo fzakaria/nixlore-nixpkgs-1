@@ -1,51 +1,93 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] riffdiff: 3.3.3 -> 3.3.6
-Date: Fri, 01 Nov 2024 17:14:25 +0000
-Message-ID: <352930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] riffdiff: migrate to by-name
+Date: Fri, 01 Nov 2024 17:14:26 +0000
+Message-ID: <352930.patch.ac04a3ca253b@nixpkgs.nixlore.dev>
+In-Reply-To: <352930@nixpkgs.nixlore.dev>
+References: <352930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352930/commits/ac04a3ca253baa9558639ab9a03f44a000a0816c
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a build failure that appeared in [staging-next](https://hydra.nixos.org/build/275755038)
-
-Diff: https://github.com/walles/riff/compare/refs/tags/3.3.3...3.3.6
-
-Changelog: https://github.com/walles/riff/releases/tag/3.3.6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ri/riffdiff/package.nix | 23 +++++++++++++++++++++++
+ pkgs/tools/text/riffdiff/default.nix | 23 -----------------------
+ pkgs/top-level/all-packages.nix      |  2 --
+ 3 files changed, 23 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/by-name/ri/riffdiff/package.nix
+ delete mode 100644 pkgs/tools/text/riffdiff/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352930
-base-commit: d6123f86ed7b907a37649fd84995438d6010ee28
+diff --git a/pkgs/by-name/ri/riffdiff/package.nix b/pkgs/by-name/ri/riffdiff/package.nix
+new file mode 100644
+index 000000000000..481a75e1bd12
+--- /dev/null
++++ b/pkgs/by-name/ri/riffdiff/package.nix
+@@ -0,0 +1,23 @@
++{ lib, rustPlatform, fetchFromGitHub }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "riffdiff";
++  version = "3.3.3";
++
++  src = fetchFromGitHub {
++    owner = "walles";
++    repo = "riff";
++    rev = version;
++    hash = "sha256-IdYQ8vD3ZIzqdNY4JtR8f2huV/DWOhV8FUn7tuRe7IQ=";
++  };
++
++  cargoHash = "sha256-1on4CTstEvjNLtk1RG6dcNl0XhaPYAy+U0DYn/aVzEg=";
++
++  meta = with lib; {
++    description = "Diff filter highlighting which line parts have changed";
++    homepage = "https://github.com/walles/riff";
++    license = licenses.mit;
++    maintainers = with maintainers; [ johnpyp ];
++    mainProgram = "riff";
++  };
++}
+diff --git a/pkgs/tools/text/riffdiff/default.nix b/pkgs/tools/text/riffdiff/default.nix
+deleted file mode 100644
+index 481a75e1bd12..000000000000
+--- a/pkgs/tools/text/riffdiff/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib, rustPlatform, fetchFromGitHub }:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "riffdiff";
+-  version = "3.3.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "walles";
+-    repo = "riff";
+-    rev = version;
+-    hash = "sha256-IdYQ8vD3ZIzqdNY4JtR8f2huV/DWOhV8FUn7tuRe7IQ=";
+-  };
+-
+-  cargoHash = "sha256-1on4CTstEvjNLtk1RG6dcNl0XhaPYAy+U0DYn/aVzEg=";
+-
+-  meta = with lib; {
+-    description = "Diff filter highlighting which line parts have changed";
+-    homepage = "https://github.com/walles/riff";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ johnpyp ];
+-    mainProgram = "riff";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a1f7c2b7d27e..34bef17b5252 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18186,8 +18186,6 @@ with pkgs;
+ 
+   riff = callPackage ../development/tools/misc/riff { };
+ 
+-  riffdiff = callPackage ../tools/text/riffdiff {};
+-
+   rman = callPackage ../development/tools/misc/rman { };
+ 
+   rnginline = with python3Packages; toPythonApplication rnginline;

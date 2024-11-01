@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nginx: report actual vhosts name in assertions/warnings
-Date: Fri, 01 Nov 2024 15:27:54 +0000
-Message-ID: <345913.r2410294115@nixpkgs.nixlore.dev>
-In-Reply-To: <345913@nixpkgs.nixlore.dev>
-References: <345913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netpbm: 11.7.1 -> 11.8.1
+Date: Fri, 01 Nov 2024 17:28:18 +0000
+Message-ID: <345725.closed.1730482098@nixpkgs.nixlore.dev>
+In-Reply-To: <345725@nixpkgs.nixlore.dev>
+References: <345725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345913#pullrequestreview-2410294115
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345725
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed without merging.

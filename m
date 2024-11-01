@@ -1,51 +1,60 @@
-From: "tennox" <tennox@users.noreply.github.com>
+From: "Manu [tennox]" <tennox+git@txlab.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] task-keeper: init at 0.27.0
-Date: Fri, 01 Nov 2024 17:37:17 +0000
-Message-ID: <352935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] task-keeper: init at 0.27.0
+Date: Fri, 01 Nov 2024 17:37:18 +0000
+Message-ID: <352935.patch.f6751bc435bd@nixpkgs.nixlore.dev>
+In-Reply-To: <352935@nixpkgs.nixlore.dev>
+References: <352935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352935/commits/f6751bc435bdf00ffb6e1819cb4e176698556703
 X-GitHub-Login: tennox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-start over & clean up for https://github.com/NixOS/nixpkgs/pull/236516
-
-Adding package: [task-keeper](https://github.com/linux-china/task-keeper)
-
-**tk(Task Keeper)** is a tool to manage tasks from different task files, such as Makefile,justfile, package.json , deno.jso, .fleet/run.json etc, and call tasks from different project management tools, such as Apache Maven, Gradle, Cargo and npm etc.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+clean restart & squash for https://github.com/NixOS/nixpkgs/pull/236516
 ---
+ pkgs/by-name/ta/task-keeper/package.nix | 34 +++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ta/task-keeper/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352935
-base-commit: d957d4029c99044fd81b91a79651cdefbc4da980
+diff --git a/pkgs/by-name/ta/task-keeper/package.nix b/pkgs/by-name/ta/task-keeper/package.nix
+new file mode 100644
+index 000000000000..0e9d3916e07a
+--- /dev/null
++++ b/pkgs/by-name/ta/task-keeper/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  openssl,
++  pkg-config,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "task-keeper";
++  version = "0.27.0";
++
++  src = fetchFromGitHub {
++    owner = "linux-china";
++    repo = "task-keeper";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-lcwWl1ycMSmHgYT4m+CofwefqnjxjvuJkcv1Pe0OtEo=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ openssl ];
++  cargoHash = "sha256-OVDwaMpA2gw0asdQ+yNRKmcmXLs+ddJI/lodewXujro=";
++
++  # tests depend on many packages (java, node, python, sbt, ...) - which I'm not currently willing to set up 😅
++  doCheck = false;
++
++  meta = {
++    homepage = "https://github.com/linux-china/task-keeper";
++    description = "CLI to manage tasks from different task runners or package managers";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ tennox ];
++    mainProgram = "tk";
++  };
++}

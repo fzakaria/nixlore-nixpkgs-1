@@ -1,15 +1,19 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pyinfra
-Date: Fri, 01 Nov 2024 02:08:04 +0000
-Message-ID: <350559.closed.1730426884@nixpkgs.nixlore.dev>
-In-Reply-To: <350559@nixpkgs.nixlore.dev>
-References: <350559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/calibre-web: customize data directory
+Date: Fri, 01 Nov 2024 10:56:11 +0000
+Message-ID: <350617.r2409876681@nixpkgs.nixlore.dev>
+In-Reply-To: <350617@nixpkgs.nixlore.dev>
+References: <350617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350559
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350617#pullrequestreview-2409876681
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Seems reasonable
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

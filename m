@@ -1,17 +1,21 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pycurl: fix darwin build
-Date: Fri, 01 Nov 2024 17:06:47 +0000
-Message-ID: <351043.c2452249148@nixpkgs.nixlore.dev>
-In-Reply-To: <351043@nixpkgs.nixlore.dev>
-References: <351043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edopro: Fixups
+Date: Fri, 01 Nov 2024 17:36:50 +0000
+Message-ID: <350820.rc1826110762@nixpkgs.nixlore.dev>
+In-Reply-To: <350820.rc1815314844@nixpkgs.nixlore.dev>
+References: <350820@nixpkgs.nixlore.dev> <350820.rc1815314844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351043#issuecomment-2452249148
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350820#discussion_r1826110762
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://cache.nixos.org/log/0c1ibhrl8abcf0hfv33cckmvjsl7nnjb-python3.12-pycurl-7.45.3.drv
+> diff --git a/pkgs/by-name/ed/edopro/update.py b/pkgs/by-name/ed/edopro/update.py
+> @@ -1,5 +1,5 @@
+>  #!/usr/bin/env nix-shell
+> -#! nix-shell -i python -p nix-prefetch-github python3Packages.githubkit
+> +#! nix-shell -i python -p nix-prefetch-github nix-prefetch-scripts python3Packages.githubkit
 
-is the error log from the bug that is fixed in this PR.
+Interesting, It worked perfectly for me. But it's fine I don't really care.

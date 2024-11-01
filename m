@@ -1,17 +1,27 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyamlboot.tests: fix the eval
-Date: Fri, 01 Nov 2024 10:48:45 +0000
-Message-ID: <352825.r2409868192@nixpkgs.nixlore.dev>
-In-Reply-To: <352825@nixpkgs.nixlore.dev>
-References: <352825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synchrony: init at 2.4.5
+Date: Fri, 01 Nov 2024 10:49:42 +0000
+Message-ID: <352833.rc1825692909@nixpkgs.nixlore.dev>
+In-Reply-To: <352833.patch.a9ffe7e3e5f1@nixpkgs.nixlore.dev>
+References: <352833@nixpkgs.nixlore.dev> <352833.patch.a9ffe7e3e5f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352825#pullrequestreview-2409868192
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352833#discussion_r1825692909
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sy/synchrony/package.nix b/pkgs/by-name/sy/synchrony/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +
+> +    runHook postFixup
+> +  '';
+> +
+> +  passthru = {
+> +    tests.deobfuscate =
+> +      let
+> +        obfuscated = fetchurl {
 
-Reviewed-by: genga898 <genga898@users.noreply.github.com>
+Why not fetch both obfuscated and deobfuscated?

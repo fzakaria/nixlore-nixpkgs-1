@@ -1,15 +1,29 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.enaml: 0.17.0 -> 0.18.0
-Date: Fri, 01 Nov 2024 07:02:36 +0000
-Message-ID: <351979.merged.1730444556@nixpkgs.nixlore.dev>
-In-Reply-To: <351979@nixpkgs.nixlore.dev>
-References: <351979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.kalshi-python: init at 2.0.0
+Date: Fri, 01 Nov 2024 07:17:32 +0000
+Message-ID: <352048.c2451419675@nixpkgs.nixlore.dev>
+In-Reply-To: <352048@nixpkgs.nixlore.dev>
+References: <352048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351979
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352048#issuecomment-2451419675
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49b7c226905a83ab410f1a720ef9d8858ec99d54.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352048`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.kalshi-python
+- python311Packages.kalshi-python.dist
+- python312Packages.kalshi-python
+- python312Packages.kalshi-python.dist

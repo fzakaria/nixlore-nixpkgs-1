@@ -1,88 +1,52 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Investigating the behaviour of dependency fetchers and builders that use them
-Date: Fri, 01 Nov 2024 18:06:05 +0000
-Message-ID: <352941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pysatochip: fix build
+Date: Fri, 01 Nov 2024 18:06:25 +0000
+Message-ID: <352942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352941
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352942
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue lists the behaviour of some of the fetchers provided by nixpkgs and the hooks/builders that use them.
+depends on #352828
 
-Ideally, we would make some of these things more consistent, e.g. output naming, phases
+ZHF: https://github.com/NixOS/nixpkgs/issues/352882
 
-It would be good if we could reach some consensus about how to structure similar things added in the future
+Fix the build of pysatochip by fetching from github instead of pypi since some needed files were not in the pypi version.
+Also removed the substitutions since these got fixed in the package itself
 
-## Fetchers
+## Things done
 
-| fetcher                                | name                                                                                                                | type                                          |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| `fetchNpmDeps`                         | 1. `${name}`
-2. `"npm-deps"`                                                                                    | FOD                                           |
-| `fetchYarnDeps`                        | 1. `${name}`
-2. `"offline"`                                                                                      | FOD                                           |
-| `pnpm.fetchDeps`                       | 1.`${pname}-pnpm-deps"`                                                                                             | FOD                                           |
-| `rustPlatform.`
-`fetchCargoTarball` | 1. `"${pname}-${version}-vendor.tar.gz"`
-2. `"${name}-vendor.tar.gz"`
-3. `"cargo-deps-vendor.tar.gz"`         | FOD                                           |
-| `rustPlatform.`
-`importCargoLock`   | 1. `"cargo-vendor-dir"`                                                                                             | lockfile import
-(vendored)                 |
-| `fetchMixDeps`                         | not constructed explicitly
-docs recommend: `"mix-deps-${pname}-${version}"`                                      | FOD                                           |
-| internal:
-`buildGoModule`           | 1. `"${name}-go-modules"`
-2. `"${pname}-${version}-go-modules"`                                                  | FOD                                           |
-| internal:
-`maven.buildMavenPackage` | 1. `"${pname}-${version}-maven-deps"`                                                                               | FOD                                           |
-| `gradle.fetchDeps`                     | 1. `${pname}-deps`
-2. `${name}-deps`                                                                             | lockfile import
-(generated lockfile)       |
-| `pub2nix.*`                            | creates `*-package-config.json`
-which contains package resolutions for `dart`/`flutter`
-which the hook copies | lockfile import
-(vendored, but yaml->json) |
-|                                        |                                                                                                                     |                                               |
-
-## Consumers
-
-| hook                                                 | phase                              | attr                                      | fetcher                                                                              | builder/wrapper                                     | wrapper hash attr |
-| ---------------------------------------------------- | ---------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------- | ----------------- |
-| `npmHooks.`
-`npmConfigHook`                       | `postPatch`                        | `npmDeps`                                 | `fetchNpmDeps`                                                                       | `buildNpmPackage`                                   | `npmDepsHash`     |
-| `yarnConfigHook`                                     | `postConfigure`                    | `offlineCache`                            | `fetchYarnDeps`                                                                      | N/A                                                 | N/A               |
-| `pnpm.configHook`                                    | `postConfigure`                    | `pnpmDeps`                                | `pnpm.fetchDeps`                                                                     | N/A                                                 | N/A               |
-| `rustPlatform.`
-`cargoSetupHook`                  | `postUnpack`
-and
-`postPatch` | `cargoDeps`                               | `rustPlatform.`
-`fetchCargoTarball`
-or
-`rustPlatform.`
-`importCargoLock` | `rustPlatform.`
-`buildRustPackage`               | `cargoHash`       |
-| N/A                                                  | ~`postUnpack`                      | `mixFodDeps` (nix)                        | `fetchMixDeps`                                                                       | `beamPackages.`
-`mixRelease`                     | N/A               |
-| N/A                                                  | ~`configurePhase`                  | `goModules`                               | internal
-                                                                         | `buildGoModule`                                     | `vendorHash`      |
-| N/A                                                  | ~`buildPhase`                      | `fetchedMavenDeps`                        | internal
-                                                                         | `maven.`
-`buildMavenPackage`                     | `mvnHash`         |
-| `gradle`+`mitm-cache.setupHook`                      | `preConfigure`                     | `mitmCache`                               | `gradle.fetchDeps`                                                                   | N/A                                                 | N/A               |
-| `dartHooks.dartConfigHook`
-(only used internally) | `postConfigure`                    | `packageConfig`
-(only used internally) | `pub2nix.*`
-(only used internally)                                                | `buildDartApplication`
-`buildFlutterApplication` | N/A               |
-|                                                      |                                    |                                           |                                                                                      |                                                     |                   |
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-(The thing I'm the least happy with is `buildGoModule` not being hook-based)
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/352941
+GitHub: https://github.com/NixOS/nixpkgs/pull/352942
+base-commit: 713641477339d0ee903760164305e8aca71dfe8f

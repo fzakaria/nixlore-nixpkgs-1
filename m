@@ -1,47 +1,59 @@
-From: "jhol" <jhol@users.noreply.github.com>
+From: "Joel Holdsworth" <joel@airwebreathe.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conan: 2.5.0 -> 2.9.1
-Date: Fri, 01 Nov 2024 16:49:10 +0000
-Message-ID: <352921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conan: 2.5.0 -> 2.9.1
+Date: Fri, 01 Nov 2024 16:49:11 +0000
+Message-ID: <352921.patch.cc000338e6cd@nixpkgs.nixlore.dev>
+In-Reply-To: <352921@nixpkgs.nixlore.dev>
+References: <352921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352921/commits/cc000338e6cde364faf0651b8c262ab66b1f6104
 X-GitHub-Login: jhol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/conan-io/conan/releases/tag/2.9.1
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/conan/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/352921
-base-commit: 043ebd74f6cf5e5cf1085a5bedeba07ed5651d9d
+diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+index f9bb2457a4fa..386e59d985b0 100644
+--- a/pkgs/development/tools/build-managers/conan/default.nix
++++ b/pkgs/development/tools/build-managers/conan/default.nix
+@@ -10,14 +10,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "conan";
+-  version = "2.5.0";
++  version = "2.9.1";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "conan-io";
+     repo = "conan";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-4GCLmPEoCX1Cw+H6Bo1KA4+9GX35HgONAmMF/WNX6ag=";
++    hash = "sha256-1KKXOvoSAemzafWvBoYFtxqgSObHcXe3GVPgG25VNm0=";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [
+@@ -88,9 +88,8 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   disabledTestPaths = [
+     # Requires cmake, meson, autotools, apt-get, etc.
+-    "test/functional/command/new_test.py"
++    "test/functional/command/runner_test.py"
+     "test/functional/command/test_install_deploy.py"
+-    "test/functional/graph/test_transitive_build_scripts.py"
+     "test/functional/layout/test_editable_cmake.py"
+     "test/functional/layout/test_editable_cmake_components.py"
+     "test/functional/layout/test_in_subfolder.py"
+@@ -102,7 +101,6 @@ python3.pkgs.buildPythonApplication rec {
+     "test/functional/tools/system/package_manager_test.py"
+     "test/functional/tools_versions_test.py"
+     "test/functional/util/test_cmd_args_to_string.py"
+-    "test/integration/command/runner_test.py"
+     "test/integration/command/user_test.py"
+     "test/integration/command_v2/list_test.py"
+     "test/performance/test_large_graph.py"

@@ -1,110 +1,47 @@
-From: "t4ccer" <t4ccer@gmail.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.pycardano: 0.11.1 -> 0.12.0
-Date: Fri, 01 Nov 2024 03:09:32 +0000
-Message-ID: <352776.patch.ba113f1827af@nixpkgs.nixlore.dev>
-In-Reply-To: <352776@nixpkgs.nixlore.dev>
-References: <352776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.mando: 0.7.1 -> 0.8.2
+Date: Fri, 01 Nov 2024 03:09:43 +0000
+Message-ID: <352777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352776/commits/ba113f1827afdf85fed48fc2cee7333f2cc24768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352777
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../blockfrost-python/default.nix             |  3 +--
- .../python-modules/pycardano/default.nix      | 25 +++++++++++++------
- 2 files changed, 19 insertions(+), 9 deletions(-)
+Version bump
 
-diff --git a/pkgs/development/python-modules/blockfrost-python/default.nix b/pkgs/development/python-modules/blockfrost-python/default.nix
-index 5ed77e624adb..4e62fa272d65 100644
---- a/pkgs/development/python-modules/blockfrost-python/default.nix
-+++ b/pkgs/development/python-modules/blockfrost-python/default.nix
-@@ -11,8 +11,7 @@
- buildPythonPackage rec {
-   pname = "blockfrost-python";
-   version = "0.6.0";
--
--  format = "pyproject";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "blockfrost";
-diff --git a/pkgs/development/python-modules/pycardano/default.nix b/pkgs/development/python-modules/pycardano/default.nix
-index 973b84f4c035..10653f821193 100644
---- a/pkgs/development/python-modules/pycardano/default.nix
-+++ b/pkgs/development/python-modules/pycardano/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pytestCheckHook,
-   # Python deps
-   blockfrost-python,
-   cachetools,
-@@ -12,12 +13,15 @@
-   frozendict,
-   frozenlist,
-   mnemonic,
-+  ogmios,
-   poetry-core,
-   pprintpp,
-   pynacl,
-+  requests,
-   setuptools,
-   typeguard,
-   websocket-client,
-+  websockets,
- }:
- 
- let
-@@ -34,18 +38,21 @@ let
- in
- buildPythonPackage rec {
-   pname = "pycardano";
--  version = "0.11.1";
--
--  format = "pyproject";
-+  version = "0.12.0";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Python-Cardano";
-     repo = "pycardano";
-     rev = "v${version}";
--    hash = "sha256-OWm6ztt3s3DUbxDZqpvwTO6XwdY/57AI6Bc6x6kxH7k=";
-+    hash = "sha256-0r1UP0HE1mI1+Z0L0vd+eKC7ZPreZasuyv4FC9/pw0o=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-     blockfrost-python
-     cachetools
-     cbor2
-@@ -55,15 +62,19 @@ buildPythonPackage rec {
-     frozendict
-     frozenlist
-     mnemonic
-+    ogmios
-     poetry-core
-     pprintpp
-     pynacl
--    setuptools
-+    requests
-     typeguard
-     websocket-client
-+    websockets
-   ];
- 
--  pythonRelaxDeps = [ "typeguard" ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "pycardano" ];
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/352777
+base-commit: 2c6a81509b9e4dbd9ac64973f5c89de5aaa440dd

@@ -1,42 +1,68 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.spyder-kernels: 3.0.0 -> 3.0.1
-Date: Fri, 01 Nov 2024 09:06:14 +0000
-Message-ID: <352820.patch.dd773ea9df6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] spyder: 6.0.1 -> 6.0.2
+Date: Fri, 01 Nov 2024 09:06:15 +0000
+Message-ID: <352820.patch.8336b4c8e3d1@nixpkgs.nixlore.dev>
 In-Reply-To: <352820@nixpkgs.nixlore.dev>
 References: <352820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352820/commits/dd773ea9df6c53232ad74feeb424e95b4adb480b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352820/commits/8336b4c8e3d13a7fc0ef3459d21a9c946cbb42bf
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/spyder-ide/spyder-kernels/compare/refs/tags/v3.0.0...v3.0.1
-
-Changelog: https://github.com/spyder-ide/spyder-kernels/blob/v3.0.1/CHANGELOG.md
+Changelog: https://github.com/spyder-ide/spyder/blob/master/CHANGELOG.md
 ---
- pkgs/development/python-modules/spyder-kernels/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/spyder/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
-index 46bf6bb70bb2..c0511c2fc6a7 100644
---- a/pkgs/development/python-modules/spyder-kernels/default.nix
-+++ b/pkgs/development/python-modules/spyder-kernels/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
+index 6c18f7e382e8..dfd9a79aeb38 100644
+--- a/pkgs/development/python-modules/spyder/default.nix
++++ b/pkgs/development/python-modules/spyder/default.nix
+@@ -3,6 +3,11 @@
+   buildPythonPackage,
+   fetchPypi,
+ 
++  # nativeBuildInputs
++
++  # build-system
++  setuptools,
++
+   # dependencies
+   aiohttp,
+   asyncssh,
+@@ -40,7 +45,6 @@
+   rope,
+   rtree,
+   scipy,
+-  setuptools,
+   spyder-kernels,
+   superqt,
+   textdistance,
+@@ -51,18 +55,21 @@
  
  buildPythonPackage rec {
-   pname = "spyder-kernels";
--  version = "3.0.0";
-+  version = "3.0.1";
+   pname = "spyder";
+-  version = "6.0.1";
++  version = "6.0.2";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "spyder-ide";
-     repo = "spyder-kernels";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-oyPgujvaj2tqouZKuMVDq3gxm0GNrKmeUWqUFUkEMB4=";
-+    hash = "sha256-OWdm4ytF9evqMEOOASssMag6QuJq2MwqmIZ+4et5IoI=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-cJeC6ICRWIu+YU3m673ntHVEpNbCJeGZ3lrSK3fYsTA=";
++    hash = "sha256-mPUrAYFn3k5NQrsk7B2aPFnkAxKSKC4I97DnFPK1pvM=";
    };
  
-   build-system = [ setuptools ];
+   patches = [ ./dont-clear-pythonpath.patch ];
+ 
+-  build-system = [
++  nativeBuildInputs = [
+     pyqtwebengine.wrapQtAppsHook
++  ];
++
++  build-system = [
+     setuptools
+   ];
+ 

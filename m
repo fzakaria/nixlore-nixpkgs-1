@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] agorakit: init at 1.9.2
-Date: Fri, 01 Nov 2024 17:59:30 +0000
-Message-ID: <345014.r2410613508@nixpkgs.nixlore.dev>
-In-Reply-To: <345014@nixpkgs.nixlore.dev>
-References: <345014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rasterio: 1.3.11 -> 1.4.0
+Date: Fri, 01 Nov 2024 21:29:51 +0000
+Message-ID: <344664.c2452617581@nixpkgs.nixlore.dev>
+In-Reply-To: <344664@nixpkgs.nixlore.dev>
+References: <344664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345014#pullrequestreview-2410613508
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344664#issuecomment-2452617581
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Done in https://github.com/NixOS/nixpkgs/commit/b33eeb5cd87ecef259a1ed3add6a7336ff23eda8.

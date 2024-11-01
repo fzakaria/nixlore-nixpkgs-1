@@ -1,17 +1,31 @@
-From: "blakesmith" <blakesmith@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotosocial: 0.17.0 -> 0.17.3
-Date: Fri, 01 Nov 2024 12:00:41 +0000
-Message-ID: <352632.r2409944866@nixpkgs.nixlore.dev>
-In-Reply-To: <352632@nixpkgs.nixlore.dev>
-References: <352632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] tclPackages.jimlib: init at 0.16.0
+Date: Fri, 01 Nov 2024 12:00:59 +0000
+Message-ID: <352558.rc1825742639@nixpkgs.nixlore.dev>
+In-Reply-To: <352558.r2409945224@nixpkgs.nixlore.dev>
+References: <352558@nixpkgs.nixlore.dev> <352558.r2409945224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352632#pullrequestreview-2409944866
-X-GitHub-Login: blakesmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352558#discussion_r1825742639
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tcl-modules/by-name/ji/jimlib/package.nix b/pkgs/development/tcl-modules/by-name/ji/jimlib/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  pname = "jimlib";
+> +  version = "0.16.0";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "dbohdan";
+> +    repo = "jimlib";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-a7Su/JByGLgnYBCRbP9z9CunTIYTwAisWuQafZWYgYo=";
 
-Reviewed-by: blakesmith <blakesmith@users.noreply.github.com>
+It's a SRI hash, so
+
+```suggestion
+    hash = "sha256-a7Su/JByGLgnYBCRbP9z9CunTIYTwAisWuQafZWYgYo=";
+```

@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "tensor5" <tensor5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitbox: init at 4.46.3
-Date: Fri, 01 Nov 2024 15:10:21 +0000
-Message-ID: <267064.r2410260794@nixpkgs.nixlore.dev>
-In-Reply-To: <267064@nixpkgs.nixlore.dev>
-References: <267064@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 20:00:03 +0000
+Message-ID: <267064.rc1826245211@nixpkgs.nixlore.dev>
+In-Reply-To: <267064.rc1825934395@nixpkgs.nixlore.dev>
+References: <267064@nixpkgs.nixlore.dev> <267064.rc1825934395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267064#pullrequestreview-2410260794
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267064#discussion_r1826245211
+X-GitHub-Login: tensor5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/blockchains/bitbox/default.nix b/pkgs/applications/blockchains/bitbox/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Companion app for the BitBox02 hardware wallet";
+> +    homepage = "https://bitbox.swiss/app/";
+> +    license = licenses.asl20;
+> +    mainProgram = "bitbox";
+> +    maintainers = [ maintainers.tensor5 ];
+
+4f6b12e0990d1420d2980b34c3f4ace19912515e

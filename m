@@ -1,15 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypyPackages.tkinter: fix eval
-Date: Sat, 02 Nov 2024 11:08:58 +0000
-Message-ID: <353005.merged.1730545738@nixpkgs.nixlore.dev>
-In-Reply-To: <353005@nixpkgs.nixlore.dev>
-References: <353005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vunnel: relax more deps
+Date: Sat, 02 Nov 2024 11:09:30 +0000
+Message-ID: <353017.c2452955873@nixpkgs.nixlore.dev>
+In-Reply-To: <353017@nixpkgs.nixlore.dev>
+References: <353017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353005
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353017#issuecomment-2452955873
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 862f29b79b19081e322842a528470c47be8cd515.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353017`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vunnel
+- vunnel.dist

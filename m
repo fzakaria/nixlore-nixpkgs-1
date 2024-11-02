@@ -1,39 +1,35 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] goku: refactor `installPhase`
-Date: Sat, 02 Nov 2024 14:59:39 +0000
-Message-ID: <353144.patch.e68e39d98812@nixpkgs.nixlore.dev>
-In-Reply-To: <353144@nixpkgs.nixlore.dev>
-References: <353144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix custom hardening settings when using `__structuredAttrs = true;`
+Date: Sat, 02 Nov 2024 15:00:36 +0000
+Message-ID: <353142.rc1826584028@nixpkgs.nixlore.dev>
+In-Reply-To: <353142@nixpkgs.nixlore.dev>
+References: <353142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353144/commits/e68e39d98812c16625326f8acb077ae3ec7c803a
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353142#discussion_r1826584028
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/goku/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
+> @@ -6,9 +6,15 @@ declare -A hardeningEnableMap=()
+> [...]
+> +  for flag in ${NIX_HARDENING_ENABLE_@suffixSalt@-}; do
+> +    hardeningEnableMap["$flag"]=1
+> +  done
+> +else
+> +  for flag in "${NIX_HARDENING_ENABLE_@suffixSalt@[@]}"; do
+> +    hardeningEnableMap["$flag"]=1
+> +  done
+> +fi
 
-diff --git a/pkgs/os-specific/darwin/goku/default.nix b/pkgs/os-specific/darwin/goku/default.nix
-index e97f1b51e12a..70f76836709d 100644
---- a/pkgs/os-specific/darwin/goku/default.nix
-+++ b/pkgs/os-specific/darwin/goku/default.nix
-@@ -32,11 +32,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   passthru.updateScript = nix-update-script { };
- 
-   installPhase = ''
--    chmod +x goku
--    chmod +x gokuw
--    mkdir -p $out/bin
--    cp goku $out/bin
--    cp gokuw $out/bin
-+    runHook preInstall
-+    mkdir -p "$out/bin"
-+    chmod +x {goku,gokuw}
-+    cp {goku,gokuw} "$out/bin"
-+    runHook postInstall
-   '';
- 
-   meta = {
+So the idea of #318614 was to avoid putting those `if structuredAttrs` everywhere. How about something like this?
+
+```suggestion
+for flag in ${NIX_HARDENING_ENABLE_@suffixSalt@[*]}; do
+  hardeningEnableMap["$flag"]=1
+done
+```
+
+This should work for both strings and arrays.

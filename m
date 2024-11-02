@@ -1,84 +1,49 @@
-From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-desktop.tg_owt: 0-unstable-2024-08-04 -> 0-unstable-2024-10-28
-Date: Sat, 02 Nov 2024 21:25:50 +0000
-Message-ID: <353220.patch.592e58c50a2c@nixpkgs.nixlore.dev>
-In-Reply-To: <353220@nixpkgs.nixlore.dev>
-References: <353220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vesktop: fix darwin extension `.App` -> `.app`
+Date: Sat, 02 Nov 2024 21:25:57 +0000
+Message-ID: <353221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353220/commits/592e58c50a2c29d1e738b363b8a8c46aa68568bb
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353221
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../telegram/kotatogram-desktop/default.nix   | 10 ++++++++++
- .../telegram/telegram-desktop/tg_owt.nix      | 19 +++----------------
- 2 files changed, 13 insertions(+), 16 deletions(-)
+Closes: #353069
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
-index ad1173be2ed1..a569bfca534d 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
-@@ -24,6 +24,16 @@
-       fetchSubmodules = true;
-     };
- 
-+    patches = (oldAttrs.patches or []) ++ [
-+      (fetchpatch {
-+        url = "https://webrtc.googlesource.com/src/+/e7d10047096880feb5e9846375f2da54aef91202%5E%21/?format=TEXT";
-+        decode = "base64 -d";
-+        stripLen = 1;
-+        extraPrefix = "src/";
-+        hash = "sha256-goxnuRRbwcdfIk1jFaKGiKCTCYn2saEj7En1Iyglzko=";
-+      })
-+    ];
-+
-     nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ yasm ];
-   });
- 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-index a0847b98139e..ab0719f27206 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
-   pkg-config,
-   cmake,
-   ninja,
-@@ -34,28 +33,16 @@
- 
- stdenv.mkDerivation {
-   pname = "tg_owt";
--  version = "0-unstable-2024-08-04";
-+  version = "0-unstable-2024-10-28";
- 
-   src = fetchFromGitHub {
-     owner = "desktop-app";
-     repo = "tg_owt";
--    rev = "dc17143230b5519f3c1a8da0079e00566bd4c5a8";
--    hash = "sha256-7j7hBIOXEdNJDnDSVUqy234nkTCaeZ9tDAzqvcuaq0o=";
-+    rev = "8198c4d8b91e22d68eb5c7327fd408e3b6abcc79";
-+    hash = "sha256-3sLa3Px0VWgRYqnnLlwLnx+WWnneqZyhQPrRMBriXQA=";
-     fetchSubmodules = true;
-   };
- 
--  patches = [
--    # Remove usage of AVCodecContext::reordered_opaque
--    (fetchpatch2 {
--      name = "webrtc-ffmpeg-7.patch";
--      url = "https://webrtc.googlesource.com/src/+/e7d10047096880feb5e9846375f2da54aef91202%5E%21/?format=TEXT";
--      decode = "base64 -d";
--      stripLen = 1;
--      extraPrefix = "src/";
--      hash = "sha256-EdwHeVko8uDsP5GTw2ryWiQgRVCAdPc1me6hySdiwMU=";
--    })
--  ];
--
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-     substituteInPlace src/modules/desktop_capture/linux/wayland/egl_dmabuf.cc \
-       --replace-fail '"libEGL.so.1"' '"${lib.getLib libGL}/lib/libEGL.so.1"' \
+Vesktop was using an incorrect extension, which was causing programs like Raycast to be unable to index Vesktop
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353221
+base-commit: b4cca74d1b67f45b3dadf0f7e9a868645615251d

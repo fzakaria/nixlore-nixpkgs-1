@@ -1,15 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpsl-with-scripts: init as override of libpsl
-Date: Sat, 02 Nov 2024 04:48:14 +0000
-Message-ID: <350833.c2452863271@nixpkgs.nixlore.dev>
-In-Reply-To: <350833@nixpkgs.nixlore.dev>
-References: <350833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edopro: Fixups
+Date: Sat, 02 Nov 2024 08:51:30 +0000
+Message-ID: <350820.c2452925066@nixpkgs.nixlore.dev>
+In-Reply-To: <350820@nixpkgs.nixlore.dev>
+References: <350820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350833#issuecomment-2452863271
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350820#issuecomment-2452925066
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since I made this PR, another point in favor of this solution: https://github.com/NixOS/nixpkgs/pull/350819
+Builds on ofborg, checked once again that offline mode works. Merging.

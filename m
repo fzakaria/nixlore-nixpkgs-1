@@ -1,37 +1,56 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: fix `hardeningEnable` with `__structuredAttrs = true;`
-Date: Sat, 02 Nov 2024 20:17:42 +0000
-Message-ID: <353131.rc1826768481@nixpkgs.nixlore.dev>
-In-Reply-To: <353131.patch.33bb62488717@nixpkgs.nixlore.dev>
-References: <353131@nixpkgs.nixlore.dev> <353131.patch.33bb62488717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {ungoogled-,}chromium,chromedriver: 130.0.6723.69 -> 130.0.6723.91
+Date: Sat, 02 Nov 2024 20:17:55 +0000
+Message-ID: <353117.c2453116545@nixpkgs.nixlore.dev>
+In-Reply-To: <353117@nixpkgs.nixlore.dev>
+References: <353117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353131#discussion_r1826768481
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353117#issuecomment-2453116545
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -549,6 +533,27 @@ assert attrs ? outputHash -> (
-> [...]
-> +    if builtins.elem "all" hardeningDisable'
-> +    then []
-> +    else subtractLists hardeningDisable' (defaultHardeningFlags ++ hardeningEnable);
-> +
-> +  # hardeningDisable additionally supports "all".
-> +  erroneousHardeningFlags = subtractLists knownHardeningFlags (hardeningEnable ++ remove "all" hardeningDisable);
-> +
-> +  env = (attrs.env or {}) // lib.optionalAttrs __structuredAttrs {
+Result of `nixpkgs-review pr 353117` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-running nixpkgs-review 
+  38 packages built:
 
-```
-        at /home/kirillvr/.cache/nixpkgs-review/pr-353131/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:554:27:
-          553|
-          554|   env = (attrs.env or {}) // lib.optionalAttrs __structuredAttrs {
-             |                           ^
-          555|     NIX_HARDENING_ENABLE = builtins.concatStringsSep " " enabledHardeningOptions;
-
-       error: expected a set but found a string with context: "/nix/store/7awmks5w8v9yjgqbpmv3qa79k2qqg52i-wee-slack-env/lib/python3.12/site-packages"
-```
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- flaresolverr
+- gotenberg
+- grafana-kiosk
+- mermaid-cli
+- mermaid-filter
+- percollate
+- pinnwand
+- pinnwand.dist
+- playwright-test
+- puppeteer-cli
+- python311Packages.great-tables
+- python311Packages.great-tables.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- python311Packages.shiny
+- python311Packages.shiny.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vhs
+- vscode-extensions.yzane.markdown-pdf
+- wayback

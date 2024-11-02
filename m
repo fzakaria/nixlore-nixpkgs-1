@@ -1,15 +1,33 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mmengine: fix pytorch 2.5 compatibility
-Date: Sat, 02 Nov 2024 21:55:45 +0000
-Message-ID: <353095.merged.1730584545@nixpkgs.nixlore.dev>
-In-Reply-To: <353095@nixpkgs.nixlore.dev>
-References: <353095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: fix darwin extension `.App` -> `.app`
+Date: Sat, 02 Nov 2024 21:56:34 +0000
+Message-ID: <353221.c2453180360@nixpkgs.nixlore.dev>
+In-Reply-To: <353221@nixpkgs.nixlore.dev>
+References: <353221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353095
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353221#issuecomment-2453180360
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b87c7d8ab5cca28b47a4ffe2bb4531826d5bb9d7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353221`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vesktop
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vesktop

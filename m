@@ -1,15 +1,15 @@
-From: "DavSanchez" <DavSanchez@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] opentelemetry-collector-builder: 0.101.0 -> 0.112.0
-Date: Sat, 02 Nov 2024 03:14:52 +0000
-Message-ID: <350795.closed.1730517292@nixpkgs.nixlore.dev>
-In-Reply-To: <350795@nixpkgs.nixlore.dev>
-References: <350795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpsl-with-scripts: init as override of libpsl
+Date: Sat, 02 Nov 2024 04:48:14 +0000
+Message-ID: <350833.c2452863271@nixpkgs.nixlore.dev>
+In-Reply-To: <350833@nixpkgs.nixlore.dev>
+References: <350833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350795
-X-GitHub-Login: DavSanchez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350833#issuecomment-2452863271
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Since I made this PR, another point in favor of this solution: https://github.com/NixOS/nixpkgs/pull/350819

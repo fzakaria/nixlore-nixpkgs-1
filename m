@@ -1,12 +1,12 @@
 From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] visp: init at 3.6.0
-Date: Sat, 02 Nov 2024 17:09:47 +0000
-Message-ID: <333473.rc1826603495@nixpkgs.nixlore.dev>
-In-Reply-To: <333473.rc1826571879@nixpkgs.nixlore.dev>
-References: <333473@nixpkgs.nixlore.dev> <333473.rc1826571879@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 17:10:19 +0000
+Message-ID: <333473.rc1826603608@nixpkgs.nixlore.dev>
+In-Reply-To: <333473.rc1826573085@nixpkgs.nixlore.dev>
+References: <333473@nixpkgs.nixlore.dev> <333473.rc1826573085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333473#discussion_r1826603495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333473#discussion_r1826603608
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/vi/visp/package.nix b/pkgs/by-name/vi/visp/package.nix
 > @@ -0,0 +1,104 @@
 > [...]
-> +      url = "https://github.com/lagadic/visp/pull/1416/commits/fdda5620389badee998fe1926ddd3b46f7a6bcd8.patch";
-> +      hash = "sha256-W3vvBdQdp59WAMjuucNoWI0eCyPHjWerl7VCNcPVvzI=";
-> +    })
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "visp";
+> +  version = "3.6.0";
 > +
-> +    # fix for opencv new Universal Intrinsic API
-> +    # this was merged upstream, and can be removed on next release
-> +    (fetchpatch {
-> +      url = "https://github.com/lagadic/visp/pull/1310/commits/9ed0300507e13dddd83fd62a799f5039025ea44e.patch";
+> +  src = fetchFromGitHub {
+> +    owner = "lagadic";
+> +    repo = "visp";
+> +    rev = "v${finalAttrs.version}";
 
-Why would we want that ? I think having the pull request reference is a good thing.
+Why ?

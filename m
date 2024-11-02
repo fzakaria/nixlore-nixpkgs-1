@@ -1,42 +1,89 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python312Packages.spyder-kernels: 3.0.0 -> 3.0.1
-Date: Sat, 02 Nov 2024 01:07:01 +0000
-Message-ID: <353035.patch.225a727fc057@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] python312Packages.jupyterhub-ldapauthenticator: 1.3.2 -> 2.0.1
+Date: Sat, 02 Nov 2024 01:07:02 +0000
+Message-ID: <353035.patch.54785180cffe@nixpkgs.nixlore.dev>
 In-Reply-To: <353035@nixpkgs.nixlore.dev>
 References: <353035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353035/commits/225a727fc057cf25ca22be1871cd114c2501bfed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353035/commits/54785180cffebdbfcafa7eddc8af481283c3eb7a
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/spyder-ide/spyder-kernels/compare/refs/tags/v3.0.0...v3.0.1
+Diff:
+https://github.com/jupyterhub/ldapauthenticator/compare/1.3.2...2.0.1
 
-Changelog: https://github.com/spyder-ide/spyder-kernels/blob/v3.0.1/CHANGELOG.md
+Changelog:
+https://github.com/jupyterhub/ldapauthenticator/blob/2.0.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/spyder-kernels/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../jupyterhub-ldapauthenticator/default.nix  | 38 ++++++++++++++-----
+ 1 file changed, 29 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
-index 46bf6bb70bb2..c0511c2fc6a7 100644
---- a/pkgs/development/python-modules/spyder-kernels/default.nix
-+++ b/pkgs/development/python-modules/spyder-kernels/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix b/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix
+index c4da40729c0f..79c5c99ff99e 100644
+--- a/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix
++++ b/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix
+@@ -1,32 +1,52 @@
+ {
+   lib,
+   buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
+   jupyterhub,
+   ldap3,
+-  fetchPypi,
++  traitlets,
++  pytestCheckHook,
++  pytest-asyncio,
+ }:
  
  buildPythonPackage rec {
-   pname = "spyder-kernels";
--  version = "3.0.0";
-+  version = "3.0.1";
-   pyproject = true;
+   pname = "jupyterhub-ldapauthenticator";
+-  version = "1.3.2";
+-  format = "setuptools";
++  version = "2.0.1";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "spyder-ide";
-     repo = "spyder-kernels";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-oyPgujvaj2tqouZKuMVDq3gxm0GNrKmeUWqUFUkEMB4=";
-+    hash = "sha256-OWdm4ytF9evqMEOOASssMag6QuJq2MwqmIZ+4et5IoI=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "758081bbdb28b26313bb18c9d8aa2b8fcdc9162e4d3ab196c626567e64f1ab8b";
++  src = fetchFromGitHub {
++    owner = "jupyterhub";
++    repo = "ldapauthenticator";
++    rev = "refs/tags/${version}";
++    hash = "sha256-pb1d0dqu3VGCsuibpYgncbqCM9fz09yyoKGcKb14f4k=";
    };
  
-   build-system = [ setuptools ];
+-  # No tests implemented
+-  doCheck = false;
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     jupyterhub
+     ldap3
++    traitlets
++  ];
++
++  pythonImportsCheck = [ "ldapauthenticator" ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # touch the socket
++    "test_allow_config"
++    "test_ldap_auth"
+   ];
+ 
+   meta = with lib; {
+     description = "Simple LDAP Authenticator Plugin for JupyterHub";
+     homepage = "https://github.com/jupyterhub/ldapauthenticator";
++    changelog = "https://github.com/jupyterhub/ldapauthenticator/blob/${version}/CHANGELOG.md";
+     license = licenses.bsd3;
+   };
+ }

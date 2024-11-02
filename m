@@ -1,15 +1,17 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nesting: init at 0.3.0
-Date: Sat, 02 Nov 2024 01:44:15 +0000
-Message-ID: <338281.c2452791152@nixpkgs.nixlore.dev>
-In-Reply-To: <338281@nixpkgs.nixlore.dev>
-References: <338281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.weather-card: init at 1.5.0
+Date: Sat, 02 Nov 2024 09:20:28 +0000
+Message-ID: <338239.r2411221355@nixpkgs.nixlore.dev>
+In-Reply-To: <338239@nixpkgs.nixlore.dev>
+References: <338239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338281#issuecomment-2452791152
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338239#pullrequestreview-2411221355
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue to upstream: https://gitlab.com/gitlab-org/fleeting/nesting/-/issues/7
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.dissect-btrfs: 1.4 -> 1.5
-Date: Fri, 01 Nov 2024 21:38:16 +0000
-Message-ID: <341052.closed.1730497096@nixpkgs.nixlore.dev>
-In-Reply-To: <341052@nixpkgs.nixlore.dev>
-References: <341052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlsxgrep: drop
+Date: Sat, 02 Nov 2024 02:49:54 +0000
+Message-ID: <340582.merged.1730515794@nixpkgs.nixlore.dev>
+In-Reply-To: <340582@nixpkgs.nixlore.dev>
+References: <340582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341052
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340582
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 4a597b8ce0ab0be06fa784ecd7587c65c41db7a1.

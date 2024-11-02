@@ -1,32 +1,20 @@
-From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgadmin4: fix service start issue
-Date: Sat, 02 Nov 2024 11:21:56 +0000
-Message-ID: <353092.patch.4a1d5d1e4e94@nixpkgs.nixlore.dev>
-In-Reply-To: <353092@nixpkgs.nixlore.dev>
-References: <353092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] koboldcpp: 1.76 -> 1.77
+Date: Sat, 02 Nov 2024 11:24:03 +0000
+Message-ID: <353093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353092/commits/4a1d5d1e4e94a6f074767f7ac83a91a5b5c27565
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353093
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd service unit currently fails with requiring `pkg_resources` to
-be available
----
- pkgs/tools/admin/pgadmin/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-24.05`, triggered by a label in #352918.
 
-diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
-index 4047c572fb80..57300e9798a3 100644
---- a/pkgs/tools/admin/pgadmin/default.nix
-+++ b/pkgs/tools/admin/pgadmin/default.nix
-@@ -205,6 +205,7 @@ pythonPackages.buildPythonApplication rec {
-     rich
-     jsonformatter
-     libgravatar
-+    setuptools
-   ];
- 
-   passthru.tests = {
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353093
+base-commit: 4df2561800d1fb1be56d9d71cddb9a1079b688c2

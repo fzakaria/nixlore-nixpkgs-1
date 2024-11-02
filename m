@@ -1,58 +1,52 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.yappi: refactor
-Date: Sat, 02 Nov 2024 14:03:26 +0000
-Message-ID: <353128.patch.d5f92921defe@nixpkgs.nixlore.dev>
-In-Reply-To: <353128@nixpkgs.nixlore.dev>
-References: <353128@nixpkgs.nixlore.dev>
+Subject: nixos-firewall-tool: broken with nf_tables
+Date: Sat, 02 Nov 2024 14:03:30 +0000
+Message-ID: <353129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353128/commits/d5f92921defe9d35d3933374a0ee8bb8bcfc6094
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353129
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yappi/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+### Describe the bug
+use nftables over iptables on your system and try to use the [`nixos-firewall-tool`](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.sh) to open a port temporary ...
 
-diff --git a/pkgs/development/python-modules/yappi/default.nix b/pkgs/development/python-modules/yappi/default.nix
-index 1b45984eb34e..2120be04acc9 100644
---- a/pkgs/development/python-modules/yappi/default.nix
-+++ b/pkgs/development/python-modules/yappi/default.nix
-@@ -5,28 +5,33 @@
-   gevent,
-   python,
-   pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "yappi";
-   version = "1.6.4";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "sumerc";
--    repo = pname;
-+    repo = "yappi";
-     rev = "refs/tags/${version}";
-     hash = "sha256-3lGbFDu7sk83KrSHo6qZxHT2dxPWtT8yfXXQO1GbteU=";
-   };
- 
-   patches = [ ./tests.patch ];
- 
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [ gevent ];
- 
-   checkPhase = ''
-+    runHook preCheck
-     ${python.interpreter} run_tests.py
-+    runHook postCheck
-   '';
- 
-   pythonImportsCheck = [ "yappi" ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. set `networking.nftables.enable = true;` on your nixos
+2. open a shell with `nixos-firewall-tool` (`nix shell nixpkgs#nixos-firewall-tool`)
+3. try to use it e.g. `sudo nixos-firewall-tool show`, `sudo nixos-firewall-tool open tcp 3000`, ...
+
+### Expected behavior
+working ports etc...
+
+### Screenshots
+![image](https://github.com/user-attachments/assets/1f228236-cc52-4f2d-8a83-efe629182f5d)
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@clerie
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.1-zen1, NixOS, 24.05 (Uakari), 24.05.20241031.a500034`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.1
+ - nixpkgs: `/nix/store/c73xqpp5pfzfiqfz5d89bn945fqdhgx1-source`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353129

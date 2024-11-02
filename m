@@ -1,61 +1,52 @@
 From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bitwarden: 2024.9.0 -> 2024.10.2
-Date: Sat, 02 Nov 2024 20:59:24 +0000
-Message-ID: <353215.patch.4b4bc9e01ff2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bitwarden: allow build script to flipFuses
+Date: Sat, 02 Nov 2024 20:59:25 +0000
+Message-ID: <353215.patch.8d86649551b2@nixpkgs.nixlore.dev>
 In-Reply-To: <353215@nixpkgs.nixlore.dev>
 References: <353215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353215/commits/4b4bc9e01ff2ea02e73f0be4f81d79d3f5576f48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353215/commits/8d86649551b2211f5d4f00c05e613105f589ea8e
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/bitwarden/clients/compare/desktop-v2024.9.0...desktop-v2024.10.2
-
-Changelog:
-https://github.com/bitwarden/clients/releases/tag/desktop-v2024.10.2
+apps/desktop/scripts/after-pack.js calls flipFuses, which will attempt
+to alter the bitwarden/electron binary. This fails because this binary
+was copied from /nix/store, which doesn't have write permission. After
+copying the patch will chmod the binary to be writable.
 ---
- pkgs/by-name/bi/bitwarden-desktop/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/bi/bitwarden-desktop/package.nix          |  1 +
+ .../bitwarden-desktop/writable-electron-binary.patch   | 10 ++++++++++
+ 2 files changed, 11 insertions(+)
+ create mode 100644 pkgs/by-name/bi/bitwarden-desktop/writable-electron-binary.patch
 
 diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-index bd023bcb76c8..53b29ba7e623 100644
+index 53b29ba7e623..e54b4f55aa05 100644
 --- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
 +++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-@@ -35,13 +35,13 @@ let
- 
- in buildNpmPackage rec {
-   pname = "bitwarden-desktop";
--  version = "2024.9.0";
-+  version = "2024.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "bitwarden";
-     repo = "clients";
-     rev = "desktop-v${version}";
--    hash = "sha256-o5nRG2j73qheDOyeFfSga64D8HbTn1EUrCiN0W+Xn0w=";
-+    hash = "sha256-7kjLytLkM9Ta/INsMCYESJIMWNFPMYEASlWkAR134AY=";
-   };
+@@ -46,6 +46,7 @@ in buildNpmPackage rec {
  
    patches = [
-@@ -58,7 +58,7 @@ in buildNpmPackage rec {
-   makeCacheWritable = true;
-   npmFlags = [ "--engine-strict" "--legacy-peer-deps" ];
-   npmWorkspace = "apps/desktop";
--  npmDepsHash = "sha256-L7/frKCNlq0xr6T+aSqyEQ44yrIXwcpdU/djrhCJNNk=";
-+  npmDepsHash = "sha256-2thF3dp1oSlqk6aHfgk8uyWFUifXHbCZ52Ajo9b3bGA=";
+     ./electron-builder-package-lock.patch
++    ./writable-electron-binary.patch
+   ];
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     name = "${pname}-${version}";
-@@ -74,7 +74,7 @@ in buildNpmPackage rec {
-       patches;
-     patchFlags = [ "-p4" ];
-     sourceRoot = "${src.name}/${cargoRoot}";
--    hash = "sha256-y+6vaESiOeVrFJpZoOJ75onOpldqSsT2kqkMMzTDUmM=";
-+    hash = "sha256-tmp2VWxR++v7VKNpXqg+IJx/twnxX23+dM0HTLGZGEg=";
-   };
-   cargoRoot = "apps/desktop/desktop_native";
- 
+   postPatch = ''
+diff --git a/pkgs/by-name/bi/bitwarden-desktop/writable-electron-binary.patch b/pkgs/by-name/bi/bitwarden-desktop/writable-electron-binary.patch
+new file mode 100644
+index 000000000000..37a275f464ee
+--- /dev/null
++++ b/pkgs/by-name/bi/bitwarden-desktop/writable-electron-binary.patch
+@@ -0,0 +1,10 @@
++--- result/apps/desktop/scripts/after-pack.js	1970-01-01 01:00:01.000000000 +0100
+++++ source/apps/desktop/scripts/after-pack.js	2024-11-02 21:38:58.691351376 +0100
++@@ -126,6 +126,7 @@
++     : context.packager.appInfo.productFilename; // .toLowerCase() to accomodate Linux file named `name` but productFileName is `Name` -- Replaces '-dev' because on Linux the executable name is `name` even for the DEV builds
++ 
++   const electronBinaryPath = path.join(context.appOutDir, `${executableName}${ext}`);
+++  fse.chmodSync(electronBinaryPath, "755");
++ 
++   console.log("## Adding fuses to the electron binary", electronBinaryPath);
++ 

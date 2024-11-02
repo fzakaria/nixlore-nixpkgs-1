@@ -1,45 +1,48 @@
 From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.python-lorem: init at 1.3.0.post3
-Date: Sat, 02 Nov 2024 00:43:13 +0000
-Message-ID: <353033.patch.48351d1a115a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.textstat: init at 0.7.4
+Date: Sat, 02 Nov 2024 00:43:14 +0000
+Message-ID: <353033.patch.2d1b8b66767f@nixpkgs.nixlore.dev>
 In-Reply-To: <353033@nixpkgs.nixlore.dev>
 References: <353033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353033/commits/48351d1a115a43d0083563da6991508c96d527a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353033/commits/2d1b8b66767f3b4a0d59fe6ef59f4ccfd5d45b2e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-lorem/default.nix   | 37 +++++++++++++++++++
+ .../python-modules/textstat/default.nix       | 50 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-lorem/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/textstat/default.nix
 
-diff --git a/pkgs/development/python-modules/python-lorem/default.nix b/pkgs/development/python-modules/python-lorem/default.nix
+diff --git a/pkgs/development/python-modules/textstat/default.nix b/pkgs/development/python-modules/textstat/default.nix
 new file mode 100644
-index 000000000000..e60991c79357
+index 000000000000..127c6f453a92
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-lorem/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/textstat/default.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
 +  setuptools,
++  pyphen,
 +  pytestCheckHook,
++  pytest,
 +}:
 +buildPythonPackage rec {
-+  pname = "python-lorem";
-+  version = "1.3.0.post3";
++  version = "0.7.4";
++  pname = "textstat";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "python_lorem";
-+    hash = "sha256-Vw1TKheXg+AkhksnmWUfdIo+Jt7X7m1pS2f0Kfe8pv0=";
++  src = fetchFromGitHub {
++    owner = "textstat";
++    repo = "textstat";
++    rev = version;
++    hash = "sha256-UOCWsIdoVGxmkro4kNBYNMYhA3kktngRDxKjo6o+GXY=";
 +  };
 +
 +  build-system = [
@@ -48,29 +51,39 @@ index 000000000000..e60991c79357
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    pytest
++  ];
++
++  dependencies = [
++    setuptools
++    pyphen
 +  ];
 +
 +  pythonImportsCheck = [
-+    "lorem"
++    "textstat"
++  ];
++
++  pytestFlagsArray = [
++    "test.py"
 +  ];
 +
 +  meta = {
-+    description = "Pythonic lorem ipsum generator";
-+    homepage = "https://github.com/JarryShaw/lorem";
-+    license = lib.licenses.bsd3;
++    description = "Python package to calculate readability statistics of a text object";
++    homepage = "https://textstat.org";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ aleksana ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9f95f067f063..dcda69d72705 100644
+index dcda69d72705..f7c77ff849da 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9193,6 +9193,8 @@ self: super: with self; {
+@@ -15616,6 +15616,8 @@ self: super: with self; {
  
-   python-hcl2 = callPackage ../development/python-modules/python-hcl2 { };
+   textparser = callPackage ../development/python-modules/textparser { };
  
-+  python-lorem = callPackage ../development/python-modules/python-lorem { };
++  textstat = callPackage ../development/python-modules/textstat { };
 +
-   python-ndn = callPackage ../development/python-modules/python-ndn { };
+   textual = callPackage ../development/python-modules/textual { };
  
-   python-nvd3 = callPackage ../development/python-modules/python-nvd3 { };
+   textual-dev = callPackage ../development/python-modules/textual-dev { };

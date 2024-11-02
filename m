@@ -1,19 +1,31 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/39] [Backport release-24.05] telegram-desktop: 5.1.7 -> 5.6.3, _64gram: 1.1.22 -> 1.1.43
-Date: Sat, 02 Nov 2024 14:28:49 +0000
-Message-ID: <342783.r2411261727@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 15:39:21 +0000
+Message-ID: <342783.c2453026238@nixpkgs.nixlore.dev>
 In-Reply-To: <342783@nixpkgs.nixlore.dev>
 References: <342783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342783#pullrequestreview-2411261727
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342783#issuecomment-2453026238
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Works for me (x86_64 Linux)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Command: `nixpkgs-review pr 342783`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- _64gram
+
+  :white_check_mark: 2 packages built:
+
+- ada
+- telegram-desktop

@@ -1,15 +1,17 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbhydra2: 7.7.0 -> 7.8.0
-Date: Sat, 02 Nov 2024 14:10:18 +0000
-Message-ID: <353010.merged.1730556618@nixpkgs.nixlore.dev>
-In-Reply-To: <353010@nixpkgs.nixlore.dev>
-References: <353010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpauth: 2.3.7 -> 2.3.8
+Date: Sat, 02 Nov 2024 14:11:49 +0000
+Message-ID: <352772.r2411259327@nixpkgs.nixlore.dev>
+In-Reply-To: <352772@nixpkgs.nixlore.dev>
+References: <352772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352772#pullrequestreview-2411259327
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6dae61adb27313ce507d9d20e4f5a5a3fe36fa8e.
+Changes requested.
+
+Breaks `gpclient`.

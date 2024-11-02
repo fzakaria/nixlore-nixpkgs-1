@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] waveterm: 0.8.12 -> 0.9.1
-Date: Sat, 02 Nov 2024 17:28:46 +0000
-Message-ID: <352177.merged.1730568526@nixpkgs.nixlore.dev>
-In-Reply-To: <352177@nixpkgs.nixlore.dev>
-References: <352177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] telegram-desktop: port derivation improvements from kotatogram-desktop
+Date: Sat, 02 Nov 2024 17:29:02 +0000
+Message-ID: <352359.rc1826606094@nixpkgs.nixlore.dev>
+In-Reply-To: <352359.patch.44e8a1e25af2@nixpkgs.nixlore.dev>
+References: <352359@nixpkgs.nixlore.dev> <352359.patch.44e8a1e25af2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352177
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352359#discussion_r1826606094
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4008a505fc8ebf634986cf65a8d0fffca8c9368.
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+> @@ -88,16 +72,23 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  dontWrapQtApps = true;
+> +
+> +  # Wrapping the inside of the app bundles, avoiding double-wrapping
+> +  dontWrapQtApps = stdenv.hostPlatform.isDarwin;
+> +
+> +  qtWrapperArgs = lib.optionals (stdenv.hostPlatform.isLinux && withWebKitGTK) [
+> +    ''"''${gappsWrapperArgs[@]}"''
+> +  ];
+
+For reasons this is not working.

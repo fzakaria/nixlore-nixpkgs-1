@@ -1,39 +1,17 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yabai: refactor new sdk pattern; switch to apple-sdk_15; 7.1.4 -> 7.1.5
-Date: Sat, 02 Nov 2024 18:29:10 +0000
-Message-ID: <352621.c2453086288@nixpkgs.nixlore.dev>
-In-Reply-To: <352621@nixpkgs.nixlore.dev>
-References: <352621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {febio, febio-studio}: darwin sdk refactor; fix qt 6.8 build
+Date: Sat, 02 Nov 2024 18:36:37 +0000
+Message-ID: <352943.c2453088599@nixpkgs.nixlore.dev>
+In-Reply-To: <352943@nixpkgs.nixlore.dev>
+References: <352943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352621#issuecomment-2453086288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352943#issuecomment-2453088599
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Qt 6.8 issue?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352621`
-
----
-### `x86_64-linux`
-
----
-### `aarch64-linux`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yabai
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yabai
+Just came back to this, tried building it on master and see the same error.

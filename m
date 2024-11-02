@@ -1,39 +1,49 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] python312Packages.jupyter-ydoc: 2.1.2 -> 3.0.0
-Date: Sat, 02 Nov 2024 01:06:56 +0000
-Message-ID: <353035.patch.c8b4aa8a482d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] python312Packages.jupyterhub: 5.1.0 -> 5.2.1
+Date: Sat, 02 Nov 2024 01:06:57 +0000
+Message-ID: <353035.patch.71d74ab04862@nixpkgs.nixlore.dev>
 In-Reply-To: <353035@nixpkgs.nixlore.dev>
 References: <353035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353035/commits/c8b4aa8a482dd6ccb206a741019c0f3367864dbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353035/commits/71d74ab048626db99b7773f62913fc210a6ea136
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyter-server/jupyter_ydoc/blob/v3.0.0/CHANGELOG.md
----
- pkgs/development/python-modules/jupyter-ydoc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/jupyterhub/jupyterhub/compare/refs/tags/5.1.0...5.2.1
 
-diff --git a/pkgs/development/python-modules/jupyter-ydoc/default.nix b/pkgs/development/python-modules/jupyter-ydoc/default.nix
-index 4bb08e6ed9a5..5fa69f424fbd 100644
---- a/pkgs/development/python-modules/jupyter-ydoc/default.nix
-+++ b/pkgs/development/python-modules/jupyter-ydoc/default.nix
-@@ -18,13 +18,13 @@
+Changelog: https://github.com/jupyterhub/jupyterhub/blob/5.2.1/docs/source/reference/changelog.md
+---
+ pkgs/development/python-modules/jupyterhub/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jupyterhub/default.nix b/pkgs/development/python-modules/jupyterhub/default.nix
+index 76fbe01ae3d1..5fb9cc969b59 100644
+--- a/pkgs/development/python-modules/jupyterhub/default.nix
++++ b/pkgs/development/python-modules/jupyterhub/default.nix
+@@ -42,7 +42,7 @@
  
  buildPythonPackage rec {
-   pname = "jupyter-ydoc";
--  version = "2.1.2";
-+  version = "3.0.0";
+   pname = "jupyterhub";
+-  version = "5.1.0";
++  version = "5.2.1";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "jupyter_ydoc";
-     inherit version;
--    hash = "sha256-yYnIm0s9ljtYQJVzKJcimNTVSDTtjzz3Zo3WE9OfKsw=";
-+    hash = "sha256-nPOU7nxpVSh+6tERJq2DYIOpyjze8uJyIdxN/gW7arE=";
+   disabled = pythonOlder "3.8";
+@@ -51,12 +51,12 @@ buildPythonPackage rec {
+     owner = "jupyterhub";
+     repo = "jupyterhub";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-3L83FLhLCdTgOuFRgRMbz316cYbai0Z+hJwxXUCYB2Y=";
++    hash = "sha256-zOWcXpByJRzI9sTjTl+w/vo99suKOEN0TvPn1ZWlNmc=";
    };
  
-   build-system = [
+   npmDeps = fetchNpmDeps {
+     inherit src;
+-    hash = "sha256-b7j6iGYXrwco4YruqRPEEi4yWRF6otTUD2jKCEPcLTE=";
++    hash = "sha256-My7WUAqIvOrbbVTxSnA6a5NviM6u95+iyykx1xbudpw=";
+   };
+ 
+   postPatch = ''

@@ -1,18 +1,25 @@
-From: "f8thl3ss" <f8thl3ss@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caido: 0.42.0 -> 0.43.1
-Date: Sat, 02 Nov 2024 23:36:48 +0000
-Message-ID: <353203.c2453225456@nixpkgs.nixlore.dev>
-In-Reply-To: <353203@nixpkgs.nixlore.dev>
-References: <353203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: make webkitgtk dependency optional
+Date: Sat, 02 Nov 2024 23:47:19 +0000
+Message-ID: <353243.c2453228009@nixpkgs.nixlore.dev>
+In-Reply-To: <353243@nixpkgs.nixlore.dev>
+References: <353243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353203#issuecomment-2453225456
-X-GitHub-Login: f8thl3ss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353243#issuecomment-2453228009
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Welcome to Nixpkgs! Please use rebases, not merges, to update your PR to the latest master. There should only be a single commit named `caido: 0.42.0 -> 0.43.1`.
+Result of `nixpkgs-review pr 353243` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thank you! :) 
-I've updated the PR accordingly.
+  1 package failed to build:
+
+- materialgram
+
+  3 packages built:
+
+- _64gram
+- kotatogram-desktop
+- telegram-desktop

@@ -1,80 +1,51 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] jupyter updates 2024-11-02
-Date: Sat, 02 Nov 2024 02:50:09 +0000
-Message-ID: <353035.c2452814754@nixpkgs.nixlore.dev>
-In-Reply-To: <353035@nixpkgs.nixlore.dev>
-References: <353035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bundler: revert 4dd40b15d8
+Date: Sat, 02 Nov 2024 02:51:33 +0000
+Message-ID: <353045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353035#issuecomment-2452814754
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353045
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 353035` at 54785180 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+To fix nixosTests.gitlab I reverted the bundler update that broke it.
 
-  :white_check_mark: 26 packages built:
+I know this isn't the best way to solve it, but I don't know a better way
 
-- python311Packages.batchspawner
-- python311Packages.dockerspawner
-- python311Packages.jupyter-collaboration
-- python311Packages.jupyter-collaboration-ui
-- python311Packages.jupyter-docprovider
-- python311Packages.jupyter-server-ydoc
-- python311Packages.jupyter-ydoc
-- python311Packages.jupyterhub
-- python311Packages.jupyterhub-ldapauthenticator
-- python311Packages.jupyterhub-systemdspawner
-- python311Packages.jupyterhub-tmpauthenticator
-- python311Packages.mkdocs-jupyter
-- python311Packages.oauthenticator
-- python312Packages.batchspawner
-- python312Packages.dockerspawner
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration-ui
-- python312Packages.jupyter-docprovider
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-ydoc
-- python312Packages.jupyterhub
-- python312Packages.jupyterhub-ldapauthenticator
-- python312Packages.jupyterhub-systemdspawner
-- python312Packages.jupyterhub-tmpauthenticator
-- python312Packages.mkdocs-jupyter
-- python312Packages.oauthenticator
+closes #352963
 
---------
+## Things done
 
-Result of `nixpkgs-review pr 353035` at 54785180 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  :fast_forward: 14 packages marked as broken and skipped:
+---
 
-- python311Packages.batchspawner
-- python311Packages.dockerspawner
-- python311Packages.jupyterhub
-- python311Packages.jupyterhub-ldapauthenticator
-- python311Packages.jupyterhub-systemdspawner
-- python311Packages.jupyterhub-tmpauthenticator
-- python311Packages.oauthenticator
-- python312Packages.batchspawner
-- python312Packages.dockerspawner
-- python312Packages.jupyterhub
-- python312Packages.jupyterhub-ldapauthenticator
-- python312Packages.jupyterhub-systemdspawner
-- python312Packages.jupyterhub-tmpauthenticator
-- python312Packages.oauthenticator
+Add a :+1: [reaction] to [pull requests you find important].
 
-  :white_check_mark: 12 packages built:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-- python311Packages.jupyter-collaboration
-- python311Packages.jupyter-collaboration-ui
-- python311Packages.jupyter-docprovider
-- python311Packages.jupyter-server-ydoc
-- python311Packages.jupyter-ydoc
-- python311Packages.mkdocs-jupyter
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration-ui
-- python312Packages.jupyter-docprovider
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-ydoc
-- python312Packages.mkdocs-jupyter
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353045
+base-commit: 4a597b8ce0ab0be06fa784ecd7587c65c41db7a1

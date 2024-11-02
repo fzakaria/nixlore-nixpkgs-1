@@ -1,37 +1,47 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.widlparser: 1.0.12 -> 1.1.5
+Subject: [PATCH 0/2] python312Packages.west: 1.2.0 -> 1.3.0
 Date: Sat, 02 Nov 2024 14:39:02 +0000
-Message-ID: <353139.c2453010971@nixpkgs.nixlore.dev>
-In-Reply-To: <353139@nixpkgs.nixlore.dev>
-References: <353139@nixpkgs.nixlore.dev>
+Message-ID: <353140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353139#issuecomment-2453010971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353140
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 353139` at 5c96771a run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Changelog: https://github.com/zephyrproject-rtos/west/releases/tag/v1.3.0
 
-  :x: 1 package failed to build:
+## Things done
 
-- bikeshed <https://gist.github.com/natsukium/bd4172eccb5335b52189bcf14dc7805f>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  :white_check_mark: 2 packages built:
+---
 
-- python311Packages.widlparser
-- python312Packages.widlparser
+Add a :+1: [reaction] to [pull requests you find important].
 
---------
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Result of `nixpkgs-review pr 353139` at 5c96771a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  :x: 1 package failed to build:
-
-- bikeshed <https://gist.github.com/natsukium/4e7338e61c804df4a9eb54246120cafa>
-
-  :white_check_mark: 2 packages built:
-
-- python311Packages.widlparser
-- python312Packages.widlparser
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353140
+base-commit: 88d96a426096554cdb211146d608110bb4ca54d2

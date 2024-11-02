@@ -1,84 +1,48 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "peterablehmann" <peterablehmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.wadllib: 1.3.9 -> 2.0.0
-Date: Sat, 02 Nov 2024 18:50:40 +0000
-Message-ID: <353143.c2453093345@nixpkgs.nixlore.dev>
-In-Reply-To: <353143@nixpkgs.nixlore.dev>
-References: <353143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trippy: generate shell completions
+Date: Sat, 02 Nov 2024 18:55:05 +0000
+Message-ID: <353196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353143#issuecomment-2453093345
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353196
+X-GitHub-Login: peterablehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 353143` at fb643493 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+trippy provides shell completions for bash, elvish, fish, powershell, zsh.
+This PR adds shell completions for bash, fish, and zsh.
 
-  :white_check_mark: 34 packages built:
+## Things done
 
-- breezy (python312Packages.breezy)
-- cabal2nix
-- charmcraft
-- devpi-client
-- flatpak-builder
-- flatpak-builder.doc
-- flatpak-builder.installedTests
-- flatpak-builder.man
-- hydra
-- luarocks-packages-updater
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- python311Packages.breezy
-- python311Packages.check-manifest
-- python311Packages.craft-application
-- python311Packages.craft-archives
-- python311Packages.launchpadlib
-- python311Packages.lazr-restfulclient
-- python311Packages.multiscale-spatial-image
-- python311Packages.wadllib
-- python311Packages.xarray-datatree
-- python312Packages.check-manifest
-- python312Packages.craft-application
-- python312Packages.craft-archives
-- python312Packages.launchpadlib
-- python312Packages.lazr-restfulclient
-- python312Packages.multiscale-spatial-image
-- python312Packages.wadllib
-- python312Packages.xarray-datatree
-- rockcraft
-- silver-platter
-- snapcraft
-- vcstool
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
---------
+---
 
-Result of `nixpkgs-review pr 353143` at fb643493 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Add a :+1: [reaction] to [pull requests you find important].
 
-  :x: 4 packages failed to build:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-- cabal2nix
-- luarocks-packages-updater
-- nix-prefetch-scripts
-- nix-update-source
-
-  :white_check_mark: 18 packages built:
-
-- breezy (python312Packages.breezy)
-- devpi-client
-- nix-prefetch-bzr
-- python311Packages.breezy
-- python311Packages.check-manifest
-- python311Packages.launchpadlib
-- python311Packages.lazr-restfulclient
-- python311Packages.multiscale-spatial-image
-- python311Packages.wadllib
-- python311Packages.xarray-datatree
-- python312Packages.check-manifest
-- python312Packages.launchpadlib
-- python312Packages.lazr-restfulclient
-- python312Packages.multiscale-spatial-image
-- python312Packages.wadllib
-- python312Packages.xarray-datatree
-- silver-platter
-- vcstool
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353196
+base-commit: 81916721c4479ad666952ef3dc926ef69c37f824

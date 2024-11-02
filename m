@@ -1,31 +1,26 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libusb1: fix Android build
-Date: Sat, 02 Nov 2024 16:07:46 +0000
-Message-ID: <353159.patch.a13ba9b3667c@nixpkgs.nixlore.dev>
-In-Reply-To: <353159@nixpkgs.nixlore.dev>
-References: <353159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_12: remove
+Date: Sat, 02 Nov 2024 16:10:11 +0000
+Message-ID: <353158.rc1826594776@nixpkgs.nixlore.dev>
+In-Reply-To: <353158.patch.0b3eef7441c4@nixpkgs.nixlore.dev>
+References: <353158@nixpkgs.nixlore.dev> <353158.patch.0b3eef7441c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353159/commits/a13ba9b3667c3d8187339dbe4eabe3082e5e212b
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353158#discussion_r1826594776
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libusb1/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -484,10 +485,18 @@ in
+>  
+>      services.postgresql.package = let
+>          mkThrow = ver: throw "postgresql_${ver} was removed, please upgrade your postgresql version.";
+> +        mkWarn = ver: warn ''
+> +          The postgresql package is not pinned and selected automatically by
+> +          `systemd.stateVersion`. Right now this is `pkgs.postgresql_${ver}`, the
+> +          oldest postgresql version available and thus the next that will be
+> +          removed when EOL.
 
-diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-index f03ae09b2895..f0be68faae8f 100644
---- a/pkgs/development/libraries/libusb1/default.nix
-+++ b/pkgs/development/libraries/libusb1/default.nix
-@@ -4,7 +4,7 @@
- , autoreconfHook
- , doxygen
- , pkg-config
--, enableUdev ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isStatic
-+, enableUdev ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isStatic && !stdenv.hostPlatform.isAndroid
- , udev
- , libobjc
- , IOKit
+Maybe mention in the next stable cycle but I like this very much otherwise!

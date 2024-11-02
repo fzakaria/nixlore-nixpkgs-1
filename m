@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql80: 8.0.39 -> 8.0.40
-Date: Sat, 02 Nov 2024 15:49:37 +0000
-Message-ID: <350248.c2453028743@nixpkgs.nixlore.dev>
-In-Reply-To: <350248@nixpkgs.nixlore.dev>
-References: <350248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmt: 11.0.1 -> 11.0.2, change sha256 -> hash
+Date: Sat, 02 Nov 2024 18:45:06 +0000
+Message-ID: <350061.r2411677330@nixpkgs.nixlore.dev>
+In-Reply-To: <350061@nixpkgs.nixlore.dev>
+References: <350061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350248#issuecomment-2453028743
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350061#pullrequestreview-2411677330
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` happy, macos 12 x86_64
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

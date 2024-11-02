@@ -1,33 +1,36 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dua: re-enable tests
-Date: Sat, 02 Nov 2024 15:16:42 +0000
-Message-ID: <353146.c2453020504@nixpkgs.nixlore.dev>
-In-Reply-To: <353146@nixpkgs.nixlore.dev>
-References: <353146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix custom hardening settings when using `__structuredAttrs = true;`
+Date: Sat, 02 Nov 2024 15:22:03 +0000
+Message-ID: <353142.c2453021840@nixpkgs.nixlore.dev>
+In-Reply-To: <353142@nixpkgs.nixlore.dev>
+References: <353142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353146#issuecomment-2453020504
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353142#issuecomment-2453021840
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> pkgs/build-support/cc-wrapper/fortran-hook.sh:: ${NIX_HARDENING_ENABLE="@default_hardening_flags_str@"}
+> pkgs/build-support/cc-wrapper/setup-hook.sh:: ${NIX_HARDENING_ENABLE="@default_hardening_flags_str@"}
+> pkgs/build-support/bintools-wrapper/setup-hook.sh:: ${NIX_HARDENING_ENABLE="@default_hardening_flags_str@"}
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+We're only setting defaults here: I think it's OK to continue using strings here until we kill support for non-structuredAttrs (if that ever happens), right?
 
-Command: `nixpkgs-review pr 353146`
+> pkgs/development/tools/misc/ltrace/default.nix:    NIX_HARDENING_ENABLE="" \
+
+turns off hardening for checkPhase. Same as above, as long as we support strings, that's OK I think.
+
+> pkgs/build-support/bintools-wrapper/add-hardening.sh:for flag in ${NIX_HARDENING_ENABLE_@suffixSalt@-}; do
+
+This is the line we're currently fixing.
+
+> pkgs/build-support/bintools-wrapper/add-flags.sh:    NIX_HARDENING_ENABLE
+
+Hmm, this will indeed break (I think).
+Will look into it.
 
 ---
-### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
-
-- dua
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- dua
+Regarding the rest: what's the suggested course of action here? These will need to be touched when structuredAttrs=true is the new default or shall we do that earlier (haven't thought about the how though).

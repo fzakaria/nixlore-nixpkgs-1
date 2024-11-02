@@ -1,19 +1,27 @@
-From: "taha-yassine" <taha-yassine@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] posting: init at 2.0.1
-Date: Sat, 02 Nov 2024 16:08:25 +0000
-Message-ID: <352663.c2453033748@nixpkgs.nixlore.dev>
-In-Reply-To: <352663@nixpkgs.nixlore.dev>
-References: <352663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: add a checkPhase in the wrapper
+Date: Sat, 02 Nov 2024 16:12:40 +0000
+Message-ID: <352727.rc1826595177@nixpkgs.nixlore.dev>
+In-Reply-To: <352727.rc1826520197@nixpkgs.nixlore.dev>
+References: <352727@nixpkgs.nixlore.dev> <352727.rc1826520197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352663#issuecomment-2453033748
-X-GitHub-Login: taha-yassine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352727#discussion_r1826595177
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > So apparently #325971 exists, that's embarrassing... It looks like it has gone somewhat stale though, should I close this?
-> 
-> @taha-yassine are you still willing to complete your PR? If not, this PR is doing the same thing.
+> diff --git a/pkgs/applications/editors/neovim/tests/default.nix b/pkgs/applications/editors/neovim/tests/default.nix
+> @@ -55,9 +55,11 @@ let
+> [...]
+>      plugins = [ {
+>          plugin = vimPlugins.luasnip;
+> -
+>        }
+>      ];
+> +    doCheck = true;
+> +    # build should fail when this gets uncommented
+> +    # luaRcContent = "toto";
 
-I haven't had time to finish working on my PR since I opened it so I'm glad you got posting to work with Nix. I will close my PR in favor of this one.
+I was not sure how to test for a build failure. So I added this to be able to check. Happy to remove it or you have another suggestion

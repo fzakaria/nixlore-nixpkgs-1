@@ -1,17 +1,16 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] surreal-engine: init at 2024-11-08
-Date: Fri, 01 Nov 2024 22:51:19 +0000
-Message-ID: <337069.r2410958790@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 21:33:21 +0000
+Message-ID: <337069.c2453161711@nixpkgs.nixlore.dev>
 In-Reply-To: <337069@nixpkgs.nixlore.dev>
 References: <337069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337069#pullrequestreview-2410958790
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337069#issuecomment-2453161711
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-(I don't know why I was elected to be a reviewer on this, but here goes)
+@OPNA2608 thank you for your review, I'm implemented all your suggestions.
+Forgive my tagging but since we collaborated on [dosbox-x](https://github.com/NixOS/nixpkgs/pull/258301) I thought you might have an interest in retro games.

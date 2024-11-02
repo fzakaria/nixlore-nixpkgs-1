@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koboldcpp: 1.76 -> 1.77
-Date: Sat, 02 Nov 2024 11:24:04 +0000
-Message-ID: <352918.c2452958980@nixpkgs.nixlore.dev>
-In-Reply-To: <352918@nixpkgs.nixlore.dev>
-References: <352918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxbuddy: 2.2.13 -> 2.3.1
+Date: Sat, 02 Nov 2024 11:30:46 +0000
+Message-ID: <353001.merged.1730547046@nixpkgs.nixlore.dev>
+In-Reply-To: <353001@nixpkgs.nixlore.dev>
+References: <353001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352918#issuecomment-2452958980
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353001
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #353093
+Merged into master as cb897c11c2f8b830e771ed71b311334b871e1f14.

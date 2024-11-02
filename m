@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apacheHttpdPackages.mod_python: fix build with python3.12
-Date: Sat, 02 Nov 2024 13:46:23 +0000
-Message-ID: <353031.merged.1730555183@nixpkgs.nixlore.dev>
-In-Reply-To: <353031@nixpkgs.nixlore.dev>
-References: <353031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bootc: init at 1.1.0
+Date: Sat, 02 Nov 2024 13:46:52 +0000
+Message-ID: <352931.rc1826572137@nixpkgs.nixlore.dev>
+In-Reply-To: <352931.patch.3f9c147fde16@nixpkgs.nixlore.dev>
+References: <352931@nixpkgs.nixlore.dev> <352931.patch.3f9c147fde16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353031
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352931#discussion_r1826572137
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7168d0f5ffc8a9bbe08162e07996701c5f20f70.
+> diff --git a/pkgs/by-name/bo/bootc/package.nix b/pkgs/by-name/bo/bootc/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    description = "Boot and upgrade via container images";
+> +    homepage = "https://containers.github.io/bootc";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ thesola10 ];
+> +    platforms = lib.platforms.linux;
+
+missing `mainProgram` (or multiple executable?)

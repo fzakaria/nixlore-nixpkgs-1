@@ -1,17 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: 0.7.10 -> 0.7.11
-Date: Sat, 02 Nov 2024 08:10:10 +0000
-Message-ID: <352047.r2411213038@nixpkgs.nixlore.dev>
-In-Reply-To: <352047@nixpkgs.nixlore.dev>
-References: <352047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/meta: add wikiPages attribute
+Date: Sat, 02 Nov 2024 08:26:22 +0000
+Message-ID: <351969.rc1826525533@nixpkgs.nixlore.dev>
+In-Reply-To: <351969.rc1819912156@nixpkgs.nixlore.dev>
+References: <351969@nixpkgs.nixlore.dev> <351969.rc1819912156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352047#pullrequestreview-2411213038
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351969#discussion_r1826525533
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/misc/meta.nix b/nixos/modules/misc/meta.nix
+> @@ -44,6 +53,19 @@ in
+> [...]
+>        };
+>  
+> +      wikiPages = mkOption {
+> +        type = moduleListOf types.str;
+> +        internal = true;
+> +        default = [];
+> +        example = [
+> +          "https://wiki.nixos.org/wiki/NixOS"
 
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+IMO it’s a good idea to only allow paths to the wiki. Allowing to add arbitrary links would permit to add links to the unofficial wiki or even personal blogs/websites. I don’t think we want that.

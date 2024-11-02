@@ -1,16 +1,15 @@
-From: "fccapria" <fccapria@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprgui: init at 0.1.6
-Date: Sat, 02 Nov 2024 08:58:53 +0000
-Message-ID: <352986.c2452926648@nixpkgs.nixlore.dev>
-In-Reply-To: <352986@nixpkgs.nixlore.dev>
-References: <352986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 2.4.9 -> 2.4.10
+Date: Sat, 02 Nov 2024 09:02:40 +0000
+Message-ID: <352697.c2452927704@nixpkgs.nixlore.dev>
+In-Reply-To: <352697@nixpkgs.nixlore.dev>
+References: <352697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352986#issuecomment-2452926648
-X-GitHub-Login: fccapria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352697#issuecomment-2452927704
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @Aleksanaa !
-Just solved.
+@ofborg build stumpwm

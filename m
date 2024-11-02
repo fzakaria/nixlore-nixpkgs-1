@@ -1,63 +1,47 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "zi3m5f" <113244000+zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] go-chromecast: fix build by using `buildGo122Module`
-Date: Sat, 02 Nov 2024 01:22:51 +0000
-Message-ID: <353037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] go-chromecast: nixfmt
+Date: Sat, 02 Nov 2024 01:22:52 +0000
+Message-ID: <353037.patch.e5cbc1bf658e@nixpkgs.nixlore.dev>
+In-Reply-To: <353037@nixpkgs.nixlore.dev>
+References: <353037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353037/commits/e5cbc1bf658e1d077c7eb639a01f8126767db862
 X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #352882
-
-Fails on `0.3.1` and `upstream/master` with:
-> Running phase: checkPhase
-> github.com/rogpeppe/go-internal/testscript
-vendor/github.com/rogpeppe/go-internal/testscript/exe_go118.go:14:27: cannot use nopTestDeps{} (value of type nopTestDeps) as testing.testDeps value in argument to testing.MainStart: nopTestDeps does not implement testing.testDeps (missing method InitRuntimeCoverage)
-FAIL    github.com/vishen/go-chromecast [build failed]
-
-Probably caused by changes in go 1.23.
-
-Other changes while at it:
-- adopt (no hardware to test)
-- add `versionCheckHook`
-- add shell completions with `installShellFiles`
-- nixfmt
-- move to `pkgs/by-name`
-- other improvements
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/go-chromecast/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353037
-base-commit: e209844b7d2da433a4f23d5d2ca41f8ce6cb6443
+diff --git a/pkgs/applications/video/go-chromecast/default.nix b/pkgs/applications/video/go-chromecast/default.nix
+index cade6f0c7484..f038471f9fad 100644
+--- a/pkgs/applications/video/go-chromecast/default.nix
++++ b/pkgs/applications/video/go-chromecast/default.nix
+@@ -1,4 +1,8 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
+ 
+ buildGoModule rec {
+   pname = "go-chromecast";
+@@ -13,7 +17,13 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-cEUlCR/xtPJJSWplV1COwV6UfzSmVArF4V0pJRk+/Og=";
+ 
+-  ldflags = [ "-s" "-w" "-X main.version=${version}" "-X main.commit=${src.rev}" "-X main.date=unknown" ];
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${version}"
++    "-X main.commit=${src.rev}"
++    "-X main.date=unknown"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/vishen/go-chromecast";

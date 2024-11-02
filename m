@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tiddit: init at 3.6.1
-Date: Sat, 02 Nov 2024 11:09:11 +0000
-Message-ID: <312995.r2411234063@nixpkgs.nixlore.dev>
-In-Reply-To: <312995@nixpkgs.nixlore.dev>
-References: <312995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudpan189-go: init at 0.1.3
+Date: Sat, 02 Nov 2024 17:38:56 +0000
+Message-ID: <312964.rc1826607383@nixpkgs.nixlore.dev>
+In-Reply-To: <312964.patch.627542ea2d29@nixpkgs.nixlore.dev>
+References: <312964@nixpkgs.nixlore.dev> <312964.patch.627542ea2d29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312995#pullrequestreview-2411234063
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312964#discussion_r1826607383
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please update the commit messages for `ropebwt2` and `fermi2`?
+> diff --git a/pkgs/by-name/cl/cloudpan189-go/package.nix b/pkgs/by-name/cl/cloudpan189-go/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +      sed -i '/go:linkname/d' $out/github.com/tickstep/library-go/expires/expires.go
+> +    '';
+> +  };
+> +
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  doInstallCheck = true;
+
+```suggestion
+```
+Has no effect currently.

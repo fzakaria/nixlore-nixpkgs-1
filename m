@@ -1,48 +1,94 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {bloom,tailor}: drop
-Date: Sat, 02 Nov 2024 15:57:53 +0000
-Message-ID: <353156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tailor: drop
+Date: Sat, 02 Nov 2024 15:57:54 +0000
+Message-ID: <353156.patch.e620644e104a@nixpkgs.nixlore.dev>
+In-Reply-To: <353156@nixpkgs.nixlore.dev>
+References: <353156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353156/commits/e620644e104a08ef6e7798b88fbe70022083b114
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drops two leaf packages that are either unmaintained or broken upstream for ZHF.
+Unmaintained package that no longer builds; last upstream update was
+three years ago.
 
-ZHF: #352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 353156"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
+ .../version-management/tailor/default.nix     | 38 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/tailor/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353156
-base-commit: c520c086d7d4e4fd6990038c2da497cc810f7017
+diff --git a/pkgs/applications/version-management/tailor/default.nix b/pkgs/applications/version-management/tailor/default.nix
+deleted file mode 100644
+index a195c51358ef..000000000000
+--- a/pkgs/applications/version-management/tailor/default.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ lib
+-, python3
+-, fetchurl
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "tailor";
+-  version = "0.9.37";
+-
+-  src = fetchurl {
+-    url = "https://gitlab.com/ports1/tailor/-/archive/0.937/tailor-0.937.tar.gz";
+-    hash = "sha256-Bdf8ZCRsbCsFz1GRxyQxxndXSsm8oOL2738m9UxOTVc=";
+-  };
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    future
+-  ];
+-
+-  # AssertionError: Tailor Darcs repository not found!
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "Tool to migrate changesets between various kinds of version control system";
+-    longDescription = ''
+-      With its ability to "translate the history" from one VCS kind to another,
+-      this tool makes it easier to keep the upstream changes merged in
+-      a own branch of a product.
+-
+-      Tailor is able to fetch the history from Arch, Bazaar, CVS, Darcs, Monotone,
+-      Perforce or Subversion and rewrite it over Aegis, Bazaar, CVS, Darcs, Git,
+-      Mercurial, Monotone and Subversion.
+-    '';
+-    homepage = "https://gitlab.com/ports1/tailor";
+-    license = licenses.gpl1Plus;
+-    platforms = platforms.unix;
+-    mainProgram = "tailor";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index cfbc05fa7739..a3a8d4ad7fbf 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1145,6 +1145,7 @@ mapAliases {
+   ### T ###
+ 
+   tabula = throw "tabula has been removed from nixpkgs, as it was broken"; # Added 2024-07-15
++  tailor = throw "'tailor' has been removed from nixpkgs, as it was unmaintained upstream."; # Added 2024-11-02
+   tangogps = throw "'tangogps' has been renamed to/replaced by 'foxtrotgps'"; # Converted to throw 2024-10-17
+   taskwarrior = lib.warn "taskwarrior was replaced by taskwarrior3, which requires manual transition from taskwarrior 2.6, read upstream's docs: https://taskwarrior.org/docs/upgrade-3/" taskwarrior2;
+   taplo-cli = taplo; # Added 2022-07-30
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c64bfa6a756a..fce375d1b02d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32541,8 +32541,6 @@ with pkgs;
+ 
+   tahoe-lafs = callPackage ../tools/networking/p2p/tahoe-lafs { };
+ 
+-  tailor = callPackage ../applications/version-management/tailor { };
+-
+   tailor-gui = callPackage ../os-specific/linux/tailor-gui { };
+ 
+   taizen = callPackage ../applications/misc/taizen { };

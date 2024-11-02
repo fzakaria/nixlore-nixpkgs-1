@@ -1,119 +1,146 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.vobject: 0.9.7 -> 0.9.8
-Date: Sat, 02 Nov 2024 18:40:47 +0000
-Message-ID: <353145.c2453089699@nixpkgs.nixlore.dev>
-In-Reply-To: <353145@nixpkgs.nixlore.dev>
-References: <353145@nixpkgs.nixlore.dev>
+Subject: Build failure: python311Packages.behave on Darwin
+Date: Sat, 02 Nov 2024 18:44:18 +0000
+Message-ID: <353195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353145#issuecomment-2453089699
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353195
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 353145` at 21d6e5c7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
 
-  :fast_forward: 1 package marked as broken and skipped:
+1. build python311Packages.behave on Darwin
+2. Observe system failure 2 during testing:
+```sh
+tests/api/test_async_step.py ....sss...                                  [  0%]
+tests/functional/test_active_tags.py ................................... [  3%]
+..............                                                           [  4%]
+tests/functional/test_tag_expression.py ................................ [  6%]
+............................                                             [  8%]
+tests/functional/test_tag_inheritance.py .........................       [ 10%]
+tests/issues/test_issue0336.py ..                                        [ 10%]
+tests/issues/test_issue0449.py ...                                       [ 10%]
+tests/issues/test_issue0453.py ...                                       [ 10%]
+tests/issues/test_issue0458.py ....                                      [ 11%]
+tests/issues/test_issue0495.py ...                                       [ 11%]
+tests/issues/test_issue0619.py .                                         [ 11%]
+tests/issues/test_issue0725.py .                                         [ 11%]
+tests/issues/test_issue0767.py .                                         [ 11%]
+tests/issues/test_issue1047.py ..                                        [ 11%]
+tests/issues/test_issue1054.py ..                                        [ 11%]
+tests/issues/test_issue1061.py ...                                       [ 11%]
+tests/unit/reporter/test_summary.py .........                            [ 12%]
+tests/unit/tag_expression/test_basics.py .................               [ 13%]
+tests/unit/tag_expression/test_model.py ................................ [ 16%]
+...............................................                          [ 19%]
+tests/unit/tag_expression/test_model_ext.py ................             [ 20%]
+tests/unit/tag_expression/test_parser.py ............................... [ 22%]
+...........................................................              [ 26%]
+tests/unit/tag_expression/test_tag_expression_v1_part1.py .............. [ 27%]
+........................................................................ [ 32%]
+........................................................................ [ 37%]
+...                                                                      [ 38%]
+tests/unit/tag_expression/test_tag_expression_v1_part2.py .............. [ 39%]
+....                                                                     [ 39%]
+tests/unit/test_ansi_escapes.py ........................................ [ 42%]
+...........................................................              [ 46%]
+tests/unit/test_behave4cmd_command_shell_proc.py ........xx....          [ 47%]
+tests/unit/test_capture.py ..........................                    [ 49%]
+tests/unit/test_configuration.py .................FFFFFF.......          [ 51%]
+tests/unit/test_context_cleanups.py ................                     [ 52%]
+tests/unit/test_explore_generator.py ....                                [ 52%]
+tests/unit/test_fixture.py ....................................          [ 55%]
+tests/unit/test_formatter.py .................................           [ 57%]
+tests/unit/test_formatter_progress.py .................................  [ 59%]
+tests/unit/test_formatter_rerun.py ...........................           [ 61%]
+tests/unit/test_formatter_tags.py ...................................... [ 64%]
+.                                                                        [ 64%]
+tests/unit/test_importer.py ...........                                  [ 65%]
+tests/unit/test_log_capture.py .                                         [ 65%]
+tests/unit/test_matchers.py .....................................        [ 68%]
+tests/unit/test_model.py ............................................... [ 71%]
+......                                                                   [ 71%]
+tests/unit/test_model2.py .........................                      [ 73%]
+tests/unit/test_model_core.py .....................................      [ 76%]
+tests/unit/test_parser.py .............................................. [ 79%]
+.......................                                                  [ 81%]
+tests/unit/test_parser_gherkin_v6.py .......................             [ 82%]
+tests/unit/test_runner.py .............................................. [ 85%]
+.............                                                            [ 86%]
+tests/unit/test_runner_plugin.py ..............                          [ 87%]
+tests/unit/test_runner_util.py ............                              [ 88%]
+tests/unit/test_step_registry.py .....                                   [ 88%]
+tests/unit/test_tag_matcher.py ......................................... [ 91%]
+............................                                             [ 93%]
+tests/unit/test_textutil.py ...............sss..ss..ss                   [ 95%]
+tests/unit/test_userdata.py ............................................ [ 98%]
+.................                                                        [100%]
 
-- syncall
+=================================== FAILURES ===================================
+_______________ TestConfigFile.test_tag_expression_protocol[any] _______________
 
-  :x: 6 packages failed to build:
+self = <tests.unit.test_configuration.TestConfigFile object at 0x106a4e710>
+value = 'any'
+tmp_path = PosixPath('/private/tmp/nix-build-python3.11-behave-1.2.7.dev5.drv-0/pytest-of-_nixbld1/pytest-0/test_tag_expression_protocol_a0')
 
-- odoo15
-- odoo16
-- odoo17
-- radicale2 <https://gist.github.com/natsukium/55e2c7b8b3995af4c69fcaa3cca249d5>
-- weblate <https://gist.github.com/natsukium/e0fc3a6137a447a06b3fbb92b7cbeb6d>
-- weblate.static <https://gist.github.com/natsukium/6c51ba48a6f59a1599796143a2de2b0c>
+    @pytest.mark.parametrize("value", TagExpressionProtocol.choices())
+    def test_tag_expression_protocol(self, value, tmp_path):
+>       self.check_tag_expression_protocol_with_valid_value(value, tmp_path)
 
-  :white_check_mark: 40 packages built:
+tests/unit/test_configuration.py:313:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/unit/test_configuration.py:303: in check_tag_expression_protocol_with_valid_value
+    config = Configuration()
+behave/configuration.py:789: in __init__
+    args = parser.parse_args(command_args)
+/nix/store/k07bkf79yb122qa1hkh3nis7q3zim3b6-python3-3.11.10/lib/python3.11/argparse.py:1877: in parse_args
+    self.error(msg % ' '.join(argv))
+/nix/store/k07bkf79yb122qa1hkh3nis7q3zim3b6-python3-3.11.10/lib/python3.11/argparse.py:2640: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-- aerc
-- calendar-cli
-- carddav-util
-- errands
-- etesync-dav
-- gcalcli
-- gtg
-- home-assistant-component-tests.caldav
-- khard
-- lbdb
-- mailman-web
-- odoo
-- paperless-ngx
-- pretalx
-- pretalx.static
-- pretix
-- python311Packages.caldav
-- python311Packages.django-ckeditor
-- python311Packages.django-extensions
-- python311Packages.django-hierarkey
-- python311Packages.etesync
-- python311Packages.radicale-infcloud
-- python311Packages.translate-toolkit
-- python311Packages.translation-finder
-- python311Packages.vobject
-- python311Packages.weblate-language-data
-- python312Packages.caldav
-- python312Packages.django-ckeditor
-- python312Packages.django-extensions
-- python312Packages.django-hierarkey
-- python312Packages.etesync
-- python312Packages.radicale-infcloud
-- python312Packages.translate-toolkit
-- python312Packages.translation-finder
-- python312Packages.vobject
-- python312Packages.weblate-language-data
-- radicale
-- vcs_query
-- visidata
-- xandikos
+self = ArgumentParser(prog='__main__.py', usage='%(prog)s [options] [DIRECTORY|FILE|FILE:LINE|AT_FILE]*', description='Run a ...atures.txt\n', formatter_class=<class 'argparse.RawDescriptionHelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2, message = '__main__.py: error: unrecognized arguments: -k\n'
 
---------
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
 
-Result of `nixpkgs-review pr 353145` at 21d6e5c7 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+/nix/store/k07bkf79yb122qa1hkh3nis7q3zim3b6-python3-3.11.10/lib/python3.11/argparse.py:2627: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [options] [DIRECTORY|FILE|FILE:LINE|AT_FILE]*
+__main__.py: error: unrecognized arguments: -k
+```
+### Additional context
 
-  :fast_forward: 2 packages marked as broken and skipped:
+The underlying problem seems to be the `-k` argument being passed causes a hard exit. 1.2.7dev6 was released six weeks ago, I wonder if it would help?
 
-- etesync-dav
-- syncall
+### Notify maintainers
 
-  :x: 12 packages failed to build:
+@alunduil
+@maxxk
 
-- calendar-cli
-- errands
-- paperless-ngx
-- python311Packages.caldav <https://gist.github.com/natsukium/1790c79944d4cd3e1f538598b617170a>
-- python311Packages.translate-toolkit <https://gist.github.com/natsukium/f9cb598d6e8e502d4571b24041a519c4>
-- python311Packages.translation-finder
-- python311Packages.weblate-language-data
-- python312Packages.caldav <https://gist.github.com/natsukium/4957e51effb25ff5946e23026413dbac>
-- python312Packages.translate-toolkit <https://gist.github.com/natsukium/f7489220d2453aaedda8aaa122cc5b0c>
-- python312Packages.translation-finder
-- python312Packages.weblate-language-data
-- radicale2 <https://gist.github.com/natsukium/d4b561a930617d3cf310ca57b203aeca>
+### Metadata
+```sh
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.1.0, macOS 15.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+---
 
-  :white_check_mark: 21 packages built:
+Add a :+1: [reaction] to [issues you find important].
 
-- aerc
-- carddav-util
-- gcalcli
-- khard
-- lbdb
-- python311Packages.django-ckeditor
-- python311Packages.django-extensions
-- python311Packages.django-hierarkey
-- python311Packages.etesync
-- python311Packages.radicale-infcloud
-- python311Packages.vobject
-- python312Packages.django-ckeditor
-- python312Packages.django-extensions
-- python312Packages.django-hierarkey
-- python312Packages.etesync
-- python312Packages.radicale-infcloud
-- python312Packages.vobject
-- radicale
-- vcs_query
-- visidata
-- xandikos
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353195

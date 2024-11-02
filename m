@@ -1,28 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _7zz: use `asmc` on x86 Linux
-Date: Sat, 02 Nov 2024 16:33:53 +0000
-Message-ID: <353157.rc1826598407@nixpkgs.nixlore.dev>
-In-Reply-To: <353157.patch.4b6a0f744493@nixpkgs.nixlore.dev>
-References: <353157@nixpkgs.nixlore.dev> <353157.patch.4b6a0f744493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_12: remove
+Date: Sat, 02 Nov 2024 16:34:47 +0000
+Message-ID: <353158.c2453041856@nixpkgs.nixlore.dev>
+In-Reply-To: <353158@nixpkgs.nixlore.dev>
+References: <353158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353157#discussion_r1826598407
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353158#issuecomment-2453041856
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/asmc/package.nix b/pkgs/by-name/as/asmc/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "asmc";
-> +  version = "2.36.02";
+To be honest I don’t think we need to concern ourselves too much with people pinning an old Nixpkgs to get EOL software, they’re not going to get fixes for the *next* CVE anyway…
 
-Needs a note on how the project is versioned oddly.
-Not using tags and having several commits with the same "version" message
+But we could also just bump it on the release branch after branch‐off. (Edit: I guess that’s what you were proposing avoiding because of people pinning old unstable versions.)

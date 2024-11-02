@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aiken: 1.1.4 -> 1.1.5
-Date: Sat, 02 Nov 2024 13:34:35 +0000
-Message-ID: <352992.merged.1730554475@nixpkgs.nixlore.dev>
-In-Reply-To: <352992@nixpkgs.nixlore.dev>
-References: <352992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.11.27 -> 0.11.29
+Date: Sat, 02 Nov 2024 13:34:58 +0000
+Message-ID: <352991.r2411252407@nixpkgs.nixlore.dev>
+In-Reply-To: <352991@nixpkgs.nixlore.dev>
+References: <352991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352991#pullrequestreview-2411252407
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e41173e855ecc8808665d5afffc7fe23c8025f57.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

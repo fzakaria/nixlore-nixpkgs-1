@@ -1,17 +1,33 @@
-From: "onnyyonn" <onnyyonn@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `vscode-fhs` starts with wmclass set as `code-url-handler`
-Date: Sat, 02 Nov 2024 10:52:36 +0000
-Message-ID: <344035.c2452952231@nixpkgs.nixlore.dev>
-In-Reply-To: <344035@nixpkgs.nixlore.dev>
-References: <344035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyflipper: init at unstable 2024-04-15
+Date: Sat, 02 Nov 2024 13:24:28 +0000
+Message-ID: <343729.rc1826568734@nixpkgs.nixlore.dev>
+In-Reply-To: <343729.patch.7025e30f43c1@nixpkgs.nixlore.dev>
+References: <343729@nixpkgs.nixlore.dev> <343729.patch.7025e30f43c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344035#issuecomment-2452952231
-X-GitHub-Login: onnyyonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343729#discussion_r1826568734
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> on kde, you can override the desktop file with a window rule to make it group with the pinned icon properly.
+> diff --git a/pkgs/development/python-modules/pyflipper/default.nix b/pkgs/development/python-modules/pyflipper/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    "pyflipper"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Flipper Zero Python CLI Wrapper";
+> +    homepage = "https://github.com/wh00hw/pyFlipper";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ siraben ];
 
-@griffi-gh can you please elaborate on how to do that?
+```suggestion
+  meta = {
+    description = "Flipper Zero Python CLI Wrapper";
+    homepage = "https://github.com/wh00hw/pyFlipper";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ siraben ];
+```

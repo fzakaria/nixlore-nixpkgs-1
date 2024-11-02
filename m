@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.40.2 -> 1.41.0
-Date: Sat, 02 Nov 2024 15:38:22 +0000
-Message-ID: <353039.merged.1730561902@nixpkgs.nixlore.dev>
-In-Reply-To: <353039@nixpkgs.nixlore.dev>
-References: <353039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] jupyter updates 2024-11-02
+Date: Sat, 02 Nov 2024 15:39:16 +0000
+Message-ID: <353035.merged.1730561956@nixpkgs.nixlore.dev>
+In-Reply-To: <353035@nixpkgs.nixlore.dev>
+References: <353035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353039
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353035
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e62fd5b1f45753a5bd205a3eccac48b29027597d.
+Merged into master as 6b2e0aae782d68134374e047e4900dbaeb881ba0.

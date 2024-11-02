@@ -1,35 +1,588 @@
-From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/40] azure-cli-extensions.oracle-database: 1.0.0b1 -> 1.0.0
-Date: Sat, 02 Nov 2024 11:36:47 +0000
-Message-ID: <353094.patch.2fb100c0b33e@nixpkgs.nixlore.dev>
-In-Reply-To: <353094@nixpkgs.nixlore.dev>
-References: <353094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.xarray: 2024.09.0 -> 2024.10.0
+Date: Sat, 02 Nov 2024 11:43:24 +0000
+Message-ID: <353062.c2452963197@nixpkgs.nixlore.dev>
+In-Reply-To: <353062@nixpkgs.nixlore.dev>
+References: <353062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353094/commits/2fb100c0b33e9e968b389a2869f611d3bcc6cf0d
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353062#issuecomment-2452963197
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azure-cli/extensions-generated.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 353062` at 60d18ed7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 59e059e8c9aa..25a7c78dee85 100644
---- a/pkgs/by-name/az/azure-cli/extensions-generated.json
-+++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -792,9 +792,9 @@
-   },
-   "oracle-database": {
-     "pname": "oracle-database",
--    "version": "1.0.0b1",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/oracle_database-1.0.0b1-py3-none-any.whl",
--    "hash": "sha256-BYw95sHhA/8MYqGIscYGo1CXpmUst+tsPlt3934VtbE=",
-+    "version": "1.0.0",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/oracle_database-1.0.0-py3-none-any.whl",
-+    "hash": "sha256-CtcW4Rc1noFCf4yRSC8lkgMYd5ZMaVLnaLZhSNtU284=",
-     "description": "Microsoft Azure Command-Line Tools OracleDatabase Extension"
-   },
-   "orbital": {
+  :fast_forward: 1 package marked as broken and skipped:
+
+- tts
+
+  :x: 67 packages failed to build:
+
+- private-gpt <https://gist.github.com/natsukium/46ca5cc4e5c01e6841edc8e3e4791471>
+- python311Packages.ax-platform <https://gist.github.com/natsukium/ef1ffa92ac146da2dff149ff42c6fa27>
+- python311Packages.cltk
+- python311Packages.dalle-mini
+- python311Packages.fastai
+- python311Packages.k-diffusion
+- python311Packages.llama-index
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-core
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-graph-stores-nebula
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neptune
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-parse
+- python311Packages.multiscale-spatial-image
+- python311Packages.private-gpt
+- python311Packages.pygmt <https://gist.github.com/natsukium/e20846fffb84617d1b5b21e1f00d943d>
+- python311Packages.rio-tiler
+- python311Packages.rioxarray <https://gist.github.com/natsukium/3a3fac991633d16b9d9e5d5129c710bf>
+- python311Packages.skrl
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-transformers
+- python311Packages.sumo
+- python311Packages.textacy
+- python311Packages.textnets
+- python311Packages.vega <https://gist.github.com/natsukium/35ca3b7627b2fa10d8115b8cd61ebd0d>
+- python311Packages.wandb <https://gist.github.com/natsukium/c6318364847a6d3ef3fd5478a50d8cd1>
+- python311Packages.wrf-python <https://gist.github.com/natsukium/7019596ec0d0ffead4a47ec9a235775c>
+- python311Packages.xarray-datatree <https://gist.github.com/natsukium/609f42b95967c108e96e58adae254859>
+- python312Packages.ax-platform <https://gist.github.com/natsukium/0d3ef4b60a4e1a40051c833e542c4140>
+- python312Packages.multiscale-spatial-image
+- python312Packages.opensfm <https://gist.github.com/natsukium/c9343839a76ffe3424bd21ad47f9ce41>
+- python312Packages.private-gpt <https://gist.github.com/natsukium/28bd3ed521b12cc6974a699a7781ab53>
+- python312Packages.pygmt <https://gist.github.com/natsukium/d7a2f8470719f0b5620af983247d6232>
+- python312Packages.rio-tiler
+- python312Packages.rioxarray <https://gist.github.com/natsukium/2b49737a57dc76e317d4f7efb80f635b>
+- python312Packages.sumo
+- python312Packages.vega <https://gist.github.com/natsukium/5899b490155b1561ec7ef57925e65d10>
+- python312Packages.wrf-python <https://gist.github.com/natsukium/38c98928cf7eac2fcf4c5ca28def7bf3>
+- python312Packages.xarray-datatree <https://gist.github.com/natsukium/cb7e758d629b3380ed6e58208ab208cc>
+
+  :white_check_mark: 209 packages built:
+
+- apkleaks
+- checkov
+- cve-bin-tool
+- das
+- deeptools
+- hp2p
+- jadx
+- mapproxy
+- prowler
+- python311Packages.altair
+- python311Packages.arviz
+- python311Packages.bambi
+- python311Packages.basemap
+- python311Packages.bqplot
+- python311Packages.bqscales
+- python311Packages.bsuite
+- python311Packages.cartopy
+- python311Packages.catboost
+- python311Packages.cf-xarray
+- python311Packages.chart-studio
+- python311Packages.cmdstanpy
+- python311Packages.compressai
+- python311Packages.corner
+- python311Packages.cufflinks
+- python311Packages.dash
+- python311Packages.dash-bootstrap-components
+- python311Packages.dask-expr
+- python311Packages.dask-ml
+- python311Packages.datashader
+- python311Packages.experiment-utilities
+- python311Packages.explorerscript
+- python311Packages.flowmc
+- python311Packages.folium
+- python311Packages.geodatasets
+- python311Packages.geopandas
+- python311Packages.geoparquet
+- python311Packages.gradio
+- python311Packages.hvplot
+- python311Packages.igraph
+- python311Packages.inequality
+- python311Packages.intake
+- python311Packages.ipydatawidgets
+- python311Packages.kmapper
+- python311Packages.labelbox
+- python311Packages.layoutparser
+- python311Packages.leidenalg
+- python311Packages.libpysal
+- python311Packages.mapclassify
+- python311Packages.meshtastic
+- python311Packages.momepy
+- python311Packages.morecantile
+- python311Packages.narwhals
+- python311Packages.niaarm
+- python311Packages.nutpie
+- python311Packages.opensfm
+- python311Packages.optuna
+- python311Packages.orange3
+- python311Packages.osmnx
+- python311Packages.osmpythontools
+- python311Packages.pandantic
+- python311Packages.pandas-stubs
+- python311Packages.pdfplumber
+- python311Packages.plotly
+- python311Packages.plotnine
+- python311Packages.prophet
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-pipeline
+- python311Packages.pymatgen
+- python311Packages.pymc
+- python311Packages.pyproj
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.reflex
+- python311Packages.scikit-tda
+- python311Packages.shimmy
+- python311Packages.skops
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-files
+- python311Packages.skytemple-ssb-debugger
+- python311Packages.spatial-image
+- python311Packages.streamlit
+- python311Packages.streamz
+- python311Packages.synergy
+- python311Packages.traittypes
+- python311Packages.wktutils
+- python311Packages.xarray
+- python311Packages.xarray-dataclasses
+- python311Packages.xarray-einstats
+- python312Packages.altair
+- python312Packages.arviz
+- python312Packages.basemap
+- python312Packages.bqplot
+- python312Packages.bqscales
+- python312Packages.bsuite
+- python312Packages.cartopy
+- python312Packages.catboost
+- python312Packages.cf-xarray
+- python312Packages.chart-studio
+- python312Packages.cmdstanpy
+- python312Packages.compressai
+- python312Packages.corner
+- python312Packages.cufflinks
+- python312Packages.dash
+- python312Packages.dash-bootstrap-components
+- python312Packages.dask-expr
+- python312Packages.dask-ml
+- python312Packages.datashader
+- python312Packages.experiment-utilities
+- python312Packages.explorerscript
+- python312Packages.fastai
+- python312Packages.folium
+- python312Packages.geodatasets
+- python312Packages.geopandas
+- python312Packages.geoparquet
+- python312Packages.gradio
+- python312Packages.hvplot
+- python312Packages.igraph
+- python312Packages.inequality
+- python312Packages.intake
+- python312Packages.ipydatawidgets
+- python312Packages.k-diffusion
+- python312Packages.kmapper
+- python312Packages.labelbox
+- python312Packages.layoutparser
+- python312Packages.leidenalg
+- python312Packages.libpysal
+- python312Packages.llama-index
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-core
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-parse
+- python312Packages.mapclassify
+- python312Packages.meshtastic
+- python312Packages.momepy
+- python312Packages.morecantile
+- python312Packages.narwhals
+- python312Packages.niaarm
+- python312Packages.nutpie
+- python312Packages.optuna
+- python312Packages.orange3
+- python312Packages.osmnx
+- python312Packages.osmpythontools
+- python312Packages.pandantic
+- python312Packages.pandas-stubs
+- python312Packages.pdfplumber
+- python312Packages.plotly
+- python312Packages.plotnine
+- python312Packages.prophet
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-pipeline
+- python312Packages.pymatgen
+- python312Packages.pyproj
+- python312Packages.qcodes
+- python312Packages.qcodes-contrib-drivers
+- python312Packages.reflex
+- python312Packages.scikit-tda
+- python312Packages.skops
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-files
+- python312Packages.skytemple-ssb-debugger
+- python312Packages.spacy
+- python312Packages.spacy-loggers
+- python312Packages.spacy-lookups-data
+- python312Packages.spacy-transformers
+- python312Packages.spatial-image
+- streamlit (python312Packages.streamlit)
+- python312Packages.streamz
+- python312Packages.synergy
+- python312Packages.textacy
+- python312Packages.textnets
+- python312Packages.traittypes
+- python312Packages.wandb
+- python312Packages.wktutils
+- python312Packages.xarray
+- python312Packages.xarray-dataclasses
+- python312Packages.xarray-einstats
+- quark-engine
+- skytemple
+- theharvester
+- tocpdf
+- whisper-ctranslate2
+
+--------
+
+Result of `nixpkgs-review pr 353062` at 60d18ed7 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  :fast_forward: 107 packages marked as broken and skipped:
+
+- private-gpt
+- python311Packages.bambi
+- python311Packages.cltk
+- python311Packages.dalle-mini
+- python311Packages.fastai
+- python311Packages.flowmc
+- python311Packages.k-diffusion
+- python311Packages.llama-index
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-core
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-graph-stores-nebula
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neptune
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-parse
+- python311Packages.opensfm
+- python311Packages.orange3
+- python311Packages.private-gpt
+- python311Packages.pymc
+- python311Packages.shimmy
+- python311Packages.skrl
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-files
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-transformers
+- python311Packages.textacy
+- python311Packages.textnets
+- python311Packages.wandb
+- python312Packages.fastai
+- python312Packages.k-diffusion
+- python312Packages.llama-index
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-core
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-parse
+- python312Packages.opensfm
+- python312Packages.orange3
+- python312Packages.private-gpt
+- python312Packages.pyannote-audio
+- python312Packages.shimmy
+- python312Packages.skrl
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-files
+- python312Packages.spacy
+- python312Packages.spacy-loggers
+- python312Packages.spacy-lookups-data
+- python312Packages.spacy-transformers
+- python312Packages.textacy
+- python312Packages.textnets
+- python312Packages.wandb
+- tts
+- whisper-ctranslate2
+
+  :x: 39 packages failed to build:
+
+- apkleaks
+- hp2p <https://gist.github.com/natsukium/ade910e11c0bca65540fb4f4474601e9>
+- jadx <https://gist.github.com/natsukium/886c1974bbd6ded3f18f5c9806a7be8a>
+- python311Packages.hvplot <https://gist.github.com/natsukium/23bc2c36b71ae727d86890d8059bfc85>
+- python311Packages.intake
+- python311Packages.ipydatawidgets <https://gist.github.com/natsukium/c20696e6a1a8107385da06926b408eff>
+- python311Packages.labelbox <https://gist.github.com/natsukium/dcd51d5d60cdc0cf553cda97bf33d101>
+- python311Packages.mapclassify <https://gist.github.com/natsukium/c2e523acbbac32d242679dfb9cba06b2>
+- python311Packages.momepy
+- python311Packages.multiscale-spatial-image
+- python311Packages.niaarm <https://gist.github.com/natsukium/d67344d068ee9487b8e9c3ced3c92851>
+- python311Packages.pygmt
+- python311Packages.pymatgen <https://gist.github.com/natsukium/af2c14464f9711309973bb472f469d43>
+- python311Packages.rio-tiler
+- python311Packages.rioxarray <https://gist.github.com/natsukium/5e02c76047317f924ec7d0d012cde743>
+- python311Packages.streamz <https://gist.github.com/natsukium/6702c83731c79611d122f12aa3ef5c36>
+- python311Packages.sumo
+- python311Packages.synergy <https://gist.github.com/natsukium/842c7d7833148cadc536812f7741d642>
+- python311Packages.vega <https://gist.github.com/natsukium/2a9341ae853cdc42297b1f28ef968702>
+- python311Packages.wrf-python <https://gist.github.com/natsukium/8d83371d0ec7bf564dddc1ba363348fd>
+- python311Packages.xarray-datatree <https://gist.github.com/natsukium/5846a0060260480e79a6524f1cfcdfc8>
+- python312Packages.hvplot <https://gist.github.com/natsukium/9bf2b96963e8d5710b4f08ace281fa8b>
+- python312Packages.intake
+- python312Packages.ipydatawidgets <https://gist.github.com/natsukium/2391223d84fc7969c5c049b9add439df>
+- python312Packages.labelbox <https://gist.github.com/natsukium/c4ffc7f04dcdb1bd0b1bc6c32047c8bc>
+- python312Packages.mapclassify <https://gist.github.com/natsukium/7032de26844f1b539df9de3e437611b7>
+- python312Packages.momepy
+- python312Packages.multiscale-spatial-image
+- python312Packages.niaarm <https://gist.github.com/natsukium/7039867537e5f5aea3b1ade2aa783834>
+- python312Packages.pygmt
+- python312Packages.pymatgen <https://gist.github.com/natsukium/a7636f8d21a39f986790729109c15d19>
+- python312Packages.rio-tiler
+- python312Packages.rioxarray <https://gist.github.com/natsukium/ef3e0e69c905cf2a4807e5ad8375a340>
+- python312Packages.streamz <https://gist.github.com/natsukium/f89b720f2702152e542ef3b91d07840b>
+- python312Packages.sumo
+- python312Packages.synergy <https://gist.github.com/natsukium/3f261e041f5f4746d26a496e4c82b852>
+- python312Packages.vega <https://gist.github.com/natsukium/e4d38ca66cca88fa1f139c637b1903e6>
+- python312Packages.wrf-python <https://gist.github.com/natsukium/372c28d926f901b1cc49591470561fb8>
+- python312Packages.xarray-datatree <https://gist.github.com/natsukium/8d4dc3fe88a6670dfe8f55bcdb25fab6>
+
+  :white_check_mark: 128 packages built:
+
+- checkov
+- cve-bin-tool
+- das
+- deeptools
+- mapproxy
+- prowler
+- python311Packages.altair
+- python311Packages.arviz
+- python311Packages.ax-platform
+- python311Packages.basemap
+- python311Packages.bqplot
+- python311Packages.bqscales
+- python311Packages.bsuite
+- python311Packages.cartopy
+- python311Packages.catboost
+- python311Packages.cf-xarray
+- python311Packages.chart-studio
+- python311Packages.cmdstanpy
+- python311Packages.compressai
+- python311Packages.corner
+- python311Packages.cufflinks
+- python311Packages.dash
+- python311Packages.dash-bootstrap-components
+- python311Packages.dask-expr
+- python311Packages.dask-ml
+- python311Packages.datashader
+- python311Packages.experiment-utilities
+- python311Packages.explorerscript
+- python311Packages.folium
+- python311Packages.geodatasets
+- python311Packages.geopandas
+- python311Packages.geoparquet
+- python311Packages.gradio
+- python311Packages.igraph
+- python311Packages.inequality
+- python311Packages.kmapper
+- python311Packages.layoutparser
+- python311Packages.leidenalg
+- python311Packages.libpysal
+- python311Packages.morecantile
+- python311Packages.narwhals
+- python311Packages.nutpie
+- python311Packages.optuna
+- python311Packages.osmnx
+- python311Packages.osmpythontools
+- python311Packages.pandantic
+- python311Packages.pandas-stubs
+- python311Packages.pdfplumber
+- python311Packages.plotly
+- python311Packages.plotnine
+- python311Packages.prophet
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-pipeline
+- python311Packages.pyproj
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.reflex
+- python311Packages.scikit-tda
+- python311Packages.skops
+- python311Packages.spatial-image
+- python311Packages.streamlit
+- python311Packages.traittypes
+- python311Packages.wktutils
+- python311Packages.xarray
+- python311Packages.xarray-dataclasses
+- python311Packages.xarray-einstats
+- python312Packages.altair
+- python312Packages.arviz
+- python312Packages.ax-platform
+- python312Packages.basemap
+- python312Packages.bqplot
+- python312Packages.bqscales
+- python312Packages.bsuite
+- python312Packages.cartopy
+- python312Packages.catboost
+- python312Packages.cf-xarray
+- python312Packages.chart-studio
+- python312Packages.cmdstanpy
+- python312Packages.compressai
+- python312Packages.corner
+- python312Packages.cufflinks
+- python312Packages.dash
+- python312Packages.dash-bootstrap-components
+- python312Packages.dask-expr
+- python312Packages.dask-ml
+- python312Packages.datashader
+- python312Packages.experiment-utilities
+- python312Packages.explorerscript
+- python312Packages.folium
+- python312Packages.geodatasets
+- python312Packages.geopandas
+- python312Packages.geoparquet
+- python312Packages.gradio
+- python312Packages.igraph
+- python312Packages.inequality
+- python312Packages.kmapper
+- python312Packages.layoutparser
+- python312Packages.leidenalg
+- python312Packages.libpysal
+- python312Packages.morecantile
+- python312Packages.narwhals
+- python312Packages.nutpie
+- python312Packages.optuna
+- python312Packages.osmnx
+- python312Packages.osmpythontools
+- python312Packages.pandantic
+- python312Packages.pandas-stubs
+- python312Packages.pdfplumber
+- python312Packages.plotly
+- python312Packages.plotnine
+- python312Packages.prophet
+- python312Packages.pyannote-pipeline
+- python312Packages.pyproj
+- python312Packages.qcodes
+- python312Packages.qcodes-contrib-drivers
+- python312Packages.reflex
+- python312Packages.scikit-tda
+- python312Packages.skops
+- python312Packages.spatial-image
+- streamlit (python312Packages.streamlit)
+- python312Packages.traittypes
+- python312Packages.wktutils
+- python312Packages.xarray
+- python312Packages.xarray-dataclasses
+- python312Packages.xarray-einstats
+- quark-engine
+- theharvester
+- tocpdf

@@ -1,40 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_06/10]_gnome-terminal:_3.52.2_=E2=86=92_3.54.1?=
-Date: Sat, 02 Nov 2024 15:46:08 +0000
-Message-ID: <353154.patch.70c69b19f8df@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_07/10]_libdex:_0.8.0_=E2=86=92_0.8.1?=
+Date: Sat, 02 Nov 2024 15:46:09 +0000
+Message-ID: <353154.patch.8e6c10ce8b44@nixpkgs.nixlore.dev>
 In-Reply-To: <353154@nixpkgs.nixlore.dev>
 References: <353154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353154/commits/70c69b19f8df471706bb8c6e0581a0865c835054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353154/commits/8e6c10ce8b44091b001b4e33785fa410c58e1ae0
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-terminal/-/compare/3.52.2...3.54.1
+https://gitlab.gnome.org/GNOME/libdex/-/compare/0.8.0...0.8.1
 ---
- pkgs/by-name/gn/gnome-terminal/package.nix | 4 ++--
+ pkgs/development/libraries/libdex/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-terminal/package.nix b/pkgs/by-name/gn/gnome-terminal/package.nix
-index 7cfde6e911ae..755df84ffd30 100644
---- a/pkgs/by-name/gn/gnome-terminal/package.nix
-+++ b/pkgs/by-name/gn/gnome-terminal/package.nix
-@@ -29,14 +29,14 @@
+diff --git a/pkgs/development/libraries/libdex/default.nix b/pkgs/development/libraries/libdex/default.nix
+index 28279f92bbb2..e605ff3ea7bd 100644
+--- a/pkgs/development/libraries/libdex/default.nix
++++ b/pkgs/development/libraries/libdex/default.nix
+@@ -14,13 +14,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-terminal";
--  version = "3.52.2";
-+  version = "3.54.1";
+   pname = "libdex";
+-  version = "0.8.0";
++  version = "0.8.1";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = "gnome-terminal";
-     rev = finalAttrs.version;
--    hash = "sha256-c6xMUyhQnJiIrFnnUEx6vGVvFghGvLjTxiAFq+nSj2A=";
-+    hash = "sha256-1Lu/qaeMUL8QvZGIxq2iuI7lfZSB+jMjkI2Jg6qULI0=";
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/libdex/${lib.versions.majorMinor finalAttrs.version}/libdex-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-ZZq10Ot/EL02rwzeCAVRWJh2kLlxTn9bABx4jsHQGiU=";
++    hash = "sha256-lVR1rT5Dqr1vb3BDUmS17ne9JlvZVUUhH+4CawjTeKA=";
    };
  
    nativeBuildInputs = [

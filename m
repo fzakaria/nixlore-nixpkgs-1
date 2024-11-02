@@ -1,12 +1,12 @@
 From: "TheMaxMur" <muravjev.mak@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] vscode-extensions.firsttris.vscode-jest-runner: 0.4.72 -> 0.4.74
-Date: Sat, 02 Nov 2024 01:15:54 +0000
-Message-ID: <353036.patch.21ef37c08871@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] vscode-extensions.hashicorp.hcl: 0.3.2 -> 0.6.0
+Date: Sat, 02 Nov 2024 01:15:55 +0000
+Message-ID: <353036.patch.7f6fe7982b9b@nixpkgs.nixlore.dev>
 In-Reply-To: <353036@nixpkgs.nixlore.dev>
 References: <353036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353036/commits/21ef37c088714ce3df902f9e3feb57213bf61882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353036/commits/7f6fe7982b9b2167c14d2cf22de8a581a0621808
 X-GitHub-Login: TheMaxMur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index bc73d8ccc781..b7721ee2dc8c 100644
+index b7721ee2dc8c..691859cdb38c 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1852,8 +1852,8 @@ let
+@@ -2262,8 +2262,8 @@ let
          mktplcRef = {
-           name = "vscode-jest-runner";
-           publisher = "firsttris";
--          version = "0.4.72";
--          hash = "sha256-1nUpOXdteWsyFYJ2uATCcr1SUbeusmbpa09Bkw9/TZM=";
-+          version = "0.4.74";
-+          hash = "sha256-35Ix6B/vkYQIky9KYsMsxgmRh1LYzBoRs9pMe8M5/rI=";
+           name = "HCL";
+           publisher = "HashiCorp";
+-          version = "0.3.2";
+-          hash = "sha256-cxF3knYY29PvT3rkRS8SGxMn9vzt56wwBXpk2PqO0mo=";
++          version = "0.6.0";
++          hash = "sha256-Za2ODrsHR/y0X/FOhVEtbg6bNs439G6rlBHW84EZS60=";
          };
          meta = {
-           description = "Simple way to run or debug a single (or multiple) tests from context-menu";
+           description = "HashiCorp HCL syntax";

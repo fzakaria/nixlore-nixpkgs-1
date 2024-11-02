@@ -1,19 +1,15 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.torch: unroll recursive git retrieval
-Date: Fri, 01 Nov 2024 10:36:28 +0000
-Message-ID: <277789.c2451666733@nixpkgs.nixlore.dev>
-In-Reply-To: <277789@nixpkgs.nixlore.dev>
-References: <277789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minizip-ng: 4.0.3 -> 4.0.7
+Date: Sat, 02 Nov 2024 18:58:42 +0000
+Message-ID: <277666.merged.1730573922@nixpkgs.nixlore.dev>
+In-Reply-To: <277666@nixpkgs.nixlore.dev>
+References: <277666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277789#issuecomment-2451666733
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277666
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > There is a merge conflict
-> 
-> Yes... not too surprisingly, there has been another upstream version merged.
-
-again...
+Merged into master as c88f76c9a23934a295b3299e64d5ee7b077d9fa4.

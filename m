@@ -1,17 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] less: Fix withSecure regression
-Date: Sat, 02 Nov 2024 09:19:00 +0000
-Message-ID: <352298.c2452931603@nixpkgs.nixlore.dev>
-In-Reply-To: <352298@nixpkgs.nixlore.dev>
-References: <352298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sagemaker: 2.232.2 -> 2.232.3
+Date: Sat, 02 Nov 2024 11:02:08 +0000
+Message-ID: <352444.r2411233276@nixpkgs.nixlore.dev>
+In-Reply-To: <352444@nixpkgs.nixlore.dev>
+References: <352444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352298#issuecomment-2452931603
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352444#pullrequestreview-2411233276
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fetchpatch this:
+Approved.
 
-https://github.com/gwsw/less/commit/8fff6c56bfc833528b31ebdaee871f65fbe342b1
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,33 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mmengine: fix pytorch 2.5 compatibility
-Date: Sat, 02 Nov 2024 12:35:13 +0000
-Message-ID: <353095.c2452976879@nixpkgs.nixlore.dev>
-In-Reply-To: <353095@nixpkgs.nixlore.dev>
-References: <353095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kcl: 0.10.0 -> 0.10.9
+Date: Sat, 02 Nov 2024 12:35:14 +0000
+Message-ID: <353108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353095#issuecomment-2452976879
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353108
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+kcl: 0.10.0 -> 0.10.7
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Release: https://github.com/kcl-lang/cli/releases/tag/v0.10.7
 
-Command: `nixpkgs-review pr 353095`
+- unpin go version
+- order by phases/alphabetical order
+- add `meta.changelog`
+- remove nested `with` in meta
+- add partial fix for cross-compiling
+- mark cross-compiling as broken
+- replace `lib.optional` (single item) with `lib.optionals` (multiple items)
+- add nix update script
+- refactor install shell completion
+- nixfmt
+
+Note: Tried to add a version test but had issues, will consider another time.
+
+CC @selfuryon @peefy
+
+## Status
+
+This PR is ready for review/merge.
 
 ---
-### `x86_64-linux`
-
-  :x: 8 packages failed to build:
-
-- python311Packages.mmcv
-- python311Packages.mmcv.dist
-- python311Packages.mmengine
-- python311Packages.mmengine.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/353108
+base-commit: de80afd0e3b07e060d3b6d60402e854edffeb33b

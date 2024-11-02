@@ -1,46 +1,244 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] distrho: refactor, 2021-03-15 -> 2021-03-15-unstable-2024-05-01, fix build
-Date: Sat, 02 Nov 2024 16:26:29 +0000
-Message-ID: <353163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] distrho: move to by-name
+Date: Sat, 02 Nov 2024 16:26:30 +0000
+Message-ID: <353163.patch.ab28c94a5bdf@nixpkgs.nixlore.dev>
+In-Reply-To: <353163@nixpkgs.nixlore.dev>
+References: <353163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353163/commits/ab28c94a5bdf7f9d72b910e0c966f036ff55e7e7
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Does your standard package refactoring (by-name, format, nested `with;`)
-- Fixes the build by adding `-fpermissive`
-- Upgrades to the latest commit, which is only seven months old instead of three years old.
-
-ZHF: #352882
-
-closes #348871
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 353163"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
+ pkgs/applications/audio/distrho/default.nix | 98 ---------------------
+ pkgs/by-name/di/distrho-ports/package.nix   | 98 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 98 insertions(+), 100 deletions(-)
+ delete mode 100644 pkgs/applications/audio/distrho/default.nix
+ create mode 100644 pkgs/by-name/di/distrho-ports/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353163
-base-commit: f2ec8e348ae0de84da4a5ab12d9ea72a9d605ee3
+diff --git a/pkgs/applications/audio/distrho/default.nix b/pkgs/applications/audio/distrho/default.nix
+deleted file mode 100644
+index 1da0b6ee0d22..000000000000
+--- a/pkgs/applications/audio/distrho/default.nix
++++ /dev/null
+@@ -1,98 +0,0 @@
+-{ lib
+-, stdenv
+-, alsa-lib
+-, fetchFromGitHub
+-, fftwFloat
+-, freetype
+-, libGL
+-, libX11
+-, libXcursor
+-, libXext
+-, libXrender
+-, meson
+-, ninja
+-, pkg-config
+-}:
+-
+-let rpathLibs = [
+-  fftwFloat
+-];
+-in
+-stdenv.mkDerivation rec {
+-  pname = "distrho-ports";
+-  version = "2021-03-15";
+-
+-  src = fetchFromGitHub {
+-    owner = "DISTRHO";
+-    repo = "DISTRHO-Ports";
+-    rev = version;
+-    sha256 = "00fgqwayd20akww3n2imyqscmyrjyc9jj0ar13k9dhpaxqk2jxbf";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config meson ninja ];
+-
+-  buildInputs = rpathLibs ++ [
+-    alsa-lib
+-    freetype
+-    libGL
+-    libX11
+-    libXcursor
+-    libXext
+-    libXrender
+-  ];
+-
+-  postFixup = ''
+-    for file in \
+-      $out/lib/lv2/vitalium.lv2/vitalium.so \
+-      $out/lib/vst/vitalium.so \
+-      $out/lib/vst3/vitalium.vst3/Contents/x86_64-linux/vitalium.so
+-    do
+-      patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}:$(patchelf --print-rpath $file)" $file
+-    done
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "http://distrho.sourceforge.net/ports";
+-    description = "Linux audio plugins and LV2 ports";
+-    longDescription = ''
+-      Includes:
+-        arctican-function
+-        arctican-pilgrim
+-        dexed
+-        drowaudio-distortion
+-        drowaudio-distortionshaper
+-        drowaudio-flanger
+-        drowaudio-reverb
+-        drowaudio-tremolo
+-        drumsynth
+-        easySSP
+-        eqinox
+-        HiReSam
+-        juce-opl
+-        klangfalter
+-        LUFSMeter
+-        LUFSMeter-Multi
+-        luftikus
+-        obxd
+-        pitchedDelay
+-        refine
+-        stereosourceseparation
+-        swankyamp
+-        tal-dub-3
+-        tal-filter
+-        tal-filter-2
+-        tal-noisemaker
+-        tal-reverb
+-        tal-reverb-2
+-        tal-reverb-3
+-        tal-vocoder-2
+-        temper
+-        vex
+-        vitalium
+-        wolpertinger
+-    '';
+-    license = with licenses; [ gpl2Only gpl3Only gpl2Plus lgpl2Plus lgpl3Only mit ];
+-    maintainers = [ ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
+diff --git a/pkgs/by-name/di/distrho-ports/package.nix b/pkgs/by-name/di/distrho-ports/package.nix
+new file mode 100644
+index 000000000000..1da0b6ee0d22
+--- /dev/null
++++ b/pkgs/by-name/di/distrho-ports/package.nix
+@@ -0,0 +1,98 @@
++{ lib
++, stdenv
++, alsa-lib
++, fetchFromGitHub
++, fftwFloat
++, freetype
++, libGL
++, libX11
++, libXcursor
++, libXext
++, libXrender
++, meson
++, ninja
++, pkg-config
++}:
++
++let rpathLibs = [
++  fftwFloat
++];
++in
++stdenv.mkDerivation rec {
++  pname = "distrho-ports";
++  version = "2021-03-15";
++
++  src = fetchFromGitHub {
++    owner = "DISTRHO";
++    repo = "DISTRHO-Ports";
++    rev = version;
++    sha256 = "00fgqwayd20akww3n2imyqscmyrjyc9jj0ar13k9dhpaxqk2jxbf";
++  };
++
++  nativeBuildInputs = [ pkg-config meson ninja ];
++
++  buildInputs = rpathLibs ++ [
++    alsa-lib
++    freetype
++    libGL
++    libX11
++    libXcursor
++    libXext
++    libXrender
++  ];
++
++  postFixup = ''
++    for file in \
++      $out/lib/lv2/vitalium.lv2/vitalium.so \
++      $out/lib/vst/vitalium.so \
++      $out/lib/vst3/vitalium.vst3/Contents/x86_64-linux/vitalium.so
++    do
++      patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}:$(patchelf --print-rpath $file)" $file
++    done
++  '';
++
++  meta = with lib; {
++    homepage = "http://distrho.sourceforge.net/ports";
++    description = "Linux audio plugins and LV2 ports";
++    longDescription = ''
++      Includes:
++        arctican-function
++        arctican-pilgrim
++        dexed
++        drowaudio-distortion
++        drowaudio-distortionshaper
++        drowaudio-flanger
++        drowaudio-reverb
++        drowaudio-tremolo
++        drumsynth
++        easySSP
++        eqinox
++        HiReSam
++        juce-opl
++        klangfalter
++        LUFSMeter
++        LUFSMeter-Multi
++        luftikus
++        obxd
++        pitchedDelay
++        refine
++        stereosourceseparation
++        swankyamp
++        tal-dub-3
++        tal-filter
++        tal-filter-2
++        tal-noisemaker
++        tal-reverb
++        tal-reverb-2
++        tal-reverb-3
++        tal-vocoder-2
++        temper
++        vex
++        vitalium
++        wolpertinger
++    '';
++    license = with licenses; [ gpl2Only gpl3Only gpl2Plus lgpl2Plus lgpl3Only mit ];
++    maintainers = [ ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c64bfa6a756a..d2c274e980ef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28582,8 +28582,6 @@ with pkgs;
+ 
+   dirt = callPackage ../applications/audio/dirt { };
+ 
+-  distrho = callPackage ../applications/audio/distrho { };
+-
+   dit = callPackage ../applications/editors/dit { };
+ 
+   djvulibre = callPackage ../applications/misc/djvulibre { };

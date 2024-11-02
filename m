@@ -1,22 +1,29 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paup: Rename paup to paup-cli
-Date: Sat, 02 Nov 2024 01:23:05 +0000
-Message-ID: <341265.rc1826436978@nixpkgs.nixlore.dev>
-In-Reply-To: <341265.rc1824988838@nixpkgs.nixlore.dev>
-References: <341265@nixpkgs.nixlore.dev> <341265.rc1824988838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sgdboop: init at 1.2.8
+Date: Sat, 02 Nov 2024 14:09:42 +0000
+Message-ID: <341468.rc1826575494@nixpkgs.nixlore.dev>
+In-Reply-To: <341468.patch.7db19a922e76@nixpkgs.nixlore.dev>
+References: <341468@nixpkgs.nixlore.dev> <341468.patch.7db19a922e76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341265#discussion_r1826436978
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341468#discussion_r1826575494
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1175,6 +1175,7 @@ mapAliases ({
->    partition-manager = libsForQt5.partitionmanager; # Added 2024-01-08
->    pash = throw "'pash' has been removed: abandoned by upstream. Use 'powershell' instead"; # Added 2023-09-16
->    patchelfStable = patchelf; # Added 2024-01-25
-> +  paup = lib.warn "'paup' has been renamed to 'paup-cli'" paup-cli; # Added 2024-09-11
+> diff --git a/pkgs/by-name/ca/canvasdraw/package.nix b/pkgs/by-name/ca/canvasdraw/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    install -m644 ../lib/*/lib*.so "$out/lib"
+> +    install -m755 -d "$out/include"
+> +    install -m644 ../include/* "$out/include"
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "C platform-independent graphics library, aka canvasdraw";
 
-FWIW, when I brought this up in the GNOME update PR, it was met with positive feedback and applied: https://github.com/NixOS/nixpkgs/pull/333911#discussion_r1777463411
+```suggestion
+    description = "C platform-independent graphics library";
+```

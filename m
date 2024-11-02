@@ -1,39 +1,69 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.vobject: 0.9.7 -> 0.9.8
-Date: Sat, 02 Nov 2024 15:05:28 +0000
-Message-ID: <353145.patch.5b260ab83d67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.vobject: refactor
+Date: Sat, 02 Nov 2024 15:05:29 +0000
+Message-ID: <353145.patch.21d6e5c77685@nixpkgs.nixlore.dev>
 In-Reply-To: <353145@nixpkgs.nixlore.dev>
 References: <353145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353145/commits/5b260ab83d67b08d561f3191971efa57f6df87c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353145/commits/21d6e5c776852852fda897b0b33a4b137fed2f20
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-vobject/vobject/compare/v0.9.7...v0.9.8
 ---
- pkgs/development/python-modules/vobject/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/vobject/default.nix        | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/vobject/default.nix b/pkgs/development/python-modules/vobject/default.nix
-index db8692e77b06..ad3bc832a428 100644
+index ad3bc832a428..44a769b306b3 100644
 --- a/pkgs/development/python-modules/vobject/default.nix
 +++ b/pkgs/development/python-modules/vobject/default.nix
-@@ -8,13 +8,13 @@
+@@ -3,14 +3,17 @@
+   buildPythonPackage,
+   fetchPypi,
+   isPyPy,
+-  python,
++  setuptools,
+   python-dateutil,
++  pytz,
++  six,
++  pytestCheckHook,
  }:
  
  buildPythonPackage rec {
--  version = "0.9.7";
-+  version = "0.9.8";
-   format = "setuptools";
+   version = "0.9.8";
+-  format = "setuptools";
    pname = "vobject";
++  pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-q3J7+B3oiYStpcEfBm8eFkmQPT49fskfHOloFyr9UlY=";
-+    hash = "sha256-2wCn9NtJOXFV3YpoceiioBdabrpaZUww6RD4KylRS1g=";
-   };
+@@ -19,13 +22,23 @@ buildPythonPackage rec {
  
    disabled = isPyPy;
+ 
+-  propagatedBuildInputs = [ python-dateutil ];
++  build-system = [ setuptools ];
+ 
+-  checkPhase = "${python.interpreter} tests.py";
++  dependencies = [
++    python-dateutil
++    pytz
++    six
++  ];
++
++  pythonImportsCheck = [ "vobject" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pytestFlagsArray = [ "tests.py" ];
+ 
+   meta = with lib; {
+     description = "Module for reading vCard and vCalendar files";
+-    homepage = "http://eventable.github.io/vobject/";
++    homepage = "https://github.com/py-vobject/vobject";
+     license = licenses.asl20;
+     maintainers = [ ];
+   };

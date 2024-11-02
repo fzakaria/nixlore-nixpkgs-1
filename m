@@ -1,12 +1,12 @@
 From: "TheMaxMur" <muravjev.mak@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] vscode-extensions.visualstudioexptteam.vscodeintellicode: 1.2.30 -> 1.3.2
-Date: Sat, 02 Nov 2024 01:15:59 +0000
-Message-ID: <353036.patch.18f997649834@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] vscode-extensions.vscjava.vscode-java-pack: 0.25.2023121402 -> 0.29.2024091906
+Date: Sat, 02 Nov 2024 01:16:00 +0000
+Message-ID: <353036.patch.7e23262fe3a2@nixpkgs.nixlore.dev>
 In-Reply-To: <353036@nixpkgs.nixlore.dev>
 References: <353036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353036/commits/18f997649834e11707a44a8986c7f9b74f1d1fc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353036/commits/7e23262fe3a2673e1d228f99bbcda25836f30f88
 X-GitHub-Login: TheMaxMur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index de2e115da2d2..871fd86ed5be 100644
+index 871fd86ed5be..9401202aef9c 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5052,8 +5052,8 @@ let
+@@ -5155,8 +5155,8 @@ let
          mktplcRef = {
-           name = "vscodeintellicode";
-           publisher = "VisualStudioExptTeam";
--          version = "1.2.30";
--          hash = "sha256-f2Gn+W0QHN8jD5aCG+P93Y+JDr/vs2ldGL7uQwBK4lE=";
-+          version = "1.3.2";
-+          hash = "sha256-2zexyX1YKD5jgtsvDx7/z3luh5We71ys+XRlVcNywfs=";
+           name = "vscode-java-pack";
+           publisher = "vscjava";
+-          version = "0.25.2023121402";
+-          hash = "sha256-JhVJK2gZe3R6dpynon+9wauSAWPdW4LmG9oRWylCexM=";
++          version = "0.29.2024091906";
++          hash = "sha256-A0WHSqqYVkRN1C3WI7Gd7DZJFDJPYDVsEygDCG67GoQ=";
          };
          meta = {
-           description = "AI-assisted development";
+           description = "Popular extensions for Java development that provides Java IntelliSense, debugging, testing, Maven/Gradle support, project management and more";

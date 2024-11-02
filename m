@@ -1,15 +1,20 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: distrho
-Date: Sat, 02 Nov 2024 16:21:34 +0000
-Message-ID: <348871.c2453038215@nixpkgs.nixlore.dev>
-In-Reply-To: <348871@nixpkgs.nixlore.dev>
-References: <348871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/docker: keep live-restore disabled by default
+Date: Sat, 02 Nov 2024 17:18:27 +0000
+Message-ID: <348983.rc1826604665@nixpkgs.nixlore.dev>
+In-Reply-To: <348983.patch.a96e4d9bfe33@nixpkgs.nixlore.dev>
+References: <348983@nixpkgs.nixlore.dev> <348983.patch.a96e4d9bfe33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348871#issuecomment-2453038215
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348983#discussion_r1826604665
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I've been targeting `distrho` for this release's ZHF, and just adding the `-fpermissive` flag is enough to fix the build for now. Still, considering the last release of `-ports` was in 2021, I'm inclined to just drop the package as unmaintained upstream.
+> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+> @@ -269,6 +274,7 @@ in
+>  
+>    imports = [
+
+Why is that at the end and not between options and config?

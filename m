@@ -1,21 +1,33 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marp-cli: 3.4.0 -> 4.0.0
-Date: Sat, 02 Nov 2024 10:55:04 +0000
-Message-ID: <352948.c2452952718@nixpkgs.nixlore.dev>
-In-Reply-To: <352948@nixpkgs.nixlore.dev>
-References: <352948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.diffenator2: relax dep
+Date: Sat, 02 Nov 2024 11:00:31 +0000
+Message-ID: <353032.c2452953860@nixpkgs.nixlore.dev>
+In-Reply-To: <353032@nixpkgs.nixlore.dev>
+References: <353032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352948#issuecomment-2452952718
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353032#issuecomment-2452953860
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From @Chaostheorie on Matrix:
+## `nixpkgs-review` result
 
-> sometimes `npm ci` gets hung up forever on some network call (based on strace, it is epoll). I haven't had time to investigate it further but it looks like a (missing) timeout issue inside of npm. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://matrix.to/#/!NhAsaYbbgmzHtXTPQJ:funklause.de/$PRwqo2GeRsw0gam36QCET78_CNBVvMmLEeJdyd0lRDs?via=matrix.org&via=imagisphe.re&via=nixos.dev
+Command: `nixpkgs-review pr 353032`
 
-I won't be able to look into it right now. If anyone would like to pick this up, feel free to!
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.diffenator2
+- python311Packages.diffenator2.dist
+- python311Packages.notobuilder
+- python311Packages.notobuilder.dist
+- python312Packages.diffenator2
+- python312Packages.diffenator2.dist
+- python312Packages.notobuilder
+- python312Packages.notobuilder.dist

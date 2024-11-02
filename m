@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] The OracleJDK Dehaunting
-Date: Sat, 02 Nov 2024 20:57:49 +0000
-Message-ID: <353043.rc1826812297@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 21:02:04 +0000
+Message-ID: <353043.rc1826820325@nixpkgs.nixlore.dev>
 In-Reply-To: <353043.rc1826710775@nixpkgs.nixlore.dev>
 References: <353043@nixpkgs.nixlore.dev> <353043.rc1826710775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353043#discussion_r1826812297
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353043#discussion_r1826820325
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > +  sqldeveloper = callPackage ../development/tools/database/sqldeveloper { };
 
-Wow, past sins dug up I guess.
-
-I had a use-case for that (Oracle DB for $customer and decent query plan integration for it), but that's not the case since ~2021, i.e. since I don't push updates for this. Given that nobody else seems to care... I'd say kill it with fire.
+I have to admit I was shocked to see an upstanding citizen like you associated with an Oracle package 😆

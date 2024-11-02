@@ -1,15 +1,27 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql_12: remove
-Date: Sat, 02 Nov 2024 16:40:15 +0000
-Message-ID: <353158.c2453043334@nixpkgs.nixlore.dev>
-In-Reply-To: <353158@nixpkgs.nixlore.dev>
-References: <353158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _7zz: use `asmc` on x86 Linux
+Date: Sat, 02 Nov 2024 16:41:45 +0000
+Message-ID: <353157.rc1826599709@nixpkgs.nixlore.dev>
+In-Reply-To: <353157.rc1826597314@nixpkgs.nixlore.dev>
+References: <353157@nixpkgs.nixlore.dev> <353157.rc1826597314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353158#issuecomment-2453043334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353157#discussion_r1826599709
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it’s questionable whether it will line up with Hydra timing such that a build of the last version will even be cached at all, so I’m not sure optimizing for the second goal makes too much sense.
+> diff --git a/pkgs/by-name/as/asmc/package.nix b/pkgs/by-name/as/asmc/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "MASM‐compatible assembler";
+> +    homepage = "https://github.com/nidud/asmc";
+> +    license = lib.licenses.gpl2Only;
+> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
+> +    platforms = lib.systems.inspect.patternLogicalAnd lib.systems.inspect.patterns.isx86 lib.systems.inspect.patterns.isLinux;
+
+`nixfmt` won’t let me split it.

@@ -1,27 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemd-boot: Simpler windows dual booting
-Date: Sat, 02 Nov 2024 16:01:35 +0000
-Message-ID: <344327.rc1826593423@nixpkgs.nixlore.dev>
-In-Reply-To: <344327.rc1825661847@nixpkgs.nixlore.dev>
-References: <344327@nixpkgs.nixlore.dev> <344327.rc1825661847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libfprintd: 1.94.6 -> 1.94.8
+Date: Sat, 02 Nov 2024 17:44:06 +0000
+Message-ID: <344384.r2411455308@nixpkgs.nixlore.dev>
+In-Reply-To: <344384@nixpkgs.nixlore.dev>
+References: <344384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344327#discussion_r1826593423
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344384#pullrequestreview-2411455308
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-> @@ -409,24 +590,44 @@ in {
-> [...]
-> +          '';
-> +        })
-> +      ]
-> +      ++ (mapAttrsToList (winVersion: cfg: {
-> +        "windows_${winVersion}.conf" = ''
-> +          title ${cfg.title}
-> +          efi /${edk2ShellEspPath}
-> +          options -nointerrupt -nomap -noversion ${cfg.efiDeviceHandle}:EFI\Microsoft\Boot\Bootmgfw.efi
+Approved.
 
-It definitely is mounted case-insensitively on my machine, but I'm pretty sure that doesn't affect the case of the file names you see when listing directories.
+LGTM, and thank you :)
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

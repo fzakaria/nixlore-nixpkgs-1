@@ -1,29 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] devtoolbox: init at 1.2 (and dependencies)
-Date: Sat, 02 Nov 2024 13:21:41 +0000
-Message-ID: <353033.rc1826568388@nixpkgs.nixlore.dev>
-In-Reply-To: <353033.patch.db8c8b5413f3@nixpkgs.nixlore.dev>
-References: <353033@nixpkgs.nixlore.dev> <353033.patch.db8c8b5413f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notes: 2.3.0 -> 2.3.1
+Date: Sat, 02 Nov 2024 13:22:05 +0000
+Message-ID: <352950.r2411250867@nixpkgs.nixlore.dev>
+In-Reply-To: <352950@nixpkgs.nixlore.dev>
+References: <352950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353033#discussion_r1826568388
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352950#pullrequestreview-2411250867
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/daltonlens/default.nix b/pkgs/development/python-modules/daltonlens/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    setuptools
-> +    setuptools-git
-> +  ];
-> +
-> +  propagatedBuildInputs = [
+Approved.
 
-```suggestion
-  dependencies = [
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

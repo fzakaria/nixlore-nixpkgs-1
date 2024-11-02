@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "xddxdd" <xddxdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uesave: init at 0.5.0
-Date: Sat, 02 Nov 2024 07:44:45 +0000
-Message-ID: <312965.rc1826520002@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 07:47:05 +0000
+Message-ID: <312965.rc1826520390@nixpkgs.nixlore.dev>
 In-Reply-To: <312965.rc1826519700@nixpkgs.nixlore.dev>
 References: <312965@nixpkgs.nixlore.dev> <312965.rc1826519700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312965#discussion_r1826520002
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312965#discussion_r1826520390
+X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  doInstallCheck = true;
 > +  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
 
-The current practice is to always set `meta.mainProgram`.
+Then, should we keep the practice consistent with `versionCheckProgram`?

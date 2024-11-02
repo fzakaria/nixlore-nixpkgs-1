@@ -1,15 +1,15 @@
 From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rustc: Fix cross build for FreeBSD
-Date: Sat, 02 Nov 2024 05:51:14 +0000
-Message-ID: <339909.c2452880960@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 06:06:22 +0000
+Message-ID: <339909.c2452885559@nixpkgs.nixlore.dev>
 In-Reply-To: <339909@nixpkgs.nixlore.dev>
 References: <339909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339909#issuecomment-2452880960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339909#issuecomment-2452885559
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have permission to change the PR to be on master, only @rhelmot can do that. There's no need to be on staging since this will cause no derivation changes except for cross-compiling to systems with `useLLVM = true`, which was previously broken
+There's still one more incorrectly overridden stdenv (https://github.com/NixOS/nixpkgs/pull/339909/files#diff-6a40155bf712958e40f1730a5c044872d1f1aba77c903e48137e72a45bfc0396R101) but that seems like a bit of a pain to do that one.

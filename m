@@ -1,45 +1,62 @@
-From: "computerdane" <computerdane@users.noreply.github.com>
+From: "Dane Rieber" <danerieber@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mantainers: rename danerieber -> computerdane
-Date: Sat, 02 Nov 2024 17:12:57 +0000
-Message-ID: <353172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mantainers: rename danerieber -> computerdane
+Date: Sat, 02 Nov 2024 17:12:58 +0000
+Message-ID: <353172.patch.5799b968e3c8@nixpkgs.nixlore.dev>
+In-Reply-To: <353172@nixpkgs.nixlore.dev>
+References: <353172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353172/commits/5799b968e3c8f3da606f5bca7b4e03c7a147f836
 X-GitHub-Login: computerdane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                    | 12 ++++++------
+ pkgs/os-specific/linux/universal-pidff/default.nix |  2 +-
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353172
-base-commit: 0605f7dd71457e0e9c54c35c9548ee07c2e90532
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6fd827cd72b9..86ba6402a342 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4368,6 +4368,12 @@
+     githubId = 18414241;
+     name = "Andreas Erdes";
+   };
++  computerdane = {
++    email = "danerieber@gmail.com";
++    github = "computerdane";
++    githubId = 6487079;
++    name = "Dane Rieber";
++  };
+   confus = {
+     email = "con-f-use@gmx.net";
+     github = "con-f-use";
+@@ -4766,12 +4772,6 @@
+     githubId = 24708079;
+     name = "Dan Eads";
+   };
+-  danerieber = {
+-    email = "danerieber@gmail.com";
+-    github = "danerieber";
+-    githubId = 6487079;
+-    name = "Dane Rieber";
+-  };
+   danid3v = {
+     email = "sch220233@spengergasse.at";
+     github = "DaniD3v";
+diff --git a/pkgs/os-specific/linux/universal-pidff/default.nix b/pkgs/os-specific/linux/universal-pidff/default.nix
+index 3325735c279b..e073d5a01ff6 100644
+--- a/pkgs/os-specific/linux/universal-pidff/default.nix
++++ b/pkgs/os-specific/linux/universal-pidff/default.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/JacKeTUs/universal-pidff";
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [
+-      danerieber
++      computerdane
+       racci
+     ];
+     platforms = lib.platforms.linux;

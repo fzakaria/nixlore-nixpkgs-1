@@ -1,27 +1,36 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: add a checkPhase in the wrapper
-Date: Sat, 02 Nov 2024 16:12:40 +0000
-Message-ID: <352727.rc1826595177@nixpkgs.nixlore.dev>
-In-Reply-To: <352727.rc1826520197@nixpkgs.nixlore.dev>
-References: <352727@nixpkgs.nixlore.dev> <352727.rc1826520197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] yabai: refactor new sdk pattern; switch to apple-sdk_15; 7.1.4 -> 7.1.5
+Date: Sat, 02 Nov 2024 16:13:38 +0000
+Message-ID: <352621.c2453035022@nixpkgs.nixlore.dev>
+In-Reply-To: <352621@nixpkgs.nixlore.dev>
+References: <352621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352727#discussion_r1826595177
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352621#issuecomment-2453035022
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/tests/default.nix b/pkgs/applications/editors/neovim/tests/default.nix
-> @@ -55,9 +55,11 @@ let
-> [...]
->      plugins = [ {
->          plugin = vimPlugins.luasnip;
-> -
->        }
->      ];
-> +    doCheck = true;
-> +    # build should fail when this gets uncommented
-> +    # luaRcContent = "toto";
+> I think the `Mach-O universal binary with 2 architectures` is a sign that the SA is a cached version, since the current nix patched makefile does not try to build multiple archs at all.
 
-I was not sure how to test for a build failure. So I added this to be able to check. Happy to remove it or you have another suggestion
+
+
+> The problem is that `sudo ./result/bin/yabai --load-sa` just asks the yabai daemon to load SA, the SA is from your running yabai daemon, not `./result/bin/yabai`.
+> 
+> The properly test this, your need something like:
+> 
+> ```
+>   services.yabai.package =
+>     (import
+>       (builtins.fetchTarball {
+>         url = "https://github.com/NixOS/nixpkgs/archive/03bffabd6b96e7b260e1136af03b95e2dcb1ea72.tar.gz";
+>         sha256 = "";
+>       })
+>       {
+>         system = "aarch64-darwin";
+>       }
+>     ).yabai;
+> ```
+
+I run the command while running ./result/yabai

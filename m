@@ -1,30 +1,17 @@
-From: "mosjek" <mosjek@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reckon: add missing runtime dependency
-Date: Sat, 02 Nov 2024 18:58:31 +0000
-Message-ID: <353194.c2453095665@nixpkgs.nixlore.dev>
-In-Reply-To: <353194@nixpkgs.nixlore.dev>
-References: <353194@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: handbrake
+Date: Sat, 02 Nov 2024 18:59:40 +0000
+Message-ID: <353072.c2453095956@nixpkgs.nixlore.dev>
+In-Reply-To: <353072@nixpkgs.nixlore.dev>
+References: <353072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353194#issuecomment-2453095665
-X-GitHub-Login: mosjek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353072#issuecomment-2453095956
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
---------- Report for 'x86_64-linux' ---------
-1 package built:
-reckon
+It appears the update to xev{e,d} caused some fallout in the forks. I think the best would be to just disable it when the src is < 7.1.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 353194`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- reckon
+cc @emilazy @jopejoe1

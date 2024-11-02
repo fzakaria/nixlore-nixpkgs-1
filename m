@@ -1,13 +1,13 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] baidupcs-go: init at 3.9.5
-Date: Sat, 02 Nov 2024 04:39:54 +0000
-Message-ID: <312973.rc1826478514@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 04:41:10 +0000
+Message-ID: <312973.rc1826478754@nixpkgs.nixlore.dev>
 In-Reply-To: <312973.rc1826475616@nixpkgs.nixlore.dev>
 References: <312973@nixpkgs.nixlore.dev> <312973.rc1826475616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312973#discussion_r1826478514
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312973#discussion_r1826478754
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  vendorHash = "sha256-msTlXtidxLTe3xjxTOWCqx/epFT0XPdwGPantDJUGpc=";
 > +  doCheck = false;
 
-Several tests on upstream are just broken and do not build. The compiled binary works fine though.
+Then please add versionCheckHook so we can make sure it can at least run

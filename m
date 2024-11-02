@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediamtx: 1.9.2 -> 1.9.3
-Date: Sat, 02 Nov 2024 10:44:05 +0000
-Message-ID: <352624.c2452950451@nixpkgs.nixlore.dev>
-In-Reply-To: <352624@nixpkgs.nixlore.dev>
-References: <352624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chezmoi: 2.52.3 -> 2.53.1
+Date: Sat, 02 Nov 2024 10:45:43 +0000
+Message-ID: <352968.c2452950783@nixpkgs.nixlore.dev>
+In-Reply-To: <352968@nixpkgs.nixlore.dev>
+References: <352968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352624#issuecomment-2452950451
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352968#issuecomment-2452950783
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just noticed aarch64 is failing because of missing dependencies.
+@NixOS/nixpkgs-merge-bot merge

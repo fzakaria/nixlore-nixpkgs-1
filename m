@@ -1,46 +1,19 @@
-From: "Noa Aarts" <noa@voorwaarts.nl>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jellyfin-ffmpeg: fix build
-Date: Sat, 02 Nov 2024 16:46:42 +0000
-Message-ID: <353168.patch.c08c70353918@nixpkgs.nixlore.dev>
-In-Reply-To: <353168@nixpkgs.nixlore.dev>
-References: <353168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_12: remove
+Date: Sat, 02 Nov 2024 16:47:29 +0000
+Message-ID: <353158.c2453045170@nixpkgs.nixlore.dev>
+In-Reply-To: <353158@nixpkgs.nixlore.dev>
+References: <353158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353168/commits/c08c70353918243d549f41c55c3e2b4265c91655
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353158#issuecomment-2453045170
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/jellyfin-ffmpeg/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> I think it’s questionable whether it will line up with Hydra timing such that a build of the last version will even be cached at all, so I’m not sure optimizing for the second goal makes too much sense.
 
-diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-index 147d5e8efe20..9d6445189ee3 100644
---- a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-+++ b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-@@ -1,7 +1,7 @@
- {
-   ffmpeg_7-full,
-   fetchFromGitHub,
--  fetchpatch,
-+  fetchpatch2,
-   lib,
- }:
- 
-@@ -26,6 +26,14 @@ in
-       "--disable-ptx-compression" # https://github.com/jellyfin/jellyfin/issues/7944#issuecomment-1156880067
-     ];
- 
-+    patches = [
-+      # xeve got an update that broke builds of ffmpeg 7.0.2, is fixed upstream from 7.1 onwards.
-+      (fetchpatch2 {
-+        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/3e6c7948626f19c46c1a630c788ea6bbd9e7fbcb";
-+        hash = "sha256-HmijTDNqKaNpIMe3re4rIMKEo2udd7VFZdryV/+xiYM=";
-+        excludes = [ "libavcodec/version.h" ];
-+      })
-+    ];
- 
-     postPatch = ''
-       for file in $(cat debian/patches/series); do
+I'm not too concerned about caching, but even that could work out. It all depends on when the next minor release comes out. Looking at the last minor releases they were always released on a Monday. Surely not tomorrow, that's a fact. My best guess right now would be 11th of November. So update on the 11th, remove on the 13th. That should work out?
+
+In any case I don't think it hurts to wait another week with the removal. A removal doesn't cause any rebuilds.

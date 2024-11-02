@@ -1,17 +1,27 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] NixOS `apply` script
-Date: Fri, 01 Nov 2024 23:59:41 +0000
-Message-ID: <344407.c2452734619@nixpkgs.nixlore.dev>
-In-Reply-To: <344407@nixpkgs.nixlore.dev>
-References: <344407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemd-boot: Simpler windows dual booting
+Date: Sat, 02 Nov 2024 02:18:50 +0000
+Message-ID: <344327.rc1826448254@nixpkgs.nixlore.dev>
+In-Reply-To: <344327.rc1825661847@nixpkgs.nixlore.dev>
+References: <344327@nixpkgs.nixlore.dev> <344327.rc1825661847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344407#issuecomment-2452734619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344327#discussion_r1826448254
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has broken `nixos-rebuild switch` so that it no longer updates the profile, which has bad consequences including not updating the systemd-boot menu with new generations.
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+> @@ -409,24 +590,44 @@ in {
+> [...]
+> +          '';
+> +        })
+> +      ]
+> +      ++ (mapAttrsToList (winVersion: cfg: {
+> +        "windows_${winVersion}.conf" = ''
+> +          title ${cfg.title}
+> +          efi /${edk2ShellEspPath}
+> +          options -nointerrupt -nomap -noversion ${cfg.efiDeviceHandle}:EFI\Microsoft\Boot\Bootmgfw.efi
 
-Considering this is a significant change to a critical nixos component, this probably shouldn't have been merged during 24.11 feature freeze.
+Huh, interesting. On mine it's lower case. I wonder why

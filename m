@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 2.52.3 -> 2.53.1
-Date: Sat, 02 Nov 2024 10:46:00 +0000
-Message-ID: <352968.c2452950874@nixpkgs.nixlore.dev>
-In-Reply-To: <352968@nixpkgs.nixlore.dev>
-References: <352968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-maps: fix broken .desktop file
+Date: Sat, 02 Nov 2024 10:46:38 +0000
+Message-ID: <353003.rc1826545240@nixpkgs.nixlore.dev>
+In-Reply-To: <353003.rc1826477582@nixpkgs.nixlore.dev>
+References: <353003@nixpkgs.nixlore.dev> <353003.rc1826477582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352968#issuecomment-2452950874
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353003#discussion_r1826545240
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/gn/gnome-maps/package.nix b/pkgs/by-name/gn/gnome-maps/package.nix
+> @@ -97,6 +96,12 @@ stdenv.mkDerivation (finalAttrs: {
+>      rm $out/lib/gnome-maps/libgnome-maps.so.0
+>    '';
+>  
+> +  preFixup = ''
+> +    substituteInPlace "$out/share/applications/org.gnome.Maps.desktop" \
+> +      --replace-fail "Exec=gapplication launch org.gnome.Maps" \
+> +                     "Exec=${lib.getExe' glib "gapplication"} launch org.gnome.Maps"
+
+> I didn't think of the option to just write `"Exec=gnome-maps"` because I was too focused on full paths.
+
+Well I'm also too focused on removing full paths, see https://github.com/NixOS/nixpkgs/issues/308324

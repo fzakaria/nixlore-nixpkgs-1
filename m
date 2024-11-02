@@ -1,47 +1,215 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: parameterize native compilation patch
-Date: Sat, 02 Nov 2024 14:24:49 +0000
-Message-ID: <353137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: parameterize native compilation patch
+Date: Sat, 02 Nov 2024 14:24:50 +0000
+Message-ID: <353137.patch.e0a0fad44dd6@nixpkgs.nixlore.dev>
+In-Reply-To: <353137@nixpkgs.nixlore.dev>
+References: <353137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353137/commits/e0a0fad44dd6182277a4906c0df3357535746b87
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split from https://github.com/NixOS/nixpkgs/pull/341656
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/editors/emacs/make-emacs.nix | 45 +++++++++++--------
+ .../emacs/native-comp-driver-options-29.patch | 19 ++++++++
+ .../emacs/native-comp-driver-options.patch    | 19 --------
+ pkgs/applications/editors/emacs/sources.nix   | 34 +++++++++++++-
+ 4 files changed, 77 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/applications/editors/emacs/native-comp-driver-options-29.patch
+ delete mode 100644 pkgs/applications/editors/emacs/native-comp-driver-options.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353137
-base-commit: 7cfc5d0b4986600e9afc8005353f84ff72503a38
+diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+index 7bae78f35e70..b3dc012b4313 100644
+--- a/pkgs/applications/editors/emacs/make-emacs.nix
++++ b/pkgs/applications/editors/emacs/make-emacs.nix
+@@ -2,6 +2,7 @@
+ , version
+ , variant
+ , src
++, templateNativeCompDriverOptionsPatch
+ , patches ? _: [ ]
+ , meta
+ }:
+@@ -147,25 +148,31 @@ mkDerivation (finalAttrs: {
+ 
+   inherit src;
+ 
+-  patches = patches fetchpatch ++ lib.optionals withNativeCompilation [
+-    (substituteAll {
+-      src = if lib.versionOlder finalAttrs.version "29"
+-            then ./native-comp-driver-options-28.patch
+-            else if lib.versionOlder finalAttrs.version "30"
+-            then ./native-comp-driver-options.patch
+-            else ./native-comp-driver-options-30.patch;
+-      backendPath = (lib.concatStringsSep " "
+-        (builtins.map (x: ''"-B${x}"'') ([
+-          # Paths necessary so the JIT compiler finds its libraries:
+-          "${lib.getLib libgccjit}/lib"
+-        ] ++ libGccJitLibraryPaths ++ [
+-          # Executable paths necessary for compilation (ld, as):
+-          "${lib.getBin stdenv.cc.cc}/bin"
+-          "${lib.getBin stdenv.cc.bintools}/bin"
+-          "${lib.getBin stdenv.cc.bintools.bintools}/bin"
+-        ])));
+-    })
+-  ];
++  patches =
++    patches fetchpatch
++    ++ lib.optionals withNativeCompilation [
++      substituteAll
++      {
++        src = templateNativeCompDriverOptionsPatch;
++        backendPath = (
++          lib.concatStringsSep " " (
++            builtins.map (x: ''"-B${x}"'') (
++              [
++                # Paths necessary so the JIT compiler finds its libraries:
++                "${lib.getLib libgccjit}/lib"
++              ]
++              ++ libGccJitLibraryPaths
++              ++ [
++                # Executable paths necessary for compilation (ld, as):
++                "${lib.getBin stdenv.cc.cc}/bin"
++                "${lib.getBin stdenv.cc.bintools}/bin"
++                "${lib.getBin stdenv.cc.bintools.bintools}/bin"
++              ]
++            )
++          )
++        );
++      }
++    ];
+ 
+   postPatch = lib.concatStringsSep "\n" [
+     (lib.optionalString srcRepo ''
+diff --git a/pkgs/applications/editors/emacs/native-comp-driver-options-29.patch b/pkgs/applications/editors/emacs/native-comp-driver-options-29.patch
+new file mode 100644
+index 000000000000..58eee35aed0a
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/native-comp-driver-options-29.patch
+@@ -0,0 +1,19 @@
++diff --git a/lisp/emacs-lisp/comp.el b/lisp/emacs-lisp/comp.el
++index 2c9b79334b..50c6b5ac85 100644
++--- a/lisp/emacs-lisp/comp.el
+++++ b/lisp/emacs-lisp/comp.el
++@@ -178,8 +178,9 @@ native-comp-compiler-options
++   :type '(repeat string)
++   :version "28.1")
++ 
++-(defcustom native-comp-driver-options (when (eq system-type 'darwin)
++-                                        '("-Wl,-w"))
+++(defcustom native-comp-driver-options (append (when (eq system-type 'darwin)
+++                                                '("-Wl,-w"))
+++                                              '(@backendPath@))
++   "Options passed verbatim to the native compiler's back-end driver.
++ Note that not all options are meaningful; typically only the options
++ affecting the assembler and linker are likely to be useful.
++-- 
++2.37.3
++
+diff --git a/pkgs/applications/editors/emacs/native-comp-driver-options.patch b/pkgs/applications/editors/emacs/native-comp-driver-options.patch
+deleted file mode 100644
+index 58eee35aed0a..000000000000
+--- a/pkgs/applications/editors/emacs/native-comp-driver-options.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+-diff --git a/lisp/emacs-lisp/comp.el b/lisp/emacs-lisp/comp.el
+-index 2c9b79334b..50c6b5ac85 100644
+---- a/lisp/emacs-lisp/comp.el
+-+++ b/lisp/emacs-lisp/comp.el
+-@@ -178,8 +178,9 @@ native-comp-compiler-options
+-   :type '(repeat string)
+-   :version "28.1")
+- 
+--(defcustom native-comp-driver-options (when (eq system-type 'darwin)
+--                                        '("-Wl,-w"))
+-+(defcustom native-comp-driver-options (append (when (eq system-type 'darwin)
+-+                                                '("-Wl,-w"))
+-+                                              '(@backendPath@))
+-   "Options passed verbatim to the native compiler's back-end driver.
+- Note that not all options are meaningful; typically only the options
+- affecting the assembler and linker are likely to be useful.
+--- 
+-2.37.3
+-
+diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+index 521a3d83a097..a30baea8b780 100644
+--- a/pkgs/applications/editors/emacs/sources.nix
++++ b/pkgs/applications/editors/emacs/sources.nix
+@@ -4,8 +4,8 @@
+ }:
+ 
+ let
+-  mkArgs = { pname, version, variant, patches ? _: [ ], rev, hash }: {
+-    inherit pname version variant patches;
++  mkArgs = { pname, version, variant, templateNativeCompDriverOptionsPatch, patches ? _: [ ], rev, hash }: {
++    inherit pname version variant templateNativeCompDriverOptionsPatch patches;
+ 
+     src = {
+       "mainline" = (fetchFromSavannah {
+@@ -75,6 +75,12 @@ in
+     variant = "mainline";
+     rev = "28.2";
+     hash = "sha256-4oSLcUDR0MOEt53QOiZSVU8kPJ67GwugmBxdX3F15Ag=";
++    # We are using builtins.path because renaming the patch file triggers a rebuild
++    # See: https://nix.dev/guides/best-practices#reproducible-source-paths
++    templateNativeCompDriverOptionsPatch = builtins.path {
++      name = "native-comp-driver-options.patch";
++      path = ./native-comp-driver-options-28.patch;
++    };
+     patches = fetchpatch: [
+       # CVE-2022-45939
+       (fetchpatch {
+@@ -110,6 +116,12 @@ in
+     variant = "mainline";
+     rev = "29.4";
+     hash = "sha256-FCP6ySkN9mAdp2T09n6foS2OciqZXc/54guRZ0B4Z2s=";
++    # We are using builtins.path because renaming the patch file triggers a rebuild
++    # See: https://nix.dev/guides/best-practices#reproducible-source-paths
++    templateNativeCompDriverOptionsPatch = builtins.path {
++      name = "native-comp-driver-options.patch";
++      path = ./native-comp-driver-options-29.patch;
++    };
+   });
+ 
+   emacs30 = import ./make-emacs.nix (mkArgs {
+@@ -118,6 +130,12 @@ in
+     variant = "mainline";
+     rev = "30.0.92";
+     hash = "sha256-V2TXLemSCIPTpg6RDChv4va7pHfVcqSMw/EWqvlRQ1o=";
++    # We are using builtins.path because renaming the patch file triggers a rebuild
++    # See: https://nix.dev/guides/best-practices#reproducible-source-paths
++    templateNativeCompDriverOptionsPatch = builtins.path {
++      name = "native-comp-driver-options.patch";
++      path = ./native-comp-driver-options-30.patch;
++    };
+   });
+ 
+   emacs28-macport = import ./make-emacs.nix (mkArgs {
+@@ -126,6 +144,12 @@ in
+     variant = "macport";
+     rev = "emacs-28.2-mac-9.1";
+     hash = "sha256-Ne2jQ2nVLNiQmnkkOXVc5AkLVkTpm8pFC7VNY2gQjPE=";
++    # We are using builtins.path because renaming the patch file triggers a rebuild
++    # See: https://nix.dev/guides/best-practices#reproducible-source-paths
++    templateNativeCompDriverOptionsPatch = builtins.path {
++      name = "native-comp-driver-options.patch";
++      path = ./native-comp-driver-options-28.patch;
++    };
+     patches = fetchpatch: [
+       # CVE-2022-45939
+       (fetchpatch {
+@@ -155,5 +179,11 @@ in
+     variant = "macport";
+     rev = "emacs-29.1-mac-10.0";
+     hash = "sha256-TE829qJdPjeOQ+kD0SfyO8d5YpJjBge/g+nScwj+XVU=";
++    # We are using builtins.path because renaming the patch file triggers a rebuild
++    # See: https://nix.dev/guides/best-practices#reproducible-source-paths
++    templateNativeCompDriverOptionsPatch = builtins.path {
++      name = "native-comp-driver-options.patch";
++      path = ./native-comp-driver-options-29.patch;
++    };
+   });
+ }

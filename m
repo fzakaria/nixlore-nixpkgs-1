@@ -1,65 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: add a checkPhase in the wrapper
-Date: Sat, 02 Nov 2024 16:26:16 +0000
-Message-ID: <352727.c2453039432@nixpkgs.nixlore.dev>
-In-Reply-To: <352727@nixpkgs.nixlore.dev>
-References: <352727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release{,-combined}: drop the VirtualBox OVA
+Date: Sat, 02 Nov 2024 16:27:20 +0000
+Message-ID: <352603.c2453039718@nixpkgs.nixlore.dev>
+In-Reply-To: <352603@nixpkgs.nixlore.dev>
+References: <352603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352727#issuecomment-2453039432
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352603#issuecomment-2453039718
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+After discussion with @blitz, I’ve updated this PR to drop the OVA from the channel entirely, in line with the recent direction of trying to move toward building fewer images in the release channels in general, as it is explicitly marked on the website as only being suitable for demo purposes, does not really add meaningful value in that role over the standard ISO that most users will download, and takes up 2½ gigabytes of cache space whenever the installer changes that can be better spent on other things. I’ve left `nixos/modules/installer/virtualbox-demo.nix` around in case anyone wants to build their own, though it could probably be dropped as well since I imagine it is somewhat likely to bitrot.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352727`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- gnvim
-- lunarvim
-- neovim-qt
-- nvimpager
-- vim-startuptime
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- neovide
-
-  :white_check_mark: 5 packages built:
-
-- gnvim
-- lunarvim
-- neovim-qt
-- nvimpager
-- vim-startuptime
-
-Neovide is broken on master already.
-```bash
-[183/1513] link libjpeg.a
-┃        >   FAILED: libjpeg.a
-┃        >   libtool -static -o libjpeg.a -no_warning_for_no_symbols obj/third_party/externals/libjpeg-turbo/libjpeg.jaricom.o obj/third_party/externals/libjpeg-turbo/libjpeg.jcapimi…
-┃        >   /bin/sh: libtool: command not found
-┃        >   [184/1513] compile ../../../../../../../../../../../nix/store/myxqsdsyb1571wmgh455cjlhlmwjyis2-source/third_party/externals/harfbuzz/src/hb-subset-cff-common.cc
-┃        >   [185/1513] compile ../../../../../../../../../../../nix/store/myxqsdsyb1571wmgh455cjlhlmwjyis2-source/third_party/externals/harfbuzz/src/hb-ucd.cc
-┃        >   [186/1513] compile ../../../../../../../../../../../nix/store/myxqsdsyb1571wmgh455cjlhlmwjyis2-source/third_party/externals/harfbuzz/src/hb-ot-shaper-arabic.cc
-┃        >   [187/1513] compile ../../../../../../../../../../../nix/store/myxqsdsyb1571wmgh455cjlhlmwjyis2-source/third_party/externals/harfbuzz/src/hb-unicode.cc
-┃        >   [188/1513] compile ../../../../../../../../../../../nix/store/myxqsdsyb1571wmgh455cjlhlmwjyis2-source/third_party/externals/harfbuzz/src/hb-static.cc
-┃        >   [189/1513] compile ../../../../../../../../../../../nix/store/myxqsdsyb1571wmgh455cjlhlmwjyis2-source/third_party/externals/harfbuzz/src/hb-subset-repacker.cc
-┃        >   [190/1513] compile ../../../../../../../../../../../nix/store/myxqsdsyb1571wmgh455cjlhlmwjyis2-source/third_party/externals/harfbuzz/src/hb-subset-cff2.cc
-┃        >   [191/1513] compile ../../../../../../../../../../../nix/store/myxqsdsyb1571wmgh455cjlhlmwjyis2-source/third_party/externals/harfbuzz/src/hb-subset-cff1.cc
-┃        >   [192/1513] compile ../../../../../../../../../../../nix/store/myxqsdsyb1571wmgh455cjlhlmwjyis2-source/third_party/externals/harfbuzz/src/hb-ot-layout.cc
-┃        >   [193/1513] compile ../../../../../../../../../../../nix/store/myxqsdsyb1571wmgh455cjlhlmwjyis2-source/third_party/externals/harfbuzz/src/hb-subset-plan.cc
-┃        >   [194/1513] compile ../../../../../../../../../../../nix/store/myxqsdsyb1571wmgh455cjlhlmwjyis2-source/third_party/externals/harfbuzz/src/hb-subset.cc
-┃        >   ninja: build stopped: subcommand failed.
-```
+Hopefully we can move forward with this given the VirtualBox maintainer sign‐off and help reduce image‐related cache size bloat. The channel scripts PR will need merging and deploying before this one; if they’re merged I will prepare a PR for the website to remove the OVA link for 24.11.

@@ -1,21 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sagemaker: 2.232.2 -> 2.232.3
-Date: Sat, 02 Nov 2024 04:56:27 +0000
-Message-ID: <352444.r2411183423@nixpkgs.nixlore.dev>
-In-Reply-To: <352444@nixpkgs.nixlore.dev>
-References: <352444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.hahomematic: 2024.10.14 -> 2024.10.17
+Date: Sat, 02 Nov 2024 05:25:43 +0000
+Message-ID: <352476.merged.1730525143@nixpkgs.nixlore.dev>
+In-Reply-To: <352476@nixpkgs.nixlore.dev>
+References: <352476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352444#pullrequestreview-2411183423
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352476
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built and tested. Fixes a nixpkgs-review issue with python3packages.langgraph
-
-LGTM
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Merged into master as 6e38fa8109b936508e6984fbbe79db8e3f7fc175.

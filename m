@@ -1,75 +1,155 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nox-assets: init at 2.0.0.20
-Date: Sat, 02 Nov 2024 10:58:38 +0000
-Message-ID: <353088.patch.5a25ee3300bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] opennox: init at 1.9.0-alpha13
+Date: Sat, 02 Nov 2024 10:58:39 +0000
+Message-ID: <353088.patch.562bdbe3dd4d@nixpkgs.nixlore.dev>
 In-Reply-To: <353088@nixpkgs.nixlore.dev>
 References: <353088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353088/commits/5a25ee3300bb8ae6db40df84e1a19c3712cdb3c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353088/commits/562bdbe3dd4ddfaf55017a5316798b317800ad7c
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/nox-assets/package.nix | 50 ++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/no/nox-assets/package.nix
+ pkgs/by-name/op/opennox/package.nix | 130 ++++++++++++++++++++++++++++
+ 1 file changed, 130 insertions(+)
+ create mode 100644 pkgs/by-name/op/opennox/package.nix
 
-diff --git a/pkgs/by-name/no/nox-assets/package.nix b/pkgs/by-name/no/nox-assets/package.nix
+diff --git a/pkgs/by-name/op/opennox/package.nix b/pkgs/by-name/op/opennox/package.nix
 new file mode 100644
-index 000000000000..a3695779a6aa
+index 000000000000..f536672e1a36
 --- /dev/null
-+++ b/pkgs/by-name/no/nox-assets/package.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/by-name/op/opennox/package.nix
+@@ -0,0 +1,130 @@
 +{
 +  lib,
 +  stdenv,
-+  requireFile,
-+  gogUnpackHook,
++  fetchFromGitHub,
++
++  pkgsi686Linux,
++  buildGoModule,
++  SDL2,
++  openal,
++
++  pkg-config,
++  writableDirWrapper,
++  makeDesktopItem,
++  copyDesktopItems,
++  nox-assets,
++
++  nix-update-script,
++
++  pname ? "opennox",
++  desktopName ? "OpenNox",
++  extraDescription ? "",
++  tags ? [ ],
 +}:
++let
++  # OpenNox can't compile under x86_64 :(
++  deps_32bit =
++    if (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86) then
++      { inherit (pkgsi686Linux) buildGoModule SDL2 openal; }
++    else
++      { inherit buildGoModule SDL2 openal; };
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nox-assets";
-+  version = "2.0.0.20";
++  isWindowsClient = (!lib.elem "server" tags) && stdenv.hostPlatform.isWindows;
 +
-+  src = requireFile {
-+    name = "setup_nox_${finalAttrs.version}.exe";
-+    hash = "sha256-TbzPEzDb3cDAE0XbrReFnPy/bBEu0OWll0OFSRQKNwI=";
-+    message = ''
-+      In order to continue, you must first obtain a valid copy of Nox.
++  fqpn = "io.github.noxworld_dev.OpenNox";
 +
-+      Please purchase the game on gog.com and download the Windows installer, or obtain it
-+      from a physical copy.
++  version = "1.9.0-alpha13";
 +
-+      Once you have the installer, please run either of the following commands and re-run the
-+      installation:
-+
-+      Either
-+        nix-store --add-fixed sha256 setup_nox_${finalAttrs.version}.exe
-+      or
-+        nix-prefetch-url --type sha256 file:///path/to/setup_nox_${finalAttrs.version}.exe
-+    '';
++  src = fetchFromGitHub {
++    owner = "opennox";
++    repo = "opennox";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-EfAYu2ZTBoFbroK5OLPftuSV91QhBNARpDULMayEOjg=";
 +  };
 +
-+  nativeBuildInputs = [ gogUnpackHook ];
++  description =
++    "Modern implementation of the Nox game engine"
++    + lib.optionalString (extraDescription != "") " (${extraDescription})";
 +
-+  dontBuild = true;
-+  dontFixup = true;
++  dataDir = "\${XDG_DATA_HOME:-$HOME/.local/share}/opennox";
++  logDir = "\${XDG_STATE_HOME:-$HOME/.local/state}/opennox";
++in
++deps_32bit.buildGoModule {
++  inherit pname version src;
 +
-+  installPhase = ''
-+    runHook preInstall
++  vendorHash = "sha256-kkaC/SrpdXzGLA4KdJT0uWZLk6/Zzmys9rnc/U8py4Q=";
 +
-+    cp -a app/. $out
++  nativeBuildInputs = [
++    pkg-config
++    writableDirWrapper
++    copyDesktopItems
++  ];
 +
-+    runHook postInstall
++  buildInputs = [
++    deps_32bit.SDL2
++    deps_32bit.openal
++  ];
++
++  modRoot = "src";
++  subPackages = [ "cmd/opennox" ];
++
++  tags = tags ++ lib.optional isWindowsClient "guiapp";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/noxworld-dev/opennox/v1/internal/version.commit=${src.rev}"
++    "-X github.com/noxworld-dev/opennox/v1/internal/version.version=v${version}"
++  ] ++ lib.optional isWindowsClient "-H windowsgui";
++
++  env = {
++    CGO_CFLAGS_ALLOW = lib.concatMapStringsSep "|" (f: "(-f${f})") [
++      "short-wchar"
++      "no-strict-aliasing"
++      "no-strict-overflow"
++    ];
++    CGO_CFLAGS = "-Wno-format-security";
++  };
++
++  # Requires gamedata.bin
++  doCheck = false;
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = fqpn;
++      exec = pname;
++      comment = description;
++      icon = fqpn;
++      inherit desktopName;
++      terminal = false;
++      categories = [
++        "Game"
++        "ActionGame"
++        "RolePlaying"
++      ];
++    })
++  ];
++
++  postInstall = ''
++    install -Dm644 ../app/${fqpn}.metainfo.xml -t $out/share/metainfo
++    install -Dm644 ../res/opennox_256.png $out/share/icons/hicolor/256x256/apps/${fqpn}.png
++    install -Dm644 ../res/opennox_512.png $out/share/icons/hicolor/512x512/apps/${fqpn}.png
 +  '';
 +
++  postFixup = ''
++    wrapProgramInWritableDir $out/bin/opennox '${dataDir}' \
++      --add-flags '--data ${dataDir} --logs ${logDir}' \
++      --link ${nox-assets} .
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
 +  meta = {
-+    description = "Assets for the game Nox";
-+    homepage = "https://gog.com/game/nox";
-+    license = with lib.licenses; [ unfree ];
++    homepage = "https://opennox.github.io/docs/";
++    changelog = "https://opennox.github.io/docs/opennox/releases/index.html";
++    license = with lib.licenses; [ gpl3Only ];
 +    maintainers = with lib.maintainers; [ pluiedev ];
++    mainProgram = pname;
++    platforms = lib.intersectLists lib.platforms.x86 (lib.platforms.linux ++ lib.platforms.windows);
 +  };
-+})
++}

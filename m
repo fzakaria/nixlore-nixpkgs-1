@@ -1,13 +1,13 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spicy-parser-generator: 1.11.2 -> 1.11.3
-Date: Sat, 02 Nov 2024 13:58:01 +0000
-Message-ID: <351153.r2411255716@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 13:59:20 +0000
+Message-ID: <351153.r2411255861@nixpkgs.nixlore.dev>
 In-Reply-To: <351153@nixpkgs.nixlore.dev>
 References: <351153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351153#pullrequestreview-2411255716
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351153#pullrequestreview-2411255861
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -27,4 +27,4 @@ Command: `nixpkgs-review pr 351153`
 
 - spicy-parser-generator
 
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

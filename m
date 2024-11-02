@@ -1,48 +1,96 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/kavita: only create user and group if default
-Date: Sat, 02 Nov 2024 13:31:37 +0000
-Message-ID: <353120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/kavita: only create user and group if default
+Date: Sat, 02 Nov 2024 13:31:38 +0000
+Message-ID: <353120.patch.e2ff4f53bbe2@nixpkgs.nixlore.dev>
+In-Reply-To: <353120@nixpkgs.nixlore.dev>
+References: <353120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353120/commits/e2ff4f53bbe2e15bbef7373a0384d64f6314f60e
 X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fixes #350600
-- Also add myself to the module maintainers list
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2505.section.md   |  2 +
+ nixos/modules/services/web-apps/kavita.nix    | 39 +++++++++++++------
+ 2 files changed, 30 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353120
-base-commit: eb0e0f21f15c559d2ac7633dc81d079d1caf5f5f
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 001a0dd2ab6c..42fef315eb3d 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -42,6 +42,8 @@
+ 
+ - `nixos-option` has been rewritten to a Nix expression called by a simple bash script. This lowers our maintenance threshold, makes eval errors less verbose, adds support for flake-based configurations, descending into `attrsOf` and `listOf` submodule options, and `--show-trace`.
+ 
++- `kavita` no longer creates users or groups when the `users` or the new `group` option is set to a non-default value.
++
+ - The `intel` video driver for X.org (from the xf86-video-intel package) which was previously removed because it was non-functional has been fixed and the driver has been re-introduced.
+ 
+ - The Mattermost module ({option}`services.mattermost`) and packages (`mattermost` and `mmctl`) have been substantially updated:
+diff --git a/nixos/modules/services/web-apps/kavita.nix b/nixos/modules/services/web-apps/kavita.nix
+index fe22d28af5d0..a4d95a3bd0e1 100644
+--- a/nixos/modules/services/web-apps/kavita.nix
++++ b/nixos/modules/services/web-apps/kavita.nix
+@@ -23,6 +23,12 @@ in
+       description = "User account under which Kavita runs.";
+     };
+ 
++    group = lib.mkOption {
++      type = lib.types.str;
++      default = "kavita";
++      description = "Group under which Kavita runs.";
++    };
++
+     package = lib.mkPackageOption pkgs "kavita" { };
+ 
+     dataDir = lib.mkOption {
+@@ -83,24 +89,35 @@ in
+         ExecStart = lib.getExe cfg.package;
+         Restart = "always";
+         User = cfg.user;
++        Group = cfg.group;
+       };
+     };
+ 
+-    systemd.tmpfiles.rules = [
+-      "d '${cfg.dataDir}'        0750 ${cfg.user} ${cfg.user} - -"
+-      "d '${cfg.dataDir}/config' 0750 ${cfg.user} ${cfg.user} - -"
+-    ];
++    systemd.tmpfiles.settings."10-kavita" = {
++      ${cfg.dataDir}.d = {
++        inherit (cfg) user group;
++        mode = "0750";
++      };
++      "${cfg.dataDir}/config".d = {
++        inherit (cfg) user group;
++        mode = "0750";
++      };
++    };
+ 
+     users = {
+-      users.${cfg.user} = {
+-        description = "kavita service user";
+-        isSystemUser = true;
+-        group = cfg.user;
+-        home = cfg.dataDir;
++      users = lib.mkIf (cfg.user == "kavita") {
++        kavita = {
++          description = "kavita service user";
++          isSystemUser = true;
++          inherit (cfg) group;
++          home = cfg.dataDir;
++        };
++      };
++      groups = lib.mkIf (cfg.group == "kavita") {
++        kavita = { };
+       };
+-      groups.${cfg.user} = { };
+     };
+   };
+ 
+-  meta.maintainers = with lib.maintainers; [ misterio77 ];
++  meta.maintainers = with lib.maintainers; [ misterio77 nevivurn ];
+ }

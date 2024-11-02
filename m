@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.txtai: 7.4.0 -> 8.0.0; fix
-Date: Fri, 01 Nov 2024 23:58:37 +0000
-Message-ID: <352153.c2452734091@nixpkgs.nixlore.dev>
-In-Reply-To: <352153@nixpkgs.nixlore.dev>
-References: <352153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torque: add missing dependency, format, do minor cleanup
+Date: Sat, 02 Nov 2024 00:07:15 +0000
+Message-ID: <352489.merged.1730506035@nixpkgs.nixlore.dev>
+In-Reply-To: <352489@nixpkgs.nixlore.dev>
+References: <352489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352153#issuecomment-2452734091
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352489
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pgvector` update fails probably because of incompatibilities with `sqlalchemy`.
+Merged into master as 9e273e5e11c0808e7f345a61e791efb722e5ccbf.

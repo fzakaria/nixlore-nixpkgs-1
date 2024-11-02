@@ -1,54 +1,35 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/26] xfce.libxfce4util: 4.18.2 -> 4.20.0
-Date: Sat, 02 Nov 2024 03:23:25 +0000
-Message-ID: <353048.patch.c81b372ed3cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/26] xfce.thunar: 4.18.11 -> 4.20.0
+Date: Sat, 02 Nov 2024 03:23:26 +0000
+Message-ID: <353048.patch.b957fc96b430@nixpkgs.nixlore.dev>
 In-Reply-To: <353048@nixpkgs.nixlore.dev>
 References: <353048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353048/commits/c81b372ed3cf2414765cd4a1e86108bb1276b243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353048/commits/b957fc96b4301e494b3213f60c20fc3db253a046
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/xfce/libxfce4util/-/compare/libxfce4util-4.18.2...libxfce4util-4.20.0
+https://gitlab.xfce.org/xfce/thunar/-/compare/thunar-4.18.11...thunar-4.20.0
 ---
- .../xfce/core/libxfce4util/default.nix        | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ pkgs/desktops/xfce/core/thunar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/core/libxfce4util/default.nix b/pkgs/desktops/xfce/core/libxfce4util/default.nix
-index 02a4b98309a3..d2486d2fd256 100644
---- a/pkgs/desktops/xfce/core/libxfce4util/default.nix
-+++ b/pkgs/desktops/xfce/core/libxfce4util/default.nix
-@@ -1,13 +1,26 @@
--{ lib, mkXfceDerivation, gobject-introspection, vala }:
-+{
-+  mkXfceDerivation,
-+  lib,
-+  gobject-introspection,
-+  vala,
-+  glib,
-+}:
- 
- mkXfceDerivation {
+diff --git a/pkgs/desktops/xfce/core/thunar/default.nix b/pkgs/desktops/xfce/core/thunar/default.nix
+index e7c5c30089c2..74318b3622d3 100644
+--- a/pkgs/desktops/xfce/core/thunar/default.nix
++++ b/pkgs/desktops/xfce/core/thunar/default.nix
+@@ -23,9 +23,9 @@
+ let unwrapped = mkXfceDerivation {
    category = "xfce";
-   pname = "libxfce4util";
--  version = "4.18.2";
+   pname = "thunar";
+-  version = "4.18.11";
 +  version = "4.20.0";
  
--  sha256 = "sha256-JQ6biE1gxtB6+LWxRGfbUhgJhhITGhLr+8BxFW4/8SU=";
-+  sha256 = "sha256-0qbJSCXHsVz3XILHICFhciyz92LgMZiR7XFLAESHRGQ=";
+-  sha256 = "sha256-B417gkrU9EG4ZsEdeuH8P2v4FqYUiTwqgKcO4cSi4SI=";
++  sha256 = "sha256-TCroFesFD0IKGdfuootd1BwEsWVECE2XQfUovJqPEh0=";
  
--  nativeBuildInputs = [ gobject-introspection vala ];
-+  nativeBuildInputs = [
-+    gobject-introspection
-+    vala
-+  ];
-+
-+  propagatedBuildInputs = [
-+    glib
-+  ];
- 
-   meta = with lib; {
-     description = "Extension library for Xfce";
+   nativeBuildInputs = [
+     docbook_xsl

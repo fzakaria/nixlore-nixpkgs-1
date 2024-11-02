@@ -1,114 +1,75 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/26] xfce.xfce4-panel: 4.18.6 -> 4.20.0
-Date: Sat, 02 Nov 2024 03:23:32 +0000
-Message-ID: <353048.patch.e57a1d1bd7bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/26] xfce.xfce4-power-manager: 4.18.4 -> 4.20.0
+Date: Sat, 02 Nov 2024 03:23:33 +0000
+Message-ID: <353048.patch.16b6193730fe@nixpkgs.nixlore.dev>
 In-Reply-To: <353048@nixpkgs.nixlore.dev>
 References: <353048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353048/commits/e57a1d1bd7bd8753460932cc69d9e34e98f45079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353048/commits/16b6193730fefdbae1e020ae026bc73981130508
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/xfce/xfce4-panel/-/compare/xfce4-panel-4.18.6...xfce4-panel-4.20.0
+https://gitlab.xfce.org/xfce/xfce4-power-manager/-/compare/xfce4-power-manager-4.18.4...xfce4-power-manager-4.20.0
 ---
- .../xfce/core/xfce4-panel/default.nix         | 16 +++++++++----
- .../xfce4-panel/xfce4-panel-datadir.patch     | 24 -------------------
- 2 files changed, 11 insertions(+), 29 deletions(-)
- delete mode 100644 pkgs/desktops/xfce/core/xfce4-panel/xfce4-panel-datadir.patch
+ .../xfce/core/xfce4-power-manager/default.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/core/xfce4-panel/default.nix b/pkgs/desktops/xfce/core/xfce4-panel/default.nix
-index 3d96f682dbca..cf664c9c6e7d 100644
---- a/pkgs/desktops/xfce/core/xfce4-panel/default.nix
-+++ b/pkgs/desktops/xfce/core/xfce4-panel/default.nix
-@@ -1,24 +1,28 @@
+diff --git a/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix b/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix
+index 7c6d58d84bff..f2827a3458de 100644
+--- a/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix
++++ b/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix
+@@ -1,10 +1,14 @@
  { lib
  , mkXfceDerivation
-+, cairo
- , exo
- , garcon
- , gobject-introspection
-+, gtk-layer-shell
++, wayland-scanner
  , gtk3
- , libdbusmenu-gtk3
- , libwnck
+ , libnotify
  , libxfce4ui
  , libxfce4util
-+, libxfce4windowing
- , tzdata
- , vala
-+, wayland
++, polkit
+ , upower
++, wayland-protocols
++, wlr-protocols
  , xfconf
+ , xfce4-panel
  }:
- 
+@@ -12,16 +16,23 @@
  mkXfceDerivation {
    category = "xfce";
-   pname = "xfce4-panel";
--  version = "4.18.6";
+   pname = "xfce4-power-manager";
+-  version = "4.18.4";
 +  version = "4.20.0";
  
--  sha256 = "sha256-eQLz/LJIx2WkzcSLytRdJdhtGv0woT48mdqG7eHB0U4=";
-+  sha256 = "sha256-oB7mlU7RZtRuCQAKgv5I7ZRRu703Za7Ki9+AkHSELRE=";
- 
-   nativeBuildInputs = [
-     gobject-introspection
-@@ -26,13 +30,17 @@ mkXfceDerivation {
-   ];
+-  sha256 = "sha256-aybY+B8VC/XS6FO3XRpYuJd9Atr9Tc/Uo45q9fh3YLE=";
++  sha256 = "sha256-qKUdrr+giLzNemhT3EQsOKTSiIx50NakmK14Ak7ZOCE=";
++
++  nativeBuildInputs = [
++    wayland-scanner
++  ];
  
    buildInputs = [
-+    cairo
-     exo
-     garcon
-+    gtk-layer-shell
-     libdbusmenu-gtk3
+     gtk3
+     libnotify
      libxfce4ui
-+    libxfce4windowing
-     libwnck
--    xfconf
-     tzdata
-+    wayland
-+    xfconf
-   ];
- 
-   propagatedBuildInputs = [
-@@ -40,8 +48,6 @@ mkXfceDerivation {
      libxfce4util
++    polkit
+     upower
++    wayland-protocols
++    wlr-protocols
+     xfconf
+     xfce4-panel
    ];
- 
--  patches = [ ./xfce4-panel-datadir.patch ];
--
+@@ -29,8 +40,8 @@ mkXfceDerivation {
+   # using /run/current-system/sw/bin instead of nix store path prevents polkit permission errors on
+   # rebuild.  See https://github.com/NixOS/nixpkgs/issues/77485
    postPatch = ''
-     substituteInPlace plugins/clock/clock.c \
-        --replace-fail "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
-diff --git a/pkgs/desktops/xfce/core/xfce4-panel/xfce4-panel-datadir.patch b/pkgs/desktops/xfce/core/xfce4-panel/xfce4-panel-datadir.patch
-deleted file mode 100644
-index ed9df9ef36f3..000000000000
---- a/pkgs/desktops/xfce/core/xfce4-panel/xfce4-panel-datadir.patch
-+++ /dev/null
-@@ -1,24 +0,0 @@
--diff --git a/panel/panel-module-factory.c b/panel/panel-module-factory.c
--index 529fe85..8c792b7 100644
----- a/panel/panel-module-factory.c
--+++ b/panel/panel-module-factory.c
--@@ -39,6 +39,7 @@
-- #include <panel/panel-module.h>
-- #include <panel/panel-module-factory.h>
-- 
--+#define DATADIR "/run/current-system/sw/share/xfce4"
-- #define PANEL_PLUGINS_DATA_DIR     (DATADIR G_DIR_SEPARATOR_S "panel" G_DIR_SEPARATOR_S "plugins")
-- #define PANEL_PLUGINS_DATA_DIR_OLD (DATADIR G_DIR_SEPARATOR_S "panel-plugins")
-- 
--diff --git a/panel/panel-module.c b/panel/panel-module.c
--index ba39320..519440b 100644
----- a/panel/panel-module.c
--+++ b/panel/panel-module.c
--@@ -35,6 +35,7 @@
-- #include <panel/panel-plugin-external-wrapper.h>
-- #include <panel/panel-plugin-external-46.h>
-- 
--+#define LIBDIR "/run/current-system/sw/lib/xfce4"
-- #define PANEL_PLUGINS_LIB_DIR (LIBDIR G_DIR_SEPARATOR_S "panel" G_DIR_SEPARATOR_S "plugins")
-- #define PANEL_PLUGINS_LIB_DIR_OLD (LIBDIR G_DIR_SEPARATOR_S "panel-plugins")
-- 
+-    substituteInPlace src/org.xfce.power.policy.in2 --replace-fail "@sbindir@" "/run/current-system/sw/bin"
+-    substituteInPlace common/xfpm-brightness.c --replace-fail "SBINDIR" "\"/run/current-system/sw/bin\""
++    substituteInPlace src/org.xfce.power.policy.in.in --replace-fail "@sbindir@" "/run/current-system/sw/bin"
++    substituteInPlace common/xfpm-brightness-polkit.c --replace-fail "SBINDIR" "\"/run/current-system/sw/bin\""
+     substituteInPlace src/xfpm-suspend.c --replace-fail "SBINDIR" "\"/run/current-system/sw/bin\""
+   '';
+ 

@@ -1,15 +1,18 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conduwuit: fix x86_64-darwin
-Date: Sat, 02 Nov 2024 04:27:46 +0000
-Message-ID: <352911.c2452855033@nixpkgs.nixlore.dev>
-In-Reply-To: <352911@nixpkgs.nixlore.dev>
-References: <352911@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.12Packages.python-on-whales fails pydantic dependency check
+Date: Sat, 02 Nov 2024 04:30:12 +0000
+Message-ID: <353040.c2452855620@nixpkgs.nixlore.dev>
+In-Reply-To: <353040@nixpkgs.nixlore.dev>
+References: <353040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352911#issuecomment-2452855033
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353040#issuecomment-2452855620
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you check build failure below?
+I can't reproduce this build failure on master branch.
+```
+nix build github:nixos/nixpkgs/9b1431570776cf269afb38abf03ef7e9345cfa23#python312Packages.python-on-whales --rebuild
+```

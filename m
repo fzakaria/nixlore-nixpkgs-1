@@ -1,36 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yabai: refactor new sdk pattern; switch to apple-sdk_15; 7.1.4 -> 7.1.5
-Date: Sat, 02 Nov 2024 16:13:38 +0000
-Message-ID: <352621.c2453035022@nixpkgs.nixlore.dev>
-In-Reply-To: <352621@nixpkgs.nixlore.dev>
-References: <352621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rmpc: 0.4.0 -> 0.6.0
+Date: Sat, 02 Nov 2024 16:14:02 +0000
+Message-ID: <352977.merged.1730564042@nixpkgs.nixlore.dev>
+In-Reply-To: <352977@nixpkgs.nixlore.dev>
+References: <352977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352621#issuecomment-2453035022
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352977
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the `Mach-O universal binary with 2 architectures` is a sign that the SA is a cached version, since the current nix patched makefile does not try to build multiple archs at all.
-
-
-
-> The problem is that `sudo ./result/bin/yabai --load-sa` just asks the yabai daemon to load SA, the SA is from your running yabai daemon, not `./result/bin/yabai`.
-> 
-> The properly test this, your need something like:
-> 
-> ```
->   services.yabai.package =
->     (import
->       (builtins.fetchTarball {
->         url = "https://github.com/NixOS/nixpkgs/archive/03bffabd6b96e7b260e1136af03b95e2dcb1ea72.tar.gz";
->         sha256 = "";
->       })
->       {
->         system = "aarch64-darwin";
->       }
->     ).yabai;
-> ```
-
-I run the command while running ./result/yabai
+Merged into master as c520c086d7d4e4fd6990038c2da497cc810f7017.

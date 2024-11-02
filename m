@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colloid-icon-theme: 2024-08-31 -> 2024-10-18
-Date: Sat, 02 Nov 2024 12:17:49 +0000
-Message-ID: <352595.merged.1730549869@nixpkgs.nixlore.dev>
-In-Reply-To: <352595@nixpkgs.nixlore.dev>
-References: <352595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] go-chromecast: fix build by using `buildGo122Module`
+Date: Sat, 02 Nov 2024 12:18:34 +0000
+Message-ID: <353037.c2452972863@nixpkgs.nixlore.dev>
+In-Reply-To: <353037@nixpkgs.nixlore.dev>
+References: <353037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352595
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353037#issuecomment-2452972863
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4716adaeee776d536d5b2b5236953064cba285b6.
+I found out an alternative fix would be to just use go 1.22 with `buildGo122Module` instead.
+Would that be better?
+Sorry, no go expert ;)

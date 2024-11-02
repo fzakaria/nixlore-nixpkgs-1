@@ -1,49 +1,15 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] darwin.stdenv: add file to early stdenv stages
-Date: Sat, 02 Nov 2024 22:04:42 +0000
-Message-ID: <353229.patch.0fc9787683e6@nixpkgs.nixlore.dev>
-In-Reply-To: <353229@nixpkgs.nixlore.dev>
-References: <353229@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: handbrake
+Date: Sat, 02 Nov 2024 22:07:47 +0000
+Message-ID: <353072.c2453199174@nixpkgs.nixlore.dev>
+In-Reply-To: <353072@nixpkgs.nixlore.dev>
+References: <353072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353229/commits/0fc9787683e6fef5eaf1b6de5f1f2592c2ab0b19
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353072#issuecomment-2453199174
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-file is part of the final stdenv and llvm_19 requires it for tests. add
-file to the path to the early stage stdenv's for the upcoming switch to
-llvm_19
----
- pkgs/stdenv/darwin/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 60eca7f72de8..35ad94c41633 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -191,6 +191,7 @@ let
-         shell = bash + "/bin/bash";
-         initialPath = [
-           bash
-+          prevStage.file
-           bootstrapTools
-         ];
- 
-@@ -370,6 +371,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-       ld64 = null;
- 
-       coreutils = null;
-+      file = null;
-       gnugrep = null;
- 
-       pbzx = null;
-@@ -416,6 +418,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
- 
-         coreutils = bootstrapTools;
-         cpio = bootstrapTools;
-+        file = null;
-         gnugrep = bootstrapTools;
-         pbzx = bootstrapTools;
- 
+I understand, it's just that we submitted the pr's within 2 minutes, so the choice was about as low effort as possible

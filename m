@@ -1,23 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: add a checkPhase in the wrapper
-Date: Sat, 02 Nov 2024 07:46:43 +0000
-Message-ID: <352727.rc1826520315@nixpkgs.nixlore.dev>
-In-Reply-To: <352727.patch.564a2846bbd0@nixpkgs.nixlore.dev>
-References: <352727@nixpkgs.nixlore.dev> <352727.patch.564a2846bbd0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bootterm: init at 0.5
+Date: Sat, 02 Nov 2024 07:47:02 +0000
+Message-ID: <352951.rc1826520379@nixpkgs.nixlore.dev>
+In-Reply-To: <352951.patch.d90f320eb26d@nixpkgs.nixlore.dev>
+References: <352951@nixpkgs.nixlore.dev> <352951.patch.d90f320eb26d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352727#discussion_r1826520315
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352951#discussion_r1826520379
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-> @@ -147,7 +148,7 @@ let
->  
->      pname = "neovim";
->      version = lib.getVersion neovim-unwrapped;
-> -  in {
-> +  in builtins.removeAttrs attrs ["extraPython3Packages" "extraLuaPackages" ] // {
+> diff --git a/pkgs/by-name/bo/bootterm/package.nix b/pkgs/by-name/bo/bootterm/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "bootterm";
+> +  version = "0.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "wtarreau";
+> +    repo = finalAttrs.pname;
 
-Is that related to enabling the check phase ?
+```suggestion
+    repo = "bootterm";
+```

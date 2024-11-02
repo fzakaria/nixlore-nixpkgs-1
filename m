@@ -1,23 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godot_4: add godot_4-mono
-Date: Sat, 02 Nov 2024 23:18:01 +0000
-Message-ID: <353242.c2453222179@nixpkgs.nixlore.dev>
-In-Reply-To: <353242@nixpkgs.nixlore.dev>
-References: <353242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fabric: enable tests
+Date: Sat, 02 Nov 2024 23:21:31 +0000
+Message-ID: <353133.rc1826870554@nixpkgs.nixlore.dev>
+In-Reply-To: <353133.patch.06075b439cbd@nixpkgs.nixlore.dev>
+References: <353133@nixpkgs.nixlore.dev> <353133.patch.06075b439cbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353242#issuecomment-2453222179
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353133#discussion_r1826870554
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-2024-11-02T23:16:43.8830734Z pkgs/by-name/go/godot_4/deps.nix: not formatted
-2024-11-02T23:16:43.9275980Z Some new/changed Nix files are not properly formatted
-2024-11-02T23:16:43.9277415Z Please go to the Nixpkgs root directory, run `nix-shell`, then:
-2024-11-02T23:16:43.9278442Z nixfmt 'pkgs/by-name/go/godot_4/deps.nix'
-2024-11-02T23:16:43.9279506Z If you're having trouble, please ping @NixOS/nix-formatting
-```
+> diff --git a/pkgs/development/python-modules/fabric/default.nix b/pkgs/development/python-modules/fabric/default.nix
+> @@ -1,58 +1,71 @@
+> [...]
+> +  ];
+> +
+>    meta = with lib; {
+>      description = "Pythonic remote execution";
+> -    mainProgram = "fab";
+>      homepage = "https://www.fabfile.org/";
+> +    changelog = "https://www.fabfile.org/changelog.html";
+>      license = licenses.bsd2;
 
-this is intentional for the generated file
+maybe inline the `lib` reference?

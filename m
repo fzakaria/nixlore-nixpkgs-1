@@ -1,164 +1,47 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kcl: 0.10.0 -> 0.10.9
-Date: Sat, 02 Nov 2024 12:35:15 +0000
-Message-ID: <353108.patch.479359d5b60f@nixpkgs.nixlore.dev>
-In-Reply-To: <353108@nixpkgs.nixlore.dev>
-References: <353108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.lze: 0.1.4 -> 0.4.4
+Date: Sat, 02 Nov 2024 12:38:28 +0000
+Message-ID: <353109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353108/commits/479359d5b60fe1c420409e3f1b213a560d073896
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353109
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/kcl-lang/cli/releases/tag/v0.10.9
+Added a new way to query state if needed that is more performant, and nicer to use, and made it so that handlers can choose if they want to affect laziness. Also improved performance of a thing or 2
 
-- unpin go version
-- order by phases/alphabetical order
-- add meta.changelog
-- remove nested with in meta
-- add partial fix for crosscompiling
-- mark crosscompiling as broken
-- replace lib.optional (single item) with lib.optionals (multiple items)
-- add nix-update-script
-- refactor install shell completion
-- nixfmt
+## Things done
 
-Note: Tried to add a version test but had issues. Will consider it
-another time.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/kc/kcl/package.nix | 94 ++++++++++++++++++++-------------
- 1 file changed, 57 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/by-name/kc/kcl/package.nix b/pkgs/by-name/kc/kcl/package.nix
-index 890f7bf33c40..649689730164 100644
---- a/pkgs/by-name/kc/kcl/package.nix
-+++ b/pkgs/by-name/kc/kcl/package.nix
-@@ -1,69 +1,89 @@
--{ lib
--, stdenv
--, buildGo123Module
--, fetchFromGitHub
--, kclvm_cli
--, kclvm
--, makeWrapper
--, installShellFiles
--, darwin
--,
-+{
-+  buildGoModule,
-+  darwin,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  kclvm_cli,
-+  kclvm,
-+  lib,
-+  makeWrapper,
-+  nix-update-script,
-+  stdenv,
- }:
--buildGo123Module rec {
-+
-+buildGoModule rec {
-   pname = "kcl";
--  version = "0.10.0";
-+  version = "0.10.9";
- 
-   src = fetchFromGitHub {
-     owner = "kcl-lang";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-0KxT4t77EDB7Vr/cb+P20ARRR+7g5uZiF5QYOArUhgI=";
-+    hash = "sha256-V9HLUv018gCkzrt1mGNENZVjXCSvqEneQIgIwxawxKM=";
-   };
- 
--  vendorHash = "sha256-9APQDYCBvG38y0ZYuacfyUmjoEV9jGqRg7OZ7mArzIU=";
-+  vendorHash = "sha256-y8KWiy6onZmYdpanXcSQDmYv51pLfo1NTdg+EaR6p0E=";
- 
--  # By default, libs and bins are stripped. KCL will crash on darwin if they are.
--  dontStrip = stdenv.hostPlatform.isDarwin;
-+  subPackages = [ "cmd/kcl" ];
- 
-   ldflags = [
-     "-w -s"
-     "-X=kcl-lang.io/cli/pkg/version.version=v${version}"
-   ];
- 
--  nativeBuildInputs = [ makeWrapper installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    makeWrapper
-+  ];
- 
--  buildInputs = [ kclvm kclvm_cli ] ++ (
--    lib.optional stdenv.hostPlatform.isDarwin [
-+  buildInputs =
-+    [
-+      kclvm
-+      kclvm_cli
-+    ]
-+    ++ (lib.optionals stdenv.hostPlatform.isDarwin [
-       darwin.apple_sdk.frameworks.Security
-       darwin.apple_sdk.frameworks.CoreServices
-       darwin.apple_sdk.frameworks.SystemConfiguration
--    ]
--  );
-+    ]);
- 
--  subPackages = [ "cmd/kcl" ];
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    export HOME=$(mktemp -d)
-+    for shell in bash fish zsh; do
-+      installShellCompletion --cmd kcl \
-+        --$shell <($out/bin/kcl completion $shell)
-+    done
-+  '';
-+
-+  # By default, libs and bins are stripped. KCL will crash on darwin if they are.
-+  dontStrip = stdenv.hostPlatform.isDarwin;
- 
-   # env vars https://github.com/kcl-lang/kcl-go/blob/main/pkg/env/env.go#L29
-   postFixup = ''
--     wrapProgram $out/bin/kcl \
--    --prefix PATH : "${lib.makeBinPath [kclvm kclvm_cli]}" \
--    --prefix KCL_LIB_HOME : "${lib.makeLibraryPath [kclvm]}" \
--    --prefix KCL_GO_DISABLE_INSTALL_ARTIFACT : false
-+    wrapProgram $out/bin/kcl \
-+      --prefix PATH : "${
-+        lib.makeBinPath [
-+          kclvm
-+          kclvm_cli
-+        ]
-+      }" \
-+      --prefix KCL_LIB_HOME : "${lib.makeLibraryPath [ kclvm ]}" \
-+      --prefix KCL_GO_DISABLE_INSTALL_ARTIFACT : false
-   '';
- 
--  postInstall = ''
--    export HOME=$(mktemp -d)
--    installShellCompletion --cmd kcl \
--      --bash <($out/bin/kcl completion bash) \
--      --fish <($out/bin/kcl completion fish) \
--      --zsh <($out/bin/kcl completion zsh)
--  '';
-+  updateScript = nix-update-script { };
- 
--  meta = with lib; {
-+  meta = {
-     description = "A command line interface for KCL programming language";
-+    changelog = "https://github.com/kcl-lang/cli/releases/tag/v${version}";
-     homepage = "https://github.com/kcl-lang/cli";
--    license = licenses.asl20;
--    platforms = platforms.linux ++ platforms.darwin;
--    maintainers = with maintainers; [ selfuryon peefy ];
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    maintainers = with lib.maintainers; [
-+      peefy
-+      selfuryon
-+    ];
-     mainProgram = "kcl";
-+    broken = stdenv.buildPlatform != stdenv.hostPlatform;
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353109
+base-commit: c29a8c6aa5208fbafa857098a7cdbf4c4ea41a07

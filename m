@@ -1,83 +1,143 @@
 From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.uuid6: init at 2024.7.10
-Date: Sat, 02 Nov 2024 00:43:15 +0000
-Message-ID: <353033.patch.d5eb164726f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] devtoolbox: init at 1.2
+Date: Sat, 02 Nov 2024 00:43:16 +0000
+Message-ID: <353033.patch.507bd0ac7bc3@nixpkgs.nixlore.dev>
 In-Reply-To: <353033@nixpkgs.nixlore.dev>
 References: <353033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353033/commits/d5eb164726f12b348ef761a26d4dba999d230062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353033/commits/507bd0ac7bc31224f7aa2e4eb52ed13f35d40de7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/uuid6/default.nix          | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/uuid6/default.nix
+ pkgs/by-name/de/devtoolbox/package.nix | 118 +++++++++++++++++++++++++
+ 1 file changed, 118 insertions(+)
+ create mode 100644 pkgs/by-name/de/devtoolbox/package.nix
 
-diff --git a/pkgs/development/python-modules/uuid6/default.nix b/pkgs/development/python-modules/uuid6/default.nix
+diff --git a/pkgs/by-name/de/devtoolbox/package.nix b/pkgs/by-name/de/devtoolbox/package.nix
 new file mode 100644
-index 000000000000..e8ca415443cb
+index 000000000000..c058aa36e3ec
 --- /dev/null
-+++ b/pkgs/development/python-modules/uuid6/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/de/devtoolbox/package.nix
+@@ -0,0 +1,118 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  pytestCheckHook,
++  python3Packages,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  gobject-introspection,
++  blueprint-compiler,
++  wrapGAppsHook4,
++  desktop-file-utils,
++  libadwaita,
++  gtksourceview5,
++  webkitgtk_6_0,
++  gcr_4,
++  gdk-pixbuf,
 +}:
-+buildPythonPackage rec {
-+  pname = "uuid6";
-+  version = "2024.7.10";
-+  pyproject = true;
++python3Packages.buildPythonApplication rec {
++  pname = "devtoolbox";
++  version = "1.2";
++  pyproject = false; # uses meson
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-LSnX9j9ZPKruoODQ3QrYEpycZjsp4ZvfiC6GS+3xj7A=";
++  src = fetchFromGitHub {
++    owner = "aleiepure";
++    repo = "devtoolbox";
++    rev = "v${version}";
++    hash = "sha256-tSH7H2Y/+8EpuM4+Fa0iL/pSJSVtFDXlO2w/xwpzps0=";
 +  };
 +
-+  build-system = [
-+    setuptools
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    gobject-introspection
++    blueprint-compiler
++    wrapGAppsHook4
++    desktop-file-utils
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  buildInputs = [
++    libadwaita
++    gtksourceview5
++    webkitgtk_6_0
++    gcr_4
++    gdk-pixbuf
 +  ];
 +
-+  pytestFlagsArray = [
-+    "test/"
++  dependencies = with python3Packages; [
++    pygobject3
++    ruamel-yaml
++    lxml
++    python-crontab
++    jwt
++    jsonschema
++    pytz
++    tzlocal
++    python-lorem
++    uuid6
++    textstat
++    markdown2
++    daltonlens
++    asn1crypto
++    qrcode
++    sqlparse
++    jsbeautifier
++    cssbeautifier
++    humanize
++    croniter
++    python-dateutil
++    rcssmin
++    rjsmin
 +  ];
 +
-+  disabledTestPaths = [
-+    "test/test_uuid6.py"
-+  ];
++  dontWrapGApps = true;
 +
-+  pythonImportsCheck = [
-+    "uuid6"
-+  ];
++  # Contains an unusable devtoolbox-run-script
++  postInstall = ''
++    rm -r $out/devtoolbox
++  '';
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
 +
 +  meta = {
-+    description = "New time-based UUID formats which are suited for use as a database key";
-+    homepage = "https://github.com/oittaa/uuid6-python";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ aleksana ];
++    description = "Development tools at your fingertips";
++    longDescription = ''
++      If you're tired of endlessly looking online for the right
++      tool, or to find again that website of which you don't
++      recall the name to do a quick conversion, this is the
++      right app for you. This is a collection of powerful yet
++      simple-to-use tools and utilities to solve the most common
++      daily development problems:
++      - JSON to YAML converter and vice-versa
++      - CRON expressions parser
++      - Formatters for common languages
++      - Hash generators
++      - Regex tester
++      - Markdown Previewer
++      - Image converters
++      - Much more...
++    '';
++    homepage = "https://github.com/aleiepure/devtoolbox";
++    license = with lib.licenses; [
++      gpl3Plus
++      cc0
++      lgpl3Only
++      mit
++      unlicense
++    ];
++    mainProgram = "devtoolbox";
++    maintainers = with lib.maintainers; [
++      aleksana
++      aucub
++    ];
++    platforms = lib.platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f7c77ff849da..13617be81bb6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17226,6 +17226,8 @@ self: super: with self; {
- 
-   utils = callPackage ../development/python-modules/utils { };
- 
-+  uuid6 = callPackage ../development/python-modules/uuid6 { };
-+
-   uv = toPythonModule (pkgs.uv.override {
-     python3Packages = self;
-   });

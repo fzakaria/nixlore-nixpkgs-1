@@ -1,26 +1,23 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.midea_ac_lan: add missed dependency
-Date: Sat, 02 Nov 2024 21:11:58 +0000
-Message-ID: <353216.c2453137234@nixpkgs.nixlore.dev>
-In-Reply-To: <353216@nixpkgs.nixlore.dev>
-References: <353216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.accelerate: Bump version 1.0.0 -> 1.1.0 and fix few things
+Date: Sat, 02 Nov 2024 21:13:26 +0000
+Message-ID: <353184.rc1826836864@nixpkgs.nixlore.dev>
+In-Reply-To: <353184.rc1826611830@nixpkgs.nixlore.dev>
+References: <353184@nixpkgs.nixlore.dev> <353184.rc1826611830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353216#issuecomment-2453137234
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353184#discussion_r1826836864
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
+> @@ -113,6 +115,31 @@ buildPythonPackage rec {
+>        "test_init_trackers"
+>        "test_log"
+>        "test_log_with_tensor"
+> +
+> +      # After enabling MPS in pytorch, these tests started failing
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 353216`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-components.midea_ac_lan
+using `++ lib.optionals stdenv.hostPlatform.isDarwin [ ... ];`.

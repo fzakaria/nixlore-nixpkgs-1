@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/40] azure-cli-extensions.k8s-extension: 1.6.1 -> 1.6.2
-Date: Sat, 02 Nov 2024 11:36:45 +0000
-Message-ID: <353094.patch.4cbd5a1ab7fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/40] azure-cli-extensions.monitor-pipeline-group: 1.0.0b1 -> 1.0.0b2
+Date: Sat, 02 Nov 2024 11:36:46 +0000
+Message-ID: <353094.patch.d55d16b96d71@nixpkgs.nixlore.dev>
 In-Reply-To: <353094@nixpkgs.nixlore.dev>
 References: <353094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353094/commits/4cbd5a1ab7fe9354f3519e411a90f10c43a731c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353094/commits/d55d16b96d71d7f513faf7e87f064e6003c4acee
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index da313890e3ed..20b877c9e264 100644
+index 20b877c9e264..59e059e8c9aa 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -596,9 +596,9 @@
+@@ -715,9 +715,9 @@
    },
-   "k8s-extension": {
-     "pname": "k8s-extension",
--    "version": "1.6.1",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/k8s_extension-1.6.1-py3-none-any.whl",
--    "hash": "sha256-QYYdZbnYbgtiKYakmEznphH4e5LaV424wFJ+x0M08yw=",
-+    "version": "1.6.2",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/k8s_extension-1.6.2-py3-none-any.whl",
-+    "hash": "sha256-hS2nusfLVQF8yEPgX1pw6juS6V3eJZLP6JL+1R41Co8=",
-     "description": "Microsoft Azure Command-Line Tools K8s-extension Extension"
+   "monitor-pipeline-group": {
+     "pname": "monitor-pipeline-group",
+-    "version": "1.0.0b1",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/monitor_pipeline_group-1.0.0b1-py3-none-any.whl",
+-    "hash": "sha256-zzH54/qUWHFvDD0cFWmO95twfFvX0UZ3PSsq/kLmTCk=",
++    "version": "1.0.0b2",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/monitor_pipeline_group-1.0.0b2-py3-none-any.whl",
++    "hash": "sha256-skfHQJ7vGnKZtaDmAGmjPLtuxNfyHE44pxi1Usl9X9s=",
+     "description": "Microsoft Azure Command-Line Tools MonitorPipelineGroup Extension"
    },
-   "k8s-runtime": {
+   "multicloud-connector": {

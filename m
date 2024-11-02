@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] postgresql: improve passthru.tests
-Date: Sat, 02 Nov 2024 22:54:28 +0000
-Message-ID: <352966.c2453217794@nixpkgs.nixlore.dev>
-In-Reply-To: <352966@nixpkgs.nixlore.dev>
-References: <352966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runInLinuxVM: add `hostPkgs`
+Date: Sat, 02 Nov 2024 22:55:28 +0000
+Message-ID: <352946.rc1826867672@nixpkgs.nixlore.dev>
+In-Reply-To: <352946.rc1826663825@nixpkgs.nixlore.dev>
+References: <352946@nixpkgs.nixlore.dev> <352946.rc1826663825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352966#issuecomment-2453217794
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352946#discussion_r1826867672
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * Evaluating `nixosTests.postgresql` takes ages and a **ton** of memory. I wasn't able to make this any faster, yet.
+> diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
 
-So I guess this is just about evaluating **a lot** of VMs for all the tests. This seems to take time and I doubt we can make it much faster right now. If nix (lix) was only evaluating in parallel...
+https://github.com/NixOS/nixpkgs/pull/353237

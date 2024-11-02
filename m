@@ -1,17 +1,47 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: disable xev{e,d} when under 7.1
-Date: Sat, 02 Nov 2024 19:18:29 +0000
-Message-ID: <353198.c2453101910@nixpkgs.nixlore.dev>
-In-Reply-To: <353198@nixpkgs.nixlore.dev>
-References: <353198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuisky: init at 0.1.3
+Date: Sat, 02 Nov 2024 19:21:10 +0000
+Message-ID: <353202.c2453102492@nixpkgs.nixlore.dev>
+In-Reply-To: <353202@nixpkgs.nixlore.dev>
+References: <353202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353198#issuecomment-2453101910
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353202#issuecomment-2453102492
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does Handbrake actually want `-full`? It seems dubious, and it’ll likely cause more annoying drift like this in future.
+## `nixpkgs-review` result
 
-Handbrake does compile and run without `-full`, but I don't know it well enough to know if any features are missing without it
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353202`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tuisky
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tuisky
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tuisky
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tuisky

@@ -1,32 +1,22 @@
-From: "magic_rb" <richard@brezak.sk>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildbot: fix setting `package` to a drv from a different nixpkgs
-Date: Sat, 02 Nov 2024 16:13:53 +0000
-Message-ID: <353161.patch.3b8c814fdc9a@nixpkgs.nixlore.dev>
-In-Reply-To: <353161@nixpkgs.nixlore.dev>
-References: <353161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_12: remove
+Date: Sat, 02 Nov 2024 16:14:12 +0000
+Message-ID: <353158.c2453035144@nixpkgs.nixlore.dev>
+In-Reply-To: <353158@nixpkgs.nixlore.dev>
+References: <353158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353161/commits/3b8c814fdc9a6054b400aa1262f1e18584fe8229
-X-GitHub-Login: MagicRB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353158#issuecomment-2453035144
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: magic_rb <richard@brezak.sk>
----
- .../modules/services/continuous-integration/buildbot/master.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Removing it now leads to one problem though: The last postgresql_12 in nixpkgs-unstable will be the **second** to last minor version. This means whoever is stuck on v12 right now and just "goes forward as much as possible" **or** whoever pins v12 from an older commit (I saw that one, too) will not get the latest minor. (Side note: I know for a fact that a CVE will be fixed in the last minor, because I reported it)
 
-diff --git a/nixos/modules/services/continuous-integration/buildbot/master.nix b/nixos/modules/services/continuous-integration/buildbot/master.nix
-index b4cad5ee23c1..3e8fe6d921f8 100644
---- a/nixos/modules/services/continuous-integration/buildbot/master.nix
-+++ b/nixos/modules/services/continuous-integration/buildbot/master.nix
-@@ -5,7 +5,7 @@ let
-   opt = options.services.buildbot-master;
- 
-   package = cfg.package.python.pkgs.toPythonModule cfg.package;
--  python = package.pythonModule;
-+  python = cfg.package.python;
- 
-   escapeStr = lib.escape [ "'" ];
- 
+I wonder whether we could do the following:
+- Remove postgresql_12 right after branch-off in 24.11 only.
+- Wait for the next minor release (which is up soon) and bump the version to the latest minor in `master`.
+- Remove v12 in `master` right after.
+
+Or something else?

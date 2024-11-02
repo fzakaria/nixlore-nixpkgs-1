@@ -1,51 +1,43 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.tokenize-rt: refactor
-Date: Sat, 02 Nov 2024 17:32:03 +0000
-Message-ID: <353178.patch.f1114e7c8024@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.pyupgrade: 3.15.0 -> 3.19.0
+Date: Sat, 02 Nov 2024 17:32:04 +0000
+Message-ID: <353178.patch.db3269c46b37@nixpkgs.nixlore.dev>
 In-Reply-To: <353178@nixpkgs.nixlore.dev>
 References: <353178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353178/commits/f1114e7c8024930a0953b2b5085c81c210d44a8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353178/commits/db3269c46b37dc880ea758710e68ad71f61610d6
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/asottile/pyupgrade/compare/v3.15.0...v3.19.0
 ---
- pkgs/development/python-modules/tokenize-rt/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pyupgrade/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tokenize-rt/default.nix b/pkgs/development/python-modules/tokenize-rt/default.nix
-index b3e994e26020..0a4daf0082f0 100644
---- a/pkgs/development/python-modules/tokenize-rt/default.nix
-+++ b/pkgs/development/python-modules/tokenize-rt/default.nix
-@@ -2,7 +2,6 @@
-   buildPythonPackage,
-   lib,
-   fetchFromGitHub,
--  isPy27,
-   setuptools,
-   pytestCheckHook,
- }:
-@@ -12,16 +11,16 @@ buildPythonPackage rec {
-   version = "6.1.0";
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/pyupgrade/default.nix b/pkgs/development/python-modules/pyupgrade/default.nix
+index f5a4ad76af47..9ee0a24e60bd 100644
+--- a/pkgs/development/python-modules/pyupgrade/default.nix
++++ b/pkgs/development/python-modules/pyupgrade/default.nix
+@@ -9,16 +9,16 @@
  
--  disabled = isPy27;
--
+ buildPythonPackage rec {
+   pname = "pyupgrade";
+-  version = "3.15.0";
++  version = "3.19.0";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
+ 
    src = fetchFromGitHub {
      owner = "asottile";
--    repo = pname;
-+    repo = "tokenize-rt";
+     repo = pname;
      rev = "v${version}";
-     hash = "sha256-7ykczY73KkqR99tYLL/5bgr9bqU444qHs2ONz+ldVyg=";
+-    hash = "sha256-n6WlJc7Hh7SArJ8Z0fikxidtpXaPQvKTDGn6HukL2q8=";
++    hash = "sha256-uArlT6g7kV94HzCRsiGKZP6/1v8OYUN8OZfZPERzE60=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
-+
-+  pythonImportsCheck = [ "tokenize_rt" ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
+   propagatedBuildInputs = [ tokenize-rt ];

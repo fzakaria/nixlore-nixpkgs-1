@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] paup: Rename paup to paup-cli
-Date: Fri, 01 Nov 2024 22:56:58 +0000
-Message-ID: <341265.rc1826362373@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 01:23:05 +0000
+Message-ID: <341265.rc1826436978@nixpkgs.nixlore.dev>
 In-Reply-To: <341265.rc1824988838@nixpkgs.nixlore.dev>
 References: <341265@nixpkgs.nixlore.dev> <341265.rc1824988838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341265#discussion_r1826362373
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341265#discussion_r1826436978
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    patchelfStable = patchelf; # Added 2024-01-25
 > +  paup = lib.warn "'paup' has been renamed to 'paup-cli'" paup-cli; # Added 2024-09-11
 
-we need a general fix for this and not everyone trying to fix it on their own.
+FWIW, when I brought this up in the GNOME update PR, it was met with positive feedback and applied: https://github.com/NixOS/nixpkgs/pull/333911#discussion_r1777463411

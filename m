@@ -1,58 +1,60 @@
-From: "Arthur Gautier" <arthur.gautier@arista.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] lib/systems: Fixup review comments
-Date: Sat, 02 Nov 2024 04:01:33 +0000
-Message-ID: <353052.patch.b625f048138d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] lanzaboote-uefi-stub: init at 0.3.0
+Date: Sat, 02 Nov 2024 04:01:34 +0000
+Message-ID: <353052.patch.63351574ad75@nixpkgs.nixlore.dev>
 In-Reply-To: <353052@nixpkgs.nixlore.dev>
 References: <353052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353052/commits/b625f048138d1d4cb6ec879fc292f0c9508e2835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353052/commits/63351574ad75787f94ff80e1e72954aa686a68cc
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/doubles.nix  | 2 +-
- lib/systems/examples.nix | 1 -
- lib/systems/inspect.nix  | 2 +-
- 3 files changed, 2 insertions(+), 3 deletions(-)
+ .../uefi/lanzaboote-stub/default.nix          | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/os-specific/uefi/lanzaboote-stub/default.nix
 
-diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-index 63cf01fb4163..8a55613850a2 100644
---- a/lib/systems/doubles.nix
-+++ b/lib/systems/doubles.nix
-@@ -116,7 +116,7 @@ in {
-   redox         = filterDoubles predicates.isRedox;
-   windows       = filterDoubles predicates.isWindows;
-   genode        = filterDoubles predicates.isGenode;
--  uefi          = filterDoubles predicates.isEfiEnvironment;
-+  uefi          = filterDoubles predicates.isUefi;
- 
-   embedded      = filterDoubles predicates.isNone;
- }
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 7cefbcbf6b26..084fbb69cc2c 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -321,7 +321,6 @@ rec {
-     linker = "lld";
-   };
- 
--
-   aarch64-unknown-uefi = {
-     config = "aarch64-unknown-uefi";
-     libc = null;
-diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
-index 072ab40979df..f26958aabee2 100644
---- a/lib/systems/inspect.nix
-+++ b/lib/systems/inspect.nix
-@@ -114,7 +114,7 @@ rec {
-     isMusl         = with abis; map (a: { abi = a; }) [ musl musleabi musleabihf muslabin32 muslabi64 ];
-     isUClibc       = with abis; map (a: { abi = a; }) [ uclibc uclibceabi uclibceabihf ];
- 
--    isEfiEnvironment = [
-+    isUefi = [
-       { kernel = kernels.uefi; }
-     ];
- 
+diff --git a/pkgs/os-specific/uefi/lanzaboote-stub/default.nix b/pkgs/os-specific/uefi/lanzaboote-stub/default.nix
+new file mode 100644
+index 000000000000..1abb7f56f669
+--- /dev/null
++++ b/pkgs/os-specific/uefi/lanzaboote-stub/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, rustPlatform, lib, fetchFromGitHub }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "lanzaboote-stub";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "nix-community";
++    repo = "lanzaboote";
++    rev = "v${version}";
++    hash = "sha256-Fb5TeRTdvUlo/5Yi2d+FC8a6KoRLk2h1VE0/peMhWPs=";
++  };
++
++  sourceRoot = "source/rust/stub";
++  cargoHash = "sha256-FlnheCgowYsEHcFMn6k8ESxDuggbO4tNdQlOjUIj7oE=";
++
++  # Necessary because our `cc-wrapper` doesn't understand MSVC link options.
++  # -flavor link which will break the whole command-line processing for the ld.lld linker.
++  RUSTFLAGS = "-Clinker=${stdenv.cc.bintools}/bin/${stdenv.cc.targetPrefix}lld-link -Clinker-flavor=lld-link";
++  # Does not support MSVC style options yet (?).
++  auditable = false;
++  hardeningDisable = [ "relro" "bindnow" ];
++
++  meta = with lib; {
++    description = "Lanzaboote UEFI stub for SecureBoot enablement on NixOS systems";
++    homepage = "https://github.com/nix-community/lanzaboote";
++    license = licenses.gpl3Only;
++    mainProgram = "lanzaboote_stub.efi";
++    platforms = [ "x86_64-uefi" "i686-uefi" "aarch64-uefi" ];
++    # i686: Builtins errors
++    # aarch64: compile fine but...
++    broken = stdenv.isi686 || stdenv.isAarch64;
++    maintainers = with maintainers; [ raitobezarius nikstur blitz ];
++  };
++}

@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin-ffmpeg: fix build
-Date: Sat, 02 Nov 2024 19:41:31 +0000
-Message-ID: <353168.rc1826728702@nixpkgs.nixlore.dev>
-In-Reply-To: <353168.rc1826631614@nixpkgs.nixlore.dev>
-References: <353168@nixpkgs.nixlore.dev> <353168.rc1826631614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuisky: init at 0.1.3
+Date: Sat, 02 Nov 2024 19:42:21 +0000
+Message-ID: <353202.r2411710175@nixpkgs.nixlore.dev>
+In-Reply-To: <353202@nixpkgs.nixlore.dev>
+References: <353202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353168#discussion_r1826728702
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353202#pullrequestreview-2411710175
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-> @@ -16,28 +16,34 @@ in
-> [...]
-> 
-> -  postPatch = ''
-> -    for file in $(cat debian/patches/series); do
-> -      patch -p1 < debian/patches/$file
-> -    done
-> +    patches = [
-> +      # in libxeve.c there was a difference from upstream that broke the build
-> +      ./xeve-fix.patch
+Approved.
 
-A comment explaining the patch or a `name` would be good.
+Reviewed-by: drupol <drupol@users.noreply.github.com>

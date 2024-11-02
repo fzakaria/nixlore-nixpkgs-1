@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dkjson
-Date: Sat, 02 Nov 2024 15:09:05 +0000
-Message-ID: <345965.c2453018641@nixpkgs.nixlore.dev>
-In-Reply-To: <345965@nixpkgs.nixlore.dev>
-References: <345965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vulkan-hdr-layer-kwin6: init at 0-unstable-2024-10-19
+Date: Sat, 02 Nov 2024 17:36:45 +0000
+Message-ID: <345805.c2453057805@nixpkgs.nixlore.dev>
+In-Reply-To: <345805@nixpkgs.nixlore.dev>
+References: <345805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345965#issuecomment-2453018641
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345805#issuecomment-2453057805
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(The snippet above changes the default lua package set, if you are using the lua51Packages or luajit, you will have to do it for those as well, the nixpkgs doc also mention how to use "packageOverrides")
+Would be good to squash the commits

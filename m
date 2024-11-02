@@ -1,41 +1,40 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] ares: migrate to by-name
-Date: Sat, 02 Nov 2024 12:08:46 +0000
-Message-ID: <353102.patch.5e67300be423@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] ares: refactor
+Date: Sat, 02 Nov 2024 12:08:47 +0000
+Message-ID: <353102.patch.7448a92e3079@nixpkgs.nixlore.dev>
 In-Reply-To: <353102@nixpkgs.nixlore.dev>
 References: <353102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353102/commits/5e67300be42384fabd96f5a71e3cbcd20794b833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353102/commits/7448a92e3079515ea53e772147a7f29eaf6c19d8
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- migrate patches to a directory
+- nixfmt-rfc-style
+- hammer
 ---
- .../ares/001-dont-rebuild-on-install.patch    | 22 -----
- .../emulators/bsnes/ares/002-fix-ruby.diff    | 27 ------
- .../bsnes/ares/003-darwin-specific.patch      | 48 ---------
- .../emulators/bsnes/ares/default.nix          | 97 -------------------
- .../ar/ares/001-dont-rebuild-on-install.patch | 22 +++++
- pkgs/by-name/ar/ares/002-fix-ruby.diff        | 27 ++++++
- .../by-name/ar/ares/003-darwin-specific.patch | 48 +++++++++
- pkgs/by-name/ar/ares/package.nix              | 97 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 9 files changed, 194 insertions(+), 196 deletions(-)
- delete mode 100644 pkgs/applications/emulators/bsnes/ares/001-dont-rebuild-on-install.patch
- delete mode 100644 pkgs/applications/emulators/bsnes/ares/002-fix-ruby.diff
- delete mode 100644 pkgs/applications/emulators/bsnes/ares/003-darwin-specific.patch
- delete mode 100644 pkgs/applications/emulators/bsnes/ares/default.nix
- create mode 100644 pkgs/by-name/ar/ares/001-dont-rebuild-on-install.patch
- create mode 100644 pkgs/by-name/ar/ares/002-fix-ruby.diff
- create mode 100644 pkgs/by-name/ar/ares/003-darwin-specific.patch
- create mode 100644 pkgs/by-name/ar/ares/package.nix
+ .../ar/ares/001-dont-rebuild-on-install.patch |  22 ---
+ pkgs/by-name/ar/ares/002-fix-ruby.diff        |  27 ----
+ .../by-name/ar/ares/003-darwin-specific.patch |  48 ------
+ pkgs/by-name/ar/ares/package.nix              | 141 ++++++++++--------
+ .../patches/001-dont-rebuild-on-install.patch |  22 +++
+ .../by-name/ar/ares/patches/002-fix-ruby.diff |  27 ++++
+ .../ar/ares/patches/003-darwin-specific.patch |  48 ++++++
+ 7 files changed, 174 insertions(+), 161 deletions(-)
+ delete mode 100644 pkgs/by-name/ar/ares/001-dont-rebuild-on-install.patch
+ delete mode 100644 pkgs/by-name/ar/ares/002-fix-ruby.diff
+ delete mode 100644 pkgs/by-name/ar/ares/003-darwin-specific.patch
+ create mode 100644 pkgs/by-name/ar/ares/patches/001-dont-rebuild-on-install.patch
+ create mode 100644 pkgs/by-name/ar/ares/patches/002-fix-ruby.diff
+ create mode 100644 pkgs/by-name/ar/ares/patches/003-darwin-specific.patch
 
-diff --git a/pkgs/applications/emulators/bsnes/ares/001-dont-rebuild-on-install.patch b/pkgs/applications/emulators/bsnes/ares/001-dont-rebuild-on-install.patch
+diff --git a/pkgs/by-name/ar/ares/001-dont-rebuild-on-install.patch b/pkgs/by-name/ar/ares/001-dont-rebuild-on-install.patch
 deleted file mode 100644
 index 7b6bbfc21bdc..000000000000
---- a/pkgs/applications/emulators/bsnes/ares/001-dont-rebuild-on-install.patch
+--- a/pkgs/by-name/ar/ares/001-dont-rebuild-on-install.patch
 +++ /dev/null
 @@ -1,22 +0,0 @@
 -From 65cc7647110edd768e7baa7991143014316e655a Mon Sep 17 00:00:00 2001
@@ -60,10 +59,10 @@ index 7b6bbfc21bdc..000000000000
 - ifeq ($(platform),windows)
 - 	$(call mkdir,$(prefix)/$(name)/)
 - else ifeq ($(shell id -un),root)
-diff --git a/pkgs/applications/emulators/bsnes/ares/002-fix-ruby.diff b/pkgs/applications/emulators/bsnes/ares/002-fix-ruby.diff
+diff --git a/pkgs/by-name/ar/ares/002-fix-ruby.diff b/pkgs/by-name/ar/ares/002-fix-ruby.diff
 deleted file mode 100644
 index ff9bda0d04b6..000000000000
---- a/pkgs/applications/emulators/bsnes/ares/002-fix-ruby.diff
+--- a/pkgs/by-name/ar/ares/002-fix-ruby.diff
 +++ /dev/null
 @@ -1,27 +0,0 @@
 -diff -Naur source-old/ruby/GNUmakefile source-new/ruby/GNUmakefile
@@ -93,10 +92,10 @@ index ff9bda0d04b6..000000000000
 -   else ifeq ($(platform),bsd)
 -     pkg_check = $(if $(shell $(pkg_config) $1 && echo 1),$2)
 -     ruby += video.glx video.glx2 video.xshm
-diff --git a/pkgs/applications/emulators/bsnes/ares/003-darwin-specific.patch b/pkgs/applications/emulators/bsnes/ares/003-darwin-specific.patch
+diff --git a/pkgs/by-name/ar/ares/003-darwin-specific.patch b/pkgs/by-name/ar/ares/003-darwin-specific.patch
 deleted file mode 100644
 index a1cd47f9c34d..000000000000
---- a/pkgs/applications/emulators/bsnes/ares/003-darwin-specific.patch
+--- a/pkgs/by-name/ar/ares/003-darwin-specific.patch
 +++ /dev/null
 @@ -1,48 +0,0 @@
 -diff -Naur source-old/desktop-ui/GNUmakefile source-new/desktop-ui/GNUmakefile
@@ -147,12 +146,11 @@ index a1cd47f9c34d..000000000000
 - endif
 - 
 - verbose: hiro.verbose nall.verbose all;
-diff --git a/pkgs/applications/emulators/bsnes/ares/default.nix b/pkgs/applications/emulators/bsnes/ares/default.nix
-deleted file mode 100644
-index d6f09996a8db..000000000000
---- a/pkgs/applications/emulators/bsnes/ares/default.nix
-+++ /dev/null
-@@ -1,97 +0,0 @@
+diff --git a/pkgs/by-name/ar/ares/package.nix b/pkgs/by-name/ar/ares/package.nix
+index d6f09996a8db..6af1cb6d4e50 100644
+--- a/pkgs/by-name/ar/ares/package.nix
++++ b/pkgs/by-name/ar/ares/package.nix
+@@ -1,25 +1,26 @@
 -{ lib
 -, stdenv
 -, fetchFromGitHub
@@ -175,25 +173,44 @@ index d6f09996a8db..000000000000
 -, apple-sdk_11
 -, vulkan-loader
 -, autoPatchelfHook
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "ares";
--  version = "136";
--
--  src = fetchFromGitHub {
--    owner = "ares-emulator";
--    repo = "ares";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-Hks/MWusPiBVdb5L+53qtR6VmXG/P4rDzsvHxLeA8Do=";
--  };
--
--  patches = [
++{
++  lib,
++  SDL2,
++  alsa-lib,
++  apple-sdk_11,
++  autoPatchelfHook,
++  fetchFromGitHub,
++  gtk3,
++  gtksourceview3,
++  libGL,
++  libGLU,
++  libX11,
++  libXv,
++  libao,
++  libicns,
++  libpulseaudio,
++  openal,
++  pkg-config,
++  stdenv,
++  udev,
++  vulkan-loader,
++  which,
++  wrapGAppsHook3,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -34,64 +35,76 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   patches = [
 -    ./001-dont-rebuild-on-install.patch
 -    ./002-fix-ruby.diff
 -    ./003-darwin-specific.patch
--  ];
--
++    ./patches/001-dont-rebuild-on-install.patch
++    ./patches/002-fix-ruby.diff
++    ./patches/003-darwin-specific.patch
+   ];
+ 
 -  nativeBuildInputs = [
 -    autoPatchelfHook
 -    pkg-config
@@ -202,7 +219,17 @@ index d6f09996a8db..000000000000
 -  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
 -    libicns
 -  ];
--
++  nativeBuildInputs =
++    [
++      autoPatchelfHook
++      pkg-config
++      which
++      wrapGAppsHook3
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      libicns
++    ];
+ 
 -  buildInputs = [
 -    SDL2
 -    libao
@@ -220,11 +247,45 @@ index d6f09996a8db..000000000000
 -  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
 -    apple-sdk_11
 -  ];
--
--  appendRunpaths = [ (lib.makeLibraryPath [ vulkan-loader ]) ];
--
++  buildInputs =
++    [
++      SDL2
++      libao
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      alsa-lib
++      gtk3
++      gtksourceview3
++      libGL
++      libGLU
++      libX11
++      libXv
++      libpulseaudio
++      openal
++      udev
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      apple-sdk_11
++    ];
+ 
+   appendRunpaths = [ (lib.makeLibraryPath [ vulkan-loader ]) ];
+ 
 -  enableParallelBuilding = true;
--
++  makeFlags =
++    lib.optionals stdenv.hostPlatform.isLinux [
++      "hiro=gtk3"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      "hiro=cocoa"
++      "lto=false"
++      "vulkan=false"
++    ]
++    ++ [
++      "local=false"
++      "openmp=true"
++      "prefix=$(out)"
++    ];
+ 
 -  makeFlags = lib.optionals stdenv.hostPlatform.isLinux [
 -    "hiro=gtk3"
 -  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
@@ -236,25 +297,32 @@ index d6f09996a8db..000000000000
 -    "openmp=true"
 -    "prefix=$(out)"
 -  ];
--
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-mmacosx-version-min=10.14";
--
--  meta = {
--    homepage = "https://ares-emu.net";
--    description = "Open-source multi-system emulator with a focus on accuracy and preservation";
++  enableParallelBuilding = true;
+ 
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-mmacosx-version-min=10.14";
+ 
+   meta = {
+     homepage = "https://ares-emu.net";
+     description = "Open-source multi-system emulator with a focus on accuracy and preservation";
 -    mainProgram = "ares";
--    license = lib.licenses.isc;
+     license = lib.licenses.isc;
 -    maintainers = with lib.maintainers; [ Madouura AndersonTorres ];
--    platforms = lib.platforms.unix;
--    broken = stdenv.hostPlatform.isDarwin;
--  };
--})
--# TODO: select between Qt and GTK3
-diff --git a/pkgs/by-name/ar/ares/001-dont-rebuild-on-install.patch b/pkgs/by-name/ar/ares/001-dont-rebuild-on-install.patch
++    mainProgram = "ares";
++    maintainers = with lib.maintainers; [
++      Madouura
++      AndersonTorres
++    ];
+     platforms = lib.platforms.unix;
+     broken = stdenv.hostPlatform.isDarwin;
+   };
+ })
+ # TODO: select between Qt and GTK3
++# TODO: call Darwin hackers to deal with specific errors
+diff --git a/pkgs/by-name/ar/ares/patches/001-dont-rebuild-on-install.patch b/pkgs/by-name/ar/ares/patches/001-dont-rebuild-on-install.patch
 new file mode 100644
 index 000000000000..7b6bbfc21bdc
 --- /dev/null
-+++ b/pkgs/by-name/ar/ares/001-dont-rebuild-on-install.patch
++++ b/pkgs/by-name/ar/ares/patches/001-dont-rebuild-on-install.patch
 @@ -0,0 +1,22 @@
 +From 65cc7647110edd768e7baa7991143014316e655a Mon Sep 17 00:00:00 2001
 +From: Madoura <93990818+Madouura@users.noreply.github.com>
@@ -278,11 +346,11 @@ index 000000000000..7b6bbfc21bdc
 + ifeq ($(platform),windows)
 + 	$(call mkdir,$(prefix)/$(name)/)
 + else ifeq ($(shell id -un),root)
-diff --git a/pkgs/by-name/ar/ares/002-fix-ruby.diff b/pkgs/by-name/ar/ares/002-fix-ruby.diff
+diff --git a/pkgs/by-name/ar/ares/patches/002-fix-ruby.diff b/pkgs/by-name/ar/ares/patches/002-fix-ruby.diff
 new file mode 100644
 index 000000000000..ff9bda0d04b6
 --- /dev/null
-+++ b/pkgs/by-name/ar/ares/002-fix-ruby.diff
++++ b/pkgs/by-name/ar/ares/patches/002-fix-ruby.diff
 @@ -0,0 +1,27 @@
 +diff -Naur source-old/ruby/GNUmakefile source-new/ruby/GNUmakefile
 +--- source-old/ruby/GNUmakefile    2024-01-23 16:12:41.009951705 +0000
@@ -311,11 +379,11 @@ index 000000000000..ff9bda0d04b6
 +   else ifeq ($(platform),bsd)
 +     pkg_check = $(if $(shell $(pkg_config) $1 && echo 1),$2)
 +     ruby += video.glx video.glx2 video.xshm
-diff --git a/pkgs/by-name/ar/ares/003-darwin-specific.patch b/pkgs/by-name/ar/ares/003-darwin-specific.patch
+diff --git a/pkgs/by-name/ar/ares/patches/003-darwin-specific.patch b/pkgs/by-name/ar/ares/patches/003-darwin-specific.patch
 new file mode 100644
 index 000000000000..a1cd47f9c34d
 --- /dev/null
-+++ b/pkgs/by-name/ar/ares/003-darwin-specific.patch
++++ b/pkgs/by-name/ar/ares/patches/003-darwin-specific.patch
 @@ -0,0 +1,48 @@
 +diff -Naur source-old/desktop-ui/GNUmakefile source-new/desktop-ui/GNUmakefile
 +--- source-old/desktop-ui/GNUmakefile	1969-12-31 21:00:01.000000000 -0300
@@ -365,119 +433,3 @@ index 000000000000..a1cd47f9c34d
 + endif
 + 
 + verbose: hiro.verbose nall.verbose all;
-diff --git a/pkgs/by-name/ar/ares/package.nix b/pkgs/by-name/ar/ares/package.nix
-new file mode 100644
-index 000000000000..d6f09996a8db
---- /dev/null
-+++ b/pkgs/by-name/ar/ares/package.nix
-@@ -0,0 +1,97 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, SDL2
-+, alsa-lib
-+, gtk3
-+, gtksourceview3
-+, libGL
-+, libGLU
-+, libX11
-+, libXv
-+, libao
-+, libicns
-+, libpulseaudio
-+, openal
-+, pkg-config
-+, udev
-+, which
-+, wrapGAppsHook3
-+, apple-sdk_11
-+, vulkan-loader
-+, autoPatchelfHook
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ares";
-+  version = "136";
-+
-+  src = fetchFromGitHub {
-+    owner = "ares-emulator";
-+    repo = "ares";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-Hks/MWusPiBVdb5L+53qtR6VmXG/P4rDzsvHxLeA8Do=";
-+  };
-+
-+  patches = [
-+    ./001-dont-rebuild-on-install.patch
-+    ./002-fix-ruby.diff
-+    ./003-darwin-specific.patch
-+  ];
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    pkg-config
-+    which
-+    wrapGAppsHook3
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    libicns
-+  ];
-+
-+  buildInputs = [
-+    SDL2
-+    libao
-+  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    alsa-lib
-+    gtk3
-+    gtksourceview3
-+    libGL
-+    libGLU
-+    libX11
-+    libXv
-+    libpulseaudio
-+    openal
-+    udev
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    apple-sdk_11
-+  ];
-+
-+  appendRunpaths = [ (lib.makeLibraryPath [ vulkan-loader ]) ];
-+
-+  enableParallelBuilding = true;
-+
-+  makeFlags = lib.optionals stdenv.hostPlatform.isLinux [
-+    "hiro=gtk3"
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    "hiro=cocoa"
-+    "lto=false"
-+    "vulkan=false"
-+  ] ++ [
-+    "local=false"
-+    "openmp=true"
-+    "prefix=$(out)"
-+  ];
-+
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-mmacosx-version-min=10.14";
-+
-+  meta = {
-+    homepage = "https://ares-emu.net";
-+    description = "Open-source multi-system emulator with a focus on accuracy and preservation";
-+    mainProgram = "ares";
-+    license = lib.licenses.isc;
-+    maintainers = with lib.maintainers; [ Madouura AndersonTorres ];
-+    platforms = lib.platforms.unix;
-+    broken = stdenv.hostPlatform.isDarwin;
-+  };
-+})
-+# TODO: select between Qt and GTK3
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1e585caef54a..0ad9d8ae468b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1440,8 +1440,6 @@ with pkgs;
- 
-   ### APPLICATIONS/EMULATORS/BSNES
- 
--  ares = callPackage ../applications/emulators/bsnes/ares { };
--
-   bsnes-hd = darwin.apple_sdk_11_0.callPackage ../applications/emulators/bsnes/bsnes-hd { };
- 
-   ### APPLICATIONS/EMULATORS/DOLPHIN-EMU

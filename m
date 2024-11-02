@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: handle *Phases variables __structuredAttrs-agnostically (round 2)
-Date: Sat, 02 Nov 2024 13:04:13 +0000
-Message-ID: <352709.r2411234446@nixpkgs.nixlore.dev>
-In-Reply-To: <352709@nixpkgs.nixlore.dev>
-References: <352709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] devtoolbox: init at 1.2 (and dependencies)
+Date: Sat, 02 Nov 2024 13:06:37 +0000
+Message-ID: <353033.rc1826566394@nixpkgs.nixlore.dev>
+In-Reply-To: <353033.rc1826565823@nixpkgs.nixlore.dev>
+References: <353033@nixpkgs.nixlore.dev> <353033.rc1826565823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352709#pullrequestreview-2411234446
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353033#discussion_r1826566394
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/python-lorem/default.nix b/pkgs/development/python-modules/python-lorem/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "python-lorem";
+> +  version = "1.3.0.post3";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    inherit version;
+> +    pname = "python_lorem";
 
-I think we should not introduce any new helper to stdenv here, but instead fix the 4 cases "properly" as suggested in the other comments. This will remove all those hacks depending on order of the `preXPhases`.
+The files in https://pypi.org/project/python-lorem/#files begin with python_lorem. If not modified, 404 will occur

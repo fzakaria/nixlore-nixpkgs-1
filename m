@@ -1,27 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.jupysql: disable broken tests due to duckdb>=1.1.0
-Date: Sat, 02 Nov 2024 12:39:58 +0000
-Message-ID: <352864.rc1826562153@nixpkgs.nixlore.dev>
-In-Reply-To: <352864.rc1826561769@nixpkgs.nixlore.dev>
-References: <352864@nixpkgs.nixlore.dev> <352864.rc1826561769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dbip-{country,asn,city}-lite: 2024-10 -> 2024-11
+Date: Sat, 02 Nov 2024 12:42:53 +0000
+Message-ID: <352898.merged.1730551373@nixpkgs.nixlore.dev>
+In-Reply-To: <352898@nixpkgs.nixlore.dev>
+References: <352898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352864#discussion_r1826562153
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352898
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jupysql/default.nix b/pkgs/development/python-modules/jupysql/default.nix
-> @@ -84,6 +84,21 @@ buildPythonPackage rec {
-> [...]
-> +    "test_resultset_dataframe"
-> +    "test_resultset_csv"
-> +    "test_resultset_str"
-> +    "test_resultset_repr_html_when_feedback_is_2"
-> +    "test_resultset_repr_html_with_reduced_feedback"
-> +    "test_invalid_operation_error"
-> +    "test_resultset_config_autolimit_dict"
-> +    # https://github.com/ploomber/jupysql/issues/1030
-
-Fixed.
+Merged into master as bfdd1148ed703ef0134aec793ad1e0fcd9a2ab59.

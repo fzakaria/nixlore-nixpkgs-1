@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] koboldcpp: 1.76 -> 1.77
-Date: Sat, 02 Nov 2024 16:43:10 +0000
-Message-ID: <353093.c2453044070@nixpkgs.nixlore.dev>
-In-Reply-To: <353093@nixpkgs.nixlore.dev>
-References: <353093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _7zz: use `asmc` on x86 Linux
+Date: Sat, 02 Nov 2024 16:43:46 +0000
+Message-ID: <353157.rc1826599935@nixpkgs.nixlore.dev>
+In-Reply-To: <353157.rc1826598407@nixpkgs.nixlore.dev>
+References: <353157@nixpkgs.nixlore.dev> <353157.rc1826598407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353093#issuecomment-2453044070
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353157#discussion_r1826599935
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build koboldcpp
+> diff --git a/pkgs/by-name/as/asmc/package.nix b/pkgs/by-name/as/asmc/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "asmc";
+> +  version = "2.36.02";
+
+Ugh yeah I didn’t notice that.

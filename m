@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.136.4 -> 0.136.5
-Date: Sat, 02 Nov 2024 13:36:02 +0000
-Message-ID: <352970.merged.1730554562@nixpkgs.nixlore.dev>
-In-Reply-To: <352970@nixpkgs.nixlore.dev>
-References: <352970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiohttp-client-cache: 0.11.1 -> 0.12.4
+Date: Sat, 02 Nov 2024 13:38:54 +0000
+Message-ID: <353013.r2411252925@nixpkgs.nixlore.dev>
+In-Reply-To: <353013@nixpkgs.nixlore.dev>
+References: <353013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353013#pullrequestreview-2411252925
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81e157f1e6333cf6023532e73871564ca9016935.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

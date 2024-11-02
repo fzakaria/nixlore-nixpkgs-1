@@ -1,27 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uesave: init at 0.5.0
-Date: Sat, 02 Nov 2024 07:51:48 +0000
-Message-ID: <312965.rc1826521021@nixpkgs.nixlore.dev>
-In-Reply-To: <312965.rc1826519700@nixpkgs.nixlore.dev>
-References: <312965@nixpkgs.nixlore.dev> <312965.rc1826519700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudpan189-go: init at 0.1.3
+Date: Sat, 02 Nov 2024 09:24:55 +0000
+Message-ID: <312964.rc1826533323@nixpkgs.nixlore.dev>
+In-Reply-To: <312964.patch.627542ea2d29@nixpkgs.nixlore.dev>
+References: <312964@nixpkgs.nixlore.dev> <312964.patch.627542ea2d29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312965#discussion_r1826521021
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312964#discussion_r1826533323
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ue/uesave/package.nix b/pkgs/by-name/ue/uesave/package.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/by-name/cl/cloudpan189-go/package.nix b/pkgs/by-name/cl/cloudpan189-go/package.nix
+> @@ -0,0 +1,59 @@
 > [...]
+> +    # Dirty way to fix dependency issue
+> +    overrideModAttrs = _: {
+> +      postInstall = ''
+> +        sed -i '/go:linkname/d' $out/github.com/tickstep/library-go/expires/expires.go
+> +      '';
+> +    };
 > +
-> +  cargoHash = "sha256-U6RzSS2j6FK70OHlmWmHZZYT3UB0+Hi+uLofLy+XtGQ=";
-> +
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
-> +  doInstallCheck = true;
-> +  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
+> +    doCheck = false;
 
-You are right, I would specifically discuss this with other maintainers.
+```suggestion
+    doCheck = true;
+```

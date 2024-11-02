@@ -1,15 +1,33 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pyscard: fix build
-Date: Sat, 02 Nov 2024 22:13:27 +0000
-Message-ID: <352828.c2453208504@nixpkgs.nixlore.dev>
-In-Reply-To: <352828@nixpkgs.nixlore.dev>
-References: <352828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sketchybar: switch to apple-sdk_15
+Date: Sat, 02 Nov 2024 22:22:44 +0000
+Message-ID: <352620.c2453211270@nixpkgs.nixlore.dev>
+In-Reply-To: <352620@nixpkgs.nixlore.dev>
+References: <352620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352828#issuecomment-2453208504
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352620#issuecomment-2453211270
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Better fix in https://github.com/NixOS/nixpkgs/pull/353230, and upstream issue for yubikey-manager-qt: https://github.com/Yubico/yubikey-manager-qt/issues/366
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352620`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sketchybar
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sketchybar

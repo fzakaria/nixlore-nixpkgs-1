@@ -1,58 +1,136 @@
-From: "belamu" <belamu@users.noreply.github.com>
+From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] bump signal export to 3.2.2
-Date: Sat, 02 Nov 2024 10:56:12 +0000
-Message-ID: <353086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.sqlcipher3: init at 0.5.4
+Date: Sat, 02 Nov 2024 10:56:13 +0000
+Message-ID: <353086.patch.fe6dd4bf7c15@nixpkgs.nixlore.dev>
+In-Reply-To: <353086@nixpkgs.nixlore.dev>
+References: <353086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353086/commits/fe6dd4bf7c1582d38209383fe3eae742ebeec5da
 X-GitHub-Login: belamu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update signal-export to version 3.2.0
+This adds python bindings for sqlcipher from
+https://github.com/coleifer/sqlcipher3.
 
-## Why
-signal-desktop has changed a lot since signal-export 1.8.2 and therefore signal-export changed as well.
+It also adds two meta packages, sqlcipher3-binary
+and sqlcipher3-wheels. The former is a binary-distribution
+of sqlcipher3 from upstream. The latter is a fork that
+builds its own wheels but ships no further source changes.
 
-## Things done
-
-- update version to 3.2.0
-- change pypi package name (`signal_export` instead of `signal-export` since otherwise the tarball is not found)
-- add dependencies that where missing (see [pyproject.toml](https://github.com/carderne/signal-export/blob/main/pyproject.toml#L36))
-- switch build-backend to pdm-backend (see [pyproject.toml](https://github.com/carderne/signal-export/blob/main/pyproject.toml#L58)
-
-### Fixes missing
-- dependency for sqlcipher is [sqlcipher3-wheels](https://github.com/carderne/signal-export/blob/main/pyproject.toml#L37) which is basically the same code as pysqlcipher3 but the nix build fails with 
-```
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for signal_export-3.2.0-py3-none-any.whl
-  - sqlcipher3-wheels not installed
-```
-I am not proficiant enough to package sqlcipher3**-wheels** and I am also unsure if it is a good idea since maybe the "wheels"-wrapping this provides should rather be done in nixpkgs at python312Packages.sqlcipher3 or in signal-export?
-## Checks
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage) (not applicable, no usages)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [-] (Package updates) Added a release notes entry if the change is major or breaking (not major)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+So we effectively make both wheel packages an alias for our
+own source-built package. Similar to how e.g. psycopg2-binary
+works in nixpkgs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/353086
-base-commit: 2d2b2dd2e2d0cc73ba3fb2f484853119264abde6
+ .../sqlcipher3-binary/default.nix             | 13 ++++++
+ .../sqlcipher3-wheels/default.nix             | 13 ++++++
+ .../python-modules/sqlcipher3/default.nix     | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 4 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sqlcipher3-binary/default.nix
+ create mode 100644 pkgs/development/python-modules/sqlcipher3-wheels/default.nix
+ create mode 100644 pkgs/development/python-modules/sqlcipher3/default.nix
+
+diff --git a/pkgs/development/python-modules/sqlcipher3-binary/default.nix b/pkgs/development/python-modules/sqlcipher3-binary/default.nix
+new file mode 100644
+index 000000000000..e76a4093e2c7
+--- /dev/null
++++ b/pkgs/development/python-modules/sqlcipher3-binary/default.nix
+@@ -0,0 +1,13 @@
++{
++  mkPythonMetaPackage,
++  sqlcipher3,
++}:
++mkPythonMetaPackage {
++  pname = "sqlcipher3-binary";
++  inherit (sqlcipher3) version;
++  dependencies = [ sqlcipher3 ];
++  optional-dependencies = sqlcipher3.optional-dependencies or { };
++  meta = {
++    inherit (sqlcipher3.meta) description homepage license;
++  };
++}
+diff --git a/pkgs/development/python-modules/sqlcipher3-wheels/default.nix b/pkgs/development/python-modules/sqlcipher3-wheels/default.nix
+new file mode 100644
+index 000000000000..85be97faa92c
+--- /dev/null
++++ b/pkgs/development/python-modules/sqlcipher3-wheels/default.nix
+@@ -0,0 +1,13 @@
++{
++  mkPythonMetaPackage,
++  sqlcipher3,
++}:
++mkPythonMetaPackage {
++  pname = "sqlcipher3-wheels";
++  inherit (sqlcipher3) version;
++  dependencies = [ sqlcipher3 ];
++  optional-dependencies = sqlcipher3.optional-dependencies or { };
++  meta = {
++    inherit (sqlcipher3.meta) description homepage license;
++  };
++}
+diff --git a/pkgs/development/python-modules/sqlcipher3/default.nix b/pkgs/development/python-modules/sqlcipher3/default.nix
+new file mode 100644
+index 000000000000..2a8dfac69b9a
+--- /dev/null
++++ b/pkgs/development/python-modules/sqlcipher3/default.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  sqlcipher,
++  openssl,
++}:
++let
++  pname = "sqlcipher3";
++  version = "0.5.4";
++in
++buildPythonPackage {
++  inherit pname version;
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-4w/1jWTdQ+Gezt3RARahonrR2YiMxCRcdfK9qbA4Tnc=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  buildInputs = [
++    sqlcipher
++    openssl
++  ];
++
++  pythonImportChecks = [
++    "sqlcipher3"
++  ];
++
++  meta = with lib; {
++    mainProgram = "sqlcipher3";
++    homepage = "https://github.com/coleifer/sqlcipher3";
++    description = "Python 3 bindings for SQLCipher";
++    license = licenses.zlib;
++    maintainers = with maintainers; [ phaer ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 663777894e79..df6a7b8f88f4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15013,6 +15013,10 @@ self: super: with self; {
+ 
+   sqlbag = callPackage ../development/python-modules/sqlbag { };
+ 
++  sqlcipher3 = callPackage ../development/python-modules/sqlcipher3 {};
++  sqlcipher3-binary = callPackage ../development/python-modules/sqlcipher3-binary {};
++  sqlcipher3-wheels = callPackage ../development/python-modules/sqlcipher3-wheels {};
++
+   sqlfmt = callPackage ../development/python-modules/sqlfmt { };
+ 
+   sqlglot = callPackage ../development/python-modules/sqlglot { };

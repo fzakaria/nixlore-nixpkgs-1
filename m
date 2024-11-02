@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoclue2: 2.7.0 -> 2.7.2
-Date: Sat, 02 Nov 2024 15:31:21 +0000
-Message-ID: <352480.merged.1730561481@nixpkgs.nixlore.dev>
-In-Reply-To: <352480@nixpkgs.nixlore.dev>
-References: <352480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.easy-thumbnails: 2.8.5 -> 2.10.0
+Date: Sat, 02 Nov 2024 15:35:36 +0000
+Message-ID: <352059.rc1826589761@nixpkgs.nixlore.dev>
+In-Reply-To: <352059.patch.ffa28b938f68@nixpkgs.nixlore.dev>
+References: <352059@nixpkgs.nixlore.dev> <352059.patch.ffa28b938f68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352480
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352059#discussion_r1826589761
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88eceb91bef6deac76067eaf9a4cdb37b0642b34.
+> diff --git a/pkgs/development/python-modules/easy-thumbnails/default.nix b/pkgs/development/python-modules/easy-thumbnails/default.nix
+> @@ -7,37 +7,55 @@
+> [...]
+> +    pytest-django
+>    ];
+>  
+> -  # Tests require a Django instance which is setup
+> -  doCheck = false;
+> +  checkInputs = [ testfixtures ];
+> +
+> +  env.DJANGO_SETTINGS_MODULE = "easy_thumbnails.tests.settings";
+
+It is preferable to do this in `preCheck`, as for some Django projects this affects the build.

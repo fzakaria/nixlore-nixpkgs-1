@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: fix `hardeningEnable` with `__structuredAttrs = true;`
-Date: Sat, 02 Nov 2024 14:45:00 +0000
-Message-ID: <353131.c2453012369@nixpkgs.nixlore.dev>
-In-Reply-To: <353131@nixpkgs.nixlore.dev>
-References: <353131@nixpkgs.nixlore.dev>
+Subject: Re: nixos-firewall-tool: broken with nf_tables
+Date: Sat, 02 Nov 2024 14:46:21 +0000
+Message-ID: <353129.c2453012743@nixpkgs.nixlore.dev>
+In-Reply-To: <353129@nixpkgs.nixlore.dev>
+References: <353129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353131#issuecomment-2453012369
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353129#issuecomment-2453012743
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> OK, great. Already prepared a change for this that only touches `add-hardening.sh`.
-
-Can you open a draft PR with that already? I think we might need to look at all places where `NIX_HARDENING_ENABLE` is used.
+looks like https://github.com/NixOS/nixpkgs/commit/cabbab19e21814cb41a4d2aff474924e511aaa31 (https://github.com/NixOS/nixpkgs/pull/324615) solved it already ... can we backport it?

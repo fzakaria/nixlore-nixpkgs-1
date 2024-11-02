@@ -1,45 +1,53 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] music-player: 0.2.0-alpha.14-unstable-2024-08-24 -> 0.2.0-alpha.14-unstable-2024-10-02
-Date: Sat, 02 Nov 2024 16:54:25 +0000
-Message-ID: <353170.patch.96b8e958efb5@nixpkgs.nixlore.dev>
-In-Reply-To: <353170@nixpkgs.nixlore.dev>
-References: <353170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] devbox: 0.13.4 -> 0.13.6
+Date: Sat, 02 Nov 2024 17:01:33 +0000
+Message-ID: <353171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353170/commits/96b8e958efb52ecfb4c90d1b9e4941574e273725
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353171
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
----
- pkgs/by-name/mu/music-player/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+The current Devbox version has a bug with Python https://github.com/jetify-com/devbox/issues/2370, it has been fixed in https://github.com/jetify-com/devbox/releases/tag/0.13.6
 
-diff --git a/pkgs/by-name/mu/music-player/package.nix b/pkgs/by-name/mu/music-player/package.nix
-index 25d8ccb797b5..1aaf189dc2c1 100644
---- a/pkgs/by-name/mu/music-player/package.nix
-+++ b/pkgs/by-name/mu/music-player/package.nix
-@@ -11,17 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "music-player";
--  version = "0.2.0-alpha.14-unstable-2024-08-24";
-+  version = "0.2.0-alpha.14-unstable-2024-10-02";
- 
-   src = fetchFromGitHub {
-     owner = "tsirysndr";
-     repo = "music-player";
--    # No patch for 0.2.0, diff patch has a big size, temporarily until the next release
--    rev = "cf01ae4d2dcf5c804559250f2c7f922d870ae26d";
--    hash = "sha256-8C8uFnXSBalLD2MUgzzfg4ylvTVecyPJOSUri5jbvkM=";
-+    rev = "cbf03c3f2f0f9baca831b08ec27d9b31438faa3d";
-+    hash = "sha256-BG0MU6IdFQX+C4BxTZlq5I7a4BQmUTvwAQALw5/UPBE=";
-   };
- 
--  cargoHash = "sha256-JmyuA5p6/7jtNuOMWuAuspYYid+dGOeollIlS0DRCIE=";
-+  cargoHash = "sha256-t/jdVTdmaJk8Sb43XEuVCKa4kSR+ZrIEmMQKWeVpB70=";
- 
-   nativeBuildInputs =
-     [
+Diff: https://github.com/jetpack-io/devbox/compare/0.13.4...0.13.6
+
+I just ran
+```sh
+nix-update --use-update-script --review --commit devbox
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353171
+base-commit: dd1856cf62aca6e4e26acb9583aa6d78dce21b3e

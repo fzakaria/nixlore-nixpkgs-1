@@ -1,94 +1,53 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "sielicki" <sielicki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gobject-introspection: Conditionalize `depsTargetTargetPropagated`
-Date: Sat, 02 Nov 2024 22:52:54 +0000
-Message-ID: <353237.patch.277a2669d2a5@nixpkgs.nixlore.dev>
-In-Reply-To: <353237@nixpkgs.nixlore.dev>
-References: <353237@nixpkgs.nixlore.dev>
+Subject: nvidia beta driver definition missing fabricmanager hash
+Date: Sat, 02 Nov 2024 22:55:46 +0000
+Message-ID: <353238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353237/commits/277a2669d2a5600435c4f0a4c29b93cd3833cea9
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353238
+X-GitHub-Login: sielicki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes ↓
+### Describe the bug
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/nvidia-x11/default.nix#L61-L66
 
 ```
-nix-repl> pkgsCross.x86_64-freebsd.pkgsBuildHost.gobject-introspection
-error: Don't know how to run x86_64-unknown-freebsd executables.
+  beta = selectHighestVersion latest (generic {
+    version = "565.57.01";
+    sha256_64bit = "sha256-buvpTlheOF6IBPWnQVLfQUiHv4GcwhvZW3Ks0PsYLHo=";
+    sha256_aarch64 = "sha256-aDVc3sNTG4O3y+vKW87mw+i9AqXCY29GVqEIUlsvYfE=";
+    openSha256 = "sha256-/tM3n9huz1MTE6KKtTCBglBMBGGL/GOHi5ZSUag4zXA=";
+    settingsSha256 = "sha256-H7uEe34LdmUFcMcS6bz7sbpYhg9zPCb/5AmZZFTx1QA=";
+    persistencedSha256 = "sha256-hdszsACWNqkCh8G4VBNitDT85gk9gJe1BlQ8LdrYIkg=";
+  });
+
+// compare with
+
+  dc_535 = generic rec {
+    version = "535.154.05";
+    url = "https://us.download.nvidia.com/tesla/${version}/NVIDIA-Linux-x86_64-${version}.run";
+    sha256_64bit = "sha256-fpUGXKprgt6SYRDxSCemGXLrEsIA6GOinp+0eGbqqJg=";
+    persistencedSha256 = "sha256-d0Q3Lk80JqkS1B54Mahu2yY/WocOqFFbZVBh+ToGhaE=";
+    fabricmanagerSha256 = "sha256-/HQfV7YA3MYVmre/sz897PF6tc6MaMiS/h7Q10m2p/o=";
+    useSettings = false;
+    usePersistenced = true;
+    useFabricmanager = true;
+
+    patches = [ rcu_patch ];
+  };
 ```
 
-The unwrapped already doesn't error
+Regardless of whether most datacenter users stick to the dc series, it would be nice if the option to move to the beta drivers was always available.
 
-```
-nix-repl> pkgsCross.x86_64-freebsd.pkgsBuildHost.gobject-introspection-unwrapped
-«derivation /nix/store/xq4q4vigy2glmfng2h6bbr4sysyk8ipz-gobject-introspection-1.82.0.drv»
-```
-
-https://www.github.com/NixOS/nixpkgs/blob/7b1cffdd2e13b2cdad5b37e259016efd0ea48fcd/pkgs/development/libraries/gobject-introspection/default.nix#L114
-
-It's caused by `depsTargetTargetPropagated = [ overridenTargetUnwrappedGir ];` in the wrapper
-
-In `graphene` there is
-`PATH=${python3.withPackages (pp: [ pp.pygobject3 pp.tappy ])}/bin:$PATH patchShebangs tests/introspection.py`
-
-Which causes the `Don't know` error in `pkgsCross.x86_64-freebsd.pkgsBuildHost.graphene`
-
-because `python3` and `pygobject3` will be from `pkgsHostTarget`
-
-and then `pygobject3` has `gobject-introspection` from `pkgsHostTarget`
-
-and then that `gobject-introspection` will have `pkgsCross.x86_64-freebsd.pkgsCross.x86_64-freebsd.buildPackages.pkgsTargetTarget.gobject-introspection.gobject-introspection` in `depsTargetTargetPropagated`
-
-To test that importing the python library `gi` works without `depsTargetTargetPropagated`
-
-```nix
-let
-  pkgs =
-    (import ./. {
-      crossSystem = (import ./lib).systems.examples.aarch64-multiplatform;
-      # On `master` uncomment this and comment `propagatedBuildInputs` below and you'll get
-      # error: Don't know how to run x86_64-unknown-freebsd executables.
-      #crossSystem = (import ./lib).systems.examples.x86_64-freebsd;
-      overlays = [
-        (_: prev: {
-          pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
-            (_: pprev: {
-              pygobject3-test = pprev.pygobject3.overrideAttrs {
-                propagatedBuildInputs = [
-                  pprev.pycairo
-                  (prev.gobject-introspection.overrideAttrs { depsTargetTargetPropagated = [ ]; })
-                ];
-              };
-            })
-          ];
-        })
-      ];
-    }).pkgs;
-  pyr = pkgs.pkgsBuildHost.python3Packages.python.withPackages (pp: [ pp.pygobject3-test ]);
-in
-pkgs.pkgsBuildBuild.runCommand "test" { } ''
-  "${pyr.interpreter}" -c "import gi" && touch "$out"
-''
-```
 ---
- pkgs/development/libraries/gobject-introspection/wrapper.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gobject-introspection/wrapper.nix b/pkgs/development/libraries/gobject-introspection/wrapper.nix
-index 53b1a35f8212..5d6547a2b67d 100644
---- a/pkgs/development/libraries/gobject-introspection/wrapper.nix
-+++ b/pkgs/development/libraries/gobject-introspection/wrapper.nix
-@@ -94,7 +94,10 @@ else
-         unwrapped = overriddenUnwrappedGir;
-       };
-       dontStrip = true;
--      depsTargetTargetPropagated = [ overridenTargetUnwrappedGir ];
-+      # Conditional is for `pkgsCross.x86_64-freebsd.pkgsBuildHost.gobject-introspection` `error: Don't know how to run x86_64-unknown-freebsd executables.`
-+      # `pkgsCross.x86_64-freebsd.buildPackages.python3.withPackages (pp: [ pp.pygobject3 ])`
-+      # Using the python module does not need this propagation
-+      depsTargetTargetPropagated = lib.optionals (stdenv.targetPlatform.emulatorAvailable buildPackages) [ overridenTargetUnwrappedGir ];
-       buildCommand = ''
-         eval fixupPhase
-         ${lib.concatMapStrings (output: ''
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353238

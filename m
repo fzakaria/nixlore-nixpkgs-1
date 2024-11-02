@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] postgresql: use team
-Date: Sat, 02 Nov 2024 14:40:55 +0000
-Message-ID: <352905.rc1826581225@nixpkgs.nixlore.dev>
-In-Reply-To: <352905.patch.c65705940af7@nixpkgs.nixlore.dev>
-References: <352905@nixpkgs.nixlore.dev> <352905.patch.c65705940af7@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 14:41:19 +0000
+Message-ID: <352905.rc1826581314@nixpkgs.nixlore.dev>
+In-Reply-To: <352905.rc1826581225@nixpkgs.nixlore.dev>
+References: <352905@nixpkgs.nixlore.dev> <352905.rc1826581225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352905#discussion_r1826581225
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352905#discussion_r1826581314
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +/nixos/modules/services/databases/postgresql.nix @NixOS/postgres
 > +/nixos/tests/postgresql.nix @NixOS/postgres
 
-Perhaps we want to move all postgresql-related tests into `nixos/tests/postgresql`? That way, we could also add the subtree here.
+Agreed!

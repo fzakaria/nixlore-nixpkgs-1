@@ -1,17 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] go-chromecast: fix build by using `buildGo122Module`
-Date: Sat, 02 Nov 2024 11:37:51 +0000
-Message-ID: <353037.r2411237199@nixpkgs.nixlore.dev>
-In-Reply-To: <353037@nixpkgs.nixlore.dev>
-References: <353037@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 11:38:12 +0000
+Message-ID: <353037.rc1826552769@nixpkgs.nixlore.dev>
+In-Reply-To: <353037.patch.a8214534fd42@nixpkgs.nixlore.dev>
+References: <353037@nixpkgs.nixlore.dev> <353037.patch.a8214534fd42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353037#pullrequestreview-2411237199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353037#discussion_r1826552769
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/go/go-chromecast/package.nix b/pkgs/by-name/go/go-chromecast/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +      --zsh <($out/bin/go-chromecast completion zsh)
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://github.com/vishen/go-chromecast";
+> +    description = "CLI for Google Chromecast, Home devices and Cast Groups";
+> +    license = lib.licenses.asl20;
+> +    maintainers = [ ];
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Would you like to maintain this package?

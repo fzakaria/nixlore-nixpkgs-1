@@ -1,21 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql_12: remove
-Date: Sat, 02 Nov 2024 16:38:06 +0000
-Message-ID: <353158.c2453042781@nixpkgs.nixlore.dev>
-In-Reply-To: <353158@nixpkgs.nixlore.dev>
-References: <353158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _7zz: use `asmc` on x86 Linux
+Date: Sat, 02 Nov 2024 16:38:32 +0000
+Message-ID: <353157.rc1826599063@nixpkgs.nixlore.dev>
+In-Reply-To: <353157.rc1826598407@nixpkgs.nixlore.dev>
+References: <353157@nixpkgs.nixlore.dev> <353157.rc1826598407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353158#issuecomment-2453042781
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353157#discussion_r1826599063
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But we could also just bump it on the release branch after branch‐off. (Edit: I guess that’s what you were proposing avoiding because of people pinning old unstable versions.)
+> diff --git a/pkgs/by-name/as/asmc/package.nix b/pkgs/by-name/as/asmc/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "asmc";
+> +  version = "2.36.02";
 
-Well my goal is two-fold:
-- Never have v12 make it into 24.11 at all.
-- Remove v12 from nixpkgs only after bumping it to the latest minor.
+Maybe this should be versioned like `2.36.02-unstable-2024-10-01` since it is off a commit.
 
-I think both are reasonable (at least on their own :D).
+If there was only ever one commit with the version title I could be convinced to leave it but I think it does need to follow this format to denote it's versioned a bit oddly

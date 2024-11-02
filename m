@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox: enable darwin builds; also some of its derivatives (thunderbird, librewolf, floorp)
-Date: Fri, 01 Nov 2024 21:50:43 +0000
-Message-ID: <350384.c2452638726@nixpkgs.nixlore.dev>
-In-Reply-To: <350384@nixpkgs.nixlore.dev>
-References: <350384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql84: 8.4.2 -> 8.4.3
+Date: Sat, 02 Nov 2024 17:39:49 +0000
+Message-ID: <350281.r2411439372@nixpkgs.nixlore.dev>
+In-Reply-To: <350281@nixpkgs.nixlore.dev>
+References: <350281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350384#issuecomment-2452638726
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350281#pullrequestreview-2411439372
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-24.11 doesn’t even branch off for two more weeks :) Once it does, my latest `staging` changes will be in, so it’ll be possible to merge this into `master` without the `-F` hack.
+Approved.
+
+`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

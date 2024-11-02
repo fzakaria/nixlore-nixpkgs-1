@@ -1,15 +1,15 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
-Date: Sat, 02 Nov 2024 19:15:18 +0000
-Message-ID: <347222.c2453101069@nixpkgs.nixlore.dev>
-In-Reply-To: <347222@nixpkgs.nixlore.dev>
-References: <347222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phosh: 0.41.1 -> 0.44.0, phoc: 0.41.0 -> 0.44.0, squeekboard: 1.41.0 -> 1.43.1
+Date: Sat, 02 Nov 2024 21:46:33 +0000
+Message-ID: <347307.c2453170179@nixpkgs.nixlore.dev>
+In-Reply-To: <347307@nixpkgs.nixlore.dev>
+References: <347307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2453101069
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347307#issuecomment-2453170179
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to use the narrate feature, i think we will need to add `speechd` as a dependencies https://github.com/MarceColl/zen-browser-flake/pull/49
+@zhaofengli Any ideas since you're the maintainer of the tests?

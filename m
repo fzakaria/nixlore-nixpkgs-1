@@ -1,23 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: fix custom hardening settings when using `__structuredAttrs = true;`
-Date: Sat, 02 Nov 2024 21:57:46 +0000
-Message-ID: <353142.rc1826861009@nixpkgs.nixlore.dev>
-In-Reply-To: <353142.rc1826856815@nixpkgs.nixlore.dev>
-References: <353142@nixpkgs.nixlore.dev> <353142.rc1826856815@nixpkgs.nixlore.dev>
+Subject: plex-desktop: Unable to find /usr/share/libdrm/amdgpu.ids
+Date: Sat, 02 Nov 2024 21:58:44 +0000
+Message-ID: <353227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353142#discussion_r1826861009
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353227
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -413,7 +413,7 @@ else let
->        enableParallelChecking = attrs.enableParallelChecking or true;
->        enableParallelInstalling = attrs.enableParallelInstalling or true;
->      } // optionalAttrs (hardeningDisable != [] || hardeningEnable != [] || stdenv.hostPlatform.isMusl) {
-> -      NIX_HARDENING_ENABLE = enabledHardeningOptions;
+### Describe the bug
 
-Aren't non-env things also exposed as bash variables in the builder, just not into the environment?
-I mean, the NIX_HARDENING_ENABLE part was seen by `add-hardening.sh` before, but itw as an actual array, not a string.
+A few users of plex-desktop have reported that the app fails to launch under certain circumstances when it can't find `/usr/share/libdrm/amdgpu.ids`.
+
+I expect we can fix this by [adding `libdrm` to the list of target packages in `buildFHSEnv`,](https://github.com/detroyejr/nixpkgs/commit/af1c63445618013230711ebe86d1440e3d74f7d6) but I haven't been able to test this since I'm not experiencing this issue myself. If you're having this problem, let me know and we can try to get this fixed.
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353227

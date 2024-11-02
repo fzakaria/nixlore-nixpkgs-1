@@ -1,20 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php84: 8.4.0beta3 -> 8.4.0RC3
-Date: Sat, 02 Nov 2024 13:15:10 +0000
-Message-ID: <353025.r2411250010@nixpkgs.nixlore.dev>
-In-Reply-To: <353025@nixpkgs.nixlore.dev>
-References: <353025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.deezer-python: 7.0.0 -> 7.1.0
+Date: Sat, 02 Nov 2024 13:15:27 +0000
+Message-ID: <352785.c2452987125@nixpkgs.nixlore.dev>
+In-Reply-To: <352785@nixpkgs.nixlore.dev>
+References: <352785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353025#pullrequestreview-2411250010
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352785#issuecomment-2452987125
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM.
-The `soap` part still fails to build, but that's what we have #352945 for.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Command: `nixpkgs-review pr 352785`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.deezer-python
+- python311Packages.deezer-python.dist
+- python312Packages.deezer-python
+- python312Packages.deezer-python.dist

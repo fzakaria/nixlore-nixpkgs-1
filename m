@@ -1,74 +1,46 @@
-From: "purpole" <101905225+purpole@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sccmhunter: init at 1.0.6-unstable-2024-11-07
-Date: Sat, 02 Nov 2024 13:32:00 +0000
-Message-ID: <353121.patch.fd8506f99748@nixpkgs.nixlore.dev>
-In-Reply-To: <353121@nixpkgs.nixlore.dev>
-References: <353121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] miniflux: 2.2.0 -> 2.2.2
+Date: Sat, 02 Nov 2024 13:37:01 +0000
+Message-ID: <353122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353121/commits/fd8506f99748a18b4f177e240c4782ea1918d097
-X-GitHub-Login: purpole
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353122
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/sccmhunter/package.nix | 49 ++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/sc/sccmhunter/package.nix
+Partial backport of #345383 (resolved conflict in `all-packages.nix`) and #352478.
 
-diff --git a/pkgs/by-name/sc/sccmhunter/package.nix b/pkgs/by-name/sc/sccmhunter/package.nix
-new file mode 100644
-index 000000000000..62ced9ce2af8
---- /dev/null
-+++ b/pkgs/by-name/sc/sccmhunter/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+}:
-+python3Packages.buildPythonApplication rec {
-+  pname = "sccmhunter";
-+  version = "1.0.6-unstable-2024-11-07";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "garrettfoster13";
-+    repo = "sccmhunter";
-+    rev = "33c23f0d71e48127a0b03b06a019148df71049ef";
-+    hash = "sha256-mU3GKgX8gcuJ+YT3xL0/dDds34uhFD+Rc3m15W7zoKc=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    cmd2
-+    cryptography
-+    impacket
-+    ldap3
-+    pandas
-+    pyasn1
-+    pyasn1-modules
-+    requests
-+    requests-ntlm
-+    requests-toolbelt
-+    rich
-+    tabulate
-+    typer
-+    urllib3
-+    pyopenssl
-+    pycryptodome
-+  ];
-+
-+  meta = {
-+    description = "Post exploitation tool to identify and attack SCCM related assets in an Active Directory domain";
-+    homepage = "https://github.com/garrettfoster13/sccmhunter";
-+    changelog = "https://github.com/garrettfoster13/sccmhunter/blob/${src.rev}/changelog.md";
-+    license = lib.licenses.mit;
-+    mainProgram = "sccmhunter.py";
-+    maintainers = with lib.maintainers; [ purpole ];
-+  };
-+}
+https://miniflux.app/releases/2.2.2.html
+
+https://miniflux.app/releases/2.2.1.html
+
+diff: https://github.com/miniflux/v2/compare/2.2.0...2.2.2
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353122
+base-commit: 4df2561800d1fb1be56d9d71cddb9a1079b688c2

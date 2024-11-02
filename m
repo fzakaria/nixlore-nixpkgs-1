@@ -1,88 +1,54 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/26] xfce.libxfce4ui: 4.18.6 -> 4.20.0
-Date: Sat, 02 Nov 2024 03:23:24 +0000
-Message-ID: <353048.patch.dab5aedbc6ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/26] xfce.libxfce4util: 4.18.2 -> 4.20.0
+Date: Sat, 02 Nov 2024 03:23:25 +0000
+Message-ID: <353048.patch.c81b372ed3cf@nixpkgs.nixlore.dev>
 In-Reply-To: <353048@nixpkgs.nixlore.dev>
 References: <353048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353048/commits/dab5aedbc6ce6261daef1d1eca1af7c95f3170de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353048/commits/c81b372ed3cf2414765cd4a1e86108bb1276b243
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/xfce/libxfce4ui/-/compare/libxfce4ui-4.18.6...libxfce4ui-4.20.0
+https://gitlab.xfce.org/xfce/libxfce4util/-/compare/libxfce4util-4.18.2...libxfce4util-4.20.0
 ---
- .../desktops/xfce/core/libxfce4ui/default.nix | 48 +++++++++++++++----
- 1 file changed, 40 insertions(+), 8 deletions(-)
+ .../xfce/core/libxfce4util/default.nix        | 21 +++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/core/libxfce4ui/default.nix b/pkgs/desktops/xfce/core/libxfce4ui/default.nix
-index 862d4f8cbc94..780c3ca990f8 100644
---- a/pkgs/desktops/xfce/core/libxfce4ui/default.nix
-+++ b/pkgs/desktops/xfce/core/libxfce4ui/default.nix
-@@ -1,16 +1,45 @@
--{ lib, mkXfceDerivation, gobject-introspection, vala, gtk3, libICE, libSM
--, libstartup_notification, libgtop, libepoxy, libxfce4util, xfconf }:
+diff --git a/pkgs/desktops/xfce/core/libxfce4util/default.nix b/pkgs/desktops/xfce/core/libxfce4util/default.nix
+index 02a4b98309a3..d2486d2fd256 100644
+--- a/pkgs/desktops/xfce/core/libxfce4util/default.nix
++++ b/pkgs/desktops/xfce/core/libxfce4util/default.nix
+@@ -1,13 +1,26 @@
+-{ lib, mkXfceDerivation, gobject-introspection, vala }:
 +{
 +  mkXfceDerivation,
 +  lib,
 +  gobject-introspection,
 +  vala,
-+  libICE,
-+  libSM,
-+  libepoxy,
-+  libgtop,
-+  libgudev,
-+  libstartup_notification,
-+  xfconf,
-+  gtk3,
-+  libxfce4util,
++  glib,
 +}:
  
  mkXfceDerivation {
    category = "xfce";
-   pname = "libxfce4ui";
--  version = "4.18.6";
+   pname = "libxfce4util";
+-  version = "4.18.2";
 +  version = "4.20.0";
  
--  sha256 = "sha256-ojmI745tKLHv26uL1qS/v6hAcLmAV/WF2NAtAhQRUkg=";
-+  sha256 = "sha256-M+OapPHQ/WxlkUzHPx+ELstVyGoZanCxCL0N8hDWSN8=";
+-  sha256 = "sha256-JQ6biE1gxtB6+LWxRGfbUhgJhhITGhLr+8BxFW4/8SU=";
++  sha256 = "sha256-0qbJSCXHsVz3XILHICFhciyz92LgMZiR7XFLAESHRGQ=";
  
 -  nativeBuildInputs = [ gobject-introspection vala ];
--  buildInputs =  [ gtk3 libstartup_notification libgtop libepoxy xfconf ];
--  propagatedBuildInputs = [ libxfce4util libICE libSM ];
 +  nativeBuildInputs = [
 +    gobject-introspection
 +    vala
 +  ];
 +
-+  buildInputs = [
-+    libICE
-+    libSM
-+    libepoxy
-+    libgtop
-+    libgudev
-+    libstartup_notification
-+    xfconf
-+  ];
-+
 +  propagatedBuildInputs = [
-+    gtk3
-+    libxfce4util
++    glib
 +  ];
  
-   configureFlags = [
-     "--with-vendor-info=NixOS"
-@@ -19,7 +48,10 @@ mkXfceDerivation {
    meta = with lib; {
-     description = "Widgets library for Xfce";
-     mainProgram = "xfce4-about";
--    license = with licenses; [ lgpl2Plus lgpl21Plus ];
-+    license = with licenses; [
-+      lgpl2Plus
-+      lgpl21Plus
-+    ];
-     maintainers = with maintainers; [ ] ++ teams.xfce.members;
-   };
- }
+     description = "Extension library for Xfce";

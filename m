@@ -1,17 +1,20 @@
-From: "pedropombeiro" <pedropombeiro@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsis: 3.06.1 -> 3.11
-Date: Fri, 01 Nov 2024 20:54:55 +0000
-Message-ID: <349866.r2410870192@nixpkgs.nixlore.dev>
-In-Reply-To: <349866@nixpkgs.nixlore.dev>
-References: <349866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.speechrecognition: 3.10.4 -> 3.11.0
+Date: Sat, 02 Nov 2024 08:02:40 +0000
+Message-ID: <350043.c2452913476@nixpkgs.nixlore.dev>
+In-Reply-To: <350043@nixpkgs.nixlore.dev>
+References: <350043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349866#pullrequestreview-2410870192
-X-GitHub-Login: pedropombeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350043#issuecomment-2452913476
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 350043` at d16747df run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: pedropombeiro <pedropombeiro@users.noreply.github.com>
+  :white_check_mark: 2 packages built:
+
+- python311Packages.speechrecognition
+- python312Packages.speechrecognition

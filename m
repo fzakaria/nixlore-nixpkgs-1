@@ -1,59 +1,24 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Infinite recursion after 19a4941 ("nixos/resolvconf: add a resolvconf group")
-Date: Sat, 02 Nov 2024 21:42:06 +0000
-Message-ID: <353225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix custom hardening settings when using `__structuredAttrs = true;`
+Date: Sat, 02 Nov 2024 21:45:27 +0000
+Message-ID: <353142.rc1826856815@nixpkgs.nixlore.dev>
+In-Reply-To: <353142.patch.aaeeef5b6c78@nixpkgs.nixlore.dev>
+References: <353142@nixpkgs.nixlore.dev> <353142.patch.aaeeef5b6c78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353225
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353142#discussion_r1826856815
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -413,7 +413,7 @@ else let
+>        enableParallelChecking = attrs.enableParallelChecking or true;
+>        enableParallelInstalling = attrs.enableParallelInstalling or true;
+>      } // optionalAttrs (hardeningDisable != [] || hardeningEnable != [] || stdenv.hostPlatform.isMusl) {
+> -      NIX_HARDENING_ENABLE = enabledHardeningOptions;
 
-Evaluation of my NixOS configuration stopped working after 19a4941 ("nixos/resolvconf: add a resolvconf group"). Here's a minimal example that reproduces the infinite recursion:
+I'm confused why this seems to work without `env.`. Does it?
 
-https://gist.github.com/al3xtjames/3f716ab5243455dfd965ebbf6f34c8cb#file-flake-nix
-
-And here's the output from `nixos-rebuild`:
-
-https://gist.github.com/al3xtjames/3f716ab5243455dfd965ebbf6f34c8cb#file-nixos-rebuild-log
-
-I think it's coming from the use of `config.users.groups.wheel.members` here:
-```nix
-{ config, lib, ... }: {
-  users.users.root.openssh.authorizedKeys.keys = lib.concatMap
-    (user: config.users.users."${user}".openssh.authorizedKeys.keys)
-    config.users.groups.wheel.members;
-  };
-}
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nixos-rebuild build --flake "git+https://gist.github.com/al3xtjames/3f716ab5243455dfd965ebbf6f34c8cb#seisho" --override-input nixpkgs github:NixOS/nixpkgs/19a494135aef450171149a6c328375fb3d96947a --no-write-lock-file` (fails due to infinite recursion)
-2. `nixos-rebuild build --flake "git+https://gist.github.com/al3xtjames/3f716ab5243455dfd965ebbf6f34c8cb#seisho" --override-input nixpkgs github:NixOS/nixpkgs/9387bb897b3f3a562a905802933678352059d0c8 --no-write-lock-file` (fails due to unrelated assertions; this is the parent commit)
-
-### Expected behavior
-
-`nixos-rebuild` succeeded.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353225
+I would have expected structuredAttrs to require passing it via `env`.

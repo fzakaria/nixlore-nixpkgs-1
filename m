@@ -1,21 +1,31 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docbook-xsltng: init at 2.5.0
-Date: Sat, 02 Nov 2024 16:57:21 +0000
-Message-ID: <352804.c2453047629@nixpkgs.nixlore.dev>
-In-Reply-To: <352804@nixpkgs.nixlore.dev>
-References: <352804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: add a checkPhase in the wrapper
+Date: Sat, 02 Nov 2024 17:06:21 +0000
+Message-ID: <352727.rc1826603093@nixpkgs.nixlore.dev>
+In-Reply-To: <352727.rc1826520197@nixpkgs.nixlore.dev>
+References: <352727@nixpkgs.nixlore.dev> <352727.rc1826520197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352804#issuecomment-2453047629
-X-GitHub-Login: rc-zb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352727#discussion_r1826603093
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What failures are you seeing related to `saxonche`? I just removed it from my system and it still builds for me. It appears only to be used in `linkcheck.py` which (I think) is allowed to fail during the build.
+> diff --git a/pkgs/applications/editors/neovim/tests/default.nix b/pkgs/applications/editors/neovim/tests/default.nix
+> @@ -55,9 +55,11 @@ let
+> [...]
+>      plugins = [ {
+>          plugin = vimPlugins.luasnip;
+> -
+>        }
+>      ];
+> +    doCheck = true;
+> +    # build should fail when this gets uncommented
+> +    # luaRcContent = "toto";
 
-I just checked the test suite. It did skip `linkcheck` for inability to import modules. However, when running the task `:a11y.xspec`, Gradle failed to run `/build/source/build/xspec-2.2.4/bin/xspec.sh`, which of course did not exist. I know nothing about how Gradle works, and can't find anything in `build.gradle` referring to that absolute path.
+> I was not sure how to test for a build failure.
 
-Is that related to
-https://github.com/docbook/xslTNG/blob/5e956019b2395af1779fa8bffb9923ee59b4ec53/build.gradle#L1790
-?
+You can use [`pkgs.testers.testBuildFailure`](https://nixos.org/manual/nixpkgs/unstable/#tester-testBuildFailure) to make a test that passes when the derivation you pass to it fails.
+
+We use this in nixvim: https://github.com/nix-community/nixvim/blob/main/tests/failing-tests.nix

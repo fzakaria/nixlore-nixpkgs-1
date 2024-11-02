@@ -1,66 +1,37 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.xformers: refactor
-Date: Sat, 02 Nov 2024 14:18:18 +0000
-Message-ID: <353134.patch.953b80665eb9@nixpkgs.nixlore.dev>
-In-Reply-To: <353134@nixpkgs.nixlore.dev>
-References: <353134@nixpkgs.nixlore.dev>
+Subject: PHP: fix tests with internal dependencies
+Date: Sat, 02 Nov 2024 14:19:44 +0000
+Message-ID: <353135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353134/commits/953b80665eb98896c469a3e39b493a43664504dd
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353135
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xformers/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
-index 1c72490531c2..b23be6f21314 100644
---- a/pkgs/development/python-modules/xformers/default.nix
-+++ b/pkgs/development/python-modules/xformers/default.nix
-@@ -5,6 +5,7 @@
-   pythonOlder,
-   fetchFromGitHub,
-   which,
-+  setuptools,
-   # runtime dependencies
-   numpy,
-   torch,
-@@ -34,7 +35,7 @@ in
- buildPythonPackage {
-   pname = "xformers";
-   inherit version;
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.9";
- 
-@@ -48,6 +49,8 @@ buildPythonPackage {
- 
-   patches = [ ./0001-fix-allow-building-without-git.patch ];
- 
-+  build-system = [ setuptools ];
-+
-   preBuild = ''
-     cat << EOF > ./xformers/version.py
-     # noqa: C801
-@@ -81,7 +84,7 @@ buildPythonPackage {
-     which
-   ] ++ lib.optionals cudaSupport (with cudaPackages; [ cuda_nvcc ]);
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     numpy
-     torch
-   ];
-@@ -115,7 +118,7 @@ buildPythonPackage {
-   ];
- 
-   meta = with lib; {
--    description = "XFormers: A collection of composable Transformer building blocks";
-+    description = "Collection of composable Transformer building blocks";
-     homepage = "https://github.com/facebookresearch/xformers";
-     changelog = "https://github.com/facebookresearch/xformers/blob/${version}/CHANGELOG.md";
-     license = licenses.bsd3;
+See for instance https://github.com/NixOS/nixpkgs/pull/352945/commits/11c20b26cccb3dd1c1d2326fca70bc9859e01a99: the tests fail because `soap.so` needs symbols from `ext-session`/`session.so`, but this is not available while running `make test` against the extension.
+
+At runtime this works fine because both extensions are loaded.
+
+I'd still like to be able to execute the tests, i.e. we need to make sure that dependant extensions are also loaded on tests.
+
+It may also be worth checking if we can revert https://github.com/NixOS/nixpkgs/pull/146488/commits/cede244af9bbda364b2f27892984d78923d5a6ed the same way.
+
+### Notify maintainers
+
+cc @NixOS/php
+
+### Metadata
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353135

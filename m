@@ -1,15 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `fpc` in a derivation bypasses the linker wrapper on macOS when `sandbox = false`, resulting in link errors
-Date: Sat, 02 Nov 2024 10:09:22 +0000
-Message-ID: <352655.c2452942921@nixpkgs.nixlore.dev>
-In-Reply-To: <352655@nixpkgs.nixlore.dev>
-References: <352655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerogramme: mark as broken
+Date: Sat, 02 Nov 2024 10:09:27 +0000
+Message-ID: <352596.rc1826539712@nixpkgs.nixlore.dev>
+In-Reply-To: <352596.rc1826041139@nixpkgs.nixlore.dev>
+References: <352596@nixpkgs.nixlore.dev> <352596.rc1826041139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352655#issuecomment-2452942921
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352596#discussion_r1826539712
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess one question could be whether there are any other tools called where bypassing could be a problem, and then indeed a wrapper could be added (I guess as a separate package to follow other toolchain wrapping?)
+> diff --git a/pkgs/by-name/ae/aerogramme/package.nix b/pkgs/by-name/ae/aerogramme/package.nix
+> @@ -50,5 +50,6 @@ rustPlatform.buildRustPackage rec {
+>      maintainers = with lib.maintainers; [ supinie ];
+>      mainProgram = "aerogramme";
+>      platforms = lib.platforms.linux;
+> +    broken = true;
+
+@Aleksanaa Done.

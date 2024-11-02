@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sagemaker: 2.232.2 -> 2.232.3
-Date: Sat, 02 Nov 2024 11:02:14 +0000
-Message-ID: <352444.merged.1730545334@nixpkgs.nixlore.dev>
-In-Reply-To: <352444@nixpkgs.nixlore.dev>
-References: <352444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitesur-gtk-theme: 2024-05-01 -> 2024.09.02
+Date: Sat, 02 Nov 2024 12:14:50 +0000
+Message-ID: <352423.merged.1730549690@nixpkgs.nixlore.dev>
+In-Reply-To: <352423@nixpkgs.nixlore.dev>
+References: <352423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352444
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352423
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c00b3800f09ff1c2feb593ddc8b1e00b8ec69409.
+Merged into master as b4119a4d5311341950feae7b35233e812ee092b8.

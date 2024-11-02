@@ -1,27 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] devtoolbox: init at 1.2 (and dependencies)
-Date: Sat, 02 Nov 2024 13:06:37 +0000
-Message-ID: <353033.rc1826566394@nixpkgs.nixlore.dev>
-In-Reply-To: <353033.rc1826565823@nixpkgs.nixlore.dev>
-References: <353033@nixpkgs.nixlore.dev> <353033.rc1826565823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zizmor: init at 0.1.4
+Date: Sat, 02 Nov 2024 13:08:16 +0000
+Message-ID: <352691.c2452985193@nixpkgs.nixlore.dev>
+In-Reply-To: <352691@nixpkgs.nixlore.dev>
+References: <352691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353033#discussion_r1826566394
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352691#issuecomment-2452985193
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-lorem/default.nix b/pkgs/development/python-modules/python-lorem/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "python-lorem";
-> +  version = "1.3.0.post3";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
-> +    inherit version;
-> +    pname = "python_lorem";
+## `nixpkgs-review` result
 
-The files in https://pypi.org/project/python-lorem/#files begin with python_lorem. If not modified, 404 will occur
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352691`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zizmor

@@ -1,15 +1,17 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-watcher: fix darwin build
-Date: Sat, 02 Nov 2024 13:34:20 +0000
-Message-ID: <352672.c2452992231@nixpkgs.nixlore.dev>
-In-Reply-To: <352672@nixpkgs.nixlore.dev>
-References: <352672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aiken: 1.1.4 -> 1.1.5
+Date: Sat, 02 Nov 2024 13:34:30 +0000
+Message-ID: <352992.r2411252339@nixpkgs.nixlore.dev>
+In-Reply-To: <352992@nixpkgs.nixlore.dev>
+References: <352992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352672#issuecomment-2452992231
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352992#pullrequestreview-2411252339
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build bazel-watcher bazel-watcher.passthru.tests
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

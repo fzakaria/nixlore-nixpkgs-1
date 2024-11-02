@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] antora-lunr-extension: init at 1.0.0-alpha.8
-Date: Fri, 01 Nov 2024 15:51:24 +0000
-Message-ID: <332341.merged.1730476284@nixpkgs.nixlore.dev>
-In-Reply-To: <332341@nixpkgs.nixlore.dev>
-References: <332341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perplexica: init at 1.9.3
+Date: Sat, 02 Nov 2024 15:15:13 +0000
+Message-ID: <332442.rc1826586314@nixpkgs.nixlore.dev>
+In-Reply-To: <332442.patch.88d40d1d0b37@nixpkgs.nixlore.dev>
+References: <332442@nixpkgs.nixlore.dev> <332442.patch.88d40d1d0b37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332442#discussion_r1826586314
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 706955fadb9fd0edcd121072c091aa5515f2ac2c.
+> diff --git a/pkgs/by-name/pe/perplexica/package.nix b/pkgs/by-name/pe/perplexica/package.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +    passthru
+> +    ;
+> +
+> +  packageJSON = ./package.json;
+> +  offlineCache = fetchYarnDeps {
+> +    yarnLock = "${src}/yarn.lock";
+> +    sha256 = pin.yarnSha256;
+> +  };
+
+Could this package use `yarnConfigHook` / `yarnInstallHook` instead?

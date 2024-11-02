@@ -1,172 +1,166 @@
 From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] atlassian-confluence: move to pkgs/by-name
-Date: Sat, 02 Nov 2024 03:27:24 +0000
-Message-ID: <353049.patch.ce7044d43c47@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] atlassian-crowd: move to pkgs/by-name
+Date: Sat, 02 Nov 2024 03:27:25 +0000
+Message-ID: <353049.patch.499a7de7d4b5@nixpkgs.nixlore.dev>
 In-Reply-To: <353049@nixpkgs.nixlore.dev>
 References: <353049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353049/commits/ce7044d43c47eb2d35cd3d8afbd472cf48457488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353049/commits/499a7de7d4b5b6c5863f31e21222942a026c4b38
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../at/atlassian-confluence/package.nix       | 63 +++++++++++++++++++
- pkgs/servers/atlassian/confluence.nix         | 63 -------------------
- pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 63 insertions(+), 64 deletions(-)
- create mode 100644 pkgs/by-name/at/atlassian-confluence/package.nix
- delete mode 100644 pkgs/servers/atlassian/confluence.nix
+ pkgs/by-name/at/atlassian-crowd/package.nix | 60 +++++++++++++++++++++
+ pkgs/servers/atlassian/crowd.nix            | 60 ---------------------
+ pkgs/top-level/all-packages.nix             |  1 -
+ 3 files changed, 60 insertions(+), 61 deletions(-)
+ create mode 100644 pkgs/by-name/at/atlassian-crowd/package.nix
+ delete mode 100644 pkgs/servers/atlassian/crowd.nix
 
-diff --git a/pkgs/by-name/at/atlassian-confluence/package.nix b/pkgs/by-name/at/atlassian-confluence/package.nix
+diff --git a/pkgs/by-name/at/atlassian-crowd/package.nix b/pkgs/by-name/at/atlassian-crowd/package.nix
 new file mode 100644
-index 000000000000..5f879c030d67
+index 000000000000..fa5d232e46ba
 --- /dev/null
-+++ b/pkgs/by-name/at/atlassian-confluence/package.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/by-name/at/atlassian-crowd/package.nix
+@@ -0,0 +1,60 @@
 +{
-+  stdenvNoCC,
 +  lib,
++  stdenv,
 +  fetchurl,
-+  mysql_jdbc ? null,
-+  enableSSO ? false,
-+  crowdProperties ? null,
-+  withMysql ? true,
++  home ? "/var/lib/crowd",
++  port ? 8092,
++  proxyUrl ? null,
++  openidPassword ? "WILL_NEVER_BE_SET",
 +}:
 +
-+assert withMysql -> (mysql_jdbc != null);
-+
-+lib.warnIf (crowdProperties != null) "Using `crowdProperties` is deprecated!" (
-+  stdenvNoCC.mkDerivation rec {
-+    pname = "atlassian-confluence";
-+    version = "9.0.1";
++lib.warnIf (openidPassword != "WILL_NEVER_BE_SET") "Using `crowdProperties` is deprecated!" (
++  stdenv.mkDerivation rec {
++    pname = "atlassian-crowd";
++    version = "5.0.1";
 +
 +    src = fetchurl {
-+      url = "https://product-downloads.atlassian.com/software/confluence/downloads/${pname}-${version}.tar.gz";
-+      hash = "sha256-WCshWmJaTfyjRLaXUtkDuXHO5eEhHa/rDCPVFSLd3aU=";
++      url = "https://www.atlassian.com/software/crowd/downloads/binary/${pname}-${version}.tar.gz";
++      sha256 = "sha256-ccXSNuiXP0+b9WObboikqVd0nKH0Fi2gMVEF3+WAx5M=";
 +    };
 +
 +    buildPhase =
 +      ''
-+        echo "confluence.home=/run/confluence/home" > confluence/WEB-INF/classes/confluence-init.properties
-+        mv conf/server.xml conf/server.xml.dist
-+        ln -sf /run/confluence/home/deploy conf/Standalone
-+        ln -sf /run/confluence/server.xml conf/server.xml
-+        rm -r logs; ln -sf /run/confluence/logs/ .
-+        rm -r work; ln -sf /run/confluence/work/ .
-+        rm -r temp; ln -sf /run/confluence/temp/ .
++        mv apache-tomcat/conf/server.xml apache-tomcat/conf/server.xml.dist
++        ln -s /run/atlassian-crowd/server.xml apache-tomcat/conf/server.xml
++
++        rm -rf apache-tomcat/{logs,work}
++        ln -s /run/atlassian-crowd/logs apache-tomcat/logs
++        ln -s /run/atlassian-crowd/work apache-tomcat/work
++
++        ln -s /run/atlassian-crowd/database database
++
++        substituteInPlace apache-tomcat/bin/startup.sh --replace start run
++
++        echo "crowd.home=${home}" > crowd-webapp/WEB-INF/classes/crowd-init.properties
++        substituteInPlace build.properties \
++          --replace "openidserver.url=http://localhost:8095/openidserver" \
++                    "openidserver.url=http://localhost:${toString port}/openidserver"
++        substituteInPlace crowd-openidserver-webapp/WEB-INF/classes/crowd.properties \
++          --replace "http://localhost:8095/" \
++                    "http://localhost:${toString port}/"
++        sed -r -i crowd-openidserver-webapp/WEB-INF/classes/crowd.properties \
++          -e 's,application.password\s+password,application.password ${openidPassword},'
 +      ''
-+      + lib.optionalString enableSSO ''
-+        substituteInPlace confluence/WEB-INF/classes/seraph-config.xml \
-+          --replace com.atlassian.confluence.user.ConfluenceAuthenticator\
-+                    com.atlassian.confluence.user.ConfluenceCrowdSSOAuthenticator
-+      ''
-+      + lib.optionalString (crowdProperties != null) ''
-+        cat <<EOF > confluence/WEB-INF/classes/crowd.properties
-+        ${crowdProperties}
-+        EOF
-+      ''
-+      + lib.optionalString withMysql ''
-+        cp -v ${mysql_jdbc}/share/java/*jar confluence/WEB-INF/lib/
++      + lib.optionalString (proxyUrl != null) ''
++        sed -i crowd-openidserver-webapp/WEB-INF/classes/crowd.properties \
++          -e 's,http://localhost:${toString port}/openidserver,${proxyUrl}/openidserver,'
 +      '';
 +
 +    installPhase = ''
 +      cp -rva . $out
-+      patchShebangs $out/bin
 +    '';
 +
 +    meta = with lib; {
-+      description = "Team collaboration software written in Java and mainly used in corporate environments";
-+      homepage = "https://www.atlassian.com/software/confluence";
-+      sourceProvenance = with sourceTypes; [ binaryBytecode ];
++      description = "Single sign-on and identity management tool";
++      homepage = "https://www.atlassian.com/software/crowd";
 +      license = licenses.unfree;
-+      maintainers = with maintainers; [
-+        willibutz
-+        ciil
-+      ];
++      maintainers = [ ];
 +    };
 +  }
 +)
-diff --git a/pkgs/servers/atlassian/confluence.nix b/pkgs/servers/atlassian/confluence.nix
+diff --git a/pkgs/servers/atlassian/crowd.nix b/pkgs/servers/atlassian/crowd.nix
 deleted file mode 100644
-index 5f879c030d67..000000000000
---- a/pkgs/servers/atlassian/confluence.nix
+index fa5d232e46ba..000000000000
+--- a/pkgs/servers/atlassian/crowd.nix
 +++ /dev/null
-@@ -1,63 +0,0 @@
+@@ -1,60 +0,0 @@
 -{
--  stdenvNoCC,
 -  lib,
+-  stdenv,
 -  fetchurl,
--  mysql_jdbc ? null,
--  enableSSO ? false,
--  crowdProperties ? null,
--  withMysql ? true,
+-  home ? "/var/lib/crowd",
+-  port ? 8092,
+-  proxyUrl ? null,
+-  openidPassword ? "WILL_NEVER_BE_SET",
 -}:
 -
--assert withMysql -> (mysql_jdbc != null);
--
--lib.warnIf (crowdProperties != null) "Using `crowdProperties` is deprecated!" (
--  stdenvNoCC.mkDerivation rec {
--    pname = "atlassian-confluence";
--    version = "9.0.1";
+-lib.warnIf (openidPassword != "WILL_NEVER_BE_SET") "Using `crowdProperties` is deprecated!" (
+-  stdenv.mkDerivation rec {
+-    pname = "atlassian-crowd";
+-    version = "5.0.1";
 -
 -    src = fetchurl {
--      url = "https://product-downloads.atlassian.com/software/confluence/downloads/${pname}-${version}.tar.gz";
--      hash = "sha256-WCshWmJaTfyjRLaXUtkDuXHO5eEhHa/rDCPVFSLd3aU=";
+-      url = "https://www.atlassian.com/software/crowd/downloads/binary/${pname}-${version}.tar.gz";
+-      sha256 = "sha256-ccXSNuiXP0+b9WObboikqVd0nKH0Fi2gMVEF3+WAx5M=";
 -    };
 -
 -    buildPhase =
 -      ''
--        echo "confluence.home=/run/confluence/home" > confluence/WEB-INF/classes/confluence-init.properties
--        mv conf/server.xml conf/server.xml.dist
--        ln -sf /run/confluence/home/deploy conf/Standalone
--        ln -sf /run/confluence/server.xml conf/server.xml
--        rm -r logs; ln -sf /run/confluence/logs/ .
--        rm -r work; ln -sf /run/confluence/work/ .
--        rm -r temp; ln -sf /run/confluence/temp/ .
+-        mv apache-tomcat/conf/server.xml apache-tomcat/conf/server.xml.dist
+-        ln -s /run/atlassian-crowd/server.xml apache-tomcat/conf/server.xml
+-
+-        rm -rf apache-tomcat/{logs,work}
+-        ln -s /run/atlassian-crowd/logs apache-tomcat/logs
+-        ln -s /run/atlassian-crowd/work apache-tomcat/work
+-
+-        ln -s /run/atlassian-crowd/database database
+-
+-        substituteInPlace apache-tomcat/bin/startup.sh --replace start run
+-
+-        echo "crowd.home=${home}" > crowd-webapp/WEB-INF/classes/crowd-init.properties
+-        substituteInPlace build.properties \
+-          --replace "openidserver.url=http://localhost:8095/openidserver" \
+-                    "openidserver.url=http://localhost:${toString port}/openidserver"
+-        substituteInPlace crowd-openidserver-webapp/WEB-INF/classes/crowd.properties \
+-          --replace "http://localhost:8095/" \
+-                    "http://localhost:${toString port}/"
+-        sed -r -i crowd-openidserver-webapp/WEB-INF/classes/crowd.properties \
+-          -e 's,application.password\s+password,application.password ${openidPassword},'
 -      ''
--      + lib.optionalString enableSSO ''
--        substituteInPlace confluence/WEB-INF/classes/seraph-config.xml \
--          --replace com.atlassian.confluence.user.ConfluenceAuthenticator\
--                    com.atlassian.confluence.user.ConfluenceCrowdSSOAuthenticator
--      ''
--      + lib.optionalString (crowdProperties != null) ''
--        cat <<EOF > confluence/WEB-INF/classes/crowd.properties
--        ${crowdProperties}
--        EOF
--      ''
--      + lib.optionalString withMysql ''
--        cp -v ${mysql_jdbc}/share/java/*jar confluence/WEB-INF/lib/
+-      + lib.optionalString (proxyUrl != null) ''
+-        sed -i crowd-openidserver-webapp/WEB-INF/classes/crowd.properties \
+-          -e 's,http://localhost:${toString port}/openidserver,${proxyUrl}/openidserver,'
 -      '';
 -
 -    installPhase = ''
 -      cp -rva . $out
--      patchShebangs $out/bin
 -    '';
 -
 -    meta = with lib; {
--      description = "Team collaboration software written in Java and mainly used in corporate environments";
--      homepage = "https://www.atlassian.com/software/confluence";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-      description = "Single sign-on and identity management tool";
+-      homepage = "https://www.atlassian.com/software/crowd";
 -      license = licenses.unfree;
--      maintainers = with maintainers; [
--        willibutz
--        ciil
--      ];
+-      maintainers = [ ];
 -    };
 -  }
 -)
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 37e90b61256e..f4f634cb93ed 100644
+index f4f634cb93ed..4752deacc405 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -23977,7 +23977,6 @@ with pkgs;
  
    appdaemon = callPackage ../servers/home-assistant/appdaemon.nix { };
  
--  atlassian-confluence = callPackage ../servers/atlassian/confluence.nix { };
-   atlassian-crowd = callPackage ../servers/atlassian/crowd.nix { };
+-  atlassian-crowd = callPackage ../servers/atlassian/crowd.nix { };
    atlassian-jira = callPackage ../servers/atlassian/jira.nix { };
  
+   cadvisor = callPackage ../servers/monitoring/cadvisor { };

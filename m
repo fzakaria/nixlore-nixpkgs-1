@@ -1,52 +1,51 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-firewall-tool: broken with nf_tables
-Date: Sat, 02 Nov 2024 14:03:30 +0000
-Message-ID: <353129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bao: fix tests
+Date: Sat, 02 Nov 2024 14:05:58 +0000
+Message-ID: <353130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353129
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353130
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-use nftables over iptables on your system and try to use the [`nixos-firewall-tool`](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.sh) to open a port temporary ...
+Fixes the test failure https://hydra.nixos.org/build/276546807 by patching the logic for determining the executable path in the tests. The previous hardcoded default of `target/debug/bao` no longer works since #298108.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. set `networking.nftables.enable = true;` on your nixos
-2. open a shell with `nixos-firewall-tool` (`nix shell nixpkgs#nixos-firewall-tool`)
-3. try to use it e.g. `sudo nixos-firewall-tool show`, `sudo nixos-firewall-tool open tcp 3000`, ...
+Also submitted upstream https://github.com/oconnor663/bao/pull/55, but vendored here as the part of the patch to `Cargo.toml` does not apply (because it has been normalized before uploading to crates.io).
 
-### Expected behavior
-working ports etc...
+ZHF: #352882
 
-### Screenshots
-![image](https://github.com/user-attachments/assets/1f228236-cc52-4f2d-8a83-efe629182f5d)
+## Things done
 
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@clerie
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.1-zen1, NixOS, 24.05 (Uakari), 24.05.20241031.a500034`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.91.1
- - nixpkgs: `/nix/store/c73xqpp5pfzfiqfz5d89bn945fqdhgx1-source`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/353129
+GitHub: https://github.com/NixOS/nixpkgs/pull/353130
+base-commit: 10250ddff5d726975d8f4d1efa89c710ecfbf28e

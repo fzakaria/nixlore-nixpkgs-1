@@ -1,40 +1,30 @@
-From: "Noa Aarts" <noa@voorwaarts.nl>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-cloud-iot: fix derivation
-Date: Sat, 02 Nov 2024 14:26:56 +0000
-Message-ID: <353138.patch.7cead3b24f24@nixpkgs.nixlore.dev>
-In-Reply-To: <353138@nixpkgs.nixlore.dev>
-References: <353138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: fix `hardeningEnable` with `__structuredAttrs = true;`
+Date: Sat, 02 Nov 2024 14:28:29 +0000
+Message-ID: <353131.c2453008245@nixpkgs.nixlore.dev>
+In-Reply-To: <353131@nixpkgs.nixlore.dev>
+References: <353131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353138/commits/7cead3b24f2412ecc81938c6aac55ff75081a6f8
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353131#issuecomment-2453008245
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaced the old `including_default_value_fields` with
-`always_print_fields_with_no_presence` to make the tests pass
----
- .../python-modules/google-cloud-iot/default.nix          | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> Hm. We have an ongoing effort for a few months now to try to make as much of the bash code work with both structuredAttrs on and off - without putting structuredAttrs checks all over the place. Started in #318614, tracked in #205690.
 
-diff --git a/pkgs/development/python-modules/google-cloud-iot/default.nix b/pkgs/development/python-modules/google-cloud-iot/default.nix
-index 4cd4dc257fda..73ece34efc16 100644
---- a/pkgs/development/python-modules/google-cloud-iot/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-iot/default.nix
-@@ -39,6 +39,15 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  # including_default_value_fields was deprecated, the new version is called
-+  # always_print_fields_with_no_presence
-+  postPatch = ''
-+    substituteInPlace "tests/unit/gapic/iot_v1/test_device_manager.py" \
-+      --replace-fail "including_default_value_fields" "always_print_fields_with_no_presence"
-+    substituteInPlace "google/cloud/iot_v1/services/device_manager/transports/rest.py" \
-+      --replace-fail "including_default_value_fields" "always_print_fields_with_no_presence"
-+  '';
-+
-   disabledTests = [
-     # requires credentials
-     "test_list_device_registries"
+So, my gut feeling is that with this being effectively a release blocker and an approach existing to solve this without a full rebuild, I think we should go that way (unless the RMs are sure that a full rebuild is OK and are willing to delay the release if it doesn't work out -- but the state postgresql is currently in is not acceptable for a stable release IMHO).
+
+That said, see 1e84a7fb95ba8770aca373efd95d1dc87ceef432 for even more shortcomings. I'm willing to follow up with a changes in the bash code and a revert of the Nix changes after branch-off[1].
+
+> I think we want to avoid a performance regression for PostgreSQL for the release.
+
+I think missing compiler hardenings is also a big no no.
+
+> I think that can just go in staging, we’re rebuilding stdenvs next cycle anyway…
+
+As long as we're willing to delay 24.11 if we get delays in stabilizing staging, I'm fine with that as well.
+I'll prepare a patch that solves this on bash-level.
+
+[1] I've been helping with earlier __structuredAttrs efforts already, so good to see that there's a tracking issue - I guess I may take a look if I can help.

@@ -1,49 +1,35 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/26] budgie-desktop: Fix build with latest libxfce4windowing
-Date: Sat, 02 Nov 2024 03:23:42 +0000
-Message-ID: <353048.patch.8c0b93b5146b@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/26] lightdm-gtk-greeter: Backport xfce-wayland_badge-symbolic icon
+Date: Sat, 02 Nov 2024 03:23:43 +0000
+Message-ID: <353048.patch.270c3f105867@nixpkgs.nixlore.dev>
 In-Reply-To: <353048@nixpkgs.nixlore.dev>
 References: <353048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353048/commits/8c0b93b5146b58f30612613acd13fb58aa88b8e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353048/commits/270c3f105867aff900777dfa5d3b31ad5b23407c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: error: too few arguments to function 'xfw_window_activate'.
+The session should be shown as a Xfce session :-)
 ---
- pkgs/by-name/bu/budgie-desktop/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/applications/display-managers/lightdm/gtk-greeter.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/bu/budgie-desktop/package.nix b/pkgs/by-name/bu/budgie-desktop/package.nix
-index 74d9d2c35a94..eb4627dc504e 100644
---- a/pkgs/by-name/bu/budgie-desktop/package.nix
-+++ b/pkgs/by-name/bu/budgie-desktop/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   accountsservice,
-   alsa-lib,
-   budgie-screensaver,
-@@ -60,7 +61,16 @@ stdenv.mkDerivation (finalAttrs: {
-     "man"
+diff --git a/pkgs/applications/display-managers/lightdm/gtk-greeter.nix b/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
+index 8bf003d37194..77e26c1777f5 100644
+--- a/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
++++ b/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
+@@ -45,6 +45,11 @@ stdenv.mkDerivation rec {
+     "--sbindir=${placeholder "out"}/bin" # for wrapGAppsHook3 to wrap automatically
    ];
  
--  patches = [ ./plugins.patch ];
-+  patches = [
-+    ./plugins.patch
++  postPatch = ''
++    # https://github.com/Xubuntu/lightdm-gtk-greeter/pull/178
++    cp data/badges/xfce{,-wayland}_badge-symbolic.svg
++  '';
 +
-+    # Adapt to libxfce4windowing v4.19.8
-+    # https://github.com/BuddiesOfBudgie/budgie-desktop/pull/627
-+    (fetchpatch {
-+      url = "https://github.com/BuddiesOfBudgie/budgie-desktop/commit/ba8170b4f3108f9de28331b6a98a9d92bb0ed4de.patch";
-+      hash = "sha256-T//1/NmaV81j0jiIYK7vEp8sgKCgF2i10D+Rk9qAAeE=";
-+    })
-+  ];
- 
-   nativeBuildInputs = [
-     docbook-xsl-nons
+   preConfigure = ''
+     configureFlagsArray+=( --enable-at-spi-command="${at-spi2-core}/libexec/at-spi-bus-launcher --launch-immediately" )
+   '';

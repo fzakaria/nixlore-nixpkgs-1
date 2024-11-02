@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] telegram-desktop: port derivation improvements from kotatogram-desktop
-Date: Sat, 02 Nov 2024 17:29:02 +0000
-Message-ID: <352359.rc1826606094@nixpkgs.nixlore.dev>
-In-Reply-To: <352359.patch.44e8a1e25af2@nixpkgs.nixlore.dev>
-References: <352359@nixpkgs.nixlore.dev> <352359.patch.44e8a1e25af2@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 17:35:16 +0000
+Message-ID: <352359.rc1826606871@nixpkgs.nixlore.dev>
+In-Reply-To: <352359.rc1826606094@nixpkgs.nixlore.dev>
+References: <352359@nixpkgs.nixlore.dev> <352359.rc1826606094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352359#discussion_r1826606094
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352359#discussion_r1826606871
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ''"''${gappsWrapperArgs[@]}"''
 > +  ];
 
-For reasons this is not working.
+Are you sure? Works fine for me

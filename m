@@ -1,15 +1,16 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.manimpango: 0.5.0 -> 0.6.0
-Date: Sat, 02 Nov 2024 07:06:03 +0000
-Message-ID: <341877.merged.1730531163@nixpkgs.nixlore.dev>
-In-Reply-To: <341877@nixpkgs.nixlore.dev>
-References: <341877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Emacs: use --replace-warn instead of deprecated --replace
+Date: Sat, 02 Nov 2024 14:10:03 +0000
+Message-ID: <341656.c2453002047@nixpkgs.nixlore.dev>
+In-Reply-To: <341656@nixpkgs.nixlore.dev>
+References: <341656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341877
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341656#issuecomment-2453002047
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 213f6c1d28af1ba5a69bd05533dc243e90f79ca7.
+Let's use homeopatic pull requests.
+This is just to change replace to replace-fail.

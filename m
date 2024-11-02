@@ -1,15 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.midea_ac_lan: add missed dependency
-Date: Sat, 02 Nov 2024 21:03:36 +0000
-Message-ID: <353216.merged.1730581416@nixpkgs.nixlore.dev>
-In-Reply-To: <353216@nixpkgs.nixlore.dev>
-References: <353216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosbox-staging: fix on x86_64-darwin
+Date: Sat, 02 Nov 2024 21:03:51 +0000
+Message-ID: <353160.c2453132769@nixpkgs.nixlore.dev>
+In-Reply-To: <353160@nixpkgs.nixlore.dev>
+References: <353160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353216
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353160#issuecomment-2453132769
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4ee7324f9c1977c16a9f2426ac4aee102c5a36b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353160`
+
+---
+### `x86_64-linux`
+
+
+no changes on `x86_64-linux`, LGTM

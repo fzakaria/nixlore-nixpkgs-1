@@ -1,23 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql: use team
-Date: Sat, 02 Nov 2024 14:46:39 +0000
-Message-ID: <352905.rc1826581990@nixpkgs.nixlore.dev>
-In-Reply-To: <352905.patch.184cda2b9420@nixpkgs.nixlore.dev>
-References: <352905@nixpkgs.nixlore.dev> <352905.patch.184cda2b9420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] postgresql: improve passthru.tests
+Date: Sat, 02 Nov 2024 14:46:43 +0000
+Message-ID: <352966.c2453012817@nixpkgs.nixlore.dev>
+In-Reply-To: <352966@nixpkgs.nixlore.dev>
+References: <352966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352905#discussion_r1826581990
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352966#issuecomment-2453012817
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -320,7 +320,7 @@ let
->        description = "Powerful, open source object-relational database system";
->        license     = licenses.postgresql;
->        changelog   = "https://www.postgresql.org/docs/release/${finalAttrs.version}/";
-> -      maintainers = with maintainers; [ thoughtpolice danbst globin ivan ma27 wolfgangwalther ];
-> +      maintainers = with maintainers; [ globin ivan ] ++ teams.postgres.members;
+Hmm, it just occurred to me: are `passthru.tests` things even run by Hydra? IIRC this isn't the case and thus we need some kind of alternative exposure.
 
-Should danbst's removal be in a separate commit? Otherwise it might seem accidental later on.
+Given that we want a `nixos/tests/postgresql` subtree anyways, how about we add a `default.nix` in there that adds attributes for each test-case and for each version?
+
+Then we can do `nix-build nixos/tests/postgresql` to run all tests.
+And ecah `pkgs.postgresql` needs to pick the correct attributes from `pkgs.nixosTests` in `passthru.tests` (same for all extensions having test-cases).
+
+I think Nextcloud does it that way already if you'd like to see it in the wild.
+
+Does that sound reasonable? Are you interested in doing that? Otherwise, I'd be willing to take over soonish (at least not today).

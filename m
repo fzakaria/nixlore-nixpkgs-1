@@ -1,29 +1,19 @@
-From: "belamu" <belamu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_signal-export_1.8.2_=E2=86=92_3.2.0?=
-Date: Sat, 02 Nov 2024 10:32:58 +0000
-Message-ID: <353082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: run systemd-run with / as the working directory
+Date: Sat, 02 Nov 2024 10:33:38 +0000
+Message-ID: <353079.r2411229903@nixpkgs.nixlore.dev>
+In-Reply-To: <353079@nixpkgs.nixlore.dev>
+References: <353079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353082
-X-GitHub-Login: belamu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353079#pullrequestreview-2411229903
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: signal-export
-- Latest released version: 3.2.0
-- Current version on the unstable channel: 1.8.2
-- Current version on the stable/release channel: 1.8.2
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Approved.
 
-**Notify maintainers**
-@phaer @picnoir 
+Seems to work on my machine. The change itself is trivial. Give others a chance to react though, since nixos-rebuild is quite critical.
 
------
-
-Note for maintainers: Please tag this issue in your PR.
-
------
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353082
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "xddxdd" <xddxdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uesave: init at 0.5.0
-Date: Sat, 02 Nov 2024 07:41:42 +0000
-Message-ID: <312965.rc1826519700@nixpkgs.nixlore.dev>
-In-Reply-To: <312965.patch.c42f38cf542b@nixpkgs.nixlore.dev>
-References: <312965@nixpkgs.nixlore.dev> <312965.patch.c42f38cf542b@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 07:43:17 +0000
+Message-ID: <312965.rc1826519895@nixpkgs.nixlore.dev>
+In-Reply-To: <312965.rc1826519700@nixpkgs.nixlore.dev>
+References: <312965@nixpkgs.nixlore.dev> <312965.rc1826519700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312965#discussion_r1826519700
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312965#discussion_r1826519895
+X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  doInstallCheck = true;
 > +  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
 
-```suggestion
-```
-
-It's the same with `pname` so not needed
+What's the guideline on setting `meta.mainProgram`? Should we only set it when it's different from `pname`, or should we always set it?

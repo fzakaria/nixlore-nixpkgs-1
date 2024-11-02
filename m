@@ -1,57 +1,48 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.taxi: switch to pypa builder
-Date: Sat, 02 Nov 2024 15:55:13 +0000
-Message-ID: <353155.patch.0d0d64b18552@nixpkgs.nixlore.dev>
-In-Reply-To: <353155@nixpkgs.nixlore.dev>
-References: <353155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {bloom,tailor}: drop
+Date: Sat, 02 Nov 2024 15:57:53 +0000
+Message-ID: <353156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353155/commits/0d0d64b185526f22920e276a1f7c90e04bb82657
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353156
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/taxi/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+Drops two leaf packages that are either unmaintained or broken upstream for ZHF.
 
-diff --git a/pkgs/development/python-modules/taxi/default.nix b/pkgs/development/python-modules/taxi/default.nix
-index 6b7523b30174..6fd45eef85eb 100644
---- a/pkgs/development/python-modules/taxi/default.nix
-+++ b/pkgs/development/python-modules/taxi/default.nix
-@@ -3,9 +3,8 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   appdirs,
--  requests,
-   click,
--  setuptools,
-+  flit-core,
-   pytestCheckHook,
-   freezegun,
- }:
-@@ -13,7 +12,7 @@
- buildPythonPackage rec {
-   pname = "taxi";
-   version = "6.3.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sephii";
-@@ -22,11 +21,11 @@ buildPythonPackage rec {
-     hash = "sha256-QB88RpgzrQy7DGeRdMHC2SV5Esp/r5LZtlaY5C8vJxw=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ flit-core ];
-+
-+  dependencies = [
-     appdirs
--    requests
-     click
--    setuptools
-   ];
- 
-   nativeCheckInputs = [
+ZHF: #352882
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 353156"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353156
+base-commit: c520c086d7d4e4fd6990038c2da497cc810f7017

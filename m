@@ -1,27 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmlinux-to-elf: init at 0-unstable-2024-07-20
-Date: Sat, 02 Nov 2024 12:32:21 +0000
-Message-ID: <349055.rc1826561220@nixpkgs.nixlore.dev>
-In-Reply-To: <349055.rc1826348042@nixpkgs.nixlore.dev>
-References: <349055@nixpkgs.nixlore.dev> <349055.rc1826348042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lzfse: modernize derivation
+Date: Sat, 02 Nov 2024 13:00:14 +0000
+Message-ID: <348766.r2411248222@nixpkgs.nixlore.dev>
+In-Reply-To: <348766@nixpkgs.nixlore.dev>
+References: <348766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349055#discussion_r1826561220
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348766#pullrequestreview-2411248222
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vm/vmlinux-to-elf/package.nix b/pkgs/by-name/vm/vmlinux-to-elf/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +  passthru.updateScript = unstableGitUpdater { };
-> +
-> +  meta = {
-> +    description = "Tool to recover a fully analyzable .ELF from a raw kernel, through extracting the kernel symbol table";
-> +    homepage = "https://github.com/marin-m/vmlinux-to-elf";
-> +    license = lib.licenses.gpl3Only;
-> +    mainProgram = "vmlinux-to-elf";
+Approved.
 
-I've had a look. Seems like Aleksanaa also started reviewing.
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>

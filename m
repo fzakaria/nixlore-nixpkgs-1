@@ -1,29 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.numcodecs: 0.13.0 -> 0.13.1
-Date: Sat, 02 Nov 2024 05:29:03 +0000
-Message-ID: <352309.rc1826498668@nixpkgs.nixlore.dev>
-In-Reply-To: <352309.patch.a61172f7341a@nixpkgs.nixlore.dev>
-References: <352309@nixpkgs.nixlore.dev> <352309.patch.a61172f7341a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ngspice: enable OSDI support
+Date: Sat, 02 Nov 2024 06:55:19 +0000
+Message-ID: <352381.c2452898759@nixpkgs.nixlore.dev>
+In-Reply-To: <352381@nixpkgs.nixlore.dev>
+References: <352381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352309#discussion_r1826498668
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352381#issuecomment-2452898759
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
-> @@ -2,36 +2,58 @@
-> [...]
-> +  patches = [
-> +    # A rebased version of:
-> +    # https://github.com/zarr-developers/numcodecs/pull/569
-> +    #
-> +    # From some reason it fails to apply, even when the PR doesn't merge
-> +    # conflict:
-> +    ./system-libs.patch
-> +  ];
+> I'm not using Nix right now. Can I be removed from the maintainer list of ngspice?
 
-I think this patch is useful, but I doubt it will be maintained.
-In fact, the maintainer is [reluctant to accept it](https://github.com/zarr-developers/numcodecs/pull/569#issuecomment-2323026157) at the moment and there has been no response for 2 months.
-So I don't want to accept it now.
+I've added a commit removing you as requested.

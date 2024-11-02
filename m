@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] The OracleJDK Dehaunting
-Date: Sat, 02 Nov 2024 21:02:04 +0000
-Message-ID: <353043.rc1826820325@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 21:06:51 +0000
+Message-ID: <353043.rc1826830247@nixpkgs.nixlore.dev>
 In-Reply-To: <353043.rc1826710775@nixpkgs.nixlore.dev>
 References: <353043@nixpkgs.nixlore.dev> <353043.rc1826710775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353043#discussion_r1826820325
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353043#discussion_r1826830247
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,6 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > +  sqldeveloper = callPackage ../development/tools/database/sqldeveloper { };
 
-I have to admit I was shocked to see an upstanding citizen like you associated with an Oracle package 😆
+If you dig deep enough, there's a certain chance you'll find even more dirt (also tooling I needed for said project :see_no_evil:).
+
+Anyways, I guess we can resolve this thread with sqldeveloper being removed.

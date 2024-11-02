@@ -1,55 +1,97 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python312Packages.objprint: init at 0.2.3
-Date: Sat, 02 Nov 2024 17:54:01 +0000
-Message-ID: <353183.patch.254f162c3281@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python312Packages.docling-parse: init at 2.0.2
+Date: Sat, 02 Nov 2024 17:54:02 +0000
+Message-ID: <353183.patch.44fc6841e9b6@nixpkgs.nixlore.dev>
 In-Reply-To: <353183@nixpkgs.nixlore.dev>
 References: <353183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353183/commits/254f162c32814a09f46273da145f8a65cdbe9b0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353183/commits/44fc6841e9b6e0246aec7ea7e746cc817098b431
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
 ---
- .../python-modules/objprint/default.nix       | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/objprint/default.nix
+ .../python-modules/docling-parse/default.nix  | 81 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/development/python-modules/docling-parse/default.nix
 
-diff --git a/pkgs/development/python-modules/objprint/default.nix b/pkgs/development/python-modules/objprint/default.nix
+diff --git a/pkgs/development/python-modules/docling-parse/default.nix b/pkgs/development/python-modules/docling-parse/default.nix
 new file mode 100644
-index 000000000000..23460fe5ffc9
+index 000000000000..d03385c1a05b
 --- /dev/null
-+++ b/pkgs/development/python-modules/objprint/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/docling-parse/default.nix
+@@ -0,0 +1,81 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
++  cmake,
++  pkg-config,
++  cxxopts,
++  poetry-core,
++  pybind11,
++  tabulate,
++  zlib,
++  nlohmann_json,
++  utf8cpp,
++  libjpeg,
++  qpdf,
++  loguru-cpp,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "objprint";
-+  version = "0.2.3";
++  pname = "docling-parse";
++  version = "2.0.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "gaogaotiantian";
-+    repo = "objprint";
-+    rev = version;
-+    hash = "sha256-IGYjDdi3JzYk53ITVOhVnm9EDsa+4HXSVtVUE3wQWTo=";
++    owner = "DS4SD";
++    repo = "docling-parse";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-unXGmMp5xyRCqSoFmqcQAZOBzpE0EzgEEBIfZUHhRcQ=";
 +  };
 +
++  dontUseCmakeConfigure = true;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
 +  build-system = [
-+    setuptools
++    poetry-core
++  ];
++
++  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev utf8cpp}/include/utf8cpp";
++
++  buildInputs = [
++    pybind11
++    cxxopts
++    libjpeg
++    loguru-cpp
++    nlohmann_json
++    qpdf
++    utf8cpp
++    zlib
++  ];
++
++  env.USE_SYSTEM_DEPS = true;
++
++  cmakeFlags = [
++    "-DUSE_SYSTEM_DEPS=True"
++  ];
++
++  dependencies = [
++    tabulate
 +  ];
 +
 +  pythonImportsCheck = [
-+    "objprint"
++    "docling_parse"
 +  ];
 +
 +  nativeCheckInputs = [
@@ -57,22 +99,25 @@ index 000000000000..23460fe5ffc9
 +  ];
 +
 +  meta = {
-+    description = "Library that can print Python objects in human readable format";
-+    homepage = "https://github.com/gaogaotiantian/objprint";
-+    license = lib.licenses.asl20;
++    changelog = "https://github.com/DS4SD/docling-parse/blob/${src.rev}/CHANGELOG.md";
++    description = "Simple package to extract text with coordinates from programmatic PDFs";
++    homepage = "https://github.com/DS4SD/docling-parse";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ drupol ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8c3a6c28512f..167b7b1ecc5a 100644
+index 167b7b1ecc5a..4de1d05da5d8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9289,6 +9289,8 @@ self: super: with self; {
+@@ -3688,6 +3688,10 @@ self: super: with self; {
  
-   objexplore = callPackage ../development/python-modules/objexplore { };
+   dockerspawner = callPackage ../development/python-modules/dockerspawner { };
  
-+  objprint = callPackage ../development/python-modules/objprint { };
++  docling-parse = callPackage ../development/python-modules/docling-parse {
++    loguru-cpp = pkgs.loguru;
++  };
 +
-   objsize = callPackage ../development/python-modules/objsize { };
+   docloud = callPackage ../development/python-modules/docloud { };
  
-   objgraph = callPackage ../development/python-modules/objgraph {
+   docstr-coverage = callPackage ../development/python-modules/docstr-coverage { };

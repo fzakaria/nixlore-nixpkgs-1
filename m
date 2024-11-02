@@ -1,15 +1,17 @@
-From: "ndw" <ndw@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docbook-xsltng: init at 2.5.0
-Date: Sat, 02 Nov 2024 13:15:53 +0000
-Message-ID: <352804.c2452987259@nixpkgs.nixlore.dev>
-In-Reply-To: <352804@nixpkgs.nixlore.dev>
-References: <352804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubecm: 0.31.0 -> 0.32.0
+Date: Sat, 02 Nov 2024 13:16:12 +0000
+Message-ID: <352929.r2411250124@nixpkgs.nixlore.dev>
+In-Reply-To: <352929@nixpkgs.nixlore.dev>
+References: <352929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352804#issuecomment-2452987259
-X-GitHub-Login: ndw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352929#pullrequestreview-2411250124
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right. That's a bit more than I planned, but I can see the advantage of having a checkout get everything. I assume that you can run the git submodule commands before the network connections are blocked.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

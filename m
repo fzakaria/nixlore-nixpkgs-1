@@ -1,15 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oraclejdk_*: mark insecure and not updated
-Date: Sat, 02 Nov 2024 01:31:47 +0000
-Message-ID: <353034.merged.1730511107@nixpkgs.nixlore.dev>
-In-Reply-To: <353034@nixpkgs.nixlore.dev>
-References: <353034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] oraclejdk_*: mark insecure and not updated
+Date: Sat, 02 Nov 2024 01:32:14 +0000
+Message-ID: <353038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353034
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353038
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 528225f2d00a2c8fe851dfaaac578032e91ef08e.
+Bot-based backport to `release-24.05`, triggered by a label in #353034.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353038
+base-commit: acc2a23c96439823bc751e726b62a44d80cf76ee

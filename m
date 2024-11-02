@@ -1,75 +1,84 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] loguru: init at 2.1.0-unstable-2023-04-6
-Date: Sat, 02 Nov 2024 17:53:58 +0000
-Message-ID: <353183.patch.8639bd0a58b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python312Packages.mean-average-precision: init at 2024.01.05.0
+Date: Sat, 02 Nov 2024 17:53:59 +0000
+Message-ID: <353183.patch.5d377ab649b4@nixpkgs.nixlore.dev>
 In-Reply-To: <353183@nixpkgs.nixlore.dev>
 References: <353183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353183/commits/8639bd0a58b5f6405cfda4f3578f51adf664e386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353183/commits/5d377ab649b49ec60fa47db16ad655834c8ce9e3
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using the unstable version including `cmake` support.
 ---
- pkgs/by-name/lo/loguru/package.nix | 49 ++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/lo/loguru/package.nix
+ .../mean-average-precision/default.nix        | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mean-average-precision/default.nix
 
-diff --git a/pkgs/by-name/lo/loguru/package.nix b/pkgs/by-name/lo/loguru/package.nix
+diff --git a/pkgs/development/python-modules/mean-average-precision/default.nix b/pkgs/development/python-modules/mean-average-precision/default.nix
 new file mode 100644
-index 000000000000..84fe218859c7
+index 000000000000..24a4d65aaf67
 --- /dev/null
-+++ b/pkgs/by-name/lo/loguru/package.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/mean-average-precision/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
-+  stdenv,
++  buildPythonPackage,
 +  fetchFromGitHub,
-+  fetchpatch,
-+  cmake,
++  setuptools,
++  numpy,
++  pandas,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "loguru";
-+  version = "2.1.0-unstable-2023-04-06";
++buildPythonPackage rec {
++  pname = "mean-average-precision";
++  version = "2024.01.05.0";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "emilk";
-+    repo = "loguru";
-+    rev = "4adaa185883e3c04da25913579c451d3c32cfac1";
-+    hash = "sha256-NpMKyjCC06bC5B3xqgDr2NgA9RsPEeiWr9GbHrHHzZ8=";
++    owner = "bes-dev";
++    repo = "mean_average_precision";
++    rev = "refs/tags/${version}";
++    hash = "sha256-qo160L+oJsHERVOV0qdiRIZPMjvSlUmMTrAzThfrQSs=";
 +  };
 +
-+  patches = [
-+    # See https://github.com/emilk/loguru/issues/249
-+    # The following patches are coming from a fork and fix builds on Darwin
-+    # Hopefully they will be merged in the main repository soon.
-+    (fetchpatch {
-+      url = "https://github.com/virtuosonic/loguru/commit/e1ffdc4149083cc221d44b666a0f7e3ec4a87259.patch";
-+      hash = "sha256-fYdS8+qfgyj1J+T6H434jDGK/L+VYq+L22CQ7M/uiXE=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/virtuosonic/loguru/commit/743777bea361642349d4673e6a0a55912849c14f.patch";
-+      hash = "sha256-3FhH7zdkzHuXSirSCr8A3uHg8UpSfEM02AkR0ZSG0Yw=";
-+    })
++  build-system = [
++    setuptools
 +  ];
 +
-+  cmakeFlags = [
-+    "-DLOGURU_WITH_STREAMS=1"
++  dependencies = [
++    numpy
++    pandas
 +  ];
 +
-+  nativeBuildInputs = [
-+    cmake
++  pythonImportsCheck = [
++    "mean_average_precision"
 +  ];
++
++  # No tests
++  doCheck = false;
 +
 +  meta = {
-+    description = "Lightweight C++ logging library";
-+    homepage = "https://github.com/emilk/loguru";
-+    license = lib.licenses.unlicense;
++    description = "Mean Average Precision for Object Detection";
++    homepage = "https://github.com/bes-dev/mean_average_precision";
++    changelog = "https://github.com/bes-dev/mean_average_precision/blob/${version}/CHANGELOG.md";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ drupol ];
-+    platforms = lib.platforms.all;
 +  };
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 453d627ff5ea..f5ff04fc456a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7855,6 +7855,8 @@ self: super: with self; {
+ 
+   mdp = callPackage ../development/python-modules/mdp { };
+ 
++  mean-average-precision = callPackage ../development/python-modules/mean-average-precision { };
++
+   measurement = callPackage ../development/python-modules/measurement { };
+ 
+   meater-python = callPackage ../development/python-modules/meater-python { };

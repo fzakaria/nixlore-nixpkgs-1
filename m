@@ -1,15 +1,17 @@
-From: "fliiiix" <fliiiix@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kangaru: init at 4.3.2
-Date: Sat, 02 Nov 2024 16:50:59 +0000
-Message-ID: <349770.c2453046068@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 16:52:42 +0000
+Message-ID: <349770.r2411331180@nixpkgs.nixlore.dev>
 In-Reply-To: <349770@nixpkgs.nixlore.dev>
 References: <349770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349770#issuecomment-2453046068
-X-GitHub-Login: fliiiix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349770#pullrequestreview-2411331180
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-squashed and rebased to latest master
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

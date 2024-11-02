@@ -1,39 +1,30 @@
-From: "Alistair Grant" <alistairgrant@fastmail.com.au>
+From: "mosjek" <mosjek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] imagemagick: include configure.xml (#353169)
-Date: Sat, 02 Nov 2024 18:56:12 +0000
-Message-ID: <353197.patch.884f71f7d8ba@nixpkgs.nixlore.dev>
-In-Reply-To: <353197@nixpkgs.nixlore.dev>
-References: <353197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reckon: add missing runtime dependency
+Date: Sat, 02 Nov 2024 18:58:31 +0000
+Message-ID: <353194.c2453095665@nixpkgs.nixlore.dev>
+In-Reply-To: <353194@nixpkgs.nixlore.dev>
+References: <353194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353197/commits/884f71f7d8ba2cfc46746f68aeb3f130689972f2
-X-GitHub-Login: akgrant43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353194#issuecomment-2453095665
+X-GitHub-Login: mosjek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`magick -list configure` relies on the configuration file being in a
-known location.  Copy `configure.xml` to `share/ImageMagick-<version>/`,
-minus paths which may be in other outputs.
----
- pkgs/applications/graphics/ImageMagick/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+--------- Report for 'x86_64-linux' ---------
+1 package built:
+reckon
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index fd45ff16d257..aeb23e5761c2 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -120,8 +120,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postInstall = ''
-     (cd "$dev/include" && ln -s ImageMagick* ImageMagick)
-+    # Q16HDRI = 16 bit quantum depth with HDRI support, and is the default ImageMagick configuration
-+    # If the default is changed, or the derivation is modified to use a different configuration
-+    # this will need to be changed below.
-     moveToOutput "bin/*-config" "$dev"
-     moveToOutput "lib/ImageMagick-*/config-Q16HDRI" "$dev" # includes configure params
-+    configDestination=($out/share/ImageMagick-*)
-+    grep -v '/nix/store' $dev/lib/ImageMagick-*/config-Q16HDRI/configure.xml > $configDestination/configure.xml
-     for file in "$dev"/bin/*-config; do
-       substituteInPlace "$file" --replace pkg-config \
-         "PKG_CONFIG_PATH='$dev/lib/pkgconfig' '$(command -v $PKG_CONFIG)'"
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353194`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reckon

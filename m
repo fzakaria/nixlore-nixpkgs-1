@@ -1,15 +1,28 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: 3.13.7 -> 4.0.2
-Date: Sat, 02 Nov 2024 17:38:30 +0000
-Message-ID: <343151.closed.1730569110@nixpkgs.nixlore.dev>
-In-Reply-To: <343151@nixpkgs.nixlore.dev>
-References: <343151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] materia-theme-transparent: init at 0-unstable-2024-03-22
+Date: Sat, 02 Nov 2024 22:04:43 +0000
+Message-ID: <343373.rc1826861798@nixpkgs.nixlore.dev>
+In-Reply-To: <343373.r2411745758@nixpkgs.nixlore.dev>
+References: <343373@nixpkgs.nixlore.dev> <343373.r2411745758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343151
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343373#discussion_r1826861798
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/data/themes/materia-theme-transparent/default.nix b/pkgs/data/themes/materia-theme-transparent/default.nix
+> @@ -0,0 +1,24 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  materia-theme,
+> +}:
+> +materia-theme.overrideAttrs (oldAttrs: rec {
+> +  pname = "materia-theme-transparent";
+> +  version = "20210322";
+
+```suggestion
+  version = "0-unstable-2021-03-22";
+```

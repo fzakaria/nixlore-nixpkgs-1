@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansel: 0-unstable-2024-08-13 -> 0-unstable-2024-09-29
-Date: Sat, 02 Nov 2024 15:49:03 +0000
-Message-ID: <345346.merged.1730562543@nixpkgs.nixlore.dev>
-In-Reply-To: <345346@nixpkgs.nixlore.dev>
-References: <345346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mim-solvers: init at 0.0.5
+Date: Sat, 02 Nov 2024 17:53:52 +0000
+Message-ID: <345494.rc1826609609@nixpkgs.nixlore.dev>
+In-Reply-To: <345494.patch.f2800a6eb3b8@nixpkgs.nixlore.dev>
+References: <345494@nixpkgs.nixlore.dev> <345494.patch.f2800a6eb3b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345346
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345494#discussion_r1826609609
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d877d2ca4b361cee7dea28dc96e6d9d3b8d6623f.
+> diff --git a/pkgs/by-name/mi/mim-solvers/package.nix b/pkgs/by-name/mi/mim-solvers/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +      ""
+> +  '';
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    pkg-config
+> +  ];
+> +  buildInputs = lib.optional stdenv.isDarwin llvmPackages.openmp;
+
+```suggestion
+  buildInputs = lib.optional stdenv.hostPlatform.isDarwin llvmPackages.openmp;
+```

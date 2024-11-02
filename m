@@ -1,23 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.accelerate: Bump version 1.0.0 -> 1.1.0 and fix few things
-Date: Sat, 02 Nov 2024 21:13:26 +0000
-Message-ID: <353184.rc1826836864@nixpkgs.nixlore.dev>
-In-Reply-To: <353184.rc1826611830@nixpkgs.nixlore.dev>
-References: <353184@nixpkgs.nixlore.dev> <353184.rc1826611830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imagemagick: include configure.xml (#353169)
+Date: Sat, 02 Nov 2024 21:14:04 +0000
+Message-ID: <353197.c2453137716@nixpkgs.nixlore.dev>
+In-Reply-To: <353197@nixpkgs.nixlore.dev>
+References: <353197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353184#discussion_r1826836864
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353197#issuecomment-2453137716
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
-> @@ -113,6 +115,31 @@ buildPythonPackage rec {
->        "test_init_trackers"
->        "test_log"
->        "test_log_with_tensor"
-> +
-> +      # After enabling MPS in pytorch, these tests started failing
-
-using `++ lib.optionals stdenv.hostPlatform.isDarwin [ ... ];`.
+I think even if those FHS paths are replaced with their Nix equivalents, this is still a bad idea because it would establish a dependency from the `out` output on inputs' header files and such. `imagemagick` has a separate `dev` output for those dependencies.

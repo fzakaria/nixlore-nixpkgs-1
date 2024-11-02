@@ -1,49 +1,95 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: fix custom hardening settings when using `__structuredAttrs = true;`
-Date: Sat, 02 Nov 2024 14:51:16 +0000
-Message-ID: <353142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: fix custom hardening settings when using `__structuredAttrs = true;`
+Date: Sat, 02 Nov 2024 14:51:17 +0000
+Message-ID: <353142.patch.aaeeef5b6c78@nixpkgs.nixlore.dev>
+In-Reply-To: <353142@nixpkgs.nixlore.dev>
+References: <353142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353142/commits/aaeeef5b6c7848a7569cb7a1f651550d0e5f8327
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternative to #353131
+Replaces / Closes #353131
 
-cc @emilazy @wolfgangwalther
+A while ago `postgresql` switched to using structured attrs[1]. In the
+PR it was reported that this made postgresql notably slower when
+importing SQL dumps[2].
 
-## Things done
+After a bit of debugging it turned out that the hardening was entirely
+missing and the following combination of settings was the culprit:
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+    hardeningEnable = [ "pie" ];
+    __structuredAttrs = true;
 
+I.e. the combination of custom hardening settings and structured attrs.
+
+What happened here is that internally the default and enabled hardening
+flags get written into `NIX_HARDENING_ENABLE`. However, the value is a list
+and the setting is not in the `env` section. This means that in the
+structured-attrs case we get something like
+
+    declare -ax NIX_HARDENING_ENABLE=([0]="bindnow" [1]="format" [2]="fortify" [3]="fortify3" [4]="pic" [5]="relro" [6]="stackprotector" [7]="strictoverflow" [8]="zerocallusedregs" [9]="pie")
+
+i.e. an actual array rather than a string with all hardening flags being
+space-separated which is what the hardening code of the cc-wrapper
+expects[3].
+
+This only happens if `hardeningEnable` or `hardeningDisable` are
+explicitly set by a derivation: if none of those are set,
+`NIX_HARDENING_ENABLE` won't be set by `stdenv.mkDerivation` and the
+default hardening flags are configured by the setup hook of the
+cc-wrapper[4].
+
+In other words, this _only_ applies to derivations that have both custom
+hardening settings _and_ `__structuredAttrs = true;`.
+
+All values of `NIX_HARDENING_ENABLE` are well-known, so we don't have to
+worry about escaping issues. Just forcing it to a string by
+concatenating the list everytime solves the issue without additional
+issues like eval errors when inheriting `env` from a structuredAttrs
+derivation[5]. The price we're paying is a full rebuild.
+
+[1] https://github.com/NixOS/nixpkgs/pull/294504
+[2] https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-2451482522
+[3] https://github.com/NixOS/nixpkgs/blob/cf3e5d3744dc26c3498aa5dadfa0e078c632cede/pkgs/build-support/cc-wrapper/add-hardening.sh#L9
+[4] https://github.com/NixOS/nixpkgs/blob/cf3e5d3744dc26c3498aa5dadfa0e078c632cede/pkgs/build-support/cc-wrapper/setup-hook.sh#L114
+[5] https://github.com/NixOS/nixpkgs/pull/353131/commits/1e84a7fb95ba8770aca373efd95d1dc87ceef432
 ---
+ pkgs/stdenv/generic/make-derivation.nix | 2 +-
+ pkgs/test/cc-wrapper/hardening.nix      | 7 +++++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353142
-base-commit: d0c30789b9325a1931e6c90857012855358ef2cf
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index b2b6576c4acd..d4d5ee46638a 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -413,7 +413,7 @@ else let
+       enableParallelChecking = attrs.enableParallelChecking or true;
+       enableParallelInstalling = attrs.enableParallelInstalling or true;
+     } // optionalAttrs (hardeningDisable != [] || hardeningEnable != [] || stdenv.hostPlatform.isMusl) {
+-      NIX_HARDENING_ENABLE = enabledHardeningOptions;
++      NIX_HARDENING_ENABLE = builtins.concatStringsSep " " enabledHardeningOptions;
+     } // optionalAttrs (stdenv.hostPlatform.isx86_64 && stdenv.hostPlatform ? gcc.arch) {
+       requiredSystemFeatures = attrs.requiredSystemFeatures or [] ++ [ "gccarch-${stdenv.hostPlatform.gcc.arch}" ];
+     } // optionalAttrs (stdenv.buildPlatform.isDarwin) (
+diff --git a/pkgs/test/cc-wrapper/hardening.nix b/pkgs/test/cc-wrapper/hardening.nix
+index 270e9a2e8761..fb30d17841e3 100644
+--- a/pkgs/test/cc-wrapper/hardening.nix
++++ b/pkgs/test/cc-wrapper/hardening.nix
+@@ -178,6 +178,13 @@ in nameDrvAfterAttrName ({
+     ignorePie = false;
+   });
+ 
++  pieExplicitEnabledStructuredAttrs = brokenIf stdenv.hostPlatform.isStatic (checkTestBin (f2exampleWithStdEnv stdenv {
++    hardeningEnable = [ "pie" ];
++    __structuredAttrs = true;
++  }) {
++    ignorePie = false;
++  });
++
+   relROExplicitEnabled = checkTestBin (f2exampleWithStdEnv stdenv {
+     hardeningEnable = [ "relro" ];
+   }) {

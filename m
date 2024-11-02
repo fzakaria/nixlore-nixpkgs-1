@@ -1,278 +1,75 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] writableDirWrapper: init
-Date: Sat, 02 Nov 2024 10:58:37 +0000
-Message-ID: <353088.patch.8d94be204ee2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nox-assets: init at 2.0.0.20
+Date: Sat, 02 Nov 2024 10:58:38 +0000
+Message-ID: <353088.patch.5a25ee3300bb@nixpkgs.nixlore.dev>
 In-Reply-To: <353088@nixpkgs.nixlore.dev>
 References: <353088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353088/commits/8d94be204ee2d6470e352b754a6e17354ebc4a49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353088/commits/5a25ee3300bb8ae6db40df84e1a19c3712cdb3c9
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/wr/writableDirWrapper/package.nix | 116 ++++++++++++++++
- pkgs/by-name/wr/writableDirWrapper/wrapper.sh | 129 ++++++++++++++++++
- 2 files changed, 245 insertions(+)
- create mode 100644 pkgs/by-name/wr/writableDirWrapper/package.nix
- create mode 100644 pkgs/by-name/wr/writableDirWrapper/wrapper.sh
+ pkgs/by-name/no/nox-assets/package.nix | 50 ++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/no/nox-assets/package.nix
 
-diff --git a/pkgs/by-name/wr/writableDirWrapper/package.nix b/pkgs/by-name/wr/writableDirWrapper/package.nix
+diff --git a/pkgs/by-name/no/nox-assets/package.nix b/pkgs/by-name/no/nox-assets/package.nix
 new file mode 100644
-index 000000000000..73fab8edd30c
+index 000000000000..a3695779a6aa
 --- /dev/null
-+++ b/pkgs/by-name/wr/writableDirWrapper/package.nix
-@@ -0,0 +1,116 @@
++++ b/pkgs/by-name/no/nox-assets/package.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
-+  writeShellApplication,
-+  xorg,
-+  makeSetupHook,
-+
-+  makeWrapper,
++  stdenv,
++  requireFile,
++  gogUnpackHook,
 +}:
-+makeSetupHook {
-+  name = "writable-dir-wrapper";
 +
-+  propagatedBuildInputs = [
-+    makeWrapper
-+  ];
++stdenv.mkDerivation (finalAttrs: {
++  pname = "nox-assets";
++  version = "2.0.0.20";
 +
-+  substitutions = {
-+    lndir = lib.getExe xorg.lndir;
++  src = requireFile {
++    name = "setup_nox_${finalAttrs.version}.exe";
++    hash = "sha256-TbzPEzDb3cDAE0XbrReFnPy/bBEu0OWll0OFSRQKNwI=";
++    message = ''
++      In order to continue, you must first obtain a valid copy of Nox.
++
++      Please purchase the game on gog.com and download the Windows installer, or obtain it
++      from a physical copy.
++
++      Once you have the installer, please run either of the following commands and re-run the
++      installation:
++
++      Either
++        nix-store --add-fixed sha256 setup_nox_${finalAttrs.version}.exe
++      or
++        nix-prefetch-url --type sha256 file:///path/to/setup_nox_${finalAttrs.version}.exe
++    '';
 +  };
 +
-+} ./wrapper.sh
++  nativeBuildInputs = [ gogUnpackHook ];
 +
-+/**
-+  A wrapper for programs that require a writable directory to function, typically
-+  games or proprietary software that expect read-only resources to be placed alongside
-+  config files and state files (e.g. logs).
++  dontBuild = true;
++  dontFixup = true;
 +
-+  # Inputs
++  installPhase = ''
++    runHook preInstall
 +
-+  *`options`* (Attribute set)
++    cp -a app/. $out
 +
-+  : Set of options for the wrapper.
++    runHook postInstall
++  '';
 +
-+    `name` (String)
-+
-+    : File name of the wrapper.
-+
-+   `version` (String, _optional_)
-+
-+    : Version of the underlying program. When set, version checks will be enabled and existing links will be recreated if they belong to a different version.
-+
-+    `path` (String)
-+
-+    : Path of the directory that would hold the linked data.
-+
-+    `links` (List of attrsets, _optional_)
-+
-+    : List of links from a source directory to a directory relative to the output path.
-+
-+      `src` (String)
-+
-+      : Source directory of the link, usually from the Nix store.
-+
-+      `dst` (String, _optional_)
-+
-+      : Destination directory of the link.
-+
-+      : _Default:_ the output path.
-+
-+    `postLink` (String, _optional_)
-+
-+    : Command to run after (re-)linking. Since links are first created in a temporary directory, `postLink` can be used to remove or add files that will be copied to the output path (for example, when some files need to be excluded from the linked result).
-+
-+    `exec` (String)
-+
-+    : Command to run.
-+
-+    `flags` (List of strings, _optional_)
-+
-+    : The list of flags given to the command. ***Unescaped and can refer to Bash variables and perform shell substitutions.***
-+
-+  # Type
-+
-+  ```
-+  writableDirWrapper ::
-+    {
-+      name :: String;
-+      version? :: String;
-+      path :: String;
-+      links? :: [{ src :: String; dst? :: String }];
-+      postLink? :: String;
-+      exec :: String
-+    } -> Derivation
-+  ```
-+
-+  # Examples
-+  :::{.example}
-+  ## `pkgs.writableDirWrapper` usage example
-+
-+  ```nix
-+  {
-+    writableDirWrapper,
-+    hello,
-+  }:
-+  writableDirWrapper {
-+    name = "writable-hello";
-+    links = [
-+      {
-+        src = hello;
-+        dst = "hello";
-+      }
-+    ];
-+    postLink = ''
-+      echo "Hello world!" | base64 > hello.txt
-+    '';
-+    exec = ''
-+      ./hello/bin/hello --greeting=$(<"hello.txt")
-+    '';
-+  }
-+  ```
-+
-+  When built and run, this should output:
-+  ```console
-+  SGVsbG8gd29ybGQhCg==
-+  ```
-+  :::
-+*/
-diff --git a/pkgs/by-name/wr/writableDirWrapper/wrapper.sh b/pkgs/by-name/wr/writableDirWrapper/wrapper.sh
-new file mode 100644
-index 000000000000..57147a0a2210
---- /dev/null
-+++ b/pkgs/by-name/wr/writableDirWrapper/wrapper.sh
-@@ -0,0 +1,129 @@
-+# makeWritableDirWrapper EXECUTABLE OUT_PATH DIR ARGS
-+
-+# ARGS:
-+# --dont-track-version               : don't relink when version mismatches
-+#
-+# --post-link-run      COMMAND       : run command after linking
-+#
-+# --link               SRC DST       : link SRC to DST
-+
-+makeWritableDirWrapper() {
-+  local original="$1"; shift
-+  local wrapper="$1"; shift
-+  local dir="$1"; shift
-+  local postLinkRun dontTrackVersion
-+  local -A links
-+
-+  local makeWrapperParams=("$original" "$wrapper")
-+  while [[ "$#" -gt 0 ]]; do
-+    case "$1" in
-+      --post-link-run)
-+        postLinkRun="$2"; shift
-+        ;;
-+      --dont-track-version)
-+        dontTrackVersion=true
-+        ;;
-+      --link)
-+        src="$2"; shift
-+        dst="$2"; shift
-+        links["$src"]="$dst"
-+        ;;
-+      *) makeWrapperParams+=("$1") ;;
-+    esac
-+    shift
-+  done
-+
-+  local fragment=$(mktemp)
-+
-+  local unlinkCommands=()
-+  local linkCommands=()
-+  for src in "${!links[@]}"; do
-+    dst=${links[$src]}
-+    unlinkCommands+=("[[ -d \"$dir/$dst\" ]] && find \"$dir/$dst\" -type l -lname '$src' -delete;")
-+    linkCommands+=(
-+      "mkdir -p './$dst';"
-+      "@lndir@ -silent '$src' './$dst';"
-+    )
-+  done
-+
-+
-+  {
-+    cat <<EOF
-+unlink() {
-+  echo 'Removing existing file links'
-+  ${unlinkCommands[@]}
-+}
-+
-+link() {
-+  echo 'Linking files'
-+  mkdir -p "$dir"
-+EOF
-+
-+    if [[ -z "$dontTrackVersion" ]]; then
-+      echo "  echo '$version' > \"$dir/.$pname.version\""
-+    fi
-+
-+    # In case that postLink needs to remove some links to avoid conflict,
-+    # we first link everything into a temporary directory then move over
-+    cat <<EOF
-+  (
-+    cd \$(mktemp -d)
-+    ${linkCommands[@]}
-+    $postLinkRun
-+    cp -a ./. -t "$dir"
-+  )
-+}
-+
-+relink() {
-+  [[ -d "$dir" ]] && unlink
-+  link
-+}
-+
-+declare manuallyRelink
-+for arg in "\$@"; do
-+  case "\$arg" in
-+    --relink-files) manuallyRelink=true ;;
-+    *) args+=("\$arg") ;; # Passthrough all other args
-+  esac
-+done
-+set -- "\${args[@]}"
-+
-+if [[ -n "\$manuallyRelink" ]]; then
-+  echo "Manually relinking files"; relink
-+elif [[ ! -d "$dir" ]]; then
-+  echo "Directory $dir not found. Linking files..."; relink
-+EOF
-+
-+    if [[ -z "$dontTrackVersion" ]]; then
-+      cat <<EOF
-+elif [[ ! -e "$dir/.$name.version" ]]; then
-+  echo "Version file not found. Relinking files just to be safe..."; relink
-+elif [[ '$version' != "\$(<"$dir/.$pname.version")" ]]; then
-+  echo "Current version is not the same as the newest version ($version). Relinking files"; relink
-+EOF
-+    fi
-+
-+    echo "fi"
-+  } >> "$fragment"
-+
-+  makeWrapper "${makeWrapperParams[@]}"
-+
-+  # Inject after the shebang
-+  sed -i "1r $fragment" "$wrapper"
-+}
-+
-+# Syntax: wrapProgramInWritableDir <PROGRAM> <DIRECTORY> <MAKE-WRAPPER FLAGS...>
-+wrapProgramInWritableDir() {
-+    local prog="$1"
-+    local dir="$2"
-+    local hidden
-+
-+    assertExecutable "$prog"
-+
-+    hidden="$(dirname "$prog")/.$(basename "$prog")"-wrapped
-+    while [ -e "$hidden" ]; do
-+      hidden="${hidden}_"
-+    done
-+    mv "$prog" "$hidden"
-+    makeWritableDirWrapper "$hidden" "$prog" "$dir" --inherit-argv0 "${@:3}"
-+}
++  meta = {
++    description = "Assets for the game Nox";
++    homepage = "https://gog.com/game/nox";
++    license = with lib.licenses; [ unfree ];
++    maintainers = with lib.maintainers; [ pluiedev ];
++  };
++})

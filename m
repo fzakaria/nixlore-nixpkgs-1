@@ -1,17 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kimai, nixos/kimai: init at 2.24.0
-Date: Sat, 02 Nov 2024 20:40:26 +0000
-Message-ID: <353187.r2411715041@nixpkgs.nixlore.dev>
-In-Reply-To: <353187@nixpkgs.nixlore.dev>
-References: <353187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: disable xev{e,d} when under 7.1
+Date: Sat, 02 Nov 2024 20:40:47 +0000
+Message-ID: <353198.c2453121279@nixpkgs.nixlore.dev>
+In-Reply-To: <353198@nixpkgs.nixlore.dev>
+References: <353198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353187#pullrequestreview-2411715041
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353198#issuecomment-2453121279
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+It was added in https://github.com/NixOS/nixpkgs/pull/52453#issuecomment-450206408, “more codecs/containers for input and more processing possibilities, which seems sane for the rich video transcoder” – which I think would generally go against our modern advice.
 
-Please format the completely new files with `nixfmt` from `nixfmt-rfc-style` for the CI formatting check to be happy.
+@Atemu Does NVIDIA / AMD hardware‐accelerated encoding work with the stock FFmpeg? I think that’s the main thing we shouldn’t break, since I expect a lot of people will want fast encoding when using Handbrake. CUDA filters or whatever seem like something we can do without here.

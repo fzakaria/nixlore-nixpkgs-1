@@ -1,46 +1,58 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] miniflux: 2.2.0 -> 2.2.2
-Date: Sat, 02 Nov 2024 13:37:01 +0000
-Message-ID: <353122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] miniflux: 2.2.0 -> 2.2.1
+Date: Sat, 02 Nov 2024 13:37:02 +0000
+Message-ID: <353122.patch.92217a0870d0@nixpkgs.nixlore.dev>
+In-Reply-To: <353122@nixpkgs.nixlore.dev>
+References: <353122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353122/commits/92217a0870d0b5848f8b19edef142d09843e34fa
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Partial backport of #345383 (resolved conflict in `all-packages.nix`) and #352478.
-
-https://miniflux.app/releases/2.2.2.html
-
 https://miniflux.app/releases/2.2.1.html
-
-diff: https://github.com/miniflux/v2/compare/2.2.0...2.2.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 1ff2dee679c55363ecec39392136f07cc6dca893)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/353122
-base-commit: 4df2561800d1fb1be56d9d71cddb9a1079b688c2
+ pkgs/servers/miniflux/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix   | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/miniflux/default.nix b/pkgs/servers/miniflux/default.nix
+index 9e0e854435c8..75f69972fafd 100644
+--- a/pkgs/servers/miniflux/default.nix
++++ b/pkgs/servers/miniflux/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "miniflux";
+-  version = "2.2.0";
++  version = "2.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "miniflux";
+     repo = "v2";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-JE0sHxmvLGvbgOqH5f7OONAvP93dJLWLAbgTnlNHGHE=";
++    hash = "sha256-b4slACQl+3vDsioULVKscBhS8LvTxCUPDnO7GlT46CM=";
+   };
+ 
+-  vendorHash = "sha256-Y5FcKmvYMN9Q9/VpP8IWclFXt7gl61UiyPJ+Rdmlito=";
++  vendorHash = "sha256-PL5tc6MQRHloc3Dfw+FpWdqrXErFPjEb8RNPmHr7jSk=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 39aac77560e1..b585b161d23a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26189,7 +26189,7 @@ with pkgs;
+   azuredatastudio = callPackage ../applications/misc/azuredatastudio { };
+ 
+   miniflux = callPackage ../servers/miniflux {
+-    buildGoModule = buildGo122Module;
++    buildGoModule = buildGo123Module;
+   };
+ 
+   mir = callPackage ../servers/mir { };

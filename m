@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mugiwarix" <mugiwarix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.idna: 3.7 -> 3.8
-Date: Fri, 01 Nov 2024 21:04:51 +0000
-Message-ID: <337721.closed.1730495091@nixpkgs.nixlore.dev>
-In-Reply-To: <337721@nixpkgs.nixlore.dev>
-References: <337721@nixpkgs.nixlore.dev>
+Subject: Re: Burpsuite integrated browser doesn't work (unstable channel, version 2024.6.6)
+Date: Sat, 02 Nov 2024 12:06:43 +0000
+Message-ID: <338013.c2452969248@nixpkgs.nixlore.dev>
+In-Reply-To: <338013@nixpkgs.nixlore.dev>
+References: <338013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337721
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338013#issuecomment-2452969248
+X-GitHub-Login: mugiwarix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi @cryptoluks, I was using the #350767. However I updated to #350961 and now the built-in browser works!
+
+I can close the issue, thanks @cryptoluks, @rhysmdnz, @ttrssreal and @Mindavi.

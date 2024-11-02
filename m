@@ -1,13 +1,13 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ndcurves: init at 1.4.1
-Date: Sat, 02 Nov 2024 17:26:10 +0000
-Message-ID: <347703.rc1826605682@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 17:30:43 +0000
+Message-ID: <347703.rc1826606296@nixpkgs.nixlore.dev>
 In-Reply-To: <347703.rc1822455009@nixpkgs.nixlore.dev>
 References: <347703@nixpkgs.nixlore.dev> <347703.rc1822455009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347703#discussion_r1826605682
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347703#discussion_r1826606296
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = true;
 
-thanks, do you know which ones ? Or should I just avoid all tests on those platforms ?
+On x86_64-darwin: 8 - test-so3-smooth (Failed)
+On aarch64-linux: 1 - curves_tests (Failed)
+
+This is from the ofborg output. You can find it in the "Checks" tab.

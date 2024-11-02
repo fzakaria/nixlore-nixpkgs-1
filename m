@@ -1,47 +1,98 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tbs: 20240506 -> 20241026
-Date: Sat, 02 Nov 2024 11:50:31 +0000
-Message-ID: <353098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tbs: 20240506 -> 20241026
+Date: Sat, 02 Nov 2024 11:50:32 +0000
+Message-ID: <353098.patch.671e89b4db4c@nixpkgs.nixlore.dev>
+In-Reply-To: <353098@nixpkgs.nixlore.dev>
+References: <353098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353098/commits/671e89b4db4c7755ef7f78e9bbafdbdaba830bcd
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update kernel module tbs to the latest version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/tbs/default.nix | 40 +++++++++++++++++---------
+ 1 file changed, 27 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353098
-base-commit: 5c7d5fbce4f018d7451243b1ef24b9bc66aeb130
+diff --git a/pkgs/os-specific/linux/tbs/default.nix b/pkgs/os-specific/linux/tbs/default.nix
+index 31baf57a4eba..841e8501c4b0 100644
+--- a/pkgs/os-specific/linux/tbs/default.nix
++++ b/pkgs/os-specific/linux/tbs/default.nix
+@@ -1,28 +1,39 @@
+-{ stdenv, lib, fetchFromGitHub, kernel, kmod, patchutils, perlPackages }:
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  kernel,
++  kmod,
++  patchutils,
++  perlPackages,
++}:
+ let
+ 
+   media = fetchFromGitHub rec {
+     name = repo;
+     owner = "tbsdtv";
+     repo = "linux_media";
+-    rev = "d8d1ff33c0c47e34fe3e860b52b4d6c457520866";
+-    hash = "sha256-1Z9itZ5GFpfUeRtp5xTnS+I91LUZLDhsEcF2v8ThaCs=";
++    rev = "36ce48448be5dd42669a5199f61e85da1a68cf60";
++    hash = "sha256-fbb1ITcWymLoybA7VkfdpJmuRHKCP1s0CqLn0Rl2E2I=";
+   };
+ 
+   build = fetchFromGitHub rec {
+     name = repo;
+     owner = "tbsdtv";
+     repo = "media_build";
+-    rev = "8cd12a6e90999f3a341018812a5d66d7e6b30913";
+-    hash = "sha256-+I0NrML54ni37qgDHbRUQiLmmw/UZgXmoFoiDNDeH5A=";
++    rev = "0f49c76b80838ded04bd64c56af9e1f9b8ac1965";
++    hash = "sha256-S5g7OTBJjzClLfy6C0PJwUtukrqoCiIjyU26Yy26hDo=";
+   };
+ 
+ in
+ stdenv.mkDerivation {
+   pname = "tbs";
+-  version = "20240506-${kernel.version}";
++  version = "20241026-${kernel.version}";
+ 
+-  srcs = [ media build ];
++  srcs = [
++    media
++    build
++  ];
+   sourceRoot = build.name;
+ 
+   # https://github.com/tbsdtv/linux_media/wiki
+@@ -53,19 +64,22 @@ stdenv.mkDerivation {
+ 
+   hardeningDisable = [ "pic" ];
+ 
+-  nativeBuildInputs = [ patchutils kmod perlPackages.ProcProcessTable ]
+-    ++ kernel.moduleBuildDependencies;
++  nativeBuildInputs = [
++    patchutils
++    kmod
++    perlPackages.ProcProcessTable
++  ] ++ kernel.moduleBuildDependencies;
+ 
+   postInstall = ''
+     find $out/lib/modules/${kernel.modDirVersion} -name "*.ko" -exec xz {} \;
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.tbsdtv.com/";
+     description = "Linux driver for TBSDTV cards";
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ ck3d ];
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ ck3d ];
+     priority = -1;
+-    broken = kernel.kernelOlder "4.14" || kernel.kernelAtLeast "6.9";
++    broken = kernel.kernelOlder "4.14" || kernel.kernelAtLeast "6.12";
+   };
+ }

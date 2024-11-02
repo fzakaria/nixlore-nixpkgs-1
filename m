@@ -1,22 +1,339 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerogramme: mark as broken
-Date: Sat, 02 Nov 2024 10:09:27 +0000
-Message-ID: <352596.rc1826539712@nixpkgs.nixlore.dev>
-In-Reply-To: <352596.rc1826041139@nixpkgs.nixlore.dev>
-References: <352596@nixpkgs.nixlore.dev> <352596.rc1826041139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: do not allow version skew when cross-building gcc
+Date: Sat, 02 Nov 2024 10:16:55 +0000
+Message-ID: <352821.c2452944768@nixpkgs.nixlore.dev>
+In-Reply-To: <352821@nixpkgs.nixlore.dev>
+References: <352821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352596#discussion_r1826539712
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352821#issuecomment-2452944768
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ae/aerogramme/package.nix b/pkgs/by-name/ae/aerogramme/package.nix
-> @@ -50,5 +50,6 @@ rustPlatform.buildRustPackage rec {
->      maintainers = with lib.maintainers; [ supinie ];
->      mainProgram = "aerogramme";
->      platforms = lib.platforms.linux;
-> +    broken = true;
+## `nixpkgs-review` result
 
-@Aleksanaa Done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352821`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- himitsu-firefox
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :x: 1 package failed to build:
+
+- gnuk
+
+  :white_check_mark: 301 packages built:
+
+- appvm
+- armTrustedFirmwareTools
+- attic-client
+- attic-server
+- bonsai
+- bower2nix
+- bundix
+- busybox-sandbox-shell
+- busybox-sandbox-shell.debug
+- cabal2nix
+- cached-nix-shell
+- cachix (cachix.bin ,cachix.doc ,haskellPackages.cachix.bin)
+- colmena
+- common-updater-scripts
+- crate2nix
+- crystal2nix
+- devenv
+- disko
+- dub-to-nix
+- dxvk
+- dxvk.bin
+- dxvk.lib
+- dydisnix
+- exactaudiocopy
+- fusee-launcher
+- fusionInventory
+- getoptions
+- gns3-server
+- gns3-server.dist
+- hare
+- hare.man
+- hareHook
+- hareThirdParty.hare-compress
+- hareThirdParty.hare-ev
+- hareThirdParty.hare-json
+- hareThirdParty.hare-png
+- hareThirdParty.hare-ssh
+- hareThirdParty.hare-toml
+- haredo
+- haredo.man
+- haredoc
+- haredoc.man
+- harmonia
+- haskellPackages.cabal2nix-unstable
+- haskellPackages.cachix
+- haskellPackages.cachix.doc
+- haskellPackages.cli-nix
+- haskellPackages.cli-nix.doc
+- haskellPackages.hercules-ci-agent
+- haskellPackages.hercules-ci-agent.doc
+- haskellPackages.hercules-ci-cli
+- haskellPackages.hercules-ci-cli.doc
+- haskellPackages.hercules-ci-cnix-expr
+- haskellPackages.hercules-ci-cnix-expr.doc
+- haskellPackages.hercules-ci-cnix-store
+- haskellPackages.hercules-ci-cnix-store.doc
+- haskellPackages.niv
+- haskellPackages.niv.bin
+- haskellPackages.niv.data
+- haskellPackages.niv.doc
+- haskellPackages.nix-paths
+- haskellPackages.nix-paths.doc
+- haskellPackages.nix-serve-ng
+- haskellPackages.nix-serve-ng.doc
+- haskellPackages.nix-thunk
+- haskellPackages.nix-thunk.doc
+- haskellPackages.nvfetcher
+- haskellPackages.nvfetcher.doc
+- haskellPackages.update-nix-fetchgit
+- haskellPackages.update-nix-fetchgit.doc
+- hci
+- hercules-ci-agent
+- himitsu
+- home-manager
+- hydra
+- iscc
+- klipper-firmware
+- klipper-flash
+- libnixxml
+- lix (lixVersions.latest ,lixVersions.lix_2_91 ,lixVersions.stable)
+- lix.debug (lixVersions.latest.debug ,lixVersions.lix_2_91.debug ,lixVersions.stable.debug)
+- lix.dev (lixVersions.latest.dev ,lixVersions.lix_2_91.dev ,lixVersions.stable.dev)
+- lix.devdoc (lixVersions.latest.devdoc ,lixVersions.lix_2_91.devdoc ,lixVersions.stable.devdoc)
+- lix.doc (lixVersions.latest.doc ,lixVersions.lix_2_91.doc ,lixVersions.stable.doc)
+- lix.man (lixVersions.latest.man ,lixVersions.lix_2_91.man ,lixVersions.stable.man)
+- lixStatic
+- lixStatic.dev
+- lixVersions.lix_2_90
+- lixVersions.lix_2_90.debug
+- lixVersions.lix_2_90.dev
+- lixVersions.lix_2_90.devdoc
+- lixVersions.lix_2_90.doc
+- lixVersions.lix_2_90.man
+- lua51Packages.luarocks-nix
+- luarocks-nix (luaPackages.luarocks-nix)
+- lua53Packages.luarocks-nix
+- lua54Packages.luarocks-nix
+- luajitPackages.luarocks-nix
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- nil
+- nim_lk
+- nitrokey-trng-rs232-firmware
+- niv (niv.bin ,niv.data)
+- nix (nixVersions.latest ,nixVersions.nix_2_24 ,nixVersions.stable)
+- nix-bundle
+- nix-direnv
+- nix-du
+- nix-eval-jobs
+- nix-fast-build
+- nix-fast-build.dist
+- nix-index
+- nix-init
+- nix-inspect
+- nix-pin
+- nix-plugin-pijul
+- nix-plugins
+- nix-prefetch
+- nix-prefetch-bzr
+- nix-prefetch-cvs
+- nix-prefetch-docker
+- nix-prefetch-git
+- nix-prefetch-hg
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-required-mounts
+- nix-required-mounts.dist
+- nix-serve
+- nix-serve-ng
+- nix-template
+- nix-unit
+- nix-update
+- nix-update-source
+- nix-update-source.dist
+- nix-update.dist
+- nix-visualize
+- nix-visualize.dist
+- nix-web
+- nix.debug (nixVersions.latest.debug ,nixVersions.nix_2_24.debug ,nixVersions.stable.debug)
+- nix.dev (nixVersions.latest.dev ,nixVersions.nix_2_24.dev ,nixVersions.stable.dev)
+- nix.doc (nixVersions.latest.doc ,nixVersions.nix_2_24.doc ,nixVersions.stable.doc)
+- nix.man (nixVersions.latest.man ,nixVersions.nix_2_24.man ,nixVersions.stable.man)
+- nixStatic
+- nixStatic.dev
+- nixStatic.doc
+- nixStatic.man
+- nixVersions.git
+- nixVersions.git.debug
+- nixVersions.git.dev
+- nixVersions.git.doc
+- nixVersions.git.man
+- nixVersions.minimum (nixVersions.nix_2_3)
+- nixVersions.minimum.debug (nixVersions.nix_2_3.debug)
+- nixVersions.minimum.dev (nixVersions.nix_2_3.dev)
+- nixVersions.minimum.doc (nixVersions.nix_2_3.doc)
+- nixVersions.minimum.man (nixVersions.nix_2_3.man)
+- nixVersions.nix_2_18
+- nixVersions.nix_2_18.debug
+- nixVersions.nix_2_18.dev
+- nixVersions.nix_2_18.doc
+- nixVersions.nix_2_18.man
+- nixVersions.nix_2_19
+- nixVersions.nix_2_19.debug
+- nixVersions.nix_2_19.dev
+- nixVersions.nix_2_19.doc
+- nixVersions.nix_2_19.man
+- nixVersions.nix_2_20
+- nixVersions.nix_2_20.debug
+- nixVersions.nix_2_20.dev
+- nixVersions.nix_2_20.doc
+- nixVersions.nix_2_20.man
+- nixVersions.nix_2_21
+- nixVersions.nix_2_21.debug
+- nixVersions.nix_2_21.dev
+- nixVersions.nix_2_21.doc
+- nixVersions.nix_2_21.man
+- nixVersions.nix_2_22
+- nixVersions.nix_2_22.debug
+- nixVersions.nix_2_22.dev
+- nixVersions.nix_2_22.doc
+- nixVersions.nix_2_22.man
+- nixVersions.nix_2_23
+- nixVersions.nix_2_23.debug
+- nixVersions.nix_2_23.dev
+- nixVersions.nix_2_23.doc
+- nixVersions.nix_2_23.man
+- nixci
+- nixd
+- nixos-anywhere
+- nixos-generators
+- nixos-install
+- nixos-option
+- nixos-rebuild
+- nixos-shell
+- nixpkgs-hammering
+- nixpkgs-manual
+- nixpkgs-review
+- nixpkgs-review.dist
+- nixt
+- nixt.dev
+- nixtract
+- node2nix
+- npins
+- nuget-to-nix
+- nurl
+- nvfetcher
+- opentrack
+- outline
+- pipelight
+- pkgsStatic.stdenv
+- playonlinux
+- prefetch-yarn-deps
+- python311Packages.nix-kernel
+- python311Packages.nix-kernel.dist
+- python311Packages.nixpkgs
+- python311Packages.nixpkgs.dist
+- python311Packages.pythonix
+- python312Packages.nix-kernel
+- python312Packages.nix-kernel.dist
+- python312Packages.nixpkgs
+- python312Packages.nixpkgs.dist
+- python312Packages.pythonix
+- q4wine
+- qmk
+- qmk.dist
+- sbomnix
+- sbomnix.dist
+- simavr
+- sonarr
+- spike
+- swiftpm2nix (swiftPackages.swiftpm2nix)
+- synthesia
+- terranix
+- tests.devShellTools.nixos
+- tests.haskell.cabalSdist.hercules-ci-cnix-store
+- tests.haskell.cabalSdist.hercules-ci-cnix-store.doc
+- tests.makeBinaryWrapper
+- tests.pkg-config.defaultPkgConfigPackages.nix-cmd
+- tests.pkg-config.defaultPkgConfigPackages.nix-expr
+- tests.pkg-config.defaultPkgConfigPackages.nix-main
+- tests.pkg-config.defaultPkgConfigPackages.nix-store
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+- treecat
+- treecat.man
+- typescript-language-server
+- update-nix-fetchgit
+- update-python-libraries
+- vimPluginsUpdater
+- virt-v2v
+- vkd3d
+- vkd3d-proton
+- vkd3d-proton.dev
+- vkd3d.dev
+- vkd3d.lib
+- vulnix
+- vulnix.dist
+- vulnix.doc
+- vulnix.man
+- winbox (winbox3)
+- wine (winePackages.full ,winePackages.stableFull)
+- wine-staging (winePackages.stagingFull)
+- wine-wayland (winePackages.waylandFull)
+- wine64 (wine64Packages.full ,wine64Packages.stableFull)
+- wine64Packages.base (wine64Packages.stable)
+- wine64Packages.staging
+- wine64Packages.stagingFull
+- wine64Packages.unstable
+- wine64Packages.unstableFull
+- wine64Packages.wayland
+- wine64Packages.waylandFull
+- winePackages.base (winePackages.stable)
+- winePackages.staging
+- winePackages.unstable
+- winePackages.unstableFull
+- winePackages.wayland
+- wineWow64Packages.base (wineWow64Packages.stable)
+- wineWow64Packages.full (wineWow64Packages.stableFull)
+- wineWow64Packages.minimal
+- wineWow64Packages.staging
+- wineWow64Packages.stagingFull
+- wineWow64Packages.unstable
+- wineWow64Packages.unstableFull
+- wineWow64Packages.wayland
+- wineWow64Packages.waylandFull
+- wineWowPackages.base (wineWowPackages.stable)
+- wineWowPackages.full (wineWowPackages.stableFull)
+- wineWowPackages.staging
+- wineWowPackages.stagingFull
+- wineWowPackages.unstable
+- wineWowPackages.unstableFull
+- wineWowPackages.wayland
+- wineWowPackages.waylandFull
+- wineasio
+- wp4nix
+- yabridge
+- yabridgectl
+- yarn2nix
+- zon2nix

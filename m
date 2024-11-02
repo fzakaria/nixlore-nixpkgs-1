@@ -1,15 +1,17 @@
-From: "ndw" <ndw@users.noreply.github.com>
+From: "stehessel" <stehessel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docbook-xsltng: init at 2.5.0
-Date: Sat, 02 Nov 2024 09:47:22 +0000
-Message-ID: <352804.c2452937766@nixpkgs.nixlore.dev>
-In-Reply-To: <352804@nixpkgs.nixlore.dev>
-References: <352804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osv-scanner: 1.9.0 -> 1.9.1
+Date: Sat, 02 Nov 2024 09:47:25 +0000
+Message-ID: <352967.r2411224511@nixpkgs.nixlore.dev>
+In-Reply-To: <352967@nixpkgs.nixlore.dev>
+References: <352967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352804#issuecomment-2452937766
-X-GitHub-Login: ndw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352967#pullrequestreview-2411224511
+X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the fact that the test suite needs to download `XSpec` also going to be problematic?
+Approved.
+
+Reviewed-by: stehessel <stehessel@users.noreply.github.com>

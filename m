@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "xddxdd" <xddxdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zelda64recomp: init at 1.2.2
-Date: Sat, 02 Nov 2024 00:31:58 +0000
-Message-ID: <313013.c2452754409@nixpkgs.nixlore.dev>
-In-Reply-To: <313013@nixpkgs.nixlore.dev>
-References: <313013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudpan189-go: init at 0.1.3
+Date: Sat, 02 Nov 2024 04:03:35 +0000
+Message-ID: <312964.c2452847639@nixpkgs.nixlore.dev>
+In-Reply-To: <312964@nixpkgs.nixlore.dev>
+References: <312964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313013#issuecomment-2452754409
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312964#issuecomment-2452847639
+X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This again. [#313013 (comment)](https://github.com/NixOS/nixpkgs/pull/313013#discussion_r1721042321)
-
-You need a No-Intro dump of the game ROM. Obviously can't link it here.
+Rebased on latest master and fixed building by using Go 1.22.

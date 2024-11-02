@@ -1,27 +1,17 @@
-From: "nipeharefa" <nipeharefa@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deepsource: init at 0.8.6
-Date: Sat, 02 Nov 2024 09:35:17 +0000
-Message-ID: <324286.rc1826534916@nixpkgs.nixlore.dev>
-In-Reply-To: <324286.rc1826534299@nixpkgs.nixlore.dev>
-References: <324286@nixpkgs.nixlore.dev> <324286.rc1826534299@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 10:21:50 +0000
+Message-ID: <324286.r2411228529@nixpkgs.nixlore.dev>
+In-Reply-To: <324286@nixpkgs.nixlore.dev>
+References: <324286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324286#discussion_r1826534916
-X-GitHub-Login: nipeharefa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324286#pullrequestreview-2411228529
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deepsource/package.nix b/pkgs/by-name/de/deepsource/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  versionCheckHook,
-> +}:
-> +
-> +buildGoModule rec {
-> +  pname = "deepsource";
-> +  version = "0.8.6";
-> +
-> +  nativeBuildInputs = [ installShellFiles ];
+Approved.
 
-hi, @Aleksanaa fixed
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

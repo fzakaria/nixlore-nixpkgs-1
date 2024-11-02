@@ -1,20 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/docker: keep live-restore disabled by default
-Date: Sat, 02 Nov 2024 17:18:27 +0000
-Message-ID: <348983.rc1826604665@nixpkgs.nixlore.dev>
-In-Reply-To: <348983.patch.a96e4d9bfe33@nixpkgs.nixlore.dev>
-References: <348983@nixpkgs.nixlore.dev> <348983.patch.a96e4d9bfe33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kpcli: KDBX 4 support
+Date: Sat, 02 Nov 2024 21:57:54 +0000
+Message-ID: <348984.r2411745073@nixpkgs.nixlore.dev>
+In-Reply-To: <348984@nixpkgs.nixlore.dev>
+References: <348984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348983#discussion_r1826604665
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348984#pullrequestreview-2411745073
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-> @@ -269,6 +274,7 @@ in
->  
->    imports = [
+Approved.
 
-Why is that at the end and not between options and config?
+LGTM, thanks!
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>

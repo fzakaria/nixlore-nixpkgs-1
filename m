@@ -1,30 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_ahoviewer_1.6.5_=E2=86=92_2.0.0-beta?=
-Date: Sat, 02 Nov 2024 08:31:41 +0000
-Message-ID: <353067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.56.2 -> 0.57.0
+Date: Sat, 02 Nov 2024 08:39:00 +0000
+Message-ID: <353066.c2452922253@nixpkgs.nixlore.dev>
+In-Reply-To: <353066@nixpkgs.nixlore.dev>
+References: <353066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353067
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353066#issuecomment-2452922253
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: ahoviewer
-- Latest released version: [2.0.0-beta](https://github.com/ahodesuka/ahoviewer/releases/tag/2.0.0-beta)
+## `nixpkgs-review` result
 
-- Current version on the unstable channel: 1.6.5
-- Current version on the stable/release channel: 1.6.5
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@xzfc
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+Command: `nixpkgs-review pr 353066`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/353067
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trivy

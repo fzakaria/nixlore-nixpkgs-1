@@ -1,17 +1,23 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-cursors: 1.0.0 -> 1.0.1
-Date: Sat, 02 Nov 2024 18:00:18 +0000
-Message-ID: <353053.r2411514518@nixpkgs.nixlore.dev>
-In-Reply-To: <353053@nixpkgs.nixlore.dev>
-References: <353053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] The OracleJDK Dehaunting
+Date: Sat, 02 Nov 2024 18:07:07 +0000
+Message-ID: <353043.rc1826612074@nixpkgs.nixlore.dev>
+In-Reply-To: <353043.rc1826498551@nixpkgs.nixlore.dev>
+References: <353043@nixpkgs.nixlore.dev> <353043.rc1826498551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353053#pullrequestreview-2411514518
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353043#discussion_r1826612074
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/office/docear/default.nix b/pkgs/applications/office/docear/default.nix
+> @@ -13,7 +13,7 @@ stdenv.mkDerivation {
+>    };
+>  
+>    nativeBuildInputs = [ makeWrapper ];
+> -  buildInputs = [ oraclejre ];
+> +  buildInputs = [ jre8 ];
 
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+Dropped as of the latest push, thank you for adding it in the first place ❤️

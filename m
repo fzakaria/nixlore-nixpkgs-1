@@ -1,15 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.certbot-dns-google: fix build
-Date: Sat, 02 Nov 2024 04:51:39 +0000
-Message-ID: <352664.merged.1730523099@nixpkgs.nixlore.dev>
-In-Reply-To: <352664@nixpkgs.nixlore.dev>
-References: <352664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] python3Packages.{langchain,langgraph}-* fix build errors introduced by mass update
+Date: Sat, 02 Nov 2024 04:53:57 +0000
+Message-ID: <353002.c2452866255@nixpkgs.nixlore.dev>
+In-Reply-To: <353002@nixpkgs.nixlore.dev>
+References: <353002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352664
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353002#issuecomment-2452866255
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c013e8c1dab10df4895adde4e58706378233ab7c.
+Build failure causes:
+- sagemaker -- fix in #352444 
+- mmcv -- No PR found
+- mmengine -- No PR found
+
+One or more of the above is a prerequisite for langgraph to build. However, langgraph builds fine from the command line, just not in nixpkgs-review.

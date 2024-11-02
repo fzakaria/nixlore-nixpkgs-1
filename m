@@ -1,40 +1,38 @@
-From: "Matthew Brunelle" <ciferkey@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xivlauncher 1.1.0 -> 1.1.1
-Date: Sat, 02 Nov 2024 15:31:23 +0000
-Message-ID: <353151.patch.d4997d086824@nixpkgs.nixlore.dev>
-In-Reply-To: <353151@nixpkgs.nixlore.dev>
-References: <353151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix custom hardening settings when using `__structuredAttrs = true;`
+Date: Sat, 02 Nov 2024 15:31:26 +0000
+Message-ID: <353142.c2453024220@nixpkgs.nixlore.dev>
+In-Reply-To: <353142@nixpkgs.nixlore.dev>
+References: <353142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353151/commits/d4997d0868243c612344b06cb086556e68e543ae
-X-GitHub-Login: ciferkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353142#issuecomment-2453024220
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xi/xivlauncher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > pkgs/build-support/bintools-wrapper/add-hardening.sh:for flag in ${NIX_HARDENING_ENABLE_@suffixSalt@-}; do
+> 
+> This is the line we're currently fixing.
 
-diff --git a/pkgs/by-name/xi/xivlauncher/package.nix b/pkgs/by-name/xi/xivlauncher/package.nix
-index 86fb36532711..5eeb5fb5738b 100644
---- a/pkgs/by-name/xi/xivlauncher/package.nix
-+++ b/pkgs/by-name/xi/xivlauncher/package.nix
-@@ -3,7 +3,7 @@
- , useSteamRun ? true }:
- 
- let
--  rev = "1.1.0";
-+  rev = "1.1.1";
- in
-   buildDotnetModule rec {
-     pname = "XIVLauncher";
-@@ -13,7 +13,7 @@ in
-       owner = "goatcorp";
-       repo = "XIVLauncher.Core";
-       inherit rev;
--      hash = "sha256-vf9cGY+JvMBpQliS1LDmbWjtAbXByrIeXThKtJGQrO8=";
-+      hash = "sha256-gXec5Btnm/9M7jgPdrnLn8im0jCdLCJjsEBPpuCNz2I=";
-       fetchSubmodules = true;
-     };
- 
+No, I omitted the line we are fixing already. This is exactly the same lin in a different file.
+
+> > pkgs/build-support/bintools-wrapper/add-flags.sh:    NIX_HARDENING_ENABLE
+> 
+> Hmm, this will indeed break (I think). Will look into it.
+
+I started to look into that, but I really don't get what `mangleVarList` does and can't tell whether it's affected or not.
+
+> Regarding the rest: what's the suggested course of action here? These will need to be touched when structuredAttrs=true is the new default or shall we do that earlier (haven't thought about the how though).
+
+I'd say we don't need to touch anything that isn't structuredAttrs=true right now. We can do that later. Many of those seem to be specific to that derivation, so not critical until that derivation becomes structured.
+
+We should still look into those two, though:
+
+```
+pkgs/build-support/go/module.nix:      if [[ $NIX_HARDENING_ENABLE =~ "pie" ]]; then
+pkgs/build-support/go/package.nix:      if [[ $NIX_HARDENING_ENABLE =~ "pie" ]]; then
+```
+
+It could very well be that some go modules/packages are built with structuredAttrs on, in which case this is relevant, I think.

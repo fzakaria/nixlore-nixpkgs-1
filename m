@@ -1,27 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages: don't depend on setup hooks' bash eval
-Date: Sat, 02 Nov 2024 23:41:26 +0000
-Message-ID: <352976.rc1826872853@nixpkgs.nixlore.dev>
-In-Reply-To: <352976.rc1826637037@nixpkgs.nixlore.dev>
-References: <352976@nixpkgs.nixlore.dev> <352976.rc1826637037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morewaita-icon-theme: 45 -> 47.1
+Date: Sat, 02 Nov 2024 23:53:10 +0000
+Message-ID: <353026.r2411756157@nixpkgs.nixlore.dev>
+In-Reply-To: <353026@nixpkgs.nixlore.dev>
+References: <353026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352976#discussion_r1826872853
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353026#pullrequestreview-2411756157
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
-> @@ -54,7 +54,7 @@ buildPythonPackage rec {
->      msgpack
->    ];
->  
-> -  pytestFlagsArray = [ "$out/${python.sitePackages}/numcodecs" ];
-> +  preCheck = "cd $out";
+Approved.
 
-After reading through that ticket, I conclude that `cd $out` like that is a common enough pattern to justify using it here. To fix this pattern, the change proposed in #255262 would have to be done, but that's a lot bigger of a task.
+This works for me!
 
-I think this is still a step in the right direction, because we go away from bash eval in `pytestFlagsArray`.
-
-WDYT @ShamrockLee?
+Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>

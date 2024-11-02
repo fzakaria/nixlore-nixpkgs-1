@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/40] azure-cli-extensions.scvmm: 1.1.1 -> 1.1.2
-Date: Sat, 02 Nov 2024 11:36:22 +0000
-Message-ID: <353094.patch.6eca72a9643b@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/40] azure-cli-extensions.maintenance: 1.6.0 -> 1.7.0b1
+Date: Sat, 02 Nov 2024 11:36:23 +0000
+Message-ID: <353094.patch.76de7c0b2327@nixpkgs.nixlore.dev>
 In-Reply-To: <353094@nixpkgs.nixlore.dev>
 References: <353094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353094/commits/6eca72a9643bab6f2fe370fb5447df0c3aa19c12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353094/commits/76de7c0b23277be5da2111122360b368914f1658
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index c81708b03b72..62a9a6b04bb5 100644
+index 62a9a6b04bb5..b7f7582fecde 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -918,9 +918,9 @@
+@@ -645,9 +645,9 @@
    },
-   "scvmm": {
-     "pname": "scvmm",
--    "version": "1.1.1",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/scvmm-1.1.1-py2.py3-none-any.whl",
--    "hash": "sha256-fXBFeLxetguBBd4LSpJBdlgaTPL9FisIltgSRvf3Omg=",
-+    "version": "1.1.2",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/scvmm-1.1.2-py2.py3-none-any.whl",
-+    "hash": "sha256-sbLmbA/wV5dtSPGKQ5YPT/WAK1UC6ebS1aXY8bTotvI=",
-     "description": "Microsoft Azure Command-Line Tools SCVMM Extension"
+   "maintenance": {
+     "pname": "maintenance",
+-    "version": "1.6.0",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/maintenance-1.6.0-py3-none-any.whl",
+-    "hash": "sha256-Orai2sSLpxsovI7gXSVNqnK2L4TdqVN0n6YhqAyjmuU=",
++    "version": "1.7.0b1",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/maintenance-1.7.0b1-py3-none-any.whl",
++    "hash": "sha256-cZmLfV3nIjxeKuehwARFtBHROaAjh2+EeI9R8fUQsts=",
+     "description": "Microsoft Azure Command-Line Tools MaintenanceManagementClient Extension"
    },
-   "self-help": {
+   "managedccfs": {

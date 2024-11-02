@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] go-chromecast: fix build by using `buildGo122Module`
-Date: Sat, 02 Nov 2024 11:38:12 +0000
-Message-ID: <353037.rc1826552769@nixpkgs.nixlore.dev>
-In-Reply-To: <353037.patch.a8214534fd42@nixpkgs.nixlore.dev>
-References: <353037@nixpkgs.nixlore.dev> <353037.patch.a8214534fd42@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 11:39:12 +0000
+Message-ID: <353037.rc1826552944@nixpkgs.nixlore.dev>
+In-Reply-To: <353037.rc1826552769@nixpkgs.nixlore.dev>
+References: <353037@nixpkgs.nixlore.dev> <353037.rc1826552769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353037#discussion_r1826552769
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353037#discussion_r1826552944
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.asl20;
 > +    maintainers = [ ];
 
-Would you like to maintain this package?
+I don't have a chromecast, just wanting to help with ZHF :man_shrugging:

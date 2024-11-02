@@ -1,116 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.fabric: enable tests
-Date: Sat, 02 Nov 2024 14:15:34 +0000
-Message-ID: <353133.patch.06075b439cbd@nixpkgs.nixlore.dev>
-In-Reply-To: <353133@nixpkgs.nixlore.dev>
-References: <353133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.xformers: 0.0.23.post1 -> 0.0.28.post3
+Date: Sat, 02 Nov 2024 14:18:16 +0000
+Message-ID: <353134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353133/commits/06075b439cbd1ff24c75948608e5f1f0d97691d8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353134
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- refactor
----
- .../python-modules/fabric/default.nix         | 55 ++++++++++++-------
- 1 file changed, 34 insertions(+), 21 deletions(-)
+Diff: https://github.com/facebookresearch/xformers/compare/refs/tags/v0.0.23.post1...v0.0.28.post3
 
-diff --git a/pkgs/development/python-modules/fabric/default.nix b/pkgs/development/python-modules/fabric/default.nix
-index 001abb7883a8..173a596f0c89 100644
---- a/pkgs/development/python-modules/fabric/default.nix
-+++ b/pkgs/development/python-modules/fabric/default.nix
-@@ -1,58 +1,71 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
--  cryptography,
-   decorator,
-+  deprecated,
-+  fetchPypi,
-+  icecream,
-   invoke,
-   mock,
-   paramiko,
--  pytestCheckHook,
-   pytest-relaxed,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "fabric";
-   version = "3.2.2";
--  format = "setuptools";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-h4PKQuOwB28IsmkBqsa52bHxnEEAdOesz6uQLBhP9KM=";
-   };
- 
--  # only relevant to python < 3.4
--  postPatch = ''
--    substituteInPlace setup.py \
--        --replace ', "pathlib2"' ' '
--  '';
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     invoke
-     paramiko
--    cryptography
-+    deprecated
-     decorator
-   ];
- 
-   nativeCheckInputs = [
--    pytestCheckHook
--    pytest-relaxed
-+    icecream
-     mock
-+    pytest-relaxed
-+    pytestCheckHook
-   ];
- 
--  # ==================================== ERRORS ====================================
--  # ________________________ ERROR collecting test session _________________________
--  # Direct construction of SpecModule has been deprecated, please use SpecModule.from_parent
--  # See https://docs.pytest.org/en/stable/deprecations.html#node-construction-changed-to-node-from-parent for more details.
--  doCheck = false;
-+  pytestFlagsArray = [ "tests/*.py" ];
- 
-   pythonImportsCheck = [ "fabric" ];
- 
--  meta = with lib; {
-+  disabledTests = [
-+    # Tests are out-dated
-+    "calls_RemoteShell_run_with_all_kwargs_and_returns_its_result"
-+    "executes_arguments_on_contents_run_via_threading"
-+    "expect"
-+    "from_v1"
-+    "honors_config_system_for_allowed_kwargs"
-+    "llows_disabling_remote_mode_preservation"
-+    "load"
-+    "preserves_remote_mode_by_default"
-+    "proxy_jump"
-+    "raises_TypeError_for_disallowed_kwargs"
-+  ];
-+
-+  meta = {
-     description = "Pythonic remote execution";
--    mainProgram = "fab";
-     homepage = "https://www.fabfile.org/";
--    license = licenses.bsd2;
-+    changelog = "https://www.fabfile.org/changelog.html";
-+    license = lib.licenses.bsd2;
-     maintainers = [ ];
-+    mainProgram = "fab";
-   };
- }
+Changelog: https://github.com/facebookresearch/xformers/blob/0.0.28.post3/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353134
+base-commit: 520015d029650366db7a57f365bdb1f6024576db

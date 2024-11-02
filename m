@@ -1,31 +1,19 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "taha-yassine" <taha-yassine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yabai: refactor new sdk pattern; switch to apple-sdk_15; 7.1.4 -> 7.1.5
-Date: Sat, 02 Nov 2024 16:05:30 +0000
-Message-ID: <352621.c2453032908@nixpkgs.nixlore.dev>
-In-Reply-To: <352621@nixpkgs.nixlore.dev>
-References: <352621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] posting: init at 2.0.1
+Date: Sat, 02 Nov 2024 16:08:25 +0000
+Message-ID: <352663.c2453033748@nixpkgs.nixlore.dev>
+In-Reply-To: <352663@nixpkgs.nixlore.dev>
+References: <352663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352621#issuecomment-2453032908
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352663#issuecomment-2453033748
+X-GitHub-Login: taha-yassine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is that `sudo ./result/bin/yabai --load-sa` just asks the yabai daemon to load SA, the SA is from your running yabai daemon, not `./result/bin/yabai`.
+> > So apparently #325971 exists, that's embarrassing... It looks like it has gone somewhat stale though, should I close this?
+> 
+> @taha-yassine are you still willing to complete your PR? If not, this PR is doing the same thing.
 
-The properly test this, your need something like:
-
-```
-  services.yabai.package =
-    (import
-      (builtins.fetchTarball {
-        url = "https://github.com/NixOS/nixpkgs/archive/03bffabd6b96e7b260e1136af03b95e2dcb1ea72.tar.gz";
-        sha256 = "";
-      })
-      {
-        system = "aarch64-darwin";
-      }
-    ).yabai;
-
-```
+I haven't had time to finish working on my PR since I opened it so I'm glad you got posting to work with Nix. I will close my PR in favor of this one.

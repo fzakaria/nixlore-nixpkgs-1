@@ -1,27 +1,31 @@
 From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyscard: 2.1.1 -> 2.2.0
-Date: Sat, 02 Nov 2024 22:45:30 +0000
-Message-ID: <353230.rc1826866416@nixpkgs.nixlore.dev>
-In-Reply-To: <353230.rc1826866162@nixpkgs.nixlore.dev>
-References: <353230@nixpkgs.nixlore.dev> <353230.rc1826866162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devbox: 0.13.4 -> 0.13.6
+Date: Sat, 02 Nov 2024 22:50:31 +0000
+Message-ID: <353171.c2453217063@nixpkgs.nixlore.dev>
+In-Reply-To: <353171@nixpkgs.nixlore.dev>
+References: <353171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353230#discussion_r1826866416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353171#issuecomment-2453217063
 X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyscard/default.nix b/pkgs/development/python-modules/pyscard/default.nix
-> @@ -37,36 +37,31 @@ buildPythonPackage rec {
-> [...]
-> -        substituteInPlace smartcard/scard/winscarddll.c \
-> -          --replace-fail "libpcsclite.so.1" \
-> -                    "${lib.getLib pcsclite}/lib/libpcsclite${stdenv.hostPlatform.extensions.sharedLibrary}"
-> -      '';
-> +    ''
-> +      substituteInPlace pyproject.toml \
-> +        --replace-fail 'requires = ["setuptools","swig"]' 'requires = ["setuptools"]'
-> +    ''
 
-true, that's why I made it using the replace originally
+--------- Report for 'x86_64-linux' ---------
+1 package built:
+devbox
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353171`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- devbox

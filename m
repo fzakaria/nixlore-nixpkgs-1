@@ -1,53 +1,49 @@
 From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ld64: fix build with llvm19
-Date: Sat, 02 Nov 2024 22:04:41 +0000
-Message-ID: <353229.patch.f91487fa13dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] darwin.stdenv: add file to early stdenv stages
+Date: Sat, 02 Nov 2024 22:04:42 +0000
+Message-ID: <353229.patch.0fc9787683e6@nixpkgs.nixlore.dev>
 In-Reply-To: <353229@nixpkgs.nixlore.dev>
 References: <353229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353229/commits/f91487fa13dd5d5cd5ff95982e7c00cebb744f02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353229/commits/0fc9787683e6fef5eaf1b6de5f1f2592c2ab0b19
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-remove unused and incomplete function
+file is part of the final stdenv and llvm_19 requires it for tests. add
+file to the path to the early stage stdenv's for the upcoming switch to
+llvm_19
 ---
- pkgs/by-name/ld/ld64/package.nix                   |  1 +
- .../remove-unused-and-incomplete-blob-clone.diff   | 14 ++++++++++++++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/by-name/ld/ld64/remove-unused-and-incomplete-blob-clone.diff
+ pkgs/stdenv/darwin/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/ld/ld64/package.nix b/pkgs/by-name/ld/ld64/package.nix
-index d3dfe3b8b7e6..b050c2ac647b 100644
---- a/pkgs/by-name/ld/ld64/package.nix
-+++ b/pkgs/by-name/ld/ld64/package.nix
-@@ -128,6 +128,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ./0006-Add-libcd_is_blob_a_linker_signature-implementation.patch
-     # Add OpenSSL implementation of CoreCrypto digest functions. Avoids use of private and non-free APIs.
-     ./0007-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
-+    ./remove-unused-and-incomplete-blob-clone.diff
-   ];
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 60eca7f72de8..35ad94c41633 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -191,6 +191,7 @@ let
+         shell = bash + "/bin/bash";
+         initialPath = [
+           bash
++          prevStage.file
+           bootstrapTools
+         ];
  
-   postPatch = ''
-diff --git a/pkgs/by-name/ld/ld64/remove-unused-and-incomplete-blob-clone.diff b/pkgs/by-name/ld/ld64/remove-unused-and-incomplete-blob-clone.diff
-new file mode 100644
-index 000000000000..88dd4304f6f7
---- /dev/null
-+++ b/pkgs/by-name/ld/ld64/remove-unused-and-incomplete-blob-clone.diff
-@@ -0,0 +1,14 @@
-+diff --git a/src/ld/code-sign-blobs/blob.h b/src/ld/code-sign-blobs/blob.h
-+index 19c63a9..1dfb380 100644
-+--- a/src/ld/code-sign-blobs/blob.h
-++++ b/src/ld/code-sign-blobs/blob.h
-+@@ -180,9 +180,6 @@ public:
-+ 		return NULL;
-+ 	}
-+ 	
-+-	BlobType *clone() const
-+-	{ assert(validateBlob()); return specific(this->BlobCore::clone());	}
-+-
-+ 	static BlobType *readBlob(int fd)
-+ 	{ return specific(BlobCore::readBlob(fd, _magic, sizeof(BlobType), 0), true); }
-+ 
+@@ -370,6 +371,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+       ld64 = null;
+ 
+       coreutils = null;
++      file = null;
+       gnugrep = null;
+ 
+       pbzx = null;
+@@ -416,6 +418,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+ 
+         coreutils = bootstrapTools;
+         cpio = bootstrapTools;
++        file = null;
+         gnugrep = bootstrapTools;
+         pbzx = bootstrapTools;
+ 

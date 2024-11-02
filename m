@@ -1,29 +1,35 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pymdstat: 0.4.2 -> 0.4.3
-Date: Sat, 02 Nov 2024 10:22:39 +0000
-Message-ID: <353075.c2452945966@nixpkgs.nixlore.dev>
-In-Reply-To: <353075@nixpkgs.nixlore.dev>
-References: <353075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.types-s3transfer: fix build-system
+Date: Sat, 02 Nov 2024 10:24:04 +0000
+Message-ID: <353074.c2452946270@nixpkgs.nixlore.dev>
+In-Reply-To: <353074@nixpkgs.nixlore.dev>
+References: <353074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353075#issuecomment-2452945966
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353074#issuecomment-2452946270
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 353075` at bff3e310 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## `nixpkgs-review` result
 
-  :white_check_mark: 2 packages built:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- python311Packages.pymdstat
-- python312Packages.pymdstat
+Command: `nixpkgs-review pr 353074`
 
---------
+---
+### `x86_64-linux`
 
-Result of `nixpkgs-review pr 353075` at bff3e310 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+  :white_check_mark: 10 packages built:
 
-  :white_check_mark: 2 packages built:
-
-- python311Packages.pymdstat
-- python312Packages.pymdstat
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.types-s3transfer
+- python311Packages.types-s3transfer.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.types-s3transfer
+- python312Packages.types-s3transfer.dist

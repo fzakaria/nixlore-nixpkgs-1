@@ -1,58 +1,19 @@
-From: "Mika Tammi" <mikatammi@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.accelerate: disable some tests
-Date: Sat, 02 Nov 2024 17:57:48 +0000
-Message-ID: <353184.patch.f28e7aaed04b@nixpkgs.nixlore.dev>
-In-Reply-To: <353184@nixpkgs.nixlore.dev>
-References: <353184@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_signal-export_1.8.2_=E2=86=92_3.2.0?=
+Date: Sat, 02 Nov 2024 18:02:03 +0000
+Message-ID: <353082.c2453064367@nixpkgs.nixlore.dev>
+In-Reply-To: <353082@nixpkgs.nixlore.dev>
+References: <353082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353184/commits/f28e7aaed04b56f138fe3a13c13e835036d2a8dc
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353082#issuecomment-2453064367
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin: Disable some tests, which started failing after enabling MPS in
-pytorch package.
+> could some-one explain why I do not find `signal-export` in [all-packages.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix) as I expected after reading [nixpkgs contributing Wiki article](https://nixos.wiki/wiki/Update_a_package)?
 
-Signed-off-by: Mika Tammi <mikatammi@gmail.com>
----
- .../python-modules/accelerate/default.nix     | 25 +++++++++++++++++++
- 1 file changed, 25 insertions(+)
+See https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md.
 
-diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
-index 54c29b54280e..ea8efbcad1b1 100644
---- a/pkgs/development/python-modules/accelerate/default.nix
-+++ b/pkgs/development/python-modules/accelerate/default.nix
-@@ -115,6 +115,31 @@ buildPythonPackage rec {
-       "test_init_trackers"
-       "test_log"
-       "test_log_with_tensor"
-+
-+      # After enabling MPS in pytorch, these tests started failing
-+      "test_accelerated_optimizer_step_was_skipped"
-+      "test_auto_wrap_policy"
-+      "test_autocast_kwargs"
-+      "test_automatic_loading"
-+      "test_backward_prefetch"
-+      "test_can_resume_training"
-+      "test_can_resume_training_checkpoints_relative_path"
-+      "test_can_resume_training_with_folder"
-+      "test_can_unwrap_model_fp16"
-+      "test_checkpoint_deletion"
-+      "test_cpu_offload"
-+      "test_cpu_ram_efficient_loading"
-+      "test_grad_scaler_kwargs"
-+      "test_invalid_registration"
-+      "test_map_location"
-+      "test_mixed_precision"
-+      "test_mixed_precision_buffer_autocast_override"
-+      "test_project_dir"
-+      "test_project_dir_with_config"
-+      "test_sharding_strategy"
-+      "test_state_dict_type"
-+      "test_with_save_limit"
-+      "test_with_scheduler"
-     ]
-     ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-       # RuntimeError: torch_shm_manager: execl failed: Permission denied
+Btw, the official wiki is now hosted on https://wiki.nixos.org.

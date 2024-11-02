@@ -1,29 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: handle *Phases variables __structuredAttrs-agnostically (round 2)
-Date: Sat, 02 Nov 2024 11:12:20 +0000
-Message-ID: <352709.rc1826548919@nixpkgs.nixlore.dev>
-In-Reply-To: <352709.r2411234446@nixpkgs.nixlore.dev>
-References: <352709@nixpkgs.nixlore.dev> <352709.r2411234446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.diffenator2: relax dep
+Date: Sat, 02 Nov 2024 11:22:00 +0000
+Message-ID: <353032.merged.1730546520@nixpkgs.nixlore.dev>
+In-Reply-To: <353032@nixpkgs.nixlore.dev>
+References: <353032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352709#discussion_r1826548919
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353032
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
-> @@ -26,9 +26,9 @@ glibPreFixupPhase() {
-> [...]
-> -    preFixupPhases="${preFixupPhases/ gappsWrapperArgsHook / glibPreFixupPhase gappsWrapperArgsHook }"
-> +if [[ " ${preFixupPhases[*]:-} " =~ " gappsWrapperArgsHook " ]]; then
-> +    # Insert glibPreFixupPhase before gappsWrapperArgsHook
-> +    replaceElement preFixupPhases gappsWrapperArgsHook glibPreFixupPhase gappsWrapperArgsHook
->  else
-> -    preFixupPhases+=" glibPreFixupPhase"
-> +    appendToVar preFixupPhases glibPreFixupPhase
->  fi
-
-I looked into the specific case of `glib/setup-hook.sh`. It seems to me that in this case we should actually just make `glibPreFixupPhase` be `glibPostInstallHook` instead. What it does is really correcting the `glibPreInstallPhase` in case it didn't work.
-
-This would make sure this will **always** run before `gappsWrapperArgsHook`.
+Merged into master as 7233bf697945339168ca0487565eae51232bfd6c.

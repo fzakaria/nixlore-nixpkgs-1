@@ -1,48 +1,44 @@
 From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.textstat: init at 0.7.4
-Date: Sat, 02 Nov 2024 00:43:14 +0000
-Message-ID: <353033.patch.2d1b8b66767f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.uuid6: init at 2024.7.10
+Date: Sat, 02 Nov 2024 00:43:15 +0000
+Message-ID: <353033.patch.d5eb164726f1@nixpkgs.nixlore.dev>
 In-Reply-To: <353033@nixpkgs.nixlore.dev>
 References: <353033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353033/commits/2d1b8b66767f3b4a0d59fe6ef59f4ccfd5d45b2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353033/commits/d5eb164726f12b348ef761a26d4dba999d230062
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/textstat/default.nix       | 50 +++++++++++++++++++
+ .../python-modules/uuid6/default.nix          | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/textstat/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/uuid6/default.nix
 
-diff --git a/pkgs/development/python-modules/textstat/default.nix b/pkgs/development/python-modules/textstat/default.nix
+diff --git a/pkgs/development/python-modules/uuid6/default.nix b/pkgs/development/python-modules/uuid6/default.nix
 new file mode 100644
-index 000000000000..127c6f453a92
+index 000000000000..e8ca415443cb
 --- /dev/null
-+++ b/pkgs/development/python-modules/textstat/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/uuid6/default.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
 +  setuptools,
-+  pyphen,
 +  pytestCheckHook,
-+  pytest,
 +}:
 +buildPythonPackage rec {
-+  version = "0.7.4";
-+  pname = "textstat";
++  pname = "uuid6";
++  version = "2024.7.10";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "textstat";
-+    repo = "textstat";
-+    rev = version;
-+    hash = "sha256-UOCWsIdoVGxmkro4kNBYNMYhA3kktngRDxKjo6o+GXY=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-LSnX9j9ZPKruoODQ3QrYEpycZjsp4ZvfiC6GS+3xj7A=";
 +  };
 +
 +  build-system = [
@@ -51,39 +47,37 @@ index 000000000000..127c6f453a92
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest
-+  ];
-+
-+  dependencies = [
-+    setuptools
-+    pyphen
-+  ];
-+
-+  pythonImportsCheck = [
-+    "textstat"
 +  ];
 +
 +  pytestFlagsArray = [
-+    "test.py"
++    "test/"
++  ];
++
++  disabledTestPaths = [
++    "test/test_uuid6.py"
++  ];
++
++  pythonImportsCheck = [
++    "uuid6"
 +  ];
 +
 +  meta = {
-+    description = "Python package to calculate readability statistics of a text object";
-+    homepage = "https://textstat.org";
++    description = "New time-based UUID formats which are suited for use as a database key";
++    homepage = "https://github.com/oittaa/uuid6-python";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ aleksana ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dcda69d72705..f7c77ff849da 100644
+index f7c77ff849da..13617be81bb6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15616,6 +15616,8 @@ self: super: with self; {
+@@ -17226,6 +17226,8 @@ self: super: with self; {
  
-   textparser = callPackage ../development/python-modules/textparser { };
+   utils = callPackage ../development/python-modules/utils { };
  
-+  textstat = callPackage ../development/python-modules/textstat { };
++  uuid6 = callPackage ../development/python-modules/uuid6 { };
 +
-   textual = callPackage ../development/python-modules/textual { };
- 
-   textual-dev = callPackage ../development/python-modules/textual-dev { };
+   uv = toPythonModule (pkgs.uv.override {
+     python3Packages = self;
+   });

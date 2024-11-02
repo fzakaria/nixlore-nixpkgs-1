@@ -1,44 +1,15 @@
-From: "BashBandito" <BashBandito@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Thunderbird Beta
-Date: Sat, 02 Nov 2024 16:31:33 +0000
-Message-ID: <346604.c2453040938@nixpkgs.nixlore.dev>
-In-Reply-To: <346604@nixpkgs.nixlore.dev>
-References: <346604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaldi: 0-unstable-2024-09-16 -> 0-unstable-2024-10-04
+Date: Sat, 02 Nov 2024 20:25:53 +0000
+Message-ID: <346862.merged.1730579153@nixpkgs.nixlore.dev>
+In-Reply-To: <346862@nixpkgs.nixlore.dev>
+References: <346862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346604#issuecomment-2453040938
-X-GitHub-Login: BashBandito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346862
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Until an official nixpkg for thunderbird-beta is rolled out, you can override the current thunderbird nixpkg with the following:
-
-
-```
-thunderbird-beta =
-            pkgs.wrapThunderbird
-              (pkgs.thunderbird-bin-unwrapped.override {
-                generated = {
-                  version = "132.0b6";
-                  sources = [
-                    {
-                      url = "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/132.0b6/linux-x86_64/en-US/thunderbird-132.0b6.tar.bz2";
-                      arch = "linux-x86_64";
-                      locale = "en-US";
-                      sha256 = "sha256-So0FdYfrd+PzTsW4mQbxyeS5osvKfPUHW4azffvpGKk=";
-                    }
-                  ];
-                };
-              })
-              {
-                applicationName = "thunderbird";
-                pname = "thunderbird-bin";
-                desktopName = "Thunderbird";
-              };
-```
-                    
-
-Note: If you are new to overrides, be sure to update the version number, url, arch, locale, and base64 hash line to the beta version source you choose.
-
-Full credit for this override goes to https://github.com/letThemPlay
+Merged into master as 68e9d15e95e0a132cf3b919ae3767b3bfb600d16.

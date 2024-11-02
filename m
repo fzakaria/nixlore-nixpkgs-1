@@ -1,15 +1,27 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustc: Fix cross build for FreeBSD
-Date: Sat, 02 Nov 2024 09:07:05 +0000
-Message-ID: <339909.c2452928835@nixpkgs.nixlore.dev>
-In-Reply-To: <339909@nixpkgs.nixlore.dev>
-References: <339909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uabea: init at 7
+Date: Sat, 02 Nov 2024 09:47:15 +0000
+Message-ID: <339981.rc1826536608@nixpkgs.nixlore.dev>
+In-Reply-To: <339981.patch.cf9bf7dd1be9@nixpkgs.nixlore.dev>
+References: <339981@nixpkgs.nixlore.dev> <339981.patch.cf9bf7dd1be9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339909#issuecomment-2452928835
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339981#discussion_r1826536608
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that one is only needed for firefox and a few other packages doing cross-language LTO. I'll deal with it when I come to it and I currently have no way of testing.
+> diff --git a/pkgs/by-name/ua/uabea/package.nix b/pkgs/by-name/ua/uabea/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  dotnetCorePackages,
+> +  fontconfig,
+> +  gtk3,
+> +  libICE,
+> +  lib,
+> +  libSM,
+> +  libX11,
+> +}:
+
+I think you need to use the wrapGAppsHook3 to fix the gsettings error

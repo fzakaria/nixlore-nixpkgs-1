@@ -1,35 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua-language-server: 3.11.1 -> 3.12.0
-Date: Sat, 02 Nov 2024 00:13:18 +0000
-Message-ID: <352961.c2452743630@nixpkgs.nixlore.dev>
-In-Reply-To: <352961@nixpkgs.nixlore.dev>
-References: <352961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "NixOS `apply` script"
+Date: Sat, 02 Nov 2024 00:21:38 +0000
+Message-ID: <353030.r2411028350@nixpkgs.nixlore.dev>
+In-Reply-To: <353030@nixpkgs.nixlore.dev>
+References: <353030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352961#issuecomment-2452743630
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353030#pullrequestreview-2411028350
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After changing nothing to the previous environment it passes, looks like some tests are flaky.
+Approved.
 
-## `nixpkgs-review` result
+This bug seems pretty serious, was reproduced by multiple people, and was confirmed to be fixed by reverting that PR, so I’m going to merge to minimize the fallout. Hopefully we can get the `apply` script for 25.05, but if we still wanted to aim it for 24.11 during the freeze we should probably add a regression test for a bug of this severity.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352961`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- lua-language-server
-- lua51Packages.llscheck
-- lua52Packages.llscheck
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

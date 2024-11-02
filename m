@@ -1,49 +1,114 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "zimward" <96021122+zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] portmod: 2.6.2 -> 2.8.0; nixfmt + small refactor
-Date: Sat, 02 Nov 2024 03:03:18 +0000
-Message-ID: <353046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] portmod: 2.6.2 -> 2.8.0; nixfmt + small refactor
+Date: Sat, 02 Nov 2024 03:03:19 +0000
+Message-ID: <353046.patch.26d0ab6a3674@nixpkgs.nixlore.dev>
+In-Reply-To: <353046@nixpkgs.nixlore.dev>
+References: <353046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353046/commits/26d0ab6a3674fba64961a5e7e177333e90c4eae3
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version bump fixes the failing build relating to the Rust 1.80 `time` crate breakage.
-The refactor includes removing the unused `rec` keywords as well as the usage of `with lib;`.
-This might also be a good opportunity to move this to `by-name`, but i want some opinions on this.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/portmod/default.nix | 51 +++++++++++++++++++---------------
+ 1 file changed, 28 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353046
-base-commit: 8cf7063393e955ef96a7c6a5ac1e36ed7ed5dd48
+diff --git a/pkgs/games/portmod/default.nix b/pkgs/games/portmod/default.nix
+index a0e7d38d178c..42b361635332 100644
+--- a/pkgs/games/portmod/default.nix
++++ b/pkgs/games/portmod/default.nix
+@@ -1,31 +1,32 @@
+-{ lib
+-, bubblewrap
+-, cacert
+-, fetchFromGitLab
+-, git
+-, imagemagick
+-, openmw
+-, python3Packages
+-, rustPlatform
+-, tes3cmd
+-, tr-patcher
++{
++  lib,
++  bubblewrap,
++  cacert,
++  fetchFromGitLab,
++  git,
++  imagemagick,
++  openmw,
++  python3Packages,
++  rustPlatform,
++  tes3cmd,
++  tr-patcher,
+ }:
+ 
+ let
+-  version = "2.6.2";
++  version = "2.8.0";
+ 
+   src = fetchFromGitLab {
+     owner = "portmod";
+     repo = "Portmod";
+     rev = "v${version}";
+-    hash = "sha256-ufr2guaPdCvI5JOicL/lTrT3t6UlaY1hEB2xbwzhw6A=";
++    hash = "sha256-SV0nwUA72vBnaelbErmrSERCWSnZjKUv9LSH4aT8klA=";
+   };
+ 
+-  portmod-rust = rustPlatform.buildRustPackage rec {
++  portmod-rust = rustPlatform.buildRustPackage {
+     inherit src version;
+     pname = "portmod-rust";
+ 
+-    cargoHash = "sha256-sAjgGVVjgXaWbmN/eGEvatYjkHeFTZNX1GXFcJqs3GI=";
++    cargoHash = "sha256-+JFfbXAjWo8Cx1W7tcPCEBh7qbINjOZtsTjjM8pYevQ=";
+ 
+     nativeBuildInputs = [
+       python3Packages.python
+@@ -45,7 +46,7 @@ let
+   ];
+ 
+ in
+-python3Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication {
+   inherit src version;
+ 
+   pname = "portmod";
+@@ -84,9 +85,12 @@ python3Packages.buildPythonApplication rec {
+     fasteners
+   ];
+ 
+-  nativeCheckInputs = with python3Packages; [
+-    pytestCheckHook
+-  ] ++ bin-programs;
++  nativeCheckInputs =
++    with python3Packages;
++    [
++      pytestCheckHook
++    ]
++    ++ bin-programs;
+ 
+   preCheck = ''
+     cp ${portmod-rust}/lib/libportmod.so portmodlib/portmod.so
+@@ -113,13 +117,14 @@ python3Packages.buildPythonApplication rec {
+     cp ${portmod-rust}/lib/libportmod.so $out/${python3Packages.python.sitePackages}/portmodlib/portmod.so
+ 
+     makeWrapperArgs+=("--prefix" "GIT_SSL_CAINFO" ":" "${cacert}/etc/ssl/certs/ca-bundle.crt" \
+-      "--prefix" "PATH" ":" "${lib.makeBinPath bin-programs }")
++      "--prefix" "PATH" ":" "${lib.makeBinPath bin-programs}")
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "mod manager for openMW based on portage";
+     homepage = "https://gitlab.com/portmod/portmod";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ marius851000 ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ marius851000 ];
++    mainProgram = "portmod";
+   };
+ }

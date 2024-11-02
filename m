@@ -1,93 +1,53 @@
 From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libffi: move label before .cfi_starproc
-Date: Sat, 02 Nov 2024 22:04:40 +0000
-Message-ID: <353229.patch.0efe75ec20e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ld64: fix build with llvm19
+Date: Sat, 02 Nov 2024 22:04:41 +0000
+Message-ID: <353229.patch.f91487fa13dd@nixpkgs.nixlore.dev>
 In-Reply-To: <353229@nixpkgs.nixlore.dev>
 References: <353229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353229/commits/0efe75ec20e0275a4b8de31aabd713613f56bfe7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353229/commits/f91487fa13dd5d5cd5ff95982e7c00cebb744f02
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-after
-https://github.com/llvm/llvm-project/commit/0b0672773e8b2ed01ad3fce103f4d84becfdd1ed
-clang_19 will produce errors if the function label comes after
-.cfi_starproc. Vendor upstream commit
-https://github.com/libffi/libffi/commit/8308bed5b2423878aa20d7884a99cf2e30b8daf7
-to fix the issue
+remove unused and incomplete function
 ---
- pkgs/development/libraries/libffi/default.nix |  3 ++
- .../libffi/label-before-cfi_startproc.patch   | 47 +++++++++++++++++++
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/libraries/libffi/label-before-cfi_startproc.patch
+ pkgs/by-name/ld/ld64/package.nix                   |  1 +
+ .../remove-unused-and-incomplete-blob-clone.diff   | 14 ++++++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/by-name/ld/ld64/remove-unused-and-incomplete-blob-clone.diff
 
-diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
-index 9293077b1aa7..021776ed3856 100644
---- a/pkgs/development/libraries/libffi/default.nix
-+++ b/pkgs/development/libraries/libffi/default.nix
-@@ -22,6 +22,9 @@ stdenv.mkDerivation (finalAttrs: {
-   # cgit) that are needed here should be included directly in Nixpkgs as
-   # files.
-   patches = [
-+    # https://github.com/libffi/libffi/pull/857
-+    # function label needs to come before .cfi_startproc
-+    ./label-before-cfi_startproc.patch
+diff --git a/pkgs/by-name/ld/ld64/package.nix b/pkgs/by-name/ld/ld64/package.nix
+index d3dfe3b8b7e6..b050c2ac647b 100644
+--- a/pkgs/by-name/ld/ld64/package.nix
++++ b/pkgs/by-name/ld/ld64/package.nix
+@@ -128,6 +128,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0006-Add-libcd_is_blob_a_linker_signature-implementation.patch
+     # Add OpenSSL implementation of CoreCrypto digest functions. Avoids use of private and non-free APIs.
+     ./0007-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
++    ./remove-unused-and-incomplete-blob-clone.diff
    ];
  
-   strictDeps = true;
-diff --git a/pkgs/development/libraries/libffi/label-before-cfi_startproc.patch b/pkgs/development/libraries/libffi/label-before-cfi_startproc.patch
+   postPatch = ''
+diff --git a/pkgs/by-name/ld/ld64/remove-unused-and-incomplete-blob-clone.diff b/pkgs/by-name/ld/ld64/remove-unused-and-incomplete-blob-clone.diff
 new file mode 100644
-index 000000000000..379c670b4546
+index 000000000000..88dd4304f6f7
 --- /dev/null
-+++ b/pkgs/development/libraries/libffi/label-before-cfi_startproc.patch
-@@ -0,0 +1,47 @@
-+From 3065c530d3aa50c2b5ee9c01f88a9c0b61732805 Mon Sep 17 00:00:00 2001
-+From: Ivan Tadeu Ferreira Antunes Filho <antunesi@google.com>
-+Date: Mon, 16 Sep 2024 16:10:39 -0400
-+Subject: [PATCH] Move cfi_startproc after CNAME(label)
-+
-+This is a fix for https://github.com/libffi/libffi/issues/852: error: invalid CFI advance_loc expression on apple targets.
-+
-+The CFI for darwin arm64 was broken because the CNAME macro was being used after the
-+cfi_startproc macro.
-+---
-+ src/aarch64/sysv.S | 6 +++---
-+ 1 file changed, 3 insertions(+), 3 deletions(-)
-+
-+diff --git a/src/aarch64/sysv.S b/src/aarch64/sysv.S
-+index 6a9a5611f..e83bc65de 100644
-+--- a/src/aarch64/sysv.S
-++++ b/src/aarch64/sysv.S
-+@@ -89,8 +89,8 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.  */
-+    x5 closure
-+ */
++++ b/pkgs/by-name/ld/ld64/remove-unused-and-incomplete-blob-clone.diff
+@@ -0,0 +1,14 @@
++diff --git a/src/ld/code-sign-blobs/blob.h b/src/ld/code-sign-blobs/blob.h
++index 19c63a9..1dfb380 100644
++--- a/src/ld/code-sign-blobs/blob.h
+++++ b/src/ld/code-sign-blobs/blob.h
++@@ -180,9 +180,6 @@ public:
++ 		return NULL;
++ 	}
++ 	
++-	BlobType *clone() const
++-	{ assert(validateBlob()); return specific(this->BlobCore::clone());	}
++-
++ 	static BlobType *readBlob(int fd)
++ 	{ return specific(BlobCore::readBlob(fd, _magic, sizeof(BlobType), 0), true); }
 + 
-+-	cfi_startproc
-+ CNAME(ffi_call_SYSV):
-++	cfi_startproc
-+ 	BTI_C
-+ 	PAC_CFI_WINDOW_SAVE
-+ 	/* Sign the lr with x1 since that is the CFA which is the modifer used in auth instructions */
-+@@ -348,8 +348,8 @@ CNAME(ffi_closure_SYSV_V):
-+ #endif
-+ 
-+ 	.align	4
-+-	cfi_startproc
-+ CNAME(ffi_closure_SYSV):
-++	cfi_startproc
-+ 	BTI_C
-+ 	SIGN_LR
-+ 	PAC_CFI_WINDOW_SAVE
-+@@ -647,8 +647,8 @@ CNAME(ffi_go_closure_SYSV_V):
-+ #endif
-+ 
-+ 	.align	4
-+-	cfi_startproc
-+ CNAME(ffi_go_closure_SYSV):
-++	cfi_startproc
-+ 	BTI_C
-+ 	SIGN_LR_LINUX_ONLY
-+ 	PAC_CFI_WINDOW_SAVE

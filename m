@@ -1,22 +1,22 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baidupcs-go: init at 3.9.5
-Date: Sat, 02 Nov 2024 04:56:20 +0000
-Message-ID: <312973.rc1826493761@nixpkgs.nixlore.dev>
-In-Reply-To: <312973.rc1826493209@nixpkgs.nixlore.dev>
-References: <312973@nixpkgs.nixlore.dev> <312973.rc1826493209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uesave: init at 0.5.0
+Date: Sat, 02 Nov 2024 07:41:42 +0000
+Message-ID: <312965.rc1826519700@nixpkgs.nixlore.dev>
+In-Reply-To: <312965.patch.c42f38cf542b@nixpkgs.nixlore.dev>
+References: <312965@nixpkgs.nixlore.dev> <312965.patch.c42f38cf542b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312973#discussion_r1826493761
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312965#discussion_r1826519700
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/baidupcs-go/package.nix b/pkgs/by-name/ba/baidupcs-go/package.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/by-name/ue/uesave/package.nix b/pkgs/by-name/ue/uesave/package.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +  vendorHash = "sha256-msTlXtidxLTe3xjxTOWCqx/epFT0XPdwGPantDJUGpc=";
-> +  doCheck = false;
+> +
+> +  cargoHash = "sha256-U6RzSS2j6FK70OHlmWmHZZYT3UB0+Hi+uLofLy+XtGQ=";
 > +
 > +  nativeInstallCheckInputs = [
 > +    versionCheckHook
@@ -24,10 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  doInstallCheck = true;
 > +  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
 
-Does not work (from packaging `uesave` in #312965):
+```suggestion
+```
 
-```
-uesave> Running phase: installCheckPhase
-uesave> Executing versionCheckPhase
-uesave> versionCheckHook: uesave was not found, or is not an executable
-```
+It's the same with `pname` so not needed

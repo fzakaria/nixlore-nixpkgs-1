@@ -1,23 +1,15 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.accelerate: Bump version 1.0.0 -> 1.1.0 and fix few things
-Date: Sat, 02 Nov 2024 18:29:25 +0000
-Message-ID: <353184.rc1826645442@nixpkgs.nixlore.dev>
-In-Reply-To: <353184.rc1826611830@nixpkgs.nixlore.dev>
-References: <353184@nixpkgs.nixlore.dev> <353184.rc1826611830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnixxml: fix darwin build
+Date: Sat, 02 Nov 2024 18:29:34 +0000
+Message-ID: <353179.c2453086412@nixpkgs.nixlore.dev>
+In-Reply-To: <353179@nixpkgs.nixlore.dev>
+References: <353179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353184#discussion_r1826645442
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353179#issuecomment-2453086412
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
-> @@ -113,6 +115,31 @@ buildPythonPackage rec {
->        "test_init_trackers"
->        "test_log"
->        "test_log_with_tensor"
-> +
-> +      # After enabling MPS in pytorch, these tests started failing
-
-Yes, that's why they are in the block which checks for stdenv.hostPlatform.isDarwin
+What do you think about setting a std= instead to cover other options as well? In case the compilers get updated again, we won't have to go back for another update.

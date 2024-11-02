@@ -1,29 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudpan189-go: init at 0.1.3
-Date: Sat, 02 Nov 2024 17:38:56 +0000
-Message-ID: <312964.rc1826607383@nixpkgs.nixlore.dev>
-In-Reply-To: <312964.patch.627542ea2d29@nixpkgs.nixlore.dev>
-References: <312964@nixpkgs.nixlore.dev> <312964.patch.627542ea2d29@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tiddit: init at 3.6.1
+Date: Sat, 02 Nov 2024 22:44:32 +0000
+Message-ID: <312995.c2453215887@nixpkgs.nixlore.dev>
+In-Reply-To: <312995@nixpkgs.nixlore.dev>
+References: <312995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312964#discussion_r1826607383
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312995#issuecomment-2453215887
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cloudpan189-go/package.nix b/pkgs/by-name/cl/cloudpan189-go/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +      sed -i '/go:linkname/d' $out/github.com/tickstep/library-go/expires/expires.go
-> +    '';
-> +  };
-> +
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
-> +  doInstallCheck = true;
-
-```suggestion
-```
-Has no effect currently.
+I've updated the commits to reflect those changes. Does that looks good to you ?

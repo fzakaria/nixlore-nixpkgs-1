@@ -1,35 +1,29 @@
-From: "ethindp" <ethindp@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: steam-audio
-Date: Sat, 02 Nov 2024 20:32:35 +0000
-Message-ID: <353211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kimai, nixos/kimai: init at 2.24.0
+Date: Sat, 02 Nov 2024 20:32:46 +0000
+Message-ID: <353187.rc1826785178@nixpkgs.nixlore.dev>
+In-Reply-To: <353187.patch.29e586e508e6@nixpkgs.nixlore.dev>
+References: <353187@nixpkgs.nixlore.dev> <353187.patch.29e586e508e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353211
-X-GitHub-Login: ethindp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353187#discussion_r1826785178
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    homepage = "https://www.kimai.org/";
+> +    license = lib.licenses.agpl3Plus;
+> +    longDescription = "
+> +      Kimai is a web-based multi-user time-tracking application. Works great for
+> +      everyone: freelancers, companies, organizations - everyone can track their
+> +      times, generate reports, create invoices and do so much more.
+> +    ";
+> +    maintainers = lib.teams.php.members;
 
-Steam audio is a professional audio SDK made by Valve for games.
+I don't *think* maintenance of this should just be assigned to the PHP team based on this software being written in PHP, but perhaps I'm unaware of outside information or PHP specific conventions here.
 
-
-**Metadata**
-
-* homepage URL: https://valvesoftware.github.io/steam-audio/
-* source URL: https://github.com/ValveSoftware/steam-audio
-* license: Apache License 2.0
-* platforms: Unix, Linux, MacOS, Android, iOS, Windows
-
-It should be noted that this project has a rather interesting build system. In particular, the `core` directory is the only important one. Although it uses CMake, it has a particular set of build instructions you need to follow (unless we could package all the deps and just tell CMake where to find those maybe)? The full instructions are in `core/doc/build-instructions.rst`.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353211
+Usually you would first init yourself as a maintainer in [`/maintainers/maintainer-list.nix`](https://github.com/NixOS/nixpkgs/blob/a5337b56fe644823e36acb7d59859c50056a377d/maintainers/maintainer-list.nix), then init this package with yourself as the maintainer.

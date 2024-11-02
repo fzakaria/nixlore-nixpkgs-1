@@ -1,35 +1,27 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-staging: fix on x86_64-darwin
-Date: Sat, 02 Nov 2024 16:26:13 +0000
-Message-ID: <353160.c2453039413@nixpkgs.nixlore.dev>
-In-Reply-To: <353160@nixpkgs.nixlore.dev>
-References: <353160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _7zz: use `asmc` on x86 Linux
+Date: Sat, 02 Nov 2024 16:26:16 +0000
+Message-ID: <353157.rc1826597314@nixpkgs.nixlore.dev>
+In-Reply-To: <353157.patch.4b6a0f744493@nixpkgs.nixlore.dev>
+References: <353157@nixpkgs.nixlore.dev> <353157.patch.4b6a0f744493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353160#issuecomment-2453039413
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353157#discussion_r1826597314
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/as/asmc/package.nix b/pkgs/by-name/as/asmc/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "MASM‐compatible assembler";
+> +    homepage = "https://github.com/nidud/asmc";
+> +    license = lib.licenses.gpl2Only;
+> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
+> +    platforms = lib.systems.inspect.patternLogicalAnd lib.systems.inspect.patterns.isx86 lib.systems.inspect.patterns.isLinux;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 353160`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- dosbox-staging
-- dosbox-staging.man
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- dosbox-staging
-- dosbox-staging.man
+This is quite a long line

@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.dns: 7.0.1 -> 8.0.0
-Date: Fri, 01 Nov 2024 20:35:41 +0000
-Message-ID: <291114.closed.1730493341@nixpkgs.nixlore.dev>
-In-Reply-To: <291114@nixpkgs.nixlore.dev>
-References: <291114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] liboprf: init at 0.2.0
+Date: Sat, 02 Nov 2024 14:02:24 +0000
+Message-ID: <291370.rc1826574529@nixpkgs.nixlore.dev>
+In-Reply-To: <291370.patch.a7fcabfb9452@nixpkgs.nixlore.dev>
+References: <291370@nixpkgs.nixlore.dev> <291370.patch.a7fcabfb9452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291114
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291370#discussion_r1826574529
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/li/liboprf/package.nix b/pkgs/by-name/li/liboprf/package.nix
+> @@ -0,0 +1,31 @@
+> +{ lib, fetchFromGitHub, stdenv, makeWrapper, libsodium }:
+
+Please reformat with the new formatter.

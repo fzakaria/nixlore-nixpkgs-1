@@ -1,19 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitbox: init at 4.46.3
-Date: Fri, 01 Nov 2024 21:56:06 +0000
-Message-ID: <267064.r2410931862@nixpkgs.nixlore.dev>
-In-Reply-To: <267064@nixpkgs.nixlore.dev>
-References: <267064@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 08:48:05 +0000
+Message-ID: <267064.rc1826528504@nixpkgs.nixlore.dev>
+In-Reply-To: <267064.patch.ae165c04aeeb@nixpkgs.nixlore.dev>
+References: <267064@nixpkgs.nixlore.dev> <267064.patch.ae165c04aeeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267064#pullrequestreview-2410931862
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267064#discussion_r1826528504
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bi/bitbox/genassets.patch b/pkgs/by-name/bi/bitbox/genassets.patch
+> @@ -0,0 +1,26 @@
+> [...]
+> +--- a/frontends/qt/genassets.sh
+> ++++ b/frontends/qt/genassets.sh
+> +@@ -20,7 +20,7 @@ if [ ! -d ../web/build ]; then
+> + fi
+> +
+> + echo '<!DOCTYPE RCC><RCC version="1.0"><qresource>' > assets.qrc
+> +-/usr/bin/find ../web/build/ -maxdepth 3 -type f | sed -e "s|../web/build/||" | awk '{ print "<file alias=\"" $1 "\">../web/build/" $1 "</file>" '} >> assets.qrc
+> ++find ../web/build/ -maxdepth 3 -type f | sort | sed -e "s|../web/build/||" | awk '{ print "<file alias=\"" $1 "\">../web/build/" $1 "</file>" '} >> assets.qrc
 
-LGTM
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+(Is this `sort` needed?)

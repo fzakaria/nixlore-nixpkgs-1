@@ -1,118 +1,155 @@
 From: "Tomo" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] docear: drop
-Date: Sat, 02 Nov 2024 02:42:59 +0000
-Message-ID: <353043.patch.b241aedce647@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] sqldeveloper: drop
+Date: Sat, 02 Nov 2024 02:43:00 +0000
+Message-ID: <353043.patch.e5a0b0c39efb@nixpkgs.nixlore.dev>
 In-Reply-To: <353043@nixpkgs.nixlore.dev>
 References: <353043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353043/commits/b241aedce647585af3f268ab987eef02a32e9853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353043/commits/e5a0b0c39efbd7cbe9f94c34c9234c3b6dd8beca
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream itself says it is not actively developed:
-https://docear.org/2017/10/05/update-for-the-google-scholar-parser-library-to-fetch-metadata-for-pdf-files/
-
-The sole Nixpkgs maintainer has not used Docear in
-4 years:
-https://github.com/NixOS/nixpkgs/pull/353043#discussion_r1826528473
+sqldeveloper was dropped due to being severely out-of-date and
+having a dependency on JavaFX for Java 8, which we do not support.
 ---
- .../manual/release-notes/rl-2411.section.md   |  3 ++
- pkgs/applications/office/docear/default.nix   | 45 -------------------
+ .../manual/release-notes/rl-2411.section.md   |  3 +
+ .../tools/database/sqldeveloper/default.nix   | 84 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 4 insertions(+), 47 deletions(-)
- delete mode 100644 pkgs/applications/office/docear/default.nix
+ pkgs/top-level/all-packages.nix               |  4 -
+ 4 files changed, 4 insertions(+), 88 deletions(-)
+ delete mode 100644 pkgs/development/tools/database/sqldeveloper/default.nix
 
 diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 6e3fd6844f03..0ebd2e9dd818 100644
+index 0ebd2e9dd818..75d9dcfa235f 100644
 --- a/nixos/doc/manual/release-notes/rl-2411.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -391,6 +391,9 @@
+@@ -498,6 +498,9 @@
  
- - `services.pgbouncer` systemd service is configured with `Type=notify-reload` and allows reloading configuration without process restart. PgBouncer configuration options were moved to the free-form type option named [`services.pgbouncer.settings`](#opt-services.pgbouncer.settings) according to the NixOS RFC 0042.
+ - PPD files for Utax printers got renamed (spaces replaced by underscores) in newest `foomatic-db` package; users of Utax printers might need to adapt their `hardware.printers.ensurePrinters.*.model` value.
  
-+- Docear was removed because it was unmaintained upstream.
-+  JabRef, Zotero, or Mendeley are potential replacements.
++- `sqldeveloper` was dropped due to being severely out-of-date and having a dependency on
++  JavaFX for Java 8, which we do not support.
 +
- - `nodePackages.coc-metals` was removed due to being deprecated upstream.
-   `vimPlugins.nvim-metals` is its official replacement.
+ - The `kvdo` kernel module package was removed, because it was upstreamed in kernel version 6.9, where it is called `dm-vdo`.
  
-diff --git a/pkgs/applications/office/docear/default.nix b/pkgs/applications/office/docear/default.nix
+ - `libe57format` has been updated to `>= 3.0.0`, which contains some backward-incompatible API changes. See the [release note](https://github.com/asmaloney/libE57Format/releases/tag/v3.0.0) for more details.
+diff --git a/pkgs/development/tools/database/sqldeveloper/default.nix b/pkgs/development/tools/database/sqldeveloper/default.nix
 deleted file mode 100644
-index 3f0544d56f6e..000000000000
---- a/pkgs/applications/office/docear/default.nix
+index 655156c176c6..000000000000
+--- a/pkgs/development/tools/database/sqldeveloper/default.nix
 +++ /dev/null
-@@ -1,45 +0,0 @@
--{lib, stdenv, fetchurl, runtimeShell, makeWrapper
--, oraclejre
--, antialiasFont ? true
--}:
+@@ -1,84 +0,0 @@
+-{ lib, stdenv, makeDesktopItem, makeWrapper, requireFile, unzip, jdk }:
 -
--stdenv.mkDerivation {
--  pname = "docear";
--  version = "1.2";
+-let
+-  version = "20.4.0.379.2205";
 -
--  src = fetchurl {
--    url = "http://docear.org/downloads/docear_linux.tar.gz";
--    sha256 = "1g5n7r2x4gas6dl2fbyh7v9yxdcb6bzml8n3ldmpzv1rncgjcdp4";
+-  desktopItem = makeDesktopItem {
+-    name = "sqldeveloper";
+-    exec = "sqldeveloper";
+-    icon = "sqldeveloper";
+-    desktopName = "Oracle SQL Developer";
+-    genericName = "Oracle SQL Developer";
+-    comment = "Oracle's Oracle DB GUI client";
+-    categories = [ "Development" ];
+-  };
+-in
+-  stdenv.mkDerivation {
+-
+-  inherit version;
+-  pname = "sqldeveloper";
+-
+-  src = requireFile rec {
+-    name = "sqldeveloper-${version}-no-jre.zip";
+-    url = "https://www.oracle.com/tools/downloads/sqldev-downloads.html";
+-    message = ''
+-      This Nix expression requires that ${name} already be part of the store. To
+-      obtain it you need to
+-
+-      - navigate to ${url}
+-      - make sure that it says "Version ${version}" above the list of downloads
+-        - if it does not, click on the "Previous Version" link below the downloads
+-          and repeat until the version is correct. This is necessarry because as the
+-          time of this writing there exists no permanent link for the current version
+-          yet.
+-          Also consider updating this package yourself (you probably just need to
+-          change the `version` variable and update the sha256 to the one of the
+-          new file) or opening an issue at the nixpkgs repo.
+-      - accept the license agreement
+-      - download the file listed under "Other Platforms"
+-      - sign in or create an oracle account if neccessary
+-
+-      and then add the file to the Nix store using either:
+-
+-        nix-store --add-fixed sha256 ${name}
+-
+-      or
+-
+-        nix-prefetch-url --type sha256 file:///path/to/${name}
+-    '';
+-    sha256 = "1h53gl41ydr7kim6q9ckg3xyhb0rhmwj7jnis0xz6vms52b3h59k";
 -  };
 -
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ oraclejre ];
+-  nativeBuildInputs = [ makeWrapper unzip ];
 -
--  buildPhase = "";
+-  unpackCmd = "unzip $curSrc";
+-
 -  installPhase = ''
--    mkdir -p $out/bin
--    mkdir -p $out/share
--    cp -R * $out/share
--    chmod 0755 $out/share/ -R
+-    mkdir -p $out/libexec $out/share/{applications,pixmaps}
+-    mv * $out/libexec/
 -
--    # The wrapper ensures oraclejre is used
--    makeWrapper ${runtimeShell} $out/bin/docear \
--      --set _JAVA_OPTIONS "${lib.optionalString antialiasFont "-Dswing.aatext=TRUE -Dawt.useSystemAAFontSettings=on"}" \
--      --set JAVA_HOME ${oraclejre.home} \
--      --add-flags "$out/share/docear.sh"
+-    mv $out/libexec/icon.png $out/share/pixmaps/sqldeveloper.png
+-    cp ${desktopItem}/share/applications/* $out/share/applications
 -
--    chmod 0755 $out/bin/docear
--    '';
+-    makeWrapper $out/libexec/sqldeveloper/bin/sqldeveloper $out/bin/sqldeveloper \
+-      --set JAVA_HOME ${jdk.home} \
+-      --chdir "$out/libexec/sqldeveloper/bin"
+-  '';
 -
 -  meta = with lib; {
--    description = "Unique solution to academic literature management";
--    homepage = "http://www.docear.org/";
--    # Licenses at: http://www.docear.org/software/download/
--    license = with licenses; [
--      gpl2 # for the main software and some dependencies
--      bsd3 # for one of its dependencies
--    ];
--    maintainers = with maintainers; [ unode ];
--    platforms = platforms.all;
+-    description = "Oracle's Oracle DB GUI client";
+-    longDescription = ''
+-      Oracle SQL Developer is a free integrated development environment that
+-      simplifies the development and management of Oracle Database in both
+-      traditional and Cloud deployments. SQL Developer offers complete
+-      end-to-end development of your PL/SQL applications, a worksheet for
+-      running queries and scripts, a DBA console for managing the database,
+-      a reports interface, a complete data modeling solution, and a migration
+-      platform for moving your 3rd party databases to Oracle.
+-    '';
+-    homepage = "http://www.oracle.com/technetwork/developer-tools/sql-developer/overview/";
+-    license = licenses.unfree;
+-    platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ ardumont ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1555b1df45b0..30b00916acf8 100644
+index 30b00916acf8..00ae5e1dbca9 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -273,6 +273,7 @@ mapAliases {
-   dillong = throw "'dillong' has been removed, as upstream is abandoned since 2021-12-13. Use either 'dillo' or 'dillo-plus'. The latter integrates features from dillong."; # Added 2024-10-07
-   dnnl = throw "'dnnl' has been renamed to/replaced by 'oneDNN'"; # Converted to throw 2024-10-17
-   dnscrypt-wrapper = throw "dnscrypt-wrapper was removed because it has been effectively unmaintained since 2018. Use DNSCcrypt support in dnsdist instead"; # Added 2024-09-14
-+  docear = throw "Docear was removed because it was unmaintained upstream. JabRef, Zotero, or Mendeley are potential replacements."; # Added 2024-11-02
-   docker-compose_1 = throw "'docker-compose_1' has been removed because it has been unmaintained since May 2021. Use docker-compose instead."; # Added 2024-07-29
-   docker-distribution = distribution; # Added 2023-12-26
-   dolphin-emu-beta = dolphin-emu; # Added 2023-02-11
+@@ -1114,6 +1114,7 @@ mapAliases {
+   spidermonkey_102 = throw "'spidermonkey_102' is EOL since 2023/03"; # Added 2024-08-07
+   spotify-unwrapped = spotify; # added 2022-11-06
+   spring-boot = throw "'spring-boot' has been renamed to/replaced by 'spring-boot-cli'"; # Converted to throw 2024-10-17
++  sqldeveloper = throw "sqldeveloper was dropped due to being severely out-of-date and having a dependency on JavaFX for Java 8, which we do not support"; # Added 2024-11-02
+   srvc = throw "'srvc' has been removed, as it was broken and unmaintained"; # Added 2024-09-09
+   ssm-agent = amazon-ssm-agent; # Added 2023-10-17
+   starspace = throw "starspace has been removed from nixpkgs, as it was broken"; # Added 2024-07-15
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fc0201cb32f4..8c50b583ec75 100644
+index 8c50b583ec75..2e47a9b6b669 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6938,8 +6938,6 @@ with pkgs;
+@@ -15706,10 +15706,6 @@ with pkgs;
  
-   docbook2mdoc = callPackage ../tools/misc/docbook2mdoc { };
+   spirv-llvm-translator = callPackage ../development/compilers/spirv-llvm-translator { };
  
--  docear = callPackage ../applications/office/docear { };
+-  sqldeveloper = callPackage ../development/tools/database/sqldeveloper {
+-    jdk = oraclejdk;
+-  };
 -
-   dockbarx = callPackage ../applications/misc/dockbarx { };
+   sqlfluff = callPackage ../development/tools/database/sqlfluff { };
  
-   dog = callPackage ../tools/system/dog { };
+   sqlx-cli = callPackage ../development/tools/rust/sqlx-cli {

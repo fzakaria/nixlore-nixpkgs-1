@@ -1,17 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] PHP packages & extensions ZHF
-Date: Sat, 02 Nov 2024 10:31:44 +0000
-Message-ID: <352945.r2411229685@nixpkgs.nixlore.dev>
-In-Reply-To: <352945@nixpkgs.nixlore.dev>
-References: <352945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector-builder: 0.101.0 -> 0.112.0
+Date: Sat, 02 Nov 2024 10:38:31 +0000
+Message-ID: <353047.c2452949273@nixpkgs.nixlore.dev>
+In-Reply-To: <353047@nixpkgs.nixlore.dev>
+References: <353047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352945#pullrequestreview-2411229685
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353047#issuecomment-2452949273
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+Squash the commits.

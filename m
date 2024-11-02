@@ -1,15 +1,17 @@
-From: "kuglimon" <kuglimon@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vtsls: init at 0.2.6
-Date: Sat, 02 Nov 2024 08:50:05 +0000
-Message-ID: <347284.c2452924760@nixpkgs.nixlore.dev>
-In-Reply-To: <347284@nixpkgs.nixlore.dev>
-References: <347284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sly: init at 0.4.0
+Date: Sat, 02 Nov 2024 09:06:31 +0000
+Message-ID: <347183.r2411219809@nixpkgs.nixlore.dev>
+In-Reply-To: <347183@nixpkgs.nixlore.dev>
+References: <347183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347284#issuecomment-2452924760
-X-GitHub-Login: kuglimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347183#pullrequestreview-2411219809
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rereview ping @drupol
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

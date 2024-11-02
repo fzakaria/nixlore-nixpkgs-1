@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mediagoblin: init at 0.14.0, nixos/mediagoblin: init
-Date: Sat, 02 Nov 2024 07:42:40 +0000
-Message-ID: <350578.r2411210124@nixpkgs.nixlore.dev>
-In-Reply-To: <350578@nixpkgs.nixlore.dev>
-References: <350578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] djhtml: 3.0.6 -> 3.0.7
+Date: Sat, 02 Nov 2024 13:44:56 +0000
+Message-ID: <350641.merged.1730555096@nixpkgs.nixlore.dev>
+In-Reply-To: <350641@nixpkgs.nixlore.dev>
+References: <350641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350578#pullrequestreview-2411210124
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350641
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as c31aee6e5d35771b6b5d2706d7cac6581621aa52.

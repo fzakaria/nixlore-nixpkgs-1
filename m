@@ -1,15 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.strawberry-graphql: remove poetry patch and missing test path
-Date: Sat, 02 Nov 2024 06:29:00 +0000
-Message-ID: <353020.merged.1730528940@nixpkgs.nixlore.dev>
-In-Reply-To: <353020@nixpkgs.nixlore.dev>
-References: <353020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cvss: 3.2 -> 3.3
+Date: Sat, 02 Nov 2024 07:09:05 +0000
+Message-ID: <352940.r2411206474@nixpkgs.nixlore.dev>
+In-Reply-To: <352940@nixpkgs.nixlore.dev>
+References: <352940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353020
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352940#pullrequestreview-2411206474
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1b1fec898dc54118e109747394755fe8be78fb4.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

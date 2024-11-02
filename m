@@ -1,15 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "akirak" <akirak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: 2.4.9 -> 2.4.10
-Date: Sat, 02 Nov 2024 05:31:12 +0000
-Message-ID: <352697.c2452875535@nixpkgs.nixlore.dev>
-In-Reply-To: <352697@nixpkgs.nixlore.dev>
-References: <352697@nixpkgs.nixlore.dev>
+Subject: Re: emacsPackages: elpa2nix fails with older Emacs versions
+Date: Sat, 02 Nov 2024 05:33:06 +0000
+Message-ID: <352907.c2452875892@nixpkgs.nixlore.dev>
+In-Reply-To: <352907@nixpkgs.nixlore.dev>
+References: <352907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352697#issuecomment-2452875535
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352907#issuecomment-2452875892
+X-GitHub-Login: akirak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sbcl.pkgs.iolib
+@jian-lin Thank you for your quick action!

@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meteo-qt: init at 3.4
-Date: Sat, 02 Nov 2024 13:43:33 +0000
-Message-ID: <343502.rc1826571658@nixpkgs.nixlore.dev>
-In-Reply-To: <343502.rc1826571293@nixpkgs.nixlore.dev>
-References: <343502@nixpkgs.nixlore.dev> <343502.rc1826571293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 3.13.7 -> 4.0.2
+Date: Sat, 02 Nov 2024 17:38:30 +0000
+Message-ID: <343151.closed.1730569110@nixpkgs.nixlore.dev>
+In-Reply-To: <343151@nixpkgs.nixlore.dev>
+References: <343151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343502#discussion_r1826571658
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343151
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meteo-qt/package.nix b/pkgs/by-name/me/meteo-qt/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  fetchFromGitHub,
-> +  qt5,
-> +}:
-> +
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "meteo-qt";
-> +  version = "3.4";
-> +
-
-Not needed
+Closed without merging.

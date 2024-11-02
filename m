@@ -1,17 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cachier: 3.1.1 -> 3.1.2
-Date: Sat, 02 Nov 2024 13:24:00 +0000
-Message-ID: <352932.r2411251077@nixpkgs.nixlore.dev>
-In-Reply-To: <352932@nixpkgs.nixlore.dev>
-References: <352932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] devtoolbox: init at 1.2 (and dependencies)
+Date: Sat, 02 Nov 2024 13:24:08 +0000
+Message-ID: <353033.rc1826568698@nixpkgs.nixlore.dev>
+In-Reply-To: <353033.patch.db8c8b5413f3@nixpkgs.nixlore.dev>
+References: <353033@nixpkgs.nixlore.dev> <353033.patch.db8c8b5413f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352932#pullrequestreview-2411251077
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353033#discussion_r1826568698
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/daltonlens/default.nix b/pkgs/development/python-modules/daltonlens/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-T7fXlRdFtcVw5WURPqZhCmulUi1ZnCfCXgcLtTHeNas=";
+> +  };
+> +
+> +  nativeBuildInputs = [
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+```suggestion
+  build-system = [
+```

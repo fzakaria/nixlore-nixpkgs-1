@@ -1,45 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.opensearch-py: disable broken tests
-Date: Sat, 02 Nov 2024 12:55:19 +0000
-Message-ID: <352871.c2452981870@nixpkgs.nixlore.dev>
-In-Reply-To: <352871@nixpkgs.nixlore.dev>
-References: <352871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pygmt: fix build by replacing invalid call to `env.get`
+Date: Sat, 02 Nov 2024 12:57:26 +0000
+Message-ID: <352875.c2452982410@nixpkgs.nixlore.dev>
+In-Reply-To: <352875@nixpkgs.nixlore.dev>
+References: <352875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352871#issuecomment-2452981870
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352875#issuecomment-2452982410
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> @tobim I think this is ready for merge, thanks!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352871`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-
-  :x: 2 packages failed to build:
-
-- parsedmarc
-- parsedmarc.dist
-
-  :white_check_mark: 8 packages built:
-
-- python311Packages.awswrangler
-- python311Packages.awswrangler.dist
-- python311Packages.opensearch-py
-- python311Packages.opensearch-py.dist
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
-- python312Packages.opensearch-py
-- python312Packages.opensearch-py.dist
+I can't.

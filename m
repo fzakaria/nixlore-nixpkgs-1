@@ -1,49 +1,58 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.librespot: add PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION
-Date: Sat, 02 Nov 2024 08:48:13 +0000
-Message-ID: <353068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.librespot: add PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION
+Date: Sat, 02 Nov 2024 08:48:14 +0000
+Message-ID: <353068.patch.27e4702b3b9f@nixpkgs.nixlore.dev>
+In-Reply-To: <353068@nixpkgs.nixlore.dev>
+References: <353068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353068/commits/27e4702b3b9f692dce4b37752f83886b3ee41110
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #352882
-
-Fixes https://github.com/NixOS/nixpkgs/issues/350243
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/librespot/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353068
-base-commit: e774f2d7c4a14ce961e0713e7b1f46207247b7e6
+diff --git a/pkgs/development/python-modules/librespot/default.nix b/pkgs/development/python-modules/librespot/default.nix
+index 628f2ab1922f..642b67cdac31 100644
+--- a/pkgs/development/python-modules/librespot/default.nix
++++ b/pkgs/development/python-modules/librespot/default.nix
+@@ -6,7 +6,9 @@
+   protobuf,
+   pycryptodomex,
+   pyogg,
++  pythonOlder,
+   requests,
++  setuptools,
+   websocket-client,
+   zeroconf,
+ }:
+@@ -14,7 +16,9 @@
+ buildPythonPackage rec {
+   pname = "librespot";
+   version = "0.0.9";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchFromGitHub {
+     owner = "kokarare1212";
+@@ -23,10 +27,13 @@ buildPythonPackage rec {
+     hash = "sha256-k9qVsxjRlUZ7vCBx00quiAR7S+YkfyoZiAKVnOOG4xM=";
+   };
+ 
++  env.PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
++
+   pythonRelaxDeps = true;
+ 
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     defusedxml
+     protobuf
+     pycryptodomex

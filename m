@@ -1,27 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-list: init at 2.3
-Date: Sat, 02 Nov 2024 19:15:12 +0000
-Message-ID: <351468.rc1826697989@nixpkgs.nixlore.dev>
-In-Reply-To: <351468.rc1821804642@nixpkgs.nixlore.dev>
-References: <351468@nixpkgs.nixlore.dev> <351468.rc1821804642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mlflow: 2.16.2 -> 2.17.2
+Date: Sat, 02 Nov 2024 20:21:33 +0000
+Message-ID: <351550.c2453117366@nixpkgs.nixlore.dev>
+In-Reply-To: <351550@nixpkgs.nixlore.dev>
+References: <351550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351468#discussion_r1826697989
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351550#issuecomment-2453117366
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bt/btrfs-list/package.nix b/pkgs/by-name/bt/btrfs-list/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  installPhase = ''
-> +    install -D -t $out/bin btrfs-list
-> +
-> +    wrapProgram $out/bin/btrfs-list --prefix PATH : ${lib.makeBinPath [ btrfs-progs ]}
-> +  '';
-
-Also what does the `check "run_cmd" invocation` comment mean?
+Honestly, I don't see what the package update fixes. Would you please elaborate?

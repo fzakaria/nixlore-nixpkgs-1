@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gepetto-viewer: 5.1.0 -> 5.2.0, gepetto-viewer-corba: 5.8.0 -> 5.8.1
-Date: Sun, 03 Nov 2024 02:00:53 +0000
-Message-ID: <347765.merged.1730599253@nixpkgs.nixlore.dev>
-In-Reply-To: <347765@nixpkgs.nixlore.dev>
-References: <347765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
+Date: Sun, 03 Nov 2024 02:42:59 +0000
+Message-ID: <348025.rc1826891379@nixpkgs.nixlore.dev>
+In-Reply-To: <348025.rc1825711256@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev> <348025.rc1825711256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347765
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1826891379
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ce0ea52a0a71ac04f4ce0a2c8a629e02a4e6279.
+> diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
+> @@ -22,14 +24,64 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +
+> +Below we list some advantages of `testers.testVersion` over `versionCheckHook`:
+> +
+> +- `testers.testVersion` is a derivation, having access to the whole features provided by Nix and Nixpkgs
+> +  - E.g. extra tools, customized programs etc.
+> +- `testers.testVersion` executed in an identical environment of a consumer would, independent of the environment it was built.
+> +- `testers.testVersion` can be executed without rebuilding the package, saving time especially when the rebuild takes too much time.
+> +- `testers.testVersion` do not add overhead to each build, since it runs after the build, not during it.
+
+Objectively the overhead of testVersion is zero.
+
+I will add an extra bullet.

@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python3Packages.*Hook: support `__structuredAttrs = true` (the easier ones)
-Date: Sun, 03 Nov 2024 18:58:13 +0000
-Message-ID: <351734.rc1827045073@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2024 19:08:06 +0000
+Message-ID: <351734.rc1827046812@nixpkgs.nixlore.dev>
 In-Reply-To: <351734.rc1827017007@nixpkgs.nixlore.dev>
 References: <351734@nixpkgs.nixlore.dev> <351734.rc1827017007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734#discussion_r1827045073
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734#discussion_r1827046812
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -            pythonImportsCheckOutput=$python
 > +            pythonImportsCheckOutput="$python"
 
-Interesting! I thought that `foo=$bar` didn’t ever need any quoting – or is it just a stylistic lint?
+Hmm... maybe shellcheck doesn't even enforce this? Seems to be a "let's fix this before shellcheck complains" thing. I just tried and I don't get an error for `foo=$bar`.

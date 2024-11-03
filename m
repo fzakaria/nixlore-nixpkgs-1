@@ -1,27 +1,25 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python312Packages.openusd: fix build
-Date: Sun, 03 Nov 2024 21:54:38 +0000
-Message-ID: <351902.rc1827074719@nixpkgs.nixlore.dev>
-In-Reply-To: <351902.rc1827042323@nixpkgs.nixlore.dev>
-References: <351902@nixpkgs.nixlore.dev> <351902.rc1827042323@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2024 21:58:20 +0000
+Message-ID: <351902.rc1827075421@nixpkgs.nixlore.dev>
+In-Reply-To: <351902.rc1827073729@nixpkgs.nixlore.dev>
+References: <351902@nixpkgs.nixlore.dev> <351902.rc1827073729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351902#discussion_r1827074719
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351902#discussion_r1827075421
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openusd/default.nix b/pkgs/development/python-modules/openusd/default.nix
-> @@ -65,13 +66,11 @@ buildPythonPackage rec {
-> [...]
-> -  format = "other";
-> -
->    patches = [
->      (fetchpatch {
->        name = "port-to-embree-4.patch";
-> -      url = "https://github.com/PixarAnimationStudios/OpenUSD/pull/2266/commits/4b6c23d459c602fdac5e0ebc9b7722cbd5475e86.patch";
-> -      hash = "sha256-yjqdGAVqfEsOX1W/tG6c+GgQLYya5U9xgUe/sNIuDbw=";
-> +      url = "https://github.com/PixarAnimationStudios/OpenUSD/pull/2266/commits/c8fec1342e05dca98a1afd4ea93c7a5f0b41e25b.patch";
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -1212,6 +1212,12 @@ lib.mapAttrs mkLicense ({
+>      fullName = "TCL/TK License";
+>    };
+>  
+> +  tost = {
+> +    shortName = "TSL";
+> +    fullName = "Tomorrow Open Source License";
+> +    url = "https://github.com/PixarAnimationStudios/OpenUSD/blob/release/LICENSE.txt";
 
-`full_index=1` uses full commit hashes instead of shortened ones. I don't think it matters too much in this case, as we aren't applying patches using `git apply`/`git am`
+They already use it for others (e.g. opensubdiv), it’s just labelled as “Modified Apache 2.0 License” instead of the new name they made because Apache seemingly didn’t like them using a modified version with their name https://forum.aousd.org/t/upcoming-openusd-license-update/1561.

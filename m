@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop.tg_owt: 0-unstable-2024-08-04 -> 0-unstable-2024-10-28
-Date: Sun, 03 Nov 2024 13:04:56 +0000
-Message-ID: <353220.c2453421303@nixpkgs.nixlore.dev>
-In-Reply-To: <353220@nixpkgs.nixlore.dev>
-References: <353220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] frozen-bubble: fix build
+Date: Sun, 03 Nov 2024 13:05:02 +0000
+Message-ID: <353296.r2411851514@nixpkgs.nixlore.dev>
+In-Reply-To: <353296@nixpkgs.nixlore.dev>
+References: <353296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353220#issuecomment-2453421303
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353296#pullrequestreview-2411851514
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we have the update to https://github.com/telegramdesktop/tdesktop/releases/tag/v5.7.1 in the same PR?
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

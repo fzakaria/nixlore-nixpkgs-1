@@ -1,15 +1,29 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ember-cli: remove mkYarnPackage usage
-Date: Sun, 03 Nov 2024 10:05:53 +0000
-Message-ID: <342153.merged.1730628353@nixpkgs.nixlore.dev>
-In-Reply-To: <342153@nixpkgs.nixlore.dev>
-References: <342153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.wolframalpha: init at 5.1.3
+Date: Sun, 03 Nov 2024 20:34:49 +0000
+Message-ID: <342110.rc1827061325@nixpkgs.nixlore.dev>
+In-Reply-To: <342110.patch.bbda2abc320f@nixpkgs.nixlore.dev>
+References: <342110@nixpkgs.nixlore.dev> <342110.patch.bbda2abc320f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342153
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342110#discussion_r1827061325
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c3d3e0faa1cff1ff6a969b2bdca137099a6a7c8.
+> diff --git a/pkgs/development/python-modules/wolframalpha/default.nix b/pkgs/development/python-modules/wolframalpha/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  httpx,
+> +  multidict,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "wolframalpha";
+> +  version = "5.1.3";
+> +  format = "pyproject";
+
+```suggestion
+  pyproject = true;
+```

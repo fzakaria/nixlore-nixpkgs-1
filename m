@@ -1,47 +1,19 @@
-From: "nipsy" <nipsy@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Non deterministic build failure: zynaddsubfx
-Date: Sun, 03 Nov 2024 20:20:58 +0000
-Message-ID: <353482.c2453564913@nixpkgs.nixlore.dev>
-In-Reply-To: <353482@nixpkgs.nixlore.dev>
-References: <353482@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-install` attempts to execute activation script
+Date: Sun, 03 Nov 2024 20:21:45 +0000
+Message-ID: <353476.c2453565132@nixpkgs.nixlore.dev>
+In-Reply-To: <353476@nixpkgs.nixlore.dev>
+References: <353476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353482#issuecomment-2453564913
-X-GitHub-Login: nipsy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353476#issuecomment-2453565132
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Odd.  In case it ends up being relevant:
+@jackwilsdon informed me that I was looking in the wrong place. It turns out the culprit here is `nixos-enter`, which fires the activation script in order to subsequently execute `/run/current-system/bin/switch-to-configuration boot`.
 
-```
-% sed -n '/^processor.*: 0$/,/^$/p' /proc/cpuinfo
-processor       : 0
-vendor_id       : AuthenticAMD
-cpu family      : 25
-model           : 33
-model name      : AMD Ryzen 7 5800X 8-Core Processor
-stepping        : 0
-microcode       : 0xa20102b
-cpu MHz         : 2200.000
-cache size      : 512 KB
-physical id     : 0
-siblings        : 16
-core id         : 0
-cpu cores       : 8
-apicid          : 0
-initial apicid  : 0
-fpu             : yes
-fpu_exception   : yes
-cpuid level     : 16
-wp              : yes
-flags           : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic
-cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap
-bugs            : sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret
-bogomips        : 7586.07
-TLB size        : 2560 4K pages
-clflush size    : 64
-cache_alignment : 64
-address sizes   : 48 bits physical, 48 bits virtual
-power management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]
-```
+This causes an issue for me in particular because my activation scripts attempts to link files from my persistent drive to my ephemeral root. Basic idea is if the file doesn't exist, it creates an empty placeholder and links that. This causes `/etc/machine-id` to be empty since it obviously doesn't exist on a first install, which then subsequently breaks `systemd-boot`s install bootloader, since the file is fully empty.
+
+It doesn't seem like this is something that could reasonably be resolved on nixpkgs end, so instead I'll opt for a solution on my end, especially since its my own changes that caused this.

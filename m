@@ -1,48 +1,87 @@
-From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
+From: "Ivy Fan-Chiang" <dev@ivyfanchiang.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] detect-it-easy: 3.09 -> 3.10
-Date: Sun, 03 Nov 2024 23:36:19 +0000
-Message-ID: <353539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] detect-it-easy: 3.09 -> 3.10
+Date: Sun, 03 Nov 2024 23:36:20 +0000
+Message-ID: <353539.patch.ba13a1610997@nixpkgs.nixlore.dev>
+In-Reply-To: <353539@nixpkgs.nixlore.dev>
+References: <353539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353539/commits/ba13a16109974e554fe606eab123516b96b36769
 X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: [DIE-engine 3.10](https://github.com/horsicq/DIE-engine/releases/tag/3.10)
-Changelog: [Detect-It-Easy/changelog.txt](https://github.com/horsicq/Detect-It-Easy/blob/master/changelog.txt)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../0001-remove-hard-coded-paths-in-xoptions.patch        | 8 ++++----
+ pkgs/by-name/de/detect-it-easy/package.nix                | 6 +++---
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353539
-base-commit: 07b3bef8e4b27d750d1ce36bfe232500faf11f54
+diff --git a/pkgs/by-name/de/detect-it-easy/0001-remove-hard-coded-paths-in-xoptions.patch b/pkgs/by-name/de/detect-it-easy/0001-remove-hard-coded-paths-in-xoptions.patch
+index 4d4744d4d31b..02ca8649949e 100644
+--- a/pkgs/by-name/de/detect-it-easy/0001-remove-hard-coded-paths-in-xoptions.patch
++++ b/pkgs/by-name/de/detect-it-easy/0001-remove-hard-coded-paths-in-xoptions.patch
+@@ -1,14 +1,14 @@
+ diff --git a/XOptions/xoptions.cpp b/XOptions/xoptions.cpp
+-index ca5723e..30574a5 100755
++index 8c887c3..36cdbc3 100755
+ --- a/XOptions/xoptions.cpp
+ +++ b/XOptions/xoptions.cpp
+-@@ -1531,14 +1531,7 @@ bool XOptions::checkNative(const QString &sIniFileName)
++@@ -1754,14 +1754,7 @@ bool XOptions::checkNative(const QString &sIniFileName)
+  #if defined(Q_OS_MAC)
+      bResult = true;
+  #elif defined(Q_OS_LINUX) || defined(Q_OS_FREEBSD)
+ -    QString sApplicationDirPath = qApp->applicationDirPath();
+ -
+--    if ((sApplicationDirPath == "/bin") || (sApplicationDirPath == "/usr/bin") || (sApplicationDirPath == "/usr/local/bin") ||
++-    if ((sApplicationDirPath == "/bin") || (sApplicationDirPath == "/usr/bin") || (sApplicationDirPath == "/usr/local/bin") || (sApplicationDirPath == "/app/bin") ||
+ -        (sApplicationDirPath.contains("/usr/local/bin$")) || isAppImage()) {
+ -        bResult = true;
+ -    } else {
+@@ -18,7 +18,7 @@ index ca5723e..30574a5 100755
+  #elif defined(Q_OS_WIN)
+      QString sApplicationDirPath = qApp->applicationDirPath();
+  
+-@@ -1565,22 +1558,7 @@ QString XOptions::getApplicationDataPath()
++@@ -1788,22 +1781,7 @@ QString XOptions::getApplicationDataPath()
+  #ifdef Q_OS_MAC
+      sResult = sApplicationDirPath + "/../Resources";
+  #elif defined(Q_OS_LINUX)
+diff --git a/pkgs/by-name/de/detect-it-easy/package.nix b/pkgs/by-name/de/detect-it-easy/package.nix
+index 855095c3f448..105529041352 100644
+--- a/pkgs/by-name/de/detect-it-easy/package.nix
++++ b/pkgs/by-name/de/detect-it-easy/package.nix
+@@ -13,14 +13,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "detect-it-easy";
+-  version = "3.09";
++  version = "3.10";
+ 
+   src = fetchFromGitHub {
+     owner = "horsicq";
+     repo = "DIE-engine";
+     rev = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-A9YZBlGf3j+uSefPiDhrS1Qtu6vaLm4Yodt7BioGD2Q=";
++    hash = "sha256-yHgxYig5myY2nExweUk2muKbJTKN3SiwOLgQcMIY/BQ=";
+   };
+ 
+   patches = [ ./0001-remove-hard-coded-paths-in-xoptions.patch ];
+@@ -53,7 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   # clean up wrongly created dirs in `install.sh` and broken .desktop file
+   postInstall = ''
+-    rm -r $out/lib/{bin,share}
+     grep -v "Version=#VERSION#" $src/LINUX/die.desktop > $out/share/applications/die.desktop
+   '';
+ 
+@@ -61,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Program for determining types of files for Windows, Linux and MacOS.";
+     mainProgram = "die";
+     homepage = "https://github.com/horsicq/Detect-It-Easy";
++    changelog = "https://github.com/horsicq/Detect-It-Easy/blob/master/changelog.txt";
+     maintainers = with lib.maintainers; [ ivyfanchiang ];
+     platforms = [ "x86_64-linux" ];
+     license = lib.licenses.mit;

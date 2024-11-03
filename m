@@ -1,15 +1,15 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: stalwart-mail.webadmin
-Date: Sun, 03 Nov 2024 12:39:16 +0000
-Message-ID: <352874.c2453413806@nixpkgs.nixlore.dev>
-In-Reply-To: <352874@nixpkgs.nixlore.dev>
-References: <352874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] devtoolbox: init at 1.2 (and dependencies)
+Date: Sun, 03 Nov 2024 12:57:51 +0000
+Message-ID: <353033.c2453419041@nixpkgs.nixlore.dev>
+In-Reply-To: <353033@nixpkgs.nixlore.dev>
+References: <353033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352874#issuecomment-2453413806
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353033#issuecomment-2453419041
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok so the problem is that `wasm-bindgen` crate, which the application uses and the `wasm-bindgen-cli` are required to be the exact same version. I'll create a PR to pin this for the webadmin derivation and will switch to trunk
+I've tested and it works as expected.

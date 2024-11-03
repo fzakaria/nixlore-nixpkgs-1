@@ -1,47 +1,71 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.cassandra-driver: 3.29.1 -> 3.29.2
-Date: Sun, 03 Nov 2024 22:41:19 +0000
-Message-ID: <353522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.cassandra-driver: 3.29.1 -> 3.29.2
+Date: Sun, 03 Nov 2024 22:41:20 +0000
+Message-ID: <353522.patch.e1e75e691ef2@nixpkgs.nixlore.dev>
+In-Reply-To: <353522@nixpkgs.nixlore.dev>
+References: <353522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353522/commits/e1e75e691ef2699139d309edcac88aaca48eec30
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Routine bump
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../cassandra-driver/default.nix              | 27 ++-----------------
+ 1 file changed, 2 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353522
-base-commit: b6b1e9774eb456e645418e204410ffad865a0cfc
+diff --git a/pkgs/development/python-modules/cassandra-driver/default.nix b/pkgs/development/python-modules/cassandra-driver/default.nix
+index b72fd7d8a525..f6069e3475e0 100644
+--- a/pkgs/development/python-modules/cassandra-driver/default.nix
++++ b/pkgs/development/python-modules/cassandra-driver/default.nix
+@@ -6,7 +6,6 @@
+   cython,
+   eventlet,
+   fetchFromGitHub,
+-  fetchpatch2,
+   geomet,
+   gevent,
+   gremlinpython,
+@@ -26,38 +25,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "cassandra-driver";
+-  version = "3.29.1";
++  version = "3.29.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "datastax";
+     repo = "python-driver";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-pnNm5Pd5k4bt+s3GrUUDWRpSdqNSM89GiX8DZKYzW1E=";
++    hash = "sha256-RX9GLk2admzRasmP7LCwIfsJIt8TC/9rWhIcoTqS0qc=";
+   };
+ 
+-  patches = [
+-    # https://github.com/datastax/python-driver/pull/1201
+-    # Also needed for below patch to apply
+-    (fetchpatch2 {
+-      name = "remove-mock-dependency.patch";
+-      url = "https://github.com/datastax/python-driver/commit/9aca00be33d96559f0eabc1c8a26bb439dcebbd7.patch";
+-      hash = "sha256-ZN95V8ebbjahzqBat2oKBJLfu0fqbWMvAu0DzfVGw8I=";
+-    })
+-    # https://github.com/datastax/python-driver/pull/1215
+-    (fetchpatch2 {
+-      name = "convert-to-pytest.patch";
+-      url = "https://github.com/datastax/python-driver/commit/9952e2ab22c7e034b96cc89330791d73c221546b.patch";
+-      hash = "sha256-xa2aV6drBcgkQT05kt44vwupg3oMHLbcbZSQ7EHKnko=";
+-    })
+-    # https://github.com/datastax/python-driver/pull/1195
+-    (fetchpatch2 {
+-      name = "remove-assertRaisesRegexp.patch";
+-      url = "https://github.com/datastax/python-driver/commit/622523b83971e8a181eb4853b7d877420c0351ef.patch";
+-      hash = "sha256-Q8pRhHBLKyenMfrITf8kDv3BbsSCDAmVisTr4jSAIvA=";
+-    })
+-  ];
+-
+   pythonRelaxDeps = [ "geomet" ];
+ 
+   build-system = [

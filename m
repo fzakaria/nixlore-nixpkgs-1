@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] haskellPackages: update stackage and hackage
-Date: Sun, 03 Nov 2024 12:06:19 +0000
-Message-ID: <351154.c2453403283@nixpkgs.nixlore.dev>
-In-Reply-To: <351154@nixpkgs.nixlore.dev>
-References: <351154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ipython: 8.27.0 -> 8.29.0
+Date: Sun, 03 Nov 2024 12:31:36 +0000
+Message-ID: <351345.merged.1730637096@nixpkgs.nixlore.dev>
+In-Reply-To: <351345@nixpkgs.nixlore.dev>
+References: <351345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351154#issuecomment-2453403283
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351345
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maralorn From what I can tell all important regressions have been fixed (mergeable and maintained succeed locally), but you should probably have another look before merging. The `ghcHEAD` aarch64-linux issue is annoying, but isn't urgent, I'll find a solution soon. We could downgrade `MicroHs` to fix it, but it is fixed in the next release, so probably a waste of time (as long as we remember to unmark it broken)v.
+Merged into staging as b3f30359d1e9aa22634e6c972c4631ce62174500.

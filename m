@@ -1,27 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "MathiasSven" <MathiasSven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
-Date: Sun, 03 Nov 2024 18:33:15 +0000
-Message-ID: <348025.rc1827039747@nixpkgs.nixlore.dev>
-In-Reply-To: <348025.rc1826915001@nixpkgs.nixlore.dev>
-References: <348025@nixpkgs.nixlore.dev> <348025.rc1826915001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-sim: init at 0.3.5
+Date: Sun, 03 Nov 2024 18:38:28 +0000
+Message-ID: <347640.rc1827041109@nixpkgs.nixlore.dev>
+In-Reply-To: <347640.rc1826975516@nixpkgs.nixlore.dev>
+References: <347640@nixpkgs.nixlore.dev> <347640.rc1826975516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1827039747
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347640#discussion_r1827041109
+X-GitHub-Login: MathiasSven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
-> @@ -16,20 +20,73 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/python-modules/git-dummy/default.nix b/pkgs/development/python-modules/git-dummy/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +Below we list some advantages of `testers.testVersion` over `versionCheckHook`:
+> +      --fish <($out/bin/git-dummy --show-completion fish) \
+> +      --zsh <($out/bin/git-dummy --show-completion zsh)
+> +  '';
 > +
-> +- `testers.testVersion` is a derivation, having access to the whole features provided by Nix and Nixpkgs
-> +  - E.g. extra tools, customized programs etc.
-> +- `testers.testVersion` is executed in an identical environment of a consumer would, independent of the environment it was built.
-> +- `testers.testVersion` can be executed without rebuilding the package, saving time especially when the rebuild takes too long.
-> +- `testers.testVersion` do not add overhead to each build, since it runs after the build, not during it.
-> +  - Arguably, the overhead of `versionCheckHook` is negligible, so this point is not much a difference.g
+> +  meta = with lib; {
+> +    homepage = "https://github.com/initialcommit-com/git-dummy";
+> +    description = "Generate dummy Git repositories populated with the desired number of commits, branches, and structure";
+> +    license = licenses.gpl2;
 
-This was converted to a table, as suggested before.
+I have opened an issue to confirm, but I believe it is meant to be GPLv2 https://github.com/initialcommit-com/git-dummy/issues/5

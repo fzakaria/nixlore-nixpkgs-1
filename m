@@ -1,8 +1,8 @@
 From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: wrangler
-Date: Sun, 03 Nov 2024 20:22:25 +0000
-Message-ID: <352287.closed.1730665345@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2024 20:26:52 +0000
+Message-ID: <352287.reopened.1730665612@nixpkgs.nixlore.dev>
 In-Reply-To: <352287@nixpkgs.nixlore.dev>
 References: <352287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

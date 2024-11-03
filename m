@@ -1,17 +1,17 @@
-From: "belamu" <belamu@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bump signal export to 3.2.2
-Date: Sun, 03 Nov 2024 09:45:17 +0000
-Message-ID: <353086.c2453362643@nixpkgs.nixlore.dev>
-In-Reply-To: <353086@nixpkgs.nixlore.dev>
-References: <353086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuisky: init at 0.1.3
+Date: Sun, 03 Nov 2024 09:45:28 +0000
+Message-ID: <353202.r2411806085@nixpkgs.nixlore.dev>
+In-Reply-To: <353202@nixpkgs.nixlore.dev>
+References: <353202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353086#issuecomment-2453362643
-X-GitHub-Login: belamu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353202#pullrequestreview-2411806085
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, thanks. And quick reaction!
-I'll try it out in a minute.
-What I don't understand is: why did you create two MetaPackages with the exact same content (`sqlcipher3-binary` and `sqlcipher3-wheels`).
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

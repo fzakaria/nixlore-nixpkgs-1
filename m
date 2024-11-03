@@ -1,17 +1,30 @@
-From: "felixscheinost" <felixscheinost@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runInLinuxVM: add `hostPkgs`
-Date: Sun, 03 Nov 2024 09:34:45 +0000
-Message-ID: <352946.rc1826940407@nixpkgs.nixlore.dev>
-In-Reply-To: <352946.rc1826663825@nixpkgs.nixlore.dev>
-References: <352946@nixpkgs.nixlore.dev> <352946.rc1826663825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allmark: fix build
+Date: Sun, 03 Nov 2024 09:45:23 +0000
+Message-ID: <352579.rc1826942312@nixpkgs.nixlore.dev>
+In-Reply-To: <352579.patch.b97216bee63b@nixpkgs.nixlore.dev>
+References: <352579@nixpkgs.nixlore.dev> <352579.patch.b97216bee63b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352946#discussion_r1826940407
-X-GitHub-Login: felixscheinost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352579#discussion_r1826942312
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+> diff --git a/pkgs/by-name/al/allmark/package.nix b/pkgs/by-name/al/allmark/package.nix
+> @@ -15,11 +15,13 @@ buildGoModule rec {
+> [...]
+> -  '';
+> +  vendorHash = "sha256-dEmI+COrWhXdqtTkLIjyiUapHtjezCEuY9jLDqxkBBg=";
+> +
+> +  deleteVendor = true;
+>  
+> -  vendorHash = null;
+> +  patches = [
+> +    ./0001-Add-go.mod-go.sum.patch # Add go.mod, go.sum, remove vendor
 
-Oh wow, @Artturin thank you so much! What wizardry is that 😄 On your branch I can evaluate `qemu_kvm` but the build fails. I'm investigating that.
+```suggestion
+    ./0001-Add-go.mod-go.sum.patch # Add go.mod, go.sum
+```
+You missed the comment ;)

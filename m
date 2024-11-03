@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sketchybar: switch to apple-sdk_15
-Date: Sun, 03 Nov 2024 03:46:53 +0000
-Message-ID: <352620.merged.1730605613@nixpkgs.nixlore.dev>
-In-Reply-To: <352620@nixpkgs.nixlore.dev>
-References: <352620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pygmt: fix build by replacing invalid call to `env.get`
+Date: Sun, 03 Nov 2024 03:51:46 +0000
+Message-ID: <352875.c2453283253@nixpkgs.nixlore.dev>
+In-Reply-To: <352875@nixpkgs.nixlore.dev>
+References: <352875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352620
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352875#issuecomment-2453283253
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5c0a3629e66a6db1a749df4d276ad4b9fb4dafb.
+@ofborg build python312Packages.pygmt

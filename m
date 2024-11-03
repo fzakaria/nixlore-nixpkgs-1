@@ -1,21 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: collect and add to PATH runtimeinputs of neovim plugin dependencies
-Date: Sun, 03 Nov 2024 22:48:10 +0000
-Message-ID: <352738.c2453606022@nixpkgs.nixlore.dev>
-In-Reply-To: <352738@nixpkgs.nixlore.dev>
-References: <352738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-web: switch to apple-sdk_11
+Date: Sun, 03 Nov 2024 22:51:53 +0000
+Message-ID: <352923.c2453606994@nixpkgs.nixlore.dev>
+In-Reply-To: <352923@nixpkgs.nixlore.dev>
+References: <352923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352738#issuecomment-2453606022
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352923#issuecomment-2453606994
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For things like language servers, I wouldn't want a Neovim plugin resulting in those being pulled and added to the PATH.
-
-Yet I think that's what many users expect, would hope for. See mason/nixvim etc. But if that can "reassure" you, this behavior would be off by default.
-
-> Maybe such users should be telling the nvim wrapper to not provide specific dependencies?
-
-makeWrapper accepts `--prefix`, `--set`, `--suffix` to PATH depending on what you want to use. I believe here `--suffix` would let neovim see the devShell program. It's also my preference but looking at home-manager's tracker, there are various opinions on the subject :'(
+Basically, the apple sdk frameworks used to need to be declared individually but are all now provided by `apple-sdk`. The `stdenv` automatically gets `apple-sdk` for the SDK we build with and a deployment target SDK, referred to as `minSDKVersion`. This just changes to use the new format of declaring apple-sdk overrides when you need to change it. Having said that, I'm not so sure we really need the 11 build version explicitly declared here, but I didn't want to change your package to behave any differently than it did before since I don't use/maintain it.

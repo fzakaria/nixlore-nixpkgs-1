@@ -1,17 +1,108 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopeed: init at 1.6.2-unstable-2024-11-15
-Date: Sun, 03 Nov 2024 09:47:25 +0000
-Message-ID: <349808.c2453346926@nixpkgs.nixlore.dev>
-In-Reply-To: <349808@nixpkgs.nixlore.dev>
-References: <349808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pygit2: 1.15.0 -> 1.16.0, tartufo: 5.0.1 -> 5.0.2
+Date: Sun, 03 Nov 2024 11:39:39 +0000
+Message-ID: <349844.c2453395589@nixpkgs.nixlore.dev>
+In-Reply-To: <349844@nixpkgs.nixlore.dev>
+References: <349844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349808#issuecomment-2453346926
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349844#issuecomment-2453395589
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4792
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349844`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 83 packages built:
+
+- charmcraft
+- charmcraft.dist
+- dvc (python312Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python312Packages.dvc.dist)
+- gallia
+- gallia.dist
+- git-annex-metadata-gui
+- git-annex-metadata-gui.dist
+- gitfs
+- gitfs.dist
+- gitless
+- gitless.dist
+- mercurialFull
+- powerline (python312Packages.powerline)
+- powerline.dist (python312Packages.powerline.dist)
+- python311Packages.craft-application
+- python311Packages.craft-application.dist
+- python311Packages.dvc
+- python311Packages.dvc-gdrive
+- python311Packages.dvc-gdrive.dist
+- python311Packages.dvc-hdfs
+- python311Packages.dvc-hdfs.dist
+- python311Packages.dvc.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.gftools
+- python311Packages.gftools.dist
+- python311Packages.git-annex-adapter
+- python311Packages.git-annex-adapter.dist
+- python311Packages.gto
+- python311Packages.gto.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.mmengine
+- python311Packages.mmengine.dist
+- python311Packages.notobuilder
+- python311Packages.notobuilder.dist
+- python311Packages.powerline
+- python311Packages.powerline.dist
+- python311Packages.pygit2
+- python311Packages.pygit2.dist
+- python311Packages.scmrepo
+- python311Packages.scmrepo.dist
+- python312Packages.craft-application
+- python312Packages.craft-application.dist
+- python312Packages.dvc-gdrive
+- python312Packages.dvc-gdrive.dist
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-hdfs.dist
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.gftools
+- python312Packages.gftools.dist
+- python312Packages.git-annex-adapter
+- python312Packages.git-annex-adapter.dist
+- python312Packages.gto
+- python312Packages.gto.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.notobuilder
+- python312Packages.notobuilder.dist
+- python312Packages.pygit2
+- python312Packages.pygit2.dist
+- python312Packages.scmrepo
+- python312Packages.scmrepo.dist
+- rockcraft
+- rockcraft.dist
+- snapcraft
+- snapcraft.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- tartufo
+- tartufo.dist
+- turtle
+- turtle.dist

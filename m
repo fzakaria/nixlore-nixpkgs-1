@@ -1,29 +1,29 @@
 From: "Karolis Stasaitis" <contact@carlossless.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.usb-protocol: init at 0.9.1
-Date: Sun, 03 Nov 2024 14:17:48 +0000
-Message-ID: <353392.patch.e0f9d1953abf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python312Packages.apollo-fpga: init at 1.1.0
+Date: Sun, 03 Nov 2024 14:17:49 +0000
+Message-ID: <353392.patch.de6f807a09ee@nixpkgs.nixlore.dev>
 In-Reply-To: <353392@nixpkgs.nixlore.dev>
 References: <353392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353392/commits/e0f9d1953abf7648eeb37d989e1ea94211a1e0f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353392/commits/de6f807a09eec88ac89861d66fc924aa94862a7a
 X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/usb-protocol/default.nix   | 57 +++++++++++++++++++
+ .../python-modules/apollo-fpga/default.nix    | 63 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/usb-protocol/default.nix
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/apollo-fpga/default.nix
 
-diff --git a/pkgs/development/python-modules/usb-protocol/default.nix b/pkgs/development/python-modules/usb-protocol/default.nix
+diff --git a/pkgs/development/python-modules/apollo-fpga/default.nix b/pkgs/development/python-modules/apollo-fpga/default.nix
 new file mode 100644
-index 000000000000..fa21782fc1cc
+index 000000000000..44a0a5a144d0
 --- /dev/null
-+++ b/pkgs/development/python-modules/usb-protocol/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/apollo-fpga/default.nix
+@@ -0,0 +1,63 @@
 +{
 +  lib,
 +  fetchFromGitHub,
@@ -34,23 +34,24 @@ index 000000000000..fa21782fc1cc
 +  setuptools,
 +
 +  # dependencies
-+  construct,
-+
-+  # tests
-+  pytestCheckHook,
++  deprecation,
++  prompt-toolkit,
++  pyusb,
++  pyvcd,
++  pyxdg,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "usb-protocol";
-+  version = "0.9.1";
++  pname = "apollo-fpga";
++  version = "1.1.0";
 +  pyproject = true;
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "greatscottgadgets";
-+    repo = "python-usb-protocol";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-CYbXs/SRC1FAVEzfw0gwf6U0qQ9Q34nyuj5yfjHfDn8=";
++    repo = "apollo";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-9BoHGdqjnWkP83zXdjzyoAhYB6n7SJ/zlr8pvqb+9kg=";
 +  };
 +
 +  postPatch = ''
@@ -63,34 +64,39 @@ index 000000000000..fa21782fc1cc
 +    setuptools
 +  ];
 +
-+  dependencies = [ construct ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  dependencies = [
++    deprecation
++    prompt-toolkit
++    pyusb
++    pyvcd
++    pyxdg
 +  ];
 +
++  # has no tests
++  doCheck = false;
++
 +  pythonImportsCheck = [
-+    "usb_protocol"
++    "apollo_fpga"
 +  ];
 +
 +  meta = {
-+    changelog = "https://github.com/greatscottgadgets/python-usb-protocol/releases/tag/${version}";
-+    description = "Python library providing utilities, data structures, constants, parsers, and tools for working with the USB protocol";
-+    homepage = "https://github.com/greatscottgadgets/python-usb-protocol";
++    changelog = "https://github.com/greatscottgadgets/apollo/releases/tag/v${version}";
++    description = "microcontroller-based FPGA / JTAG programmer";
++    homepage = "https://github.com/greatscottgadgets/apollo";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ carlossless ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5aae1adaa87e..01f963d45cbc 100644
+index 01f963d45cbc..3bfa283153cb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17308,6 +17308,8 @@ self: super: with self; {
+@@ -698,6 +698,8 @@ self: super: with self; {
  
-   usb-monitor = callPackage ../development/python-modules/usb-monitor { };
+   aplpy = callPackage ../development/python-modules/aplpy { };
  
-+  usb-protocol = callPackage ../development/python-modules/usb-protocol { };
++  apollo-fpga = callPackage ../development/python-modules/apollo-fpga { };
 +
-   usbrelay-py = callPackage ../os-specific/linux/usbrelay/python.nix { };
+   app-model = callPackage ../development/python-modules/app-model { };
  
-   usbtmc = callPackage ../development/python-modules/usbtmc { };
+   appdirs = callPackage ../development/python-modules/appdirs { };

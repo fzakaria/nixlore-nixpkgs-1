@@ -1,12 +1,12 @@
 From: "BarrOff" <BarrOff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libnss_nis: init at 3.2
-Date: Sun, 03 Nov 2024 19:04:59 +0000
-Message-ID: <341870.rc1827046273@nixpkgs.nixlore.dev>
-In-Reply-To: <341870.rc1827034431@nixpkgs.nixlore.dev>
-References: <341870@nixpkgs.nixlore.dev> <341870.rc1827034431@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2024 19:05:13 +0000
+Message-ID: <341870.rc1827046361@nixpkgs.nixlore.dev>
+In-Reply-To: <341870.rc1827034439@nixpkgs.nixlore.dev>
+References: <341870@nixpkgs.nixlore.dev> <341870.rc1827034439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341870#discussion_r1827046273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341870#discussion_r1827046361
 X-GitHub-Login: BarrOff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/li/libnss_nis/package.nix b/pkgs/by-name/li/libnss_nis/package.nix
 > @@ -0,0 +1,44 @@
 > [...]
-> +    libxcrypt
-> +    libnsl
-> +    libtirpc
-> +  ];
+> +    rev = "v${version}";
+> +    hash = "sha256-dt5wL+v98Heg6395BOwNssXLXmoOKFnRXGqlOknYYPs=";
+> +  };
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "thkukuk";
-> +    repo = pname;
+> +  outputs = [ "out" ];
+> +
+> +  meta = {
+> +    description = "NSS module for glibc, to provide NIS support for glibc.";
 
-Done.
+Done

@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pastedeploy: 3.0.1 -> 3.1
-Date: Sat, 02 Nov 2024 21:40:25 +0000
-Message-ID: <341434.r2411742970@nixpkgs.nixlore.dev>
-In-Reply-To: <341434@nixpkgs.nixlore.dev>
-References: <341434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paup: Rename paup to paup-cli
+Date: Sun, 03 Nov 2024 01:21:05 +0000
+Message-ID: <341265.c2453251022@nixpkgs.nixlore.dev>
+In-Reply-To: <341265@nixpkgs.nixlore.dev>
+References: <341265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341434#pullrequestreview-2411742970
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341265#issuecomment-2453251022
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Rebased and addressed the comment. I'd rather this be merged sooner rather than bikeshed whether to use `lib.warn`.

@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.onnx: 1.15.0 -> 1.16.0
-Date: Fri, 01 Nov 2024 20:37:24 +0000
-Message-ID: <299313.closed.1730493444@nixpkgs.nixlore.dev>
-In-Reply-To: <299313@nixpkgs.nixlore.dev>
-References: <299313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.examples: init at 1.0.2
+Date: Sun, 03 Nov 2024 10:37:22 +0000
+Message-ID: <299322.rc1826951069@nixpkgs.nixlore.dev>
+In-Reply-To: <299322.rc1798931588@nixpkgs.nixlore.dev>
+References: <299322@nixpkgs.nixlore.dev> <299322.rc1798931588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299313
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299322#discussion_r1826951069
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/examples/default.nix b/pkgs/development/python-modules/examples/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  build-system = [
+> +    poetry-core
+> +  ];
+> +
+> +  dependencies = [
+> +    pydantic_1
+> +  ];
+
+Removed, thanks!

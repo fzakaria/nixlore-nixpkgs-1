@@ -1,27 +1,27 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch.tests: MPS tests for darwin
-Date: Sun, 03 Nov 2024 18:57:19 +0000
-Message-ID: <351782.rc1827044775@nixpkgs.nixlore.dev>
-In-Reply-To: <351782.rc1821509218@nixpkgs.nixlore.dev>
-References: <351782@nixpkgs.nixlore.dev> <351782.rc1821509218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages.*Hook: support `__structuredAttrs = true` (the easier ones)
+Date: Sun, 03 Nov 2024 18:58:13 +0000
+Message-ID: <351734.rc1827045073@nixpkgs.nixlore.dev>
+In-Reply-To: <351734.rc1827017007@nixpkgs.nixlore.dev>
+References: <351734@nixpkgs.nixlore.dev> <351734.rc1827017007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351782#discussion_r1827044775
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734#discussion_r1827045073
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/mk-torch-compile-check.nix b/pkgs/development/python-modules/torch/mk-torch-compile-check.nix
-> @@ -1,38 +1,34 @@
+> diff --git a/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh b/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh
+> @@ -1,18 +1,24 @@
 > [...]
-> -        torch.randn(10, 10${deviceStr}),
-> -        torch.randn(10, 10${deviceStr})))
-> -  ''
-> +  print(
-> +    opt_foo2(
-> +      torch.randn(10, 10${deviceStr}),
-> +      torch.randn(10, 10${deviceStr})))
-> +'' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +    if [ -n "${pythonImportsCheck[*]-}" ]; then
+> +        echo "Check whether the following modules can be imported: ${pythonImportsCheck[*]}"
+> +        # shellcheck disable=SC2154
+> +        pythonImportsCheckOutput="$out"
+> +        if [ -n "${python-}" ]; then
+>              echo "Using python specific output \$python for imports check"
+> -            pythonImportsCheckOutput=$python
+> +            pythonImportsCheckOutput="$python"
 
-What should we do? Should I add runtime check for the existence of MPS devices? I'm not sure where could I find information to verify my assumptions that all currently supported x86_64-linux also support Metal 3.
+Interesting! I thought that `foo=$bar` didn’t ever need any quoting – or is it just a stylistic lint?

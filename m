@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ryujinx has been removed. Need to decide next steps.
-Date: Sun, 03 Nov 2024 14:07:59 +0000
-Message-ID: <345758.c2453440854@nixpkgs.nixlore.dev>
-In-Reply-To: <345758@nixpkgs.nixlore.dev>
-References: <345758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffnav: init at 0.2.8
+Date: Sun, 03 Nov 2024 20:11:02 +0000
+Message-ID: <345587.c2453562078@nixpkgs.nixlore.dev>
+In-Reply-To: <345587@nixpkgs.nixlore.dev>
+References: <345587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345758#issuecomment-2453440854
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345587#issuecomment-2453562078
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can just pretend this is the official channel of distribution. No need for that truckload of renames, aliases and the like.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2078

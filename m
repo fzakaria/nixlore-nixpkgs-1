@@ -1,42 +1,60 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "thbemme" <thbemme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.httpie: 3.2.3 -> 3.2.4
-Date: Sun, 03 Nov 2024 10:02:06 +0000
-Message-ID: <353279.c2453367365@nixpkgs.nixlore.dev>
-In-Reply-To: <353279@nixpkgs.nixlore.dev>
-References: <353279@nixpkgs.nixlore.dev>
+Subject: Build failure: oterm dependency failure for aiosql
+Date: Sun, 03 Nov 2024 10:02:20 +0000
+Message-ID: <353327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353279#issuecomment-2453367365
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353327
+X-GitHub-Login: thbemme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Review per https://github.com/NixOS/nixpkgs/tree/7ffd9ae656aec493492b44d0ddfb28e79a1ea25d/pkgs#package-updates
+### Steps To Reproduce
 
-##### Reviewed points
+Steps to reproduce the behavior:
+1. build *ollama*
+2. error while checking depedencies for *oterm*
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on x86-64
-- [x] executables tested on x86-64 (not `httpie` program)
-- [ ] all depending packages build
-- [ ] ~~patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed~~
-- [ ] ~~patches that are remotely available are fetched rather than vendored~~
-
-##### Possible improvements
-
-Repo name changed from `httpie` to `cli`, here is what `http` (built with this this pull request, after cherry-picking onto current [`nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/7ffd9ae656aec493492b44d0ddfb28e79a1ea25d)) says:
-
+### Build log
 ```
-> result/http https://github.com/httpie/httpie
-HTTP/1.1 301 Moved Permanently
-[...]
-Location: https://github.com/httpie/cli
+error: builder for '/nix/store/kkbsxxs0gk9bzzpvr2757hr0w27mlpq0-oterm-0.4.2.drv' failed with exit code 1;
+       last 10 log lines:
+       > Finished creating a wheel...
+       > /build/source/dist /build/source
+       > Unpacking to: unpacked/oterm-0.4.2...OK
+       > Repacking wheel as ./oterm-0.4.2-py3-none-any.whl...OK
+       > /build/source
+       > Finished executing pypaBuildPhase
+       > Running phase: pythonRuntimeDepsCheckHook
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for oterm-0.4.2-py3-none-any.whl
+       >   - aiosql<11.0,>=10.4 not satisfied by version 12.2
 ```
+### Additional context
 
-That should probably be adapted in the package file (in `src` and in `changelog`), but that should not block the pull request at hand.
+Error appears for *oterm* unstable
 
-##### Comments
+### Notify maintainers
 
-Works fine! I approve, can be merged!
+@abysssol
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.5, NixOS, 24.05 (Uakari), 24.05.20241030.080166c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/ylrrz211xgjzkcpyiafpq9y2yws7fyah-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353327

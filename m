@@ -1,47 +1,39 @@
-From: "eilvelia" <eilvelia@users.noreply.github.com>
+From: "eilvelia" <hi@eilvelia.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hexgui: unstable-2023-1-7 -> 0.10-unstable-2024-11-03
-Date: Sun, 03 Nov 2024 23:14:19 +0000
-Message-ID: <353531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hexgui: unstable-2023-1-7 -> 0.10-unstable-2024-11-03
+Date: Sun, 03 Nov 2024 23:14:20 +0000
+Message-ID: <353531.patch.682c661f1a14@nixpkgs.nixlore.dev>
+In-Reply-To: <353531@nixpkgs.nixlore.dev>
+References: <353531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353531/commits/682c661f1a1400c56b59ebf7d98887a742f3dc9f
 X-GitHub-Login: eilvelia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @ursi
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/he/hexgui/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353531
-base-commit: 5b916fd89714e6d5c261838dbcc2d9a5fcd62a57
+diff --git a/pkgs/by-name/he/hexgui/package.nix b/pkgs/by-name/he/hexgui/package.nix
+index 6fc66b870439..8265cacc3400 100644
+--- a/pkgs/by-name/he/hexgui/package.nix
++++ b/pkgs/by-name/he/hexgui/package.nix
+@@ -7,13 +7,13 @@
+ }:
+ stdenv.mkDerivation {
+   pname = "hexgui";
+-  version = "unstable-2023-1-7";
++  version = "0.10-unstable-2024-11-03";
+ 
+   src = fetchFromGitHub {
+     owner = "selinger";
+     repo = "hexgui";
+-    rev = "62f07ff51db0d4a945ad42f86167cc2f2ce65d90";
+-    hash = "sha256-yEdZs9HUt3lcrdNO1OH8M8g71+2Ltf+v1RR1fKRDV0o=";
++    rev = "444408f4411a4f13cbd90ac670f1dd344d35a948";
++    hash = "sha256-W5klRwVsSlrSp3Pw5D4uknIRjaNMv+OTUtXXTmd6P3I=";
+   };
+ 
+   nativeBuildInputs = [ ant jdk makeWrapper ];

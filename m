@@ -1,32 +1,19 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: vidcutter
-Date: Sun, 03 Nov 2024 12:10:06 +0000
-Message-ID: <353351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _7zz: disable UASM properly
+Date: Sun, 03 Nov 2024 12:10:25 +0000
+Message-ID: <353272.r2411841226@nixpkgs.nixlore.dev>
+In-Reply-To: <353272@nixpkgs.nixlore.dev>
+References: <353272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353351
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353272#pullrequestreview-2411841226
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Simple multi-platform video cutter and joiner.
+This works for me too
 
-**Metadata**
-
-* homepage URL: https://github.com/ozmartian/vidcutter
-* source URL: https://github.com/ozmartian/vidcutter
-* license: gpl3+
-* platforms: linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353351
+Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>

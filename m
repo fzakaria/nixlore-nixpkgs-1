@@ -1,35 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam crashes
-Date: Sun, 03 Nov 2024 14:52:28 +0000
-Message-ID: <353405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gn1924: drop
+Date: Sun, 03 Nov 2024 14:54:40 +0000
+Message-ID: <353310.rc1826999770@nixpkgs.nixlore.dev>
+In-Reply-To: <353310.patch.bfca4e1e7367@nixpkgs.nixlore.dev>
+References: <353310@nixpkgs.nixlore.dev> <353310.patch.bfca4e1e7367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353405
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353310#discussion_r1826999770
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Trying to open Steam results in it crashing and it a bunch of errors being generated.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -472,6 +472,7 @@ mapAliases {
+>    gnuradio3_9 = throw "gnuradio3_9 has been removed because it is not compatible with the latest volk and it had no dependent packages which justified it's distribution"; # Added 2024-07-28
+>    gnuradio3_9Minimal = throw "gnuradio3_9Minimal has been removed because it is not compatible with the latest volk and it had no dependent packages which justified it's distribution"; # Added 2024-07-28
+>    gnuradio3_9Packages = throw "gnuradio3_9Minimal has been removed because it is not compatible with the latest volk and it had no dependent packages which justified it's distribution"; # Added 2024-07-28
+> +  gn1924 = throw "gn1924 has been removed because it was be used by envoy and any other package."; # Added 2024-11-03
 
-### Steps To Reproduce
-1. Try to run Steam
-
-### Expected behavior
-Steam running properly.
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.6, NixOS, 24.11 (Vicuna), 24.11.20241102.7ffd9ae`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - channels(root): `""`
- - nixpkgs: `/nix/store/zq2axpgzd5kykk1v446rkffj3bxa2m2h-source`
-
-[Error.txt](https://github.com/user-attachments/files/17610848/Error.txt)
-![Crash](https://github.com/user-attachments/assets/447e955a-2a9a-40c6-902f-62925d8561db)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353405
+```suggestion
+  gn1924 = throw "gn1924 has been removed because it was broken and no longer used by envoy."; # Added 2024-11-03
+```

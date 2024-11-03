@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-update: 15.0.0 -> 16.0.0
-Date: Sun, 03 Nov 2024 20:57:54 +0000
-Message-ID: <353497.patch.12f1d69325f7@nixpkgs.nixlore.dev>
-In-Reply-To: <353497@nixpkgs.nixlore.dev>
-References: <353497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add sublist3r package for subdomain enumeration
+Date: Sun, 03 Nov 2024 20:58:06 +0000
+Message-ID: <353380.rc1827065204@nixpkgs.nixlore.dev>
+In-Reply-To: <353380.patch.15e668d4cfd2@nixpkgs.nixlore.dev>
+References: <353380@nixpkgs.nixlore.dev> <353380.patch.15e668d4cfd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353497/commits/12f1d69325f720b1bbcbc3cb6bcc757f445a1b0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353380#discussion_r1827065204
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-update/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/networking/sublist3r/default.nix b/pkgs/tools/networking/sublist3r/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "sublist3r";
+> +  version = "1.1.0";  # Replace with the latest version or tag if necessary
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "aboul3la";
+> +    repo = "Sublist3r";
+> +    rev = "master";  # You can also use a specific commit or tag here
 
-diff --git a/pkgs/development/tools/rust/cargo-update/default.nix b/pkgs/development/tools/rust/cargo-update/default.nix
-index cc6427400304..2a41ee0cfae6 100644
---- a/pkgs/development/tools/rust/cargo-update/default.nix
-+++ b/pkgs/development/tools/rust/cargo-update/default.nix
-@@ -16,14 +16,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-update";
--  version = "15.0.0";
-+  version = "16.0.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-2Z/fRd80qZi61KO07gx3Jdnslxv1KUCubv9bIUmjGKU=";
-+    hash = "sha256-jLv/9Fvg+1HNIhfm0D/vvMR9J+Enztj9rXQE1kZITGI=";
-   };
- 
--  cargoHash = "sha256-v5rsFzox1x2pf/LilZy/YI985sL5Pigm2GGaCWWjB7s=";
-+  cargoHash = "sha256-rwXpQkL6ysMBraLIMk2zQe0vmb9uuePWufBjRVzaBOA=";
- 
-   nativeBuildInputs = [
-     cmake
+There is a release for [1.1.0](https://github.com/aboul3la/Sublist3r/releases/tag/1.1) available.

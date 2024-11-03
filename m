@@ -1,99 +1,48 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] python312Packages.opencv-python: init at 4.9.0
-Date: Sun, 03 Nov 2024 03:02:27 +0000
-Message-ID: <353249.c2453273811@nixpkgs.nixlore.dev>
-In-Reply-To: <353249@nixpkgs.nixlore.dev>
-References: <353249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.seekpath: 2.0.1 -> 2.1.0
+Date: Sun, 03 Nov 2024 03:06:00 +0000
+Message-ID: <353268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353249#issuecomment-2453273811
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353268
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 353249` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Diff: https://github.com/giovannipizzi/seekpath/compare/v2.0.1...v2.1.0
 
-  6 packages failed to build:
+## Things done
 
-- python311Packages.deepface
-- python311Packages.deepface.dist
-- python311Packages.ffcv
-- python311Packages.ffcv.dist
-- python311Packages.mtcnn
-- python311Packages.mtcnn.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  72 packages built:
+---
 
-- deface
-- deface.dist
-- immich-machine-learning
-- immich-machine-learning.dist
-- manim (python312Packages.manim)
-- manim-slides
-- manim-slides.dist
-- manim.dist (python312Packages.manim.dist)
-- mavproxy
-- mavproxy.dist
-- mokuro
-- mokuro.dist
-- open-webui
-- open-webui.dist
-- python311Packages.albucore
-- python311Packages.albucore.dist
-- python311Packages.albumentations
-- python311Packages.albumentations.dist
-- python311Packages.grad-cam
-- python311Packages.grad-cam.dist
-- python311Packages.imagecorruptions
-- python311Packages.imagecorruptions.dist
-- python311Packages.imantics
-- python311Packages.imantics.dist
-- python311Packages.insightface
-- python311Packages.insightface.dist
-- python311Packages.invisible-watermark
-- python311Packages.invisible-watermark.dist
-- python311Packages.layoutparser
-- python311Packages.layoutparser.dist
-- python311Packages.manim
-- python311Packages.manim-slides
-- python311Packages.manim-slides.dist
-- python311Packages.manim.dist
-- python311Packages.opencv-python
-- python311Packages.opencv-python.dist
-- python311Packages.pdf2docx
-- python311Packages.pdf2docx.dist
-- python311Packages.qudida
-- python311Packages.qudida.dist
-- python311Packages.rapidocr-onnxruntime
-- python311Packages.rapidocr-onnxruntime.dist
-- python311Packages.videocr
-- python311Packages.videocr.dist
-- python312Packages.albucore
-- python312Packages.albucore.dist
-- python312Packages.albumentations
-- python312Packages.albumentations.dist
-- python312Packages.grad-cam
-- python312Packages.grad-cam.dist
-- python312Packages.imagecorruptions
-- python312Packages.imagecorruptions.dist
-- python312Packages.imantics
-- python312Packages.imantics.dist
-- python312Packages.insightface
-- python312Packages.insightface.dist
-- python312Packages.invisible-watermark
-- python312Packages.invisible-watermark.dist
-- python312Packages.layoutparser
-- python312Packages.layoutparser.dist
-- python312Packages.manim-slides
-- python312Packages.manim-slides.dist
-- python312Packages.opencv-python
-- python312Packages.opencv-python.dist
-- python312Packages.pdf2docx
-- python312Packages.pdf2docx.dist
-- python312Packages.qudida
-- python312Packages.qudida.dist
-- python312Packages.rapidocr-onnxruntime
-- python312Packages.rapidocr-onnxruntime.dist
-- python312Packages.videocr
-- python312Packages.videocr.dist
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+Diff: giovannipizzi/seekpath@v2.0.1...v2.1.0Diff: giovannipizzi/seekpath@v2.0.1...v2.1.0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353268
+base-commit: 830a1aec7c126a2ec101411a62e4886b5d078a06

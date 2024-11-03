@@ -1,43 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/22] deface: use opencv-python
-Date: Sun, 03 Nov 2024 00:15:37 +0000
-Message-ID: <353249.patch.e4467c1cc8be@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/22] python312Packages.rapidocr-onnxruntime: use opencv-python
+Date: Sun, 03 Nov 2024 00:15:38 +0000
+Message-ID: <353249.patch.9985ebb02b80@nixpkgs.nixlore.dev>
 In-Reply-To: <353249@nixpkgs.nixlore.dev>
 References: <353249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353249/commits/e4467c1cc8beaca9ed2435ee85f7c004b846add3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353249/commits/9985ebb02b805dabfc2ea12a734e0e1434d0bb04
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/deface/default.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ .../python-modules/rapidocr-onnxruntime/default.nix        | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/video/deface/default.nix b/pkgs/applications/video/deface/default.nix
-index 054bb04aee72..5b80ed6e2528 100644
---- a/pkgs/applications/video/deface/default.nix
-+++ b/pkgs/applications/video/deface/default.nix
-@@ -29,7 +29,7 @@ python3.pkgs.buildPythonApplication rec {
-     numpy
-     onnx
-     onnxruntime # Nixpkgs onnxruntime is missing CUDA support
+diff --git a/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix b/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix
+index 5739ca88b3b0..49ec5f4a5b8b 100644
+--- a/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix
++++ b/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix
+@@ -10,7 +10,7 @@
+ 
+   setuptools,
+   pyclipper,
+-  opencv4,
++  opencv-python,
+   numpy,
+   six,
+   shapely,
+@@ -90,7 +90,7 @@ buildPythonPackage {
+ 
+   dependencies = [
+     pyclipper
 -    opencv4
 +    opencv-python
-     scikit-image
-     tqdm
-   ];
-@@ -39,11 +39,6 @@ python3.pkgs.buildPythonApplication rec {
-     ''--prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ pkgs.onnxruntime ]}"''
+     numpy
+     six
+     shapely
+@@ -99,9 +99,6 @@ buildPythonPackage {
+     onnxruntime
    ];
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "opencv-python" "opencv"
--  '';
+-  # Remove because we have adopted the `opencv4` as an attribute name.
+-  pythonRemoveDeps = [ "opencv-python" ];
 -
-   pythonImportsCheck = [ "deface" "onnx" "onnxruntime" ];
+   pythonImportsCheck = [ "rapidocr_onnxruntime" ];
  
-   meta = {
+   nativeCheckInputs = [ pytestCheckHook ];

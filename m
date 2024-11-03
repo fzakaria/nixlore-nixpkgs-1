@@ -1,27 +1,17 @@
 From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.torch.tests: MPS tests for darwin
-Date: Sun, 03 Nov 2024 16:10:13 +0000
-Message-ID: <351782.rc1827014579@nixpkgs.nixlore.dev>
-In-Reply-To: <351782.rc1821508671@nixpkgs.nixlore.dev>
-References: <351782@nixpkgs.nixlore.dev> <351782.rc1821508671@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2024 16:10:57 +0000
+Message-ID: <351782.c2453480764@nixpkgs.nixlore.dev>
+In-Reply-To: <351782@nixpkgs.nixlore.dev>
+References: <351782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351782#discussion_r1827014579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351782#issuecomment-2453480764
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/mk-torch-compile-check.nix b/pkgs/development/python-modules/torch/mk-torch-compile-check.nix
-> @@ -1,38 +1,34 @@
-> [...]
-> -        torch.randn(10, 10${deviceStr})))
-> -  ''
-> +  print(
-> +    opt_foo2(
-> +      torch.randn(10, 10${deviceStr}),
-> +      torch.randn(10, 10${deviceStr})))
-> +'' + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +  # MPS is built by default on Darwin, so test it.
+> a lot of the diff appears to be just formatting changes. let's try to keep the git blame clean
 
-Fixed this in latest push
+I re force-pushed the whole thing and now the diff only shows the lines I changed, however I now get complaint from the nix formatting checks.

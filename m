@@ -1,17 +1,26 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "belamu" <belamu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ente-auth: package improvements
-Date: Sun, 03 Nov 2024 11:56:47 +0000
-Message-ID: <353166.r2411838876@nixpkgs.nixlore.dev>
-In-Reply-To: <353166@nixpkgs.nixlore.dev>
-References: <353166@nixpkgs.nixlore.dev>
+Subject: Package request: nicegui
+Date: Sun, 03 Nov 2024 11:58:15 +0000
+Message-ID: <353349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353166#pullrequestreview-2411838876
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353349
+X-GitHub-Login: belamu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**NiceGUI**
 
-Reviewed-by: zi3m5f <zi3m5f@users.noreply.github.com>
+NiceGUI is a browser-based frontend framework in Python.
+Quite simple to use (but probably with a huge overhead on underlying code).
+
+**Metadata**
+
+* homepage URL: https://nicegui.io/
+* source URL: https://github.com/zauberzeug/nicegui ; [pypi](https://pypi.org/project/nicegui/)
+* license: mit
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353349

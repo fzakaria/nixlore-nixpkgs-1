@@ -1,23 +1,32 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sdl3: init at 3.1.8
-Date: Sun, 03 Nov 2024 10:32:26 +0000
-Message-ID: <326699.c2453376662@nixpkgs.nixlore.dev>
-In-Reply-To: <326699@nixpkgs.nixlore.dev>
-References: <326699@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2024 10:35:54 +0000
+Message-ID: <326699.rc1826950867@nixpkgs.nixlore.dev>
+In-Reply-To: <326699.patch.f8db37f3a1bb@nixpkgs.nixlore.dev>
+References: <326699@nixpkgs.nixlore.dev> <326699.patch.f8db37f3a1bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326699#issuecomment-2453376662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326699#discussion_r1826950867
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there any example project similar to what you're compiling here
+> diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+> @@ -0,0 +1,183 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Cross-platform development library (Preview version)";
+> +    homepage = "https://libsdl.org";
+> +    license = lib.licenses.zlib;
+> +    maintainers = with lib.maintainers; [ getchoo ];
+> +    pkgConfigModules = [ "sdl3" ];
+> +  };
 
-What I was compiling there was the SDL3 package.
+`meta.platforms` is needed, `stdenv.mkDerivation` doesn't default this to anything meaningful like the `rustPlatform.buildRustPackage`: https://github.com/NixOS/nixpkgs/blob/06d251bedc53d1591f0ce796cc86c56a5e48323a/pkgs/README.md#new-packages
 
-> any […] project […] we could add to passthru.tests? Would probably help in not tripping this for any future dependency changes
-
-I know that `shadps4` needs SDL3, but it's pinning 3.1.2. With the "daily-changing API", not sure if removing the pin would break something. It doesn't have a VM test to check working SDL3 functionality, but one could be written to install & run an open toolchain's hello world example and wait for the text output.
-
-`SDL_EXAMPLES` should build the examples, and `SDL_INSTALL_EXAMPLES` (this is missing an `option()` declaration?, but is being used [here](https://github.com/libsdl-org/SDL/blob/78cc5c173404488d80751af226d1eaf67033bcc4/examples/CMakeLists.txt#L220)) should install them to `$out/libexec/installed-examples/SDL3`. Some of them might have on-screen text, maybe a basic VM test could be written that tries to run one of them & waits for working text rendering? Better than nothing maybe.
+```suggestion
+    platforms = lib.platforms.unix;
+  };
+```

@@ -1,34 +1,29 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] git-sim: init at 0.3.5
-Date: Sun, 03 Nov 2024 12:50:43 +0000
-Message-ID: <347640.rc1826975516@nixpkgs.nixlore.dev>
-In-Reply-To: <347640.patch.226f9c8f73ba@nixpkgs.nixlore.dev>
-References: <347640@nixpkgs.nixlore.dev> <347640.patch.226f9c8f73ba@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2024 12:54:32 +0000
+Message-ID: <347640.rc1826976130@nixpkgs.nixlore.dev>
+In-Reply-To: <347640@nixpkgs.nixlore.dev>
+References: <347640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347640#discussion_r1826975516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347640#discussion_r1826976130
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/git-dummy/default.nix b/pkgs/development/python-modules/git-dummy/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/development/python-modules/git-sim/default.nix b/pkgs/development/python-modules/git-sim/default.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +      --fish <($out/bin/git-dummy --show-completion fish) \
-> +      --zsh <($out/bin/git-dummy --show-completion zsh)
+> +
+> +    ln -s ${git-dummy}/bin/git-dummy $out/bin/
 > +  '';
 > +
 > +  meta = with lib; {
-> +    homepage = "https://github.com/initialcommit-com/git-dummy";
-> +    description = "Generate dummy Git repositories populated with the desired number of commits, branches, and structure";
+> +    description = "Visually simulate Git operations in your own repos with a single terminal command";
+> +    homepage = "https://initialcommit.com/tools/git-sim";
 > +    license = licenses.gpl2;
 
 ```suggestion
     license = licenses.gpl2Only;
 ```
-`lincenses.gpl2` is deprecated.
-
-Could you ask the upstream to confirm the licence?
-This line may be wrong.
-https://github.com/initialcommit-com/git-dummy/blob/dc85f631b06385c0f03d112ba3c0cb35162c2ab1/setup.py#L18

@@ -1,17 +1,33 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] browsers: 0.5.8 -> 0.6.0
-Date: Sun, 03 Nov 2024 11:39:58 +0000
-Message-ID: <343763.r2411836066@nixpkgs.nixlore.dev>
-In-Reply-To: <343763@nixpkgs.nixlore.dev>
-References: <343763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmt: fix build
+Date: Sun, 03 Nov 2024 15:56:05 +0000
+Message-ID: <343919.c2453475791@nixpkgs.nixlore.dev>
+In-Reply-To: <343919@nixpkgs.nixlore.dev>
+References: <343919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343763#pullrequestreview-2411836066
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343919#issuecomment-2453475791
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 343919`
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python311Packages.pygmt
+- python311Packages.pygmt.dist
+- python312Packages.pygmt
+- python312Packages.pygmt.dist
+
+  :white_check_mark: 1 package built:
+
+- gmt

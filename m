@@ -1,15 +1,17 @@
-From: "Libadoxon" <Libadoxon@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Adding some new vim plugins
-Date: Sun, 03 Nov 2024 16:07:57 +0000
-Message-ID: <353253.c2453479721@nixpkgs.nixlore.dev>
-In-Reply-To: <353253@nixpkgs.nixlore.dev>
-References: <353253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] GNOME updates 2024-11-02
+Date: Sun, 03 Nov 2024 16:08:11 +0000
+Message-ID: <353154.r2411886356@nixpkgs.nixlore.dev>
+In-Reply-To: <353154@nixpkgs.nixlore.dev>
+References: <353154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353253#issuecomment-2453479721
-X-GitHub-Login: Libadoxon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353154#pullrequestreview-2411886356
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

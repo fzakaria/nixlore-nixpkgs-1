@@ -1,29 +1,17 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hybridbar: init at 0.4.9
-Date: Sun, 03 Nov 2024 18:46:34 +0000
-Message-ID: <353456.rc1827042900@nixpkgs.nixlore.dev>
-In-Reply-To: <353456.r2411922175@nixpkgs.nixlore.dev>
-References: <353456@nixpkgs.nixlore.dev> <353456.r2411922175@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2024 18:46:52 +0000
+Message-ID: <353456.r2411922175@nixpkgs.nixlore.dev>
+In-Reply-To: <353456@nixpkgs.nixlore.dev>
+References: <353456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353456#discussion_r1827042900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353456#pullrequestreview-2411922175
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/HybridBar/package.nix b/pkgs/by-name/hy/HybridBar/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    gtk-layer-shell
-> +    gtk3
-> +    glib
-> +    pango
-> +    cairo
-> +  ];
-> +
-> +  meta = with lib; {
+Changes requested.
 
-```suggestion
-  meta = {
-```
+Swap the commits

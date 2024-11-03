@@ -1,25 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages: don't depend on setup hooks' bash eval
-Date: Sat, 02 Nov 2024 23:54:44 +0000
-Message-ID: <352976.rc1826874850@nixpkgs.nixlore.dev>
-In-Reply-To: <352976.rc1826637037@nixpkgs.nixlore.dev>
-References: <352976@nixpkgs.nixlore.dev> <352976.rc1826637037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] go-chromecast: fix build by using `buildGo122Module`
+Date: Sun, 03 Nov 2024 00:00:48 +0000
+Message-ID: <353037.merged.1730592048@nixpkgs.nixlore.dev>
+In-Reply-To: <353037@nixpkgs.nixlore.dev>
+References: <353037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352976#discussion_r1826874850
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353037
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
-> @@ -54,7 +54,7 @@ buildPythonPackage rec {
->      msgpack
->    ];
->  
-> -  pytestFlagsArray = [ "$out/${python.sitePackages}/numcodecs" ];
-> +  preCheck = "cd $out";
-
-Then, I agree that `cd` would be a short-term solution to push this work forward.
-
-Still, for packages that didn't have `cd` in `preCheck` before this change, it seems better to use `pushd` so that we could `popd` afterward in `postCheck`.
+Merged into master as 68c8a7ebdd4546d8b44d073eef9f9ade86759e9e.

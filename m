@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] materia-theme-transparent: init at 0-unstable-2024-03-22
-Date: Sat, 02 Nov 2024 22:06:40 +0000
-Message-ID: <343373.r2411745758@nixpkgs.nixlore.dev>
-In-Reply-To: <343373@nixpkgs.nixlore.dev>
-References: <343373@nixpkgs.nixlore.dev>
+Subject: Re: In package `libfprint-2-tod1-broadcom`, `update-fw.py` is broken due to `glib` > `gobject-introspection` breaking change
+Date: Sun, 03 Nov 2024 01:35:29 +0000
+Message-ID: <343134.c2453254030@nixpkgs.nixlore.dev>
+In-Reply-To: <343134@nixpkgs.nixlore.dev>
+References: <343134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343373#pullrequestreview-2411745758
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343134#issuecomment-2453254030
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+You need to wrap the script.

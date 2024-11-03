@@ -1,19 +1,44 @@
-From: "yaymukund" <yaymukund@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [teensy-loader-cli] add darwin build
-Date: Sun, 03 Nov 2024 17:53:27 +0000
-Message-ID: <353447.c2453510839@nixpkgs.nixlore.dev>
-In-Reply-To: <353447@nixpkgs.nixlore.dev>
-References: <353447@nixpkgs.nixlore.dev>
+Subject: new nixos-rebuild switch hang forever
+Date: Sun, 03 Nov 2024 17:54:34 +0000
+Message-ID: <353450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353447#issuecomment-2453510839
-X-GitHub-Login: yaymukund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353450
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the sake of completeness, I should mention that there is an alternate approach of compiling with libusb on OSX:
+After upgrading to latest unstable (7ffd9ae656aec493492b44d0ddfb28e79a1ea25d), I found my system is using the the ng nixos-rebuild switch. Which always hang indefinitely without any meaningful error messages.
 
-https://github.com/PaulStoffregen/teensy_loader_cli/blob/03fca4156c244c7ad36bd368cf6e24531dbd566a/Makefile#L1-L9
+```
+building the system configuration...
+activating the configuration...
+sops-install-secrets: Imported /etc/ssh/ssh_host_ed25519_key as age key with fingerprint xxx
+setting up /etc...
+sops-install-secrets: Imported /etc/ssh/ssh_host_ed25519_key as age key with fingerprint xxx
+Setting up sops templates...
+reloading user units for me...
+restarting sysinit-reactivation.target
+```
+It always stuck on restarting sysinit-reactivation.target.
 
-That approach did not work for me. It compiled successfully but when I plugged in my Teensy to flash it, I got the error `Device is in use by "dummy" driver` and it hung indefinitely. I'm guessing that `libusb-compat-0_1` is just a stub on `aarch64-darwin`. I didn't fully go down the rabbithole to confirm this, since it seems preferable to use IOKit anyway.
+journalctl -u nixos-rebuild-switch-to-configuration.service
+```
+Nov 04 01:30:51 ge systemd[1]: Starting /nix/store/sf6y4arqcm100rnnl3dhpg732i774zp6-coreutils-9.5/bin/true...
+Nov 04 01:30:51 ge systemd[1]: Started /nix/store/sf6y4arqcm100rnnl3dhpg732i774zp6-coreutils-9.5/bin/true.
+Nov 04 01:30:51 ge systemd[1]: nixos-rebuild-switch-to-configuration.service: Deactivated successfully.
+Nov 04 01:30:51 ge systemd[1]: Starting /nix/store/4ybal6rxnh3slnz644iv769b1374w88k-nixos-system-ge-24.11.20241102.7ffd9ae/bin/switch-to-configuration switch...
+Nov 04 01:30:51 ge systemd[1]: Started /nix/store/4ybal6rxnh3slnz644iv769b1374w88k-nixos-system-ge-24.11.20241102.7ffd9ae/bin/switch-to-configuration switch.
+Nov 04 01:30:52 ge nixos[2600]: switching to system configuration /nix/store/4ybal6rxnh3slnz644iv769b1374w88k-nixos-system-ge-24.11.20241102.7ffd9ae
+```
+
+How do I troubleshot this further this case?
+
+In #313696 someone proposed `services.tcsd.enable = false;`, but I guess that's only specific to his case, I don't have TPM or tcsd enabled at all.
+
+Also if I just restart my pc, I can see the new generation is there as expected in the boot menu, so I believe everything just worked as expected but somehow switch just hang for some reason forever?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353450

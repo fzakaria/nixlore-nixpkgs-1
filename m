@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.httpie: 3.2.3 -> 3.2.4
-Date: Sun, 03 Nov 2024 04:38:33 +0000
-Message-ID: <353279.patch.c01621586cb2@nixpkgs.nixlore.dev>
-In-Reply-To: <353279@nixpkgs.nixlore.dev>
-References: <353279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.seekpath: 2.0.1 -> 2.1.0
+Date: Sun, 03 Nov 2024 04:40:32 +0000
+Message-ID: <353268.c2453294058@nixpkgs.nixlore.dev>
+In-Reply-To: <353268@nixpkgs.nixlore.dev>
+References: <353268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353279/commits/c01621586cb27a845bc6a41f856037588bdab894
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353268#issuecomment-2453294058
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/httpie/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 353268` at a9ea7b29 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/httpie/default.nix b/pkgs/development/python-modules/httpie/default.nix
-index 86b4e4e51224..c5d776302319 100644
---- a/pkgs/development/python-modules/httpie/default.nix
-+++ b/pkgs/development/python-modules/httpie/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage rec {
-   pname = "httpie";
--  version = "3.2.3";
-+  version = "3.2.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "httpie";
-     repo = "httpie";
-     rev = "refs/tags/${version}";
--    hash = "sha256-ogUqhMVY1fm+hKCMFYqfYsqHX+Gj6y8CMOUsxA3q29g=";
-+    hash = "sha256-uZKkUUrPPnLHPHL8YrZgfsyCsSOR0oZ2eFytiV0PIUY=";
-   };
- 
-   pythonRelaxDeps = [
+  :x: 4 packages failed to build:
+
+- python311Packages.pymatgen
+- python311Packages.sumo
+- python312Packages.pymatgen
+- python312Packages.sumo
+
+  :white_check_mark: 2 packages built:
+
+- python311Packages.seekpath
+- python312Packages.seekpath
+
+--------
+
+Result of `nixpkgs-review pr 353268` at a9ea7b29 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  :x: 2 packages failed to build:
+
+- python311Packages.sumo
+- python312Packages.sumo
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.pymatgen
+- python311Packages.seekpath
+- python312Packages.pymatgen
+- python312Packages.seekpath

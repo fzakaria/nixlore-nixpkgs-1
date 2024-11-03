@@ -1,45 +1,62 @@
-From: "PNP-MA" <PNP-MA@users.noreply.github.com>
+From: "G6KG" <g66ktvhome@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Add sublist3r package for subdomain enumeration
-Date: Sun, 03 Nov 2024 13:42:23 +0000
-Message-ID: <353380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] sublist3r: init at 1.1.0
+Date: Sun, 03 Nov 2024 13:42:24 +0000
+Message-ID: <353380.patch.793fc219aa9e@nixpkgs.nixlore.dev>
+In-Reply-To: <353380@nixpkgs.nixlore.dev>
+References: <353380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353380/commits/793fc219aa9e6e6b628f146f69feff3ccc2bbc89
 X-GitHub-Login: PNP-MA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/sublist3r/default.nix | 23 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/networking/sublist3r/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353380
-base-commit: 5816d523a1f2da7c901f3c31a07ede4b0b801e83
+diff --git a/pkgs/tools/networking/sublist3r/default.nix b/pkgs/tools/networking/sublist3r/default.nix
+new file mode 100644
+index 000000000000..d11eb5553efb
+--- /dev/null
++++ b/pkgs/tools/networking/sublist3r/default.nix
+@@ -0,0 +1,23 @@
++{ lib, stdenv, fetchFromGitHub, python3Packages }:
++
++python3Packages.buildPythonApplication rec {
++  pname = "sublist3r";
++  version = "1.1.0";  # Replace with the latest version or tag if necessary
++
++  src = fetchFromGitHub {
++    owner = "aboul3la";
++    repo = "Sublist3r";
++    rev = "master";  # You can also use a specific commit or tag here
++    sha256 = "0iz94bqsx6v4jj68h4673hq5z1ymlbcjrm8ybnb0w7q863gdpfcy";  # Updated with actual hash
++  };
++
++  propagatedBuildInputs = with python3Packages; [ requests dnspython ];
++
++  meta = with lib; {
++    description = "Fast subdomains enumeration tool for penetration testers";
++    license = licenses.gpl3Plus;
++    maintainers = [ maintainers.PNP-MA];  # Replace with your GitHub username
++    platforms = platforms.all;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 097233e66afa..b49491f9d58c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -248,6 +248,8 @@ with pkgs;
+   aocd = with python3Packages; toPythonApplication aocd;
+ 
+   aesfix = callPackage ../tools/security/aesfix { };
++ 
++ sublist3r = callPackage ../tools/networking/sublist3r { };
+ 
+   aeskeyfind = callPackage ../tools/security/aeskeyfind { };
+ 

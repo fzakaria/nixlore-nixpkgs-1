@@ -1,51 +1,203 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] frozen-bubble: fix build
-Date: Sun, 03 Nov 2024 07:53:32 +0000
-Message-ID: <353296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] frozen-bubble: move to by-name
+Date: Sun, 03 Nov 2024 07:53:33 +0000
+Message-ID: <353296.patch.383b40510c54@nixpkgs.nixlore.dev>
+In-Reply-To: <353296@nixpkgs.nixlore.dev>
+References: <353296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353296/commits/383b40510c54c8bc9dcf0735121224acc7d9d385
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kthakore/frozen-bubble/pull/82
-
-https://cache.nixos.org/log/4axpcdva2d55hzylsbp6405g81q4w0sw-perl5.40.0-frozen-bubble-2.212.drv
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../fr/frozen-bubble/fix-compilation.patch    | 33 +++++++++++++++++
+ pkgs/by-name/fr/frozen-bubble/package.nix     | 37 +++++++++++++++++++
+ pkgs/games/frozen-bubble/default.nix          | 37 -------------------
+ .../games/frozen-bubble/fix-compilation.patch | 33 -----------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 70 insertions(+), 72 deletions(-)
+ create mode 100644 pkgs/by-name/fr/frozen-bubble/fix-compilation.patch
+ create mode 100644 pkgs/by-name/fr/frozen-bubble/package.nix
+ delete mode 100644 pkgs/games/frozen-bubble/default.nix
+ delete mode 100644 pkgs/games/frozen-bubble/fix-compilation.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353296
-base-commit: 35baf0cd8222c934b7fa6486d71828b55bf420f9
+diff --git a/pkgs/by-name/fr/frozen-bubble/fix-compilation.patch b/pkgs/by-name/fr/frozen-bubble/fix-compilation.patch
+new file mode 100644
+index 000000000000..e87dd0668dc2
+--- /dev/null
++++ b/pkgs/by-name/fr/frozen-bubble/fix-compilation.patch
+@@ -0,0 +1,33 @@
++diff --git a/Build.PL b/Build.PL
++index b029d1e..8737395 100644
++--- a/Build.PL
+++++ b/Build.PL
++@@ -16,13 +16,14 @@ use Games::FrozenBubble;
++ my $prefix = Alien::SDL->config('prefix');
++ my $cflags = '-I'
++   . File::Spec->catfile( $prefix, 'include' )
+++  . ' ' . `pkg-config --cflags SDL_mixer`
++   ;
++ $cflags .= ' -fnested-functions' if $^O =~ /darwin/;
++ ###!!! this looks strange, you perhaps meant "$cflags .= ..."
++ ###!!! I intended Alien::SDL to add -I$prefix/include automatically, please tell me when it does not work (kmx)
++ my $devnull = File::Spec->devnull();
++ my @cflags =  ExtUtils::CBuilder->new->split_like_shell( $cflags );
++-my @linkers = ( ExtUtils::CBuilder->new->split_like_shell( Alien::SDL->config('libs', '-lSDL_mixer', '-lSDL_Pango') ) );
+++my @linkers = ( ExtUtils::CBuilder->new->split_like_shell( Alien::SDL->config('libs', '-lSDL_Pango',`pkg-config --libs SDL_mixer`) ) );
++ push @linkers, '-liconv'
++   if $^O =~ /win/i;    ###!!! really only Win needs this? ; BEWARE this matches also 'darwin', 'cygwin'!!!!
++ 
++diff --git a/inc/My/Builder.pm b/inc/My/Builder.pm
++index 2ebaf91..c420b9a 100644
++--- a/inc/My/Builder.pm
+++++ b/inc/My/Builder.pm
++@@ -123,7 +123,7 @@ sub ACTION_server {
++             push @ofiles, $cbuilder->compile(
++                 source               => catfile($server_directory, $cfile),
++                 extra_compiler_flags => [
++-                    qw(-g -Wall -Werror -pipe), # verbatim from Makefile
+++                    qw(-g -pipe), # verbatim from Makefile
++                     '-I' . $server_directory, # does not seem to be necessary
++                     $cbuilder->split_like_shell(`pkg-config glib-2.0 --cflags`),
++                     $cbuilder->split_like_shell(`pkg-config glib-2.0 --libs`),
+diff --git a/pkgs/by-name/fr/frozen-bubble/package.nix b/pkgs/by-name/fr/frozen-bubble/package.nix
+new file mode 100644
+index 000000000000..72d0be794449
+--- /dev/null
++++ b/pkgs/by-name/fr/frozen-bubble/package.nix
+@@ -0,0 +1,37 @@
++{ lib, fetchurl, perlPackages, pkg-config, SDL, SDL_mixer, SDL_Pango, glib
++, copyDesktopItems, makeDesktopItem
++}:
++perlPackages.buildPerlModule {
++  pname = "frozen-bubble";
++  version = "2.212";
++
++  src = fetchurl {
++    url = "mirror://cpan/authors/id/K/KT/KTHAKORE/Games-FrozenBubble-2.212.tar.gz";
++    sha256 = "721e04ff69c5233060656bfbf4002aa1aeadd96c95351f0c57bb85b6da35a305";
++  };
++  patches = [ ./fix-compilation.patch ];
++
++  nativeBuildInputs = [ copyDesktopItems pkg-config ];
++
++  buildInputs =  [ glib SDL SDL_mixer SDL_Pango perlPackages.SDL perlPackages.FileSlurp ];
++  propagatedBuildInputs = with perlPackages; [ AlienSDL CompressBzip2 FileShareDir FileWhich IPCSystemSimple LocaleMaketextLexicon ];
++
++  perlPreHook = "export LD=$CC";
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "frozen-bubble";
++      exec = "frozen-bubble";
++      desktopName = "Frozen Bubble";
++      genericName = "Frozen Bubble";
++      comment = "Arcade/reflex colour matching game";
++      categories = [ "Game" ];
++    })
++  ];
++
++  meta = {
++    description = "Puzzle with Bubbles";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ puckipedia ];
++  };
++}
+diff --git a/pkgs/games/frozen-bubble/default.nix b/pkgs/games/frozen-bubble/default.nix
+deleted file mode 100644
+index 72d0be794449..000000000000
+--- a/pkgs/games/frozen-bubble/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ lib, fetchurl, perlPackages, pkg-config, SDL, SDL_mixer, SDL_Pango, glib
+-, copyDesktopItems, makeDesktopItem
+-}:
+-perlPackages.buildPerlModule {
+-  pname = "frozen-bubble";
+-  version = "2.212";
+-
+-  src = fetchurl {
+-    url = "mirror://cpan/authors/id/K/KT/KTHAKORE/Games-FrozenBubble-2.212.tar.gz";
+-    sha256 = "721e04ff69c5233060656bfbf4002aa1aeadd96c95351f0c57bb85b6da35a305";
+-  };
+-  patches = [ ./fix-compilation.patch ];
+-
+-  nativeBuildInputs = [ copyDesktopItems pkg-config ];
+-
+-  buildInputs =  [ glib SDL SDL_mixer SDL_Pango perlPackages.SDL perlPackages.FileSlurp ];
+-  propagatedBuildInputs = with perlPackages; [ AlienSDL CompressBzip2 FileShareDir FileWhich IPCSystemSimple LocaleMaketextLexicon ];
+-
+-  perlPreHook = "export LD=$CC";
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "frozen-bubble";
+-      exec = "frozen-bubble";
+-      desktopName = "Frozen Bubble";
+-      genericName = "Frozen Bubble";
+-      comment = "Arcade/reflex colour matching game";
+-      categories = [ "Game" ];
+-    })
+-  ];
+-
+-  meta = {
+-    description = "Puzzle with Bubbles";
+-    license = lib.licenses.gpl2Only;
+-    maintainers = with lib.maintainers; [ puckipedia ];
+-  };
+-}
+diff --git a/pkgs/games/frozen-bubble/fix-compilation.patch b/pkgs/games/frozen-bubble/fix-compilation.patch
+deleted file mode 100644
+index e87dd0668dc2..000000000000
+--- a/pkgs/games/frozen-bubble/fix-compilation.patch
++++ /dev/null
+@@ -1,33 +0,0 @@
+-diff --git a/Build.PL b/Build.PL
+-index b029d1e..8737395 100644
+---- a/Build.PL
+-+++ b/Build.PL
+-@@ -16,13 +16,14 @@ use Games::FrozenBubble;
+- my $prefix = Alien::SDL->config('prefix');
+- my $cflags = '-I'
+-   . File::Spec->catfile( $prefix, 'include' )
+-+  . ' ' . `pkg-config --cflags SDL_mixer`
+-   ;
+- $cflags .= ' -fnested-functions' if $^O =~ /darwin/;
+- ###!!! this looks strange, you perhaps meant "$cflags .= ..."
+- ###!!! I intended Alien::SDL to add -I$prefix/include automatically, please tell me when it does not work (kmx)
+- my $devnull = File::Spec->devnull();
+- my @cflags =  ExtUtils::CBuilder->new->split_like_shell( $cflags );
+--my @linkers = ( ExtUtils::CBuilder->new->split_like_shell( Alien::SDL->config('libs', '-lSDL_mixer', '-lSDL_Pango') ) );
+-+my @linkers = ( ExtUtils::CBuilder->new->split_like_shell( Alien::SDL->config('libs', '-lSDL_Pango',`pkg-config --libs SDL_mixer`) ) );
+- push @linkers, '-liconv'
+-   if $^O =~ /win/i;    ###!!! really only Win needs this? ; BEWARE this matches also 'darwin', 'cygwin'!!!!
+- 
+-diff --git a/inc/My/Builder.pm b/inc/My/Builder.pm
+-index 2ebaf91..c420b9a 100644
+---- a/inc/My/Builder.pm
+-+++ b/inc/My/Builder.pm
+-@@ -123,7 +123,7 @@ sub ACTION_server {
+-             push @ofiles, $cbuilder->compile(
+-                 source               => catfile($server_directory, $cfile),
+-                 extra_compiler_flags => [
+--                    qw(-g -Wall -Werror -pipe), # verbatim from Makefile
+-+                    qw(-g -pipe), # verbatim from Makefile
+-                     '-I' . $server_directory, # does not seem to be necessary
+-                     $cbuilder->split_like_shell(`pkg-config glib-2.0 --cflags`),
+-                     $cbuilder->split_like_shell(`pkg-config glib-2.0 --libs`),
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 097233e66afa..5c951abffbf0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34431,8 +34431,6 @@ with pkgs;
+ 
+   frogatto = callPackage ../games/frogatto { };
+ 
+-  frozen-bubble = callPackage ../games/frozen-bubble { };
+-
+   fsg = callPackage ../games/fsg { };
+ 
+   gambit-chess = callPackage ../games/gambit { };

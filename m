@@ -1,25 +1,19 @@
-From: "WhiteBlackGoose" <WhiteBlackGoose@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tuxedo-keyboard: fix compilation for kernel 6.10 and 6.11
-Date: Wed, 30 Oct 2024 23:09:25 +0000
-Message-ID: <336633.c2448639754@nixpkgs.nixlore.dev>
-In-Reply-To: <336633@nixpkgs.nixlore.dev>
-References: <336633@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking issue] `buildFHSEnv`-based derivations in nixpkgs often omit `version`
+Date: Sun, 03 Nov 2024 22:19:52 +0000
+Message-ID: <336576.c2453597809@nixpkgs.nixlore.dev>
+In-Reply-To: <336576@nixpkgs.nixlore.dev>
+References: <336576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336633#issuecomment-2448639754
-X-GitHub-Login: WhiteBlackGoose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336576#issuecomment-2453597809
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-setting it directly to your fork worked though:
-```nix
-    nixpkgs = {
-      type = "github";
-      owner = "Keksgesicht";
-      repo = "nixpkgs";
-      ref = "master";
-      rev = "8972df5e5ace61612feec3d88b8d768b041dc664";
-    };
+@Pandapip1 what version do you expect to b given? seems similar to "environments", "patches": https://github.com/NixOS/nixpkgs/issues/103997#issuecomment-1431348167
 
-```
+is it all `1.0.0` (seems odd for me)? Or the same version as the package (then how would you deal with multiple packages being combined in a single one)?
+
+we first should find a reasonable agreement, before we take actions

@@ -1,17 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "WesfunOfficial" <WesfunOfficial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] earbuds: init at 0.1.9-unstable-2024-06-28
-Date: Sun, 03 Nov 2024 22:15:15 +0000
-Message-ID: <351860.c2453596333@nixpkgs.nixlore.dev>
-In-Reply-To: <351860@nixpkgs.nixlore.dev>
-References: <351860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jellyfin: 10.9.11 -> 10.10.0
+Date: Sun, 03 Nov 2024 22:18:18 +0000
+Message-ID: <351966.c2453597306@nixpkgs.nixlore.dev>
+In-Reply-To: <351966@nixpkgs.nixlore.dev>
+References: <351966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351860#issuecomment-2453596333
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351966#issuecomment-2453597306
+X-GitHub-Login: WesfunOfficial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should probably update to the latest commit since it adds support for new buds and also upstream hasn't released a tagged ver in a long time :P.
-
-Why not. You could also kindly ask upstream to create a new tag. We never know, they might accept.
+looks like build is failing on my end
+![screenshot-2024-11-03-22-17-54](https://github.com/user-attachments/assets/4c647ab4-25d1-4cab-affb-338575b61bda)

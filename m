@@ -1,39 +1,27 @@
-From: "WesfunOfficial" <WesfunOfficial@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_Jellyfin_10.9.11_=E2=86=92_10.10.0?=
-Date: Sun, 03 Nov 2024 05:06:58 +0000
-Message-ID: <353281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] repocheck: 2015-08-05 -> 1.0.0; move from python3Packages
+Date: Sun, 03 Nov 2024 05:08:07 +0000
+Message-ID: <353274.c2453299310@nixpkgs.nixlore.dev>
+In-Reply-To: <353274@nixpkgs.nixlore.dev>
+References: <353274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353281
-X-GitHub-Login: WesfunOfficial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353274#issuecomment-2453299310
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: Jellyfin
-- Latest released version: 10.10.0
+Result of `nixpkgs-review pr 353274` at be9227af run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- Current version on the unstable channel: 10.9.11
-- Current version on the stable/release channel: 10.9.11
+  :white_check_mark: 1 package built:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+- repocheck
 
-**Notify maintainers**
-@nyanloutre
-@minijackson
-@purcell
-@jojosch
+--------
 
------
+Result of `nixpkgs-review pr 353274` at be9227af run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Note for maintainers: Please tag this issue in your PR.
+  :white_check_mark: 1 package built:
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353281
+- repocheck

@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request_:_Apostrophe_3.1_=E2=86=92_3.2?=
-Date: Sun, 03 Nov 2024 10:04:48 +0000
-Message-ID: <353316.c2453368171@nixpkgs.nixlore.dev>
-In-Reply-To: <353316@nixpkgs.nixlore.dev>
-References: <353316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyfxa: fix build, add missing dependencies
+Date: Sun, 03 Nov 2024 10:06:27 +0000
+Message-ID: <353315.rc1826946000@nixpkgs.nixlore.dev>
+In-Reply-To: <353315.patch.7d3e3f0d6161@nixpkgs.nixlore.dev>
+References: <353315@nixpkgs.nixlore.dev> <353315.patch.7d3e3f0d6161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353316#issuecomment-2453368171
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353315#discussion_r1826946000
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please test. There's a bug on my side and I'm not sure if it's because of my theme or something
+> diff --git a/pkgs/development/python-modules/pyfxa/default.nix b/pkgs/development/python-modules/pyfxa/default.nix
+> @@ -38,13 +40,15 @@ buildPythonPackage rec {
+>      requests
+>      setuptools # imports pkg_resources
+>      six
+
+Looks like that `six` could be removed.

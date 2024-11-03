@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/slurm: generate mpi.conf and add config options
-Date: Sun, 03 Nov 2024 20:06:03 +0000
-Message-ID: <352467.merged.1730664363@nixpkgs.nixlore.dev>
-In-Reply-To: <352467@nixpkgs.nixlore.dev>
-References: <352467@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python312Packages.pytest-django:_4.8.0_->_4.9.0?= =?utf-8?q?,_drop_pytest-xdist_du=E2=80=A6?=
+Date: Sun, 03 Nov 2024 20:09:21 +0000
+Message-ID: <352235.merged.1730664561@nixpkgs.nixlore.dev>
+In-Reply-To: <352235@nixpkgs.nixlore.dev>
+References: <352235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352467
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352235
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a63dd844e576eb88b7659fb93f423ee043a43b75.
+Merged into master as 827cb3e3d6ba68eeba17d636884eabb70f7f928b.

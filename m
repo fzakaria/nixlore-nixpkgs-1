@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baddns: 1.1.869 -> 1.3.3
-Date: Sun, 03 Nov 2024 10:53:27 +0000
-Message-ID: <352973.c2453382674@nixpkgs.nixlore.dev>
-In-Reply-To: <352973@nixpkgs.nixlore.dev>
-References: <352973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_2: 3.2.4 -> 3.2.5
+Date: Sun, 03 Nov 2024 10:55:57 +0000
+Message-ID: <352560.r2411826247@nixpkgs.nixlore.dev>
+In-Reply-To: <352560@nixpkgs.nixlore.dev>
+References: <352560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352973#issuecomment-2453382674
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352560#pullrequestreview-2411826247
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352973`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- baddns
-- baddns.dist
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

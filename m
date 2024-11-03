@@ -1,17 +1,23 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wrangler
-Date: Sun, 03 Nov 2024 20:28:42 +0000
-Message-ID: <352287.c2453566939@nixpkgs.nixlore.dev>
-In-Reply-To: <352287@nixpkgs.nixlore.dev>
-References: <352287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] less: Fix withSecure regression
+Date: Sun, 03 Nov 2024 21:20:32 +0000
+Message-ID: <352298.r2411945918@nixpkgs.nixlore.dev>
+In-Reply-To: <352298@nixpkgs.nixlore.dev>
+References: <352298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352287#issuecomment-2453566939
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352298#pullrequestreview-2411945918
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This got auto closed from the PR, but I'll leave it open for:
-- musl removal (maybe changing the affected node module from precompiled into a standard one)
-- wranglerd separation/fix
+Approved.
+
+This triggers 419 rebuilds. Should we move this to staging?
+
+Changes LGTM. `withSecure` works as it should
+
+Edit: I asked in the Staging matrix chat and this should be good to go!
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

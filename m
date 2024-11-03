@@ -1,53 +1,96 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "Karolis Stasaitis" <contact@carlossless.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] cynthion: init at 0.1.7
-Date: Sun, 03 Nov 2024 14:17:47 +0000
-Message-ID: <353392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python312Packages.usb-protocol: init at 0.9.1
+Date: Sun, 03 Nov 2024 14:17:48 +0000
+Message-ID: <353392.patch.e0f9d1953abf@nixpkgs.nixlore.dev>
+In-Reply-To: <353392@nixpkgs.nixlore.dev>
+References: <353392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353392/commits/e0f9d1953abf7648eeb37d989e1ea94211a1e0f7
 X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python package and utilities for the [Great Scott Gadgets Cynthion USB Test Instrument](https://greatscottgadgets.com/cynthion/) https://github.com/greatscottgadgets/cynthion
-
-Packages (dependencies) also included in this PR:
-* python312Packages.usb-protocol: init at 0.9.1
-* python312Packages.apollo-fpga: init at 1.1.0
-* python312Packages.luna-usb: init at 0.1.2
-* python312Packages.luna-soc: init at 0.2.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/usb-protocol/default.nix   | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/usb-protocol/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353392
-base-commit: 7290fd0af369d770b8f71e19a1e3be05d45cc9eb
+diff --git a/pkgs/development/python-modules/usb-protocol/default.nix b/pkgs/development/python-modules/usb-protocol/default.nix
+new file mode 100644
+index 000000000000..fa21782fc1cc
+--- /dev/null
++++ b/pkgs/development/python-modules/usb-protocol/default.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildPythonPackage,
++  pythonOlder,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  construct,
++
++  # tests
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "usb-protocol";
++  version = "0.9.1";
++  pyproject = true;
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "greatscottgadgets";
++    repo = "python-usb-protocol";
++    rev = "refs/tags/${version}";
++    hash = "sha256-CYbXs/SRC1FAVEzfw0gwf6U0qQ9Q34nyuj5yfjHfDn8=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail '"setuptools-git-versioning<2"' "" \
++      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
++  '';
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [ construct ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "usb_protocol"
++  ];
++
++  meta = {
++    changelog = "https://github.com/greatscottgadgets/python-usb-protocol/releases/tag/${version}";
++    description = "Python library providing utilities, data structures, constants, parsers, and tools for working with the USB protocol";
++    homepage = "https://github.com/greatscottgadgets/python-usb-protocol";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ carlossless ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5aae1adaa87e..01f963d45cbc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17308,6 +17308,8 @@ self: super: with self; {
+ 
+   usb-monitor = callPackage ../development/python-modules/usb-monitor { };
+ 
++  usb-protocol = callPackage ../development/python-modules/usb-protocol { };
++
+   usbrelay-py = callPackage ../os-specific/linux/usbrelay/python.nix { };
+ 
+   usbtmc = callPackage ../development/python-modules/usbtmc { };

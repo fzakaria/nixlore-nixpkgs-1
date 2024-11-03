@@ -1,27 +1,22 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python3Packages.*Hook: support `__structuredAttrs = true` (the easier ones)
-Date: Sun, 03 Nov 2024 18:27:30 +0000
-Message-ID: <351734.rc1827038861@nixpkgs.nixlore.dev>
-In-Reply-To: <351734.rc1821498528@nixpkgs.nixlore.dev>
-References: <351734@nixpkgs.nixlore.dev> <351734.rc1821498528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.openusd: fix build
+Date: Sun, 03 Nov 2024 18:30:21 +0000
+Message-ID: <351902.rc1827039259@nixpkgs.nixlore.dev>
+In-Reply-To: <351902.patch.e2a21bddefb8@nixpkgs.nixlore.dev>
+References: <351902@nixpkgs.nixlore.dev> <351902.patch.e2a21bddefb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734#discussion_r1827038861
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351902#discussion_r1827039259
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/python-namespaces-hook.sh b/pkgs/development/interpreters/python/hooks/python-namespaces-hook.sh
-> @@ -1,20 +1,27 @@
-> [...]
->  pythonNamespacesHook() {
->      echo "Executing pythonNamespacesHook"
->  
-> -    for namespace in ${pythonNamespaces[@]}; do
-> +    # Python namespaces names are Python identifiers, which must not contain spaces.
-> +    # See https://docs.python.org/3/reference/lexical_analysis.html
-> +    # shellcheck disable=SC2048
-> +    for namespace in ${pythonNamespaces[*]-}; do
+> diff --git a/pkgs/development/python-modules/openusd/default.nix b/pkgs/development/python-modules/openusd/default.nix
+> @@ -52,6 +52,7 @@ in
+>  buildPythonPackage rec {
+>    pname = "openusd";
+>    version = "24.08";
+> +  pyproject = false;
 
-I squashed those changes into the `pythonNamespaceHook: lint with ShellCheck` commit.
+This change (and format) are unrelated to this commit, please consider splitting out or elaborate.

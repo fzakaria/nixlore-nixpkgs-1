@@ -1,15 +1,272 @@
-From: "selfuryon" <selfuryon@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcl: 0.10.0 -> 0.10.9
-Date: Sun, 03 Nov 2024 05:17:07 +0000
-Message-ID: <353108.c2453301087@nixpkgs.nixlore.dev>
-In-Reply-To: <353108@nixpkgs.nixlore.dev>
-References: <353108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] GNOME updates 2024-11-02
+Date: Sun, 03 Nov 2024 05:18:22 +0000
+Message-ID: <353154.c2453301326@nixpkgs.nixlore.dev>
+In-Reply-To: <353154@nixpkgs.nixlore.dev>
+References: <353154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353108#issuecomment-2453301087
-X-GitHub-Login: selfuryon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353154#issuecomment-2453301326
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@superherointj As far as I know everything should be formatted by `nixpkgs-fmt` tool
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353154`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- cot
+- cot.dist
+- python312Packages.cot
+- python312Packages.cot.dist
+- tijolo
+- xmonad_log_applet
+
+  :x: 5 packages failed to build:
+
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
+- vagrant
+- valent
+
+  :white_check_mark: 230 packages built:
+
+- OVMFFull
+- OVMFFull.fd
+- adapta-gtk-theme
+- almanah
+- alpaca
+- appvm
+- apx-gui
+- ayatana-indicator-datetime
+- blackbox-terminal
+- bubblemail
+- bubblemail.dist
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-control-center.debug
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-desktop.dev
+- budgie-desktop.man
+- budgie-gsettings-overrides
+- budgie-user-indicator-redux
+- calls
+- calls.devdoc
+- cherrytree
+- cinnamon-common
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- colima
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- endeavour
+- envision
+- envision-unwrapped
+- epiphany
+- evolution
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev
+- evolution-ews
+- evolutionWithPlugins
+- fm
+- folks
+- folks.dev
+- folks.devdoc
+- geany-with-vte
+- geary
+- germinal
+- gnome-applets
+- gnome-boxes
+- gnome-browser-connector
+- gnome-builder
+- gnome-builder.devdoc
+- gnome-calendar
+- gnome-color-manager
+- gnome-console
+- gnome-contacts
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-flashback
+- gnome-notes
+- gnome-panel
+- gnome-panel-with-modules
+- gnome-panel.dev
+- gnome-panel.man
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-terminal
+- gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.ddterm
+- gnomeExtensions.drop-down-terminal
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- gtkd
+- gtkterm
+- guake
+- guestfs-tools
+- ivyterm
+- kata-runtime
+- kermit-terminal
+- kermit-terminal.man
+- libdex
+- libdex.dev
+- libdex.devdoc
+- libguestfs
+- libguestfs-with-appliance
+- libguestfs-with-appliance.guestfsd
+- libguestfs.guestfsd
+- libpanel
+- libpanel.dev
+- libpanel.devdoc
+- lima
+- lima-bin
+- lomiri.lomiri
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- lxd-lts
+- lxterminal
+- magpie
+- magpie.debug
+- magpie.dev
+- magpie.devdoc
+- mate.mate-terminal
+- matrix-gtk-theme
+- mlterm
+- mlterm-wayland
+- mojave-gtk-theme
+- monitor
+- multipass
+- mutter
+- mutter.debug
+- mutter.dev
+- mutter.devdoc
+- mutter.man
+- mutter43
+- mutter43.debug
+- mutter43.dev
+- mutter43.devdoc
+- mutter43.man
+- nemiver
+- nemu
+- neovim-gtk
+- open-watcom-bin
+- open-watcom-bin-unwrapped
+- orbiton
+- orca
+- out-of-tree
+- pantheon-tweaks
+- pantheon.elementary-calendar
+- pantheon.elementary-code
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-mail
+- pantheon.elementary-session-settings
+- pantheon.elementary-shortcut-overlay
+- pantheon.elementary-tasks
+- pantheon.elementary-terminal
+- pantheon.epiphany
+- pantheon.gala
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+- phoc
+- phosh
+- phosh-mobile-settings
+- planify
+- pods
+- ptyxis
+- python311Packages.cot
+- python311Packages.cot.dist
+- python311Packages.guestfs
+- python311Packages.guestfs.dist
+- python312Packages.guestfs
+- python312Packages.guestfs.dist
+- qemu
+- qemu.debug
+- qemu.ga
+- qemu_full
+- qemu_full.debug
+- qemu_full.ga
+- qemu_kvm
+- qemu_kvm.debug
+- qemu_kvm.ga
+- qtemu
+- quickemu
+- remmina
+- roxterm
+- sakura
+- schemes
+- seabird
+- stupidterm
+- sysprof
+- sysprof.dev
+- sysprof.lib
+- terminator
+- terminator.dist
+- termite (termite-unwrapped)
+- termite.terminfo (termite-unwrapped.terminfo)
+- termonad
+- tilda
+- tilix
+- timeshift
+- timeshift-minimal
+- timeshift-unwrapped
+- tokyonight-gtk-theme
+- tym
+- vala-language-server
+- vimix-gtk-themes
+- virt-manager
+- virt-manager.dist
+- virt-v2v
+- virt-viewer
+- vmctl
+- vte
+- vte-gtk4
+- vte-gtk4.dev
+- vte-gtk4.devdoc
+- vte.dev
+- vte.devdoc
+- wingpanel-indicator-ayatana
+- xemu
+- xemu.debug
+- xfce.xfce4-terminal
+- xfce.xfce4-terminal.dev
+- zrythm

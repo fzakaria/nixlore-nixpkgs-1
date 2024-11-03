@@ -1,26 +1,27 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: revise Darwin SDK documentation
-Date: Sun, 03 Nov 2024 17:30:23 +0000
-Message-ID: <353439.rc1827028275@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2024 17:30:51 +0000
+Message-ID: <353439.rc1827028316@nixpkgs.nixlore.dev>
 In-Reply-To: <353439.patch.b8b4cdc90390@nixpkgs.nixlore.dev>
 References: <353439@nixpkgs.nixlore.dev> <353439.patch.b8b4cdc90390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353439#discussion_r1827028275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353439#discussion_r1827028316
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
-> @@ -2,21 +2,22 @@
+> @@ -59,79 +57,59 @@ Some common issues when packaging software for Darwin:
+> [...]
+>    }
+>    ```
+> -  The package `xcbuild` can be used to build projects that really depend on Xcode. However, this replacement is not 100% compatible with Xcode and can occasionally cause issues.
 >  
->  ## Darwin (macOS) {#sec-darwin}
->  
-> -Some common issues when packaging software for Darwin:
-> +The Darwin `stdenv` differs from most other ones in nixpkgs in a few key ways. These differences reflect the default assumptions for building software on that platform. In many cases, you can ignore these differences because the software you are packaging is already written with them in mind. When you do that, write your derivation as normal. You don’t have to include any Darwin-specific special cases. The easiest way to know whether your derivation requires special handling for Darwin is to write it as if it doesn’t and see if it works. If it does, you’re done; skip the rest of this.
->  
-> -- The Darwin `stdenv` uses clang instead of gcc. When referring to the compiler `$CC` or `cc` will work in both cases. Some builds hardcode gcc/g++ in their build scripts, that can usually be fixed with using something like `makeFlags = [ "CC=cc" ];` or by patching the build scripts.
-> +- Darwin uses clang by default instead of GCC. Packages that refer to `$CC` or `cc` should just work in most cases. Some packages may hardcode `gcc` or `g++`. You can usually fix that by setting `makeFlags = [ "CC=cc" "CXX=C++" ]`. If that does not work, you will have to patch the build scripts yourself to use the correct compiler for Darwin.
+> -  Note: Some packages may hardcode an absolute path to `xcrun`, `xcodebuild`, or `xcode-select`. Those paths should be removed or replaced.
+> +#### Package requires `xcodebuild`
+> +
+> +The xcbuild package provides an `xcodebuild` command for packages that really depend on Xcode. This replacement is not 100% compatible and may run into some issues, but it is able to build many packages. To use `xcodebuild`, add `xcbuildHook` to your package’s `nativeBuildInputs`. It will provide a `buildPhase` for your derivation. You can use `xcbuildFlags` to specify flags to `xcodebuild` such as the required schema. If a schema has spaces in its name, you must set `__structuredAttrs` to `true`. See MoltenVK for an example of setting up xcbuild.
 
-nit: Clang
+We should also mention absolute paths to `/usr/bin/xcodebuild` and `/usr/libexec/PlistBuddy`, as they’re quite frequent.

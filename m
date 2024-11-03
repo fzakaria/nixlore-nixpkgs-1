@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orchis-theme: 2024-09-02 -> 2024-11-03
-Date: Sun, 03 Nov 2024 18:11:44 +0000
-Message-ID: <353453.patch.e4910acc8917@nixpkgs.nixlore.dev>
-In-Reply-To: <353453@nixpkgs.nixlore.dev>
-References: <353453@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_adminer_4.8.1_=E2=86=92_4.11_(pematon_fork)?=
+Date: Sun, 03 Nov 2024 18:18:15 +0000
+Message-ID: <353454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353453/commits/e4910acc8917f04aacbc0beacf549686df822966
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353454
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/orchis-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: adminer
+- Latest released version: 4.8.1
+- Current version on the unstable channel: 4.8.1
+- Current version on the stable/release channel: 4.8.1
 
-diff --git a/pkgs/data/themes/orchis-theme/default.nix b/pkgs/data/themes/orchis-theme/default.nix
-index 637fc72acf0a..e8524c981d3b 100644
---- a/pkgs/data/themes/orchis-theme/default.nix
-+++ b/pkgs/data/themes/orchis-theme/default.nix
-@@ -26,13 +26,13 @@ lib.checkListOfEnum "${pname}: theme tweaks" validTweaks tweaks
- stdenvNoCC.mkDerivation
- rec {
-   inherit pname;
--  version = "2024-09-02";
-+  version = "2024-11-03";
- 
-   src = fetchFromGitHub {
-     repo = "Orchis-theme";
-     owner = "vinceliuice";
-     rev = version;
--    hash = "sha256-rgbqVU2tKLnp+ZQpLTthpo9vPFRkGuayJCADrI2R1ls=";
-+    hash = "sha256-K8FiS1AiFMhVaz2Jbr0pudQJGqpwBkQ/4NZdZACtM9Q=";
-   };
- 
-   nativeBuildInputs = [ gtk3 sassc ];
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+It's been 3 years since the last activity in the [original repo](https://github.com/vrana/adminer/commits/master/).
+It's safe to say that the project has been abandoned by the original maintainer, but few forks remain active.
+
+One of them is [pematon@adminer](https://github.com/pematon/adminer), this particular fork is rapidly updating, bringing latest bug fixes to the package.
+Another one is: https://github.com/adminerevo/adminerevo which is already packaged in nixpkgs (with plugin support)
+
+Keeping a unmaintained package for long period of time may attract CVEs, although none has been assigned AFAIK.
+
+Should we use this fork and update the `adminer` package?
+
+**Notify maintainers**
+
+@jtojnar @sstef - Adminer maintainer
+@drupol - who approved the adminer evo
+@Mic92 - adminer user
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353454

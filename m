@@ -1,15 +1,27 @@
-From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
+From: "d4rk" <d4rk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make nixos-firewall-tool dependency configurable
-Date: Sun, 03 Nov 2024 22:58:17 +0000
-Message-ID: <345861.c2453608846@nixpkgs.nixlore.dev>
-In-Reply-To: <345861@nixpkgs.nixlore.dev>
-References: <345861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vulkan-hdr-layer-kwin6: init at 0-unstable-2024-10-19
+Date: Sun, 03 Nov 2024 23:56:40 +0000
+Message-ID: <345805.rc1827097200@nixpkgs.nixlore.dev>
+In-Reply-To: <345805.rc1826940888@nixpkgs.nixlore.dev>
+References: <345805@nixpkgs.nixlore.dev> <345805.rc1826940888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345861#issuecomment-2453608846
-X-GitHub-Login: ThinkChaos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345805#discussion_r1827097200
+X-GitHub-Login: d4rk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @Janik-Haag
+> diff --git a/pkgs/by-name/vu/vulkan-hdr-layer-kwin6/package.nix b/pkgs/by-name/vu/vulkan-hdr-layer-kwin6/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    vulkan-headers
+> +    vulkan-loader
+> +    libX11
+> +    wayland-scanner
+> +    wayland
+> +  ];
+> +
+> +  src = fetchgit {
+
+Thanks, updated.

@@ -1,55 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "belamu" <belamu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dvc: 3.55.2 -> 3.56.0, python312Packages.dvc-data: 3.16.6 -> 3.16.7
-Date: Sun, 03 Nov 2024 10:48:41 +0000
-Message-ID: <353334.c2453381438@nixpkgs.nixlore.dev>
-In-Reply-To: <353334@nixpkgs.nixlore.dev>
-References: <353334@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_signal-export_1.8.2_=E2=86=92_3.2.0?=
+Date: Sun, 03 Nov 2024 10:54:16 +0000
+Message-ID: <353082.c2453382854@nixpkgs.nixlore.dev>
+In-Reply-To: <353082@nixpkgs.nixlore.dev>
+References: <353082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353334#issuecomment-2453381438
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353082#issuecomment-2453382854
+X-GitHub-Login: belamu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > could some-one explain why I do not find `signal-export` in [all-packages.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix) as I expected after reading [nixpkgs contributing Wiki article](https://nixos.wiki/wiki/Update_a_package)?
+> 
+> See https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md.
+> 
+> Btw, the official wiki is now hosted on https://wiki.nixos.org.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 353334`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 30 packages built:
-
-- dvc (python312Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python312Packages.dvc.dist)
-- python311Packages.dvc
-- python311Packages.dvc-data
-- python311Packages.dvc-data.dist
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-hdfs.dist
-- python311Packages.dvc.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.mmcv
-- python311Packages.mmcv.dist
-- python311Packages.mmengine
-- python311Packages.mmengine.dist
-- python312Packages.dvc-data
-- python312Packages.dvc-data.dist
-- python312Packages.dvc-gdrive
-- python312Packages.dvc-gdrive.dist
-- python312Packages.dvc-hdfs
-- python312Packages.dvc-hdfs.dist
-- python312Packages.dvclive
-- python312Packages.dvclive.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
+Mentioned in [new Wiki](https://wiki.nixos.org/w/index.php?title=Update_a_package&diff=prev&oldid=18292)

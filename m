@@ -1,17 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "BarrOff" <BarrOff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libnss_nis: init at 3.2
-Date: Sun, 03 Nov 2024 19:04:49 +0000
-Message-ID: <341870.r2411925264@nixpkgs.nixlore.dev>
-In-Reply-To: <341870@nixpkgs.nixlore.dev>
-References: <341870@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2024 19:04:59 +0000
+Message-ID: <341870.rc1827046273@nixpkgs.nixlore.dev>
+In-Reply-To: <341870.rc1827034431@nixpkgs.nixlore.dev>
+References: <341870@nixpkgs.nixlore.dev> <341870.rc1827034431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341870#pullrequestreview-2411925264
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341870#discussion_r1827046273
+X-GitHub-Login: BarrOff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/libnss_nis/package.nix b/pkgs/by-name/li/libnss_nis/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    libxcrypt
+> +    libnsl
+> +    libtirpc
+> +  ];
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "thkukuk";
+> +    repo = pname;
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Done.

@@ -1,19 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "FraGag" <FraGag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Development shell with a pinned nixfmt
-Date: Sat, 02 Nov 2024 23:05:34 +0000
-Message-ID: <322512.c2453219835@nixpkgs.nixlore.dev>
-In-Reply-To: <322512@nixpkgs.nixlore.dev>
-References: <322512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] slade, sladeUnstable: Fix and update
+Date: Sun, 03 Nov 2024 02:48:18 +0000
+Message-ID: <322061.rc1826891883@nixpkgs.nixlore.dev>
+In-Reply-To: <322061.rc1826640741@nixpkgs.nixlore.dev>
+References: <322061@nixpkgs.nixlore.dev> <322061.rc1826640741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322512#issuecomment-2453219835
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322061#discussion_r1826891883
+X-GitHub-Login: FraGag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix#11699 does fix five reported issues, so it would be unfortunate to regress those now.
-While I'm open to refining the new rules for `nix-shell`/`shell.nix`, they would almost certainly make the final logic more complicated and harder to understand, but probably only fix half of this `nix-shell -A` issue.
+> diff --git a/pkgs/development/libraries/wxwidgets/wxGTK32.nix b/pkgs/development/libraries/wxwidgets/wxGTK32.nix
+> @@ -102,13 +104,17 @@ stdenv.mkDerivation rec {
+> [...]
+>      (if compat30 then "--enable-compat30" else "--disable-compat30")
+>    ] ++ lib.optional unicode "--enable-unicode"
+>    ++ lib.optional withMesa "--with-opengl"
+>    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+>      "--with-osx_cocoa"
+>      "--with-libiconv"
+> +    "--with-urlsession" # for wxWebRequest
+> +  ] ++ lib.optionals (!stdenv.isDarwin) [
 
-For these reasons I think it is preferable to fix it completely on the Nixpkgs side
-- https://github.com/NixOS/nixpkgs/pull/353240
+Fixed (squashed) in e5f14ba8f2927c639b0d4fad1094c416a098f784.

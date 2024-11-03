@@ -1,26 +1,15 @@
-From: "belamu" <belamu@users.noreply.github.com>
+From: "florensie" <florensie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: nicegui
-Date: Sun, 03 Nov 2024 11:58:15 +0000
-Message-ID: <353349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multiviewer-for-f1: 1.35.2 -> 1.36.1
+Date: Sun, 03 Nov 2024 12:00:15 +0000
+Message-ID: <353104.c2453401109@nixpkgs.nixlore.dev>
+In-Reply-To: <353104@nixpkgs.nixlore.dev>
+References: <353104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353349
-X-GitHub-Login: belamu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353104#issuecomment-2453401109
+X-GitHub-Login: florensie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**NiceGUI**
-
-NiceGUI is a browser-based frontend framework in Python.
-Quite simple to use (but probably with a huge overhead on underlying code).
-
-**Metadata**
-
-* homepage URL: https://nicegui.io/
-* source URL: https://github.com/zauberzeug/nicegui ; [pypi](https://pypi.org/project/nicegui/)
-* license: mit
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353349
+@ofborg eval

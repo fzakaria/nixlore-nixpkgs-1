@@ -1,27 +1,37 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "orzklv" <orzklv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yabai: refactor new sdk pattern; switch to apple-sdk_15; 7.1.4 -> 7.1.5
-Date: Sun, 03 Nov 2024 14:59:02 +0000
-Message-ID: <352621.rc1827000680@nixpkgs.nixlore.dev>
-In-Reply-To: <352621.rc1827000103@nixpkgs.nixlore.dev>
-References: <352621@nixpkgs.nixlore.dev> <352621.rc1827000103@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: stalwart-mail.webadmin
+Date: Sun, 03 Nov 2024 15:14:23 +0000
+Message-ID: <352874.c2453462492@nixpkgs.nixlore.dev>
+In-Reply-To: <352874@nixpkgs.nixlore.dev>
+References: <352874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352621#discussion_r1827000680
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352874#issuecomment-2453462492
+X-GitHub-Login: orzklv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yabai/package.nix b/pkgs/by-name/ya/yabai/package.nix
-> @@ -74,35 +55,28 @@ stdenv'.mkDerivation (finalAttrs: {
-> [...]
-> -        # `NSScreen::safeAreaInsets` is only available on macOS 12.0 and above, which frameworks aren't packaged.
-> -        # When a lower OS version is detected upstream just returns 0, so we can hardcode that at compile time.
-> -        # https://github.com/koekeishiya/yabai/blob/v4.0.2/src/workspace.m#L109
-> -        substituteInPlace src/workspace.m \
-> -        --replace 'return screen.safeAreaInsets.top;' 'return 0;'
-> +        --replace-fail "-arch arm64e" "" \
-> +        --replace-fail "-arch arm64" "" \
-> +        --replace-fail "clang" "${stdenv.cc.targetPrefix}clang"
+@xanderio I'm very sorry for disturbing you, I'm still experiencing the issue. If you have some spare time, can you check my configuration please?
+https://github.com/kolyma-labs/instances/blob/main/nixos/kolyma-1/services/mail.nix
 
-I’ll handle that in the build from source PR.
+ Error log
+```
+   Compiling webadmin v0.1.17 (/build/source)
+WARNING: target 'wasm32-unknown-unknown' is not supported by 'cargo auditable'!
+The build will continue, but no audit data will be injected into the binary.
+    Finished `release` profile [optimized] target(s) in 1m 24s
+2024-11-03T15:12:27.651358Z  INFO fetching cargo artifacts
+2024-11-03T15:12:27.786998Z DEBUG processing WASM for webadmin
+2024-11-03T15:12:27.845390Z ERROR  error
+error from build pipeline
+
+Caused by:
+    0: error from asset pipeline
+    1: couldn't find application wasm-bindgen
+Error: error from build pipeline
+
+Caused by:
+    0: error from asset pipeline
+    1: couldn't find application wasm-bindgen
+```

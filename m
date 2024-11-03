@@ -1,17 +1,33 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.valent: unstable-2023-11-10 -> 1.0.0.alpha.46
-Date: Fri, 01 Nov 2024 18:34:30 +0000
-Message-ID: <318189.r2410676495@nixpkgs.nixlore.dev>
-In-Reply-To: <318189@nixpkgs.nixlore.dev>
-References: <318189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flytectl: init at 0.9.1
+Date: Sun, 03 Nov 2024 12:49:44 +0000
+Message-ID: <318292.rc1826975359@nixpkgs.nixlore.dev>
+In-Reply-To: <318292.patch.e15413b64097@nixpkgs.nixlore.dev>
+References: <318292@nixpkgs.nixlore.dev> <318292.patch.e15413b64097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318189#pullrequestreview-2410676495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318292#discussion_r1826975359
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fl/flytectl/package.nix b/pkgs/by-name/fl/flytectl/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  vendorHash = "sha256-g6YtayaXntIhtPvKfbNlL08f6yL4u3hU8ZRyeSSD00I=";
+> +  sourceRoot = "${src.name}/flytectl";
+> +
+> +  meta = with lib; {
+> +    description = "Command-line Interface for Flyte";
+> +    homepage = "https://github.com/flyteorg/flyte";
+> +    license = licenses.asl20;
+> +    maintainers = [ maintainers.kdhingra307 ];
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+```suggestion
+  meta = {
+    description = "Command-line Interface for Flyte";
+    homepage = "https://github.com/flyteorg/flyte";
+    license = lib.licenses.asl20;
+    maintainers = [ lib.maintainers.kdhingra307 ];
+```

@@ -1,16 +1,19 @@
-From: "WesfunOfficial" <WesfunOfficial@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jellyfin: 10.9.11 -> 10.10.0
-Date: Sun, 03 Nov 2024 22:18:18 +0000
-Message-ID: <351966.c2453597306@nixpkgs.nixlore.dev>
-In-Reply-To: <351966@nixpkgs.nixlore.dev>
-References: <351966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch.tests: MPS tests for darwin
+Date: Sun, 03 Nov 2024 23:00:07 +0000
+Message-ID: <351782.c2453609371@nixpkgs.nixlore.dev>
+In-Reply-To: <351782@nixpkgs.nixlore.dev>
+References: <351782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351966#issuecomment-2453597306
-X-GitHub-Login: WesfunOfficial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351782#issuecomment-2453609371
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like build is failing on my end
-![screenshot-2024-11-03-22-17-54](https://github.com/user-attachments/assets/4c647ab4-25d1-4cab-affb-338575b61bda)
+> > a lot of the diff appears to be just formatting changes. let's try to keep the git blame clean
+> 
+> I re force-pushed the whole thing and now the diff only shows the lines I changed, however I now get complaint from the nix formatting checks.
+
+Made another commit on top to clearly show which part is formatting and which is not

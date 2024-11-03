@@ -1,47 +1,49 @@
-From: "samrose" <samrose@users.noreply.github.com>
+From: "Sam Rose" <samuel@supabase.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] postgresqlPackages.pg_net: 0.8.0 -> 0.11.0
-Date: Sun, 03 Nov 2024 23:20:49 +0000
-Message-ID: <353532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pg_net: update 0.8.0 -> 0.11.0
+Date: Sun, 03 Nov 2024 23:20:50 +0000
+Message-ID: <353532.patch.b5ff94e94fbb@nixpkgs.nixlore.dev>
+In-Reply-To: <353532@nixpkgs.nixlore.dev>
+References: <353532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353532/commits/b5ff94e94fbbb8971f324d88e8e89ca9c606e7a9
 X-GitHub-Login: samrose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pg_net to 0.11.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/postgresql/ext/pg_net.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353532
-base-commit: f9d1d5f00fbf05d10c9663d233a67a9878149469
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_net.nix b/pkgs/servers/sql/postgresql/ext/pg_net.nix
+index a86f53eeef05..0dd27e8b830b 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_net.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_net.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pg_net";
+-  version = "0.8.0";
++  version = "0.11.0";
+ 
+   buildInputs = [ curl postgresql ];
+ 
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     owner  = "supabase";
+     repo   = pname;
+     rev    = "refs/tags/v${version}";
+-    hash   = "sha256-ZPsRPWV1G3lMM2mT+H139Wvgoy8QnmeUbzEnGeDJmZA=";
++    hash   = "sha256-XN441jXK1q+I/LZRNwvzbSsebXHgZ8iYsslZvcPFlAs=";
+   };
+ 
+   env.NIX_CFLAGS_COMPILE = "-Wno-error";
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+     description = "Async networking for Postgres";
+     homepage    = "https://github.com/supabase/pg_net";
+     changelog   = "https://github.com/supabase/pg_net/releases/tag/v${version}";
+-    maintainers = with maintainers; [ thoughtpolice ];
++    maintainers = with maintainers; [ thoughtpolice samrose ];
+     platforms   = postgresql.meta.platforms;
+     license     = licenses.postgresql;
+   };

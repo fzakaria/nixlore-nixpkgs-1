@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.duckdb-engine: 0.13.2 -> 0.13.4
-Date: Sun, 03 Nov 2024 20:54:17 +0000
-Message-ID: <352852.r2411942163@nixpkgs.nixlore.dev>
-In-Reply-To: <352852@nixpkgs.nixlore.dev>
-References: <352852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serd: move to pkgs/by-name
+Date: Sun, 03 Nov 2024 20:55:03 +0000
+Message-ID: <352580.merged.1730667303@nixpkgs.nixlore.dev>
+In-Reply-To: <352580@nixpkgs.nixlore.dev>
+References: <352580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352852#pullrequestreview-2411942163
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352580
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Merged into staging as dd116e84ffbf548f514345454ab718914d32b148.

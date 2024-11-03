@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [24.05] vesktop: 1.5.2 -> 1.5.3; refactoring
-Date: Sun, 03 Nov 2024 16:36:35 +0000
-Message-ID: <353409.merged.1730651795@nixpkgs.nixlore.dev>
-In-Reply-To: <353409@nixpkgs.nixlore.dev>
-References: <353409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caido: 0.42.0 -> 0.43.1
+Date: Sun, 03 Nov 2024 16:39:53 +0000
+Message-ID: <353203.r2411891620@nixpkgs.nixlore.dev>
+In-Reply-To: <353203@nixpkgs.nixlore.dev>
+References: <353203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353409
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353203#pullrequestreview-2411891620
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 5012ef7926747f739c65bd2e1ceff96da30fb3b8.
+Approved.
+
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>

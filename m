@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Orisphera" <Orisphera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pysigma-backend-opensearch: 1.0.2 -> 1.0.3
-Date: Sun, 03 Nov 2024 17:13:19 +0000
-Message-ID: <353437.patch.7f1c12b1170f@nixpkgs.nixlore.dev>
-In-Reply-To: <353437@nixpkgs.nixlore.dev>
-References: <353437@nixpkgs.nixlore.dev>
+Subject: Package request: LunaLua
+Date: Sun, 03 Nov 2024 17:13:44 +0000
+Message-ID: <353438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353437/commits/7f1c12b1170f974cc2fefd5ed45d588a3a090972
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353438
+X-GitHub-Login: Orisphera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pysigma-backend-opensearch/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix b/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
-index 2e2249fd9c54..5c689f81c0d6 100644
---- a/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "pysigma-backend-opensearch";
--  version = "1.0.2";
-+  version = "1.0.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "SigmaHQ";
-     repo = "pySigma-backend-opensearch";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-VEMt9CKbhPRj1182WcLOqF9JOEzorrz9Yyqp0+FAA88=";
-+    hash = "sha256-whAvUgjPdZ0ePt0LkREJxJnLacNyQDWupdAinK3kJww=";
-   };
- 
-   postPatch = ''
+LunaLua (a.k.a. LunaDLL with Lua) - is a free extension for SMBX game engine. This version is based on LunaDLL ver. 8 with Lua Support. After the release of 0.7.3.1, LunaLua is being developed as a core part of the [SMBX2 project](https://codehaus.moe/).
+
+(from the README)
+
+Note from the requester:  it seems like they didn't include the initial comment normally found in GNU GPL-covered code.
+
+**Metadata**
+
+* homepage URL: http://codehaus.wohlsoft.ru
+* source URL: https://github.com/WohlSoft/LunaLUA
+* license: gpl3+
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353438

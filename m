@@ -1,15 +1,15 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tiddit: init at 3.6.1
-Date: Sat, 02 Nov 2024 23:04:59 +0000
-Message-ID: <312995.c2453219703@nixpkgs.nixlore.dev>
-In-Reply-To: <312995@nixpkgs.nixlore.dev>
-References: <312995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uesave: init at 0.5.0
+Date: Sun, 03 Nov 2024 03:28:13 +0000
+Message-ID: <312965.merged.1730604493@nixpkgs.nixlore.dev>
+In-Reply-To: <312965@nixpkgs.nixlore.dev>
+References: <312965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312995#issuecomment-2453219703
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312965
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about that, commits are corrected :/
+Merged into master as 4fc48e75ebf0d5dfbecf28116190702cd1937508.

@@ -1,53 +1,113 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apostrophe: 3.1 -> 3.2
-Date: Sun, 03 Nov 2024 10:03:25 +0000
-Message-ID: <353328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apostrophe: 3.1 -> 3.2
+Date: Sun, 03 Nov 2024 10:03:26 +0000
+Message-ID: <353328.patch.39c8fd647f29@nixpkgs.nixlore.dev>
+In-Reply-To: <353328@nixpkgs.nixlore.dev>
+References: <353328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353328/commits/39c8fd647f2976d022cf01fac2d64a2136e0ac8e
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://gitlab.gnome.org/World/apostrophe/-/releases/v3.2
-
-Hydra failure: https://hydra.nixos.org/build/277157229/nixlog/1
-
-Closes https://github.com/NixOS/nixpkgs/issues/353316
-
-ZHF: #352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ap/apostrophe/package.nix | 40 ++++++++++----------------
+ 1 file changed, 15 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353328
-base-commit: a2798f01e2710b75b8f84ffb30b98e5102336f95
+diff --git a/pkgs/by-name/ap/apostrophe/package.nix b/pkgs/by-name/ap/apostrophe/package.nix
+index 3f39ac124453..bf7e31ded51c 100644
+--- a/pkgs/by-name/ap/apostrophe/package.nix
++++ b/pkgs/by-name/ap/apostrophe/package.nix
+@@ -19,36 +19,24 @@
+ }:
+ 
+ let
+-  version = "3.1";
++  version = "3.2";
+ 
+   src = fetchFromGitLab {
+     owner = "World";
+     repo = "apostrophe";
+     domain = "gitlab.gnome.org";
+-    rev = "v${version}";
+-    hash = "sha256-rXaz0EtLuKOBJLF81K/4qoTZtG6B8Wn+KwSiqYvxAVc=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-NPpBu6Wmd8z99vzVQ394CyHRV2RQBtkbuqcaFqKqlkQ=";
+   };
+ 
+-  # Patches are required by upstream. Without the patches
+-  # typing `- aaa`, newline, `- bbb` the program crashes
+-  gtksourceview5-patched = gtksourceview5.overrideAttrs (prev: {
+-    patches = (prev.patches or [ ]) ++ [ "${src}/build-aux/flatpak/sourceview_text_commits.patch" ];
+-  });
+-
+-  libspelling-patched =
+-    (libspelling.override { gtksourceview5 = gtksourceview5-patched; }).overrideAttrs
+-      (prev: {
+-        patches = (prev.patches or [ ]) ++ [ "${src}/build-aux/flatpak/libspelling_text_commits.patch" ];
+-      });
+-
+   reveal-js = fetchFromGitHub {
+     owner = "hakimel";
+     repo = "reveal.js";
+ 
+     # keep in sync with upstream shipped version
+     # in build-aux/flatpak/org.gnome.gitlab.somas.Apostrophe.json
+-    rev = "4.6.0";
+-    hash = "sha256-a+J+GasFmRvu5cJ1GLXscoJ+owzFXsLhCbeDbYChkyQ=";
++    rev = "refs/tags/5.1.0";
++    hash = "sha256-L6KVBw20K67lHT07Ws+ZC2DwdURahqyuyjAaK0kTgN0=";
+   };
+ in
+ python3Packages.buildPythonApplication {
+@@ -67,13 +55,14 @@ python3Packages.buildPythonApplication {
+     + ''
+       substituteInPlace apostrophe/preview_converter.py \
+         --replace-fail "--mathjax" "--mathjax=file://${nodePackages.mathjax}/lib/node_modules/mathjax/es5/tex-chtml-full.js"
+-    ''
+-    # Should be done in postInstall, but meson checks this eagerly before build
+-    + ''
+-      install -d $out/share/apostrophe/libs
+-      cp -r ${reveal-js} $out/share/apostrophe/libs/reveal.js
+     '';
+ 
++  # Should be done in postInstall, but meson checks this eagerly before build
++  preConfigure = ''
++    install -d $out/share/apostrophe/libs
++    cp -r ${reveal-js} $out/share/apostrophe/libs/reveal.js
++  '';
++
+   nativeBuildInputs = [
+     meson
+     ninja
+@@ -85,8 +74,8 @@ python3Packages.buildPythonApplication {
+ 
+   buildInputs = [
+     libadwaita
+-    gtksourceview5-patched
+-    libspelling-patched
++    gtksourceview5
++    libspelling
+     webkitgtk_6_0
+   ];
+ 
+@@ -94,6 +83,7 @@ python3Packages.buildPythonApplication {
+     pygobject3
+     pypandoc
+     chardet
++    levenshtein
+   ];
+ 
+   dontWrapGApps = true;
+@@ -107,7 +97,7 @@ python3Packages.buildPythonApplication {
+   '';
+ 
+   passthru = {
+-    inherit gtksourceview5-patched libspelling-patched reveal-js;
++    inherit reveal-js;
+   };
+ 
+   meta = {

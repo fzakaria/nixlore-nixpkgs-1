@@ -1,28 +1,23 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] less: Fix withSecure regression
-Date: Sun, 03 Nov 2024 09:59:33 +0000
-Message-ID: <352298.c2453366559@nixpkgs.nixlore.dev>
-In-Reply-To: <352298@nixpkgs.nixlore.dev>
-References: <352298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ndppd: 0.2.5 -> 0.2.5.43
+Date: Sun, 03 Nov 2024 10:35:14 +0000
+Message-ID: <352258.rc1826950748@nixpkgs.nixlore.dev>
+In-Reply-To: <352258.patch.6b571301b63b@nixpkgs.nixlore.dev>
+References: <352258@nixpkgs.nixlore.dev> <352258.patch.6b571301b63b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352298#issuecomment-2453366559
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352258#discussion_r1826950748
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can use fetchpatch to fetch the patch, and pass it the file you want to patch in `includes`, which will filter out all others.
+> diff --git a/nixos/modules/services/networking/ndppd.nix b/nixos/modules/services/networking/ndppd.nix
+> @@ -91,7 +91,7 @@ let
+>            auto: Same as iface, but instead of manually specifying the outgoing
+>              interface, check for a matching route in /proc/net/ipv6_route.
+>          '';
+> -        default = "auto";
+> +        default = "static";
 
-Something like:
-```nix
-patches = [
-  (fetchpatch {
-    url = "...";
-    hash = "...";
-    includes = [
-      "configure.ac"
-    ];
-  })
-}
-```
+Why change the default?

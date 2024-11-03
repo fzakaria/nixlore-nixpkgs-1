@@ -1,19 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] garble: fix build
-Date: Sun, 03 Nov 2024 09:50:09 +0000
-Message-ID: <345252.r2411817070@nixpkgs.nixlore.dev>
-In-Reply-To: <345252@nixpkgs.nixlore.dev>
-References: <345252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Yandex updated stable and beta packages
+Date: Sun, 03 Nov 2024 13:24:58 +0000
+Message-ID: <345218.rc1826982191@nixpkgs.nixlore.dev>
+In-Reply-To: <345218.r2411855311@nixpkgs.nixlore.dev>
+References: <345218@nixpkgs.nixlore.dev> <345218.r2411855311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345252#pullrequestreview-2411817070
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345218#discussion_r1826982191
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/browsers/yandex-browser/default.nix b/pkgs/applications/networking/browsers/yandex-browser/default.nix
+> @@ -55,14 +55,14 @@
+>  let
+>    version = {
+>      corporate = "24.7.1.1195-1";
 
-Seems good, thanks
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+You need to change this version too

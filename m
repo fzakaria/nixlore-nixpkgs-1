@@ -1,31 +1,30 @@
 From: "Sam Rose" <samuel@supabase.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] postgresqlPackages.pljava: move PATH manipulation to preBuild
-Date: Sun, 03 Nov 2024 23:11:46 +0000
-Message-ID: <353530.patch.7864c58fafae@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] postgresqlPackages.pljava: changelog in meta
+Date: Sun, 03 Nov 2024 23:11:47 +0000
+Message-ID: <353530.patch.d16484c38660@nixpkgs.nixlore.dev>
 In-Reply-To: <353530@nixpkgs.nixlore.dev>
 References: <353530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353530/commits/7864c58fafae83285e454731a0251872dc0d06d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353530/commits/d16484c3866008821420c0cf576ff9c8744783c6
 X-GitHub-Login: samrose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/pljava.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/sql/postgresql/ext/pljava.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/servers/sql/postgresql/ext/pljava.nix b/pkgs/servers/sql/postgresql/ext/pljava.nix
-index e4eb37bb3fc7..7ffb4194eca0 100644
+index 7ffb4194eca0..34271d69d71b 100644
 --- a/pkgs/servers/sql/postgresql/ext/pljava.nix
 +++ b/pkgs/servers/sql/postgresql/ext/pljava.nix
-@@ -46,7 +46,7 @@ maven.buildMavenPackage rec {
-     which
-   ];
+@@ -72,6 +72,7 @@ maven.buildMavenPackage rec {
  
--  buildPhase = ''
-+  preBuild = ''
-     export PATH=$(lib.makeBinPath [ postgresql ]):$PATH
-   '';
- 
+   meta = with lib; {
+     description = "PL/Java extension for PostgreSQL";
++    changelog = "https://github.com/tada/pljava/releases/tag/V${lib.replaceStrings [ "." ] [ "_" ] version}";
+     homepage = "https://github.com/tada/pljava";
+     license = licenses.bsd3;
+     platforms = postgresql.meta.platforms;

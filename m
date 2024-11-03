@@ -1,15 +1,17 @@
-From: "Libadoxon" <Libadoxon@users.noreply.github.com>
+From: "happyalu" <happyalu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Adding some new vim plugins
-Date: Sun, 03 Nov 2024 11:43:29 +0000
-Message-ID: <353253.c2453396538@nixpkgs.nixlore.dev>
-In-Reply-To: <353253@nixpkgs.nixlore.dev>
-References: <353253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-gateway: 2.22.0 -> 2.24.0
+Date: Sun, 03 Nov 2024 11:44:08 +0000
+Message-ID: <353276.r2411836815@nixpkgs.nixlore.dev>
+In-Reply-To: <353276@nixpkgs.nixlore.dev>
+References: <353276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353253#issuecomment-2453396538
-X-GitHub-Login: Libadoxon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353276#pullrequestreview-2411836815
+X-GitHub-Login: happyalu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok will do
+Approved.
+
+Reviewed-by: happyalu <happyalu@users.noreply.github.com>

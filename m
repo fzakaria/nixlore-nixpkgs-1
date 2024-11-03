@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-gammarelay-rs: 0.4.1 -> 1.0.0
-Date: Sun, 03 Nov 2024 22:35:01 +0000
-Message-ID: <353023.c2453602287@nixpkgs.nixlore.dev>
-In-Reply-To: <353023@nixpkgs.nixlore.dev>
-References: <353023@nixpkgs.nixlore.dev>
+Subject: Re: collect and add to PATH runtimeinputs of neovim plugin dependencies
+Date: Sun, 03 Nov 2024 22:38:13 +0000
+Message-ID: <352738.c2453603182@nixpkgs.nixlore.dev>
+In-Reply-To: <352738@nixpkgs.nixlore.dev>
+References: <352738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353023#issuecomment-2453602287
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352738#issuecomment-2453603182
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I'm guessing this only applies to runtime dependencies like C libraries that are called via FFI? For things like language servers, I wouldn't want a Neovim plugin resulting in those being pulled and added to the PATH. I typically add them to devShells.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4796
+No I think we are talking about any exe dependency that could go on the PATH, including LSPs.
+
+However we are only talking about the PATH defined by nvim's wrapper script. Outside of neovim your PATH would be unmodified.
+
+Conceptually, a wrapper script functions similarly to a nix shell. Primarily, it serves to define the environment needed to run the program (nvim).
+
+You raise a good point regarding how things should work when an end-user wants to provide dependencies in an impure way, by having them available in the wider environment.
+
+Maybe such users should be telling the nvim wrapper to not provide specific dependencies?

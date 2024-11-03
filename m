@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-rotate-key: 1.1.0 -> 1.2.0
-Date: Sun, 03 Nov 2024 04:25:49 +0000
-Message-ID: <347075.merged.1730607949@nixpkgs.nixlore.dev>
-In-Reply-To: <347075@nixpkgs.nixlore.dev>
-References: <347075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-qt: 3.5.4 -> 3.5.6
+Date: Sun, 03 Nov 2024 12:01:38 +0000
+Message-ID: <347267.r2411839647@nixpkgs.nixlore.dev>
+In-Reply-To: <347267@nixpkgs.nixlore.dev>
+References: <347267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347075
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347267#pullrequestreview-2411839647
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d73a4dd2049b2d50c05899169baeb84da53e8c1.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

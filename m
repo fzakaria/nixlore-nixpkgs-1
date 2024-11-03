@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] devtoolbox: init at 1.2 (and dependencies)
-Date: Sun, 03 Nov 2024 13:07:34 +0000
-Message-ID: <353033.merged.1730639254@nixpkgs.nixlore.dev>
-In-Reply-To: <353033@nixpkgs.nixlore.dev>
-References: <353033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight-qt: refactor darwin support
+Date: Sun, 03 Nov 2024 13:11:56 +0000
+Message-ID: <352615.c2453423446@nixpkgs.nixlore.dev>
+In-Reply-To: <352615@nixpkgs.nixlore.dev>
+References: <352615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353033
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352615#issuecomment-2453423446
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84870f2632ddb2f8b9894780298d2ab741c2abd0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4794

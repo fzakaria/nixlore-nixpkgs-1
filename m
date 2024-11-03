@@ -1,26 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] abracadabra: 2.6.0 -> 2.7.0
-Date: Sun, 03 Nov 2024 11:42:19 +0000
-Message-ID: <353209.c2453396265@nixpkgs.nixlore.dev>
-In-Reply-To: <353209@nixpkgs.nixlore.dev>
-References: <353209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gn1924: drop
+Date: Sun, 03 Nov 2024 11:42:24 +0000
+Message-ID: <353310.c2453396280@nixpkgs.nixlore.dev>
+In-Reply-To: <353310@nixpkgs.nixlore.dev>
+References: <353310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353209#issuecomment-2453396265
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353310#issuecomment-2453396280
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 353209`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- abracadabra
+I think we're better off just dropping this gn version, yeah. Sorry about that - I should've dropped it once we moved envoy off it.

@@ -1,23 +1,30 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchgit: add git signature verification
-Date: Sun, 03 Nov 2024 01:20:26 +0000
-Message-ID: <330457.rc1826883649@nixpkgs.nixlore.dev>
-In-Reply-To: <330457.patch.075850d3be5d@nixpkgs.nixlore.dev>
-References: <330457@nixpkgs.nixlore.dev> <330457.patch.075850d3be5d@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2024 03:37:41 +0000
+Message-ID: <330457.r2411763049@nixpkgs.nixlore.dev>
+In-Reply-To: <330457@nixpkgs.nixlore.dev>
+References: <330457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330457#discussion_r1826883649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330457#pullrequestreview-2411763049
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-> @@ -87,6 +92,16 @@ stdenvNoCC.mkDerivation {
->      export HOME=$PWD
->    '';
->  
-> +  # if verifyTag enabled assume rev to be a tag and include it in the .git directory
-> +  NIX_PREFETCH_GIT_CHECKOUT_HOOK = if verifyTag then ''
+Changes requested.
 
-Let's avoid this style of hook -- by my count using `rg _HOOK -tnix --sort=path`, this would be only the only one in nixpkgs. I think you can use `nativeBuildInputs` to add the hook conditionally.
+Thanks for your patience in waiting for a reviewer.
+
+I'm approving the approach. As I understand it, that is:
+
+1. Clean the git checkout if needed in the fixed-output derivation.
+2. Do the signature checking in a separate derivation. I buy your argument that the current FOD implementation makes these sorts of verifications _in nix code_ hard to get right.
+
+I'd like to see three "neatness" changes:
+
+1. Move the hook into `nativeBuildInputs`
+2. Move the verifying Nix code into its own file (maybe `pkgs/build-support/fetchgit/verify.nix`)
+3. Import and use that code if the user requests it.
+
+I also wonder if you need to copy the contents from fetchresult, and whether you could just make out be a symlink to the fetchresult.

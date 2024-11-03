@@ -1,64 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grpc-gateway: 2.22.0 -> 2.24.0
-Date: Sun, 03 Nov 2024 04:14:26 +0000
-Message-ID: <353276.patch.491ab28d9b79@nixpkgs.nixlore.dev>
-In-Reply-To: <353276@nixpkgs.nixlore.dev>
-References: <353276@nixpkgs.nixlore.dev>
+Subject: `save-hwclock.service` fails when shutting down system when `system.etc.overlay.mutable = false;`
+Date: Sun, 03 Nov 2024 04:18:27 +0000
+Message-ID: <353277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353276/commits/491ab28d9b794d968a203730f6f839d3de6612b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353277
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fix the version check test.
----
- pkgs/by-name/gr/grpc-gateway/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+### Describe the bug
+A clear and concise description of what the bug is.
+```
+-- Boot 2e5402adc96b4ece894e47c74898d1b8 --
+Nov 03 12:04:06 dust systemd[1]: Starting Save Hardware Clock...
+Nov 03 12:04:07 dust hwclock[2144]: hwclock: cannot open /etc/adjtime: Read-only file system
+Nov 03 12:04:07 dust systemd[1]: save-hwclock.service: Main process exited, code=exited, status=1/FAILURE
+Nov 03 12:04:07 dust systemd[1]: save-hwclock.service: Failed with result 'exit-code'.
+Nov 03 12:04:07 dust systemd[1]: Failed to start Save Hardware Clock.
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable the following options:
+```nix
+services.userborn.enable = true;
+system.etc.overlay.enable = true;
+system.etc.overlay.mutable = false;
+```
+2. Shutdown system, see red text appears
 
-diff --git a/pkgs/by-name/gr/grpc-gateway/package.nix b/pkgs/by-name/gr/grpc-gateway/package.nix
-index b2c7effd8007..836782985fb5 100644
---- a/pkgs/by-name/gr/grpc-gateway/package.nix
-+++ b/pkgs/by-name/gr/grpc-gateway/package.nix
-@@ -2,33 +2,33 @@
- 
- buildGoModule rec {
-   pname = "grpc-gateway";
--  version = "2.22.0";
-+  version = "2.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "grpc-ecosystem";
-     repo = "grpc-gateway";
--    rev = "v${version}";
--    sha256 = "sha256-I1w3gfV06J8xG1xJ+XuMIGkV2/Ofszo7SCC+z4Xb6l4=";
-+    tag = "v${version}";
-+    sha256 = "sha256-lUEoqXJF1k4/il9bdDTinkUV5L869njZNYqObG/mHyA=";
-   };
- 
--  vendorHash = "sha256-S4hcD5/BSGxM2qdJHMxOkxsJ5+Ks6m4lKHSS9+yZ17c=";
-+  vendorHash = "sha256-Ttt7bPKU+TMKRg5550BS6fsPwYp0QJqcZ7NLrhttSdw=";
- 
-   ldflags = [
-     "-X=main.version=${version}"
-     "-X=main.date=1970-01-01T00:00:00Z"
--    "-X=main.commit=unknown"
-+    "-X=main.commit=${version}"
-   ];
- 
-   passthru.tests = {
-     version = testers.testVersion {
-       package = grpc-gateway;
-       command = "protoc-gen-grpc-gateway --version";
--      version = "Version ${version}, commit unknown, built at 1970-01-01T00:00:00Z";
-+      version = "Version ${version}, commit ${version}, built at 1970-01-01T00:00:00Z";
-     };
-     openapiv2Version = testers.testVersion {
-       package = grpc-gateway;
-       command = "protoc-gen-openapiv2 --version";
--      version = "Version ${version}, commit unknown, built at 1970-01-01T00:00:00Z";
-+      version = "Version ${version}, commit ${version}, built at 1970-01-01T00:00:00Z";
-     };
-   };
- 
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@nikstur (git blame etc.nix)
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.0-rc4, NixOS, 24.11 (Vicuna), 24.11.20241102.24749f6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - nixpkgs: `/nix/store/pwf3x8bq9f2gmpshzgn7fq58g8f24fs9-source`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353277

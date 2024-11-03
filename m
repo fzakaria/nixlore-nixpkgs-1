@@ -1,67 +1,47 @@
-From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ssh-mitm: No module named 'nacl'
-Date: Sun, 03 Nov 2024 07:30:55 +0000
-Message-ID: <353292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] desktop-file-utils: 27 -> 28
+Date: Sun, 03 Nov 2024 07:41:44 +0000
+Message-ID: <353293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353292
-X-GitHub-Login: Mag1cByt3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353293
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The python package nacl seems to be missing from the package ssh-mitm.
+Changes: https://gitlab.freedesktop.org/xdg/desktop-file-utils/-/blob/0.28/NEWS?ref_type=tags
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install ssh-mitm
-2. run ssh-mitm with any parameter or no parameters at all
-3. get the error:
-```
-/nix/store/9jv0p1wl18940nr036acp3gvq5xhm4lc-python3.12-paramiko-3.3.1/lib/python3.12/site-packages/paramiko/pkey.py:100: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from this module in 48.0.0.
-  "cipher": algorithms.TripleDES,
-Traceback (most recent call last):
-  File "/nix/store/s64h4swcn6mqypl4si3rmm8ax45a093n-ssh-mitm-4.1.1/bin/.ssh-mitm-wrapped", line 6, in <module>
-    from sshmitm.cli import main
-  File "/nix/store/s64h4swcn6mqypl4si3rmm8ax45a093n-ssh-mitm-4.1.1/lib/python3.12/site-packages/sshmitm/cli.py", line 42, in <module>
-    from paramiko import Transport
-  File "/nix/store/9jv0p1wl18940nr036acp3gvq5xhm4lc-python3.12-paramiko-3.3.1/lib/python3.12/site-packages/paramiko/__init__.py", line 22, in <module>
-    from paramiko.transport import (
-  File "/nix/store/9jv0p1wl18940nr036acp3gvq5xhm4lc-python3.12-paramiko-3.3.1/lib/python3.12/site-packages/paramiko/transport.py", line 94, in <module>
-    from paramiko.ed25519key import Ed25519Key
-  File "/nix/store/9jv0p1wl18940nr036acp3gvq5xhm4lc-python3.12-paramiko-3.3.1/lib/python3.12/site-packages/paramiko/ed25519key.py", line 22, in <module>
-    import nacl.signing
-ModuleNotFoundError: No module named 'nacl'
-```
-### Expected behavior
-ssh-mitm / paramiko should be able to import the python module nacl without issues.
+## Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@fabaff
-
-### Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.58, Red Flake, rolling, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - nixpkgs: `/nix/store/m68ikm8045fj7ys7qvgr608z9l70hh1k-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/353292
+GitHub: https://github.com/NixOS/nixpkgs/pull/353293
+base-commit: 74dd18743fa453aaa0f2c8647e1f4cf092af439e

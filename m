@@ -1,65 +1,60 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] buildPythonPackage, buildPythonApplication: support `__structuredAttrs = true`
-Date: Sun, 03 Nov 2024 14:28:58 +0000
-Message-ID: <347194.rc1826994817@nixpkgs.nixlore.dev>
-In-Reply-To: <347194.rc1821551348@nixpkgs.nixlore.dev>
-References: <347194@nixpkgs.nixlore.dev> <347194.rc1821551348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.h5netcdf: 1.3.0 -> 1.4.0
+Date: Sun, 03 Nov 2024 14:40:02 +0000
+Message-ID: <347137.c2453451317@nixpkgs.nixlore.dev>
+In-Reply-To: <347137@nixpkgs.nixlore.dev>
+References: <347137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#discussion_r1826994817
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347137#issuecomment-2453451317
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/wrap.sh b/pkgs/development/interpreters/python/wrap.sh
-> @@ -71,26 +75,20 @@ wrapPythonProgramsIn() {
-> [...]
-> -                        local -a user_args="(${makeWrapperArgs:-})"
-> -                    fi
-> -
-> -                    local -a wrapProgramArgs=("${wrap_args[@]}" "${user_args[@]}")
-> +                    # If makeWrapperArgs is IFS-separated string,
-> +                    # Bash-expand it for compatibility purposes.
-> +                    expandStringAndConcatTo wrapProgramArgs makeWrapperArgs
-> +                    echoCmd 'wrapProgram args' "${wrapProgramArgs[@]}"
+## `nixpkgs-review` result
 
-I justed looked at with a fresh mind again ... and the following line is **nasty**:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-                        local -a user_args="(${makeWrapperArgs:-})"
-```
+Command: `nixpkgs-review pr 347137`
 
-It causes hidden eval. Here's how:
+---
+### `x86_64-linux`
 
-Consider:
-```
-+ a=1
-+ b='$a'
-+ declare -p a b
-declare -- a="1"
-declare -- b="\$a"
-```
+  :fast_forward: 2 packages marked as broken and skipped:
 
-When you now do `declare -a c=($b)`, then this will happen:
+- python311Packages.sunpy
+- python311Packages.sunpy.dist
 
-```
-+ c=('$a')
-+ declare -a c
-+ declare -p c
-declare -a c=([0]="\$a")
-```
+  :white_check_mark: 30 packages built:
 
-Note, how bash splits that up into an assignment to `c` - and a secondary `declare -a` command. That means `($b)` is parsed on its own, as an array already.
-
-But now you do this, you add quotes around it: `declare -a d="($b)"`. Surely my first instinct would be that this prevents some kind of eval or so. But no:
-
-```
-+ declare -a 'd=($a)'
-+ declare -p d
-declare -a d=([0]="1")
-```
-
-Bash expands `b`, which leads to `d=($a)`, but because of the quotes it's passed as a single string argument to `declare`. `declare` then eval's this argument to form the array.
-
-This is dark magic...
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.corner
+- python311Packages.corner.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python311Packages.h5netcdf
+- python311Packages.h5netcdf.dist
+- python311Packages.nutpie
+- python311Packages.nutpie.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.h5netcdf
+- python312Packages.h5netcdf.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.qcodes
+- python312Packages.qcodes-contrib-drivers
+- python312Packages.qcodes-contrib-drivers.dist
+- python312Packages.qcodes.dist

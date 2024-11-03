@@ -1,17 +1,33 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_2: 3.2.4 -> 3.2.5
-Date: Sun, 03 Nov 2024 10:55:57 +0000
-Message-ID: <352560.r2411826247@nixpkgs.nixlore.dev>
-In-Reply-To: <352560@nixpkgs.nixlore.dev>
-References: <352560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lua-language-server: 3.11.1 -> 3.12.0
+Date: Sun, 03 Nov 2024 11:06:01 +0000
+Message-ID: <352961.c2453386156@nixpkgs.nixlore.dev>
+In-Reply-To: <352961@nixpkgs.nixlore.dev>
+References: <352961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352560#pullrequestreview-2411826247
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352961#issuecomment-2453386156
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352961`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- lua-language-server
+- lua51Packages.llscheck
+- lua52Packages.llscheck
+- lua53Packages.llscheck
+- lua54Packages.llscheck
+- luajitPackages.llscheck
+- lunarvim
+- vscode-extensions.sumneko.lua

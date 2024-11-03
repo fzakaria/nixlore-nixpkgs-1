@@ -1,45 +1,79 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] _64gram: 1.1.43 -> 1.1.45
-Date: Sun, 03 Nov 2024 12:47:21 +0000
-Message-ID: <353356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] _64gram: nixfmt
+Date: Sun, 03 Nov 2024 12:47:22 +0000
+Message-ID: <353356.patch.85e0326447f0@nixpkgs.nixlore.dev>
+In-Reply-To: <353356@nixpkgs.nixlore.dev>
+References: <353356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353356/commits/85e0326447f04db203f9771bc68254360b8a6f9f
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/_6/_64gram/package.nix | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353356
-base-commit: b4cca74d1b67f45b3dadf0f7e9a868645615251d
+diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
+index dfca50eb902e..e57cd6c0d851 100644
+--- a/pkgs/by-name/_6/_64gram/package.nix
++++ b/pkgs/by-name/_6/_64gram/package.nix
+@@ -1,9 +1,10 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, fetchpatch
+-, telegram-desktop
+-, nix-update-script
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  telegram-desktop,
++  nix-update-script,
+ }:
+ 
+ telegram-desktop.overrideAttrs (old: rec {
+@@ -14,12 +15,11 @@ telegram-desktop.overrideAttrs (old: rec {
+     owner = "TDesktop-x64";
+     repo = "tdesktop";
+     rev = "v${version}";
+-
+     fetchSubmodules = true;
+     hash = "sha256-vRiAIGY3CU5+hsdn8xiNbgvSM3eGRVwnvsSmSoaDN/k=";
+   };
+ 
+-  patches = (old.patches or []) ++ [
++  patches = (old.patches or [ ]) ++ [
+     (fetchpatch {
+       url = "https://github.com/TDesktop-x64/tdesktop/commit/c996ccc1561aed089c8b596f6ab3844335bbf1df.patch";
+       revert = true;
+@@ -27,19 +27,19 @@ telegram-desktop.overrideAttrs (old: rec {
+     })
+   ];
+ 
+-  cmakeFlags = (old.cmakeFlags or []) ++ [
++  cmakeFlags = (old.cmakeFlags or [ ]) ++ [
+     (lib.cmakeBool "disable_autoupdate" true)
+   ];
+ 
+-  passthru.updateScript = nix-update-script {};
++  passthru.updateScript = nix-update-script { };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Unofficial Telegram Desktop providing Windows 64bit build and extra features";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.all;
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.all;
+     homepage = "https://github.com/TDesktop-x64/tdesktop";
+     changelog = "https://github.com/TDesktop-x64/tdesktop/releases/tag/v${version}";
+-    maintainers = with maintainers; [ clot27 ];
++    maintainers = with lib.maintainers; [ clot27 ];
+     mainProgram = "telegram-desktop";
+     broken = stdenv.hostPlatform.isDarwin;
+   };

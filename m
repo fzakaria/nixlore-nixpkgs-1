@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.xsdata: 24.9 -> 24.11
-Date: Sun, 03 Nov 2024 19:40:24 +0000
-Message-ID: <353475.patch.f45134918fdd@nixpkgs.nixlore.dev>
-In-Reply-To: <353475@nixpkgs.nixlore.dev>
-References: <353475@nixpkgs.nixlore.dev>
+Subject: `nixos-install` attempts to execute activation script
+Date: Sun, 03 Nov 2024 19:42:38 +0000
+Message-ID: <353476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353475/commits/f45134918fddeac94b00e095878e296783caa0d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353476
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xsdata/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+I've got a configuration that adds some things to the activation script, namely bind mounts for an ephemeral root setup. Recently I completed a reinstallation of my system, and this was my main hiccup as it seemed to execute the activation script. This caused `/etc/machine-id` to attempt linkage within the newly installed system before `systemd` had activated, which made it a blank file. This then continued to fail the installation, explaining that `machine_file.readlines()[0]` from the systemd-boot python script failed as there were no lines to read.
 
-diff --git a/pkgs/development/python-modules/xsdata/default.nix b/pkgs/development/python-modules/xsdata/default.nix
-index 96c32ac9349a..e83779c85a80 100644
---- a/pkgs/development/python-modules/xsdata/default.nix
-+++ b/pkgs/development/python-modules/xsdata/default.nix
-@@ -19,16 +19,16 @@
- 
- buildPythonPackage rec {
-   pname = "xsdata";
--  version = "24.9";
-+  version = "24.11";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "tefra";
-     repo = "xsdata";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-wQSrdAS4E6AmpP+pKviFomLrcSHLROhTWHg/hYGTaeQ=";
-+    hash = "sha256-hyNC9VcWkGnOYm6BpXgH3RzmHTqBVmQoADvcEvgF6yg=";
-   };
- 
-   patches = [
+This does not occur when performing a `nixos-rebuild boot` from an installed minimal system, since it doesn't attempt to fire the activation script. I feel like this qualifies as a bug, and if its not, I don't understand the design choice, since activation occurs at boot later anyways, why does it need to fire within the chroot environment?
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
+
+### Expected behavior
+I did not expect the activation script to fire, since I expected that to happen post-install when booting into the system for the first time.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353476

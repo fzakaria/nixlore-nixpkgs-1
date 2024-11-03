@@ -1,15 +1,47 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scitokens-cpp: 1.1.1 -> 1.1.2
-Date: Sun, 03 Nov 2024 21:49:53 +0000
-Message-ID: <352557.merged.1730670593@nixpkgs.nixlore.dev>
-In-Reply-To: <352557@nixpkgs.nixlore.dev>
-References: <352557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tabby: darwin sdk refactor; 0.18.0 -> 0.19.0
+Date: Sun, 03 Nov 2024 21:58:29 +0000
+Message-ID: <352908.c2453591316@nixpkgs.nixlore.dev>
+In-Reply-To: <352908@nixpkgs.nixlore.dev>
+References: <352908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352557
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352908#issuecomment-2453591316
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84f70886f22dadec52bbb81acba658017be62df0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352908`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tabby
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tabby
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- tabby
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tabby

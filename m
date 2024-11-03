@@ -1,25 +1,53 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: netron
-Date: Sun, 03 Nov 2024 17:40:09 +0000
-Message-ID: <353445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mmengine: fix test
+Date: Sun, 03 Nov 2024 17:41:28 +0000
+Message-ID: <353442.c2453507790@nixpkgs.nixlore.dev>
+In-Reply-To: <353442@nixpkgs.nixlore.dev>
+References: <353442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353445
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353442#issuecomment-2453507790
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## `nixpkgs-review` result
 
-Netron is a viewer/visualizer for neural network, deep learning and machine learning models. It supports ONNX, TensorFlow Lite, Core ML, Keras, Caffe, Darknet, PyTorch, TensorFlow.js, Safetensors and NumPy with experimental support for TorchScript, TensorFlow, MXNet, OpenVINO, RKNN, ML.NET, ncnn, MNN, PaddlePaddle, GGUF and scikit-learn.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-**Metadata**
-
-* homepage URL: https://netron.app
-* source URL: https://github.com/lutzroeder/netron
-* license: mit
-* platforms: linux, darwin
+Command: `nixpkgs-review pr 353442`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/353445
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.mmengine
+- python311Packages.mmengine.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 8 packages marked as broken and skipped:
+
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.mmengine
+- python311Packages.mmengine.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

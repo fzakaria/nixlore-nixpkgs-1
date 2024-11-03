@@ -1,48 +1,47 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/22] python310Packages.paddleocr: use opencv-python
-Date: Sun, 03 Nov 2024 00:15:22 +0000
-Message-ID: <353249.patch.ca5395442f96@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/22] python312Packages.albucore: use opencv-python
+Date: Sun, 03 Nov 2024 00:15:23 +0000
+Message-ID: <353249.patch.83c8f23dd7b0@nixpkgs.nixlore.dev>
 In-Reply-To: <353249@nixpkgs.nixlore.dev>
 References: <353249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353249/commits/ca5395442f9617ad8c2ab4b633d431cb1d0e2b74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353249/commits/83c8f23dd7b071e33dcf51819f78a2275c44fc16
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/paddleocr/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/albucore/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/paddleocr/default.nix b/pkgs/development/python-modules/paddleocr/default.nix
-index 7eaebfe1069d..6cca9b459556 100644
---- a/pkgs/development/python-modules/paddleocr/default.nix
-+++ b/pkgs/development/python-modules/paddleocr/default.nix
-@@ -10,7 +10,7 @@
-   lmdb,
-   lxml,
+diff --git a/pkgs/development/python-modules/albucore/default.nix b/pkgs/development/python-modules/albucore/default.nix
+index 285c643038d7..31058f42ba2b 100644
+--- a/pkgs/development/python-modules/albucore/default.nix
++++ b/pkgs/development/python-modules/albucore/default.nix
+@@ -6,7 +6,7 @@
+   setuptools,
+   pytestCheckHook,
    numpy,
 -  opencv4,
 +  opencv-python,
-   openpyxl,
-   pdf2docx,
-   pillow,
-@@ -58,7 +58,6 @@ buildPythonPackage {
-   pythonRemoveDeps = [
-     "imgaug"
-     "visualdl"
--    "opencv-python"
-     "opencv-contrib-python"
-   ];
+   stringzilla,
+ }:
  
-@@ -71,7 +70,7 @@ buildPythonPackage {
-     lmdb
-     lxml
+@@ -24,13 +24,13 @@ buildPythonPackage rec {
+     hash = "sha256-GwT7Py7pKbpHxx4avj37/hRjSJXdH5uBU11nCITysVw=";
+   };
+ 
+-  pythonRemoveDeps = [ "opencv-python" ];
++  pythonRelaxDeps = [ "opencv-python" ];
+ 
+   build-system = [ setuptools ];
+ 
+   dependencies = [
      numpy
 -    opencv4
 +    opencv-python
-     openpyxl
-     pdf2docx
-     pillow
+     stringzilla
+   ];
+ 

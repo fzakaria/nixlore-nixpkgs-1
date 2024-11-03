@@ -1,181 +1,372 @@
 From: "moni" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] termbench-pro: 2023-01-26 -> 2024-10-05
-Date: Sun, 03 Nov 2024 00:54:38 +0000
-Message-ID: <353255.patch.ac196039ed84@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] contour: 0.4.3.6442 -> 0.5.1.7247
+Date: Sun, 03 Nov 2024 00:54:39 +0000
+Message-ID: <353255.patch.b1fa370d51ae@nixpkgs.nixlore.dev>
 In-Reply-To: <353255@nixpkgs.nixlore.dev>
 References: <353255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353255/commits/ac196039ed84b22d9fd01267a9c11610e9d43b7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353255/commits/b1fa370d51ae7090edb83a99da9effedcde436ed
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../te/termbench-pro/dont-fetchcontent.diff   | 41 ++++++++++++++++
- pkgs/by-name/te/termbench-pro/package.nix     | 48 +++++++++++++++++++
- .../libraries/termbench-pro/default.nix       | 35 --------------
- pkgs/top-level/all-packages.nix               |  4 +-
- 4 files changed, 92 insertions(+), 36 deletions(-)
- create mode 100644 pkgs/by-name/te/termbench-pro/dont-fetchcontent.diff
- create mode 100644 pkgs/by-name/te/termbench-pro/package.nix
- delete mode 100644 pkgs/development/libraries/termbench-pro/default.nix
+ .../terminal-emulators/contour/default.nix    | 106 ----------------
+ .../contour/dont-fix-app-bundle.diff          |  21 ----
+ .../co/contour/dont-fix-app-bundle.diff       |  21 ++++
+ pkgs/by-name/co/contour/package.nix           | 114 ++++++++++++++++++
+ pkgs/by-name/gl/glaze/package.nix             |   4 +-
+ pkgs/top-level/all-packages.nix               |  19 +--
+ 6 files changed, 140 insertions(+), 145 deletions(-)
+ delete mode 100644 pkgs/applications/terminal-emulators/contour/default.nix
+ delete mode 100644 pkgs/applications/terminal-emulators/contour/dont-fix-app-bundle.diff
+ create mode 100644 pkgs/by-name/co/contour/dont-fix-app-bundle.diff
+ create mode 100644 pkgs/by-name/co/contour/package.nix
 
-diff --git a/pkgs/by-name/te/termbench-pro/dont-fetchcontent.diff b/pkgs/by-name/te/termbench-pro/dont-fetchcontent.diff
+diff --git a/pkgs/applications/terminal-emulators/contour/default.nix b/pkgs/applications/terminal-emulators/contour/default.nix
+deleted file mode 100644
+index 78a1b7243cdc..000000000000
+--- a/pkgs/applications/terminal-emulators/contour/default.nix
++++ /dev/null
+@@ -1,106 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, pkg-config
+-, boxed-cpp
+-, freetype
+-, fontconfig
+-, libunicode
+-, libutempter
+-, termbench-pro
+-, qtmultimedia
+-, qt5compat
+-, wrapQtAppsHook
+-, pcre
+-, boost
+-, catch2
+-, fmt
+-, microsoft-gsl
+-, range-v3
+-, yaml-cpp
+-, ncurses
+-, file
+-, utmp
+-, sigtool
+-, nixosTests
+-, installShellFiles
+-}:
+-
+-stdenv.mkDerivation (final: {
+-  pname = "contour";
+-  version = "0.4.3.6442";
+-
+-  src = fetchFromGitHub {
+-    owner = "contour-terminal";
+-    repo = "contour";
+-    rev = "v${final.version}";
+-    hash = "sha256-m3BEhGbyQm07+1/h2IRhooLPDewmSuhRHOMpWPDluiY=";
+-  };
+-
+-  patches = [ ./dont-fix-app-bundle.diff ];
+-
+-  outputs = [ "out" "terminfo" ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    ncurses
+-    file
+-    wrapQtAppsHook
+-    installShellFiles
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ sigtool ];
+-
+-  buildInputs = [
+-    boxed-cpp
+-    fontconfig
+-    freetype
+-    libunicode
+-    termbench-pro
+-    qtmultimedia
+-    qt5compat
+-    pcre
+-    boost
+-    catch2
+-    fmt
+-    microsoft-gsl
+-    range-v3
+-    yaml-cpp
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [ libutempter ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ utmp ];
+-
+-  cmakeFlags = [ "-DCONTOUR_QT_VERSION=6" ];
+-
+-  postInstall = ''
+-    mkdir -p $out/nix-support $terminfo/share
+-  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    mkdir $out/Applications
+-    installShellCompletion --zsh $out/contour.app/Contents/Resources/shell-integration/shell-integration.zsh
+-    installShellCompletion --fish $out/contour.app/Contents/Resources/shell-integration/shell-integration.fish
+-    cp -r $out/contour.app/Contents/Resources/terminfo $terminfo/share
+-    mv $out/contour.app $out/Applications
+-    ln -s $out/bin $out/Applications/contour.app/Contents/MacOS
+-  '' + lib.optionalString stdenv.hostPlatform.isLinux ''
+-    mv $out/share/terminfo $terminfo/share/
+-    installShellCompletion --zsh $out/share/contour/shell-integration/shell-integration.zsh
+-    installShellCompletion --fish $out/share/contour/shell-integration/shell-integration.fish
+-  '' + ''
+-    echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
+-  '';
+-
+-  passthru.tests.test = nixosTests.terminal-emulators.contour;
+-
+-  meta = with lib; {
+-    description = "Modern C++ Terminal Emulator";
+-    homepage = "https://github.com/contour-terminal/contour";
+-    changelog = "https://github.com/contour-terminal/contour/raw/v${version}/Changelog.md";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ moni ];
+-    platforms = platforms.unix;
+-    mainProgram = "contour";
+-    # This was caused by boxed-cpp 1.4.2 -> 1.4.3
+-    # More details in issue #345752
+-    broken = true;
+-  };
+-})
+diff --git a/pkgs/applications/terminal-emulators/contour/dont-fix-app-bundle.diff b/pkgs/applications/terminal-emulators/contour/dont-fix-app-bundle.diff
+deleted file mode 100644
+index e5f8bb44c50c..000000000000
+--- a/pkgs/applications/terminal-emulators/contour/dont-fix-app-bundle.diff
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/src/contour/CMakeLists.txt b/src/contour/CMakeLists.txt
+-index 92afdf31..19416460 100644
+---- a/src/contour/CMakeLists.txt
+-+++ b/src/contour/CMakeLists.txt
+-@@ -496,11 +496,11 @@ elseif(APPLE)
+-         endforeach()
+- 
+-         include(BundleUtilities)
+--        fixup_bundle(
+--            \"${BUNDLE_APP}\"
+--            \"\${PLUGIN_PATHS}\"
+--            \"${LIBS_SEARCH_DIRS}\"
+--        )
+-+        # fixup_bundle(
+-+        #     \"${BUNDLE_APP}\"
+-+        #     \"\${PLUGIN_PATHS}\"
+-+        #     \"${LIBS_SEARCH_DIRS}\"
+-+        # )
+- 
+-         # Post-fix libqcocoa.dylib platform plugin's rpath,
+-         # The already provided rpath (@loader_path/../../../../lib) does not work
+diff --git a/pkgs/by-name/co/contour/dont-fix-app-bundle.diff b/pkgs/by-name/co/contour/dont-fix-app-bundle.diff
 new file mode 100644
-index 000000000000..80a1ccf7724e
+index 000000000000..e5f8bb44c50c
 --- /dev/null
-+++ b/pkgs/by-name/te/termbench-pro/dont-fetchcontent.diff
-@@ -0,0 +1,41 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 6948010..1ee264f 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -14,14 +14,15 @@ if(NOT WIN32 AND NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
-+     set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS Debug Release MinSizeRel RelWithDebInfo)
-+ endif()
++++ b/pkgs/by-name/co/contour/dont-fix-app-bundle.diff
+@@ -0,0 +1,21 @@
++diff --git a/src/contour/CMakeLists.txt b/src/contour/CMakeLists.txt
++index 92afdf31..19416460 100644
++--- a/src/contour/CMakeLists.txt
+++++ b/src/contour/CMakeLists.txt
++@@ -496,11 +496,11 @@ elseif(APPLE)
++         endforeach()
 + 
-+-include(FetchContent)
-+-FetchContent_Declare(
-+-  glaze
-+-  GIT_REPOSITORY https://github.com/stephenberry/glaze.git
-+-  GIT_TAG v3.4.2
-+-  GIT_SHALLOW TRUE
-+-)
-+-FetchContent_MakeAvailable(glaze)
-++#include(FetchContent)
-++#FetchContent_Declare(
-++    #glaze
-++  #GIT_REPOSITORY https://github.com/stephenberry/glaze.git
-++  #GIT_TAG v3.4.2
-++  #  GIT_SHALLOW TRUE
-++  #)
-++#FetchContent_MakeAvailable(glaze)
-++#add()
++         include(BundleUtilities)
++-        fixup_bundle(
++-            \"${BUNDLE_APP}\"
++-            \"\${PLUGIN_PATHS}\"
++-            \"${LIBS_SEARCH_DIRS}\"
++-        )
+++        # fixup_bundle(
+++        #     \"${BUNDLE_APP}\"
+++        #     \"\${PLUGIN_PATHS}\"
+++        #     \"${LIBS_SEARCH_DIRS}\"
+++        # )
 + 
-+ set(MASTER_PROJECT OFF)
-+ if(${CMAKE_CURRENT_SOURCE_DIR} STREQUAL ${CMAKE_SOURCE_DIR})
-+diff --git a/libtermbench/CMakeLists.txt b/libtermbench/CMakeLists.txt
-+index f0ddc75..93f63ed 100644
-+--- a/libtermbench/CMakeLists.txt
-++++ b/libtermbench/CMakeLists.txt
-+@@ -25,6 +25,8 @@ set_target_properties(termbench PROPERTIES
-+ 
-+ target_include_directories(termbench PUBLIC $<BUILD_INTERFACE:${${PROJECT_NAME}_SOURCE_DIR}>
-+                                             $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
-++
-++find_package(glaze REQUIRED)
-+ target_link_libraries(termbench PUBLIC glaze::glaze)
-+ 
-+ install(TARGETS termbench
-diff --git a/pkgs/by-name/te/termbench-pro/package.nix b/pkgs/by-name/te/termbench-pro/package.nix
++         # Post-fix libqcocoa.dylib platform plugin's rpath,
++         # The already provided rpath (@loader_path/../../../../lib) does not work
+diff --git a/pkgs/by-name/co/contour/package.nix b/pkgs/by-name/co/contour/package.nix
 new file mode 100644
-index 000000000000..b5139a1af97e
+index 000000000000..03f09fab4025
 --- /dev/null
-+++ b/pkgs/by-name/te/termbench-pro/package.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/by-name/co/contour/package.nix
+@@ -0,0 +1,114 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  cmake,
++  pkg-config,
++  boxed-cpp,
++  freetype,
++  fontconfig,
++  libunicode,
++  libutempter,
++  termbench-pro,
++  qt6,
++  pcre,
++  boost,
++  catch2_3,
 +  fmt,
-+  glaze,
++  microsoft-gsl,
++  range-v3,
++  yaml-cpp,
++  ncurses,
++  file,
++  apple-sdk_11,
++  libutil,
++  sigtool,
++  nixosTests,
++  installShellFiles,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "termbench-pro";
-+  version = "unstable-2024-10-05";
++stdenv.mkDerivation (final: {
++  pname = "contour";
++  version = "0.5.1.7247";
 +
 +  src = fetchFromGitHub {
 +    owner = "contour-terminal";
-+    repo = "termbench-pro";
-+    rev = "22a0c42f78dc2e522eb1089bf9976a9ff0ecdcad";
-+    hash = "sha256-Yyvlu/yx/yGc9Ci9Pn098YfTdywLZEaowQZeLM4WGjQ";
++    repo = "contour";
++    rev = "v${final.version}";
++    hash = "sha256-/vpbyaULemyM3elwaoofvbeeID7jNrmu8X8HlZxWGCk";
 +  };
 +
-+  # don't fetch glaze from CMakeLists.txt
-+  patches = [ ./dont-fetchcontent.diff ];
++  patches = [ ./dont-fix-app-bundle.diff ];
 +
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [
-+    fmt
-+    glaze
++  outputs = [
++    "out"
++    "terminfo"
 +  ];
 +
-+  installPhase = ''
-+    runHook preInstall
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    ncurses
++    file
++    qt6.wrapQtAppsHook
++    installShellFiles
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ sigtool ];
 +
-+    mkdir -p $out/bin
-+    mkdir -p $out/lib
-+    mv tb/tb $out/bin
-+    mv libtermbench/libtermbench.* $out/lib
++  buildInputs =
++    [
++      boxed-cpp
++      fontconfig
++      freetype
++      libunicode
++      termbench-pro
++      qt6.qtmultimedia
++      qt6.qt5compat
++      pcre
++      boost
++      catch2_3
++      fmt
++      microsoft-gsl
++      range-v3
++      yaml-cpp
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [ libutempter ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      apple-sdk_11
++      libutil
++    ];
 +
-+    runHook postInstall
-+  '';
++  cmakeFlags = [ "-DCONTOUR_QT_VERSION=6" ];
++
++  postInstall =
++    ''
++      mkdir -p $out/nix-support $terminfo/share
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      mkdir $out/Applications
++      installShellCompletion --zsh $out/contour.app/Contents/Resources/shell-integration/shell-integration.zsh
++      installShellCompletion --fish $out/contour.app/Contents/Resources/shell-integration/shell-integration.fish
++      cp -r $out/contour.app/Contents/Resources/terminfo $terminfo/share
++      mv $out/contour.app $out/Applications
++      ln -s $out/bin $out/Applications/contour.app/Contents/MacOS
++    ''
++    + lib.optionalString stdenv.hostPlatform.isLinux ''
++      mv $out/share/terminfo $terminfo/share/
++      installShellCompletion --zsh $out/share/contour/shell-integration/shell-integration.zsh
++      installShellCompletion --fish $out/share/contour/shell-integration/shell-integration.fish
++    ''
++    + ''
++      echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
++    '';
++
++  passthru.tests.test = nixosTests.terminal-emulators.contour;
 +
 +  meta = with lib; {
-+    description = "Terminal Benchmarking as CLI and library";
-+    mainProgram = "tb";
++    description = "Modern C++ Terminal Emulator";
++    homepage = "https://github.com/contour-terminal/contour";
++    changelog = "https://github.com/contour-terminal/contour/raw/v${version}/Changelog.md";
 +    license = licenses.asl20;
-+    platforms = platforms.unix;
 +    maintainers = with maintainers; [ moni ];
++    platforms = platforms.unix;
++    mainProgram = "contour";
 +  };
-+}
-diff --git a/pkgs/development/libraries/termbench-pro/default.nix b/pkgs/development/libraries/termbench-pro/default.nix
-deleted file mode 100644
-index 5291536f695f..000000000000
---- a/pkgs/development/libraries/termbench-pro/default.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, cmake, fmt }:
--
--stdenv.mkDerivation {
--  pname = "termbench-pro";
--  version = "unstable-2023-01-26";
--
--  src = fetchFromGitHub {
--    owner = "contour-terminal";
--    repo = "termbench-pro";
--    rev = "a4feadd3a698e4fe2d9dd5b03d5f941534a25a91";
--    hash = "sha256-/zpJY9Mecalk7dneYZYzmFOroopFGklWw62a+LbiUVs=";
--  };
--
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ fmt ];
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/bin
--    mkdir -p $out/lib
--    mv termbenchpro/tbp $out/bin
--    mv libtermbench/libtermbench.a $out/lib
--
--    runHook postInstall
--  '';
--
--  meta = with lib; {
--    description = "Terminal Benchmarking as CLI and library";
--    mainProgram = "tbp";
--    license = licenses.asl20;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ moni ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e81ba52744c8..7ce0162af77a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11216,7 +11216,9 @@ with pkgs;
-     harfbuzz = harfbuzzFull;
++})
+diff --git a/pkgs/by-name/gl/glaze/package.nix b/pkgs/by-name/gl/glaze/package.nix
+index 733a92774535..a36c79d89b39 100644
+--- a/pkgs/by-name/gl/glaze/package.nix
++++ b/pkgs/by-name/gl/glaze/package.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   cmake,
+-  avx2 ? false,
++  enableAvx2 ? false,
+ }:
+ 
+ stdenv.mkDerivation (final: {
+@@ -18,7 +18,7 @@ stdenv.mkDerivation (final: {
    };
  
--  termbench-pro = callPackage ../development/libraries/termbench-pro { fmt = fmt_8; };
-+  termbench-pro = callPackage ../by-name/te/termbench-pro/package.nix {
-+    stdenv = if stdenv.hostPlatform.isDarwin then llvmPackages_17.stdenv else stdenv;
-+  };
+   nativeBuildInputs = [ cmake ];
+-  cmakeFlags = [ "-Dglaze_ENABLE_AVX2=${if avx2 then "ON" else "OFF"}" ];
++  cmakeFlags = [ (lib.cmakeBool "glaze_ENABLE_AVX2" enableAvx2) ];
  
-   texpresso = callPackage ../tools/typesetting/tex/texpresso {
-     texpresso-tectonic = callPackage ../tools/typesetting/tex/texpresso/tectonic.nix { };
+   meta = with lib; {
+     description = "Extremely fast, in memory, JSON and interface library for modern C++";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7ce0162af77a..d2fbac935796 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1606,12 +1606,9 @@ with pkgs;
+ 
+   ### APPLICATIONS/TERMINAL-EMULATORS
+ 
+-  contour = qt6.callPackage ../applications/terminal-emulators/contour {
+-    inherit (darwin.apple_sdk_11_0.libs) utmp;
+-    inherit (darwin) sigtool;
+-    stdenv = if stdenv.hostPlatform.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+-    catch2 = catch2_3;
+-    fmt = fmt_9;
++  contour = callPackage ../by-name/co/contour/package.nix {
++    inherit (darwin) libutil sigtool;
++    stdenv = if stdenv.hostPlatform.isDarwin then llvmPackages_17.stdenv else stdenv;
+   };
+ 
+   cool-retro-term = libsForQt5.callPackage ../applications/terminal-emulators/cool-retro-term { };
+@@ -10306,16 +10303,6 @@ with pkgs;
+     stdenv = if stdenv.hostPlatform.isDarwin then llvmPackages_17.stdenv else stdenv;
+   };
+ 
+-  libusbgx = callPackage ../development/libraries/libusbgx { };
+-
+-  libusbsio = callPackage ../development/libraries/libusbsio { };
+-
+-  libucontext = callPackage ../development/libraries/libucontext { };
+-
+-  libutempter = callPackage ../development/libraries/libutempter { };
+-
+-  libuldaq = callPackage ../development/libraries/libuldaq { };
+-
+   libunwind =
+     # Use the system unwinder in the SDK but provide a compatibility package to:
+     # 1. avoid evaluation errors with setting `unwind` to `null`; and

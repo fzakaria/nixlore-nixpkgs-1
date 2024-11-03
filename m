@@ -1,15 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `fetchFromGitHub` with `fetchSubmodules` have issues with HTTPS when using an alternate nix store
-Date: Sun, 03 Nov 2024 15:48:47 +0000
-Message-ID: <345226.c2453473591@nixpkgs.nixlore.dev>
-In-Reply-To: <345226@nixpkgs.nixlore.dev>
-References: <345226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garble: fix build
+Date: Sun, 03 Nov 2024 23:39:07 +0000
+Message-ID: <345252.merged.1730677147@nixpkgs.nixlore.dev>
+In-Reply-To: <345252@nixpkgs.nixlore.dev>
+References: <345252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345226#issuecomment-2453473591
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345252
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting the same result with `nixpkgs/cachix-flakes:latest`, started around the time of this issue, and still affects it.
+Merged into master as dd3571840a4921cac8d7fa1e473c5874d48fe2e5.

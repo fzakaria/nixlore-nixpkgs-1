@@ -1,45 +1,100 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/22] python312Packages.qudida: use opencv-python
-Date: Sun, 03 Nov 2024 00:15:24 +0000
-Message-ID: <353249.patch.ceb628a5667c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/22] python312Packages.manim: update dependencies
+Date: Sun, 03 Nov 2024 00:15:25 +0000
+Message-ID: <353249.patch.902d5e51f095@nixpkgs.nixlore.dev>
 In-Reply-To: <353249@nixpkgs.nixlore.dev>
 References: <353249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353249/commits/ceb628a5667cfa7846db69a948af169ffc29eb97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353249/commits/902d5e51f095b9d866d206c2dad52e70aff749c4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qudida/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ .../python-modules/manim/default.nix          | 29 ++++++++++---------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qudida/default.nix b/pkgs/development/python-modules/qudida/default.nix
-index 7e0bac314b25..6900eef961c7 100644
---- a/pkgs/development/python-modules/qudida/default.nix
-+++ b/pkgs/development/python-modules/qudida/default.nix
-@@ -3,7 +3,7 @@
-   buildPythonPackage,
-   fetchPypi,
+diff --git a/pkgs/development/python-modules/manim/default.nix b/pkgs/development/python-modules/manim/default.nix
+index d96b03dfd35a..459f912d78b1 100644
+--- a/pkgs/development/python-modules/manim/default.nix
++++ b/pkgs/development/python-modules/manim/default.nix
+@@ -12,12 +12,8 @@
+   texliveInfraOnly,
+ 
+   click,
+-  click-default-group,
+   cloup,
+-  colour,
+-  grpcio,
+-  grpcio-tools,
+-  importlib-metadata,
++  decorator,
+   isosurfaces,
+   jupyterlab,
+   manimpango,
+@@ -25,6 +21,7 @@
+   moderngl,
+   moderngl-window,
+   networkx,
++  notebook,
    numpy,
--  opencv4,
-+  opencv-python,
-   pythonOlder,
-   scikit-learn,
-   typing-extensions,
-@@ -21,12 +21,9 @@ buildPythonPackage rec {
-     hash = "sha256-2xmOKIerDJqgAj5WWvv/Qd+3azYfhf1eE/eA11uhjMg=";
+   pillow,
+   pycairo,
+@@ -37,6 +34,7 @@
+   srt,
+   svgelements,
+   tqdm,
++  typing-extensions,
+   watchdog,
+ }:
+ 
+@@ -188,7 +186,7 @@ buildPythonPackage rec {
+     hash = "sha256-o+Wl3NMK6yopcsRVFtZuUE9c1GABa5d8rbQNHDJ4OiQ=";
    };
  
--
--  pythonRemoveDeps = [ "opencv-python" ];
--
-   propagatedBuildInputs = [
-     numpy
--    opencv4
-+    opencv-python
-     scikit-learn
-     typing-extensions
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
    ];
+ 
+@@ -209,16 +207,11 @@ buildPythonPackage rec {
+ 
+   buildInputs = [ cairo ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     click
+-    click-default-group
+     cloup
+-    colour
+-    grpcio
+-    grpcio-tools
+-    importlib-metadata
++    decorator
+     isosurfaces
+-    jupyterlab
+     manimpango
+     mapbox-earcut
+     moderngl
+@@ -236,9 +229,19 @@ buildPythonPackage rec {
+     srt
+     svgelements
+     tqdm
++    typing-extensions
+     watchdog
+   ];
+ 
++  optional-dependencies = {
++    jupyterlab = [
++      jupyterlab
++      notebook
++    ];
++    # TODO package dearpygui
++    # gui = [ dearpygui ];
++  };
++
+   makeWrapperArgs = [
+     "--prefix"
+     "PATH"

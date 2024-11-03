@@ -1,15 +1,33 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-install` attempts to execute activation script
-Date: Sun, 03 Nov 2024 20:21:45 +0000
-Message-ID: <353476.closed.1730665305@nixpkgs.nixlore.dev>
-In-Reply-To: <353476@nixpkgs.nixlore.dev>
-References: <353476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pizauth: fix build on darwin
+Date: Sun, 03 Nov 2024 20:25:42 +0000
+Message-ID: <353410.c2453566184@nixpkgs.nixlore.dev>
+In-Reply-To: <353410@nixpkgs.nixlore.dev>
+References: <353410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353476
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353410#issuecomment-2453566184
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353410`
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- pizauth
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pizauth

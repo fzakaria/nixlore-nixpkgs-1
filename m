@@ -1,23 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postgrest: fix build on darwin
-Date: Sun, 03 Nov 2024 14:47:08 +0000
-Message-ID: <353375.rc1826998327@nixpkgs.nixlore.dev>
-In-Reply-To: <353375.rc1826981976@nixpkgs.nixlore.dev>
-References: <353375@nixpkgs.nixlore.dev> <353375.rc1826981976@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: termscp
+Date: Sun, 03 Nov 2024 14:48:17 +0000
+Message-ID: <353401.c2453453935@nixpkgs.nixlore.dev>
+In-Reply-To: <353401@nixpkgs.nixlore.dev>
+References: <353401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353375#discussion_r1826998327
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353401#issuecomment-2453453935
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-> @@ -652,6 +652,8 @@ package-maintainers:
->      - minio-hs
->      - smtp-mail
->      - pdftotext
-> +  wolfgangwalther:
-> +    - postgrest
-
-Did that. There is an unrelated change for a different package coming up after running that script, so I wasn't sure whether that was intended. I didn't commit that part.
+That should be fixed by #349034

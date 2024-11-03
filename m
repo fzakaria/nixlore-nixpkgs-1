@@ -1,23 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umoria: unpin from gcc-9
-Date: Sun, 03 Nov 2024 03:48:10 +0000
-Message-ID: <351467.rc1826897444@nixpkgs.nixlore.dev>
-In-Reply-To: <351467@nixpkgs.nixlore.dev>
-References: <351467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sby: 0.45 -> 0.46
+Date: Sun, 03 Nov 2024 04:17:36 +0000
+Message-ID: <351138.merged.1730607456@nixpkgs.nixlore.dev>
+In-Reply-To: <351138@nixpkgs.nixlore.dev>
+References: <351138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351467#discussion_r1826897444
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351138
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/umoria/default.nix b/pkgs/games/umoria/default.nix
-> @@ -21,6 +22,15 @@ gcc9Stdenv.mkDerivation rec {
->      sha256 = "sha256-1j4QkE33UcTzM06qAjk1/PyK5uNA7E/kyDe3bZcFKUM=";
->    };
->  
-> +  patches = [
-
-https://github.com/dungeons-of-moria/umoria/commit/f294e5880cd21d25c11eee820d629f4ff504ad10 this commit will restore darwin support
-Should apply cleanly
+Merged into master as 0d68843945409a60696fcdfe8709725def7981d9.

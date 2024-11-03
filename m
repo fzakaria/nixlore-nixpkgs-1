@@ -1,82 +1,893 @@
-From: "aktaboot" <akhtaboot@protonmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terminal-typeracer: 2.1.3 -> 2.1.5
-Date: Sun, 03 Nov 2024 21:17:06 +0000
-Message-ID: <353503.patch.713e0ff3c5dc@nixpkgs.nixlore.dev>
-In-Reply-To: <353503@nixpkgs.nixlore.dev>
-References: <353503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.fsspec: 2024.3.0 -> 2024.12.0; python312Packages.s3fs: 2024.9.0 -> 2024.12.0
+Date: Sun, 03 Nov 2024 21:17:21 +0000
+Message-ID: <353271.c2453579898@nixpkgs.nixlore.dev>
+In-Reply-To: <353271@nixpkgs.nixlore.dev>
+References: <353271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353503/commits/713e0ff3c5dcce0b47a74d08e5965bdba40258d8
-X-GitHub-Login: aktaboot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353271#issuecomment-2453579898
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/terminal-typeracer/default.nix       | 40 ++++++++++++-------
- 1 file changed, 25 insertions(+), 15 deletions(-)
+Result of `nixpkgs-review pr 353271` at 5b7dbf04 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/terminal-typeracer/default.nix b/pkgs/applications/misc/terminal-typeracer/default.nix
-index ec2cda0c164c..43ac338f3187 100644
---- a/pkgs/applications/misc/terminal-typeracer/default.nix
-+++ b/pkgs/applications/misc/terminal-typeracer/default.nix
-@@ -1,34 +1,44 @@
--{ lib
--, stdenv
--, fetchFromGitLab
--, rustPlatform
--, pkg-config
--, libgit2
--, openssl
--, sqlite
--, libiconv
--, Security
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  rustPlatform,
-+  pkg-config,
-+  # libgit2,
-+  openssl,
-+  sqlite,
-+  libiconv,
-+  Security,
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "terminal-typeracer";
--  version = "2.1.3";
-+  version = "2.1.5";
- 
-   src = fetchFromGitLab {
-     owner = "ttyperacer";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-S3OW6KihRd6ReTWUXRb1OWC7+YoxehjFRBxcnJVgImU=";
-+    hash = "sha256-7LKpOO+PVGGtFJh1dZW/n/zovTxxZbb2VQwzgmjZhIY=";
-   };
- 
--  cargoHash = "sha256-OwbFIbKB/arj+3gq2tfEq8yTKSUPBQNYJNzrWvDv4A4=";
-+  cargoHash = "sha256-SpuZk/o25UpZcgRp4UueexAqvtRgzCN7JYW5Yj9w+0U=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ libgit2 openssl sqlite ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv Security ];
-+  buildInputs =
-+    [
-+      openssl
-+      sqlite
-+      # libgit2
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      libiconv
-+      Security
-+    ];
- 
-   OPENSSL_NO_VENDOR = 1;
--  LIBGIT2_NO_VENDOR = 1;
-+  LIBGIT2_NO_VENDOR = 0; # FIXME
- 
-   meta = with lib; {
-     description = "Open source terminal based version of Typeracer written in rust";
+  :fast_forward: 187 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- databricks-sql-cli
+- dbx
+- exo
+- khoj
+- libretranslate
+- napari
+- open-interpreter
+- open-webui
+- parquet-tools
+- pianotrans
+- private-gpt
+- python311Packages.apache-beam
+- python311Packages.bambi
+- python311Packages.causal-conv1d
+- python311Packages.cleanlab
+- python311Packages.cleanvision
+- python311Packages.clifford
+- python311Packages.cltk
+- python311Packages.dalle-mini
+- python311Packages.distrax
+- python311Packages.dm-control
+- python311Packages.dm-haiku
+- python311Packages.elegy
+- python311Packages.evosax
+- python311Packages.fastai
+- python311Packages.ffcv
+- python311Packages.finetuning-scheduler
+- python311Packages.flax
+- python311Packages.flowmc
+- python311Packages.haystack-ai
+- python311Packages.ignite
+- python311Packages.imgcat
+- python311Packages.k-diffusion
+- python311Packages.libretranslate
+- python311Packages.llama-index
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-core
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-graph-stores-nebula
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neptune
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-parse
+- python311Packages.loopy
+- python311Packages.mmcv
+- python311Packages.mmengine
+- python311Packages.napari
+- python311Packages.open-interpreter
+- python311Packages.orange3
+- python311Packages.private-gpt
+- python311Packages.pyopencl
+- python311Packages.reikna
+- python311Packages.rlax
+- python311Packages.shimmy
+- python311Packages.skrl
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-files
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-transformers
+- python311Packages.textacy
+- python311Packages.textnets
+- python311Packages.tinygrad
+- python311Packages.torchrl
+- python311Packages.torchsnapshot
+- python311Packages.treex
+- python311Packages.vqgan-jax
+- python311Packages.wandb
+- python312Packages.apache-beam
+- python312Packages.asteroid-filterbanks
+- python312Packages.boost-histogram
+- python312Packages.causal-conv1d
+- python312Packages.cleanvision
+- python312Packages.clifford
+- python312Packages.coffea
+- python312Packages.dask-awkward
+- python312Packages.dask-histogram
+- python312Packages.databricks-sql-connector
+- python312Packages.dm-control
+- python312Packages.fastai
+- python312Packages.fickling
+- python312Packages.finetuning-scheduler
+- python312Packages.graphtage
+- python312Packages.haystack-ai
+- python312Packages.hist
+- python312Packages.ignite
+- python312Packages.insightface
+- python312Packages.islpy
+- python312Packages.k-diffusion
+- python312Packages.libretranslate
+- python312Packages.librosa
+- python312Packages.llama-index
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-core
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-parse
+- python312Packages.loopy
+- python312Packages.manifold3d
+- python312Packages.mmcv
+- python312Packages.mmengine
+- python312Packages.mplhep
+- python312Packages.nanobind
+- python312Packages.napari
+- python312Packages.open-interpreter
+- python312Packages.orange3
+- python312Packages.pettingzoo
+- python312Packages.piano-transcription-inference
+- python312Packages.private-gpt
+- python312Packages.pyannote-audio
+- python312Packages.pyopencl
+- python312Packages.reikna
+- python312Packages.rlcard
+- python312Packages.shimmy
+- python312Packages.skrl
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-files
+- python312Packages.soxr
+- python312Packages.spacy
+- python312Packages.spacy-loggers
+- python312Packages.spacy-lookups-data
+- python312Packages.spacy-transformers
+- python312Packages.textacy
+- python312Packages.textnets
+- python312Packages.tinygrad
+- python312Packages.torch-audiomentations
+- python312Packages.torchcrepe
+- python312Packages.torchlibrosa
+- python312Packages.torchrl
+- python312Packages.torchsnapshot
+- python312Packages.vector
+- python312Packages.wandb
+- tts
+- whisper-ctranslate2
+
+  :x: 149 packages failed to build:
+
+- apkleaks
+- browsr
+- checkov
+- cve-bin-tool
+- das
+- deeptools
+- dvc (python312Packages.dvc)
+- dvc-with-remotes
+- hp2p
+- hydrus <https://gist.github.com/natsukium/d655a1c950fbac0f3cc4fd1ecc0ee867>
+- hydrus.doc <https://gist.github.com/natsukium/a958fae8f9d2ce8d367e561b58d7903a>
+- jadx
+- mokuro
+- openllm
+- prowler
+- python311Packages.autofaiss
+- python311Packages.awswrangler
+- python311Packages.ax-platform
+- python311Packages.bash-kernel <https://gist.github.com/natsukium/dac24f1677aa18565abfdff85a281f17>
+- python311Packages.boost-histogram <https://gist.github.com/natsukium/5b0779fdf0a4a4913bdcaaea280f52dd>
+- python311Packages.catboost
+- python311Packages.chart-studio
+- python311Packages.cnvkit
+- python311Packages.coffea
+- python311Packages.compressai
+- python311Packages.cufflinks
+- python311Packages.dash
+- python311Packages.dash-bootstrap-components
+- python311Packages.dask-awkward
+- python311Packages.dask-histogram
+- python311Packages.databricks-sql-connector <https://gist.github.com/natsukium/046eff44510b6dad997b8ba1882091cd>
+- python311Packages.detectron2 <https://gist.github.com/natsukium/d38a45ede04c4f1bd25f1c1d14ac49b4>
+- python311Packages.dissect-cobaltstrike
+- python311Packages.dvc
+- python311Packages.dvc-data <https://gist.github.com/natsukium/05c7ed36bda79b44673bf040a71a81d0>
+- python311Packages.dvc-gdrive
+- python311Packages.dvc-hdfs
+- python311Packages.dvclive
+- python311Packages.embedding-reader <https://gist.github.com/natsukium/4954cd0a5aec021cc999d1cca0080620>
+- python311Packages.experiment-utilities
+- python311Packages.explorerscript
+- python311Packages.ezyrb <https://gist.github.com/natsukium/5f5bc9c110fe614a95a8e826ad443743>
+- python311Packages.gto
+- python311Packages.guidance <https://gist.github.com/natsukium/69aa5f388e11d18f44a589cbb188157a>
+- python311Packages.hist
+- python311Packages.hvplot
+- python311Packages.ibis-framework <https://gist.github.com/natsukium/71108b95e9fa9422e27b694b93921a66>
+- python311Packages.igraph
+- python311Packages.intake
+- python311Packages.jupysql <https://gist.github.com/natsukium/57bd48aafa5ecc27c2adf993fa4c015c>
+- python311Packages.kmapper
+- python311Packages.leidenalg
+- python311Packages.lime <https://gist.github.com/natsukium/c2ff48989e87e49664a96a64223419b8>
+- python311Packages.mapclassify <https://gist.github.com/natsukium/e4dd449a7cd8715b81b5089611e6d651>
+- python311Packages.momepy
+- python311Packages.mplhep
+- python311Packages.niaarm
+- python311Packages.niworkflows
+- python311Packages.ocifs <https://gist.github.com/natsukium/73767b6faf41ea9d951033f2f710b8b4>
+- python311Packages.optuna
+- python311Packages.plotly
+- python311Packages.plotpy <https://gist.github.com/natsukium/5b0cd14fc85b7352263866c446e3f17a>
+- python311Packages.pvextractor
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-pipeline
+- python311Packages.pydmd
+- python311Packages.pyfaidx
+- python311Packages.pymanopt <https://gist.github.com/natsukium/3f255e8efeb56454efbde3adc1c75036>
+- python311Packages.pymatgen
+- python311Packages.pytorch-pfn-extras <https://gist.github.com/natsukium/109831d8db49f9ae237cb6cce091bbd6>
+- python311Packages.reflex
+- python311Packages.rio-tiler
+- python311Packages.rioxarray <https://gist.github.com/natsukium/fc97af121fc643a254cc3d9e48906155>
+- python311Packages.sagemaker <https://gist.github.com/natsukium/2c633432fb1dc54ad2835efe90022feb>
+- python311Packages.scikit-tda
+- python311Packages.scmrepo <https://gist.github.com/natsukium/f076dfeabd2f7838b297b73ee159b143>
+- python311Packages.spectral-cube
+- python311Packages.streamz
+- python311Packages.stumpy <https://gist.github.com/natsukium/f485ead4d51d5f353e2165a2048dd54a>
+- python311Packages.sumo
+- python311Packages.synergy
+- python311Packages.tsfresh
+- python311Packages.txtai <https://gist.github.com/natsukium/6fe37a895ef25e3bd44e7785ff52ab4d>
+- python311Packages.vector
+- python311Packages.vega <https://gist.github.com/natsukium/f7ee4460c4629f2cae780298641bc19e>
+- python311Packages.ydata-profiling
+- python312Packages.autofaiss
+- python312Packages.awswrangler
+- python312Packages.ax-platform
+- python312Packages.bash-kernel <https://gist.github.com/natsukium/3602bd3358e0be8f723fd0c32fdbab4d>
+- python312Packages.catboost
+- python312Packages.chart-studio
+- python312Packages.cnvkit
+- python312Packages.compressai
+- python312Packages.cufflinks
+- python312Packages.dash
+- python312Packages.dash-bootstrap-components
+- python312Packages.detectron2 <https://gist.github.com/natsukium/1cff3beaa4be7c6746e7745bf9b231bc>
+- python312Packages.dissect-cobaltstrike
+- python312Packages.dvc-data <https://gist.github.com/natsukium/4472c059d59f84c693cf6ec0e36a9204>
+- python312Packages.dvc-gdrive
+- python312Packages.dvc-hdfs
+- python312Packages.dvclive
+- python312Packages.embedding-reader <https://gist.github.com/natsukium/d95135ff8abcdb3a28c4ce89a1fbbf37>
+- python312Packages.experiment-utilities
+- python312Packages.explorerscript
+- python312Packages.ezyrb <https://gist.github.com/natsukium/c08f7e10b97994020f783aee0ad34f21>
+- python312Packages.gto
+- python312Packages.guidance <https://gist.github.com/natsukium/6d4807d8745798d78bc7067e69906d0d>
+- python312Packages.hvplot
+- python312Packages.ibis-framework <https://gist.github.com/natsukium/5cec801751d89527d3674beee43dfd28>
+- python312Packages.igraph
+- python312Packages.intake
+- python312Packages.jupysql <https://gist.github.com/natsukium/08cabeb5e9ce089109b08074d709cf21>
+- python312Packages.kmapper
+- python312Packages.leidenalg
+- python312Packages.lime <https://gist.github.com/natsukium/f196899ff5eb8abc7d2ff376658a2c40>
+- python312Packages.manga-ocr
+- python312Packages.mapclassify <https://gist.github.com/natsukium/fa88482b5e8118cd63c2bdd52f9cde36>
+- python312Packages.momepy
+- python312Packages.niaarm
+- python312Packages.niworkflows
+- python312Packages.ocifs <https://gist.github.com/natsukium/44554e742df28f6b3bebf58485aebe02>
+- python312Packages.optuna
+- python312Packages.plotly
+- python312Packages.plotpy
+- python312Packages.pvextractor
+- python312Packages.pyannote-pipeline
+- python312Packages.pydmd
+- python312Packages.pyfaidx
+- python312Packages.pymanopt <https://gist.github.com/natsukium/2dddf90330a726198b84edbf51e8bc6e>
+- python312Packages.pymatgen
+- python312Packages.pytorch-pfn-extras <https://gist.github.com/natsukium/50e8241c61ee1a64a238d37ff0be0539>
+- python312Packages.reflex
+- python312Packages.rio-tiler
+- python312Packages.rioxarray <https://gist.github.com/natsukium/7996107f58aae0aae8a8378c28d3670e>
+- python312Packages.sagemaker <https://gist.github.com/natsukium/485d26617fe1e37ab59540ed13d9d79f>
+- python312Packages.scikit-tda
+- python312Packages.scmrepo <https://gist.github.com/natsukium/450c7ac356a57aa351232eeca9f1ab67>
+- python312Packages.spectral-cube
+- python312Packages.streamz
+- python312Packages.stumpy <https://gist.github.com/natsukium/a8d8ae24e714116f48aaf4b49b386c9d>
+- python312Packages.sumo
+- python312Packages.synergy
+- python312Packages.txtai <https://gist.github.com/natsukium/f09d84d78d07b8a2f5db094521dee1a2>
+- python312Packages.vega <https://gist.github.com/natsukium/b147ae7f4917448ed8eb434652f9b4df>
+- python312Packages.ydata-profiling
+- quark-engine
+- theharvester
+
+  :white_check_mark: 533 packages built:
+
+- acquire (python312Packages.acquire)
+- aider-chat
+- azure-cli-extensions.rdbms-connect
+- backgroundremover
+- csvkit
+- datatrove
+- deface
+- easyocr (python312Packages.easyocr)
+- eliot-tree
+- harlequin
+- marimo (python312Packages.marimo)
+- minari (python312Packages.minari)
+- mlflow-server
+- molbar (python312Packages.molbar)
+- mycli
+- ome_zarr (python312Packages.ome-zarr)
+- openai-whisper (python312Packages.openai-whisper)
+- opensplat
+- pentestgpt
+- python311Packages.accelerate
+- python311Packages.adlfs
+- python311Packages.agate-sql
+- python311Packages.albumentations
+- python311Packages.altair
+- python311Packages.anthropic
+- python311Packages.aplpy
+- python311Packages.apptools
+- python311Packages.apricot-select
+- python311Packages.argos-translate-files
+- python311Packages.argostranslate
+- python311Packages.array-api-compat
+- python311Packages.asdf
+- python311Packages.asdf-astropy
+- python311Packages.asdf-coordinates-schemas
+- python311Packages.asdf-wcs-schemas
+- python311Packages.asteroid-filterbanks
+- python311Packages.attacut
+- python311Packages.awkward
+- python311Packages.batchgenerators
+- python311Packages.blosc2
+- python311Packages.botorch
+- python311Packages.bsuite
+- python311Packages.casa-formats-io
+- python311Packages.cf-xarray
+- python311Packages.chromadb
+- python311Packages.clean-fid
+- python311Packages.clip
+- python311Packages.clip-anytorch
+- python311Packages.cohere
+- python311Packages.colbert-ai
+- python311Packages.correctionlib
+- python311Packages.crate
+- python311Packages.ctranslate2
+- python311Packages.dask
+- python311Packages.dask-expr
+- python311Packages.dask-gateway
+- python311Packages.dask-glm
+- python311Packages.dask-image
+- python311Packages.dask-jobqueue
+- python311Packages.dask-ml
+- python311Packages.dask-mpi
+- python311Packages.dask-yarn
+- python311Packages.databricks-sdk
+- python311Packages.datafusion
+- python311Packages.datasets
+- python311Packages.datashader
+- python311Packages.datashaper
+- python311Packages.db-dtypes
+- python311Packages.dbt-bigquery
+- python311Packages.dctorch
+- python311Packages.deepdish
+- python311Packages.deltalake
+- python311Packages.devito
+- python311Packages.diffusers
+- python311Packages.distributed
+- python311Packages.dremel3dpy
+- python311Packages.dscribe
+- python311Packages.duckdb
+- python311Packages.duckdb-engine
+- python311Packages.dvc-azure
+- python311Packages.dvc-gs
+- python311Packages.dvc-http
+- python311Packages.dvc-objects
+- python311Packages.dvc-s3
+- python311Packages.dvc-ssh
+- python311Packages.easyocr
+- python311Packages.effdet
+- python311Packages.eliot
+- python311Packages.env-canada
+- python311Packages.envisage
+- python311Packages.evaluate
+- python311Packages.facenet-pytorch
+- python311Packages.fairscale
+- python311Packages.fastembed
+- python311Packages.faster-whisper
+- python311Packages.fastparquet
+- python311Packages.feather-format
+- python311Packages.fickling
+- python311Packages.fiona
+- python311Packages.flammkuchen
+- python311Packages.flow-record
+- python311Packages.flyingsquid
+- python311Packages.fsspec
+- python311Packages.fsspec-xrootd
+- python311Packages.funsor
+- python311Packages.fvcore
+- python311Packages.gcsfs
+- python311Packages.geoparquet
+- python311Packages.glymur
+- python311Packages.google-cloud-bigquery
+- python311Packages.gpytorch
+- python311Packages.grad-cam
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-pdf
+- python311Packages.graphrag
+- python311Packages.graphtage
+- python311Packages.great-tables
+- python311Packages.gwcs
+- python311Packages.halide
+- python311Packages.handout
+- python311Packages.harlequin-bigquery
+- python311Packages.huggingface-hub
+- python311Packages.imagecorruptions
+- python311Packages.imagededup
+- python311Packages.imageio
+- python311Packages.inequality
+- python311Packages.influxdb3-python
+- python311Packages.insightface
+- python311Packages.instructor
+- python311Packages.intake-parquet
+- python311Packages.invisible-watermark
+- python311Packages.iopath
+- python311Packages.islpy
+- python311Packages.julius
+- python311Packages.kornia
+- python311Packages.lancedb
+- python311Packages.langchain
+- python311Packages.langchain-aws
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-chroma
+- python311Packages.langchain-community
+- python311Packages.langchain-core
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-ollama
+- python311Packages.langchain-openai
+- python311Packages.langchain-standard-tests
+- python311Packages.langchain-text-splitters
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-duckdb
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langsmith
+- python311Packages.layoutparser
+- python311Packages.libpysal
+- python311Packages.librosa
+- python311Packages.linear-operator
+- python311Packages.lion-pytorch
+- python311Packages.litellm
+- python311Packages.llmx
+- python311Packages.manifest-ml
+- python311Packages.manifold3d
+- python311Packages.marimo
+- python311Packages.mayavi
+- python311Packages.mdtraj
+- python311Packages.minari
+- python311Packages.mlflow
+- python311Packages.molbar
+- python311Packages.monai
+- python311Packages.monty
+- python311Packages.morecantile
+- python311Packages.moviepy
+- python311Packages.multiscale-spatial-image
+- python311Packages.mung
+- python311Packages.muscima
+- python311Packages.nanobind
+- python311Packages.napari-svg
+- python311Packages.narwhals
+- python311Packages.nemosis
+- python311Packages.nianet
+- python311Packages.numpyro
+- python311Packages.nutpie
+- python311Packages.ome-zarr
+- python311Packages.omrdatasettools
+- python311Packages.open-clip-torch
+- python311Packages.openai-whisper
+- python311Packages.optimum
+- python311Packages.osmnx
+- python311Packages.ossfs
+- python311Packages.outlines
+- python311Packages.pandantic
+- python311Packages.pandas-stubs
+- python311Packages.papermill
+- python311Packages.pdfplumber
+- python311Packages.peft
+- python311Packages.pettingzoo
+- python311Packages.pgmpy
+- python311Packages.piano-transcription-inference
+- python311Packages.pims
+- python311Packages.pins
+- python311Packages.psd-tools
+- python311Packages.pyarrow
+- python311Packages.pyathena
+- python311Packages.pylance
+- python311Packages.pymilvus
+- python311Packages.pyro-ppl
+- python311Packages.pytorch-bench
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-metric-learning
+- python311Packages.pytorch-msssim
+- python311Packages.pytorch3d
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.rasterio
+- python311Packages.recordlinkage
+- python311Packages.reproject
+- python311Packages.rerun-sdk
+- python311Packages.resize-right
+- python311Packages.rising
+- python311Packages.rlcard
+- python311Packages.rotary-embedding-torch
+- python311Packages.s3fs
+- python311Packages.safetensors
+- python311Packages.sagemaker-mlflow
+- python311Packages.scikit-image
+- python311Packages.sentence-transformers
+- python311Packages.sfepy
+- python311Packages.shap
+- python311Packages.skops
+- python311Packages.skorch
+- python311Packages.slicedimage
+- python311Packages.slicer
+- python311Packages.snorkel
+- python311Packages.soxr
+- python311Packages.sparse
+- python311Packages.speechbrain
+- python311Packages.speechrecognition
+- python311Packages.sqlglot
+- python311Packages.sshfs
+- python311Packages.stanza
+- python311Packages.streamlit
+- python311Packages.stytra
+- python311Packages.swifter
+- python311Packages.tables
+- python311Packages.tensorboardx
+- python311Packages.tensordict
+- python311Packages.test-tube
+- python311Packages.textual-fastdatatable
+- python311Packages.textual-universal-directorytree
+- python311Packages.tifffile
+- python311Packages.timm
+- python311Packages.tokenizers
+- python311Packages.torch (python311Packages.torch-no-triton ,python311Packages.torchWithoutCuda ,python311Packages.torchWithoutRocm)
+- python311Packages.torch-audiomentations
+- python311Packages.torch-geometric
+- python311Packages.torch.cxxdev (python311Packages.torch-no-triton.cxxdev ,python311Packages.torchWithoutCuda.cxxdev ,python311Packages.torchWithoutRocm.cxxdev)
+- python311Packages.torch.dev (python311Packages.torch-no-triton.dev ,python311Packages.torchWithoutCuda.dev ,python311Packages.torchWithoutRocm.dev)
+- python311Packages.torch.lib (python311Packages.torch-no-triton.lib ,python311Packages.torchWithoutCuda.lib ,python311Packages.torchWithoutRocm.lib)
+- python311Packages.torch-pitch-shift
+- python311Packages.torch-tb-profiler
+- python311Packages.torchaudio
+- python311Packages.torchbench
+- python311Packages.torchcrepe
+- python311Packages.torchdiffeq
+- python311Packages.torchinfo
+- python311Packages.torchlibrosa
+- python311Packages.torchmetrics
+- python311Packages.torchprofile
+- python311Packages.torchsde
+- python311Packages.torchsummary
+- python311Packages.torchvision
+- python311Packages.trainer
+- python311Packages.transformers
+- python311Packages.translatehtml
+- python311Packages.treescope
+- python311Packages.ttach
+- python311Packages.universal-pathlib
+- python311Packages.uproot
+- python311Packages.webdataset
+- python311Packages.webdav4
+- python311Packages.xformers
+- python312Packages.accelerate
+- python312Packages.adlfs
+- python312Packages.agate-sql
+- python312Packages.albumentations
+- python312Packages.altair
+- python312Packages.anthropic
+- python312Packages.aplpy
+- python312Packages.apptools
+- python312Packages.apricot-select
+- python312Packages.argos-translate-files
+- python312Packages.argostranslate
+- python312Packages.array-api-compat
+- python312Packages.asdf
+- python312Packages.asdf-astropy
+- python312Packages.asdf-coordinates-schemas
+- python312Packages.asdf-wcs-schemas
+- python312Packages.attacut
+- python312Packages.awkward
+- python312Packages.batchgenerators
+- python312Packages.blosc2
+- python312Packages.botorch
+- python312Packages.bsuite
+- python312Packages.casa-formats-io
+- python312Packages.cf-xarray
+- python312Packages.chromadb
+- python312Packages.clean-fid
+- python312Packages.clip
+- python312Packages.clip-anytorch
+- python312Packages.cohere
+- python312Packages.colbert-ai
+- python312Packages.correctionlib
+- python312Packages.crate
+- python312Packages.ctranslate2
+- python312Packages.dask
+- python312Packages.dask-expr
+- python312Packages.dask-gateway
+- python312Packages.dask-glm
+- python312Packages.dask-image
+- python312Packages.dask-jobqueue
+- python312Packages.dask-ml
+- python312Packages.dask-mpi
+- python312Packages.dask-yarn
+- python312Packages.databricks-sdk
+- python312Packages.datafusion
+- python312Packages.datasets
+- python312Packages.datashader
+- python312Packages.datashaper
+- python312Packages.db-dtypes
+- python312Packages.dbt-bigquery
+- python312Packages.dctorch
+- python312Packages.deepdish
+- python312Packages.deltalake
+- python312Packages.devito
+- python312Packages.diffusers
+- python312Packages.dissect
+- python312Packages.dissect-target
+- python312Packages.distributed
+- python312Packages.dremel3dpy
+- python312Packages.dscribe
+- python312Packages.duckdb
+- python312Packages.duckdb-engine
+- python312Packages.dvc-azure
+- python312Packages.dvc-gs
+- python312Packages.dvc-http
+- python312Packages.dvc-objects
+- python312Packages.dvc-s3
+- python312Packages.dvc-ssh
+- python312Packages.effdet
+- python312Packages.eliot
+- python312Packages.env-canada
+- python312Packages.envisage
+- python312Packages.evaluate
+- python312Packages.facenet-pytorch
+- python312Packages.fairscale
+- python312Packages.fastembed
+- python312Packages.faster-whisper
+- python312Packages.fastparquet
+- python312Packages.feather-format
+- python312Packages.fiona
+- python312Packages.flammkuchen
+- python312Packages.flow-record
+- python312Packages.flyingsquid
+- python312Packages.fsspec
+- python312Packages.fsspec-xrootd
+- python312Packages.funsor
+- python312Packages.fvcore
+- python312Packages.gcsfs
+- python312Packages.geoparquet
+- python312Packages.glymur
+- python312Packages.google-cloud-bigquery
+- python312Packages.gpytorch
+- python312Packages.grad-cam
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-pdf
+- python312Packages.great-tables
+- python312Packages.gwcs
+- python312Packages.halide
+- python312Packages.handout
+- python312Packages.harlequin-bigquery
+- python312Packages.huggingface-hub
+- python312Packages.imagecorruptions
+- python312Packages.imagededup
+- python312Packages.imageio
+- python312Packages.inequality
+- python312Packages.influxdb3-python
+- python312Packages.instructor
+- python312Packages.intake-parquet
+- python312Packages.invisible-watermark
+- python312Packages.iopath
+- python312Packages.julius
+- python312Packages.kornia
+- python312Packages.lancedb
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-chroma
+- python312Packages.langchain-community
+- python312Packages.langchain-core
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-ollama
+- python312Packages.langchain-openai
+- python312Packages.langchain-standard-tests
+- python312Packages.langchain-text-splitters
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langsmith
+- python312Packages.layoutparser
+- python312Packages.libpysal
+- python312Packages.linear-operator
+- python312Packages.lion-pytorch
+- python312Packages.litellm
+- python312Packages.llmx
+- python312Packages.manifest-ml
+- python312Packages.mayavi
+- python312Packages.mdtraj
+- python312Packages.mlflow
+- python312Packages.monai
+- python312Packages.monty
+- python312Packages.morecantile
+- python312Packages.moviepy
+- python312Packages.multiscale-spatial-image
+- python312Packages.mung
+- python312Packages.muscima
+- python312Packages.napari-svg
+- python312Packages.narwhals
+- python312Packages.nemosis
+- python312Packages.nianet
+- python312Packages.numpyro
+- python312Packages.nutpie
+- python312Packages.omrdatasettools
+- python312Packages.open-clip-torch
+- python312Packages.optimum
+- python312Packages.osmnx
+- python312Packages.ossfs
+- python312Packages.outlines
+- python312Packages.pandantic
+- python312Packages.pandas-stubs
+- python312Packages.papermill
+- python312Packages.pdfplumber
+- python312Packages.peft
+- python312Packages.pgmpy
+- python312Packages.pims
+- python312Packages.pins
+- python312Packages.psd-tools
+- python312Packages.pyarrow
+- python312Packages.pyathena
+- python312Packages.pylance
+- python312Packages.pymilvus
+- python312Packages.pyro-ppl
+- python312Packages.pytorch-bench
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-metric-learning
+- python312Packages.pytorch-msssim
+- python312Packages.pytorch3d
+- python312Packages.qcodes
+- python312Packages.qcodes-contrib-drivers
+- python312Packages.rasterio
+- python312Packages.recordlinkage
+- python312Packages.reproject
+- python312Packages.rerun-sdk
+- python312Packages.resize-right
+- python312Packages.rising
+- python312Packages.rotary-embedding-torch
+- python312Packages.s3fs
+- python312Packages.safetensors
+- python312Packages.sagemaker-mlflow
+- python312Packages.scikit-image
+- python312Packages.sentence-transformers
+- python312Packages.sfepy
+- python312Packages.shap
+- python312Packages.skops
+- python312Packages.skorch
+- python312Packages.slicedimage
+- python312Packages.slicer
+- python312Packages.snorkel
+- python312Packages.sparse
+- python312Packages.speechbrain
+- python312Packages.speechrecognition
+- python312Packages.sqlglot
+- python312Packages.sshfs
+- python312Packages.stanza
+- streamlit (python312Packages.streamlit)
+- python312Packages.stytra
+- python312Packages.swifter
+- python312Packages.tables
+- python312Packages.tensorboardx
+- python312Packages.tensordict
+- python312Packages.test-tube
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-universal-directorytree
+- python312Packages.tifffile
+- python312Packages.timm
+- python312Packages.tokenizers
+- python312Packages.torch (python312Packages.torch-no-triton ,python312Packages.torchWithoutCuda ,python312Packages.torchWithoutRocm)
+- python312Packages.torch-geometric
+- python312Packages.torch.cxxdev (python312Packages.torch-no-triton.cxxdev ,python312Packages.torchWithoutCuda.cxxdev ,python312Packages.torchWithoutRocm.cxxdev)
+- python312Packages.torch.dev (python312Packages.torch-no-triton.dev ,python312Packages.torchWithoutCuda.dev ,python312Packages.torchWithoutRocm.dev)
+- python312Packages.torch.lib (python312Packages.torch-no-triton.lib ,python312Packages.torchWithoutCuda.lib ,python312Packages.torchWithoutRocm.lib)
+- python312Packages.torch-pitch-shift
+- python312Packages.torch-tb-profiler
+- python312Packages.torchaudio
+- python312Packages.torchbench
+- python312Packages.torchdiffeq
+- python312Packages.torchinfo
+- python312Packages.torchmetrics
+- python312Packages.torchprofile
+- python312Packages.torchsde
+- python312Packages.torchsummary
+- python312Packages.torchvision
+- python312Packages.trainer
+- python312Packages.transformers
+- python312Packages.translatehtml
+- python312Packages.treescope
+- python312Packages.ttach
+- python312Packages.universal-pathlib
+- python312Packages.uproot
+- python312Packages.webdataset
+- python312Packages.webdav4
+- python312Packages.xformers
+- rclip
+- shell-gpt
+- tocpdf
+- vimPlugins.aider-nvim
+- visidata
+- wyoming-faster-whisper

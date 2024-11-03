@@ -1,62 +1,47 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `save-hwclock.service` fails when shutting down system when `system.etc.overlay.mutable = false;`
-Date: Sun, 03 Nov 2024 04:18:27 +0000
-Message-ID: <353277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.pydsdl: 1.18.0 -> 1.22.0
+Date: Sun, 03 Nov 2024 04:20:53 +0000
+Message-ID: <353278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353277
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353278
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
-```
--- Boot 2e5402adc96b4ece894e47c74898d1b8 --
-Nov 03 12:04:06 dust systemd[1]: Starting Save Hardware Clock...
-Nov 03 12:04:07 dust hwclock[2144]: hwclock: cannot open /etc/adjtime: Read-only file system
-Nov 03 12:04:07 dust systemd[1]: save-hwclock.service: Main process exited, code=exited, status=1/FAILURE
-Nov 03 12:04:07 dust systemd[1]: save-hwclock.service: Failed with result 'exit-code'.
-Nov 03 12:04:07 dust systemd[1]: Failed to start Save Hardware Clock.
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable the following options:
-```nix
-services.userborn.enable = true;
-system.etc.overlay.enable = true;
-system.etc.overlay.mutable = false;
-```
-2. Shutdown system, see red text appears
+Diff: https://github.com/OpenCyphal/pydsdl/compare/refs/tags/1.18.0...1.22.0
 
-### Expected behavior
-A clear and concise description of what you expected to happen.
+## Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-@nikstur (git blame etc.nix)
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.0-rc4, NixOS, 24.11 (Vicuna), 24.11.20241102.24749f6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - nixpkgs: `/nix/store/pwf3x8bq9f2gmpshzgn7fq58g8f24fs9-source`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/353277
+GitHub: https://github.com/NixOS/nixpkgs/pull/353278
+base-commit: cb0e3e2e1739bd5158f1604234f6b6b6889abf87

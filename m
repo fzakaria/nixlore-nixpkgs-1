@@ -1,15 +1,33 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php{81,82,83,84}Extensions.snmp: remove Darwin conditional
-Date: Sun, 03 Nov 2024 20:16:30 +0000
-Message-ID: <353479.merged.1730664990@nixpkgs.nixlore.dev>
-In-Reply-To: <353479@nixpkgs.nixlore.dev>
-References: <353479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.weheat: 2024.09.23 -> 2024.11.2
+Date: Sun, 03 Nov 2024 20:19:26 +0000
+Message-ID: <353369.c2453564529@nixpkgs.nixlore.dev>
+In-Reply-To: <353369@nixpkgs.nixlore.dev>
+References: <353369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353479
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353369#issuecomment-2453564529
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 511398843b4cc1bbf0dad1a20463053c647e3dca.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353369`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.weheat
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.weheat
+- python311Packages.weheat.dist
+- python312Packages.weheat
+- python312Packages.weheat.dist

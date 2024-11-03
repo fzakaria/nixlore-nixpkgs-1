@@ -1,52 +1,49 @@
-From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
+From: "wfdewith" <wfdewith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keydb: skip flaky "Active defrag edge case" test
-Date: Sun, 03 Nov 2024 15:44:56 +0000
-Message-ID: <353417.patch.3a95a22230ed@nixpkgs.nixlore.dev>
-In-Reply-To: <353417@nixpkgs.nixlore.dev>
-References: <353417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/prometheus-exporters/varnish: make state directory explicit
+Date: Sun, 03 Nov 2024 15:46:13 +0000
+Message-ID: <353418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353417/commits/3a95a22230edf5fe036e8aa063220caca6cdcbe5
-X-GitHub-Login: Conni2461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353418
+X-GitHub-Login: wfdewith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keydb/package.nix | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+The default `stateDir` was changed in #336032, but this was never changed in the NixOS test for the Prometheus exporter. This PR also makes the `stateDir` explicit in the test, so that we no longer rely on an unknown default.
 
-diff --git a/pkgs/by-name/ke/keydb/package.nix b/pkgs/by-name/ke/keydb/package.nix
-index ed6ba8bd518c..2a4300b842f0 100644
---- a/pkgs/by-name/ke/keydb/package.nix
-+++ b/pkgs/by-name/ke/keydb/package.nix
-@@ -84,12 +84,23 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     patchShebangs ./utils/gen-test-certs.sh
-     ${if tlsSupport then "./utils/gen-test-certs.sh" else ""}
--
--    ./runtest \
--      --no-latency \
--      --timeout 2000 \
--      --clients $NIX_BUILD_CORES \
--      --tags -leaks ${if tlsSupport then "--tls" else ""}
-+    ./runtest --clients $NIX_BUILD_CORES ${
-+      lib.escapeShellArgs (
-+        [
-+          "--no-latency"
-+          "--timeout"
-+          "2000"
-+          "--tags"
-+          "-leaks"
-+        ]
-+        ++ lib.optional tlsSupport "--tls"
-+        # skips flaky test on x86_64
-+        ++ lib.optionals stdenv.hostPlatform.isx86_64 [
-+          "--skiptest"
-+          "Active defrag edge case"
-+        ]
-+      )
-+    }
- 
-     runHook postCheck
-   '';
+Part of ZHF: #352882
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353418
+base-commit: 6d6eb5b110a0c62e1fa84afc0b8378980d0a7723

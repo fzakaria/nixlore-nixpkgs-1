@@ -1,51 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libfprintd: 1.94.6 -> 1.94.8
-Date: Sun, 03 Nov 2024 09:56:40 +0000
-Message-ID: <344384.c2453349023@nixpkgs.nixlore.dev>
-In-Reply-To: <344384@nixpkgs.nixlore.dev>
-References: <344384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.ultralytics_thop: init at 2.0.8
+Date: Sun, 03 Nov 2024 10:37:35 +0000
+Message-ID: <344322.rc1826951145@nixpkgs.nixlore.dev>
+In-Reply-To: <344322.patch.15ac7325ab8a@nixpkgs.nixlore.dev>
+References: <344322@nixpkgs.nixlore.dev> <344322.patch.15ac7325ab8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344384#issuecomment-2453349023
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344322#discussion_r1826951145
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/ultralytics_thop/default.nix b/pkgs/development/python-modules/ultralytics_thop/default.nix
+> @@ -0,0 +1,44 @@
+> +{ lib
+> +, buildPythonPackage
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 344384`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- fprintd
-- fprintd-tod
-- fprintd-tod.devdoc
-- fprintd.devdoc
-- libfprint
-- libfprint-2-tod1-vfs0090
-- libfprint.devdoc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- fprintd
-- fprintd-tod
-- fprintd-tod.devdoc
-- fprintd.devdoc
-- libfprint
-- libfprint-2-tod1-vfs0090
-- libfprint.devdoc
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+Please make sure to format with the new formatter.

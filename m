@@ -1,22 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: In package `libfprint-2-tod1-broadcom`, `update-fw.py` is broken due to `glib` > `gobject-introspection` breaking change
-Date: Sun, 03 Nov 2024 17:21:03 +0000
-Message-ID: <343134.c2453502399@nixpkgs.nixlore.dev>
-In-Reply-To: <343134@nixpkgs.nixlore.dev>
-References: <343134@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_swift_5.8_=E2=86=92_6?=
+Date: Sun, 03 Nov 2024 18:35:11 +0000
+Message-ID: <343210.c2453526654@nixpkgs.nixlore.dev>
+In-Reply-To: <343210@nixpkgs.nixlore.dev>
+References: <343210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343134#issuecomment-2453502399
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343210#issuecomment-2453526654
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have this HW
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You can wrap it by installing the script in to `$out/bin` (Preferably with a more descriptive name)
-
-Adding `wrapGAppsNoGuiHook` and `python3Packages.wrapPython` to `nativeBuildInputs`
-Adding `glib` to `buildInputs`
-`dontWrapGApps = true`
-Using the `preFixup` and `postFixup` from this example For how to wrap it see https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/networking/networkd-dispatcher/default.nix
+https://discourse.nixos.org/t/swift-6-coming-soon/55447/2

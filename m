@@ -1,51 +1,70 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "Noa Aarts" <noa@voorwaarts.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosModules.monado: fix evaluation warning
-Date: Sun, 03 Nov 2024 13:47:14 +0000
-Message-ID: <353382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosModules.monado: format using nixfmt
+Date: Sun, 03 Nov 2024 13:47:15 +0000
+Message-ID: <353382.patch.5bfad8d9f679@nixpkgs.nixlore.dev>
+In-Reply-To: <353382@nixpkgs.nixlore.dev>
+References: <353382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353382/commits/5bfad8d9f6797b085dea3b00a641131e64b5969e
 X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the monado nixosModule gives an evaluation warning:
-```
-evaluation warning: The option `hardware.opengl.extraPackages' defined in `/nix/store/llhdrajr3kblsqzqlf93d0rr47gj3kjb-source/nixos/modules/services/hardware/monado.nix' has been renamed to `hardware.graphics.extraPackages'.
-```
-this pr fixes it
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/hardware/monado.nix | 28 +++++++++++++++-------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353382
-base-commit: ec8ce4886e322f7b1d75d1cd4af94ab7f183e29e
+diff --git a/nixos/modules/services/hardware/monado.nix b/nixos/modules/services/hardware/monado.nix
+index 9140683df34c..1c6b73c04f6a 100644
+--- a/nixos/modules/services/hardware/monado.nix
++++ b/nixos/modules/services/hardware/monado.nix
+@@ -1,10 +1,18 @@
+-{ config
+-, lib
+-, pkgs
+-, ...
++{
++  config,
++  lib,
++  pkgs,
++  ...
+ }:
+ let
+-  inherit (lib) mkDefault mkEnableOption mkIf mkOption mkPackageOption types;
++  inherit (lib)
++    mkDefault
++    mkEnableOption
++    mkIf
++    mkOption
++    mkPackageOption
++    types
++    ;
+ 
+   cfg = config.services.monado;
+ 
+@@ -27,7 +35,8 @@ in
+       example = true;
+     };
+ 
+-    highPriority = mkEnableOption "high priority capability for monado-service"
++    highPriority =
++      mkEnableOption "high priority capability for monado-service"
+       // mkOption { default = true; };
+   };
+ 
+@@ -61,9 +70,10 @@ in
+ 
+         serviceConfig = {
+           ExecStart =
+-            if cfg.highPriority
+-            then "${config.security.wrapperDir}/monado-service"
+-            else lib.getExe' cfg.package "monado-service";
++            if cfg.highPriority then
++              "${config.security.wrapperDir}/monado-service"
++            else
++              lib.getExe' cfg.package "monado-service";
+           Restart = "no";
+         };
+ 

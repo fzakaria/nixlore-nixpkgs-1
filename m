@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phosh: 0.41.1 -> 0.44.0, phoc: 0.41.0 -> 0.44.0, squeekboard: 1.41.0 -> 1.43.1
-Date: Sat, 02 Nov 2024 21:46:33 +0000
-Message-ID: <347307.c2453170179@nixpkgs.nixlore.dev>
-In-Reply-To: <347307@nixpkgs.nixlore.dev>
-References: <347307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-rotate-key: 1.1.0 -> 1.2.0
+Date: Sun, 03 Nov 2024 04:25:49 +0000
+Message-ID: <347075.merged.1730607949@nixpkgs.nixlore.dev>
+In-Reply-To: <347075@nixpkgs.nixlore.dev>
+References: <347075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347307#issuecomment-2453170179
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347075
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zhaofengli Any ideas since you're the maintainer of the tests?
+Merged into master as 4d73a4dd2049b2d50c05899169baeb84da53e8c1.

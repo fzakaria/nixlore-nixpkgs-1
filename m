@@ -1,16 +1,26 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vidcutter
-Date: Sun, 03 Nov 2024 21:23:40 +0000
-Message-ID: <353351.c2453581617@nixpkgs.nixlore.dev>
-In-Reply-To: <353351@nixpkgs.nixlore.dev>
-References: <353351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawriter: 5.1.3 -> 5.1.90
+Date: Sun, 03 Nov 2024 21:24:16 +0000
+Message-ID: <353361.c2453581785@nixpkgs.nixlore.dev>
+In-Reply-To: <353361@nixpkgs.nixlore.dev>
+References: <353361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353351#issuecomment-2453581617
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353361#issuecomment-2453581785
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am packaging `vidcutter` in #353504.
-Could you test if everything works?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353361`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mediawriter

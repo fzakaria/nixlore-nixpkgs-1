@@ -1,27 +1,83 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "mcmah309" <mcmah309@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: revise Darwin SDK documentation
-Date: Sun, 03 Nov 2024 17:36:08 +0000
-Message-ID: <353439.rc1827029129@nixpkgs.nixlore.dev>
-In-Reply-To: <353439.patch.b8b4cdc90390@nixpkgs.nixlore.dev>
-References: <353439@nixpkgs.nixlore.dev> <353439.patch.b8b4cdc90390@nixpkgs.nixlore.dev>
+Subject: Android avdmanager Using Wrong Java Version
+Date: Sun, 03 Nov 2024 17:36:52 +0000
+Message-ID: <353444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353439#discussion_r1827029129
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353444
+X-GitHub-Login: mcmah309
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
-> @@ -140,81 +118,61 @@ Some common issues when packaging software for Darwin:
-> [...]
-> -- The legacy SDKs packages are still available in the `darwin` package set under their existing names, but all packages in these SDKs (frameworks, libraries, etc) are stub packages for evaluation compatibility.
-> +You may see references to `darwin.apple_sdk.frameworks`. This is the legacy SDK pattern, and it is being phased out. All packages in `darwin.apple_sdk`, `darwin.apple_sdk_11_0`, and `darwin.apple_sdk_12_3` are stubs that do nothing. If your derivation references them, you can delete them. The default SDK should be enough to build your package.
->  
-> -  In most cases, a derivation can be updated by deleting all of its SDK inputs (frameworks, libraries, etc). If you had to override the SDK, see below for how to do that using the new SDK pattern. If your derivation depends on the layout of the old frameworks or other internal details, you have more work to do.
-> +Note: the new SDK pattern uses the name `apple-sdk` to better align with nixpkgs naming conventions. The legacy SDK pattern  uses `apple_sdk`. You always know you are using the old SDK pattern if the name is `apple_sdk`.
->  
-> -  When a package depended on the location of frameworks, references to those framework packages can usually be replaced with `${apple-sdk.sdkroot}/System` or `$SDKROOT/System`. For example, if you substituted `${darwin.apple_sdk.frameworks.OpenGL}/Library/Frameworks/OpenGL.framework` in your derivation, you should replace it with `${apple-sdk.sdkroot}/System/Library/Frameworks/OpenGL.framework` or `$SDKROOT/System/Library/Frameworks`. The latter is preferred because it supports using the SDK that is resolved when multiple SDKs are propagated (see above).
-> +Some derivations may depend on the location of frameworks in those old packages. To update your derivation to find them in the new SDK, use `$SDKROOT` instead in `preConfigure`.  For example, if you substitute `${darwin.apple_sdk.frameworks.OpenGL}/Library/Frameworks/OpenGL.framework` in `postPatch`, replace it with `$SDKROOT/System/Library/Frameworks` in `preConfigure`.
+### Describe the bug
+avdmanager seem to be using java 11 rather than java 17.
+```console
+henry@nixos:~/my_system_config (master)$ avdmanager
+Error: LinkageError occurred while loading main class com.android.sdklib.tool.AvdManagerCli
+        java.lang.UnsupportedClassVersionError: com/android/sdklib/tool/AvdManagerCli has been compiled by a more recent version of the Java Runtime (class file version 61.0), this version of the Java Runtime only recognizes class file versions up to 55.0
+henry@nixos:~/my_system_config (master)$ whereis java
+java: /nix/store/hzci24n481nnnm365g3gjy1wp1fqi25a-home-manager-path/bin/java
+henry@nixos:~/my_system_config (master)$ java --version
+openjdk 21.0.3 2024-04-16
+OpenJDK Runtime Environment (build 21.0.3+9-nixos)
+OpenJDK 64-Bit Server VM (build 21.0.3+9-nixos, mixed mode, sharing)
+```
 
-Even nicer is to just replace `-F` with `-iframeworkwithsysroot`, a la https://gitlab.freedesktop.org/xorg/lib/libapplewm/-/commit/be972ebc3a97292e7d2b2350eff55ae12df99a42. Or in many cases this could be removed entirely, I think.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+Add
+```nix
+pkgs.androidenv.androidPkgs.androidsdk
+```
+(defined here https://github.com/NixOS/nixpkgs/blob/ca6305bdf65dbc34baf9ad88cbb73f203042a4a9/pkgs/development/mobile/androidenv/default.nix#L18 )
+
+from unstable to your system. Alternatively, since this package is a little heavy, you could use `composeAndroidPackages` instead.
+```nix
+let
+androidComposition = pkgs.androidenv.composeAndroidPackages {
+    platformVersions = [ "33" ];
+    includeEmulator = true;
+    includeSystemImages = true;
+  };
+in
+{
+  home.packages = [
+      androidComposition.androidsdk
+  ];
+}
+```
+
+### Expected behavior
+The cli tool should work.
+
+### Additional context
+From the manual: https://nixos.org/manual/nixpkgs/unstable/#android
+
+### Notify maintainers
+
+@numinit @hadilq 
+
+### Metadata
+
+```console
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.11.0, NixOS, 24.05 (Uakari), 24.05.20240916.086b448`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(henry): `"nixos-23.05"`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/home/henry/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353444

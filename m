@@ -1,52 +1,142 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] linux_xanmod, linux_xanmod_latest: 2024-11-01
-Date: Sun, 03 Nov 2024 21:41:13 +0000
-Message-ID: <353508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] linux_xanmod: apply nixfmt
+Date: Sun, 03 Nov 2024 21:41:14 +0000
+Message-ID: <353508.patch.daa7d3d93fb9@nixpkgs.nixlore.dev>
+In-Reply-To: <353508@nixpkgs.nixlore.dev>
+References: <353508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353508/commits/daa7d3d93fb919a1716475a8ca60de999fcc0c95
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream archived Github Repo so we need to switch to Gitlab as Source, the website did link to GitLab since a longer time anyways.
-In addition i thought that applying nixfmt now might be a good idea, when not just bumping (but having a trivial change).
-
-------
-~Still building~ ~Still needs testing but maybe someone already wants to cherry-pick or so.~
-lts variant lgtm
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../linux/kernel/xanmod-kernels.nix           | 103 +++++++++++-------
+ 1 file changed, 63 insertions(+), 40 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353508
-base-commit: b6b1e9774eb456e645418e204410ffad865a0cfc
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 93cb922f0b32..63819fea3f65 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -1,4 +1,11 @@
+-{ lib, stdenv, fetchFromGitHub, buildLinux, variant, ... } @ args:
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  buildLinux,
++  variant,
++  ...
++}@args:
+ 
+ let
+   # These names are how they are designated in https://xanmod.org.
+@@ -16,51 +23,67 @@ let
+     };
+   };
+ 
+-  xanmodKernelFor = { version, suffix ? "xanmod1", hash }: buildLinux (args // rec {
+-    inherit version;
+-    pname = "linux-xanmod";
+-    modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
++  xanmodKernelFor =
++    {
++      version,
++      suffix ? "xanmod1",
++      hash,
++    }:
++    buildLinux (
++      args
++      // rec {
++        inherit version;
++        pname = "linux-xanmod";
++        modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
+ 
+-    src = fetchFromGitHub {
+-      owner = "xanmod";
+-      repo = "linux";
+-      rev = modDirVersion;
+-      inherit hash;
+-    };
++        src = fetchFromGitHub {
++          owner = "xanmod";
++          repo = "linux";
++          rev = modDirVersion;
++          inherit hash;
++        };
+ 
+-    structuredExtraConfig = with lib.kernel; {
+-      # CPUFreq governor Performance
+-      CPU_FREQ_DEFAULT_GOV_PERFORMANCE = lib.mkOverride 60 yes;
+-      CPU_FREQ_DEFAULT_GOV_SCHEDUTIL = lib.mkOverride 60 no;
++        structuredExtraConfig = with lib.kernel; {
++          # CPUFreq governor Performance
++          CPU_FREQ_DEFAULT_GOV_PERFORMANCE = lib.mkOverride 60 yes;
++          CPU_FREQ_DEFAULT_GOV_SCHEDUTIL = lib.mkOverride 60 no;
+ 
+-      # Full preemption
+-      PREEMPT = lib.mkOverride 60 yes;
+-      PREEMPT_VOLUNTARY = lib.mkOverride 60 no;
++          # Full preemption
++          PREEMPT = lib.mkOverride 60 yes;
++          PREEMPT_VOLUNTARY = lib.mkOverride 60 no;
+ 
+-      # Google's BBRv3 TCP congestion Control
+-      TCP_CONG_BBR = yes;
+-      DEFAULT_BBR = yes;
++          # Google's BBRv3 TCP congestion Control
++          TCP_CONG_BBR = yes;
++          DEFAULT_BBR = yes;
+ 
+-      # Preemptive Full Tickless Kernel at 250Hz
+-      HZ = freeform "250";
+-      HZ_250 = yes;
+-      HZ_1000 = no;
++          # Preemptive Full Tickless Kernel at 250Hz
++          HZ = freeform "250";
++          HZ_250 = yes;
++          HZ_1000 = no;
+ 
+-      # RCU_BOOST and RCU_EXP_KTHREAD
+-      RCU_EXPERT = yes;
+-      RCU_FANOUT = freeform "64";
+-      RCU_FANOUT_LEAF = freeform "16";
+-      RCU_BOOST = yes;
+-      RCU_BOOST_DELAY = freeform "0";
+-      RCU_EXP_KTHREAD = yes;
+-    };
++          # RCU_BOOST and RCU_EXP_KTHREAD
++          RCU_EXPERT = yes;
++          RCU_FANOUT = freeform "64";
++          RCU_FANOUT_LEAF = freeform "16";
++          RCU_BOOST = yes;
++          RCU_BOOST_DELAY = freeform "0";
++          RCU_EXP_KTHREAD = yes;
++        };
+ 
+-    extraMeta = {
+-      branch = lib.versions.majorMinor version;
+-      maintainers = with lib.maintainers; [ moni lovesegfault atemu shawn8901 zzzsy ];
+-      description = "Built with custom settings and new features built to provide a stable, responsive and smooth desktop experience";
+-      broken = stdenv.hostPlatform.isAarch64;
+-    };
+-  } // (args.argsOverride or { }));
++        extraMeta = {
++          branch = lib.versions.majorMinor version;
++          maintainers = with lib.maintainers; [
++            moni
++            lovesegfault
++            atemu
++            shawn8901
++            zzzsy
++          ];
++          description = "Built with custom settings and new features built to provide a stable, responsive and smooth desktop experience";
++          broken = stdenv.hostPlatform.isAarch64;
++        };
++      }
++      // (args.argsOverride or { })
++    );
+ in
+ xanmodKernelFor variants.${variant}

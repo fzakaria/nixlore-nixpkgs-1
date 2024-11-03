@@ -1,31 +1,15 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.sipyco: fix darwin tests
-Date: Sun, 03 Nov 2024 02:49:23 +0000
-Message-ID: <353265.patch.5edbe2f6da2f@nixpkgs.nixlore.dev>
-In-Reply-To: <353265@nixpkgs.nixlore.dev>
-References: <353265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] koboldcpp: 1.76 -> 1.77
+Date: Sun, 03 Nov 2024 02:49:39 +0000
+Message-ID: <353093.merged.1730602179@nixpkgs.nixlore.dev>
+In-Reply-To: <353093@nixpkgs.nixlore.dev>
+References: <353093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353265/commits/5edbe2f6da2f6fef64eb1d93f1de056eb8ae5e3a
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353093
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sipyco/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/sipyco/default.nix b/pkgs/development/python-modules/sipyco/default.nix
-index 757dc02c3660..277aa4961f3d 100644
---- a/pkgs/development/python-modules/sipyco/default.nix
-+++ b/pkgs/development/python-modules/sipyco/default.nix
-@@ -27,6 +27,8 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "sipyco" ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = with lib; {
-     description = "Simple Python Communications - used by the ARTIQ experimental control package";
-     mainProgram = "sipyco_rpctool";
+Merged into release-24.05 as 3c2f1c4ca372622cb2f9de8016c9a0b1cbd0f37c.

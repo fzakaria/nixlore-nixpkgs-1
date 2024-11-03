@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ptime: 1.1.0 -> 1.2.0
-Date: Sat, 02 Nov 2024 22:29:02 +0000
-Message-ID: <348415.merged.1730586542@nixpkgs.nixlore.dev>
-In-Reply-To: <348415@nixpkgs.nixlore.dev>
-References: <348415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubectl-graph: init at 0.7.0, add maintainer rksm
+Date: Sun, 03 Nov 2024 09:39:02 +0000
+Message-ID: <348297.r2411814939@nixpkgs.nixlore.dev>
+In-Reply-To: <348297@nixpkgs.nixlore.dev>
+References: <348297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348415
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348297#pullrequestreview-2411814939
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08ee597a5ffd59e6f3ff63a11a3254fd6f0bcde2.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

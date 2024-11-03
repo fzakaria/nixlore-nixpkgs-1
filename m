@@ -1,19 +1,15 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sogo: 5.11.0 -> 5.11.2
-Date: Sun, 03 Nov 2024 12:43:53 +0000
-Message-ID: <349490.r2411847674@nixpkgs.nixlore.dev>
-In-Reply-To: <349490@nixpkgs.nixlore.dev>
-References: <349490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libogg: build shared library
+Date: Sun, 03 Nov 2024 17:54:32 +0000
+Message-ID: <349503.c2453511225@nixpkgs.nixlore.dev>
+In-Reply-To: <349503@nixpkgs.nixlore.dev>
+References: <349503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349490#pullrequestreview-2411847674
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349503#issuecomment-2453511225
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: itepastra <itepastra@users.noreply.github.com>
+Does this need to be tagged to somehow make sure it makes it into 24.11?

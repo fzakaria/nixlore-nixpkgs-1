@@ -1,38 +1,17 @@
-From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: keydb-6.3.4
-Date: Sun, 03 Nov 2024 02:15:20 +0000
-Message-ID: <353262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin stdenv fixes needed for llvm_19
+Date: Sun, 03 Nov 2024 02:15:34 +0000
+Message-ID: <353229.c2453264287@nixpkgs.nixlore.dev>
+In-Reply-To: <353229@nixpkgs.nixlore.dev>
+References: <353229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353262
-X-GitHub-Login: TheArcaneBrony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353229#issuecomment-2453264287
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> LGTM; couple nits. Probably best to land this after branch‐off as otherwise we’ll be building `file` during bootstrap for no reason?
 
-Steps to reproduce the behavior:
-1. build keydb-6.3.4 on unstable
-
-### Build log
-https://hydra.nixos.org/build/273775564/nixlog/7
-
-### Additional context
-Has been failing to build since 01 September 2024, according to nixpkgs/staging-next job on Hydra.
-
-### Notify maintainers
-
-@dasJ @Conni2461
-
-### Metadata
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353262
+`file` is already built in the bootstrap. I don't see a reason to hold after branch off. the reason to merge earlier would be to facilitate people working on the llvm19 bump not having to patch their trees. the libffi change might actually fix a bug and not just a compiler warning, so perhaps there is a little benefit too.

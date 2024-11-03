@@ -1,36 +1,27 @@
-From: "nat" <nat@nekopon.pl>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lunar-client: 3.2.24 -> 3.2.26
-Date: Sun, 03 Nov 2024 17:06:56 +0000
-Message-ID: <353435.patch.31d5e148149e@nixpkgs.nixlore.dev>
-In-Reply-To: <353435@nixpkgs.nixlore.dev>
-References: <353435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: make webkitgtk dependency optional
+Date: Sun, 03 Nov 2024 17:07:06 +0000
+Message-ID: <353243.rc1827024447@nixpkgs.nixlore.dev>
+In-Reply-To: <353243.patch.92a8c64f44ab@nixpkgs.nixlore.dev>
+References: <353243@nixpkgs.nixlore.dev> <353243.patch.92a8c64f44ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353435/commits/31d5e148149e1fc4e6047cca5dc8d4f46c9cd6c2
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353243#discussion_r1827024447
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lunar-client/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/with-webkit.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/with-webkit.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    installPhase = ''
+> +      mkdir -p $out
+> +      cp -r ${telegram-desktop}/share $out
+> +      substituteInPlace $out/share/dbus-1/services/* --replace-fail ${telegram-desktop} $out
+> +    '';
+> +    postFixup = ''
+> +      mkdir -p $out/bin
+> +      makeBinaryWrapper {${telegram-desktop},$out}/bin/${telegram-desktop.meta.mainProgram} \
 
-diff --git a/pkgs/by-name/lu/lunar-client/package.nix b/pkgs/by-name/lu/lunar-client/package.nix
-index 9e41b311d5e1..aef36fb6c8ef 100644
---- a/pkgs/by-name/lu/lunar-client/package.nix
-+++ b/pkgs/by-name/lu/lunar-client/package.nix
-@@ -6,11 +6,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "lunarclient";
--  version = "3.2.24";
-+  version = "3.2.26";
- 
-   src = fetchurl {
-     url = "https://launcherupdates.lunarclientcdn.com/Lunar%20Client-${version}.AppImage";
--    hash = "sha512-0rTADFgOOBDuv4nk2lgP4YUFxfsasZDQkp/r26iVwSa5f1swQXALGFwLl1VdJTRQ5AlZvRm6WBbt/ML2jODTZw==";
-+    hash = "sha512-g8VJCIRriUMUq+I+YjvWV9erki7jtQvIQzGWTUbdp2JNY4ix6gHesl232pk0Ypu1rQKHp3wKBhF98k2w6p7d4A==";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+It occurred to me: this is double wrapping right? Maybe we should follow the route of having a `telegram-desktop-unwrapped`.

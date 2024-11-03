@@ -1,15 +1,17 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ocaml fails to build on hydra aarch64-darwin
-Date: Sat, 02 Nov 2024 18:37:06 +0000
-Message-ID: <350394.reopened.1730572626@nixpkgs.nixlore.dev>
-In-Reply-To: <350394@nixpkgs.nixlore.dev>
-References: <350394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkwave: use desktopToDarwinBundle
+Date: Sun, 03 Nov 2024 02:51:59 +0000
+Message-ID: <350494.r2411771076@nixpkgs.nixlore.dev>
+In-Reply-To: <350494@nixpkgs.nixlore.dev>
+References: <350494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350394
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350494#pullrequestreview-2411771076
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: jiegec <jiegec@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] treewide: fix missreplaces of the migration command
-Date: Sun, 03 Nov 2024 13:15:23 +0000
-Message-ID: <353371.patch.a8e2021d266a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/systemd: add autostart in service options
+Date: Sun, 03 Nov 2024 13:15:24 +0000
+Message-ID: <353371.patch.bff75deedce8@nixpkgs.nixlore.dev>
 In-Reply-To: <353371@nixpkgs.nixlore.dev>
 References: <353371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353371/commits/a8e2021d266abca46244fd9b5511f6c0d8cbc960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353371/commits/bff75deedce85f4a6c37d6301c6ba631e85ce6c8
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,47 +14,81 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- nixos/modules/system/boot/systemd.nix   | 2 +-
- nixos/modules/tasks/filesystems/zfs.nix | 2 +-
- nixos/tests/switch-test.nix             | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ nixos/lib/systemd-types.nix                |  2 ++
+ nixos/lib/systemd-unit-options.nix         | 23 +++++++++++++++++++++-
+ nixos/modules/system/boot/systemd/user.nix |  2 +-
+ 3 files changed, 25 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 28de7c63c213..6173fca20dbb 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -675,7 +675,7 @@ in
-     systemd.services.systemd-udev-settle.restartIfChanged = false; # Causes long delays in nixos-rebuild
-     systemd.targets.local-fs.unitConfig.X-StopOnReconfiguration = true;
-     systemd.targets.remote-fs.unitConfig.X-StopOnReconfiguration = true;
--    systemd.targets.network-online.autoStart = true;
-+    systemd.targets.network-online.wantedBy = [ "multi-user.target" ];
-     systemd.services.systemd-importd.environment = proxy_env;
-     systemd.services.systemd-pstore.wantedBy = [ "sysinit.target" ]; # see #81138
+diff --git a/nixos/lib/systemd-types.nix b/nixos/lib/systemd-types.nix
+index 65ddb2458627..81f30dce9d71 100644
+--- a/nixos/lib/systemd-types.nix
++++ b/nixos/lib/systemd-types.nix
+@@ -30,6 +30,7 @@ let
+     stage2MountOptions
+     stage2PathOptions
+     stage2ServiceOptions
++    stage2ServiceOptionsUser
+     stage2SliceOptions
+     stage2SocketOptions
+     stage2TimerOptions
+@@ -111,6 +112,7 @@ in
+     };
+   }));
  
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index b1ca0ab41333..52ec8e085a7c 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -785,7 +785,7 @@ in
++  userServices = attrsOf (submodule [ stage2ServiceOptions stage2ServiceOptionsUser unitConfig stage2ServiceConfig ]);
+   services = attrsOf (submodule [ stage2ServiceOptions unitConfig stage2ServiceConfig ]);
+   initrdServices = attrsOf (submodule [ stage1ServiceOptions unitConfig stage1ServiceConfig ]);
  
-       systemd.targets.zfs-import.wantedBy = [ "zfs.target" ];
+diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
+index b02a11ef33a6..99b81f131483 100644
+--- a/nixos/lib/systemd-unit-options.nix
++++ b/nixos/lib/systemd-unit-options.nix
+@@ -488,13 +488,34 @@ in rec {
  
--      systemd.targets.zfs.autoStart = true;
-+      systemd.targets.zfs.wantedBy = [ "multi-user.target" ];
-     })
+   };
  
-     (lib.mkIf (cfgZfs.enabled && cfgExpandOnBoot != "disabled") {
-diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
-index 60f0fd8427f1..1f53eade638c 100644
---- a/nixos/tests/switch-test.nix
-+++ b/nixos/tests/switch-test.nix
-@@ -541,7 +541,7 @@ in {
-         };
+-  stage2ServiceOptions = {
++  stage2ServiceOptionsUser = {
++    config.defaultAutostartTarget = "default.target";
++  };
++
++  stage2ServiceOptions = {config, ...}: {
+     imports = [
+       stage2CommonUnitOptions
+       serviceOptions
+     ];
  
-         target.configuration = {
--          systemd.targets.test-target.autoStart = true;
-+          systemd.targets.test-target.wantedBy = [ "multi-user.target" ];
-           # We use this service to figure out whether the target was modified.
-           # This is the only way because targets are filtered and therefore not
-           # printed when they are started/stopped.
++    config.wantedBy = lib.mkIf config.autoStart [ config.defaultAutostartTarget ];
++
+     options = {
++      autoStart = lib.mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to start the service on boot
++        '';
++      };
++      defaultAutostartTarget = mkOption {
++        type = types.str;
++        default = "multi-user.target";
++        internal = true;
++        description = ''
++          What is the name of the target that should be passed to wantedBy if autoStart is enabled.
++        '';
++      };
+       restartIfChanged = mkOption {
+         type = types.bool;
+         default = true;
+diff --git a/nixos/modules/system/boot/systemd/user.nix b/nixos/modules/system/boot/systemd/user.nix
+index 53fca631678c..0aee52477ded 100644
+--- a/nixos/modules/system/boot/systemd/user.nix
++++ b/nixos/modules/system/boot/systemd/user.nix
+@@ -79,7 +79,7 @@ in {
+ 
+     systemd.user.services = mkOption {
+       default = {};
+-      type = systemdUtils.types.services;
++      type = systemdUtils.types.userServices;
+       description = "Definition of systemd per-user service units.";
+     };
+ 

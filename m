@@ -1,12 +1,12 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python312Packages.openusd: fix build
-Date: Sun, 03 Nov 2024 21:45:30 +0000
-Message-ID: <351902.rc1827073196@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2024 21:46:08 +0000
+Message-ID: <351902.rc1827073331@nixpkgs.nixlore.dev>
 In-Reply-To: <351902.patch.8f55121f7f79@nixpkgs.nixlore.dev>
 References: <351902@nixpkgs.nixlore.dev> <351902.patch.8f55121f7f79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351902#discussion_r1827073196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351902#discussion_r1827073331
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,11 +18,9 @@ Content-Transfer-Encoding: 8bit
 >    };
 >  
 > +  tost = {
+> +    shortName = "TSL";
 
-Where does this abbreviation come from?
+Is this a short name for which there is precedent? If not, I'd rather just not declare it.
 
-If you made it up, I think a direct acronym would be better.
-
-```suggestion
-  tostl = {
+  ```suggestion
 ```

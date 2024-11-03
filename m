@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] toot: 0.42.0 -> 0.45.0
-Date: Sun, 03 Nov 2024 03:27:55 +0000
-Message-ID: <352361.merged.1730604475@nixpkgs.nixlore.dev>
-In-Reply-To: <352361@nixpkgs.nixlore.dev>
-References: <352361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] duckstation-bin: init at 0.1-7294
+Date: Sun, 03 Nov 2024 09:52:07 +0000
+Message-ID: <352326.merged.1730627527@nixpkgs.nixlore.dev>
+In-Reply-To: <352326@nixpkgs.nixlore.dev>
+References: <352326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352361
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352326
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0314ccf859a7b6d526b8a8e39d0a32881469fd2.
+Merged into release-24.05 as 449a315f4040338a6c3d993d5f93f175a31792c0.

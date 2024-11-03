@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.12.0 -> 0.12.1
-Date: Sun, 03 Nov 2024 09:23:37 +0000
-Message-ID: <353312.rc1826938318@nixpkgs.nixlore.dev>
-In-Reply-To: <353312.rc1826937820@nixpkgs.nixlore.dev>
-References: <353312@nixpkgs.nixlore.dev> <353312.rc1826937820@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_portmod_2.6.2_=E2=86=92_2.8.0?=
+Date: Sun, 03 Nov 2024 09:23:48 +0000
+Message-ID: <353250.c2453356846@nixpkgs.nixlore.dev>
+In-Reply-To: <353250@nixpkgs.nixlore.dev>
+References: <353250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353312#discussion_r1826938318
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353250#issuecomment-2453356846
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typstyle/package.nix b/pkgs/by-name/ty/typstyle/package.nix
-> @@ -29,22 +24,6 @@ rustPlatform.buildRustPackage rec {
->      };
->    };
->  
-> -  nativeBuildInputs = [
-
-It does, I have run `nixpkgs-review` for all platforms.
+I’ve already an update (to 2.8.0) ready, but I’ve been waiting for https://gitlab.com/portmod/openmw-mods/-/merge_requests/587 and https://gitlab.com/portmod/openmw-mods/-/merge_requests/588/diffs to be merged (which aren’t as of now). Hopefully, I have workaround for both of them, so I’ll use that until they are merged.

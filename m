@@ -1,17 +1,17 @@
-From: "tye-exe" <tye-exe@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ryujinx has been removed. Need to decide next steps.
-Date: Sun, 03 Nov 2024 10:49:37 +0000
-Message-ID: <345758.c2453381675@nixpkgs.nixlore.dev>
-In-Reply-To: <345758@nixpkgs.nixlore.dev>
-References: <345758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffnav: init at 0.2.8
+Date: Sun, 03 Nov 2024 13:11:21 +0000
+Message-ID: <345587.r2411852749@nixpkgs.nixlore.dev>
+In-Reply-To: <345587@nixpkgs.nixlore.dev>
+References: <345587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345758#issuecomment-2453381675
-X-GitHub-Login: tye-exe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345587#pullrequestreview-2411852749
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [The mirror suggests this fork now](https://github.com/greemdev/ryujinx)
+Approved.
 
-I think that adding this to nixpkgs, perhaps as a different package, would suit this situation, as it is has already become extremely popular (over 3.6K stars) as me writing this.
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

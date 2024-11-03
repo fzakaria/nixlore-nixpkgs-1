@@ -1,47 +1,217 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dialect: 2.4.2 -> 2.5.0
-Date: Sun, 03 Nov 2024 07:48:26 +0000
-Message-ID: <353294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dialect: move to pkgs/by-name
+Date: Sun, 03 Nov 2024 07:48:27 +0000
+Message-ID: <353294.patch.f84c0b2e473d@nixpkgs.nixlore.dev>
+In-Reply-To: <353294@nixpkgs.nixlore.dev>
+References: <353294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353294/commits/f84c0b2e473d1d188c38421b43503829fe70cc9a
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested. libretranslate.de seems unusable, also unusable on current version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/dialect/default.nix | 85 ----------------------
+ pkgs/by-name/di/dialect/package.nix        | 85 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 85 insertions(+), 87 deletions(-)
+ delete mode 100644 pkgs/applications/misc/dialect/default.nix
+ create mode 100644 pkgs/by-name/di/dialect/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353294
-base-commit: d0d0a083585193d7a5c0bb0a7172b3f7a975beb6
+diff --git a/pkgs/applications/misc/dialect/default.nix b/pkgs/applications/misc/dialect/default.nix
+deleted file mode 100644
+index 929fe77cd971..000000000000
+--- a/pkgs/applications/misc/dialect/default.nix
++++ /dev/null
+@@ -1,85 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, wrapGAppsHook4
+-, python3
+-, blueprint-compiler
+-, desktop-file-utils
+-, meson
+-, ninja
+-, pkg-config
+-, glib
+-, gtk4
+-, gobject-introspection
+-, gst_all_1
+-, libsoup_3
+-, glib-networking
+-, libadwaita
+-, libsecret
+-, nix-update-script
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "dialect";
+-  version = "2.4.2";
+-  pyproject = false; # built with meson
+-
+-  src = fetchFromGitHub {
+-    owner = "dialect-app";
+-    repo = "dialect";
+-    rev = version;
+-    fetchSubmodules = true;
+-    hash = "sha256-DAhzvia5ut806rTc2iMuMrVKyYBSaAiMyC4rEOyU4x0=";
+-  };
+-
+-  nativeBuildInputs = [
+-    blueprint-compiler
+-    desktop-file-utils
+-    gobject-introspection
+-    meson
+-    ninja
+-    pkg-config
+-    wrapGAppsHook4
+-  ];
+-
+-  buildInputs = [
+-    gtk4
+-    glib
+-    gst_all_1.gstreamer
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-good
+-    libsoup_3
+-    glib-networking
+-    libadwaita
+-    libsecret
+-  ];
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    dbus-python
+-    gtts
+-    pygobject3
+-    beautifulsoup4
+-  ];
+-
+-  # Prevent double wrapping, let the Python wrapper use the args in preFixup.
+-  dontWrapGApps = true;
+-
+-  preFixup = ''
+-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+-  '';
+-
+-  doCheck = false;
+-
+-  # handle setup hooks better
+-  strictDeps = false;
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    homepage = "https://github.com/dialect-app/dialect";
+-    description = "Translation app for GNOME";
+-    maintainers = with lib.maintainers; [ aleksana ];
+-    license = lib.licenses.gpl3Plus;
+-    platforms = lib.platforms.linux;
+-    mainProgram = "dialect";
+-  };
+-}
+diff --git a/pkgs/by-name/di/dialect/package.nix b/pkgs/by-name/di/dialect/package.nix
+new file mode 100644
+index 000000000000..929fe77cd971
+--- /dev/null
++++ b/pkgs/by-name/di/dialect/package.nix
+@@ -0,0 +1,85 @@
++{ lib
++, fetchFromGitHub
++, wrapGAppsHook4
++, python3
++, blueprint-compiler
++, desktop-file-utils
++, meson
++, ninja
++, pkg-config
++, glib
++, gtk4
++, gobject-introspection
++, gst_all_1
++, libsoup_3
++, glib-networking
++, libadwaita
++, libsecret
++, nix-update-script
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "dialect";
++  version = "2.4.2";
++  pyproject = false; # built with meson
++
++  src = fetchFromGitHub {
++    owner = "dialect-app";
++    repo = "dialect";
++    rev = version;
++    fetchSubmodules = true;
++    hash = "sha256-DAhzvia5ut806rTc2iMuMrVKyYBSaAiMyC4rEOyU4x0=";
++  };
++
++  nativeBuildInputs = [
++    blueprint-compiler
++    desktop-file-utils
++    gobject-introspection
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtk4
++    glib
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    libsoup_3
++    glib-networking
++    libadwaita
++    libsecret
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    dbus-python
++    gtts
++    pygobject3
++    beautifulsoup4
++  ];
++
++  # Prevent double wrapping, let the Python wrapper use the args in preFixup.
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  doCheck = false;
++
++  # handle setup hooks better
++  strictDeps = false;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/dialect-app/dialect";
++    description = "Translation app for GNOME";
++    maintainers = with lib.maintainers; [ aleksana ];
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    mainProgram = "dialect";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc4f4b0c2b32..f7039bf3f17e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4626,8 +4626,6 @@ with pkgs;
+     inherit (haskellPackages) ghcWithPackages diagrams-builder;
+   };
+ 
+-  dialect = callPackage ../applications/misc/dialect { };
+-
+   dialogbox = libsForQt5.callPackage ../tools/misc/dialogbox { };
+ 
+   dieharder = callPackage ../tools/security/dieharder { };

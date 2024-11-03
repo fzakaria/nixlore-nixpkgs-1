@@ -1,15 +1,27 @@
-From: "GameDungeon" <GameDungeon@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godot_4: add godot_4-mono
-Date: Sun, 03 Nov 2024 16:34:16 +0000
-Message-ID: <353242.c2453488568@nixpkgs.nixlore.dev>
-In-Reply-To: <353242@nixpkgs.nixlore.dev>
-References: <353242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: make webkitgtk dependency optional
+Date: Sun, 03 Nov 2024 16:34:26 +0000
+Message-ID: <353243.rc1827019137@nixpkgs.nixlore.dev>
+In-Reply-To: <353243.patch.92a8c64f44ab@nixpkgs.nixlore.dev>
+References: <353243@nixpkgs.nixlore.dev> <353243.patch.92a8c64f44ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353242#issuecomment-2453488568
-X-GitHub-Login: GameDungeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353243#discussion_r1827019137
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not super important, but it would be nice for it to have a debug flag, as a debug build of godot is required for profiling.
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/with-webkit.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/with-webkit.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +      cp -r ${telegram-desktop}/share $out
+> +      substituteInPlace $out/share/dbus-1/services/* --replace-fail ${telegram-desktop} $out
+> +    '';
+> +    postFixup = ''
+> +      mkdir -p $out/bin
+> +      makeBinaryWrapper {${telegram-desktop},$out}/bin/${telegram-desktop.meta.mainProgram} \
+> +        --inherit-argv0 \
+> +        --prefix GIO_EXTRA_MODULES : ${glib-networking}/lib/gio/modules \
+
+Is it possible to use `wrapGAppsHook` here?

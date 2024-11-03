@@ -1,15 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] earbuds: init at 0.1.9-unstable-2024-06-28
-Date: Sun, 03 Nov 2024 21:48:00 +0000
-Message-ID: <351860.c2453588335@nixpkgs.nixlore.dev>
-In-Reply-To: <351860@nixpkgs.nixlore.dev>
-References: <351860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.openusd: fix build
+Date: Sun, 03 Nov 2024 21:48:07 +0000
+Message-ID: <351902.rc1827073729@nixpkgs.nixlore.dev>
+In-Reply-To: <351902.patch.8f55121f7f79@nixpkgs.nixlore.dev>
+References: <351902@nixpkgs.nixlore.dev> <351902.patch.8f55121f7f79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351860#issuecomment-2453588335
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351902#discussion_r1827073729
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's wait for ofborg and merge.
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -1212,6 +1212,12 @@ lib.mapAttrs mkLicense ({
+>      fullName = "TCL/TK License";
+>    };
+>  
+> +  tost = {
+> +    shortName = "TSL";
+> +    fullName = "Tomorrow Open Source License";
+> +    url = "https://github.com/PixarAnimationStudios/OpenUSD/blob/release/LICENSE.txt";
+
+If this is the only project which uses this license (as evidenced by the fact that it's only available in their source repo), I think it'd be better to just have it as a custom license in `meta.license` without adding it to `lib.licenses`.

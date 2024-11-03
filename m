@@ -1,15 +1,17 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Non deterministic build failure: zynaddsubfx
-Date: Sun, 03 Nov 2024 22:04:28 +0000
-Message-ID: <353482.c2453593113@nixpkgs.nixlore.dev>
-In-Reply-To: <353482@nixpkgs.nixlore.dev>
-References: <353482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyprland: 2.4.0 -> 2.4.1
+Date: Sun, 03 Nov 2024 22:07:59 +0000
+Message-ID: <353496.r2411953176@nixpkgs.nixlore.dev>
+In-Reply-To: <353496@nixpkgs.nixlore.dev>
+References: <353496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353482#issuecomment-2453593113
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353496#pullrequestreview-2411953176
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you don't have the issue anymore, so I'd say it's completed as well.
+Approved.
+
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>

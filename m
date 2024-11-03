@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.passlib: modernize and adopt
-Date: Sun, 03 Nov 2024 03:57:47 +0000
-Message-ID: <351911.merged.1730606267@nixpkgs.nixlore.dev>
-In-Reply-To: <351911@nixpkgs.nixlore.dev>
-References: <351911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.atom: 0.10.5 -> 0.11.0
+Date: Sun, 03 Nov 2024 05:07:56 +0000
+Message-ID: <351809.r2411781780@nixpkgs.nixlore.dev>
+In-Reply-To: <351809@nixpkgs.nixlore.dev>
+References: <351809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351911
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351809#pullrequestreview-2411781780
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 97e7e07856d498dcc220388c7bdafb836496e3b0.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

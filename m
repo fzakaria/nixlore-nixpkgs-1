@@ -1,28 +1,20 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build Ant from source
-Date: Sun, 03 Nov 2024 22:11:51 +0000
-Message-ID: <353512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-10-18 -> 2024-11-04
+Date: Sun, 03 Nov 2024 22:12:52 +0000
+Message-ID: <353494.r2411954163@nixpkgs.nixlore.dev>
+In-Reply-To: <353494@nixpkgs.nixlore.dev>
+References: <353494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353512
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353494#pullrequestreview-2411954163
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Approved.
 
-We currently use the upstream-provided Ant builds.
+LGTM !
+(failures on darwin are unrelated)
 
-Ant provides bootstrap tooling for building itself,
-so building Ant from scratch is feasible.
-
-See also: https://bootstrappable.org
-
-## Technical details
-
-The upstream `bootstrap.sh` script:
-https://github.com/apache/ant/blob/master/bootstrap.sh
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353512
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

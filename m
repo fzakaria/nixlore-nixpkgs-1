@@ -1,17 +1,19 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] allmark: fix build
-Date: Sun, 03 Nov 2024 06:44:18 +0000
-Message-ID: <352579.c2453317717@nixpkgs.nixlore.dev>
-In-Reply-To: <352579@nixpkgs.nixlore.dev>
-References: <352579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gensim: relax scipy dep, disable on 3.12
+Date: Sun, 03 Nov 2024 07:22:26 +0000
+Message-ID: <352711.c2453325854@nixpkgs.nixlore.dev>
+In-Reply-To: <352711@nixpkgs.nixlore.dev>
+References: <352711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352579#issuecomment-2453317717
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352711#issuecomment-2453325854
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zi3m5f Done. I'd love to just keep it like this. We need to replace go-cdb to cdb as well. I create patch by partly backporting from https://github.com/hmmftg/allmark. 
+Hey @tobim! Thanks for looking into this. I opened an issue for this failure a few days ago: https://github.com/NixOS/nixpkgs/issues/352593.
 
-Anyway, patch from https://github.com/andreaskoch/allmark/pull/37/files should be too big. It remove vendor in this patch.
+I've noticed that before the 4.3.2 -> 4.3.3 bump, the gensim build was fine and worked well for us. If I revert this PR and the following commit: https://github.com/NixOS/nixpkgs/commit/dadc8923ef109e6fddc42bea22e185a3ffab7856, it will build again.
+
+We’re not too concerned about gensim's performance; could you possibly make it build with Python 3.12? Unfortunately, I don’t have much experience with python packaging or cpython.

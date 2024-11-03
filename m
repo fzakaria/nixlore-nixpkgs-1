@@ -1,17 +1,26 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "corbinwunderlich" <corbinwunderlich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hardened module breaks boot.
-Date: Sun, 03 Nov 2024 22:34:47 +0000
-Message-ID: <343516.c2453602216@nixpkgs.nixlore.dev>
-In-Reply-To: <343516@nixpkgs.nixlore.dev>
-References: <343516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] materia-theme-transparent: init at 0-unstable-2024-03-22
+Date: Sun, 03 Nov 2024 22:41:07 +0000
+Message-ID: <343373.rc1827082984@nixpkgs.nixlore.dev>
+In-Reply-To: <343373.rc1826861798@nixpkgs.nixlore.dev>
+References: <343373@nixpkgs.nixlore.dev> <343373.rc1826861798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343516#issuecomment-2453602216
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343373#discussion_r1827082984
+X-GitHub-Login: corbinwunderlich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the ping. Unfortunately while “active contributor” and “contributor this module” are both true, “active contributor to this module” isn’t quite :) The hardened profile isn’t in an ideal state and needs a lot of work. I do think we should have a good hardened profile, and I’d like to work on that, but I perennially have higher‐priority tasks that mean I haven’t touched it in years. Some of the settings it adjusts can actually make security worse; e.g. turning off `security.unprivilegedUsernsClone` is inadvisable on a normal desktop system, as it interferes with browser sandboxing. It may be worth considering how much you benefit from the profile.
+> diff --git a/pkgs/data/themes/materia-theme-transparent/default.nix b/pkgs/data/themes/materia-theme-transparent/default.nix
+> @@ -0,0 +1,24 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  materia-theme,
+> +}:
+> +materia-theme.overrideAttrs (oldAttrs: rec {
+> +  pname = "materia-theme-transparent";
+> +  version = "20210322";
 
-`page_poison=1` has come up as a suboptimal option to be setting in conjunction with the hardened kernel we use before, in https://github.com/NixOS/nixpkgs/issues/90704. Perhaps it would be worth trying to address that in the hopes that it may accidentally fix this issue. Failing that, did this work for you previously and then break? If so, I suspect that it will probably take a `git bisect` over Nixpkgs (remember to use `--first-parent`) to find out why.
+Just wondering, what does the prefix exactly mean? I get changing the date (that was just copied from the upstream nixpkgs materia-theme). Thanks for the suggestions.

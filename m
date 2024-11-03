@@ -1,43 +1,52 @@
-From: "nartsisss" <nartsiss+git@proton.me>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] matugen: use new darwin sdk pattern
-Date: Sun, 03 Nov 2024 21:36:28 +0000
-Message-ID: <353507.patch.478934a2a5e3@nixpkgs.nixlore.dev>
-In-Reply-To: <353507@nixpkgs.nixlore.dev>
-References: <353507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] linux_xanmod, linux_xanmod_latest: 2024-11-01
+Date: Sun, 03 Nov 2024 21:41:13 +0000
+Message-ID: <353508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353507/commits/478934a2a5e314eaf15913c89b13a51ebb4c8e33
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353508
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matugen/package.nix | 7 -------
- 1 file changed, 7 deletions(-)
+Upstream archived Github Repo so we need to switch to Gitlab as Source, the website did link to GitLab since a longer time anyways.
+In addition i thought that applying nixfmt now might be a good idea, when not just bumping (but having a trivial change).
 
-diff --git a/pkgs/by-name/ma/matugen/package.nix b/pkgs/by-name/ma/matugen/package.nix
-index afef4c26eda2..1a67c6cd51f7 100644
---- a/pkgs/by-name/ma/matugen/package.nix
-+++ b/pkgs/by-name/ma/matugen/package.nix
-@@ -2,8 +2,6 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
--  stdenv,
--  darwin,
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -19,11 +17,6 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoHash = "sha256-FwQhhwlldDskDzmIOxhwRuUv8NxXCxd3ZmOwqcuWz64=";
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
--    darwin.apple_sdk.frameworks.Security
--    darwin.apple_sdk.frameworks.SystemConfiguration
--  ];
--
-   meta = {
-     description = "Material you color generation tool";
-     homepage = "https://github.com/InioX/matugen";
+------
+~Still building~ ~Still needs testing but maybe someone already wants to cherry-pick or so.~
+lts variant lgtm
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353508
+base-commit: b6b1e9774eb456e645418e204410ffad865a0cfc

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python312Packages.pytest-django:_4.8.0_->_4.9.0?= =?utf-8?q?,_drop_pytest-xdist_du=E2=80=A6?=
-Date: Sun, 03 Nov 2024 20:09:21 +0000
-Message-ID: <352235.merged.1730664561@nixpkgs.nixlore.dev>
-In-Reply-To: <352235@nixpkgs.nixlore.dev>
-References: <352235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: fix darwin builds
+Date: Sun, 03 Nov 2024 20:22:13 +0000
+Message-ID: <352305.c2453565239@nixpkgs.nixlore.dev>
+In-Reply-To: <352305@nixpkgs.nixlore.dev>
+References: <352305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352235
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352305#issuecomment-2453565239
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 827cb3e3d6ba68eeba17d636884eabb70f7f928b.
+We can address musl separately later. It's going to be a bit of work.

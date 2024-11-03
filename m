@@ -1,15 +1,29 @@
-From: "spl3g" <spl3g@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spmp: init at 0.3.2
-Date: Sat, 02 Nov 2024 12:01:21 +0000
-Message-ID: <324814.c2452967682@nixpkgs.nixlore.dev>
-In-Reply-To: <324814@nixpkgs.nixlore.dev>
-References: <324814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parlay: init at 0.6.0
+Date: Sun, 03 Nov 2024 19:31:07 +0000
+Message-ID: <324684.rc1827050702@nixpkgs.nixlore.dev>
+In-Reply-To: <324684.patch.706960ceec6e@nixpkgs.nixlore.dev>
+References: <324684@nixpkgs.nixlore.dev> <324684.patch.706960ceec6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324814#issuecomment-2452967682
-X-GitHub-Login: spl3g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324684#discussion_r1827050702
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i think, i did something wrong there
+> diff --git a/pkgs/by-name/pa/parlay/package.nix b/pkgs/by-name/pa/parlay/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-Eo5MgdISiwbaJFg5XHAwe5x3D8GmgzswYmcUG4gvaQk=";
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Enriches SBOMs with data from third party services ";
+
+```suggestion
+    description = "Enriches SBOMs with data from third party services";
+```

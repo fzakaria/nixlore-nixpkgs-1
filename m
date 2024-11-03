@@ -1,43 +1,15 @@
-From: "deinferno" <14363193+deinferno@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polybar: remove references to cc before makeWrapper
-Date: Sun, 03 Nov 2024 15:49:14 +0000
-Message-ID: <353419.patch.3b48a63ac5d4@nixpkgs.nixlore.dev>
-In-Reply-To: <353419@nixpkgs.nixlore.dev>
-References: <353419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix custom hardening settings when using `__structuredAttrs = true;`
+Date: Sun, 03 Nov 2024 15:51:14 +0000
+Message-ID: <353142.c2453474366@nixpkgs.nixlore.dev>
+In-Reply-To: <353142@nixpkgs.nixlore.dev>
+References: <353142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353419/commits/3b48a63ac5d4b3c6fbd630d9b5c5958765a5d64d
-X-GitHub-Login: deinferno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353142#issuecomment-2453474366
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polybar/package.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/po/polybar/package.nix b/pkgs/by-name/po/polybar/package.nix
-index 520b7753d3f0..ab3bf1e8e691 100644
---- a/pkgs/by-name/po/polybar/package.nix
-+++ b/pkgs/by-name/po/polybar/package.nix
-@@ -90,15 +90,12 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteAllInPlace src/utils/file.cpp
-   '';
- 
--  postInstall =
--    lib.optionalString i3Support ''
--      wrapProgram $out/bin/polybar \
--        --prefix PATH : "${i3}/bin"
--    '';
--
--  postFixup = ''
-+  postInstall = ''
-     remove-references-to -t ${stdenv.cc} $out/bin/polybar
--  '';
-+  '' + (lib.optionalString i3Support ''
-+    wrapProgram $out/bin/polybar \
-+      --prefix PATH : "${i3}/bin"
-+  '');
- 
-   meta = with lib; {
-     homepage = "https://polybar.github.io/";
+This reminded me that I'd really love to get the faster `uniq` parts of  #119286 into lib so that I'd feel comfortable using unique filters more extensively in the hardening flags so we end up with a normalized result in `NIX_HARDENING_ENABLE`. This could avoid rebuilds arising from e.g. specifying a flag in `hardeningEnable` that's already enabled by default or adding one that's not supported on the platform to `hardeningDisable`.

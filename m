@@ -1,53 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mmengine: fix test
-Date: Sun, 03 Nov 2024 17:41:28 +0000
-Message-ID: <353442.c2453507790@nixpkgs.nixlore.dev>
-In-Reply-To: <353442@nixpkgs.nixlore.dev>
-References: <353442@nixpkgs.nixlore.dev>
+Subject: Re: Trouble running Squeekboard under SwayWM
+Date: Sun, 03 Nov 2024 17:41:41 +0000
+Message-ID: <353415.c2453507845@nixpkgs.nixlore.dev>
+In-Reply-To: <353415@nixpkgs.nixlore.dev>
+References: <353415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353442#issuecomment-2453507790
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353415#issuecomment-2453507845
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+That's normal, you have to 
+```
+busctl call --user sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 SetVisible b true
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+busctl call --user sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 SetVisible b false
+```
 
-Command: `nixpkgs-review pr 353442`
+To unhide and hide the it
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python311Packages.mmcv
-- python311Packages.mmcv.dist
-- python311Packages.mmengine
-- python311Packages.mmengine.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 8 packages marked as broken and skipped:
-
-- python311Packages.mmcv
-- python311Packages.mmcv.dist
-- python311Packages.mmengine
-- python311Packages.mmengine.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+See https://gitlab.gnome.org/World/Phosh/squeekboard#running for other methods

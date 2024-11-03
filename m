@@ -1,49 +1,69 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.mmengine: fix test
-Date: Sun, 03 Nov 2024 17:27:24 +0000
-Message-ID: <353442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.mmengine: fix test
+Date: Sun, 03 Nov 2024 17:27:25 +0000
+Message-ID: <353442.patch.6ff04391d6c0@nixpkgs.nixlore.dev>
+In-Reply-To: <353442@nixpkgs.nixlore.dev>
+References: <353442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353442/commits/6ff04391d6c0abbdf90914f24278d844a89a7c00
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Re-enable "broken" tests by fetching the necessary patch upstream.
-
-Context: https://github.com/open-mmlab/mmengine/issues/1575, https://github.com/open-mmlab/mmengine/pull/1589
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/mmengine/default.nix       | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353442
-base-commit: a4b998dab9a272e0703a05ae06751bc973a27eee
+diff --git a/pkgs/development/python-modules/mmengine/default.nix b/pkgs/development/python-modules/mmengine/default.nix
+index bd3f1e2daa5d..78d3198e4155 100644
+--- a/pkgs/development/python-modules/mmengine/default.nix
++++ b/pkgs/development/python-modules/mmengine/default.nix
+@@ -48,6 +48,13 @@ buildPythonPackage rec {
+       url = "https://github.com/open-mmlab/mmengine/commit/4c22f78cdea2981a2b48a167e9feffe4721f8901.patch";
+       hash = "sha256-k+IFLeqTEVUGGiqmZg56LK64H/UTvpGN20GJT59wf4A=";
+     })
++    (fetchpatch2 {
++      # Bug reported upstream in https://github.com/open-mmlab/mmengine/issues/1575
++      # PR: https://github.com/open-mmlab/mmengine/pull/1589
++      name = "adapt-to-pytest-breaking-change";
++      url = "https://patch-diff.githubusercontent.com/raw/open-mmlab/mmengine/pull/1589.patch";
++      hash = "sha256-lyKf1GCLOPMpDttJ4s9hbATIGCVkiQhtyLfH9WzMWrw=";
++    })
+   ];
+ 
+   build-system = [ setuptools ];
+@@ -64,7 +71,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
+-    # bitsandbytes (broken as of 2024-07-06)
++    bitsandbytes
+     coverage
+     dvclive
+     lion-pytorch
+@@ -77,7 +84,7 @@ buildPythonPackage rec {
+ 
+   preCheck =
+     ''
+-      export HOME=$TMPDIR
++      export HOME=$(mktemp -d)
+     ''
+     # Otherwise, the backprop hangs forever. More precisely, this exact line:
+     # https://github.com/open-mmlab/mmengine/blob/02f80e8bdd38f6713e04a872304861b02157905a/tests/test_runner/test_activation_checkpointing.py#L46
+@@ -95,14 +102,6 @@ buildPythonPackage rec {
+     "tests/test_runner/test_activation_checkpointing.py"
+     # missing dependencies
+     "tests/test_visualizer/test_vis_backend.py"
+-    # Tests are outdated (runTest instead of run_test)
+-    "mmengine/testing/_internal"
+-    "tests/test_dist/test_dist.py"
+-    "tests/test_dist/test_utils.py"
+-    "tests/test_hooks/test_sync_buffers_hook.py"
+-    "tests/test_model/test_wrappers/test_model_wrapper.py"
+-    "tests/test_optim/test_optimizer/test_optimizer.py"
+-    "tests/test_optim/test_optimizer/test_optimizer_wrapper.py"
+   ];
+ 
+   disabledTests = [

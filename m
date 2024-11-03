@@ -1,55 +1,27 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "MathiasSven" <MathiasSven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/actual: init at 24.10.1
-Date: Sun, 03 Nov 2024 15:45:16 +0000
-Message-ID: <347825.c2453472246@nixpkgs.nixlore.dev>
-In-Reply-To: <347825@nixpkgs.nixlore.dev>
-References: <347825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-sim: init at 0.3.5
+Date: Sun, 03 Nov 2024 18:25:48 +0000
+Message-ID: <347640.rc1827038426@nixpkgs.nixlore.dev>
+In-Reply-To: <347640.rc1795532089@nixpkgs.nixlore.dev>
+References: <347640@nixpkgs.nixlore.dev> <347640.rc1795532089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347825#issuecomment-2453472246
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347640#discussion_r1827038426
+X-GitHub-Login: MathiasSven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```diff
-diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
-index c2daf4ea2060..c3284a8e3381 100644
---- a/pkgs/by-name/ac/actual-server/package.nix
-+++ b/pkgs/by-name/ac/actual-server/package.nix
-@@ -9,14 +9,15 @@
-   nodejs,
-   yarn,
-   nixosTests,
-+  nix-update-script,
- }:
- let
--  version = "24.10.1";
-+  version = "24.11.0";
-   src = fetchFromGitHub {
-     owner = "actualbudget";
-     repo = "actual-server";
-     rev = "v${version}";
--    hash = "sha256-VJAD+lNamwuYmiPJLXkum6piGi5zLOHBp8cUeZagb4s=";
-+    hash = "sha256-tEanuY2GRufLbyjkhwFcsn8Nl3wlf/PbVJjzJfTTk7g=";
-   };
- 
-   # We cannot use fetchYarnDeps because that doesn't support yarn2/berry
-@@ -72,7 +73,7 @@ let
- 
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
--    outputHash = "sha256-eNpOS21pkamugoYVhzsEnstxeVN/J06yDZcshfr0Ek4=";
-+    outputHash = "sha256-yda1GdnPRHOoaJzkGz755Lm9/J60lFDsVvBgf/2e+3I=";
-   };
- in
- stdenv.mkDerivation {
-@@ -101,6 +102,7 @@ stdenv.mkDerivation {
-   passthru = {
-     inherit offlineCache;
-     tests = nixosTests.actual;
-+    passthru.updateScript = nix-update-script { };
-   };
- 
-   meta = {
-```
+> diff --git a/pkgs/development/python-modules/git-sim/default.nix b/pkgs/development/python-modules/git-sim/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    for shell in bash fish zsh; do
+> +      $out/bin/git-sim --show-completion $shell > git-sim.$shell
+> +      installShellCompletion git-sim.$shell
+> +    done
+> +
+> +    ln -s ${git-dummy}/bin/git-dummy $out/bin/
+
+It was to honour upstream's expectation that installing `git-sim` includes `git-dummy`

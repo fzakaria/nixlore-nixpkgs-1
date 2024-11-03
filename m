@@ -1,33 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] buildPythonPackage, buildPythonApplication: support `__structuredAttrs = true`
-Date: Sun, 03 Nov 2024 14:42:25 +0000
-Message-ID: <347194.rc1826997502@nixpkgs.nixlore.dev>
-In-Reply-To: <347194.rc1821551348@nixpkgs.nixlore.dev>
-References: <347194@nixpkgs.nixlore.dev> <347194.rc1821551348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phosh: 0.41.1 -> 0.44.0, phoc: 0.41.0 -> 0.44.0, squeekboard: 1.41.0 -> 1.43.1
+Date: Sun, 03 Nov 2024 20:53:37 +0000
+Message-ID: <347307.c2453573595@nixpkgs.nixlore.dev>
+In-Reply-To: <347307@nixpkgs.nixlore.dev>
+References: <347307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#discussion_r1826997502
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347307#issuecomment-2453573595
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/wrap.sh b/pkgs/development/interpreters/python/wrap.sh
-> @@ -71,26 +75,20 @@ wrapPythonProgramsIn() {
-> [...]
-> -                        local -a user_args="(${makeWrapperArgs:-})"
-> -                    fi
-> -
-> -                    local -a wrapProgramArgs=("${wrap_args[@]}" "${user_args[@]}")
-> +                    # If makeWrapperArgs is IFS-separated string,
-> +                    # Bash-expand it for compatibility purposes.
-> +                    expandStringAndConcatTo wrapProgramArgs makeWrapperArgs
-> +                    echoCmd 'wrapProgram args' "${wrapProgramArgs[@]}"
+@donovanglover, in the test logs it says there was a problem with `phosh-mobile-settings`.
 
-Note, how the line in the original code for structuredAttrs / arrays has the quotes and parens flipped, thus no eval:
+It was looking for the text ["Tweak advanced mobile settings"](https://github.com/donovanglover/nixpkgs/blob/3a7155f3633998db8589b1afcd8304b2e387bf83/nixos/tests/phosh.nix#L76) to appear on screen, after typing ["mobile setting"](https://github.com/donovanglover/nixpkgs/blob/3a7155f3633998db8589b1afcd8304b2e387bf83/nixos/tests/phosh.nix#L70) at the home screen.
 
-```
-local -a user_args=("${makeWrapperArgs[@]}")
-```
-
-Overall, my conclusion is: We should leave the `python/wrap.sh` hook alone for now. It already considers structuredAttrs and deals with them properly, imho (i.e. no eval + preserving spaces). Thus, to move us closer to structuredAttrs-by-default we'll need to go fix all those packages using `makeWrapperArgs`. And only when we have fixed those, we can maybe do something about the eval behavior here.
+Do those steps work for you? Perhaps some strings need to be updated in the tests?

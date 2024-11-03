@@ -1,52 +1,63 @@
 From: "Libadoxon" <Libadoxon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Adding some new vim plugins
-Date: Sun, 03 Nov 2024 00:27:27 +0000
-Message-ID: <353253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] vimPlugins.cmp-vimtex: init at 2024-08-06
+Date: Sun, 03 Nov 2024 00:27:28 +0000
+Message-ID: <353253.patch.c161f6939574@nixpkgs.nixlore.dev>
+In-Reply-To: <353253@nixpkgs.nixlore.dev>
+References: <353253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353253/commits/c161f69395749989a016a2abb726e579e394a96b
 X-GitHub-Login: Libadoxon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added following (neo)vim plugins:
-- [cmp-vimtex](https://github.com/micangl/cmp-vimtex)
-- [luasnip-latex-snippets-nvim](https://github.com/evesdropper/luasnip-latex-snippets.nvim)
-- [follow-md-links-nvim](https://github.com/jghauser/follow-md-links.nvim)
-- [typst-conceal-vim](https://github.com/MrPicklePinosaur/typst-conceal.vim)
-- [typst-preview-nvim](https://github.com/chomosuke/typst-preview.nvim)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  3 ++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353253
-base-commit: b4cca74d1b67f45b3dadf0f7e9a868645615251d
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 50049f7c825d..7655d5b031d7 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -18791,4 +18791,16 @@ final: prev:
+     };
+     meta.homepage = "https://github.com/Chaitanyabsprip/fastaction.nvim/";
+   };
++
++  cmp-vimtex = buildVimPlugin {
++    pname = "cmp-vimtex";
++    version = "2024-08-06";
++    src = fetchFromGitHub {
++      owner = "micangl";
++      repo = "cmp-vimtex";
++      rev = "5283bf9108ef33d41e704027b9ef22437ce7a15b";
++      sha256 = "pD2dPdpyn5A/uwonDdAxCX138yBeDqbXDdlG/IKjVTU=";
++    };
++    meta.homepage = "https://github.com/micangl/cmp-vimtex/";
++  };
+ }
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 68ff2fb9321f..3797c9da3afe 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -182,6 +182,7 @@ https://github.com/andersevenrud/cmp-tmux/,,
+ https://github.com/ray-x/cmp-treesitter/,,
+ https://github.com/lukas-reineke/cmp-under-comparator/,,
+ https://github.com/dmitmel/cmp-vim-lsp/,HEAD,
++https://github.com/micangl/cmp-vimtex/,HEAD,
+ https://github.com/pontusk/cmp-vimwiki-tags/,HEAD,
+ https://github.com/hrsh7th/cmp-vsnip/,,
+ https://github.com/tamago324/cmp-zsh/,HEAD,
+@@ -774,9 +775,9 @@ https://github.com/yorickpeterse/nvim-pqf/,HEAD,
+ https://github.com/jamestthompson3/nvim-remote-containers/,HEAD,
+ https://github.com/olrtg/nvim-rename-state/,HEAD,
+ https://github.com/chrisgrieser/nvim-rip-substitute/,,
++https://github.com/chrisgrieser/nvim-scissors/,HEAD,
+ https://github.com/petertriho/nvim-scrollbar/,HEAD,
+ https://github.com/dstein64/nvim-scrollview/,,
+-https://github.com/chrisgrieser/nvim-scissors,HEAD,
+ https://github.com/s1n7ax/nvim-search-and-replace/,HEAD,
+ https://github.com/garymjr/nvim-snippets/,,
+ https://github.com/dcampos/nvim-snippy/,HEAD,

@@ -1,31 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pdm: relax hishel
-Date: Sun, 03 Nov 2024 12:57:15 +0000
-Message-ID: <353363.patch.9204a583f5d6@nixpkgs.nixlore.dev>
-In-Reply-To: <353363@nixpkgs.nixlore.dev>
-References: <353363@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_portmod_2.6.2_=E2=86=92_2.8.0?=
+Date: Sun, 03 Nov 2024 12:59:22 +0000
+Message-ID: <353250.c2453419525@nixpkgs.nixlore.dev>
+In-Reply-To: <353250@nixpkgs.nixlore.dev>
+References: <353250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353363/commits/9204a583f5d6df2049b7243cf0ac7d4bfeb9af87
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353250#issuecomment-2453419525
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pd/pdm/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+So, here is my change: https://github.com/NixOS/nixpkgs/pull/353324 and it’s somewhat awkward, but it appears @zimward had also made an update at https://github.com/NixOS/nixpkgs/pull/353046
 
-diff --git a/pkgs/by-name/pd/pdm/package.nix b/pkgs/by-name/pd/pdm/package.nix
-index a7b7f26f17a9..b8b43dc9f7f3 100644
---- a/pkgs/by-name/pd/pdm/package.nix
-+++ b/pkgs/by-name/pd/pdm/package.nix
-@@ -22,6 +22,8 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-xgwIPHlTtmgCNN4R6/BJsqmI9hbA0wFAiq4YCa+r/UM=";
-   };
- 
-+  pythonRelaxDeps = [ "hishel" ];
-+
-   nativeBuildInputs = [ installShellFiles ];
- 
-   build-system = with python3.pkgs; [
+@zimward are you fine if you we focus on merging my PR? (I’ve done solid testing that it works well with graphical-overhauls and i-hearts-vanilla-director-cut)

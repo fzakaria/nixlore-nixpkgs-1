@@ -1,45 +1,82 @@
-From: "aktaboot" <aktaboot@users.noreply.github.com>
+From: "aktaboot" <akhtaboot@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terminal-typeracer: 2.1.3 -> 2.1.5
-Date: Sun, 03 Nov 2024 21:17:05 +0000
-Message-ID: <353503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terminal-typeracer: 2.1.3 -> 2.1.5
+Date: Sun, 03 Nov 2024 21:17:06 +0000
+Message-ID: <353503.patch.713e0ff3c5dc@nixpkgs.nixlore.dev>
+In-Reply-To: <353503@nixpkgs.nixlore.dev>
+References: <353503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353503/commits/713e0ff3c5dcce0b47a74d08e5965bdba40258d8
 X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/terminal-typeracer/default.nix       | 40 ++++++++++++-------
+ 1 file changed, 25 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353503
-base-commit: ae8c3f20687c8a9cff4c3d5f75611994daa31c38
+diff --git a/pkgs/applications/misc/terminal-typeracer/default.nix b/pkgs/applications/misc/terminal-typeracer/default.nix
+index ec2cda0c164c..43ac338f3187 100644
+--- a/pkgs/applications/misc/terminal-typeracer/default.nix
++++ b/pkgs/applications/misc/terminal-typeracer/default.nix
+@@ -1,34 +1,44 @@
+-{ lib
+-, stdenv
+-, fetchFromGitLab
+-, rustPlatform
+-, pkg-config
+-, libgit2
+-, openssl
+-, sqlite
+-, libiconv
+-, Security
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  rustPlatform,
++  pkg-config,
++  # libgit2,
++  openssl,
++  sqlite,
++  libiconv,
++  Security,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "terminal-typeracer";
+-  version = "2.1.3";
++  version = "2.1.5";
+ 
+   src = fetchFromGitLab {
+     owner = "ttyperacer";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-S3OW6KihRd6ReTWUXRb1OWC7+YoxehjFRBxcnJVgImU=";
++    hash = "sha256-7LKpOO+PVGGtFJh1dZW/n/zovTxxZbb2VQwzgmjZhIY=";
+   };
+ 
+-  cargoHash = "sha256-OwbFIbKB/arj+3gq2tfEq8yTKSUPBQNYJNzrWvDv4A4=";
++  cargoHash = "sha256-SpuZk/o25UpZcgRp4UueexAqvtRgzCN7JYW5Yj9w+0U=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ libgit2 openssl sqlite ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv Security ];
++  buildInputs =
++    [
++      openssl
++      sqlite
++      # libgit2
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      libiconv
++      Security
++    ];
+ 
+   OPENSSL_NO_VENDOR = 1;
+-  LIBGIT2_NO_VENDOR = 1;
++  LIBGIT2_NO_VENDOR = 0; # FIXME
+ 
+   meta = with lib; {
+     description = "Open source terminal based version of Typeracer written in rust";

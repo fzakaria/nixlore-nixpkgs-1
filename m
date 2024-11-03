@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php{81,82,83,84}Extensions.snmp: remove Darwin conditional
-Date: Sun, 03 Nov 2024 19:50:07 +0000
-Message-ID: <353479.r2411932125@nixpkgs.nixlore.dev>
-In-Reply-To: <353479@nixpkgs.nixlore.dev>
-References: <353479@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: azure-cli 2.65.0
+Date: Sun, 03 Nov 2024 19:50:33 +0000
+Message-ID: <353468.c2453556287@nixpkgs.nixlore.dev>
+In-Reply-To: <353468@nixpkgs.nixlore.dev>
+References: <353468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353479#pullrequestreview-2411932125
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353468#issuecomment-2453556287
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Did you try with latest unstable? unstable was just bumped and include the fix.

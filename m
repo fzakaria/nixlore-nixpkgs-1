@@ -1,30 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.sensoterra: init at 2.0.1
-Date: Sun, 03 Nov 2024 10:40:24 +0000
-Message-ID: <352336.c2453378916@nixpkgs.nixlore.dev>
-In-Reply-To: <352336@nixpkgs.nixlore.dev>
-References: <352336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] less: Fix withSecure regression
+Date: Sun, 03 Nov 2024 11:02:32 +0000
+Message-ID: <352298.r2411829604@nixpkgs.nixlore.dev>
+In-Reply-To: <352298@nixpkgs.nixlore.dev>
+References: <352298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352336#issuecomment-2453378916
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352298#pullrequestreview-2411829604
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM.
 
-Command: `nixpkgs-review pr 352336`
+Feel free to ping me once ofborg is done evaluating, and we can merge this.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.sensoterra
-- python311Packages.sensoterra
-- python311Packages.sensoterra.dist
-- python312Packages.sensoterra
-- python312Packages.sensoterra.dist
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>

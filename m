@@ -1,49 +1,52 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/22] python312Packages.invisible-watermark: use opencv-python
-Date: Sun, 03 Nov 2024 00:15:39 +0000
-Message-ID: <353249.patch.9e03a278f95c@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/22] python312Packages.grad-cam: use opencv-python
+Date: Sun, 03 Nov 2024 00:15:40 +0000
+Message-ID: <353249.patch.6ed4e0393eb8@nixpkgs.nixlore.dev>
 In-Reply-To: <353249@nixpkgs.nixlore.dev>
 References: <353249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353249/commits/9e03a278f95ca4e02771e6ea92bf780fdf413229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353249/commits/6ed4e0393eb8e42fb33b30742d3119346f315228
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/invisible-watermark/default.nix          | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/grad-cam/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/invisible-watermark/default.nix b/pkgs/development/python-modules/invisible-watermark/default.nix
-index 445774979df7..d7ad922cf538 100644
---- a/pkgs/development/python-modules/invisible-watermark/default.nix
-+++ b/pkgs/development/python-modules/invisible-watermark/default.nix
-@@ -4,7 +4,7 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/grad-cam/default.nix b/pkgs/development/python-modules/grad-cam/default.nix
+index 3700043f8eea..09c3473a2038 100644
+--- a/pkgs/development/python-modules/grad-cam/default.nix
++++ b/pkgs/development/python-modules/grad-cam/default.nix
+@@ -6,7 +6,7 @@
+   setuptools,
+   matplotlib,
+   numpy,
 -  opencv4,
 +  opencv-python,
+   pillow,
+   scikit-learn,
    torch,
-   onnx,
-   onnxruntime,
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
+@@ -27,11 +27,6 @@ buildPythonPackage rec {
+     hash = "sha256-q9PcG836Az+2o1XqeKNh0+z9GN9UGinmGyOAhD5B3Zw=";
+   };
  
-   propagatedBuildInputs =
-     [
--      opencv4
-+      opencv-python
-       torch
-       pillow
-       pywavelets
-@@ -42,8 +42,6 @@ buildPythonPackage rec {
-     ];
+-  postPatch = ''
+-    substituteInPlace requirements.txt\
+-      --replace "opencv-python" "opencv"
+-  '';
+-
+   nativeBuildInputs = [
+   ];
  
-   postPatch = ''
--    substituteInPlace setup.py \
--      --replace 'opencv-python>=4.1.0.25' 'opencv'
-     substituteInPlace imwatermark/rivaGan.py --replace \
-       'You can install it with pip: `pip install onnxruntime`.' \
-       'You can install it with an override: `python3Packages.invisible-watermark.override { withOnnx = true; };`.'
+@@ -46,7 +41,7 @@ buildPythonPackage rec {
+   dependencies = [
+     matplotlib
+     numpy
+-    opencv4
++    opencv-python
+     pillow
+     scikit-learn
+     torchvision

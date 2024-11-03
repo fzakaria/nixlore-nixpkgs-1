@@ -1,19 +1,21 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] frozen-bubble: fix build
-Date: Sun, 03 Nov 2024 11:37:54 +0000
-Message-ID: <353296.r2411835767@nixpkgs.nixlore.dev>
-In-Reply-To: <353296@nixpkgs.nixlore.dev>
-References: <353296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc94{5,6}: remove at 9.4.5 and 9.4.6, respectively
+Date: Sun, 03 Nov 2024 11:37:58 +0000
+Message-ID: <353347.r2411835779@nixpkgs.nixlore.dev>
+In-Reply-To: <353347@nixpkgs.nixlore.dev>
+References: <353347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353296#pullrequestreview-2411835767
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353347#pullrequestreview-2411835779
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM and can confirm it builds correctly now.
+I agree with this.
 
-Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
+**(But wait for branch off.)**
+
+Reviewed-by: maralorn <maralorn@users.noreply.github.com>

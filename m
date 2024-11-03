@@ -1,17 +1,23 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "laycookie" <laycookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] telegram-desktop (and forks): make webkitgtk optional, and update to latest version
-Date: Sun, 03 Nov 2024 23:04:59 +0000
-Message-ID: <353524.c2453610947@nixpkgs.nixlore.dev>
-In-Reply-To: <353524@nixpkgs.nixlore.dev>
-References: <353524@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Package_request:_Intel=C2=AE_VTune=E2=84=A2_Profiler?=
+Date: Sun, 03 Nov 2024 23:05:50 +0000
+Message-ID: <353528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353524#issuecomment-2453610947
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353528
+X-GitHub-Login: laycookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Done. materialgram is still broken, maybe also switch it to qt5?
+**Project description**
+Intel® VTune™ Profiler optimizes application performance, system performance, and system configuration for AI, HPC, cloud, IoT, media, storage, and more.
 
-Maybe... Another way is to switch tdesktop to ffmpeg_6 which should make tdesktop, materialgram and 64gram based on 5.7x build.
+**Metadata**
+* homepage URL: https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html
+* source URL:
+* license: Not sure but it is close sourced
+* platforms: windows, linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353528

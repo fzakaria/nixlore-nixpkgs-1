@@ -1,17 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: termscp
-Date: Sun, 03 Nov 2024 15:18:13 +0000
-Message-ID: <353401.c2453463630@nixpkgs.nixlore.dev>
-In-Reply-To: <353401@nixpkgs.nixlore.dev>
-References: <353401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: 0.78.0 -> 0.78.1, fix darwin build
+Date: Sun, 03 Nov 2024 15:20:29 +0000
+Message-ID: <353204.c2453464420@nixpkgs.nixlore.dev>
+In-Reply-To: <353204@nixpkgs.nixlore.dev>
+References: <353204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353401#issuecomment-2453463630
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353204#issuecomment-2453464420
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That should be fixed by #349034
+I'd very much avoid conditional patches, as these commits are meant to be in the next release for all platforms.
 
-It won't it needs to be updated to this commit: https://github.com/veeso/termscp/commit/e45c3d5b4ef64653e5b6cc4f3703e3b67514306d
+It actually looks that `fast-float` is required on all platforms instead of `stdenv.cc.isClang`: https://gitlab.gnome.org/GNOME/vte/-/blob/master/meson.build?ref_type=heads#L694

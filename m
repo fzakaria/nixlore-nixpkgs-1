@@ -1,27 +1,73 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: make webkitgtk dependency optional
-Date: Sun, 03 Nov 2024 17:16:07 +0000
-Message-ID: <353243.rc1827025982@nixpkgs.nixlore.dev>
-In-Reply-To: <353243.rc1827024447@nixpkgs.nixlore.dev>
-References: <353243@nixpkgs.nixlore.dev> <353243.rc1827024447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Adding some new vim plugins
+Date: Sun, 03 Nov 2024 17:19:52 +0000
+Message-ID: <353253.c2453502096@nixpkgs.nixlore.dev>
+In-Reply-To: <353253@nixpkgs.nixlore.dev>
+References: <353253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353243#discussion_r1827025982
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353253#issuecomment-2453502096
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/with-webkit.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/with-webkit.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    installPhase = ''
-> +      mkdir -p $out
-> +      cp -r ${telegram-desktop}/share $out
-> +      substituteInPlace $out/share/dbus-1/services/* --replace-fail ${telegram-desktop} $out
-> +    '';
-> +    postFixup = ''
-> +      mkdir -p $out/bin
-> +      makeBinaryWrapper {${telegram-desktop},$out}/bin/${telegram-desktop.meta.mainProgram} \
+## `nixpkgs-review` result
 
-Me neither, we can ignore the aesthetic issue with double wrapping for now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353253`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- vimPlugins.cmp-vimtex
+- vimPlugins.follow-md-links-nvim
+- vimPlugins.luasnip-latex-snippets-nvim
+- vimPlugins.typst-conceal-vim
+- vimPlugins.typst-preview-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- vimPlugins.cmp-vimtex
+- vimPlugins.follow-md-links-nvim
+- vimPlugins.luasnip-latex-snippets-nvim
+- vimPlugins.typst-conceal-vim
+- vimPlugins.typst-preview-nvim
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- vimPluginsUpdater
+
+  :white_check_mark: 5 packages built:
+
+- vimPlugins.cmp-vimtex
+- vimPlugins.follow-md-links-nvim
+- vimPlugins.luasnip-latex-snippets-nvim
+- vimPlugins.typst-conceal-vim
+- vimPlugins.typst-preview-nvim
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- vimPluginsUpdater
+
+  :white_check_mark: 5 packages built:
+
+- vimPlugins.cmp-vimtex
+- vimPlugins.follow-md-links-nvim
+- vimPlugins.luasnip-latex-snippets-nvim
+- vimPlugins.typst-conceal-vim
+- vimPlugins.typst-preview-nvim

@@ -1,17 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "misaelaguayo" <misaelaguayo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Non deterministic build failure: zynaddsubfx
-Date: Sun, 03 Nov 2024 22:34:19 +0000
-Message-ID: <353482.c2453602073@nixpkgs.nixlore.dev>
-In-Reply-To: <353482@nixpkgs.nixlore.dev>
-References: <353482@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: azure-cli 2.65.0
+Date: Sun, 03 Nov 2024 22:36:04 +0000
+Message-ID: <353468.c2453602595@nixpkgs.nixlore.dev>
+In-Reply-To: <353468@nixpkgs.nixlore.dev>
+References: <353468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353482#issuecomment-2453602073
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353468#issuecomment-2453602595
+X-GitHub-Login: misaelaguayo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wait a second, this was fixed about a year ago: https://github.com/zynaddsubfx/zynaddsubfx/commit/ef392d964724236d7c845ff0e5529eed077fbe98
-
-It's just not in the latest release. I think I might just backport the fix for the test then.
+Ahh, got it. I was on `nixpkgs-unstable` which doesn't have that change yet but i've switched over to `nixos-unstable`. Thanks! I think this ticket can be closed, so I'll do that now

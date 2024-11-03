@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {bloom,tailor}: drop
-Date: Sun, 03 Nov 2024 13:26:16 +0000
-Message-ID: <353156.merged.1730640376@nixpkgs.nixlore.dev>
-In-Reply-To: <353156@nixpkgs.nixlore.dev>
-References: <353156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neatvnc: move to by-name, build with ffmpeg_6
+Date: Sun, 03 Nov 2024 13:26:54 +0000
+Message-ID: <353365.c2453427921@nixpkgs.nixlore.dev>
+In-Reply-To: <353365@nixpkgs.nixlore.dev>
+References: <353365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353156
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353365#issuecomment-2453427921
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8502cd95aa53b2b04005d66ea0c23d0610fb2f21.
+Oops, we got three of these....

@@ -1,42 +1,48 @@
-From: "Jan Votava" <votava@deployment.cz>
+From: "aria-dos" <aria-dos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timoni: 0.22.0 -> 0.22.1
-Date: Sun, 03 Nov 2024 15:30:20 +0000
-Message-ID: <353414.patch.77057c0c61db@nixpkgs.nixlore.dev>
-In-Reply-To: <353414@nixpkgs.nixlore.dev>
-References: <353414@nixpkgs.nixlore.dev>
+Subject: Trouble running Squeekboard under SwayWM
+Date: Sun, 03 Nov 2024 15:30:31 +0000
+Message-ID: <353415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353414/commits/77057c0c61db62e7c6177b0e78c0952b32472676
-X-GitHub-Login: janvotava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353415
+X-GitHub-Login: aria-dos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/timoni/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Squeekboard fails to appear when invoked.
 
-diff --git a/pkgs/applications/networking/cluster/timoni/default.nix b/pkgs/applications/networking/cluster/timoni/default.nix
-index 965a5a5c9a75..26be204a06f3 100644
---- a/pkgs/applications/networking/cluster/timoni/default.nix
-+++ b/pkgs/applications/networking/cluster/timoni/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "timoni";
--  version = "0.22.0";
-+  version = "0.22.1";
- 
-   src = fetchFromGitHub {
-     owner = "stefanprodan";
-     repo = "timoni";
-     rev = "v${version}";
--    hash = "sha256-g0B5UbveQ6KYqfXGF5bsGJfUuZ3q1TNEaC1GwtNAig8=";
-+    hash = "sha256-bztaG+agcByiIFR4vp0QCDzL9AvLJoZRyMjwSggtwio=";
-   };
- 
--  vendorHash = "sha256-XeqHETKWw74edsWCOKC+bhIt0NZz5mgrTShoQk1hb5Y=";
-+  vendorHash = "sha256-VHR5eQWC5e45ZcpCunrUPdvFKMETRZxHLZnl7FbyFcI=";
- 
-   subPackages = [ "cmd/timoni" ];
-   nativeBuildInputs = [ installShellFiles ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `pkgs.squeekboard`. (Add `pkgs.squeekboard` to `environment.systemPackages` in `configuration.nix`. Have `nixos-rebuild switch` pass.)
+2. Run `squeekboard` in the terminal.
+3. Have it print the output below, then hang.
+```sh
+** (squeekboard:53082): WARNING **: 15:52:43.339: No system layout present
+
+** (squeekboard:53082): WARNING **: 15:52:43.340: Could not register to session manager: Cannot invoke method; proxy is for the well-known name org.gnome.SessionManager without an owner, and proxy was constructed with the G_DBUS_PROXY_FLAGS_DO_NOT_AUTO_START flag
+```
+### Expected behavior
+A clear and concise description of what you expected to happen.
+1. Install `pkgs.squeekboard`.
+2. Run `squeekboard` in the terminal.
+3. The squeekboard virtual keyboard displays on the screen. 
+
+### Additional context
+Running NixOS + SwayWM with greetd as greeter.
+[Also posted here in the squeekboard repo.](https://gitlab.gnome.org/World/Phosh/squeekboard/-/issues/426)
+
+### Notify maintainers
+@artturin
+@tomfitzhenry
+
+### Metadata
+- system: `"x86_64-linux"`
+- host os: `Linux 6.6.58, NixOS, 24.05 (Uakari), 24.05.6043.64b80bfb316b`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Lix, like Nix) 2.91.1`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353415

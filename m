@@ -1,47 +1,47 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/22] python310Packages.bpycv: use opencv-python
-Date: Sun, 03 Nov 2024 00:15:30 +0000
-Message-ID: <353249.patch.a6640c450c06@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/22] python312Packages.layoutparser: use opencv-python
+Date: Sun, 03 Nov 2024 00:15:31 +0000
+Message-ID: <353249.patch.542ca9b9aba7@nixpkgs.nixlore.dev>
 In-Reply-To: <353249@nixpkgs.nixlore.dev>
 References: <353249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353249/commits/a6640c450c06a2a1b6f2bfdb445708af8ff4b63b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353249/commits/542ca9b9aba714a597a08c18b815b54710ec4e81
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bpycv/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/layoutparser/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bpycv/default.nix b/pkgs/development/python-modules/bpycv/default.nix
-index e4ad37696e25..923c4d0ced49 100644
---- a/pkgs/development/python-modules/bpycv/default.nix
-+++ b/pkgs/development/python-modules/bpycv/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/layoutparser/default.nix b/pkgs/development/python-modules/layoutparser/default.nix
+index 4a6c983e75ab..e6c5fcda855c 100644
+--- a/pkgs/development/python-modules/layoutparser/default.nix
++++ b/pkgs/development/python-modules/layoutparser/default.nix
+@@ -4,7 +4,7 @@
    fetchFromGitHub,
-   fetchPypi,
-   minexr,
+   # build inputs
+   numpy,
 -  opencv4,
 +  opencv-python,
-   requests,
-   runCommand,
-   zcs,
-@@ -29,14 +29,10 @@ buildPythonPackage rec {
-     minexr
-     zcs
-     requests
--    opencv4
-+    opencv-python
-     boxx
-   ];
+   scipy,
+   pandas,
+   pillow,
+@@ -54,14 +54,9 @@ buildPythonPackage {
+     hash = "sha256-qBzcIUmgnGy/Xn/B+7UrLrRhCvCkapL+ymqGS2sMVgA=";
+   };
  
 -  postPatch = ''
--    sed -i 's/opencv-python//g' requirements.txt
+-    substituteInPlace setup.py \
+-      --replace "opencv-python" "opencv"
 -  '';
 -
-   # pythonImportsCheck = [ "bpycv" ]; # this import depends on bpy that is only available inside blender
-   doCheck = false;
- 
+   propagatedBuildInputs = [
+     numpy
+-    opencv4
++    opencv-python
+     scipy
+     pandas
+     pillow

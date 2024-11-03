@@ -1,42 +1,99 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] makima: 0.9.3 -> 0.9.4
-Date: Sun, 03 Nov 2024 02:56:16 +0000
-Message-ID: <353267.patch.ff8d740e864d@nixpkgs.nixlore.dev>
-In-Reply-To: <353267@nixpkgs.nixlore.dev>
-References: <353267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] python312Packages.opencv-python: init at 4.9.0
+Date: Sun, 03 Nov 2024 03:02:27 +0000
+Message-ID: <353249.c2453273811@nixpkgs.nixlore.dev>
+In-Reply-To: <353249@nixpkgs.nixlore.dev>
+References: <353249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353267/commits/ff8d740e864d0f2ce73e74a3bc625f05155d8308
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353249#issuecomment-2453273811
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/makima/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 353249` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ma/makima/package.nix b/pkgs/by-name/ma/makima/package.nix
-index 804eecde7685..678d5ff9d064 100644
---- a/pkgs/by-name/ma/makima/package.nix
-+++ b/pkgs/by-name/ma/makima/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec{
-   pname = "makima";
--  version = "0.9.3";
-+  version = "0.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "cyber-sushi";
-     repo = "makima";
-     rev = "v${version}";
--    hash = "sha256-esZCFMeIRoafR7vQbnyf3Mo18trVZdIy9rvAvTHfrLA=";
-+    hash = "sha256-cmn86ocN8DwxS9WpcHxWMjuFPAMmM60Q6jmyeBmdrPg=";
-   };
- 
--  cargoHash = "sha256-NXiK+cimQaYpzY3WSHUlYUWcXOLWQ5TwGuZKh+OB+go=";
-+  cargoHash = "sha256-/eM+clDZRlvfFa1eEwLo8CKEvnOq5CW19RNvbEbxVE8=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ udev ];
+  6 packages failed to build:
+
+- python311Packages.deepface
+- python311Packages.deepface.dist
+- python311Packages.ffcv
+- python311Packages.ffcv.dist
+- python311Packages.mtcnn
+- python311Packages.mtcnn.dist
+
+  72 packages built:
+
+- deface
+- deface.dist
+- immich-machine-learning
+- immich-machine-learning.dist
+- manim (python312Packages.manim)
+- manim-slides
+- manim-slides.dist
+- manim.dist (python312Packages.manim.dist)
+- mavproxy
+- mavproxy.dist
+- mokuro
+- mokuro.dist
+- open-webui
+- open-webui.dist
+- python311Packages.albucore
+- python311Packages.albucore.dist
+- python311Packages.albumentations
+- python311Packages.albumentations.dist
+- python311Packages.grad-cam
+- python311Packages.grad-cam.dist
+- python311Packages.imagecorruptions
+- python311Packages.imagecorruptions.dist
+- python311Packages.imantics
+- python311Packages.imantics.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.invisible-watermark
+- python311Packages.invisible-watermark.dist
+- python311Packages.layoutparser
+- python311Packages.layoutparser.dist
+- python311Packages.manim
+- python311Packages.manim-slides
+- python311Packages.manim-slides.dist
+- python311Packages.manim.dist
+- python311Packages.opencv-python
+- python311Packages.opencv-python.dist
+- python311Packages.pdf2docx
+- python311Packages.pdf2docx.dist
+- python311Packages.qudida
+- python311Packages.qudida.dist
+- python311Packages.rapidocr-onnxruntime
+- python311Packages.rapidocr-onnxruntime.dist
+- python311Packages.videocr
+- python311Packages.videocr.dist
+- python312Packages.albucore
+- python312Packages.albucore.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.grad-cam
+- python312Packages.grad-cam.dist
+- python312Packages.imagecorruptions
+- python312Packages.imagecorruptions.dist
+- python312Packages.imantics
+- python312Packages.imantics.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.invisible-watermark
+- python312Packages.invisible-watermark.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.manim-slides
+- python312Packages.manim-slides.dist
+- python312Packages.opencv-python
+- python312Packages.opencv-python.dist
+- python312Packages.pdf2docx
+- python312Packages.pdf2docx.dist
+- python312Packages.qudida
+- python312Packages.qudida.dist
+- python312Packages.rapidocr-onnxruntime
+- python312Packages.rapidocr-onnxruntime.dist
+- python312Packages.videocr
+- python312Packages.videocr.dist

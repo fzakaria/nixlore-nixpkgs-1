@@ -1,17 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuisky: init at 0.1.3
-Date: Sun, 03 Nov 2024 09:45:28 +0000
-Message-ID: <353202.r2411806085@nixpkgs.nixlore.dev>
-In-Reply-To: <353202@nixpkgs.nixlore.dev>
-References: <353202@nixpkgs.nixlore.dev>
+Subject: Package request: ZathuraDbg
+Date: Sun, 03 Nov 2024 09:45:40 +0000
+Message-ID: <353321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353202#pullrequestreview-2411806085
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353321
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+A GUI open-source assembly emulator-based debugger. Mainly for reverse engineering and learning assembly. Under development, aims to support all major architecture. Powered by Unicorn, Capstone and Keystone Engine.
+
+**Metadata**
+
+* homepage URL: https://zathuradbg.github.io
+* source URL: https://github.com/ZathuraDbg/ZathuraDbg
+* license:
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353321

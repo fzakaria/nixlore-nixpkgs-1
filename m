@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: revise Darwin SDK documentation
-Date: Sun, 03 Nov 2024 17:30:16 +0000
-Message-ID: <353439.rc1827028243@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2024 17:30:23 +0000
+Message-ID: <353439.rc1827028275@nixpkgs.nixlore.dev>
 In-Reply-To: <353439.patch.b8b4cdc90390@nixpkgs.nixlore.dev>
 References: <353439@nixpkgs.nixlore.dev> <353439.patch.b8b4cdc90390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353439#discussion_r1827028243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353439#discussion_r1827028275
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,8 @@ Content-Transfer-Encoding: 8bit
 >  
 > -Some common issues when packaging software for Darwin:
 > +The Darwin `stdenv` differs from most other ones in nixpkgs in a few key ways. These differences reflect the default assumptions for building software on that platform. In many cases, you can ignore these differences because the software you are packaging is already written with them in mind. When you do that, write your derivation as normal. You don’t have to include any Darwin-specific special cases. The easiest way to know whether your derivation requires special handling for Darwin is to write it as if it doesn’t and see if it works. If it does, you’re done; skip the rest of this.
+>  
+> -- The Darwin `stdenv` uses clang instead of gcc. When referring to the compiler `$CC` or `cc` will work in both cases. Some builds hardcode gcc/g++ in their build scripts, that can usually be fixed with using something like `makeFlags = [ "CC=cc" ];` or by patching the build scripts.
+> +- Darwin uses clang by default instead of GCC. Packages that refer to `$CC` or `cc` should just work in most cases. Some packages may hardcode `gcc` or `g++`. You can usually fix that by setting `makeFlags = [ "CC=cc" "CXX=C++" ]`. If that does not work, you will have to patch the build scripts yourself to use the correct compiler for Darwin.
 
-nit: Nixpkgs
+nit: Clang

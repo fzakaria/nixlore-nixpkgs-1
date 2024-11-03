@@ -1,27 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] telegram-desktop (and forks): make webkitgtk optional, and update to latest version
-Date: Sun, 03 Nov 2024 22:52:05 +0000
-Message-ID: <353524.rc1827084925@nixpkgs.nixlore.dev>
-In-Reply-To: <353524.rc1827084795@nixpkgs.nixlore.dev>
-References: <353524@nixpkgs.nixlore.dev> <353524.rc1827084795@nixpkgs.nixlore.dev>
+Subject: Re: Non deterministic build failure: zynaddsubfx
+Date: Sun, 03 Nov 2024 22:52:26 +0000
+Message-ID: <353482.c2453607161@nixpkgs.nixlore.dev>
+In-Reply-To: <353482@nixpkgs.nixlore.dev>
+References: <353482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353524#discussion_r1827084925
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353482#issuecomment-2453607161
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-> @@ -0,0 +1,150 @@
-> [...]
-> +      jemalloc
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +      apple-sdk_15
-> +      libicns
-> +    ];
-> +
-> +  dontWrapQtApps = true;
+Hmm actually it's not so simple to backport, it requires updating one of the submodules too.
 
-If it's not set qtbase's setup hook would complain.
+@itepastra ~It seems like that patch ends up in an infinite loop, since it won't break if it succeeds~ Looks like you updated the condition. Although even with that change, I think a potentially hanging test would be worse than a failing test. Maybe it would be more reliable if we added a condition for the number of retries, but I think it'd be simpler to just disable it until the next release.

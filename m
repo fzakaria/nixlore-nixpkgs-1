@@ -1,17 +1,27 @@
 From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] light: fetch source from gitlab
-Date: Sun, 03 Nov 2024 09:05:04 +0000
-Message-ID: <344563.c2453335685@nixpkgs.nixlore.dev>
-In-Reply-To: <344563@nixpkgs.nixlore.dev>
-References: <344563@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2024 09:08:45 +0000
+Message-ID: <344563.rc1826926264@nixpkgs.nixlore.dev>
+In-Reply-To: <344563.patch.7edefa553108@nixpkgs.nixlore.dev>
+References: <344563@nixpkgs.nixlore.dev> <344563.patch.7edefa553108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344563#issuecomment-2453335685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344563#discussion_r1826926264
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good! For next time I'd encourage keeping the by-name move as a separate commit.
+> diff --git a/pkgs/by-name/li/light/package.nix b/pkgs/by-name/li/light/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    ./0001-define-light-loglevel-as-extern.patch
+> +  ];
+> +
+> +  # ensure udev rules can find the commands used
+> +  postPatch = ''
+> +    substituteInPlace 90-backlight.rules \
+> +      --replace-fail '/bin/chgrp' '${coreutils}/bin/chgrp' \
+> +      --replace-fail '/bin/chmod' '${coreutils}/bin/chmod'
 
-It's not an officially mandated policy, more of an opinionated one, since at least in my opinion it makes it easier to revert a bad package without subsequently needing to shift it back around the tree, as this can be more error prone and is overall counterproductive to _wanting_ packages in by-name eventually.
+nit: change to `lib.getExe'` to be more forward compatible

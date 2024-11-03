@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _7zz: disable UASM properly
-Date: Sun, 03 Nov 2024 16:01:01 +0000
-Message-ID: <353272.merged.1730649661@nixpkgs.nixlore.dev>
-In-Reply-To: <353272@nixpkgs.nixlore.dev>
-References: <353272@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: _7zz
+Date: Sun, 03 Nov 2024 16:01:02 +0000
+Message-ID: <353119.closed.1730649662@nixpkgs.nixlore.dev>
+In-Reply-To: <353119@nixpkgs.nixlore.dev>
+References: <353119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353119
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6809abdc3d6869c6d7bd35266da8f9e48e757403.
+Closed.

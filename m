@@ -1,100 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/22] python312Packages.manim: update dependencies
-Date: Sun, 03 Nov 2024 00:15:25 +0000
-Message-ID: <353249.patch.902d5e51f095@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/22] python312Packages.manim-slides: use opencv-python
+Date: Sun, 03 Nov 2024 00:15:26 +0000
+Message-ID: <353249.patch.7c2ed11f836f@nixpkgs.nixlore.dev>
 In-Reply-To: <353249@nixpkgs.nixlore.dev>
 References: <353249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353249/commits/902d5e51f095b9d866d206c2dad52e70aff749c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353249/commits/7c2ed11f836f5d89cd8e050f1287446f5c466516
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/manim/default.nix          | 29 ++++++++++---------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/manim-slides/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/manim/default.nix b/pkgs/development/python-modules/manim/default.nix
-index d96b03dfd35a..459f912d78b1 100644
---- a/pkgs/development/python-modules/manim/default.nix
-+++ b/pkgs/development/python-modules/manim/default.nix
-@@ -12,12 +12,8 @@
-   texliveInfraOnly,
- 
-   click,
--  click-default-group,
-   cloup,
--  colour,
--  grpcio,
--  grpcio-tools,
--  importlib-metadata,
-+  decorator,
-   isosurfaces,
-   jupyterlab,
-   manimpango,
-@@ -25,6 +21,7 @@
-   moderngl,
-   moderngl-window,
-   networkx,
-+  notebook,
+diff --git a/pkgs/development/python-modules/manim-slides/default.nix b/pkgs/development/python-modules/manim-slides/default.nix
+index 9c520c0bde76..e1d349a8e848 100644
+--- a/pkgs/development/python-modules/manim-slides/default.nix
++++ b/pkgs/development/python-modules/manim-slides/default.nix
+@@ -15,7 +15,7 @@
+   jinja2,
+   lxml,
    numpy,
+-  opencv4,
++  opencv-python,
    pillow,
-   pycairo,
-@@ -37,6 +34,7 @@
-   srt,
-   svgelements,
-   tqdm,
-+  typing-extensions,
-   watchdog,
- }:
- 
-@@ -188,7 +186,7 @@ buildPythonPackage rec {
-     hash = "sha256-o+Wl3NMK6yopcsRVFtZuUE9c1GABa5d8rbQNHDJ4OiQ=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
+   pydantic,
+   pydantic-extra-types,
+@@ -52,8 +52,6 @@ buildPythonPackage rec {
+     hatch-fancy-pypi-readme
    ];
  
-@@ -209,16 +207,11 @@ buildPythonPackage rec {
- 
-   buildInputs = [ cairo ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     click
--    click-default-group
-     cloup
--    colour
--    grpcio
--    grpcio-tools
--    importlib-metadata
-+    decorator
-     isosurfaces
--    jupyterlab
-     manimpango
-     mapbox-earcut
-     moderngl
-@@ -236,9 +229,19 @@ buildPythonPackage rec {
-     srt
-     svgelements
-     tqdm
-+    typing-extensions
-     watchdog
-   ];
- 
-+  optional-dependencies = {
-+    jupyterlab = [
-+      jupyterlab
-+      notebook
-+    ];
-+    # TODO package dearpygui
-+    # gui = [ dearpygui ];
-+  };
-+
-   makeWrapperArgs = [
-     "--prefix"
-     "PATH"
+-  pythonRemoveDeps = [ "opencv-python" ];
+-
+   pythonRelaxDeps = [
+     "rtoml"
+     "qtpy"
+@@ -67,7 +65,7 @@ buildPythonPackage rec {
+       jinja2
+       lxml
+       numpy
+-      opencv4
++      opencv-python
+       pillow
+       pydantic
+       pydantic-extra-types

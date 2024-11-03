@@ -1,17 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitify: init at 5.16.1
-Date: Sun, 03 Nov 2024 13:08:23 +0000
-Message-ID: <338744.r2411852145@nixpkgs.nixlore.dev>
-In-Reply-To: <338744@nixpkgs.nixlore.dev>
-References: <338744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postprocessd: init at 0.3.0
+Date: Sun, 03 Nov 2024 16:36:40 +0000
+Message-ID: <338795.r2411891120@nixpkgs.nixlore.dev>
+In-Reply-To: <338795@nixpkgs.nixlore.dev>
+References: <338795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338744#pullrequestreview-2411852145
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338795#pullrequestreview-2411891120
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+Let's rebase this on master to see if it still passes CI, and if so I believe we should merge this.

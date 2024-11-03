@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyside2: 5.15.14 -> 5.15.15
-Date: Sat, 02 Nov 2024 23:58:54 +0000
-Message-ID: <349007.merged.1730591934@nixpkgs.nixlore.dev>
-In-Reply-To: <349007@nixpkgs.nixlore.dev>
-References: <349007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termscp: 0.15.0 -> 0.16.0
+Date: Sun, 03 Nov 2024 15:18:27 +0000
+Message-ID: <349034.c2453463714@nixpkgs.nixlore.dev>
+In-Reply-To: <349034@nixpkgs.nixlore.dev>
+References: <349034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349007
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349034#issuecomment-2453463714
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e99c2355ecc9881e53ec18c3829b37a7af3ed36.
+Needs to be updated to this commit to fix the build failure. https://github.com/veeso/termscp/commit/e45c3d5b4ef64653e5b6cc4f3703e3b67514306d

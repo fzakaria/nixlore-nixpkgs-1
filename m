@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.mongodb.mongodb-vscode: 1.9.1 -> 1.9.3
-Date: Sun, 03 Nov 2024 21:05:12 +0000
-Message-ID: <353499.patch.4331127c6451@nixpkgs.nixlore.dev>
-In-Reply-To: <353499@nixpkgs.nixlore.dev>
-References: <353499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add sublist3r package for subdomain enumeration
+Date: Sun, 03 Nov 2024 21:05:15 +0000
+Message-ID: <353380.rc1827066179@nixpkgs.nixlore.dev>
+In-Reply-To: <353380.patch.998c1ca86381@nixpkgs.nixlore.dev>
+References: <353380@nixpkgs.nixlore.dev> <353380.patch.998c1ca86381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353499/commits/4331127c64515daa35e1d9a78e96ab48a1eb26b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353380#discussion_r1827066179
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/mongodb.mongodb-vscode/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/su/sublist3r/package.nix b/pkgs/by-name/su/sublist3r/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  # Outputs, if there are specific directories/files to expose
+> +  outputs = [ "out" ];
+> +
+> +  # Specify any additional post-install steps, if needed
+> +  postInstall = ''
+> +    # If Sublist3r includes any additional files to install, you can handle them here.
+> +  '';
 
-diff --git a/pkgs/applications/editors/vscode/extensions/mongodb.mongodb-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/mongodb.mongodb-vscode/default.nix
-index 56fffc0080cd..d53540ba0cf6 100644
---- a/pkgs/applications/editors/vscode/extensions/mongodb.mongodb-vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/mongodb.mongodb-vscode/default.nix
-@@ -4,8 +4,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "mongodb-vscode";
-     publisher = "mongodb";
--    version = "1.9.1";
--    hash = "sha256-XWWBk/QW37Dg0RJJwJ65w1r9WGC6iAGCgigsnGm/ilc=";
-+    version = "1.9.3";
-+    hash = "sha256-3+KIO2d/0egvc4awStYgPvpWa9fmYH0V7QHUavzFn8A=";
-   };
- 
-   meta = {
+Doesn't seem to be needed.

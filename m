@@ -1,17 +1,21 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_portmod_2.6.2_=E2=86=92_2.8.0?=
-Date: Sun, 03 Nov 2024 12:59:22 +0000
-Message-ID: <353250.c2453419525@nixpkgs.nixlore.dev>
-In-Reply-To: <353250@nixpkgs.nixlore.dev>
-References: <353250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix custom hardening settings when using `__structuredAttrs = true;`
+Date: Sun, 03 Nov 2024 12:59:32 +0000
+Message-ID: <353142.c2453419582@nixpkgs.nixlore.dev>
+In-Reply-To: <353142@nixpkgs.nixlore.dev>
+References: <353142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353250#issuecomment-2453419525
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353142#issuecomment-2453419582
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, here is my change: https://github.com/NixOS/nixpkgs/pull/353324 and it’s somewhat awkward, but it appears @zimward had also made an update at https://github.com/NixOS/nixpkgs/pull/353046
+> I am still building the 4 packages that we know of which set hardening flags manually and have structuredAttrs enabled already:
+> * librandombytes
+> * scalapack
+> * postgresql
+> * texlive
 
-@zimward are you fine if you we focus on merging my PR? (I’ve done solid testing that it works well with graphical-overhauls and i-hearts-vanilla-director-cut)
+Those all built fine for me. Let's ship this.

@@ -1,38 +1,49 @@
-From: "Steven Keuchel" <steven.keuchel@gmail.com>
+From: "alejandro-angulo" <alejandro-angulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-lfs: fix cross compilation
-Date: Sun, 03 Nov 2024 16:54:21 +0000
-Message-ID: <353430.patch.03401f020031@nixpkgs.nixlore.dev>
-In-Reply-To: <353430@nixpkgs.nixlore.dev>
-References: <353430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.unifi-ap: fix failing build
+Date: Sun, 03 Nov 2024 16:55:47 +0000
+Message-ID: <353431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353430/commits/03401f0200310afa450cd26efebe5891049972b6
-X-GitHub-Login: skeuchel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353431
+X-GitHub-Login: alejandro-angulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hides the `installShellCompletion` behind a `stdenv.buildPlatform.canExecute stdenv.hostPlatform` guard.
-cf https://github.com/NixOS/nixpkgs/issues/308283
----
- pkgs/applications/version-management/git-lfs/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ZHF: #352882
 
-diff --git a/pkgs/applications/version-management/git-lfs/default.nix b/pkgs/applications/version-management/git-lfs/default.nix
-index f53586e75705..8021e165e6c6 100644
---- a/pkgs/applications/version-management/git-lfs/default.nix
-+++ b/pkgs/applications/version-management/git-lfs/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, asciidoctor, installShellFiles, git, testers, git-lfs }:
-+{ lib, buildGoModule, fetchFromGitHub, asciidoctor, installShellFiles, git, testers, git-lfs, stdenv }:
- 
- buildGoModule rec {
-   pname = "git-lfs";
-@@ -39,6 +39,7 @@ buildGoModule rec {
- 
-   postInstall = ''
-     installManPage man/man*/*
-+  '' + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd git-lfs \
-       --bash <($out/bin/git-lfs completion bash) \
-       --fish <($out/bin/git-lfs completion fish) \
+## Things done
+
+Added `pythonRelaxDepsHook`. `pythonRelaxDeps` was already set but we need to explicitly specify `pythonRelaxDepsHook` in `nativeBuildInputs` according to [the docs](https://nixos.org/manual/nixpkgs/stable/#using-pythonrelaxdepshook) (the `paramiko` version in nixpkgs probably just happened to match when this was initially added).
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353431
+base-commit: a4b998dab9a272e0703a05ae06751bc973a27eee

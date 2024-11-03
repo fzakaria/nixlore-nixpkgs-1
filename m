@@ -1,26 +1,57 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Non deterministic build failure: zynaddsubfx
-Date: Sun, 03 Nov 2024 22:10:03 +0000
-Message-ID: <353482.c2453594834@nixpkgs.nixlore.dev>
-In-Reply-To: <353482@nixpkgs.nixlore.dev>
-References: <353482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-10-18 -> 2024-11-04
+Date: Sun, 03 Nov 2024 22:11:06 +0000
+Message-ID: <353494.c2453595114@nixpkgs.nixlore.dev>
+In-Reply-To: <353494@nixpkgs.nixlore.dev>
+References: <353494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353482#issuecomment-2453594834
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353494#issuecomment-2453595114
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh thanks for reporting this @nipsy! Based on the source of the test, it looks like it sleeps for 3 seconds before testing the port, and if it can't connect, it'll fail: https://github.com/zynaddsubfx/zynaddsubfx/blob/3.0.6/src/Tests/check-ports.rb#L17-L21.
+## `nixpkgs-review` result
 
-There's a comment describing it in more detail:
-```
-# NOTE: If you add too much debug output to zyn, it will be blocked when writing into the pipe,
-#       leading to MiddleWare to not reply and to port-checker to fail.
-#       This script should be rewritten to keep reading (and printing) zyn's messages.
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-So it's not deterministic, but it's unlikely to fail.
+Command: `nixpkgs-review pr 353494`
 
-It might make sense just to disable the test in the nix build, but it would be better to fix this upstream.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.avante-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.avante-nvim
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- vimPluginsUpdater
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- vimPluginsUpdater
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim

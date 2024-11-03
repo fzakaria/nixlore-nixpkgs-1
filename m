@@ -1,48 +1,61 @@
-From: "skeuchel" <skeuchel@users.noreply.github.com>
+From: "Steven Keuchel" <steven.keuchel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gssdp: fix cross compilation
-Date: Sun, 03 Nov 2024 17:02:13 +0000
-Message-ID: <353433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gssdp: fix cross compilation
+Date: Sun, 03 Nov 2024 17:02:14 +0000
+Message-ID: <353433.patch.03524a85944d@nixpkgs.nixlore.dev>
+In-Reply-To: <353433@nixpkgs.nixlore.dev>
+References: <353433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353433/commits/03524a85944df4da965439214cdde665cdf0ac0c
 X-GitHub-Login: skeuchel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR https://github.com/NixOS/nixpkgs/pull/347726 enabled building the documentation even for cross compilations. This fails because cmake cannot find the correct gi-docgen. The upstream PR fixes that. Since the documentation is being built anyway, I also made the generation of the devdoc output more liberal.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] riscv64-linux (cross from x86_64)
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gssdp/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353433
-base-commit: 50c534e46c0a2006ee1ca6b9f6715ae60df99185
+diff --git a/pkgs/development/libraries/gssdp/default.nix b/pkgs/development/libraries/gssdp/default.nix
+index e353edd59333..a838efc15a70 100644
+--- a/pkgs/development/libraries/gssdp/default.nix
++++ b/pkgs/development/libraries/gssdp/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , lib
++, fetchpatch2
+ , fetchurl
+ , meson
+ , ninja
+@@ -21,13 +22,21 @@ stdenv.mkDerivation rec {
+   version = "1.4.1";
+ 
+   outputs = [ "out" "dev" ]
+-    ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" ];
++    ++ lib.optionals withIntrospection [ "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gssdp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+     sha256 = "VySWVDV9PVGxQDFRaaJMBnHeeqUsb3XIxcmr1Ao1JSk=";
+   };
+ 
++  patches = [
++    (fetchpatch2 {
++      # https://gitlab.gnome.org/GNOME/gssdp/-/merge_requests/11
++      url = "https://gitlab.gnome.org/GNOME/gssdp/-/commit/db9d02c22005be7e5e81b43a3ab777250bd7b27b.diff";
++      hash = "sha256-DJQrg6MhzpX8R0QaNnqdwA1+v8xncDU8jcX+I3scW1M=";
++    })
++  ];
++
+   strictDeps = true;
+ 
+   depsBuildBuild = [
+@@ -64,7 +73,7 @@ stdenv.mkDerivation rec {
+   # Bail out! GLib-GIO-FATAL-CRITICAL: g_inet_address_to_string: assertion 'G_IS_INET_ADDRESS (address)' failed
+   doCheck = !stdenv.hostPlatform.isDarwin;
+ 
+-  postFixup = lib.optionalString (stdenv.buildPlatform == stdenv.hostPlatform) ''
++  postFixup = lib.optionalString withIntrospection ''
+     # Move developer documentation to devdoc output.
+     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+     find -L "$out/share/doc" -type f -regex '.*\.devhelp2?' -print0 \

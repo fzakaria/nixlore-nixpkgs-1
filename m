@@ -1,33 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "k1type" <k1type@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.weheat: 2024.09.23 -> 2024.11.2
-Date: Sun, 03 Nov 2024 20:19:26 +0000
-Message-ID: <353369.c2453564529@nixpkgs.nixlore.dev>
-In-Reply-To: <353369@nixpkgs.nixlore.dev>
-References: <353369@nixpkgs.nixlore.dev>
+Subject: Package request: Klassy
+Date: Sun, 03 Nov 2024 20:19:31 +0000
+Message-ID: <353486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353369#issuecomment-2453564529
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353486
+X-GitHub-Login: k1type
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+**Project description**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Metadata**
 
-Command: `nixpkgs-review pr 353369`
+* homepage URL: https://github.com/paulmcauley/klassy
+* source URL: https://github.com/paulmcauley/klassy.git
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
 
 ---
-### `x86_64-linux`
 
-  :x: 1 package failed to build:
+Add a :+1: [reaction] to [issues you find important].
 
-- home-assistant-component-tests.weheat
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 4 packages built:
-
-- python311Packages.weheat
-- python311Packages.weheat.dist
-- python312Packages.weheat
-- python312Packages.weheat.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353486

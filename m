@@ -1,29 +1,22 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-iot: fix derivation
-Date: Sun, 03 Nov 2024 11:48:39 +0000
-Message-ID: <353138.c2453397952@nixpkgs.nixlore.dev>
-In-Reply-To: <353138@nixpkgs.nixlore.dev>
-References: <353138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _7zz: disable UASM properly
+Date: Sun, 03 Nov 2024 11:49:47 +0000
+Message-ID: <353272.r2411837769@nixpkgs.nixlore.dev>
+In-Reply-To: <353272@nixpkgs.nixlore.dev>
+References: <353272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353138#issuecomment-2453397952
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353272#pullrequestreview-2411837769
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks for your work on this PR and the last attempt.
+I'm running a nixpkgs-review now but looks good.
 
-Command: `nixpkgs-review pr 353138`
+I'll probably loop back and change how useUsam is applied, maybe add an assert for x86 but for now this is plenty :rocket:
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.google-cloud-iot
-- python311Packages.google-cloud-iot.dist
-- python312Packages.google-cloud-iot
-- python312Packages.google-cloud-iot.dist
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

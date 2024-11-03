@@ -1,17 +1,29 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Non deterministic build failure: zynaddsubfx
-Date: Sun, 03 Nov 2024 22:52:26 +0000
-Message-ID: <353482.c2453607161@nixpkgs.nixlore.dev>
-In-Reply-To: <353482@nixpkgs.nixlore.dev>
-References: <353482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple64: add desktop file
+Date: Sun, 03 Nov 2024 22:52:31 +0000
+Message-ID: <353525.rc1827085011@nixpkgs.nixlore.dev>
+In-Reply-To: <353525.patch.1e4b73dad805@nixpkgs.nixlore.dev>
+References: <353525@nixpkgs.nixlore.dev> <353525.patch.1e4b73dad805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353482#issuecomment-2453607161
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353525#discussion_r1827085011
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm actually it's not so simple to backport, it requires updating one of the submodules too.
+> diff --git a/pkgs/by-name/si/simple64/package.nix b/pkgs/by-name/si/simple64/package.nix
+> @@ -91,6 +94,26 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    '';
+>  
+> +  desktopItems = [
+> +    (makeDesktopItem {
+> +      name = "simple64";
+> +      desktopName = "simple64";
+> +      genericName = "Nintendo 64 Emulator";
+> +      type = "Application";
 
-@itepastra ~It seems like that patch ends up in an infinite loop, since it won't break if it succeeds~ Looks like you updated the condition. Although even with that change, I think a potentially hanging test would be worse than a failing test. Maybe it would be more reliable if we added a condition for the number of retries, but I think it'd be simpler to just disable it until the next release.
+This is the default, no need to specify
+```suggestion
+```

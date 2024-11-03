@@ -1,40 +1,32 @@
-From: "G6KG" <g66ktvhome@gmail.com>
+From: "NPN" <102634596+PNP-MA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] Fix EditorConfig formatting for sublist3r
-Date: Sun, 03 Nov 2024 13:42:29 +0000
-Message-ID: <353380.patch.bae08ab0376c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] Update pkgs/by-name/su/sublist3r/package.nix
+Date: Sun, 03 Nov 2024 13:42:30 +0000
+Message-ID: <353380.patch.bc99c0b1931c@nixpkgs.nixlore.dev>
 In-Reply-To: <353380@nixpkgs.nixlore.dev>
 References: <353380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353380/commits/bae08ab0376c345a29cfef6585c24f7fa5b3d56c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353380/commits/bc99c0b1931c71849fdf2f07bde4e3b06966f0ef
 X-GitHub-Login: PNP-MA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/su/sublist3r/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b49491f9d58c..2524d5cbfa7d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -249,8 +249,6 @@ with pkgs;
- 
-   aesfix = callPackage ../tools/security/aesfix { };
-  
-- sublist3r = callPackage ../tools/networking/sublist3r { };
--
-   aeskeyfind = callPackage ../tools/security/aeskeyfind { };
- 
-   alterx = callPackage ../tools/security/alterx { };
-@@ -258,6 +256,8 @@ with pkgs;
-   altserver-linux = callPackage ../tools/misc/altserver-linux { };
- 
-   archipelago-minecraft = callPackage ../by-name/ar/archipelago/package.nix { extraPackages = [jdk17]; };
-+ 
-+  sublist3r = callPackage ./../by-name/su/sublist3r/package.nix { /* ... */ };
- 
-   asciicam = callPackage ../applications/video/asciicam { };
- 
+diff --git a/pkgs/by-name/su/sublist3r/package.nix b/pkgs/by-name/su/sublist3r/package.nix
+index 2b664da3ba89..7a486fbd496d 100644
+--- a/pkgs/by-name/su/sublist3r/package.nix
++++ b/pkgs/by-name/su/sublist3r/package.nix
+@@ -33,7 +33,7 @@ python3Packages.buildPythonApplication rec {
+       data sources and provides a quick overview of the target's surface area.
+     '';
+     homepage = "https://github.com/aboul3la/Sublist3r";
+-    license = licenses.gpl3Plus;
++    license = licenses.gpl2Only;
+     maintainers = with maintainers;
+       [ PNP-MA ]; # Replace with your Nixpkgs username
+     platforms = platforms.all;

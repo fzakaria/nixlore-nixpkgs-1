@@ -1,27 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: make webkitgtk dependency optional
-Date: Sun, 03 Nov 2024 17:07:06 +0000
-Message-ID: <353243.rc1827024447@nixpkgs.nixlore.dev>
-In-Reply-To: <353243.patch.92a8c64f44ab@nixpkgs.nixlore.dev>
-References: <353243@nixpkgs.nixlore.dev> <353243.patch.92a8c64f44ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] materialgram: 5.6.1.1 -> 5.7.0.1
+Date: Sun, 03 Nov 2024 17:07:20 +0000
+Message-ID: <353423.c2453498463@nixpkgs.nixlore.dev>
+In-Reply-To: <353423@nixpkgs.nixlore.dev>
+References: <353423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353243#discussion_r1827024447
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353423#issuecomment-2453498463
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/with-webkit.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/with-webkit.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    installPhase = ''
-> +      mkdir -p $out
-> +      cp -r ${telegram-desktop}/share $out
-> +      substituteInPlace $out/share/dbus-1/services/* --replace-fail ${telegram-desktop} $out
-> +    '';
-> +    postFixup = ''
-> +      mkdir -p $out/bin
-> +      makeBinaryWrapper {${telegram-desktop},$out}/bin/${telegram-desktop.meta.mainProgram} \
+## `nixpkgs-review` result
 
-It occurred to me: this is double wrapping right? Maybe we should follow the route of having a `telegram-desktop-unwrapped`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353423`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- materialgram

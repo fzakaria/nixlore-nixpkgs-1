@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add sublist3r package for subdomain enumeration
-Date: Sun, 03 Nov 2024 21:04:51 +0000
-Message-ID: <353380.rc1827066145@nixpkgs.nixlore.dev>
-In-Reply-To: <353380.patch.998c1ca86381@nixpkgs.nixlore.dev>
-References: <353380@nixpkgs.nixlore.dev> <353380.patch.998c1ca86381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplex-chat-desktop: 6.1.0 -> 6.1.1
+Date: Sun, 03 Nov 2024 21:04:54 +0000
+Message-ID: <353466.merged.1730667894@nixpkgs.nixlore.dev>
+In-Reply-To: <353466@nixpkgs.nixlore.dev>
+References: <353466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353380#discussion_r1827066145
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353466
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/sublist3r/package.nix b/pkgs/by-name/su/sublist3r/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +      It helps penetration testers and bug hunters collect subdomains across various
-> +      data sources and provides a quick overview of the target's surface area.
-> +    '';
-> +    homepage = "https://github.com/aboul3la/Sublist3r";
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with maintainers;
-> +      [ PNP-MA ]; # Replace with your Nixpkgs username
-> +    platforms = platforms.all;
-
-Add `MainProgram`.
+Merged into master as c3b7c08517c5e689a297b7409f97c0ff08e4695a.

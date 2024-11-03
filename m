@@ -1,40 +1,15 @@
-From: "SamLukeYes" <samlukeyes123@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xonsh: 0.18.3 -> 0.18.4
-Date: Sun, 03 Nov 2024 02:33:52 +0000
-Message-ID: <353264.patch.bed93a9ceac9@nixpkgs.nixlore.dev>
-In-Reply-To: <353264@nixpkgs.nixlore.dev>
-References: <353264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport Zrythm 1.0.0-rc.2 to release [24.05]
+Date: Sun, 03 Nov 2024 02:34:39 +0000
+Message-ID: <353100.merged.1730601279@nixpkgs.nixlore.dev>
+In-Reply-To: <353100@nixpkgs.nixlore.dev>
+References: <353100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353264/commits/bed93a9ceac92f4526a6fcabfc418b0befcb9322
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353100
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xo/xonsh/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/xo/xonsh/unwrapped.nix b/pkgs/by-name/xo/xonsh/unwrapped.nix
-index 90afc4ddbcbd..ce0533d0200d 100644
---- a/pkgs/by-name/xo/xonsh/unwrapped.nix
-+++ b/pkgs/by-name/xo/xonsh/unwrapped.nix
-@@ -12,7 +12,7 @@ let
- 
-   argset = {
-     pname = "xonsh";
--    version = "0.18.3";
-+    version = "0.18.4";
-     pyproject = true;
- 
-     # PyPI package ships incomplete tests
-@@ -20,7 +20,7 @@ let
-       owner = "xonsh";
-       repo = "xonsh";
-       rev = "refs/tags/${argset.version}";
--      hash = "sha256-MJTsYnuFENHLDDMIWcs0IRcBmWs4XyfDWDG7AY2P6cM=";
-+      hash = "sha256-L5UwmwwM42E3l+sIBwXgMf/q5r22cUoRbE2cqM09bZA=";
-     };
- 
-     nativeBuildInputs = with pythonPackages; [
+Merged into release-24.05 as dd7bdb02212539c62ffa9a2592b8f5bfca9e29a9.

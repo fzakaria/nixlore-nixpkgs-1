@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] djhtml: 3.0.6 -> 3.0.7
-Date: Sat, 02 Nov 2024 13:44:56 +0000
-Message-ID: <350641.merged.1730555096@nixpkgs.nixlore.dev>
-In-Reply-To: <350641@nixpkgs.nixlore.dev>
-References: <350641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp2: 1.63.0 -> 1.64.0
+Date: Sun, 03 Nov 2024 00:37:43 +0000
+Message-ID: <350594.merged.1730594263@nixpkgs.nixlore.dev>
+In-Reply-To: <350594@nixpkgs.nixlore.dev>
+References: <350594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350641
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350594
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c31aee6e5d35771b6b5d2706d7cac6581621aa52.
+Merged into staging as 6f5fe240afa089044a2cd852cdc9f1b89ce03f23.

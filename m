@@ -1,45 +1,84 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "Konstantin Bogdanov" <var1able@var1able.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] factorio: 2.0.13 -> 2.0.14
-Date: Sun, 03 Nov 2024 13:40:28 +0000
-Message-ID: <353379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] factorio: 2.0.13 -> 2.0.14
+Date: Sun, 03 Nov 2024 13:40:29 +0000
+Message-ID: <353379.patch.b6d90530d088@nixpkgs.nixlore.dev>
+In-Reply-To: <353379@nixpkgs.nixlore.dev>
+References: <353379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353379/commits/b6d90530d088e5f65a382d3beda111f687b2df17
 X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fa/factorio/versions.json | 32 +++++++++++++-------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353379
-base-commit: 85d1ce17545959888825b61cae1a1a7e0841fce8
+diff --git a/pkgs/by-name/fa/factorio/versions.json b/pkgs/by-name/fa/factorio/versions.json
+index 64f337f14b42..539f31d6f00d 100644
+--- a/pkgs/by-name/fa/factorio/versions.json
++++ b/pkgs/by-name/fa/factorio/versions.json
+@@ -14,14 +14,14 @@
+       },
+       "stable": {
+         "candidateHashFilenames": [
+-          "factorio_linux_2.0.13.tar.xz"
++          "factorio_linux_2.0.14.tar.xz"
+         ],
+-        "name": "factorio_alpha_x64-2.0.13.tar.xz",
++        "name": "factorio_alpha_x64-2.0.14.tar.xz",
+         "needsAuth": true,
+-        "sha256": "25fc4c8b0c0b63d8024e1e76efda50e6f8348e967e03c2770eb8a867494b9c98",
++        "sha256": "8853ce1cdea0c142f78c3ebb3b7d51420f9eb28e9113f2be08a12d4e476dcadc",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.13/alpha/linux64",
+-        "version": "2.0.13"
++        "url": "https://factorio.com/get-download/2.0.14/alpha/linux64",
++        "version": "2.0.14"
+       }
+     },
+     "demo": {
+@@ -62,14 +62,14 @@
+       },
+       "stable": {
+         "candidateHashFilenames": [
+-          "factorio-space-age_linux_2.0.13.tar.xz"
++          "factorio-space-age_linux_2.0.14.tar.xz"
+         ],
+-        "name": "factorio_expansion_x64-2.0.13.tar.xz",
++        "name": "factorio_expansion_x64-2.0.14.tar.xz",
+         "needsAuth": true,
+-        "sha256": "5834dc11791aa24c0edc6ecfdd223f80af9c6842c39be0fb8c3b188463ec0f54",
++        "sha256": "7878444d65dc12815d7ce4d2c941441b8b7e05605e3f0bd69d45d02b3aa8f81a",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.13/expansion/linux64",
+-        "version": "2.0.13"
++        "url": "https://factorio.com/get-download/2.0.14/expansion/linux64",
++        "version": "2.0.14"
+       }
+     },
+     "headless": {
+@@ -87,15 +87,15 @@
+       },
+       "stable": {
+         "candidateHashFilenames": [
+-          "factorio-headless_linux_2.0.13.tar.xz",
+-          "factorio_headless_x64_2.0.13.tar.xz"
++          "factorio-headless_linux_2.0.14.tar.xz",
++          "factorio_headless_x64_2.0.14.tar.xz"
+         ],
+-        "name": "factorio_headless_x64-2.0.13.tar.xz",
++        "name": "factorio_headless_x64-2.0.14.tar.xz",
+         "needsAuth": false,
+-        "sha256": "27b36901a39e593adf28418c0286142c6c7a9f83d156963c7369bd405a25c7d1",
++        "sha256": "5a4bc4c3b2a97ed1fc58eb796321e848dcc64435bd91013dd9c78a14a8ce8815",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.13/headless/linux64",
+-        "version": "2.0.13"
++        "url": "https://factorio.com/get-download/2.0.14/headless/linux64",
++        "version": "2.0.14"
+       }
+     }
+   }

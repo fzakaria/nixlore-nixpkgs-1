@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaldi: 0-unstable-2024-09-16 -> 0-unstable-2024-10-04
-Date: Sat, 02 Nov 2024 20:25:53 +0000
-Message-ID: <346862.merged.1730579153@nixpkgs.nixlore.dev>
-In-Reply-To: <346862@nixpkgs.nixlore.dev>
-References: <346862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.humanize: 4.10.0 -> 4.11.0
+Date: Sun, 03 Nov 2024 09:18:44 +0000
+Message-ID: <346786.r2411801901@nixpkgs.nixlore.dev>
+In-Reply-To: <346786@nixpkgs.nixlore.dev>
+References: <346786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346862
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346786#pullrequestreview-2411801901
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68e9d15e95e0a132cf3b919ae3767b3bfb600d16.
+Approved.
+
+LGTM.
+
+Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>

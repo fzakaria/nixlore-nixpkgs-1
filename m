@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gbenchmark: 1.8.5 -> 1.9.0
-Date: Fri, 01 Nov 2024 21:00:18 +0000
-Message-ID: <335907.closed.1730494818@nixpkgs.nixlore.dev>
-In-Reply-To: <335907@nixpkgs.nixlore.dev>
-References: <335907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fofax: init at 0.1.47
+Date: Sun, 03 Nov 2024 11:03:49 +0000
+Message-ID: <335799.r2411829839@nixpkgs.nixlore.dev>
+In-Reply-To: <335799@nixpkgs.nixlore.dev>
+References: <335799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335907
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335799#pullrequestreview-2411829839
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

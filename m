@@ -1,28 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] [Backport release-24.05] telegram-desktop: 5.1.7 -> 5.6.3, _64gram: 1.1.22 -> 1.1.43
-Date: Sat, 02 Nov 2024 17:45:20 +0000
-Message-ID: <342783.c2453060042@nixpkgs.nixlore.dev>
-In-Reply-To: <342783@nixpkgs.nixlore.dev>
-References: <342783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] contour: 0.4.3.6442 -> 0.5.1.7247
+Date: Sun, 03 Nov 2024 01:03:45 +0000
+Message-ID: <342791.closed.1730595825@nixpkgs.nixlore.dev>
+In-Reply-To: <342791@nixpkgs.nixlore.dev>
+References: <342791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342783#issuecomment-2453060042
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342791
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 342783`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- _64gram
-- ada
-- telegram-desktop
+Closed without merging.

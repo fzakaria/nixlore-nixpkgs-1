@@ -1,57 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-10-18 -> 2024-11-04
-Date: Sun, 03 Nov 2024 22:11:06 +0000
-Message-ID: <353494.c2453595114@nixpkgs.nixlore.dev>
-In-Reply-To: <353494@nixpkgs.nixlore.dev>
-References: <353494@nixpkgs.nixlore.dev>
+Subject: Build Ant from source
+Date: Sun, 03 Nov 2024 22:11:51 +0000
+Message-ID: <353512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353494#issuecomment-2453595114
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353512
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Issue description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+We currently use the upstream-provided Ant builds.
 
-Command: `nixpkgs-review pr 353494`
+Ant provides bootstrap tooling for building itself,
+so building Ant from scratch is feasible.
 
----
-### `x86_64-linux`
+See also: https://bootstrappable.org
 
-  :white_check_mark: 2 packages built:
+## Technical details
 
-- vimPlugins.avante-nvim
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.avante-nvim
-- vimPluginsUpdater
+The upstream `bootstrap.sh` script:
+https://github.com/apache/ant/blob/master/bootstrap.sh
 
 ---
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- vimPluginsUpdater
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.avante-nvim
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- vimPluginsUpdater
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.avante-nvim
+GitHub: https://github.com/NixOS/nixpkgs/issues/353512

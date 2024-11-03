@@ -1,58 +1,42 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests/switchTest: Add test for dbus reloading
-Date: Sun, 03 Nov 2024 23:53:51 +0000
-Message-ID: <353543.patch.f92ec1bc9399@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/activation-script: Make `installBootLoader` default a script
+Date: Sun, 03 Nov 2024 23:53:52 +0000
+Message-ID: <353543.patch.5d9ac9460692@nixpkgs.nixlore.dev>
 In-Reply-To: <353543@nixpkgs.nixlore.dev>
 References: <353543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353543/commits/f92ec1bc93990197895f4ce4bcf29354a738f830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353543/commits/5d9ac94606923cadc983c508dc065213e64e055f
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #344535
 ---
- nixos/tests/switch-test.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ .../modules/system/activation/activation-script.nix  | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
-index 98b145c58e81..a55155579b4b 100644
---- a/nixos/tests/switch-test.nix
-+++ b/nixos/tests/switch-test.nix
-@@ -593,6 +593,19 @@ in {
-           imports = [ slice.configuration ];
-           systemd.slices.testslice.sliceConfig.MemoryMax = lib.mkForce null;
-         };
-+
-+        dbusReload.configuration = { config, ... }: let
-+          dbusService = {
-+            "dbus" = "dbus";
-+            "broker" = "dbus-broker";
-+          }.${config.services.dbus.implementation};
-+        in {
-+          # We want to make sure that stc catches this as a reload,
-+          # not a restart.
-+          systemd.services.${dbusService}.restartTriggers = [
-+            (pkgs.writeText "dbus-reload-dummy" "dbus reload dummy")
-+          ];
-+        };
-       };
-     };
+diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+index 14e7769ca8fe..e052241acfd7 100644
+--- a/nixos/modules/system/activation/activation-script.nix
++++ b/nixos/modules/system/activation/activation-script.nix
+@@ -205,10 +205,14 @@ in
  
-@@ -1422,5 +1435,15 @@ in {
-         assert_lacks(out, "the following new units were started:")
-         machine.succeed("systemctl start testservice.service")
-         machine.succeed("echo 1 > /proc/sys/vm/panic_on_oom")  # disallow OOMing
-+
-+    with subtest("dbus reloads"):
-+        out = switch_to_specialisation("${machine}", "")
-+        out = switch_to_specialisation("${machine}", "dbusReload")
-+        assert_lacks(out, "stopping the following units:")
-+        assert_lacks(out, "NOT restarting the following changed units:")
-+        assert_contains(out, "reloading the following units: ${dbusService}\n")
-+        assert_lacks(out, "\nrestarting the following units:")
-+        assert_lacks(out, "\nstarting the following units:")
-+        assert_lacks(out, "the following new units were started:")
-   '';
- })
+     system.build.installBootLoader = mkOption {
+       internal = true;
+-      # "; true" => make the `$out` argument from switch-to-configuration.pl
+-      #             go to `true` instead of `echo`, hiding the useless path
+-      #             from the log.
+-      default = "echo 'Warning: do not know how to make this configuration bootable; please enable a boot loader.' 1>&2; true";
++      default = pkgs.writeShellScript "no-bootloader" ''
++        echo 'Warning: do not know how to make this configuration bootable; please enable a boot loader.' 1>&2
++      '';
++      defaultText = lib.literalExpression ''
++        pkgs.writeShellScript "no-bootloader" '''
++          echo 'Warning: do not know how to make this configuration bootable; please enable a boot loader.' 1>&2
++        '''
++      '';
+       description = ''
+         A program that writes a bootloader installation script to the path passed in the first command line argument.
+ 

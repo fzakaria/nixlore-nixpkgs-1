@@ -1,45 +1,71 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simple64: add desktop file
-Date: Sun, 03 Nov 2024 22:45:54 +0000
-Message-ID: <353525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simple64: add missing desktop file
+Date: Sun, 03 Nov 2024 22:45:55 +0000
+Message-ID: <353525.patch.1e4b73dad805@nixpkgs.nixlore.dev>
+In-Reply-To: <353525@nixpkgs.nixlore.dev>
+References: <353525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353525/commits/1e4b73dad80534ff6cf41ae9801fc8363e73c20f
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/si/simple64/package.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353525
-base-commit: dd3571840a4921cac8d7fa1e473c5874d48fe2e5
+diff --git a/pkgs/by-name/si/simple64/package.nix b/pkgs/by-name/si/simple64/package.nix
+index 4c00f6b806dd..3f6a46c6e15a 100644
+--- a/pkgs/by-name/si/simple64/package.nix
++++ b/pkgs/by-name/si/simple64/package.nix
+@@ -15,6 +15,8 @@
+   hidapi,
+   qt6,
+   vulkan-loader,
++  makeDesktopItem,
++  copyDesktopItems,
+ }:
+ 
+ let
+@@ -51,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+     pkg-config
+     makeWrapper
++    copyDesktopItems
+     # fake git command for version info generator
+     (writeShellScriptBin "git" "echo ${finalAttrs.src.rev}")
+   ];
+@@ -84,6 +87,8 @@ stdenv.mkDerivation (finalAttrs: {
+     mkdir -p $out/share/simple64 $out/bin
+     cp -r simple64/* $out/share/simple64
+ 
++    install -Dm644 ./simple64-gui/icons/simple64.svg -t $out/share/icons/hicolor/scalable/apps/
++
+     makeWrapper $out/share/simple64/simple64-gui $out/bin/simple64-gui \
+         --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ vulkan-loader ]} \
+         "''${qtWrapperArgs[@]}"
+@@ -91,6 +96,22 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "simple64";
++      desktopName = "simple64";
++      genericName = "Nintendo 64 Emulator";
++      exec = "simple64-gui";
++      mimeTypes = [ "application/x-n64-rom" ];
++      icon = "simple64";
++      terminal = false;
++      categories = [
++        "Game"
++        "Emulator"
++      ];
++    })
++  ];
++
+   meta = {
+     description = "Easy to use N64 emulator";
+     homepage = "https://simple64.github.io";

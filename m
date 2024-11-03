@@ -1,15 +1,35 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tunnelgraf: 0.6.1 -> 0.7.2
-Date: Sun, 03 Nov 2024 00:01:09 +0000
-Message-ID: <353116.merged.1730592069@nixpkgs.nixlore.dev>
-In-Reply-To: <353116@nixpkgs.nixlore.dev>
-References: <353116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: disable xev{e,d} when under 7.1
+Date: Sun, 03 Nov 2024 00:04:36 +0000
+Message-ID: <353198.c2453231485@nixpkgs.nixlore.dev>
+In-Reply-To: <353198@nixpkgs.nixlore.dev>
+References: <353198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353116
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353198#issuecomment-2453231485
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23c3ed406381b4c9276f3030d03a866d3f946edd.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353198`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- handbrake
+- immich
+- jellyfin
+- jellyfin-ffmpeg
+- jellyfin-ffmpeg.bin
+- jellyfin-ffmpeg.data
+- jellyfin-ffmpeg.dev
+- jellyfin-ffmpeg.doc
+- jellyfin-ffmpeg.lib
+- jellyfin-ffmpeg.man

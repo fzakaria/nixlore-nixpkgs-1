@@ -1,81 +1,84 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] musescore: explicitly use stdenv.hostPlatform
-Date: Sun, 03 Nov 2024 13:10:30 +0000
-Message-ID: <353370.patch.c3ebcfc84e84@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos.tests.musescore: fix and improve
+Date: Sun, 03 Nov 2024 13:10:31 +0000
+Message-ID: <353370.patch.44cd53a4de1b@nixpkgs.nixlore.dev>
 In-Reply-To: <353370@nixpkgs.nixlore.dev>
 References: <353370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353370/commits/c3ebcfc84e84b00e439f389ab97a65dbf0d94df6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353370/commits/44cd53a4de1b8c504414b93a481ad76bd6b8aea1
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Use the print dialog to create a sample score.
+- Copy also the sample score from the vm to $out of the test.
+- Create a bit more screenshots
+- Only use machine.wait_for_window, never machine.wait_for_text which
+  requires OCR which is slow.
+- Set XDG_RUNTIME_DIR so it won't dump core.
 ---
- pkgs/applications/audio/musescore/default.nix | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ nixos/tests/musescore.nix | 34 ++++++++++++----------------------
+ 1 file changed, 12 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
-index 09baad05f9ce..379a878bd102 100644
---- a/pkgs/applications/audio/musescore/default.nix
-+++ b/pkgs/applications/audio/musescore/default.nix
-@@ -34,10 +34,10 @@
- }:
+diff --git a/nixos/tests/musescore.nix b/nixos/tests/musescore.nix
+index 0720631ed284..559c91ed8e55 100644
+--- a/nixos/tests/musescore.nix
++++ b/nixos/tests/musescore.nix
+@@ -43,13 +43,10 @@ in
+     )
  
- let
--  stdenv' = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
-+  stdenv' = if stdenv.hostPlatform.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
-   # portaudio propagates Darwin frameworks. Rebuild it using the 11.0 stdenv
-   # from Qt and the 11.0 SDK frameworks.
--  portaudio' = if stdenv.isDarwin then portaudio.override {
-+  portaudio' = if stdenv.hostPlatform.isDarwin then portaudio.override {
-     stdenv = stdenv';
-     inherit (darwin.apple_sdk_11_0.frameworks)
-       AudioUnit
-@@ -80,10 +80,10 @@ in stdenv'.mkDerivation (finalAttrs: {
+     # Start MuseScore window
+-    machine.execute("DISPLAY=:0.0 mscore >&2 &")
++    machine.execute("env XDG_RUNTIME_DIR=$PWD DISPLAY=:0.0 mscore >&2 &")
  
-   qtWrapperArgs = [
-     # MuseScore JACK backend loads libjack at runtime.
--    "--prefix ${lib.optionalString stdenv.isDarwin "DY"}LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libjack2 ]}"
--  ] ++ lib.optionals (stdenv.isLinux) [
-+    "--prefix ${lib.optionalString stdenv.hostPlatform.isDarwin "DY"}LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libjack2 ]}"
-+  ] ++ lib.optionals (stdenv.hostPlatform.isLinux) [
-     "--set ALSA_PLUGIN_DIR ${alsa-plugins}/lib/alsa-lib"
--  ] ++ lib.optionals (!stdenv.isDarwin) [
-+  ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-     # There are some issues with using the wayland backend, see:
-     # https://musescore.org/en/node/321936
-     "--set-default QT_QPA_PLATFORM xcb"
-@@ -127,17 +127,17 @@ in stdenv'.mkDerivation (finalAttrs: {
-     qtsvg
-     qtscxml
-     qtnetworkauth
--  ] ++ lib.optionals stdenv.isLinux [
-+  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-     alsa-lib
-     qtwayland
--  ] ++ lib.optionals stdenv.isDarwin [
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk_11_0.frameworks.Cocoa
-   ];
+     # Wait until MuseScore has launched
+-    machine.wait_for_window("MuseScore 4")
+-
+-    # Wait until the window has completely initialised
+-    machine.wait_for_text("MuseScore 4")
++    machine.wait_for_window("MuseScore Studio")
  
-   postInstall = ''
-     # Remove unneeded bundled libraries and headers
-     rm -r $out/{include,lib}
--  '' + lib.optionalString stdenv.isDarwin ''
-+  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     mkdir -p "$out/Applications"
-     mv "$out/mscore.app" "$out/Applications/mscore.app"
-     mkdir -p $out/bin
-@@ -160,8 +160,8 @@ in stdenv'.mkDerivation (finalAttrs: {
-   # so we disable it and explicitly use makeQtWrapper.
-   #
-   # TODO: check if something like this is also needed for macOS.
--  dontWrapQtApps = stdenv.isLinux;
--  postFixup = lib.optionalString stdenv.isLinux ''
-+  dontWrapQtApps = stdenv.hostPlatform.isLinux;
-+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-     mkdir -p $out/libexec
-     mv $out/bin/mscore $out/libexec
-     makeQtWrapper $out/libexec/mscore $out/bin/mscore
+     machine.screenshot("MuseScore0")
+ 
+@@ -75,29 +72,22 @@ in
+     machine.screenshot("MuseScore2")
+ 
+     # Go to the export dialogue and create a PDF
+-    machine.send_key("alt-f")
+-    machine.sleep(1)
+-    machine.send_key("e")
+-
+-    # Wait until the export dialogue appears.
+-    machine.wait_for_text("Export")
++    machine.send_key("ctrl-p")
+ 
+-    machine.screenshot("MuseScore3")
++    # Wait until the Print dialogue appears.
++    machine.wait_for_window("Print")
+ 
+-    machine.send_key("shift-tab")
+-    machine.sleep(1)
+-    machine.send_key("ret")
++    machine.screenshot("MuseScore4")
++    machine.send_key("alt-p")
+     machine.sleep(1)
+-    machine.send_key("ret")
+ 
+-    machine.screenshot("MuseScore4")
++    machine.screenshot("MuseScore5")
+ 
+     # Wait until PDF is exported
+-    machine.wait_for_file('"/root/Documents/MuseScore4/Scores/Untitled score.pdf"')
++    machine.wait_for_file('"/root/Untitled score.pdf"')
+ 
+-    # Check that it contains the title of the score
+-    machine.succeed('pdfgrep "Untitled score" "/root/Documents/MuseScore4/Scores/Untitled score.pdf"')
+-
+-    machine.screenshot("MuseScore5")
++    ## Check that it contains the title of the score
++    machine.succeed('pdfgrep "Untitled score" "/root/Untitled score.pdf"')
++    machine.copy_from_vm("/root/Untitled score.pdf")
+   '';
+ })

@@ -1,47 +1,206 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "moni" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] contour: 0.4.3.6442 -> 0.5.1.7247
-Date: Sun, 03 Nov 2024 00:54:35 +0000
-Message-ID: <353255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libunicode: 0.4.0 -> 0.6.0
+Date: Sun, 03 Nov 2024 00:54:36 +0000
+Message-ID: <353255.patch.08151b58b32b@nixpkgs.nixlore.dev>
+In-Reply-To: <353255@nixpkgs.nixlore.dev>
+References: <353255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353255/commits/08151b58b32b900ff8e5c0d3a12dae16d216eb89
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-ZHF: #352882
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libunicode/package.nix        | 53 +++++++++++++++++++
+ .../libunicode/remove-target-properties.diff  | 19 +++++++
+ .../libraries/libunicode/default.nix          | 37 -------------
+ .../libunicode/remove-target-properties.diff  | 19 -------
+ pkgs/top-level/all-packages.nix               | 15 ++++--
+ 5 files changed, 84 insertions(+), 59 deletions(-)
+ create mode 100644 pkgs/by-name/li/libunicode/package.nix
+ create mode 100644 pkgs/by-name/li/libunicode/remove-target-properties.diff
+ delete mode 100644 pkgs/development/libraries/libunicode/default.nix
+ delete mode 100644 pkgs/development/libraries/libunicode/remove-target-properties.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353255
-base-commit: 4ac89e5e22d3e225057d90824618feeb7059947d
+diff --git a/pkgs/by-name/li/libunicode/package.nix b/pkgs/by-name/li/libunicode/package.nix
+new file mode 100644
+index 000000000000..fdf88d026ab2
+--- /dev/null
++++ b/pkgs/by-name/li/libunicode/package.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchzip,
++  cmake,
++  catch2_3,
++  fmt,
++  python3,
++}:
++
++let
++  ucd-version = "16.0.0";
++
++  ucd-src = fetchzip {
++    url = "https://www.unicode.org/Public/${ucd-version}/ucd/UCD.zip";
++    hash = "sha256-GgEYjOLrxxfTAQsc2bpi7ShoAr3up8z7GXXpe+txFuw";
++    stripRoot = false;
++  };
++in
++stdenv.mkDerivation (final: {
++  pname = "libunicode";
++  version = "0.6.0";
++
++  src = fetchFromGitHub {
++    owner = "contour-terminal";
++    repo = "libunicode";
++    rev = "v${final.version}";
++    hash = "sha256-zX33aTQ7Wgl8MABu+o6nA2HWrfXD4zQ9b3NDB+T2saI";
++  };
++
++  # Fix: set_target_properties Can not find target to add properties to: Catch2, et al.
++  patches = [ ./remove-target-properties.diff ];
++
++  nativeBuildInputs = [
++    cmake
++    python3
++  ];
++  buildInputs = [
++    catch2_3
++    fmt
++  ];
++
++  cmakeFlags = [ "-DLIBUNICODE_UCD_DIR=${ucd-src}" ];
++
++  meta = with lib; {
++    description = "Modern C++20 Unicode library";
++    mainProgram = "unicode-query";
++    license = licenses.asl20;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ moni ];
++  };
++})
+diff --git a/pkgs/by-name/li/libunicode/remove-target-properties.diff b/pkgs/by-name/li/libunicode/remove-target-properties.diff
+new file mode 100644
+index 000000000000..bd5ae9f46481
+--- /dev/null
++++ b/pkgs/by-name/li/libunicode/remove-target-properties.diff
+@@ -0,0 +1,19 @@
++diff --git a/src/libunicode/CMakeLists.txt b/src/libunicode/CMakeLists.txt
++index bb1a824..166834c 100644
++--- a/src/libunicode/CMakeLists.txt
+++++ b/src/libunicode/CMakeLists.txt
++@@ -235,10 +235,10 @@ if(LIBUNICODE_TESTING)
++         # supress conversion warnings for Catch2
++         # https://github.com/catchorg/Catch2/issues/2583
++         # https://github.com/SFML/SFML/blob/e45628e2ebc5843baa3739781276fa85a54d4653/test/CMakeLists.txt#L18-L22
++-        set_target_properties(Catch2 PROPERTIES COMPILE_OPTIONS "" EXPORT_COMPILE_COMMANDS OFF)
++-        set_target_properties(Catch2WithMain PROPERTIES EXPORT_COMPILE_COMMANDS OFF)
++-        get_target_property(CATCH2_INCLUDE_DIRS Catch2 INTERFACE_INCLUDE_DIRECTORIES)
++-        target_include_directories(Catch2 SYSTEM INTERFACE ${CATCH2_INCLUDE_DIRS})
+++        # set_target_properties(Catch2 PROPERTIES COMPILE_OPTIONS "" EXPORT_COMPILE_COMMANDS OFF)
+++        # set_target_properties(Catch2WithMain PROPERTIES EXPORT_COMPILE_COMMANDS OFF)
+++        # get_target_property(CATCH2_INCLUDE_DIRS Catch2 INTERFACE_INCLUDE_DIRECTORIES)
+++        # target_include_directories(Catch2 SYSTEM INTERFACE ${CATCH2_INCLUDE_DIRS})
++     endif()
++ 
++     target_link_libraries(unicode_test unicode Catch2::Catch2WithMain)
+diff --git a/pkgs/development/libraries/libunicode/default.nix b/pkgs/development/libraries/libunicode/default.nix
+deleted file mode 100644
+index 3fd47a9fc699..000000000000
+--- a/pkgs/development/libraries/libunicode/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, fetchzip, cmake, catch2, fmt, python3 }:
+-
+-let
+-  ucd-version = "15.0.0";
+-
+-  ucd-src = fetchzip {
+-    url = "https://www.unicode.org/Public/${ucd-version}/ucd/UCD.zip";
+-    hash = "sha256-jj6bX46VcnH7vpc9GwM9gArG+hSPbOGL6E4SaVd0s60=";
+-    stripRoot = false;
+-  };
+-in stdenv.mkDerivation (final: {
+-  pname = "libunicode";
+-  version = "0.4.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "contour-terminal";
+-    repo = "libunicode";
+-    rev = "v${final.version}";
+-    hash = "sha256-Us3T4fnGsArdsVB7IUhwdex43C+H1+lfL8yK9enhf2c=";
+-  };
+-
+-  # Fix: set_target_properties Can not find target to add properties to: Catch2, et al.
+-  patches = [ ./remove-target-properties.diff ];
+-
+-  nativeBuildInputs = [ cmake python3 ];
+-  buildInputs = [ catch2 fmt ];
+-
+-  cmakeFlags = [ "-DLIBUNICODE_UCD_DIR=${ucd-src}" ];
+-
+-  meta = with lib; {
+-    description = "Modern C++17 Unicode library";
+-    mainProgram = "unicode-query";
+-    license = licenses.asl20;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ moni ];
+-  };
+-})
+diff --git a/pkgs/development/libraries/libunicode/remove-target-properties.diff b/pkgs/development/libraries/libunicode/remove-target-properties.diff
+deleted file mode 100644
+index 4bf665cf3e7c..000000000000
+--- a/pkgs/development/libraries/libunicode/remove-target-properties.diff
++++ /dev/null
+@@ -1,19 +0,0 @@
+-diff --git a/src/libunicode/CMakeLists.txt b/src/libunicode/CMakeLists.txt
+-index 6c5ac20..9fa13a3 100644
+---- a/src/libunicode/CMakeLists.txt
+-+++ b/src/libunicode/CMakeLists.txt
+-@@ -223,10 +223,10 @@ if(LIBUNICODE_TESTING)
+-     # supress conversion warnings for Catch2
+-     # https://github.com/catchorg/Catch2/issues/2583
+-     # https://github.com/SFML/SFML/blob/e45628e2ebc5843baa3739781276fa85a54d4653/test/CMakeLists.txt#L18-L22
+--    set_target_properties(Catch2 PROPERTIES COMPILE_OPTIONS "" EXPORT_COMPILE_COMMANDS OFF)
+--    set_target_properties(Catch2WithMain PROPERTIES EXPORT_COMPILE_COMMANDS OFF)
+--    get_target_property(CATCH2_INCLUDE_DIRS Catch2 INTERFACE_INCLUDE_DIRECTORIES)
+--    target_include_directories(Catch2 SYSTEM INTERFACE ${CATCH2_INCLUDE_DIRS})
+-+    # set_target_properties(Catch2 PROPERTIES COMPILE_OPTIONS "" EXPORT_COMPILE_COMMANDS OFF)
+-+    # set_target_properties(Catch2WithMain PROPERTIES EXPORT_COMPILE_COMMANDS OFF)
+-+    # get_target_property(CATCH2_INCLUDE_DIRS Catch2 INTERFACE_INCLUDE_DIRECTORIES)
+-+    # target_include_directories(Catch2 SYSTEM INTERFACE ${CATCH2_INCLUDE_DIRS})
+- 
+-     target_link_libraries(unicode_test unicode Catch2::Catch2WithMain fmt::fmt-header-only)
+-     add_test(unicode_test unicode_test)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 15d61c44a95e..e81ba52744c8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10302,11 +10302,20 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) IOKit Security;
+   };
+ 
+-  libunicode = callPackage ../development/libraries/libunicode {
+-    catch2 = catch2_3;
+-    fmt = fmt_9;
++  libunicode = callPackage ../by-name/li/libunicode/package.nix {
++    stdenv = if stdenv.hostPlatform.isDarwin then llvmPackages_17.stdenv else stdenv;
+   };
+ 
++  libusbgx = callPackage ../development/libraries/libusbgx { };
++
++  libusbsio = callPackage ../development/libraries/libusbsio { };
++
++  libucontext = callPackage ../development/libraries/libucontext { };
++
++  libutempter = callPackage ../development/libraries/libutempter { };
++
++  libuldaq = callPackage ../development/libraries/libuldaq { };
++
+   libunwind =
+     # Use the system unwinder in the SDK but provide a compatibility package to:
+     # 1. avoid evaluation errors with setting `unwind` to `null`; and

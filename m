@@ -1,23 +1,34 @@
-From: "katrinafyi" <katrinafyi@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retdec: split outputs, better platform support, and general cleanup.
-Date: Fri, 01 Nov 2024 07:27:18 +0000
-Message-ID: <293962.c2451428745@nixpkgs.nixlore.dev>
-In-Reply-To: <293962@nixpkgs.nixlore.dev>
-References: <293962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-kafka-adapter: init at 1.9.0
+Date: Sun, 03 Nov 2024 20:42:36 +0000
+Message-ID: <293953.rc1827062607@nixpkgs.nixlore.dev>
+In-Reply-To: <293953.patch.db9c3ca9150d@nixpkgs.nixlore.dev>
+References: <293953@nixpkgs.nixlore.dev> <293953.patch.db9c3ca9150d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293962#issuecomment-2451428745
-X-GitHub-Login: katrinafyi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293953#discussion_r1827062607
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/pr/prometheus-kafka-adapter/package.nix b/pkgs/by-name/pr/prometheus-kafka-adapter/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  passthru.tests.default = nixosTests.prometheus-kafka-adapter;
+> +
+> +  meta = with lib; {
+> +    description = "Prometheus remote write adapter for Apache Kafka";
+> +    homepage = "https://github.com/Telefonica/prometheus-kafka-adapter";
+> +    changelog = "https://github.com/Telefonica/prometheus-kafka-adapter/releases/tag/${src.rev}";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ illustris ];
 
-  5 packages built:
-
-- retdec
-- retdec-full
-- retdec.dev
-- retdec.lib
-- retdec.patterns
+```suggestion
+  meta = {
+    description = "Prometheus remote write adapter for Apache Kafka";
+    homepage = "https://github.com/Telefonica/prometheus-kafka-adapter";
+    changelog = "https://github.com/Telefonica/prometheus-kafka-adapter/releases/tag/${src.rev}";
+    license = lib.licenses.asl20;
+    maintainers = with lib.maintainers; [ illustris ];
+```

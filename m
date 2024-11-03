@@ -1,13 +1,13 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.legacy_535: 535.154.05 -> 535.216.01
-Date: Sun, 03 Nov 2024 13:13:45 +0000
-Message-ID: <352468.rc1826980104@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2024 13:15:20 +0000
+Message-ID: <352468.rc1826980318@nixpkgs.nixlore.dev>
 In-Reply-To: <352468.rc1826956628@nixpkgs.nixlore.dev>
 References: <352468@nixpkgs.nixlore.dev> <352468.rc1826956628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352468#discussion_r1826980104
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352468#discussion_r1826980318
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -
 > -    patches = [ rcu_patch ];
 
-Patches for these drivers are pretty much all for kernel compatibility, and those fixes tend to be included with new driver releases from nvidia. So I default to just removing all patches on update and then adding them back if it breaks the build.
+> Patches for these drivers are pretty much all for kernel compatibility, and those fixes tend to be included with new driver releases from nvidia. So I default to just removing all patches on update and then adding them back if it breaks the build.
+
+OK makes sense, but it means you have to test the build of this driver against any kernel branch in Nixpkgs now?

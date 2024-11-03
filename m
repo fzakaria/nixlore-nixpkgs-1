@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "hpfr" <hpfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugfix/applications/audio/seq24: no longer crashes when opening an midi-editor window
-Date: Thu, 31 Oct 2024 09:39:02 +0000
-Message-ID: <294941.r2407479871@nixpkgs.nixlore.dev>
-In-Reply-To: <294941@nixpkgs.nixlore.dev>
-References: <294941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/guix: add declarative substituters option
+Date: Sun, 03 Nov 2024 22:31:27 +0000
+Message-ID: <294686.c2453601255@nixpkgs.nixlore.dev>
+In-Reply-To: <294686@nixpkgs.nixlore.dev>
+References: <294686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294941#pullrequestreview-2407479871
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294686#issuecomment-2453601255
+X-GitHub-Login: hpfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I think the change needs to be added to the release notes as well, but it looks like the author of the PR is no longer active. Do you want to create a PR to replace this one?
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Hi @wegank, I have done this in https://github.com/NixOS/nixpkgs/pull/353518. Hopefully we can get it in before 24.11 releases!

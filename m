@@ -1,52 +1,112 @@
-From: "hpfr" <hpfr@users.noreply.github.com>
+From: "Liam Hupfer" <liam@hpfr.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guix: fix build user takeover patch
-Date: Sun, 03 Nov 2024 23:21:19 +0000
-Message-ID: <353533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guix: fix build user takeover patch
+Date: Sun, 03 Nov 2024 23:21:20 +0000
+Message-ID: <353533.patch.e3c99d6c50dd@nixpkgs.nixlore.dev>
+In-Reply-To: <353533@nixpkgs.nixlore.dev>
+References: <353533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353533/commits/e3c99d6c50dda8856745d163eb2d531718ff8820
 X-GitHub-Login: hpfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See commit message
+The preceding fix only applies one of two patches, which breaks builds:
 
-- Fix: https://github.com/NixOS/nixpkgs/issues/353471
-- Cc: @cafkafk @wegank
+   error: getting attributes of path `/gnu/store/<item>': No such file
+   or directory
 
-Please label for backport to 24.05!
+The Debian package maintainer, Vagrant Cascadian, is a frequent Guix
+committer, so the Debian package is a suitable upstream patch source
+when Guix commits require backporting to the current release tarball.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: 633a3b8f1913 ("guix: build user takeover patch")
 ---
+ .../guix/guix-build-user-takeover-fix.patch   | 42 -------------------
+ pkgs/by-name/gu/guix/package.nix              | 15 ++++++-
+ 2 files changed, 13 insertions(+), 44 deletions(-)
+ delete mode 100644 pkgs/by-name/gu/guix/guix-build-user-takeover-fix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353533
-base-commit: b90f2b68c376117634e41be866624d87cadeacc2
+diff --git a/pkgs/by-name/gu/guix/guix-build-user-takeover-fix.patch b/pkgs/by-name/gu/guix/guix-build-user-takeover-fix.patch
+deleted file mode 100644
+index 0e22f0f35042..000000000000
+--- a/pkgs/by-name/gu/guix/guix-build-user-takeover-fix.patch
++++ /dev/null
+@@ -1,42 +0,0 @@
+-diff --git a/nix/libstore/build.cc b/nix/libstore/build.cc
+-index c5383bc..50d1abc 100644
+---- a/nix/libstore/build.cc
+-+++ b/nix/libstore/build.cc
+-@@ -2312,15 +2312,6 @@ void DerivationGoal::registerOutputs()
+-         Path actualPath = path;
+-         if (useChroot) {
+-             actualPath = chrootRootDir + path;
+--            if (pathExists(actualPath)) {
+--                /* Move output paths from the chroot to the store. */
+--                if (buildMode == bmRepair)
+--                    replaceValidPath(path, actualPath);
+--                else
+--                    if (buildMode != bmCheck && rename(actualPath.c_str(), path.c_str()) == -1)
+--                        throw SysError(format("moving build output `%1%' from the chroot to the store") % path);
+--            }
+--            if (buildMode != bmCheck) actualPath = path;
+-         } else {
+-             Path redirected = redirectedOutputs[path];
+-             if (buildMode == bmRepair
+-@@ -2360,6 +2351,21 @@ void DerivationGoal::registerOutputs()
+-                something like that. */
+-             canonicalisePathMetaData(actualPath, buildUser.enabled() ? buildUser.getUID() : -1, inodesSeen);
+- 
+-+            if (useChroot) {
+-+                if (pathExists(actualPath)) {
+-+                    /* Now that output paths have been canonicalized (in particular
+-+                    there are no setuid files left), move them outside of the
+-+                    chroot and to the store. */
+-+                    if (buildMode == bmRepair)
+-+                        replaceValidPath(path, actualPath);
+-+                    else
+-+                        if (buildMode != bmCheck && rename(actualPath.c_str(), path.c_str()) == -1)
+-+                            throw SysError(format("moving build output `%1%' from the chroot to the store") % path);
+-+                }
+-+                if (buildMode != bmCheck) actualPath = path;
+-+            }
+-+
+-+
+-             /* FIXME: this is in-memory. */
+-             StringSink sink;
+-             dumpPath(actualPath, sink);
+diff --git a/pkgs/by-name/gu/guix/package.nix b/pkgs/by-name/gu/guix/package.nix
+index 5752a45ae635..feb26b3ea606 100644
+--- a/pkgs/by-name/gu/guix/package.nix
++++ b/pkgs/by-name/gu/guix/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchurl,
+   fetchpatch,
++  fetchDebianPatch,
+   autoreconfHook,
+   disarchive,
+   git,
+@@ -57,9 +58,19 @@ stdenv.mkDerivation rec {
+       url = "https://git.savannah.gnu.org/cgit/guix.git/patch/?id=ff1251de0bc327ec478fc66a562430fbf35aef42";
+       hash = "sha256-f4KWDVrvO/oI+4SCUHU5GandkGtHrlaM1BWygM/Qlao=";
+     })
+-    # manual port of build user takeover remediation commit
+     # see https://guix.gnu.org/en/blog/2024/build-user-takeover-vulnerability
+-    ./guix-build-user-takeover-fix.patch
++    (fetchDebianPatch {
++      inherit pname version;
++      debianRevision = "8";
++      patch = "security/0101-daemon-Sanitize-failed-build-outputs-prior-to-exposi.patch";
++      hash = "sha256-cbra/+K8+xHUJrCKRgzJCuhMBpzCSjgjosKAkJx7QIo=";
++    })
++    (fetchDebianPatch {
++      inherit pname version;
++      debianRevision = "8";
++      patch = "security/0102-daemon-Sanitize-successful-build-outputs-prior-to-ex.patch";
++      hash = "sha256-mOnlYtpIuYL+kDvSNuXuoDLJP03AA9aI2ALhap+0NOM=";
++    })
+   ];
+ 
+   postPatch = ''

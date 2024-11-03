@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.bring-api: 0.9.0 -> 0.9.1
-Date: Sun, 03 Nov 2024 09:16:09 +0000
-Message-ID: <353302.patch.79d5c27eaea5@nixpkgs.nixlore.dev>
-In-Reply-To: <353302@nixpkgs.nixlore.dev>
-References: <353302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swig: fix cross-compilation
+Date: Sun, 03 Nov 2024 09:16:35 +0000
+Message-ID: <353232.rc1826937232@nixpkgs.nixlore.dev>
+In-Reply-To: <353232.rc1826886161@nixpkgs.nixlore.dev>
+References: <353232@nixpkgs.nixlore.dev> <353232.rc1826886161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353302/commits/79d5c27eaea5bdd8d91ba10bbc455c2a06c965ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353232#discussion_r1826937232
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bring-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sw/swig/package.nix b/pkgs/by-name/sw/swig/package.nix
+> @@ -21,11 +21,13 @@ stdenv.mkDerivation (finalAttrs: {
+>    };
+>  
+>    PCRE_CONFIG = "${pcre2.dev}/bin/pcre-config";
 
-diff --git a/pkgs/development/python-modules/bring-api/default.nix b/pkgs/development/python-modules/bring-api/default.nix
-index eb38597a222f..feb21946c0ec 100644
---- a/pkgs/development/python-modules/bring-api/default.nix
-+++ b/pkgs/development/python-modules/bring-api/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "bring-api";
--  version = "0.9.0";
-+  version = "0.9.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "miaucl";
-     repo = "bring-api";
-     rev = "refs/tags/${version}";
--    hash = "sha256-eXT7H2GGNpSo58eK5f6b5eLWYgjxEV8iLgaVTpkt9EU=";
-+    hash = "sha256-wPplw1yYJ5xR2CzhDXXjhMFJ7swGf2AARI4a1kE8MRw=";
-   };
- 
-   build-system = [ setuptools ];
+`PCRE_CONFIG` does not seem to do anything. It was introduced in https://github.com/NixOS/nixpkgs/commit/f8d83938a757b26802535af14ab1281d369f0fe4#diff-a2ce329463359c12519f5692e51fbc8892ff923c4a646aa865890784a233df52R14.
+
+I propose to remove it.

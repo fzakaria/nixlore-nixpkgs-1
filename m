@@ -1,15 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: fix `hardeningEnable` with `__structuredAttrs = true;`
-Date: Sun, 03 Nov 2024 13:13:20 +0000
-Message-ID: <353131.closed.1730639600@nixpkgs.nixlore.dev>
-In-Reply-To: <353131@nixpkgs.nixlore.dev>
-References: <353131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-chromecast: 0.3.1 -> 0.3.2
+Date: Sun, 03 Nov 2024 13:14:06 +0000
+Message-ID: <353343.c2453424069@nixpkgs.nixlore.dev>
+In-Reply-To: <353343@nixpkgs.nixlore.dev>
+References: <353343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353131
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353343#issuecomment-2453424069
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353343`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-chromecast

@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mucommander: 1.3.0-1 -> 1.5.2-1
-Date: Sun, 03 Nov 2024 02:55:34 +0000
-Message-ID: <352528.merged.1730602534@nixpkgs.nixlore.dev>
-In-Reply-To: <352528@nixpkgs.nixlore.dev>
-References: <352528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libimobiledevice-glue: 1.3.0 -> 1.3.1
+Date: Sun, 03 Nov 2024 03:23:12 +0000
+Message-ID: <352057.merged.1730604192@nixpkgs.nixlore.dev>
+In-Reply-To: <352057@nixpkgs.nixlore.dev>
+References: <352057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352528
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352057
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 830a1aec7c126a2ec101411a62e4886b5d078a06.
+Merged into staging as a5693ced945424d120e748fedbff20d0afbda334.

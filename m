@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.alabaster: 0.7.16 -> 1.0.0
-Date: Sat, 02 Nov 2024 15:12:12 +0000
-Message-ID: <335483.r2411267227@nixpkgs.nixlore.dev>
-In-Reply-To: <335483@nixpkgs.nixlore.dev>
-References: <335483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-bindgen-unwrapped: 0.69.4 -> 0.70.1
+Date: Sun, 03 Nov 2024 03:59:16 +0000
+Message-ID: <335291.merged.1730606356@nixpkgs.nixlore.dev>
+In-Reply-To: <335291@nixpkgs.nixlore.dev>
+References: <335291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335483#pullrequestreview-2411267227
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335291
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Should target `staging`
+Merged into staging as a808a98993cd34537760101a561926856dc34215.

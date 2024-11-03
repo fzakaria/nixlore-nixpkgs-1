@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slackdump: init at 2.5.11
-Date: Sun, 03 Nov 2024 14:59:28 +0000
-Message-ID: <343156.c2453457550@nixpkgs.nixlore.dev>
-In-Reply-To: <343156@nixpkgs.nixlore.dev>
-References: <343156@nixpkgs.nixlore.dev>
+Subject: Re: In package `libfprint-2-tod1-broadcom`, `update-fw.py` is broken due to `glib` > `gobject-introspection` breaking change
+Date: Sun, 03 Nov 2024 16:50:21 +0000
+Message-ID: <343134.c2453493664@nixpkgs.nixlore.dev>
+In-Reply-To: <343134@nixpkgs.nixlore.dev>
+References: <343134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343156#issuecomment-2453457550
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343134#issuecomment-2453493664
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How can we add ioreg to PATH
+Yep, sorry, I must admit I got sidetracked and didn't look into this yet. I will try to wrap the script later this week and add it to the driver package for now.
+
+@ahydronous (and maybe @Artturin?): Would you be willing to test the wrapped script, once I added it to the driver package? Not sure that I can test it well myself, since my chipset seems not to need the firmware update.

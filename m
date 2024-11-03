@@ -1,51 +1,180 @@
-From: "hpfr" <hpfr@users.noreply.github.com>
+From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/guix: add declarative substituters option
-Date: Sun, 03 Nov 2024 22:29:07 +0000
-Message-ID: <353518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/guix: add declarative substituters option
+Date: Sun, 03 Nov 2024 22:29:08 +0000
+Message-ID: <353518.patch.7095e0f8c1a4@nixpkgs.nixlore.dev>
+In-Reply-To: <353518@nixpkgs.nixlore.dev>
+References: <353518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353518/commits/7095e0f8c1a49aab5b12632813e4f8839d6bd442
 X-GitHub-Login: hpfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully we can get this in for 24.11. I have tested adding keys and URLs in my system configuration.
-
-- Fix: https://github.com/NixOS/nixpkgs/issues/293742
-- Fix: https://github.com/NixOS/nixpkgs/issues/294672
-- Close: https://github.com/NixOS/nixpkgs/pull/294686
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2411.section.md   |  5 ++
+ nixos/modules/services/misc/guix/default.nix  | 76 +++++++++++++++++--
+ nixos/tests/guix/publish.nix                  | 10 +--
+ 3 files changed, 78 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353518
-base-commit: 779a8486a7a66c44be9753d3e33c168dd5e2f68d
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 2e6547528341..d767bc6a0d93 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -561,6 +561,11 @@
+ 
+ - `/share/vim-plugins` now only gets linked if `programs.vim.enable` is enabled
+ 
++- The `services.guix` module now manages trusted substitute servers
++  declaratively. Instead of `guix archive --authorize`, list keys with
++  `services.guix.substituters.authorizedKeys`. Default substitute servers can be
++  set via `services.guix.substituters.urls`.
++
+ - The `tracy` package no longer works on X11, since it's moved to Wayland
+   support, which is the intended default behavior by Tracy maintainers.
+   X11 users have to switch to the new package `tracy-x11`.
+diff --git a/nixos/modules/services/misc/guix/default.nix b/nixos/modules/services/misc/guix/default.nix
+index 7174ff36b709..2ad30469ac4f 100644
+--- a/nixos/modules/services/misc/guix/default.nix
++++ b/nixos/modules/services/misc/guix/default.nix
+@@ -46,6 +46,17 @@ let
+     GUIX_LOCPATH = "${cfg.stateDir}/guix/profiles/per-user/root/guix-profile/lib/locale";
+     LC_ALL = "C.UTF-8";
+   };
++
++  # Currently, this is just done the lazy way with the official Guix script. A
++  # more "formal" way would be creating our own Guix script to handle and
++  # generate the ACL file ourselves.
++  aclFile = pkgs.runCommandLocal "guix-acl" { } ''
++    export GUIX_CONFIGURATION_DIRECTORY=./
++    for official_server_keys in ${lib.concatStringsSep " " cfg.substituters.authorizedKeys}; do
++      ${lib.getExe' cfg.package "guix"} archive --authorize < "$official_server_keys"
++    done
++    install -Dm0600 ./acl "$out"
++  '';
+ in
+ {
+   meta.maintainers = with lib.maintainers; [ foo-dogsquared ];
+@@ -118,6 +129,57 @@ in
+       example = "/gnu/var";
+     };
+ 
++    substituters = {
++      urls = lib.mkOption {
++        type = with lib.types; listOf str;
++        default = [
++          "https://ci.guix.gnu.org"
++          "https://bordeaux.guix.gnu.org"
++          "https://berlin.guix.gnu.org"
++        ];
++        example = lib.literalExpression ''
++          options.services.guix.substituters.urls.default ++ [
++            "https://guix.example.com"
++            "https://guix.example.org"
++          ]
++        '';
++        description = ''
++          A list of substitute servers' URLs for the Guix daemon to download
++          substitutes from.
++        '';
++      };
++
++      authorizedKeys = lib.mkOption {
++        type = with lib.types; listOf path;
++        default = [
++          "${cfg.package}/share/guix/ci.guix.gnu.org.pub"
++          "${cfg.package}/share/guix/bordeaux.guix.gnu.org.pub"
++          "${cfg.package}/share/guix/berlin.guix.gnu.org.pub"
++        ];
++        defaultText = ''
++          The packaged signing keys from {option}`services.guix.package`.
++        '';
++        example = lib.literalExpression ''
++          options.services.guix.substituters.authorizedKeys.default ++ [
++            (builtins.fetchurl {
++              url = "https://guix.example.com/signing-key.pub";
++            })
++
++            (builtins.fetchurl {
++              url = "https://guix.example.org/static/signing-key.pub";
++            })
++          ]
++        '';
++        description = ''
++          A list of signing keys for each substitute server to be authorized as
++          a source of substitutes. Without this, the listed substitute servers
++          from {option}`services.guix.substituters.urls` would be ignored [with
++          some
++          exceptions](https://guix.gnu.org/manual/en/html_node/Substitute-Authentication.html).
++        '';
++      };
++    };
++
+     publish = {
+       enable = mkEnableOption "substitute server for your Guix store directory";
+ 
+@@ -215,6 +277,8 @@ in
+         script = ''
+           ${lib.getExe' package "guix-daemon"} \
+             --build-users-group=${cfg.group} \
++            ${lib.optionalString (cfg.substituters.urls != [ ])
++              "--substitute-urls='${lib.concatStringsSep " " cfg.substituters.urls}'"} \
+             ${lib.escapeShellArgs cfg.extraArgs}
+         '';
+         serviceConfig = {
+@@ -254,11 +318,7 @@ in
+ 
+       # Make transferring files from one store to another easier with the usual
+       # case being of most substitutes from the official Guix CI instance.
+-      system.activationScripts.guix-authorize-keys = ''
+-        for official_server_keys in ${package}/share/guix/*.pub; do
+-          ${lib.getExe' package "guix"} archive --authorize < $official_server_keys
+-        done
+-      '';
++      environment.etc."guix/acl".source = aclFile;
+ 
+       # Link the usual Guix profiles to the home directory. This is useful in
+       # ephemeral setups where only certain part of the filesystem is
+@@ -270,8 +330,8 @@ in
+         in ''
+           [ -d "${userProfile}" ] && ln -sfn "${userProfile}" "${location}"
+         '';
+-        linkProfileToPath = acc: profile: location: let
+-          in acc + (linkProfile profile location);
++        linkProfileToPath = acc: profile: location:
++          acc + (linkProfile profile location);
+ 
+         # This should contain export-only Guix user profiles. The rest of it is
+         # handled manually in the activation script.
+@@ -387,7 +447,7 @@ in
+           Type = "oneshot";
+ 
+           PrivateDevices = true;
+-          PrivateNetworks = true;
++          PrivateNetwork = true;
+           ProtectControlGroups = true;
+           ProtectHostname = true;
+           ProtectKernelTunables = true;
+diff --git a/nixos/tests/guix/publish.nix b/nixos/tests/guix/publish.nix
+index eb56fc97478c..4a1e49fea903 100644
+--- a/nixos/tests/guix/publish.nix
++++ b/nixos/tests/guix/publish.nix
+@@ -47,12 +47,12 @@ in {
+       services.guix = {
+         enable = true;
+ 
+-        extraArgs = [
+-          # Force to only get all substitutes from the local server. We don't
+-          # have anything in the Guix store directory and we cannot get
+-          # anything from the official substitute servers anyways.
+-          "--substitute-urls='http://server.local:${toString publishPort}'"
++        # Force to only get all substitutes from the local server. We don't
++        # have anything in the Guix store directory and we cannot get
++        # anything from the official substitute servers anyways.
++        substituters.urls = [ "http://server.local:${toString publishPort}" ];
+ 
++        extraArgs = [
+           # Enable autodiscovery of the substitute servers in the local
+           # network. This machine shouldn't need to import the signing key from
+           # the substitute server since it is automatically done anyways.

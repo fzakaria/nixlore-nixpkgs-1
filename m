@@ -1,27 +1,27 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python3Packages.*Hook: support `__structuredAttrs = true` (the easier ones)
-Date: Sun, 03 Nov 2024 16:23:12 +0000
-Message-ID: <351734.rc1827017007@nixpkgs.nixlore.dev>
-In-Reply-To: <351734.patch.bab7ef307cb1@nixpkgs.nixlore.dev>
-References: <351734@nixpkgs.nixlore.dev> <351734.patch.bab7ef307cb1@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2024 16:25:05 +0000
+Message-ID: <351734.rc1827017376@nixpkgs.nixlore.dev>
+In-Reply-To: <351734.patch.ccb418b69938@nixpkgs.nixlore.dev>
+References: <351734@nixpkgs.nixlore.dev> <351734.patch.ccb418b69938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734#discussion_r1827017007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351734#discussion_r1827017376
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh b/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh
-> @@ -1,18 +1,24 @@
+> diff --git a/pkgs/development/interpreters/python/hooks/python-namespaces-hook.sh b/pkgs/development/interpreters/python/hooks/python-namespaces-hook.sh
+> @@ -1,20 +1,27 @@
 > [...]
-> +    if [ -n "${pythonImportsCheck[*]-}" ]; then
-> +        echo "Check whether the following modules can be imported: ${pythonImportsCheck[*]}"
-> +        # shellcheck disable=SC2154
-> +        pythonImportsCheckOutput="$out"
-> +        if [ -n "${python-}" ]; then
->              echo "Using python specific output \$python for imports check"
-> -            pythonImportsCheckOutput=$python
-> +            pythonImportsCheckOutput="$python"
+> +    for namespace in ${pythonNamespaces[*]-}; do
+>          echo "Enforcing PEP420 namespace: ${namespace}"
+> 
+>          # split namespace into segments. "azure.mgmt" -> "azure mgmt"
+> -        IFS='.' read -ra pathSegments <<<$namespace
+> -        constructedPath=$out/@pythonSitePackages@
+> +        # shellcheck disable=SC2206
+> +        local -a pathSegments=(${namespace//./ })
 
-Unnecessary change, right? (But perfectly fine: I just want to check I’m not missing a nuance.)
+I know that Python namespace names are restricted enough that this is fine, but I’m not in love with moving from things like `read` to these more interpolation‐y solutions. Was ShellCheck unhappy with the previous state?

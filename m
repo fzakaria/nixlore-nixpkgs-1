@@ -1,29 +1,19 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: make webkitgtk dependency optional
-Date: Sun, 03 Nov 2024 22:39:29 +0000
-Message-ID: <353243.rc1827082550@nixpkgs.nixlore.dev>
-In-Reply-To: <353243.rc1827024447@nixpkgs.nixlore.dev>
-References: <353243@nixpkgs.nixlore.dev> <353243.rc1827024447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux_xanmod, linux_xanmod_latest: 2024-11-01
+Date: Sun, 03 Nov 2024 22:40:26 +0000
+Message-ID: <353508.c2453603778@nixpkgs.nixlore.dev>
+In-Reply-To: <353508@nixpkgs.nixlore.dev>
+References: <353508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353243#discussion_r1827082550
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353508#issuecomment-2453603778
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/with-webkit.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/with-webkit.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    installPhase = ''
-> +      mkdir -p $out
-> +      cp -r ${telegram-desktop}/share $out
-> +      substituteInPlace $out/share/dbus-1/services/* --replace-fail ${telegram-desktop} $out
-> +    '';
-> +    postFixup = ''
-> +      mkdir -p $out/bin
-> +      makeBinaryWrapper {${telegram-desktop},$out}/bin/${telegram-desktop.meta.mainProgram} \
+> Should probably put formatting on a different commit :P
 
-Oh, ok. Will you submit it? kotato looks broken though as it switches it from Qt 5 to Qt 6 which won't work...
 
-P.S. reading the diff I noticed I forgot to remove kAudioObjectPropertyElementMain -> kAudioObjectPropertyElementMaster replacement which shouldn't be needed with the new sdk...
+i can do so if you think that `fetchFromGithub` to `fetchFromGitLab` should have a separat commit. 
+The bumps had been a separate commit already.

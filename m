@@ -1,21 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: fix custom hardening settings when using `__structuredAttrs = true;`
-Date: Sun, 03 Nov 2024 12:59:32 +0000
-Message-ID: <353142.c2453419582@nixpkgs.nixlore.dev>
-In-Reply-To: <353142@nixpkgs.nixlore.dev>
-References: <353142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] frozen-bubble: fix build
+Date: Sun, 03 Nov 2024 13:00:29 +0000
+Message-ID: <353296.rc1826977344@nixpkgs.nixlore.dev>
+In-Reply-To: <353296.rc1826975255@nixpkgs.nixlore.dev>
+References: <353296@nixpkgs.nixlore.dev> <353296.rc1826975255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353142#issuecomment-2453419582
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353296#discussion_r1826977344
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am still building the 4 packages that we know of which set hardening flags manually and have structuredAttrs enabled already:
-> * librandombytes
-> * scalapack
-> * postgresql
-> * texlive
+> diff --git a/pkgs/by-name/fr/frozen-bubble/package.nix b/pkgs/by-name/fr/frozen-bubble/package.nix
+> @@ -9,16 +9,25 @@
+> [...]
+>  perlPackages.buildPerlModule {
+>    pname = "frozen-bubble";
+>    version = "2.212";
+>  
+>    src = fetchurl {
+>      url = "mirror://cpan/authors/id/K/KT/KTHAKORE/Games-FrozenBubble-2.212.tar.gz";
+> -    sha256 = "721e04ff69c5233060656bfbf4002aa1aeadd96c95351f0c57bb85b6da35a305";
+> +    hash = "sha256-ch4E/2nFIzBgZWv79AAqoa6t2WyVNR8MV7uFtto1owU=";
 
-Those all built fine for me. Let's ship this.
+@bjornfor I split it into nixfmt commit.

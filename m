@@ -1,57 +1,157 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [24.05] vesktop: 1.5.2 -> 1.5.3; refactoring
-Date: Sun, 03 Nov 2024 15:03:34 +0000
-Message-ID: <353409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] vesktop: use pnpm.fetchDeps
+Date: Sun, 03 Nov 2024 15:03:35 +0000
+Message-ID: <353409.patch.d6ac88a00534@nixpkgs.nixlore.dev>
+In-Reply-To: <353409@nixpkgs.nixlore.dev>
+References: <353409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353409/commits/d6ac88a00534bd1fad61e1ad0c08c1fa7254cda7
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **vesktop: use pnpm.fetchDeps**
-- Skipped: treewide: Remove indefinite article from meta.description
-- **vesktop: add support for darwin**
-- **vesktop: use attrset for env vars**
-- **vesktop: fix icon file locations**
-- **vesktop: Add option for middle click scroll**
-- **vesktop: 1.5.2 -> 1.5.3**
-- **vesktop: add updateScript**
-- Skipped: vesktop: use electron.dist
-- Skipped: treewide: replace `stdenv.is` with `stdenv.hostPlatform.is`
-- **vesktop: fix darwin extension `.App` -> `.app`**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/by-name/ve/vesktop/package.nix | 84 +++--------------------------
+ pkgs/top-level/all-packages.nix     |  2 +
+ 2 files changed, 10 insertions(+), 76 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353409
-base-commit: 0ff34a48982911b45624a2b399dd16b2ab14af01
+diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+index 9e45802d392e..d133fe56ca12 100644
+--- a/pkgs/by-name/ve/vesktop/package.nix
++++ b/pkgs/by-name/ve/vesktop/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   stdenv,
+-  stdenvNoCC,
+   fetchFromGitHub,
+   substituteAll,
+   makeWrapper,
+@@ -10,13 +9,11 @@
+   vencord,
+   electron,
+   libicns,
+-  jq,
+-  moreutils,
+-  cacert,
+-  nodePackages,
+   pipewire,
+   libpulseaudio,
+   autoPatchelfHook,
++  pnpm,
++  nodejs,
+   withTTS ? true,
+   # Enables the use of vencord from nixpkgs instead of
+   # letting vesktop manage it's own version
+@@ -33,66 +30,17 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-cZOyydwpIW9Xq716KVi1RGtSlgVnOP3w8vXDwouS70E=";
+   };
+ 
+-  # NOTE: This requires pnpm 8.10.0 or newer
+-  # https://github.com/pnpm/pnpm/pull/7214
+-  pnpmDeps =
+-    assert lib.versionAtLeast nodePackages.pnpm.version "8.10.0";
+-    stdenvNoCC.mkDerivation {
+-      pname = "${finalAttrs.pname}-pnpm-deps";
+-      inherit (finalAttrs)
+-        src
+-        version
+-        patches
+-        ELECTRON_SKIP_BINARY_DOWNLOAD
+-        ;
+-
+-      nativeBuildInputs = [
+-        cacert
+-        jq
+-        moreutils
+-        nodePackages.pnpm
+-      ];
+-
+-      # inspired by https://github.com/NixOS/nixpkgs/blob/763e59ffedb5c25774387bf99bc725df5df82d10/pkgs/applications/misc/pot/default.nix#L56
+-      # and based on https://github.com/NixOS/nixpkgs/pull/290715
+-      installPhase = ''
+-        runHook preInstall
+-
+-        export HOME=$(mktemp -d)
+-        pnpm config set store-dir $out
+-        # Some packages produce platform dependent outputs. We do not want to cache those in the global store
+-        pnpm config set side-effects-cache false
+-        # pnpm is going to warn us about using --force
+-        # --force allows us to fetch all dependencies including ones that aren't meant for our host platform
+-        pnpm install --force --frozen-lockfile --ignore-script
+-
+-      '';
+-
+-      fixupPhase = ''
+-        runHook preFixup
+-
+-        # Remove timestamp and sort the json files
+-        rm -rf $out/v3/tmp
+-        for f in $(find $out -name "*.json"); do
+-          sed -i -E -e 's/"checkedAt":[0-9]+,//g' $f
+-          jq --sort-keys . $f | sponge $f
+-        done
+-
+-        runHook postFixup
+-      '';
+-
+-      dontConfigure = true;
+-      dontBuild = true;
+-      outputHashMode = "recursive";
+-      outputHash = "sha256-PogE8uf3W5cKSCqFHMz7FOvT7ONUP4FiFWGBgtk3UC8=";
+-    };
++  pnpmDeps = pnpm.fetchDeps {
++    inherit (finalAttrs) pname version src patches;
++    hash = "sha256-PogE8uf3W5cKSCqFHMz7FOvT7ONUP4FiFWGBgtk3UC8=";
++  };
+ 
+   nativeBuildInputs = [
+     autoPatchelfHook
+     copyDesktopItems
+     makeWrapper
+-    nodePackages.pnpm
+-    nodePackages.nodejs
++    nodejs
++    pnpm.configHook
+   ];
+ 
+   buildInputs = [
+@@ -110,22 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+ 
+-  configurePhase = ''
+-    runHook preConfigure
+-
+-    export HOME=$(mktemp -d)
+-    export STORE_PATH=$(mktemp -d)
+-
+-    cp -Tr "$pnpmDeps" "$STORE_PATH"
+-    chmod -R +w "$STORE_PATH"
+-
+-    pnpm config set store-dir "$STORE_PATH"
+-    pnpm install --frozen-lockfile --ignore-script --offline
+-    patchShebangs node_modules/{*,.*}
+-
+-    runHook postConfigure
+-  '';
+-
+   buildPhase = ''
+     runHook preBuild
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b585b161d23a..ba3e09754220 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24754,6 +24754,8 @@ with pkgs;
+ 
+   vencord-web-extension = callPackage ../by-name/ve/vencord/package.nix { buildWebExtension = true; };
+ 
++  vesktop = callPackage ../by-name/ve/vesktop/package.nix { pnpm = pnpm_8; };
++
+   vid-stab = callPackage ../development/libraries/vid-stab {
+     inherit (llvmPackages) openmp;
+   };

@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] u3-tool: 0.3 -> 1.0
-Date: Sun, 03 Nov 2024 11:52:15 +0000
-Message-ID: <351980.r2411838159@nixpkgs.nixlore.dev>
-In-Reply-To: <351980@nixpkgs.nixlore.dev>
-References: <351980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive: 2023-final -> 2024.20241027
+Date: Sun, 03 Nov 2024 12:12:26 +0000
+Message-ID: <351790.c2453405753@nixpkgs.nixlore.dev>
+In-Reply-To: <351790@nixpkgs.nixlore.dev>
+References: <351790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351980#pullrequestreview-2411838159
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351790#issuecomment-2453405753
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+XeTeX on Darwin is now compiled against Core Text/Cocoa, not fontconfig (possibly after rebasing against the latest master). This means the fontconfig file from #228196 does not work on macOS anymore, and the corresponding opentype-fonts test fails. We need to improve the wrapper somehow.

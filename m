@@ -1,15 +1,26 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/build-helpers/testers: Fix command renamed to script
-Date: Mon, 04 Nov 2024 21:52:38 +0000
-Message-ID: <352713.c2455775626@nixpkgs.nixlore.dev>
-In-Reply-To: <352713@nixpkgs.nixlore.dev>
-References: <352713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] empty-epsilon: 2024.06.20 -> 2024.08.09
+Date: Mon, 04 Nov 2024 21:56:55 +0000
+Message-ID: <353008.rc1828441986@nixpkgs.nixlore.dev>
+In-Reply-To: <353008.rc1826454374@nixpkgs.nixlore.dev>
+References: <353008@nixpkgs.nixlore.dev> <353008.rc1826454374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352713#issuecomment-2455775626
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353008#discussion_r1828441986
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC'd the people that last edited the section.
+> diff --git a/pkgs/by-name/em/empty-epsilon/package.nix b/pkgs/by-name/em/empty-epsilon/package.nix
+> @@ -22,7 +22,7 @@ let
+>        owner = "daid";
+>        repo = "SeriousProton";
+>        rev = "EE-${version.seriousproton}";
+> -      hash = "sha256-byLk4ukpj+s74+3K+1wzRTXhe4pKkH0pOSYeVs94muc=";
+> +      hash = "sha256-B7BUe5rtN/eABJwkuSyn+h1lIHuV/tZUNcGXTyaWIr4=";
+>      };
+>  
+>      nativeBuildInputs = [ cmake ];
+
+No, with that hash it won't build.

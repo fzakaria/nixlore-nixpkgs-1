@@ -1,15 +1,17 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix static binaries for FreeBSD
-Date: Mon, 04 Nov 2024 20:31:50 +0000
-Message-ID: <353567.merged.1730752310@nixpkgs.nixlore.dev>
-In-Reply-To: <353567@nixpkgs.nixlore.dev>
-References: <353567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/stdenv/freebsd: update x86_64-unknown-freebsd bootstrap-files
+Date: Mon, 04 Nov 2024 20:32:29 +0000
+Message-ID: <353692.r2414055761@nixpkgs.nixlore.dev>
+In-Reply-To: <353692@nixpkgs.nixlore.dev>
+References: <353692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353692#pullrequestreview-2414055761
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cdee17d458321bce5512a151ed649b61021dc3a.
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>

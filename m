@@ -1,47 +1,74 @@
-From: "bertptrs" <bertptrs@users.noreply.github.com>
+From: "Bert Peters" <bert@bertptrs.nl>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_geolite-legacy:_20230901_=E2=86=92_20240720?=
-Date: Mon, 04 Nov 2024 16:26:50 +0000
-Message-ID: <353668@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_geolite-legacy:_20230901_=E2=86=92_20240720?=
+Date: Mon, 04 Nov 2024 16:26:51 +0000
+Message-ID: <353668.patch.43b40f3ba2bc@nixpkgs.nixlore.dev>
+In-Reply-To: <353668@nixpkgs.nixlore.dev>
+References: <353668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353668/commits/43b40f3ba2bc2fe7c24472736b65b64189fee857
 X-GitHub-Login: bertptrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update geolite-legacy from version 20230901 to 20240720 for improved accuracy.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/data/misc/geolite-legacy/default.nix | 33 ++++++++++++-----------
+ 1 file changed, 17 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353668
-base-commit: 71408df70fd5bfbc0e5fc3776a942e2b0b93dad6
+diff --git a/pkgs/data/misc/geolite-legacy/default.nix b/pkgs/data/misc/geolite-legacy/default.nix
+index 54b9c6d27e92..4a13731a3320 100644
+--- a/pkgs/data/misc/geolite-legacy/default.nix
++++ b/pkgs/data/misc/geolite-legacy/default.nix
+@@ -1,34 +1,35 @@
+-{ lib, stdenv, fetchurl, zstd }:
++{ lib, stdenv, fetchzip, zstd }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "geolite-legacy";
+-  version = "20230901";
++  version = "20240720";
+ 
+   # We use Arch Linux package as a snapshot, because upstream database is updated in-place.
+-  geoip = fetchurl {
++  geoip = fetchzip {
+     url = "https://archive.archlinux.org/packages/g/geoip-database/geoip-database-${version}-1-any.pkg.tar.zst";
+-    sha256 = "sha256-H6tv0OEf04TvbhbWsm5vwq+lBj4GSyOezd258VOT8yQ=";
++    hash = "sha256-9rPp1Lu6Q4+Cb4N4e/ezHacpLuUwbGQefEPuSrH8O6o=";
++    nativeBuildInputs = [ zstd ];
++    stripRoot = false;
+   };
+ 
+-  extra = fetchurl {
++  extra = fetchzip {
+     url = "https://archive.archlinux.org/packages/g/geoip-database-extra/geoip-database-extra-${version}-1-any.pkg.tar.zst";
+-    sha256 = "sha256-Zb5m5TLJ1vcPKypZ3NliaL9oluz97ukTVGlOehuzyPU=";
++    hash = "sha256-sb06yszstKalc+b9rSuStRuY3YRebAL1Q4jEJkbGiMI=";
++    nativeBuildInputs = [ zstd ];
++    stripRoot = false;
+   };
+ 
+-  nativeBuildInputs = [ zstd ];
+-
+   buildCommand = ''
+-    tar -xaf ${geoip}
+-    tar -xaf ${extra}
+-    mkdir -p $out/share
+-    mv usr/share/GeoIP $out/share
++    mkdir -p $out/share/GeoIP
++    cp ${geoip}/usr/share/GeoIP/*.dat $out/share/GeoIP
++    cp ${extra}/usr/share/GeoIP/*.dat $out/share/GeoIP
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "GeoLite Legacy IP geolocation databases";
+     homepage = "https://mailfud.org/geoip-legacy/";
+-    license = licenses.cc-by-sa-40;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ fpletz ];
++    license = lib.licenses.cc-by-sa-40;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ fpletz ];
+   };
+ }

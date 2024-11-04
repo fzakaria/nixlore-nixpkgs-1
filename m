@@ -1,50 +1,54 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yt-dlp: 2024.10.22 -> 2024.11.4, use constant changlog URL
-Date: Mon, 04 Nov 2024 10:26:05 +0000
-Message-ID: <353623.patch.9aeabf401af8@nixpkgs.nixlore.dev>
-In-Reply-To: <353623@nixpkgs.nixlore.dev>
-References: <353623@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.h5py-mpi
+Date: Mon, 04 Nov 2024 10:28:22 +0000
+Message-ID: <353624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353623/commits/9aeabf401af8aa70f73cd9713ec5c544f985f697
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353624
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to slightly different version formatting we cannot easily link it.
+`python3Packages.h5py-mpi` fails to build on nixpkgs master (efd6331c95521d24bc7802fc380af9509cf44a15). Note that `python3Packages.h5py` is fine.
+The build failure was introduced with h5py's upgrade from 3.11.0 to 3.12.1.
+I could trace it back with git bisect to 612942fb97418327a4674d53f4b39e27f283aa6a  (https://github.com/NixOS/nixpkgs/pull/345326).
 
-Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2024.11.04
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. `nix-build -A python3Packages.h5py-mpi`
+
+### Build log
+```
+Creating a wheel...
+* Getting build dependencies for wheel...
+/build/h5py-3.12.1/api_gen.py:78: SyntaxWarning: invalid escape sequence '\.'
+  PATTERN = re.compile("""(?P<mpi>(MPI)[ ]+)?
+/build/h5py-3.12.1/api_gen.py:91: SyntaxWarning: invalid escape sequence '\*'
+  SIG_PATTERN = re.compile("""
+/build/h5py-3.12.1/setup_configure.py:48: SyntaxWarning: invalid escape sequence '\d'
+  m = re.match('(\d+)\.(\d+)\.(\d+)(?:\.\d+)?$', s)
+
+ERROR Missing dependencies:
+        mpi4py==3.1.6; python_version >= "3.12"
+
+```
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+CC @doronbehar
+
+### Metadata
+
 ---
- pkgs/by-name/yt/yt-dlp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index 3f1b836dac0c..2590f7136eb9 100644
---- a/pkgs/by-name/yt/yt-dlp/package.nix
-+++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -17,13 +17,13 @@ python3Packages.buildPythonApplication rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2024.10.22";
-+  version = "2024.11.4";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "yt_dlp";
--    hash = "sha256-R7gqH9IkEbXJXvLwoa4a9Obf1zbqmf2yoOpBRFq8Yro=";
-+    hash = "sha256-7SBMG2G8Vj4TREd2bRqzQxc1QHmeE+u5U+iHzn3PaGU=";
-   };
- 
-   build-system = with python3Packages; [
-@@ -87,7 +87,7 @@ python3Packages.buildPythonApplication rec {
-       youtube-dl is released to the public domain, which means
-       you can modify it, redistribute it or use it however you like.
-     '';
--    changelog = "https://github.com/yt-dlp/yt-dlp/releases/tag/${version}";
-+    changelog = "https://github.com/yt-dlp/yt-dlp/blob/HEAD/Changelog.md";
-     license = licenses.unlicense;
-     maintainers = with maintainers; [
-       mkg20001
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353624

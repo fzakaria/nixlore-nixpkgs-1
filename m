@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sea-orm-cli: add NikaidouHaruki as a maintainer
-Date: Mon, 04 Nov 2024 18:01:36 +0000
-Message-ID: <352685.r2413770839@nixpkgs.nixlore.dev>
-In-Reply-To: <352685@nixpkgs.nixlore.dev>
-References: <352685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 3.5.1 -> 4.0.1
+Date: Mon, 04 Nov 2024 18:09:00 +0000
+Message-ID: <352928.c2455383293@nixpkgs.nixlore.dev>
+In-Reply-To: <352928@nixpkgs.nixlore.dev>
+References: <352928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352685#pullrequestreview-2413770839
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352928#issuecomment-2455383293
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+@ofborg build forgejo-runner.tests

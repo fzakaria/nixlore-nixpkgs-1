@@ -1,22 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jameica: add `arch64-darwin` support
-Date: Mon, 04 Nov 2024 19:42:29 +0000
-Message-ID: <352519.rc1828286499@nixpkgs.nixlore.dev>
-In-Reply-To: <352519.patch.44fec1f60218@nixpkgs.nixlore.dev>
-References: <352519@nixpkgs.nixlore.dev> <352519.patch.44fec1f60218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] darwin: set the minimum version to macOS 11.3; nixos/doc/rl-2505: announce macOS version support policy
+Date: Mon, 04 Nov 2024 20:43:59 +0000
+Message-ID: <352129.c2455665255@nixpkgs.nixlore.dev>
+In-Reply-To: <352129@nixpkgs.nixlore.dev>
+References: <352129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352519#discussion_r1828286499
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129#issuecomment-2455665255
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/jameica/default.nix b/pkgs/applications/office/jameica/default.nix
-> @@ -76,6 +77,13 @@ stdenv.mkDerivation rec {
->      install -Dm644 build/jameica-icon.png $out/share/pixmaps/jameica.png
->      cp ${desktopItem}/share/applications/* $out/share/applications/
->  
-> +    # Create .app bundle for macOS
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Can you end the multiline string after the cp ${desktopItem} line, and then concatenate a lib.optionalString with the darwin-specific bits? This seems more consistent with the rest of nixpkgs, especially when conditionally adding other multiline strings.
+https://discourse.nixos.org/t/the-darwin-sdks-have-been-updated/55295/26

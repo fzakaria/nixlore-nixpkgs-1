@@ -1,48 +1,121 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] aws-assume-role: fix build
-Date: Mon, 04 Nov 2024 13:32:39 +0000
-Message-ID: <353643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] aws-assume-role: move to by-name
+Date: Mon, 04 Nov 2024 13:32:40 +0000
+Message-ID: <353643.patch.2a64a9a22a75@nixpkgs.nixlore.dev>
+In-Reply-To: <353643@nixpkgs.nixlore.dev>
+References: <353643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353643/commits/2a64a9a22a7540182b64b90728b0ac51cffd5145
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/aw/aws-assume-role/package.nix  | 37 ++++++++++++++++++++
+ pkgs/tools/admin/aws-assume-role/default.nix | 37 --------------------
+ pkgs/top-level/all-packages.nix              |  2 --
+ 3 files changed, 37 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/by-name/aw/aws-assume-role/package.nix
+ delete mode 100644 pkgs/tools/admin/aws-assume-role/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353643
-base-commit: 53ddb9c7ef1706a057988591baef6959dc57be90
+diff --git a/pkgs/by-name/aw/aws-assume-role/package.nix b/pkgs/by-name/aw/aws-assume-role/package.nix
+new file mode 100644
+index 000000000000..1e160919af4a
+--- /dev/null
++++ b/pkgs/by-name/aw/aws-assume-role/package.nix
+@@ -0,0 +1,37 @@
++{ lib
++, fetchFromGitHub
++, buildGoModule
++}:
++
++buildGoModule rec {
++  pname = "aws-assume-role";
++  version = "0.3.2";
++
++  outputs = [ "out" "doc" ];
++
++  src = fetchFromGitHub {
++    owner = "remind101";
++    repo = "assume-role";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-7+9qi9lYzv1YCFhUyla+5Gqs5nBUiiazhFwiqHzMFd4=";
++  };
++
++  vendorHash = null;
++
++  postPatch = ''
++    go mod init github.com/remind101/assume-role
++  '';
++
++  postInstall = ''
++    install -Dm444 -t $out/share/doc/aws-assume-role README.md
++  '';
++
++  meta = with lib; {
++    description = "Easily assume AWS roles in your terminal";
++    homepage = "https://github.com/remind101/assume-role";
++    license = licenses.bsd2;
++    mainProgram = "assume-role";
++    maintainers = with lib.maintainers; [ williamvds ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/tools/admin/aws-assume-role/default.nix b/pkgs/tools/admin/aws-assume-role/default.nix
+deleted file mode 100644
+index 1e160919af4a..000000000000
+--- a/pkgs/tools/admin/aws-assume-role/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, buildGoModule
+-}:
+-
+-buildGoModule rec {
+-  pname = "aws-assume-role";
+-  version = "0.3.2";
+-
+-  outputs = [ "out" "doc" ];
+-
+-  src = fetchFromGitHub {
+-    owner = "remind101";
+-    repo = "assume-role";
+-    rev = "refs/tags/${version}";
+-    sha256 = "sha256-7+9qi9lYzv1YCFhUyla+5Gqs5nBUiiazhFwiqHzMFd4=";
+-  };
+-
+-  vendorHash = null;
+-
+-  postPatch = ''
+-    go mod init github.com/remind101/assume-role
+-  '';
+-
+-  postInstall = ''
+-    install -Dm444 -t $out/share/doc/aws-assume-role README.md
+-  '';
+-
+-  meta = with lib; {
+-    description = "Easily assume AWS roles in your terminal";
+-    homepage = "https://github.com/remind101/assume-role";
+-    license = licenses.bsd2;
+-    mainProgram = "assume-role";
+-    maintainers = with lib.maintainers; [ williamvds ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 062a4d288373..cca8b653bc79 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3131,8 +3131,6 @@ with pkgs;
+ 
+   awsume = python3Packages.callPackage ../tools/admin/awsume { };
+ 
+-  aws-assume-role = callPackage ../tools/admin/aws-assume-role { };
+-
+   aws-lambda-rie = callPackage ../tools/admin/aws-lambda-runtime-interface-emulator { };
+ 
+   aws-mfa = python3Packages.callPackage ../tools/admin/aws-mfa { };

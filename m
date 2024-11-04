@@ -1,32 +1,45 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] libvirt: increase timeout on darwin
-Date: Mon, 04 Nov 2024 19:12:09 +0000
-Message-ID: <353684.patch.b83eab78d7ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] libvirt-glib: relax max stack size limit
+Date: Mon, 04 Nov 2024 19:12:10 +0000
+Message-ID: <353684.patch.09efcc6e4be9@nixpkgs.nixlore.dev>
 In-Reply-To: <353684@nixpkgs.nixlore.dev>
 References: <353684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353684/commits/b83eab78d7ec20068c73ef56e0e051755db07586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353684/commits/09efcc6e4be945de29aeba093eca7c7d6cd47c40
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libvirt/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/li/libvirt-glib/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-index e99bc3d1d8c9..b1e565266f86 100644
---- a/pkgs/development/libraries/libvirt/default.nix
-+++ b/pkgs/development/libraries/libvirt/default.nix
-@@ -163,6 +163,9 @@ stdenv.mkDerivation rec {
-     sed -i '/qemuvhostusertest/d' tests/meson.build
-     sed -i '/qemuxml2xmltest/d' tests/meson.build
-     sed -i '/domaincapstest/d' tests/meson.build
-+    # virshtest frequently times out on Darwin
-+    substituteInPlace tests/meson.build \
-+      --replace-fail "data.get('timeout', 30)" "data.get('timeout', 120)"
-   '' + lib.optionalString enableXen ''
-     # Has various hardcoded paths that don't exist outside of a Xen dom0.
-     sed -i '/libxlxml2domconfigtest/d' tests/meson.build
+diff --git a/pkgs/by-name/li/libvirt-glib/package.nix b/pkgs/by-name/li/libvirt-glib/package.nix
+index c750d2a25551..472812e27d9e 100644
+--- a/pkgs/by-name/li/libvirt-glib/package.nix
++++ b/pkgs/by-name/li/libvirt-glib/package.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch
+ , meson
+ , ninja
+ , pkg-config
+@@ -28,6 +29,14 @@ stdenv.mkDerivation rec {
+     sha256 = "m/7DRjgkFqNXXYcpm8ZBsqRkqlGf2bEofjGKpDovO4s=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "relax-max-stack-size-limit.patch";
++      url = "https://gitlab.com/libvirt/libvirt-glib/-/commit/062f21ccaa810087637ae24e0eb69f1a0f0a45f5.patch";
++      hash = "sha256-6mvINDd1HYS7oZsyNiyEwdNJfK5I5nPx86TRMq2RevA=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja

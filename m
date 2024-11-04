@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clang: skip the `-nostdlibinc` patch on Darwin; ld64: search standard library locations
-Date: Mon, 04 Nov 2024 20:44:00 +0000
-Message-ID: <349555.c2455665287@nixpkgs.nixlore.dev>
-In-Reply-To: <349555@nixpkgs.nixlore.dev>
-References: <349555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libogg: build shared library
+Date: Mon, 04 Nov 2024 21:25:29 +0000
+Message-ID: <349503.c2455733348@nixpkgs.nixlore.dev>
+In-Reply-To: <349503@nixpkgs.nixlore.dev>
+References: <349503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349555#issuecomment-2455665287
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349503#issuecomment-2455733348
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/the-darwin-sdks-have-been-updated/55295/26
+Yes I was referring to 24.11. It hasn't forked `master` yet but I'm not 100% sure on whether everything that's in `staging` now will make it into stable..

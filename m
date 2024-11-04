@@ -1,15 +1,15 @@
-From: "dpk" <dpk@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutagen-compose: 0.17.6 -> 0.18.0
-Date: Mon, 04 Nov 2024 08:41:28 +0000
-Message-ID: <351078.c2454107711@nixpkgs.nixlore.dev>
-In-Reply-To: <351078@nixpkgs.nixlore.dev>
-References: <351078@nixpkgs.nixlore.dev>
+Subject: Re: Package request: freedv (prerelease)
+Date: Mon, 04 Nov 2024 09:34:42 +0000
+Message-ID: <351264.c2454213220@nixpkgs.nixlore.dev>
+In-Reply-To: <351264@nixpkgs.nixlore.dev>
+References: <351264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351078#issuecomment-2454107711
-X-GitHub-Login: dpk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351264#issuecomment-2454213220
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please update `mutagen` as well when you update `mutagen-compose`. It is not possible to use them together unless they have identical version numbers (see #349290, #353604)
+I created a draft pull request at #353355. There is still some work to do related to the Opus and RADE dependencies.

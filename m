@@ -1,19 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {cctools,ld64}: set Darwin team as maintainers
-Date: Mon, 04 Nov 2024 23:37:21 +0000
-Message-ID: <353710.r2414355518@nixpkgs.nixlore.dev>
-In-Reply-To: <353710@nixpkgs.nixlore.dev>
-References: <353710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] edge-runtime: 1.53.4 -> 1.60.1
+Date: Mon, 04 Nov 2024 23:45:21 +0000
+Message-ID: <353595.merged.1730763921@nixpkgs.nixlore.dev>
+In-Reply-To: <353595@nixpkgs.nixlore.dev>
+References: <353595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353710#pullrequestreview-2414355518
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353595
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
+Merged into master as 277145b6b39ddff8aa94e144a8b57f08356d349b.

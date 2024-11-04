@@ -1,55 +1,70 @@
-From: "adam248" <adam248@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pureref
-Date: Mon, 04 Nov 2024 05:27:41 +0000
-Message-ID: <353581@nixpkgs.nixlore.dev>
+Subject: yubikey-manager-qt: yubikey doesn't detected with error
+Date: Mon, 04 Nov 2024 06:02:58 +0000
+Message-ID: <353582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353581
-X-GitHub-Login: adam248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353582
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Describe the bug
+Yubikey doesn't detected with error.
+
 ### Steps To Reproduce
-
 Steps to reproduce the behavior:
-1. build via `nix-shell -p pureref`
-2. `hash mismatch in fixed-output derivation` error
+1. insert yubikey
+2. run `ykman-gui`
 
-### Build log
+### Expected behavior
+Yubikey should be detected.
+
+### Screenshots
+![image](https://github.com/user-attachments/assets/1cb16155-4db6-4074-a1d2-61921dace375)
+
+### Additional context
+log
 ```
-these 5 derivations will be built:
-  /nix/store/j6l5zssx7qiwan39q5w44k579c4wwflm-PureRef-1.11.1_x64.Appimage.drv
-  /nix/store/31xlc73446ydi4rmhzc225jnjqkcwd0b-pureref-1.11.1-extracted.drv
-  /nix/store/g7h6vi4hrar2zps1wqpxci1syc72p8iv-pureref-1.11.1-init.drv
-  /nix/store/n9hgg845npfgn7fsnm1zmgkf4gv5f79v-pureref-1.11.1-bwrap.drv
-  /nix/store/5p4mjmr2704yks7w8cqdkjv3djqqgq0r-pureref-1.11.1.drv
-building '/nix/store/j6l5zssx7qiwan39q5w44k579c4wwflm-PureRef-1.11.1_x64.Appimage.drv'...
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
-error: hash mismatch in fixed-output derivation '/nix/store/j6l5zssx7qiwan39q5w44k579c4wwflm-PureRef-1.11.1_x64.Appimage.drv':
-         specified: sha256-da/dH0ruI562JylpvE9f2zMUSJ56+T7Y0xlP/xr3yhY=
-            got:    sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=
-error: 1 dependencies of derivation '/nix/store/31xlc73446ydi4rmhzc225jnjqkcwd0b-pureref-1.11.1-extracted.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/g7h6vi4hrar2zps1wqpxci1syc72p8iv-pureref-1.11.1-init.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/n9hgg845npfgn7fsnm1zmgkf4gv5f79v-pureref-1.11.1-bwrap.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/5p4mjmr2704yks7w8cqdkjv3djqqgq0r-pureref-1.11.1.drv' failed to build
+"PyOtherSide error: Traceback (most recent call last):\n\n  File \"qrc:///py/yubikey.py\", line 53, in <module>\n    from ykman.otp import (\n\nImportError: cannot import name '_PrepareUploadFailed' from 'ykman.otp' (/nix/store/cl63jh46vfk5cr6xrp172s44zvlbk69p-python3.12-yubikey-manager-5.5.1/lib/python3.12/site-packages/ykman/otp.py)\n"
+qml: Cannot import module: yubikey (Traceback (most recent call last):
+
+  File "qrc:///py/yubikey.py", line 53, in <module>
+    from ykman.otp import (
+
+ImportError: cannot import name '_PrepareUploadFailed' from 'ykman.otp' (/nix/store/cl63jh46vfk5cr6xrp172s44zvlbk69p-python3.12-yubikey-manager-5.5.1/lib/python3.12/site-packages/ykman/otp.py)
+)
+"PyOtherSide error: Traceback (most recent call last):\n\n  File \"<string>\", line 1, in <module>\n\nNameError: name 'yubikey' is not defined\n"
+qml: Function not found: 'yubikey.init' (Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+
+NameError: name 'yubikey' is not defined
+)
+"PyOtherSide error: Traceback (most recent call last):\n\n  File \"<string>\", line 1, in <module>\n\nNameError: name 'yubikey' is not defined\n"
+qml: Function not found: 'yubikey.controller.refresh' (Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+
+NameError: name 'yubikey' is not defined
+)
+qml: qrc:/qml/YubiKey.qml:208: TypeError: Cannot read property 'success' of undefined
 ```
 ### Notify maintainers
 
-@ElnuDev
+@avdv
 
 ### Metadata
-
+```
  - system: `"x86_64-linux"`
- - host os: `Linux 6.11.1, NixOS, 24.05 (Uakari), 24.05.6122.080166c15633`
+ - host os: `Linux 6.11.6, NixOS, 24.11 (Vicuna), 24.11.20241104.8a759c9`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - channels(root): `"home-manager-24.05.tar.gz, nixos-24.05, nixpkgs, unstable"`
- - channels(adam): `"nixos-23.05-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/2fj8ibynfsmpbrrj3zvqhp84zx50gdfr-source`
+```
 ---
 
 Add a :+1: [reaction] to [issues you find important].
@@ -58,4 +73,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/353581
+GitHub: https://github.com/NixOS/nixpkgs/issues/353582

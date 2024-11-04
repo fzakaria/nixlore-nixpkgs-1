@@ -1,24 +1,35 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slackdump: init at 2.5.11
-Date: Mon, 04 Nov 2024 00:28:51 +0000
-Message-ID: <343156.rc1827103427@nixpkgs.nixlore.dev>
-In-Reply-To: <343156.rc1824105773@nixpkgs.nixlore.dev>
-References: <343156@nixpkgs.nixlore.dev> <343156.rc1824105773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] materia-theme-transparent: init at 0-unstable-2024-03-22
+Date: Mon, 04 Nov 2024 02:18:32 +0000
+Message-ID: <343373.rc1827130728@nixpkgs.nixlore.dev>
+In-Reply-To: <343373@nixpkgs.nixlore.dev>
+References: <343373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343156#discussion_r1827103427
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343373#discussion_r1827130728
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -38574,4 +38574,8 @@ with pkgs;
->    dillo = callPackage ../by-name/di/dillo/package.nix {
->      fltk = fltk13;
->    };
+> diff --git a/pkgs/data/themes/materia-theme-transparent/default.nix b/pkgs/data/themes/materia-theme-transparent/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +}:
+> +materia-theme.overrideAttrs (oldAttrs: rec {
+> +  pname = "materia-theme-transparent";
+> +  version = "0-unstable-2021-03-22";
 > +
-> +  slackdump = callPackage ../by-name/sl/slackdump/package.nix {
-> +    buildGoModule = buildGo123Module;
+> +  src = fetchFromGitHub {
+> +    owner = "ckissane";
+> +    repo = pname;
 
-@kirillrdy Sorry for this. I forget to reset on the newest when I edit on a diffrent machine. Anyway, darwin still fails.
+```suggestion
+materia-theme.overrideAttrs (oldAttrs: {
+  pname = "materia-theme-transparent";
+  version = "0-unstable-2021-03-22";
+
+  src = fetchFromGitHub {
+    owner = "ckissane";
+    repo = "materia-theme-transparent";
+```

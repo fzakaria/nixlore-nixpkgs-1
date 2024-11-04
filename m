@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.langmapper-nvim: init at 2024-09-19
-Date: Sat, 12 Oct 2024 20:52:39 +0000
-Message-ID: <266661.merged.1728766359@nixpkgs.nixlore.dev>
-In-Reply-To: <266661@nixpkgs.nixlore.dev>
-References: <266661@nixpkgs.nixlore.dev>
+Subject: Re: systemd-stage-1/plymouth: Password prompt takes a long time to appear
+Date: Mon, 04 Nov 2024 18:39:35 +0000
+Message-ID: <266804.c2455441272@nixpkgs.nixlore.dev>
+In-Reply-To: <266804@nixpkgs.nixlore.dev>
+References: <266804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266661
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266804#issuecomment-2455441272
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b791360ec6c5d96e7c6bdb6f3e1867b47fed7bb9.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/oem-logo-blinks-plymouth-not-shown-correctly/55490/2

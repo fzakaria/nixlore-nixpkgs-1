@@ -1,62 +1,45 @@
-From: "antoniocorbi" <antoniocorbi@users.noreply.github.com>
+From: "weitzj" <weitzj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sway 1.10 segfault on start
-Date: Mon, 04 Nov 2024 12:34:11 +0000
-Message-ID: <353637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] powerpipe: 0.4.4 -> 1.0.0
+Date: Mon, 04 Nov 2024 12:41:36 +0000
+Message-ID: <353638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353637
-X-GitHub-Login: antoniocorbi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353638
+X-GitHub-Login: weitzj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I'm using swayfx for a long time on my NixOS box.
-After sway-1.10 being installed on my system I decided to test/try it but I get a segfault  simply running it from vt1 like this:
+## Things done
 
-/nix/store/sxx10mzbggh6fla1yc291jpyk2xcyl9s-sway-1.10/bin/sway
-
-### Steps To Reproduce
-Running the command from any vt produces this error:
-```
-ac: Unknown GPU, using 0 for raster_config
-Cannot find target for triple amdgcn-- Unable to find target for this triple (no targets are registered)
-Segmentation fault (`core' generado)
-```
-My video card is:
-
-lspci  | grep VGA
-03:00.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] Ellesmere [Radeon RX 470/480/570/570X/580/580X/590] (rev ef)
-
-### Expected behavior
-
-Get sway 1.10 up and running.
-
-### Additional context
-
-Sway 1.9 seems to work ok as does swayfx 0.4:
-sway --version
-swayfx version 0.4 (based on sway 1.9.0)
-
-### Notify Maintainers
-@primeos , @synthetica
-
-### Metadata
-
- system: `"x86_64-linux"`
- - host os: `Linux 6.11.5, NixOS, 24.05 (Uakari), 24.05.20241030.080166c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.8`
- - channels(root): `"nixos-24.05, nixpkgs-unstable"`
- - nixpkgs: `/home/acorbi/.nix-defexpr/channels/nixpkgs`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/353637
+GitHub: https://github.com/NixOS/nixpkgs/pull/353638
+base-commit: e4e4126b679e402c0c96e47dbc025d86d4e58dd5

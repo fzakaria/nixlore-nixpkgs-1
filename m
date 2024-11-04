@@ -1,47 +1,123 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.temporalio: init at 1.11.0
-Date: Mon, 04 Nov 2024 22:13:42 +0000
-Message-ID: <353720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.temporalio: init at 1.11.0
+Date: Mon, 04 Nov 2024 22:13:43 +0000
+Message-ID: <353720.patch.74f7060a723b@nixpkgs.nixlore.dev>
+In-Reply-To: <353720@nixpkgs.nixlore.dev>
+References: <353720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353720/commits/74f7060a723b0377293b5984bc3480b28b2388ad
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python module for https://github.com/temporalio/sdk-python/
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/temporalio/default.nix     | 84 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/development/python-modules/temporalio/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353720
-base-commit: 10eccd2b55668b09610c499895867bbdb2a6323c
+diff --git a/pkgs/development/python-modules/temporalio/default.nix b/pkgs/development/python-modules/temporalio/default.nix
+new file mode 100644
+index 000000000000..63c45ee9f3f7
+--- /dev/null
++++ b/pkgs/development/python-modules/temporalio/default.nix
+@@ -0,0 +1,84 @@
++{
++  lib,
++  buildPackages,
++  buildPythonPackage,
++  cargo,
++  fetchFromGitHub,
++  maturin,
++  pythonOlder,
++  poetry-core,
++  protobuf,
++  python-dateutil,
++  rustc,
++  rustPlatform,
++  setuptools,
++  setuptools-rust,
++  types-protobuf,
++  typing-extensions,
++}:
++
++buildPythonPackage rec {
++  pname = "temporalio";
++  version = "1.11.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "temporalio";
++    repo = "sdk-python";
++    rev = "refs/tags/${version}";
++    hash = "sha256-942EmFOAYUWq58MW2rIVhDK9dHkzi62fUdOudYP94hU=";
++    fetchSubmodules = true;
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit pname version src;
++    sourceRoot = "${src.name}/${cargoRoot}";
++    hash = "sha256-9hP+zN6jcRmRhPmcZ4Zgp61IeS7gDPfsOvweAxKHnHM=";
++  };
++
++  cargoRoot = "temporalio/bridge";
++
++  build-system = [
++    maturin
++    poetry-core
++  ];
++
++  preBuild = ''
++    export PROTOC=${buildPackages.protobuf}/bin/protoc
++  '';
++
++  dependencies = [
++    protobuf
++    types-protobuf
++    typing-extensions
++  ] ++ lib.optional (pythonOlder "3.11") python-dateutil;
++
++  nativeBuildInputs = [
++    cargo
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++    rustc
++    setuptools
++    setuptools-rust
++  ];
++
++  pythonImportsCheck = [
++    "temporalio"
++    "temporalio.bridge.temporal_sdk_bridge"
++    "temporalio.client"
++    "temporalio.worker"
++  ];
++
++  meta = {
++    description = "Temporal Python SDK";
++    homepage = "https://temporal.io/";
++    changelog = "https://github.com/temporalio/sdk-python/releases/tag/${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      jpds
++      levigross
++    ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2d107b7c8784..5347f6afbbf3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17023,6 +17023,8 @@ self: super: with self; {
+ 
+   tempora = callPackage ../development/python-modules/tempora { };
+ 
++  temporalio = callPackage ../development/python-modules/temporalio { };
++
+   tenacity = callPackage ../development/python-modules/tenacity { };
+ 
+   tenant-schemas-celery = callPackage ../development/python-modules/tenant-schemas-celery { };

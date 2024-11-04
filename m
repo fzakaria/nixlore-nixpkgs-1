@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {bintools-wrapper,cc-wrapper}: export Darwin SDK variables
-Date: Mon, 04 Nov 2024 20:44:02 +0000
-Message-ID: <351718.c2455665356@nixpkgs.nixlore.dev>
-In-Reply-To: <351718@nixpkgs.nixlore.dev>
-References: <351718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signalbackup-tools: 20241025 -> 20241104-1
+Date: Mon, 04 Nov 2024 21:03:43 +0000
+Message-ID: <351956.c2455697450@nixpkgs.nixlore.dev>
+In-Reply-To: <351956@nixpkgs.nixlore.dev>
+References: <351956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351718#issuecomment-2455665356
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351956#issuecomment-2455697450
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/the-darwin-sdks-have-been-updated/55295/26
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 351956`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools

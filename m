@@ -1,42 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `lazysql version` shows "dev" even though the version is "0.3.0"
-Date: Mon, 04 Nov 2024 09:03:08 +0000
-Message-ID: <353608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] signal-desktop: 7.29.0 -> 7.31.0; signal-desktop-beta: 7.30.0-beta.2-> 7.32.0-beta.1
+Date: Mon, 04 Nov 2024 09:03:51 +0000
+Message-ID: <353609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353608
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353609
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Bot-based backport to `release-24.05`, triggered by a label in #352218.
 
-`lazysql version` shows "dev" even though the nixpkgs version is a released one, "0.3.0" at the moment.
-/nix/store/r838ikdq3hv5sv51y8arijxvivdb0g3s-lazysql-0.3.0/bin/lazysql
-
-### Steps To Reproduce
-```
-$ lazysql version
-dev
-```
-### Expected behavior
-```
-$ lazysql version
-0.3.0
-```
-### Notify maintainers
-
-cc @kanielrkirby
-
-### Metadata
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353608
+GitHub: https://github.com/NixOS/nixpkgs/pull/353609
+base-commit: f3a989e6d007c189c368d9b2a361a011b8f6e5a3

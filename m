@@ -1,47 +1,87 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "Anna Aurora" <anna@annaaurora.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kaufkauflist: 4.0.0 -> 4.0.2
-Date: Mon, 04 Nov 2024 18:09:46 +0000
-Message-ID: <353679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kaufkauflist: 4.0.0 -> 4.0.2
+Date: Mon, 04 Nov 2024 18:09:47 +0000
+Message-ID: <353679.patch.1714b4c1755f@nixpkgs.nixlore.dev>
+In-Reply-To: <353679@nixpkgs.nixlore.dev>
+References: <353679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353679/commits/1714b4c1755f57b57299e7ead398b74d74e34206
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated kaufkauflist to newest version.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ka/kaufkauflist/package.nix | 47 ++++++++++++++----------
+ 1 file changed, 27 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353679
-base-commit: 22354d579d1ed16a999eb6ae407e35d491de937b
+diff --git a/pkgs/by-name/ka/kaufkauflist/package.nix b/pkgs/by-name/ka/kaufkauflist/package.nix
+index 895567ba659b..8fb3073405a4 100644
+--- a/pkgs/by-name/ka/kaufkauflist/package.nix
++++ b/pkgs/by-name/ka/kaufkauflist/package.nix
+@@ -1,37 +1,44 @@
+-{ lib
+-, buildPackages
+-, fetchFromGitHub
+-, buildNpmPackage
+-, fetchFromGitea
+-, nix-update-script
++{
++  lib,
++  buildPackages,
++  fetchFromGitHub,
++  buildNpmPackage,
++  fetchFromGitea,
++  nix-update-script,
+ }:
+ 
+ let
+   esbuild' = buildPackages.esbuild.override {
+-    buildGoModule = args: buildPackages.buildGoModule (args // rec {
+-      version = "0.19.11";
+-      src = fetchFromGitHub {
+-        owner = "evanw";
+-        repo = "esbuild";
+-        rev = "v${version}";
+-        hash = "sha256-NUwjzOpHA0Ijuh0E69KXx8YVS5GTnKmob9HepqugbIU=";
+-      };
+-      vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+-    });
++    buildGoModule =
++      args:
++      buildPackages.buildGoModule (
++        args
++        // rec {
++          version = "0.21.5";
++          src = fetchFromGitHub {
++            owner = "evanw";
++            repo = "esbuild";
++            rev = "v${version}";
++            hash = "sha256-FpvXWIlt67G8w3pBKZo/mcp57LunxDmRUaCU/Ne89B8=";
++          };
++          vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
++        }
++      );
+   };
+-in buildNpmPackage rec {
++in
++buildNpmPackage rec {
+   pname = "kaufkauflist";
+-  version = "4.0.0";
++  version = "4.0.2";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "annaaurora";
+     repo = "kaufkauflist";
+     rev = "v${version}";
+-    hash = "sha256-x30K2dYxawfebdq//9OmCCG48w0V04tDTXpvRW7lfJI=";
++    hash = "sha256-tvkicYFQewQdcz3e+ETLiCK/c3eNPlxxZNzt+OpIbN0=";
+   };
+ 
+-  npmDepsHash = "sha256-E3AXFwiRvrE2Swt7BfSfAoU5mQplSaSJ4q56pVfoEkQ=";
++  npmDepsHash = "sha256-HDv6sW6FmKZpUjymrUjz/WG9XrKgLmM6qHMAxP6gBtU=";
+ 
+   ESBUILD_BINARY_PATH = lib.getExe esbuild';
+ 

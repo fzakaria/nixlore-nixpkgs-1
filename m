@@ -1,30 +1,22 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.resultant: fix build
-Date: Mon, 04 Nov 2024 10:32:09 +0000
-Message-ID: <353625.patch.1c37a2492c17@nixpkgs.nixlore.dev>
-In-Reply-To: <353625@nixpkgs.nixlore.dev>
-References: <353625@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jellyfin-ffmpeg
+Date: Mon, 04 Nov 2024 10:37:39 +0000
+Message-ID: <353600.c2454360049@nixpkgs.nixlore.dev>
+In-Reply-To: <353600@nixpkgs.nixlore.dev>
+References: <353600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353625/commits/1c37a2492c17be2c54f2c35f181871fedebc8125
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353600#issuecomment-2454360049
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+As others have commented on previous issues about this, this should have been solved by https://github.com/NixOS/nixpkgs/pull/353198 which just recently merged. The commit seems to have made it [to master, but not `nixos-unstable` yet](https://nixpk.gs/pr-tracker.html?pr=353198). Please be patient, once `nixos-unstable` (assuming you're on this channel) advances, you'll get the fix.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 4689a1e95ac3..021623cfd458 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -455,6 +455,7 @@ let
-     RcppGSL = [ pkgs.gsl ];
-     RcppZiggurat = [ pkgs.gsl ];
-     reprex = [ pkgs.which ];
-+    resultant = with pkgs; [ gmp.dev mpfr.dev pkg-config ];
-     rgdal = with pkgs; [ proj.dev gdal ];
-     Rhisat2 = [ pkgs.which pkgs.hostname ];
-     gdalcubes = [ pkgs.pkg-config ];
+You have other options rather than waiting:
+* Switch to an older revision of `nixos-unstable`. You'll get an older, working derivation of `jellyfin-ffmpeg`.
+* Switch to `master` (you'll get this fix, but might need to rebuild other stuff, or something else might be broken)
+* Switch to `nixos-unstable-small`, which already has this commit. Again, you might need to rebuild some stuff, because it is a "small" channel.
+
+`jellyfin-ffmpeg` is cached in Hydra for the current master (2bd5a51a151e0eac8244b38a394c10aeb5c6f75d ), so we do know that it has been fixed and builds successfully (x86_64-linux).

@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] video-trimmer: 0.8.2 -> 0.9.0
-Date: Mon, 04 Nov 2024 07:12:00 +0000
-Message-ID: <353303.c2453959719@nixpkgs.nixlore.dev>
-In-Reply-To: <353303@nixpkgs.nixlore.dev>
-References: <353303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] portaudio: apple-sdk migration
+Date: Mon, 04 Nov 2024 07:12:38 +0000
+Message-ID: <353078.c2453960514@nixpkgs.nixlore.dev>
+In-Reply-To: <353078@nixpkgs.nixlore.dev>
+References: <353078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353303#issuecomment-2453959719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353078#issuecomment-2453960514
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+CI is not green. Errors seem to be related to musescore after all..

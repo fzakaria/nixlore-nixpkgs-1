@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "m1dugh" <m1dugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3: proper syntax for Windows patches
-Date: Mon, 04 Nov 2024 08:54:35 +0000
-Message-ID: <351010.rc1827387877@nixpkgs.nixlore.dev>
-In-Reply-To: <351010.rc1827375925@nixpkgs.nixlore.dev>
-References: <351010@nixpkgs.nixlore.dev> <351010.rc1827375925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] globalprotect-openconnect_2: init at 2.3.9
+Date: Mon, 04 Nov 2024 10:31:38 +0000
+Message-ID: <350777.c2454347122@nixpkgs.nixlore.dev>
+In-Reply-To: <350777@nixpkgs.nixlore.dev>
+References: <350777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351010#discussion_r1827387877
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350777#issuecomment-2454347122
+X-GitHub-Login: m1dugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-> @@ -310,12 +310,28 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
-> [...]
->      };
-> -  in [
-> -    "${mingw-patch}/*.patch"
-> -  ]);
-> +  in (
-> +    builtins.map (f: "${mingw-patch}/${f}")
-> +    [
-> +      # The other patches in that repo are already applied to 3.11.10
-
-Ah, I got it now. The repo contains everything for 3.11.9. - some of them are already applied in 3.11.10, sorry for the noise.
+Hey, any news ?

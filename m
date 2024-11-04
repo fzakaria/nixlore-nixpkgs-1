@@ -1,55 +1,17 @@
-From: "WesfunOfficial" <WesfunOfficial@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: Jellyfin 10.10.0 & Jellyfin-ffmeg 7.0.2-5 | More info provided this time
-Date: Mon, 04 Nov 2024 00:53:43 +0000
-Message-ID: <353545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flashfocus: Use path for pidof
+Date: Mon, 04 Nov 2024 00:54:45 +0000
+Message-ID: <353546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353545
-X-GitHub-Login: WesfunOfficial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353546
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. Be on NixOS 24.11pre698755.807e9154dcb1 (Vicuna) x86_64
-2. Have Jellyfin & Jellyfin-ffmeg installed already
-3. run sudo nixos-rebuild switch OR sudo nixos-rebuild switch --upgrade
-
-### Build log
-https://gist.github.com/WesfunOfficial/2c0fc1f77581798ec6caffb57782bb4c
-
-### Additional context
-
-My Current Config: https://github.com/WesfunOfficial/homelab-config-nix/tree/main/nixos
-
-### Notify maintainers
-**Jellyfin**
-@nyanloutre
-@minijackson
-@purcell
-@jojosch
-
-**Jellyfin-FFMPEG**
-@justinas
-
-Last person to commit to both
-@dotlambda
-### Metadata
-
-- system: `"x86_64-linux"`
- - host os: `Linux 6.11.5, NixOS, 24.11 (Vicuna), 24.11pre698755.807e9154dcb1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Add bash for the nc script shebang
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/353545
+GitHub: https://github.com/NixOS/nixpkgs/pull/353546
+base-commit: c29a8c6aa5208fbafa857098a7cdbf4c4ea41a07

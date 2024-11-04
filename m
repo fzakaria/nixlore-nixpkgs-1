@@ -1,13 +1,13 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] NixOS `apply` script
-Date: Mon, 04 Nov 2024 10:39:40 +0000
-Message-ID: <344407.rc1827524797@nixpkgs.nixlore.dev>
-In-Reply-To: <344407.patch.4e558812ac59@nixpkgs.nixlore.dev>
-References: <344407@nixpkgs.nixlore.dev> <344407.patch.4e558812ac59@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2024 13:11:29 +0000
+Message-ID: <344407.rc1827709283@nixpkgs.nixlore.dev>
+In-Reply-To: <344407.rc1827524797@nixpkgs.nixlore.dev>
+References: <344407@nixpkgs.nixlore.dev> <344407.rc1827524797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344407#discussion_r1827524797
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344407#discussion_r1827709283
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +            : # We've already switched it so that hasApplyScript would check the right $pathToConfig
 > +        else
 
-maybe the two branches here should be swapped?
+I think you're right. I've done some testing yesterday, and I couldn't reproduce it with a VM using the new workflow, and indeed this mistake would only show any real effect on "legacy" configs without `apply`, because `apply switch` always sets the profile.
+I then got bogged down in https://github.com/NixOS/nix/issues/11791. I might just have to skip that issue, even though it seems to add minutes to the test.

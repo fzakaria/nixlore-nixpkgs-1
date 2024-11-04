@@ -1,24 +1,15 @@
-From: "cnemo-cenic" <cnemo-cenic@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulumi: 3.122.0 -> 3.137.0
-Date: Mon, 04 Nov 2024 21:37:31 +0000
-Message-ID: <352221.c2455752913@nixpkgs.nixlore.dev>
-In-Reply-To: <352221@nixpkgs.nixlore.dev>
-References: <352221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.easy-thumbnails: 2.8.5 -> 2.10.0
+Date: Mon, 04 Nov 2024 21:48:17 +0000
+Message-ID: <352059.merged.1730756897@nixpkgs.nixlore.dev>
+In-Reply-To: <352059@nixpkgs.nixlore.dev>
+References: <352059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352221#issuecomment-2455752913
-X-GitHub-Login: cnemo-cenic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352059
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hitting github rate limits with this branch
-
-```
-E1104 19:45:57.155501   56647 plugins.go:484] GitHub rate limit exceeded for https://api.github.com/repos/pulumi/pulumi-pkgA/releases/latest, try again in 59m58.844528s. You can set GITHUB_TOKEN to make an authenticated request with a higher ra>
-E1104 19:45:57.157077   56647 plugins.go:484] GitHub rate limit exceeded for https://api.github.com/repos/pulumi/pulumi-TestLanguage/releases/latest, try again in 59m58.842938s. You can set GITHUB_TOKEN to make an authenticated request with a h>
-E1104 19:45:57.159455   56647 plugins.go:484] GitHub rate limit exceeded for https://api.github.com/repos/pulumi/pulumi-pkgA/releases/tags/v1.0.0, try again in 59m58.840573s. You can set GITHUB_TOKEN to make an authenticated request with a high>
-E1104 19:45:57.159497   56647 plugins.go:484] GitHub rate limit exceeded for https://api.github.com/repos/pulumi/pulumi-TestLanguage/releases/latest, try again in 59m58.840515s. You can set GITHUB_TOKEN to make an authenticated request with a h>
-E1104 19:45:57.159920   56647 plugins.go:484] GitHub rate limit exceeded for https://api.github.com/repos/pulumi/pulumi-pkgA/releases/tags/v1.0.0, try again in 59m58.840092s. You can set GITHUB_TOKEN to make an authenticated request with a high>
-E1104 19:45:57.167416   56647 plugins.go:484] GitHub rate limit exceeded for https://api.github.com/repos/pulumi/pulumi-TestLanguage/releases/latest, try again in 59m58.832606s. You can set GITHUB_TOKEN to make an authenticated request with a h>
-panic: test timed out after 10m0s```
+Merged into master as 6323b54ea0eaa2cb93c385031f40ef4e183e15b2.

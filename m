@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Jellyfin 10.10.0 & Jellyfin-ffmeg 7.0.2-5 | More info provided this time
-Date: Mon, 04 Nov 2024 04:51:53 +0000
-Message-ID: <353545.c2453823784@nixpkgs.nixlore.dev>
-In-Reply-To: <353545@nixpkgs.nixlore.dev>
-References: <353545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: 5.1.3 -> 5.1.4
+Date: Mon, 04 Nov 2024 06:40:28 +0000
+Message-ID: <353555.r2412251868@nixpkgs.nixlore.dev>
+In-Reply-To: <353555@nixpkgs.nixlore.dev>
+References: <353555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353545#issuecomment-2453823784
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353555#pullrequestreview-2412251868
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a duplicate of an issue that, as you can infer from a comment on that issue, has been fixed on master.
+Approved.
+
+Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>

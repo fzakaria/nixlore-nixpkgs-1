@@ -1,23 +1,27 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kanidm: allow not setting bindaddress
-Date: Mon, 04 Nov 2024 19:00:29 +0000
-Message-ID: <353681.rc1828237589@nixpkgs.nixlore.dev>
-In-Reply-To: <353681.patch.abeafd2a72c3@nixpkgs.nixlore.dev>
-References: <353681@nixpkgs.nixlore.dev> <353681.patch.abeafd2a72c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hilbish: 2.3.2 -> 2.3.3
+Date: Mon, 04 Nov 2024 19:00:36 +0000
+Message-ID: <353572.rc1828237741@nixpkgs.nixlore.dev>
+In-Reply-To: <353572.patch.57b696fa7d98@nixpkgs.nixlore.dev>
+References: <353572@nixpkgs.nixlore.dev> <353572.patch.57b696fa7d98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353681#discussion_r1828237589
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353572#discussion_r1828237741
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
-> @@ -225,7 +228,8 @@ in
->            bindaddress = mkOption {
->              description = "Address/port combination the webserver binds to.";
->              example = "[::1]:8443";
-> -            type = types.str;
-> +            default = null;
+> diff --git a/pkgs/shells/hilbish/default.nix b/pkgs/shells/hilbish/default.nix
+> @@ -2,19 +2,19 @@
+> [...]
+> +  version = "2.3.3";
+>  
+>    src = fetchFromGitHub {
+>      owner = "Rosettea";
+>      repo = "Hilbish";
+> -    rev = "v${version}";
+> -    hash = "sha256-bCV9hiTvtkdEMPEn9r5PxB+MqJk030E5YISN8B/4h4A=";
+> +    rev = "3da150bb6438b76b0f3bf26406f9311ed970dc2b";
 
-I think it would be nicer to just repeat the upstream default in our default in nix. Then there won't be any confusion as to what the default actually will turn out to be and it allows users to refer to `config.kanidm.serverSettings.bindaddress` in other configuration files (e.g. nginx).
+`rev = "v${version}";`

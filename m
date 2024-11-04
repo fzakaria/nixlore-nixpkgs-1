@@ -1,28 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-10-18 -> 2024-11-04
-Date: Mon, 04 Nov 2024 09:05:55 +0000
-Message-ID: <353494.rc1827401713@nixpkgs.nixlore.dev>
-In-Reply-To: <353494.rc1827105413@nixpkgs.nixlore.dev>
-References: <353494@nixpkgs.nixlore.dev> <353494.rc1827105413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
+Date: Mon, 04 Nov 2024 09:10:32 +0000
+Message-ID: <353513.rc1827407150@nixpkgs.nixlore.dev>
+In-Reply-To: <353513@nixpkgs.nixlore.dev>
+References: <353513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353494#discussion_r1827401713
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#discussion_r1827407150
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -163,14 +163,71 @@ in
+> diff --git a/pkgs/tools/nix/nixos-render-docs/src/tests/test_redirects.py b/pkgs/tools/nix/nixos-render-docs/src/tests/test_redirects.py
+> @@ -0,0 +1,184 @@
 > [...]
-> -    dependencies = with self; [
-> -      dressing-nvim
-> -      nui-nvim
-> -      nvim-treesitter
-> -      plenary-nvim
-> -    ];
-> -  };
-> +  avante-nvim =
+> +            "const redirects = REDIRECTS_PLACEHOLDER;",
+> +        )
+> +
+> +        self.assertEqual(redirects.get_client_redirects("index.html"), "const redirects = {};")
+> +
+> +        result = redirects.get_client_redirects("foo.html")
+> +        expected_redirects = {'some-section': 'foo.html#foo'}
+> +        expected_script = f"const redirects = {json.dumps(expected_redirects)};"
 
-Indeed, this is a mistake.
-Fixed in https://github.com/GaetanLepage/nixpkgs/commit/53a3522af3e0b4fb43c5a57e9ff41a96047a75f0.
+```suggestion
+        expected_script = f"const redirects = {json.dumps(expected_redirects)};"
+        self.assertEqual(result, expected_script)
+```

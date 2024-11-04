@@ -1,27 +1,27 @@
-From: "BarrOff" <BarrOff@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcipy: init at 0.6.0
-Date: Sun, 03 Nov 2024 19:10:11 +0000
-Message-ID: <341906.rc1827047207@nixpkgs.nixlore.dev>
-In-Reply-To: <341906.rc1827034941@nixpkgs.nixlore.dev>
-References: <341906@nixpkgs.nixlore.dev> <341906.rc1827034941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Emacs: use --replace-warn instead of deprecated --replace
+Date: Mon, 04 Nov 2024 17:33:47 +0000
+Message-ID: <341656.rc1828120511@nixpkgs.nixlore.dev>
+In-Reply-To: <341656.patch.da006946a927@nixpkgs.nixlore.dev>
+References: <341656@nixpkgs.nixlore.dev> <341656.patch.da006946a927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341906#discussion_r1827047207
-X-GitHub-Login: BarrOff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341656#discussion_r1828120511
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hcipy/default.nix b/pkgs/development/python-modules/hcipy/default.nix
-> @@ -0,0 +1,75 @@
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+> @@ -185,20 +185,20 @@ mkDerivation (finalAttrs: {
 > [...]
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-Kt2T6EgCrPTJGiygjmFUh1HH1DthFcZ2mMlnlu0HxsE=";
-> +  };
-> +
-> +  build-system = [ setuptools-scm ] ++ lib.optionals (pythonOlder "3.9") [ importlib-resources ];
+> -
+> +        --replace-fail /usr/share/locale ${gettext}/share/locale
+> +    ''
+> +  ] ++ lib.optionals (lib.versionOlder version "29") [
+> +    ''
+>        for makefile_in in $(find . -name Makefile.in -print); do
+> -        substituteInPlace $makefile_in --replace /bin/pwd pwd
+> +        substituteInPlace $makefile_in --replace-fail /bin/pwd pwd
 
-Done. I also removed the now obsolete input parameters (pythonOlder, importlib-resources).
+This makes Emacs 28 (and maybe more) fail to build because not all founded makefiles have /bin/pwd.  You can run `find . -name Makefile.in -print0 | xargs --verbose -0 -I '{}' -n 1 rg /bin/pwd '{}'` in the Emacs 28.2 source code repo to verify this.

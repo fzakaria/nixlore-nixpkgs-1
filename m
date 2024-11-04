@@ -1,17 +1,22 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awakened-poe-trade: init at 3.25.102
-Date: Sun, 03 Nov 2024 20:40:11 +0000
-Message-ID: <341252.r2411939960@nixpkgs.nixlore.dev>
-In-Reply-To: <341252@nixpkgs.nixlore.dev>
-References: <341252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashfocus: Add missing procps dependency
+Date: Mon, 04 Nov 2024 01:00:16 +0000
+Message-ID: <341358.rc1827110420@nixpkgs.nixlore.dev>
+In-Reply-To: <341358.rc1756934224@nixpkgs.nixlore.dev>
+References: <341358@nixpkgs.nixlore.dev> <341358.rc1756934224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341252#pullrequestreview-2411939960
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341358#discussion_r1827110420
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/misc/flashfocus/default.nix b/pkgs/misc/flashfocus/default.nix
+> @@ -18,6 +18,7 @@ python3Packages.buildPythonApplication rec {
+>  
+>    nativeBuildInputs = with python3Packages; [
+>      setuptools
+> +    procps
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Doing patching instead https://github.com/NixOS/nixpkgs/pull/353546

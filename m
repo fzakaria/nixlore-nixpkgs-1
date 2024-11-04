@@ -1,27 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] taisei: 1.3.2 -> 1.4.2; modernize; add myself as maintainer
-Date: Mon, 04 Nov 2024 21:44:40 +0000
-Message-ID: <353696.rc1828429995@nixpkgs.nixlore.dev>
-In-Reply-To: <353696.rc1828417072@nixpkgs.nixlore.dev>
-References: <353696@nixpkgs.nixlore.dev> <353696.rc1828417072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: 0.5.0 -> 0.5.1
+Date: Mon, 04 Nov 2024 21:48:27 +0000
+Message-ID: <353703.c2455769469@nixpkgs.nixlore.dev>
+In-Reply-To: <353703@nixpkgs.nixlore.dev>
+References: <353703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353696#discussion_r1828429995
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353703#issuecomment-2455769469
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/taisei/package.nix b/pkgs/by-name/ta/taisei/package.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +    libwebp
-> +    libzip
-> +    zlib
-> +    zstd
-> +    opusfile
-> +    openssl
-> +    gamemode
-> +    shaderc
-
-That is good to know. Thanks for the explanation.
+is there a way to quickly test this ? aka start neovim with `completopt` set to a function from blink ?

@@ -1,31 +1,25 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] taisei: 1.3.2 -> 1.4.2; modernize; add myself as maintainer
-Date: Mon, 04 Nov 2024 22:54:45 +0000
-Message-ID: <353696.rc1828502607@nixpkgs.nixlore.dev>
-In-Reply-To: <353696.rc1828486571@nixpkgs.nixlore.dev>
-References: <353696@nixpkgs.nixlore.dev> <353696.rc1828486571@nixpkgs.nixlore.dev>
+Subject: Re: Kernel 6.6.57+ io_uring stall ("yarn install takes indefinitely")
+Date: Mon, 04 Nov 2024 22:57:34 +0000
+Message-ID: <353709.c2455870554@nixpkgs.nixlore.dev>
+In-Reply-To: <353709@nixpkgs.nixlore.dev>
+References: <353709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353696#discussion_r1828502607
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353709#issuecomment-2455870554
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/taisei/package.nix b/pkgs/by-name/ta/taisei/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +  ];
-> +
-> +  mesonFlags = [
-> +    (lib.mesonBool "b_lto" false)
-> +    (lib.mesonEnable "install_macos_bundle" false)
-> +    (lib.mesonEnable "install_relocatable" false)
-> +    (lib.mesonEnable "shader_transpiler" false)
-> +  ];
+I haven't seen this before. ~I'm not much of a darwin expert, but here's my thoughts.~ **(not a darwin issue!)**
 
-I have a local VM set up to test darwin stuff, but before that I just used to rely on OfBorg results (though that might be a bit too much waiting).
+The directory names got longer, and unix sockets have a very restricted length on darwin. Some software does not expect a long(er) TMPDIR and may not handle that correctly, leading to undefined/strange behavior.
 
-I'll check if everything's working for this PR.
+Although `strace` didn't reveal much, it might be worth comparing a hanging run to a successful run, especially if the execution is deterministic, which makes a semi-automated comparison much easier.
 
-If things break on darwin in the future, you can just mark the package as broken again if you don't want to bother with it.
+Is each node in this chain of directories that makes up TMPDIR readable (+rx) by the sandboxed build process? If not, would it be ok to make it readable only by the build user? This is slightly less secure, but might be ok.
+
+This could probably be fixed on either side, Nix or yarn. Could you open an issue on the https://github.com/NixOS/nix repo for the regression? It'd help to get more eyes on this. (I'd move the issue if it was clearly one or the other, fwiw)
+
+Another practical note: @thufschmitt has changed jobs and isn't contributing actively to the Nix/NixOS ecosystem anymore.

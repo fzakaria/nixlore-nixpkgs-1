@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-update: 15.0.0 -> 16.0.0
-Date: Mon, 04 Nov 2024 13:16:41 +0000
-Message-ID: <353497.merged.1730726201@nixpkgs.nixlore.dev>
-In-Reply-To: <353497@nixpkgs.nixlore.dev>
-References: <353497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mihomo: 1.18.9 -> 1.18.10
+Date: Mon, 04 Nov 2024 13:17:27 +0000
+Message-ID: <353480.r2413042188@nixpkgs.nixlore.dev>
+In-Reply-To: <353480@nixpkgs.nixlore.dev>
+References: <353480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353480#pullrequestreview-2413042188
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e78519f7a04afb729675ff014b1cbe2c50baa67.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

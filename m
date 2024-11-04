@@ -1,60 +1,69 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] zellij: adapt to new darwin SDK pattern
-Date: Mon, 04 Nov 2024 11:03:26 +0000
-Message-ID: <353630.patch.4833d9711d94@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] zellij: make sure to link to our provided curl
+Date: Mon, 04 Nov 2024 11:03:27 +0000
+Message-ID: <353630.patch.21de802c9f23@nixpkgs.nixlore.dev>
 In-Reply-To: <353630@nixpkgs.nixlore.dev>
 References: <353630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353630/commits/4833d9711d947d2997f58196e056b81301fa6fc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353630/commits/21de802c9f23bb75a02a737aaf928200c10fba3d
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/zellij/default.nix | 7 -------
- pkgs/top-level/all-packages.nix    | 4 +---
- 2 files changed, 1 insertion(+), 10 deletions(-)
+ pkgs/tools/misc/zellij/default.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
 diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
-index 4559d83d41e3..5aa3aabf8afb 100644
+index 5aa3aabf8afb..adc720ec3f66 100644
 --- a/pkgs/tools/misc/zellij/default.nix
 +++ b/pkgs/tools/misc/zellij/default.nix
-@@ -4,10 +4,7 @@
+@@ -4,6 +4,7 @@
  , stdenv
  , installShellFiles
  , pkg-config
--, libiconv
++, curl
  , openssl
--, DiskArbitration
--, Foundation
  , mandown
  , zellij
- , testers
-@@ -36,10 +33,6 @@ rustPlatform.buildRustPackage rec {
+@@ -25,13 +26,21 @@ rustPlatform.buildRustPackage rec {
  
-   buildInputs = [
-     openssl
--  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    libiconv
--    DiskArbitration
--    Foundation
+   env.OPENSSL_NO_VENDOR = 1;
+ 
++  # Workaround for https://github.com/zellij-org/zellij/issues/3720
++  postPatch = ''
++    substituteInPlace zellij-utils/Cargo.toml \
++      --replace-fail 'isahc = "1.7.2"' 'isahc = { version = "1.7.2", default-features = false, features = ["http2", "text-decoding"] }'
++  '';
++
+   nativeBuildInputs = [
+     mandown
+     installShellFiles
+     pkg-config
++    (lib.getDev curl)
    ];
  
-   preCheck = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cdf056feef01..b0c8e2f6b1a3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13877,9 +13877,7 @@ with pkgs;
+   buildInputs = [
++    curl
+     openssl
+   ];
  
-   zed = callPackage ../development/tools/zed { };
+@@ -39,6 +48,16 @@ rustPlatform.buildRustPackage rec {
+     HOME=$TMPDIR
+   '';
  
--  zellij = callPackage ../tools/misc/zellij {
--    inherit (darwin.apple_sdk.frameworks) DiskArbitration Foundation;
--  };
-+  zellij = callPackage ../tools/misc/zellij { };
- 
-   zenith = callPackage ../tools/system/zenith {
-     inherit (darwin.apple_sdk.frameworks) IOKit;
++  # Ensure that we don't vendor curl, but instead link against the libcurl from nixpkgs
++  doInstallCheck = stdenv.hostPlatform.libc == "glibc";
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    ldd "$out/bin/zellij" | grep libcurl.so
++
++    runHook postInstallCheck
++  '';
++
+   postInstall = ''
+     mandown docs/MANPAGE.md > zellij.1
+     installManPage zellij.1

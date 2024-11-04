@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixos/home-assistant:_I_can't_parse_a_string_in_=E2=80=9Cui?= =?utf-8?q?=5Flovelace.yaml=E2=80=9D_with_an_exclamation_mark_in_it.?=
-Date: Mon, 04 Nov 2024 22:27:32 +0000
-Message-ID: <352651.closed.1730759252@nixpkgs.nixlore.dev>
-In-Reply-To: <352651@nixpkgs.nixlore.dev>
-References: <352651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions: update
+Date: Mon, 04 Nov 2024 23:01:50 +0000
+Message-ID: <352798.c2455876690@nixpkgs.nixlore.dev>
+In-Reply-To: <352798@nixpkgs.nixlore.dev>
+References: <352798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352651
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352798#issuecomment-2455876690
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+No idea how to review such bumps properly but I've been using this PR since I upgraded to GNOME 47 and extensions that I usually use work properly

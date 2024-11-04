@@ -1,37 +1,31 @@
-From: "RedEtherbloom" <RedEtherbloom@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_vscode-extensions.antyos.openscad_1.1.1_?= =?utf-8?q?=E2=86=92_1.3.1?=
-Date: Mon, 04 Nov 2024 14:00:19 +0000
-Message-ID: <353649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.ush: 3.1.0 -> 4.1.0
+Date: Mon, 04 Nov 2024 14:02:13 +0000
+Message-ID: <353647.c2454797707@nixpkgs.nixlore.dev>
+In-Reply-To: <353647@nixpkgs.nixlore.dev>
+References: <353647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353649
-X-GitHub-Login: RedEtherbloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353647#issuecomment-2454797707
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: vscode-extensions.antyos.openscad
-- Latest released version: 1.3.1
+Result of `nixpkgs-review pr 353647` at 9f2b4ca0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- Current version on the unstable channel: 1.1.1
-- Current version on the stable/release channel: 1.1.1
+  :white_check_mark: 4 packages built:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+- python311Packages.kaldi-active-grammar
+- python311Packages.ush
+- python312Packages.kaldi-active-grammar
+- python312Packages.ush
 
-**Notify maintainers**
+--------
 
-@newAM
+Result of `nixpkgs-review pr 353647` at 9f2b4ca0 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
------
+  :white_check_mark: 2 packages built:
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353649
+- python311Packages.ush
+- python312Packages.ush

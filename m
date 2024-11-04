@@ -1,26 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-web: switch to apple-sdk_11
-Date: Mon, 04 Nov 2024 14:45:32 +0000
-Message-ID: <352923.c2454904937@nixpkgs.nixlore.dev>
-In-Reply-To: <352923@nixpkgs.nixlore.dev>
-References: <352923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bluetooth: reference bluez doc in descriptions
+Date: Mon, 04 Nov 2024 15:13:49 +0000
+Message-ID: <352965.rc1827899133@nixpkgs.nixlore.dev>
+In-Reply-To: <352965.patch.0d0690dc79bd@nixpkgs.nixlore.dev>
+References: <352965@nixpkgs.nixlore.dev> <352965.patch.0d0690dc79bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352923#issuecomment-2454904937
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352965#discussion_r1827899133
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `jellyfin-ffmpeg` fails on `x86_64-darwin with errors of the following kind:
-> 
-> ```
-> libavdevice/avfoundation.m:765:41: error: must use 'enum' tag to refer to type 'AVMediaType'
-> static NSArray* getDevicesWithMediaType(AVMediaType mediaType) {
->                                         ^
->                                         enum
-> ```
-> 
-> This could be related to #353338.
+> diff --git a/nixos/modules/services/hardware/bluetooth.nix b/nixos/modules/services/hardware/bluetooth.nix
+> @@ -74,7 +77,10 @@ in
+>              ClassicBondedOnly = true;
+>            };
+>          };
+> -        description = "Set configuration for the input service (/etc/bluetooth/input.conf).";
+> +        description = ''
+> +          Set configuration for the input service (/etc/bluetooth/input.conf).
+> +          See <https://github.com/bluez/bluez/blob/master/src/main.conf> for full list of options.
 
-Yeah, looks like something changed from the time I opened PR to master, now. I can build it on branch and nixpkgs-review fails with that. ~Saw they just had some releases, gonna try bumping it real quick.~
+```suggestion
+          See <https://github.com/bluez/bluez/blob/master/profiles/input/input.conf> for full list of options.
+```

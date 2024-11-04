@@ -1,19 +1,31 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bump signal export to 3.2.2
-Date: Mon, 04 Nov 2024 09:03:09 +0000
-Message-ID: <353086.c2454149431@nixpkgs.nixlore.dev>
-In-Reply-To: <353086@nixpkgs.nixlore.dev>
-References: <353086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
+Date: Mon, 04 Nov 2024 09:05:34 +0000
+Message-ID: <353513.rc1827401342@nixpkgs.nixlore.dev>
+In-Reply-To: <353513@nixpkgs.nixlore.dev>
+References: <353513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353086#issuecomment-2454149431
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#discussion_r1827401342
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/tools/nix/nixos-render-docs/src/tests/test_redirects.py b/pkgs/tools/nix/nixos-render-docs/src/tests/test_redirects.py
+> @@ -0,0 +1,184 @@
+> [...]
+> +        after = self.setup_boilerplate(
+> +            sources={"foo.md": "# Foo Prime {#foo-prime}\n## Bar {#bar}"},
+> +            redirects={"foo-prime": ["foo.html", "foo.html#foo"], "bar": ["foo.html"]},
+> +        )
+> +        after.raise_errors()
+> +
+> +    def test_leaf_identifier_moved_to_different_file(self):
+> +        """Test moving a leaf identifier to a different source file."""
 
-I pushed a small nit fix for you @belamu . The commit message format should be `pkgs: oldversion -> newversion`. See https://github.com/NixOS/nixpkgs/blob/ec78e5d5463a8dc2e24a55b1d15ef862785d4217/pkgs/README.md?plain=1#L123 for more details.
+```suggestion
+        """Test moving a leaf identifier to a different output file."""
+```
 
-Waiting for CI to pass and merging that.
+This is done implicitly through how the boilerplate is set up, so it's not enough to say it's just moving to a different source file.

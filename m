@@ -1,47 +1,30 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "ash" <ash@sorrel.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CONTRIBUTING.md: Add note about nixpkgs-merge-bot restricted authors
-Date: Mon, 04 Nov 2024 17:14:57 +0000
-Message-ID: <353674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CONTRIBUTING.md: Add note about nixpkgs-merge-bot restricted authors
+Date: Mon, 04 Nov 2024 17:14:58 +0000
+Message-ID: <353674.patch.5058251dd857@nixpkgs.nixlore.dev>
+In-Reply-To: <353674@nixpkgs.nixlore.dev>
+References: <353674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353674/commits/5058251dd857233ac0e7f191583d957400d87696
 X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot will only merge commits authored by @r-ryantm, but that limitation is currently only documented in the bot's README. Let's mention it in the nixpkgs contributing docs as well.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ CONTRIBUTING.md | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353674
-base-commit: 9b7c0a85a6734abe7ee1ba55901ebec73562f87a
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index b9599f4a2e66..f40d7df3b557 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -313,6 +313,7 @@ Container system, boot system and library changes are some examples of the pull
+ 
+ To streamline automated updates, leverage the nixpkgs-merge-bot by simply commenting `@NixOS/nixpkgs-merge-bot merge`. The bot will verify if the following conditions are met, refusing to merge otherwise:
+ 
++- the PR author should be @r-ryantm;
+ - the commenter that issued the command should be among the package maintainers;
+ - the package should reside in `pkgs/by-name`.
+ 

@@ -1,196 +1,47 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.cached-property: 1.5.2 -> 2.0.1
-Date: Mon, 04 Nov 2024 14:51:36 +0000
-Message-ID: <353650.c2454920587@nixpkgs.nixlore.dev>
-In-Reply-To: <353650@nixpkgs.nixlore.dev>
-References: <353650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.apfs: 0.3.11 -> 0.3.12
+Date: Mon, 04 Nov 2024 14:53:10 +0000
+Message-ID: <353657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353650#issuecomment-2454920587
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353657
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 353650` at dea67ca8 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+https://github.com/linux-apfs/linux-apfs-rw/releases/tag/v0.3.12
 
-  :fast_forward: 9 packages marked as broken and skipped:
+## Things done
 
-- open-webui
-- python311Packages.gftools
-- python311Packages.notobuilder
-- python311Packages.py-eth-sig-utils
-- python311Packages.pyhanko
-- python311Packages.xhtml2pdf
-- python312Packages.gftools
-- python312Packages.notobuilder
-- python312Packages.py-eth-sig-utils
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  :x: 1 package failed to build:
+---
 
-- tartufo <https://gist.github.com/natsukium/33d21cf1f70952d97591a8024c6d2c56>
+Add a :+1: [reaction] to [pull requests you find important].
 
-  :white_check_mark: 62 packages built:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-- checkov
-- dvc (python312Packages.dvc)
-- dvc-with-remotes
-- esphome
-- esptool
-- gitfs
-- gitless
-- gixy
-- igvm-tooling
-- markdown-anki-decks
-- mercurialFull
-- powerline (python312Packages.powerline)
-- python311Packages.aioasuswrt
-- python311Packages.asyncssh
-- python311Packages.cached-property
-- python311Packages.certomancer
-- python311Packages.cloudsplaining
-- python311Packages.devito
-- python311Packages.dvc
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-ssh
-- python311Packages.dvclive
-- python311Packages.exchangelib
-- python311Packages.genanki
-- python311Packages.git-annex-adapter
-- python311Packages.gto
-- python311Packages.lxmf
-- python311Packages.nomadnet
-- python311Packages.powerline
-- python311Packages.py-ecc
-- python311Packages.pygit2
-- python311Packages.python-pkcs11
-- python311Packages.rns
-- python311Packages.scmrepo
-- python311Packages.sshfs
-- python312Packages.aioasuswrt
-- python312Packages.asyncssh
-- python312Packages.cached-property
-- python312Packages.cloudsplaining
-- python312Packages.devito
-- python312Packages.dvc-gdrive
-- python312Packages.dvc-hdfs
-- python312Packages.dvc-ssh
-- python312Packages.dvclive
-- python312Packages.exchangelib
-- python312Packages.genanki
-- python312Packages.git-annex-adapter
-- python312Packages.gto
-- python312Packages.lxmf
-- python312Packages.nomadnet
-- python312Packages.py-ecc
-- python312Packages.pygit2
-- python312Packages.python-pkcs11
-- python312Packages.rns
-- python312Packages.scmrepo
-- python312Packages.sshfs
-- sourcehut.gitsrht
-- sourcehut.listssrht
-- sourcehut.mansrht
-- sqlfluff
-- turtle
-
---------
-
-Result of `nixpkgs-review pr 353650` at dea67ca8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python311Packages.py-eth-sig-utils
-- python312Packages.py-eth-sig-utils
-
-  :x: 1 package failed to build:
-
-- tartufo <https://gist.github.com/natsukium/7dd831a223e2ee4e6e0e584d35d90910>
-
-  :white_check_mark: 84 packages built:
-
-- apkg
-- charmcraft
-- checkov
-- dvc (python312Packages.dvc)
-- dvc-with-remotes
-- esphome
-- esptool
-- gallia
-- git-annex-metadata-gui
-- gitfs
-- gitless
-- gixy
-- home-assistant-component-tests.asuswrt
-- igvm-tooling
-- markdown-anki-decks
-- mercurialFull
-- open-webui
-- powerline (python312Packages.powerline)
-- python311Packages.aioasuswrt
-- python311Packages.asyncssh
-- python311Packages.cached-property
-- python311Packages.certomancer
-- python311Packages.cloudsplaining
-- python311Packages.craft-application
-- python311Packages.devito
-- python311Packages.dvc
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-ssh
-- python311Packages.dvclive
-- python311Packages.exchangelib
-- python311Packages.genanki
-- python311Packages.gftools
-- python311Packages.git-annex-adapter
-- python311Packages.gto
-- python311Packages.lxmf
-- python311Packages.mmcv
-- python311Packages.mmengine
-- python311Packages.nomadnet
-- python311Packages.notobuilder
-- python311Packages.powerline
-- python311Packages.py-ecc
-- python311Packages.pygit2
-- python311Packages.pyhanko
-- python311Packages.python-pkcs11
-- python311Packages.rns
-- python311Packages.scmrepo
-- python311Packages.spyder
-- python311Packages.sshfs
-- python311Packages.xhtml2pdf
-- python312Packages.aioasuswrt
-- python312Packages.asyncssh
-- python312Packages.cached-property
-- python312Packages.cloudsplaining
-- python312Packages.craft-application
-- python312Packages.devito
-- python312Packages.dvc-gdrive
-- python312Packages.dvc-hdfs
-- python312Packages.dvc-ssh
-- python312Packages.dvclive
-- python312Packages.exchangelib
-- python312Packages.genanki
-- python312Packages.gftools
-- python312Packages.git-annex-adapter
-- python312Packages.gto
-- python312Packages.lxmf
-- python312Packages.mmcv
-- python312Packages.mmengine
-- python312Packages.nomadnet
-- python312Packages.notobuilder
-- python312Packages.py-ecc
-- python312Packages.pygit2
-- python312Packages.python-pkcs11
-- python312Packages.rns
-- python312Packages.scmrepo
-- spyder (python312Packages.spyder)
-- python312Packages.sshfs
-- rockcraft
-- snapcraft
-- sourcehut.gitsrht
-- sourcehut.listssrht
-- sourcehut.mansrht
-- sqlfluff
-- turtle
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353657
+base-commit: a86d06940e17a4c236d9ea3cefdd323cad362679

@@ -1,27 +1,15 @@
-From: "ttrei" <ttrei@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-10-18 -> 2024-11-04
-Date: Mon, 04 Nov 2024 08:51:26 +0000
-Message-ID: <353494.rc1827384304@nixpkgs.nixlore.dev>
-In-Reply-To: <353494.rc1827105413@nixpkgs.nixlore.dev>
-References: <353494@nixpkgs.nixlore.dev> <353494.rc1827105413@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nicegui
+Date: Mon, 04 Nov 2024 08:52:54 +0000
+Message-ID: <353349.c2454129286@nixpkgs.nixlore.dev>
+In-Reply-To: <353349@nixpkgs.nixlore.dev>
+References: <353349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353494#discussion_r1827384304
-X-GitHub-Login: ttrei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353349#issuecomment-2454129286
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -163,14 +163,71 @@ in
-> [...]
-> -    dependencies = with self; [
-> -      dressing-nvim
-> -      nui-nvim
-> -      nvim-treesitter
-> -      plenary-nvim
-> -    ];
-> -  };
-> +  avante-nvim =
-
-@GaetanLepage, you removed the meta.maintainers and other attributes, is this intentional?
+May be fixed with #352189

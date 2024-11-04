@@ -1,33 +1,196 @@
-From: "RedEtherbloom" <etherbloom+github@mailbox.org>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_vscode-extensions.antyos.openscad_1.1.1_=E2=86=92_1?= =?utf-8?q?.3.1?=
-Date: Mon, 04 Nov 2024 14:50:11 +0000
-Message-ID: <353656.patch.a1f1c849ad9d@nixpkgs.nixlore.dev>
-In-Reply-To: <353656@nixpkgs.nixlore.dev>
-References: <353656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.cached-property: 1.5.2 -> 2.0.1
+Date: Mon, 04 Nov 2024 14:51:36 +0000
+Message-ID: <353650.c2454920587@nixpkgs.nixlore.dev>
+In-Reply-To: <353650@nixpkgs.nixlore.dev>
+References: <353650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353656/commits/a1f1c849ad9d67ad0151f610e2955b43ffdfd7e8
-X-GitHub-Login: RedEtherbloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353650#issuecomment-2454920587
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 353650` at dea67ca8 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 37e29095c05e..4370b91b5a06 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -298,8 +298,8 @@ let
-         mktplcRef = {
-           name = "openscad";
-           publisher = "Antyos";
--          version = "1.1.1";
--          sha256 = "1adcw9jj3npk3l6lnlfgji2l529c4s5xp9jl748r9naiy3w3dpjv";
-+          version = "1.3.1";
-+          hash = "sha256-J4lJgZT0HXRC2B1eFUl4MoP0YT5EZjLPl3yIY+VLBiI=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/Antyos.openscad/changelog";
+  :fast_forward: 9 packages marked as broken and skipped:
+
+- open-webui
+- python311Packages.gftools
+- python311Packages.notobuilder
+- python311Packages.py-eth-sig-utils
+- python311Packages.pyhanko
+- python311Packages.xhtml2pdf
+- python312Packages.gftools
+- python312Packages.notobuilder
+- python312Packages.py-eth-sig-utils
+
+  :x: 1 package failed to build:
+
+- tartufo <https://gist.github.com/natsukium/33d21cf1f70952d97591a8024c6d2c56>
+
+  :white_check_mark: 62 packages built:
+
+- checkov
+- dvc (python312Packages.dvc)
+- dvc-with-remotes
+- esphome
+- esptool
+- gitfs
+- gitless
+- gixy
+- igvm-tooling
+- markdown-anki-decks
+- mercurialFull
+- powerline (python312Packages.powerline)
+- python311Packages.aioasuswrt
+- python311Packages.asyncssh
+- python311Packages.cached-property
+- python311Packages.certomancer
+- python311Packages.cloudsplaining
+- python311Packages.devito
+- python311Packages.dvc
+- python311Packages.dvc-gdrive
+- python311Packages.dvc-hdfs
+- python311Packages.dvc-ssh
+- python311Packages.dvclive
+- python311Packages.exchangelib
+- python311Packages.genanki
+- python311Packages.git-annex-adapter
+- python311Packages.gto
+- python311Packages.lxmf
+- python311Packages.nomadnet
+- python311Packages.powerline
+- python311Packages.py-ecc
+- python311Packages.pygit2
+- python311Packages.python-pkcs11
+- python311Packages.rns
+- python311Packages.scmrepo
+- python311Packages.sshfs
+- python312Packages.aioasuswrt
+- python312Packages.asyncssh
+- python312Packages.cached-property
+- python312Packages.cloudsplaining
+- python312Packages.devito
+- python312Packages.dvc-gdrive
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-ssh
+- python312Packages.dvclive
+- python312Packages.exchangelib
+- python312Packages.genanki
+- python312Packages.git-annex-adapter
+- python312Packages.gto
+- python312Packages.lxmf
+- python312Packages.nomadnet
+- python312Packages.py-ecc
+- python312Packages.pygit2
+- python312Packages.python-pkcs11
+- python312Packages.rns
+- python312Packages.scmrepo
+- python312Packages.sshfs
+- sourcehut.gitsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sqlfluff
+- turtle
+
+--------
+
+Result of `nixpkgs-review pr 353650` at dea67ca8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python311Packages.py-eth-sig-utils
+- python312Packages.py-eth-sig-utils
+
+  :x: 1 package failed to build:
+
+- tartufo <https://gist.github.com/natsukium/7dd831a223e2ee4e6e0e584d35d90910>
+
+  :white_check_mark: 84 packages built:
+
+- apkg
+- charmcraft
+- checkov
+- dvc (python312Packages.dvc)
+- dvc-with-remotes
+- esphome
+- esptool
+- gallia
+- git-annex-metadata-gui
+- gitfs
+- gitless
+- gixy
+- home-assistant-component-tests.asuswrt
+- igvm-tooling
+- markdown-anki-decks
+- mercurialFull
+- open-webui
+- powerline (python312Packages.powerline)
+- python311Packages.aioasuswrt
+- python311Packages.asyncssh
+- python311Packages.cached-property
+- python311Packages.certomancer
+- python311Packages.cloudsplaining
+- python311Packages.craft-application
+- python311Packages.devito
+- python311Packages.dvc
+- python311Packages.dvc-gdrive
+- python311Packages.dvc-hdfs
+- python311Packages.dvc-ssh
+- python311Packages.dvclive
+- python311Packages.exchangelib
+- python311Packages.genanki
+- python311Packages.gftools
+- python311Packages.git-annex-adapter
+- python311Packages.gto
+- python311Packages.lxmf
+- python311Packages.mmcv
+- python311Packages.mmengine
+- python311Packages.nomadnet
+- python311Packages.notobuilder
+- python311Packages.powerline
+- python311Packages.py-ecc
+- python311Packages.pygit2
+- python311Packages.pyhanko
+- python311Packages.python-pkcs11
+- python311Packages.rns
+- python311Packages.scmrepo
+- python311Packages.spyder
+- python311Packages.sshfs
+- python311Packages.xhtml2pdf
+- python312Packages.aioasuswrt
+- python312Packages.asyncssh
+- python312Packages.cached-property
+- python312Packages.cloudsplaining
+- python312Packages.craft-application
+- python312Packages.devito
+- python312Packages.dvc-gdrive
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-ssh
+- python312Packages.dvclive
+- python312Packages.exchangelib
+- python312Packages.genanki
+- python312Packages.gftools
+- python312Packages.git-annex-adapter
+- python312Packages.gto
+- python312Packages.lxmf
+- python312Packages.mmcv
+- python312Packages.mmengine
+- python312Packages.nomadnet
+- python312Packages.notobuilder
+- python312Packages.py-ecc
+- python312Packages.pygit2
+- python312Packages.python-pkcs11
+- python312Packages.rns
+- python312Packages.scmrepo
+- spyder (python312Packages.spyder)
+- python312Packages.sshfs
+- rockcraft
+- snapcraft
+- sourcehut.gitsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sqlfluff
+- turtle

@@ -1,12 +1,12 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-10-18 -> 2024-11-04
-Date: Mon, 04 Nov 2024 00:56:50 +0000
-Message-ID: <353494.rc1827109637@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2024 00:59:20 +0000
+Message-ID: <353494.rc1827110237@nixpkgs.nixlore.dev>
 In-Reply-To: <353494.rc1827105413@nixpkgs.nixlore.dev>
 References: <353494@nixpkgs.nixlore.dev> <353494.rc1827105413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353494#discussion_r1827109637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353494#discussion_r1827110237
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > +  avante-nvim =
 
-This plugin isn't part of the generated.nix like the others. I'm not familiar with the history of this plugin and why it's doing it this way... but might be nice to just setup a derivation for `avante-nvim-lib` and then move `avante.nvim` to behave similar to the others and use overrides.nix to handle just the postInstall and dependencies
+If the lib is built from the same source as the vimPlugin then you could just have the main plugin source get updated in generated.nix and the overrideAttrs in here could do the `avante-nvim-lib` build for the postInstall.

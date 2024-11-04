@@ -1,19 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dex: Restart on referenced file changes
-Date: Sun, 03 Nov 2024 19:51:30 +0000
-Message-ID: <343738.r2411932313@nixpkgs.nixlore.dev>
-In-Reply-To: <343738@nixpkgs.nixlore.dev>
-References: <343738@nixpkgs.nixlore.dev>
+Subject: Re: steam: DOTAUNDERLORS
+Date: Mon, 04 Nov 2024 04:40:15 +0000
+Message-ID: <343594.c2453815627@nixpkgs.nixlore.dev>
+In-Reply-To: <343594@nixpkgs.nixlore.dev>
+References: <343594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343738#pullrequestreview-2411932313
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343594#issuecomment-2453815627
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Seems reasonable
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Closing per above.

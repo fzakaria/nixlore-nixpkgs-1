@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages_19: 19.1.1 -> 19.1.3
-Date: Mon, 04 Nov 2024 20:19:12 +0000
-Message-ID: <352781.c2455622942@nixpkgs.nixlore.dev>
-In-Reply-To: <352781@nixpkgs.nixlore.dev>
-References: <352781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql: use team
+Date: Mon, 04 Nov 2024 21:12:09 +0000
+Message-ID: <352905.r2414131822@nixpkgs.nixlore.dev>
+In-Reply-To: <352905@nixpkgs.nixlore.dev>
+References: <352905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352781#issuecomment-2455622942
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352905#pullrequestreview-2414131822
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot that it doesn't have breaking changes lol.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

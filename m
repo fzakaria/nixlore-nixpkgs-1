@@ -1,27 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] sile: 0.14.17 -> 0.15.5
+Subject: [PATCH 0/1] [Backport release-24.05] google-chrome: 130.0.6723.69 -> 130.0.6723.92
 Date: Mon, 04 Nov 2024 10:55:32 +0000
-Message-ID: <353607.rc1827545207@nixpkgs.nixlore.dev>
-In-Reply-To: <353607.patch.5a37bac414ff@nixpkgs.nixlore.dev>
-References: <353607@nixpkgs.nixlore.dev> <353607.patch.5a37bac414ff@nixpkgs.nixlore.dev>
+Message-ID: <353628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353607#discussion_r1827545207
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353628
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/sile/package.nix b/pkgs/by-name/si/sile/package.nix
-> @@ -0,0 +1,181 @@
-> [...]
-> +      icu
-> +      fontconfig
-> +      libiconv
-> +      stylua
-> +      typos
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +      darwin.apple_sdk.frameworks.AppKit
+Bot-based backport to `release-24.05`, triggered by a label in #353488.
 
-A "buildInput".
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353628
+base-commit: f3a989e6d007c189c368d9b2a361a011b8f6e5a3

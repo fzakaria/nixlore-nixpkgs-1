@@ -1,15 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: 7zz-24.08
-Date: Mon, 04 Nov 2024 01:42:01 +0000
-Message-ID: <353553.closed.1730684521@nixpkgs.nixlore.dev>
-In-Reply-To: <353553@nixpkgs.nixlore.dev>
-References: <353553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tracee: 0.20.0 -> 0.22.3
+Date: Mon, 04 Nov 2024 01:42:37 +0000
+Message-ID: <353550.c2453690552@nixpkgs.nixlore.dev>
+In-Reply-To: <353550@nixpkgs.nixlore.dev>
+References: <353550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353553
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353550#issuecomment-2453690552
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg build nixosTest.tracee

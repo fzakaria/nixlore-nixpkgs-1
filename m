@@ -1,13 +1,13 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/overlayfs: add a switch to disable prefixing with `/sysroot` for initrd mounts
-Date: Mon, 04 Nov 2024 18:26:49 +0000
-Message-ID: <340763.rc1828197204@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2024 20:05:23 +0000
+Message-ID: <340763.rc1828316233@nixpkgs.nixlore.dev>
 In-Reply-To: <340763.rc1828193395@nixpkgs.nixlore.dev>
 References: <340763@nixpkgs.nixlore.dev> <340763.rc1828193395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340763#discussion_r1828197204
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340763#discussion_r1828316233
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        underlyingDirectoriesOnRealRoot = lib.mkOption {
 
-Hmm. I rather understand `underlyingDirectoriesOnRealRoot` as "do not automatically make these to be in the next root (i.e. `/sysroot`), but in the current ("real"?) root instead". But maybe this is my lack of English skills. If you, as a native speaker, see it that way, I'll change it back.
+Oh, my brain imagines the initrd to be a temporary root, and the stage 2 file system to be the "real" root, since that's the root we really want.
+
+Maybe `useStage1BaseDirectories` would be the most descriptive name.

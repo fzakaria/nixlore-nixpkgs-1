@@ -1,15 +1,29 @@
-From: "padhia" <padhia@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_python312Packages.typer_0.12.3_=E2=86=92_0.?= =?utf-8?q?12.5?=
-Date: Mon, 04 Nov 2024 21:11:13 +0000
-Message-ID: <345707.closed.1730754673@nixpkgs.nixlore.dev>
-In-Reply-To: <345707@nixpkgs.nixlore.dev>
-References: <345707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snowflake-cli: init at 3.1.0
+Date: Mon, 04 Nov 2024 21:38:16 +0000
+Message-ID: <345810.rc1828423631@nixpkgs.nixlore.dev>
+In-Reply-To: <345810.patch.483eb12ac9a3@nixpkgs.nixlore.dev>
+References: <345810@nixpkgs.nixlore.dev> <345810.patch.483eb12ac9a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345707
-X-GitHub-Login: padhia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345810#discussion_r1828423631
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/sn/snowflake-cli/package.nix b/pkgs/by-name/sn/snowflake-cli/package.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +      --fish <($out/bin/snow --show-completion fish) \
+> +      --zsh <($out/bin/snow --show-completion zsh)
+> +  '';
+> +
+> +  meta = {
+> +    changelog = "https://github.com/snowflakedb/snowflake-cli/blob/main/RELEASE-NOTES.md";
+> +    homepage = "https://docs.snowflake.com/en/developer-guide/snowflake-cli-v2/index";
+> +    description = "Command-line tool explicitly designed for developer-centric workloads in addition to SQL operations.";
+
+```suggestion
+    description = "Command-line tool explicitly designed for developer-centric workloads in addition to SQL operations";
+```

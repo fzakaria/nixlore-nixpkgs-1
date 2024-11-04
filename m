@@ -1,21 +1,17 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yubikey-manager-qt: yubikey doesn't detected with error
-Date: Mon, 04 Nov 2024 13:21:32 +0000
-Message-ID: <353582.c2454703198@nixpkgs.nixlore.dev>
-In-Reply-To: <353582@nixpkgs.nixlore.dev>
-References: <353582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quick-lookup: 2.1.1 -> 2.1.2
+Date: Mon, 04 Nov 2024 13:22:42 +0000
+Message-ID: <353570.r2413053794@nixpkgs.nixlore.dev>
+In-Reply-To: <353570@nixpkgs.nixlore.dev>
+References: <353570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353582#issuecomment-2454703198
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353570#pullrequestreview-2413053794
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This seems to be related to #345391
-> 
-> From the yubikey-manager-qt github project:
-> 
-> > This project is no longer under active development. We recommend [Yubico Authenticator](https://github.com/Yubico/yubioath-flutter/) to configure a YubiKey.
+Approved.
 
-then can we drop package like https://github.com/NixOS/nixpkgs/pull/353156 (or gives warning to user)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

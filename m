@@ -1,40 +1,24 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bundler 2.5.16 -> 2.5.22 breaks nixosTests.gitlab
-Date: Mon, 04 Nov 2024 11:25:26 +0000
-Message-ID: <353632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] sile: 0.14.17 -> 0.15.5
+Date: Mon, 04 Nov 2024 11:27:32 +0000
+Message-ID: <353607.rc1827582747@nixpkgs.nixlore.dev>
+In-Reply-To: <353607.rc1827543760@nixpkgs.nixlore.dev>
+References: <353607@nixpkgs.nixlore.dev> <353607.rc1827543760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353632
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353607#discussion_r1827582747
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The recent `bundler` update (https://github.com/NixOS/nixpkgs/pull/342863) broke the GitLab NixOS test, resulting in a blocked nixos-unstable channel.
-The channel had been unblocked by [reverting](https://github.com/NixOS/nixpkgs/pull/353045) that update again.
+> diff --git a/pkgs/by-name/si/sile/package.nix b/pkgs/by-name/si/sile/package.nix
+> @@ -0,0 +1,181 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchzip,
 
-Now we should find out what changed in bundler that makes `nixosTests.gitlab` fail. 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Apply https://github.com/NixOS/nixpkgs/commit/4dd40b15d8b5eac7870930f574669560b0630519
-2. Build `nixosTests.gitlab`
+> I'm a bit puzzled what the issue with ZST is here and why my version was tripping up. It seems to work fine [in the Libertinus font package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/fonts/libertinus/default.nix?rgh-link-date=2024-11-04T11%3A17%3A44Z).
 
-### Expected behavior
-* `nixosTests.gitlab` succeeds.
-
-### Screenshots
-* [Hydra build 276947171](https://hydra.nixos.org/build/276947171) ([raw log](https://hydra.nixos.org/build/276947171/nixlog/21/raw))
-
-### Notify maintainers
-@NixOS/gitlab 
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353632
+I know, unpacking zst tarballs is pretty much supported in Nixpkgs. The problem I experienced was with the `fetchCargoTarball` function that did not know how to handle those zst tarballs, giving out unclear errors..

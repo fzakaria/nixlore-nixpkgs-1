@@ -1,27 +1,29 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: parameterize native compilation patch
-Date: Mon, 04 Nov 2024 18:34:05 +0000
-Message-ID: <353137.rc1828206076@nixpkgs.nixlore.dev>
-In-Reply-To: <353137.patch.e0a0fad44dd6@nixpkgs.nixlore.dev>
-References: <353137@nixpkgs.nixlore.dev> <353137.patch.e0a0fad44dd6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] postgresqlPackages.pg_net: 0.8.0 -> 0.11.0
+Date: Mon, 04 Nov 2024 18:34:59 +0000
+Message-ID: <353532.rc1828207238@nixpkgs.nixlore.dev>
+In-Reply-To: <353532.patch.936ea0450d18@nixpkgs.nixlore.dev>
+References: <353532@nixpkgs.nixlore.dev> <353532.patch.936ea0450d18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353137#discussion_r1828206076
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353532#discussion_r1828207238
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-> @@ -147,25 +162,7 @@ mkDerivation (finalAttrs: {
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_net.nix b/pkgs/servers/sql/postgresql/ext/pg_net.nix
+> @@ -1,16 +1,25 @@
 > [...]
-> -          # Executable paths necessary for compilation (ld, as):
-> -          "${lib.getBin stdenv.cc.cc}/bin"
-> -          "${lib.getBin stdenv.cc.bintools}/bin"
-> -          "${lib.getBin stdenv.cc.bintools.bintools}/bin"
-> -        ])));
-> -    })
-> -  ];
-> +  patches = patches fetchpatch ++ lib.optionals withNativeCompilation [ nativeCompilationPatch ];
+>    pname = "pg_net";
+>    version = "0.11.0";
+>  
+> -  buildInputs = [ curl postgresql ];
+> +  buildInputs = [
+> +    curl
+> +    postgresql
+> +  ];
 
-Factoring out `substituteAll` seems over-engineering to me.  It also makes the diff larger than needed and harder to review.
+This will very likely cause a merge conflict with #344039, which is on staging already. I have no idea what happens on those merge conflicts with the auto merge.
+
+You might want to target this PR at staging, so we're on the safe side.

@@ -1,30 +1,32 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] virt-manager: disable testCLI0263virt_xml
-Date: Mon, 04 Nov 2024 19:12:08 +0000
-Message-ID: <353684.patch.a96052fe5ffb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] libvirt: increase timeout on darwin
+Date: Mon, 04 Nov 2024 19:12:09 +0000
+Message-ID: <353684.patch.b83eab78d7ec@nixpkgs.nixlore.dev>
 In-Reply-To: <353684@nixpkgs.nixlore.dev>
 References: <353684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353684/commits/a96052fe5ffbfdf15287c8d5632947571b2402a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353684/commits/b83eab78d7ec20068c73ef56e0e051755db07586
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/virt-manager/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/libvirt/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
-index 8546f64a55b0..d7e07ed311a3 100644
---- a/pkgs/applications/virtualization/virt-manager/default.nix
-+++ b/pkgs/applications/virtualization/virt-manager/default.nix
-@@ -97,6 +97,7 @@ python3.pkgs.buildPythonApplication rec {
-     "test_misc_nonpredicatble_generate"
-     "test_disk_dir_searchable"  # does something strange with permissions
-     "testCLI0001virt_install_many_devices"  # expects /var to exist
-+    "testCLI0263virt_xml"  # depends on a specific libvirt version
-   ];
- 
-   preCheck = ''
+diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+index e99bc3d1d8c9..b1e565266f86 100644
+--- a/pkgs/development/libraries/libvirt/default.nix
++++ b/pkgs/development/libraries/libvirt/default.nix
+@@ -163,6 +163,9 @@ stdenv.mkDerivation rec {
+     sed -i '/qemuvhostusertest/d' tests/meson.build
+     sed -i '/qemuxml2xmltest/d' tests/meson.build
+     sed -i '/domaincapstest/d' tests/meson.build
++    # virshtest frequently times out on Darwin
++    substituteInPlace tests/meson.build \
++      --replace-fail "data.get('timeout', 30)" "data.get('timeout', 120)"
+   '' + lib.optionalString enableXen ''
+     # Has various hardcoded paths that don't exist outside of a Xen dom0.
+     sed -i '/libxlxml2domconfigtest/d' tests/meson.build

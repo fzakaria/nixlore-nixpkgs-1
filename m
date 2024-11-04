@@ -1,27 +1,35 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] localsend: 1.15.4-unstable-2024-10-26 -> 1.16.1
-Date: Mon, 04 Nov 2024 14:43:48 +0000
-Message-ID: <353481.rc1827849524@nixpkgs.nixlore.dev>
-In-Reply-To: <353481.patch.606ea3756ea7@nixpkgs.nixlore.dev>
-References: <353481@nixpkgs.nixlore.dev> <353481.patch.606ea3756ea7@nixpkgs.nixlore.dev>
+Subject: Re: new nixos-rebuild switch hang forever
+Date: Mon, 04 Nov 2024 14:46:42 +0000
+Message-ID: <353450.c2454907841@nixpkgs.nixlore.dev>
+In-Reply-To: <353450@nixpkgs.nixlore.dev>
+References: <353450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353481#discussion_r1827849524
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353450#issuecomment-2454907841
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/localsend/package.nix b/pkgs/by-name/lo/localsend/package.nix
-> @@ -11,27 +11,68 @@
-> [...]
-> +      hash = "sha256-0FBHT7hIDVpRVc+a1Y7g35MGzoE66oGf0CvsU1dUqCc=";
->      };
->  
->      sourceRoot = "${src.name}/app";
->  
->      pubspecLock = lib.importJSON ./pubspec.lock.json;
->  
-> +    customSourceBuilders = {
+> Can you rollback to the previous working generation, disable the switch-ng, and rebuild on the same nixpkgs revision, then once again test if it hangs in the new generation?
 
-Please put this in https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/compilers/dart/package-source-builders, same for hiddify...
+No issue switching after disabling switch-ng.
+
+```
+building the system configuration...
+evaluation warning: The Perl implementation of switch-to-configuration will be deprecated
+                    and removed in the 25.05 release of NixOS. Please migrate to the
+                    newer implementation by removing `system.switch.enableNg = false`
+                    from your configuration. If you are unable to migrate due to any
+                    issues with the new implementation, please create an issue and tag
+                    the maintainers of `switch-to-configuration-ng`.
+activating the configuration...
+sops-install-secrets: Imported /etc/ssh/ssh_host_ed25519_key as age key with fingerprint xxx
+setting up /etc...
+sops-install-secrets: Imported /etc/ssh/ssh_host_ed25519_key as age key with fingerprint xxx
+Setting up sops templates...
+reloading user units for me...
+restarting sysinit-reactivation.target
+the following new units were started: sysinit-reactivation.target, systemd-tmpfiles-resetup.service
+```

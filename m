@@ -1,13 +1,13 @@
-From: "bjsowa" <bjsowa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] schroot: init at 1.6.13-5
-Date: Mon, 04 Nov 2024 11:24:21 +0000
-Message-ID: <351765.rc1827579044@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2024 11:28:14 +0000
+Message-ID: <351765.rc1827583535@nixpkgs.nixlore.dev>
 In-Reply-To: <351765.rc1827571211@nixpkgs.nixlore.dev>
 References: <351765@nixpkgs.nixlore.dev> <351765.rc1827571211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351765#discussion_r1827579044
-X-GitHub-Login: bjsowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351765#discussion_r1827583535
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  prefix = "https://salsa.debian.org/debian/schroot/-/raw/debian/master/1.6.13-4/debian/patches";
 
-It is using the tag `debian/master/1.6.13-4` (it's not a branch name)
+Interesting naming scheme. Then it is okay.

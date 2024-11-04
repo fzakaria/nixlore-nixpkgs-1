@@ -1,48 +1,47 @@
-From: "imoBooze" <imoBooze@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vorta is missing icons
-Date: Mon, 04 Nov 2024 03:30:55 +0000
-Message-ID: <353568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vix: limit package to x86_64-linux
+Date: Mon, 04 Nov 2024 03:31:46 +0000
+Message-ID: <353569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353568
-X-GitHub-Login: imoBooze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353569
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I noticed that Vorta's icons are now missing. The logs are filled with `QImage::scaleHeight: Image is a null image`.
+And disable sdltest on darwin, if this limitation is ever fixed, since running sdltest breaks during configure.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install Vorta
+## Things done
 
-### Expected behavior
-Vorta's icons should be shown. The Qt icon theme that is set does not appear to have any effect.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Screenshots
-![image](https://github.com/user-attachments/assets/343375ea-1368-4c37-9d98-be22b1b8d957)
-![image](https://github.com/user-attachments/assets/26ee060f-0080-4827-96c0-ee2d40ac2a41)
-
-### Notify maintainers
-@Ma27
-Vorta does not seem to have any recent updates, so perhaps something else caused this?
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.5-zen1, NixOS, 24.11 (Vicuna), 24.11.20241102.7ffd9ae`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - channels(root): `""`
- - nixpkgs: `/nix/store/zq2axpgzd5kykk1v446rkffj3bxa2m2h-source`
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/353568
+GitHub: https://github.com/NixOS/nixpkgs/pull/353569
+base-commit: d16349da41baaa6685816c5321849f31aa63d4bf

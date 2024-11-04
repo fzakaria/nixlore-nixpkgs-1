@@ -1,39 +1,22 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libvpx: 1.14.1 -> 1.15.0
-Date: Mon, 04 Nov 2024 06:53:09 +0000
-Message-ID: <353589.patch.5a10946c77cd@nixpkgs.nixlore.dev>
-In-Reply-To: <353589@nixpkgs.nixlore.dev>
-References: <353589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages: Don't add nix to melpa updater shell
+Date: Mon, 04 Nov 2024 06:54:11 +0000
+Message-ID: <353586.rc1827256068@nixpkgs.nixlore.dev>
+In-Reply-To: <353586.patch.15e07bd8205e@nixpkgs.nixlore.dev>
+References: <353586@nixpkgs.nixlore.dev> <353586.patch.15e07bd8205e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353589/commits/5a10946c77cdf0395f2bff82347a80199250fda0
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353586#discussion_r1827256068
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://chromium.googlesource.com/webm/libvpx/+/refs/tags/v1.15.0
----
- pkgs/development/libraries/libvpx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/updater-emacs.nix b/pkgs/applications/editors/emacs/elisp-packages/updater-emacs.nix
+> @@ -36,7 +36,6 @@ let
+>  in pkgs.mkShell {
+>    packages = [
+>      pkgs.git
+> -    pkgs.nix
 
-diff --git a/pkgs/development/libraries/libvpx/default.nix b/pkgs/development/libraries/libvpx/default.nix
-index 4f6c91d65c71..4e6e6316d9ad 100644
---- a/pkgs/development/libraries/libvpx/default.nix
-+++ b/pkgs/development/libraries/libvpx/default.nix
-@@ -94,13 +94,13 @@ assert isCygwin -> unitTestsSupport && webmIOSupport && libyuvSupport;
- 
- stdenv.mkDerivation rec {
-   pname = "libvpx";
--  version = "1.14.1";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "webmproject";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Pfg7g4y/dqn2VKDQU1LnTJQSj1Tont9/8Je6ShDb2GQ=";
-+    hash = "sha256-ewkx1okhpa05jn4DyN8pkl6UJoz4Ymw4jRe6GN1lWuA=";
-   };
- 
-   postPatch = ''
+What about commenting this out and linking https://github.com/NixOS/nixpkgs/issues/349791 in the comment in case we want to revert this in the future?

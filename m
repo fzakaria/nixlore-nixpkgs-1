@@ -1,17 +1,25 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/stdenv/freebsd: update x86_64-unknown-freebsd bootstrap-files
-Date: Mon, 04 Nov 2024 20:05:08 +0000
-Message-ID: <353692.r2414011997@nixpkgs.nixlore.dev>
-In-Reply-To: <353692@nixpkgs.nixlore.dev>
-References: <353692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: use new darwin SDK pattern
+Date: Mon, 04 Nov 2024 20:05:12 +0000
+Message-ID: <353685.rc1828316020@nixpkgs.nixlore.dev>
+In-Reply-To: <353685.patch.0ea31d130cc5@nixpkgs.nixlore.dev>
+References: <353685@nixpkgs.nixlore.dev> <353685.patch.0ea31d130cc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353692#pullrequestreview-2414011997
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353685#discussion_r1828316020
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2791,9 +2791,7 @@ with pkgs;
+>  
+>    ### APPLICATIONS/TERMINAL-EMULATORS
+>  
+> -  alacritty = callPackage ../applications/terminal-emulators/alacritty {
+> -    inherit (darwin.apple_sdk_11_0.frameworks) AppKit CoreGraphics CoreServices CoreText Foundation OpenGL;
+> -  };
+> +  alacritty = callPackage ../applications/terminal-emulators/alacritty { };
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Could've removed this entirely and move the package to by-name.

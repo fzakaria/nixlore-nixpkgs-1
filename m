@@ -1,65 +1,36 @@
-From: "radek-stasta" <radek-stasta@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3.11-openusd-24.08.drv
-Date: Mon, 04 Nov 2024 08:06:04 +0000
-Message-ID: <353598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lix: only use LTO with GCC
+Date: Mon, 04 Nov 2024 08:07:32 +0000
+Message-ID: <353576.rc1827323184@nixpkgs.nixlore.dev>
+In-Reply-To: <353576.rc1827189312@nixpkgs.nixlore.dev>
+References: <353576@nixpkgs.nixlore.dev> <353576.rc1827189312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353598
-X-GitHub-Login: radek-stasta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353576#discussion_r1827323184
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/tools/package-management/lix/common.nix b/pkgs/tools/package-management/lix/common.nix
+> @@ -190,7 +190,7 @@ stdenv.mkDerivation {
+>      [
+>        # Enable LTO, since it improves eval performance a fair amount
+>        # LTO is disabled on static due to strange linking errors
+> -      (lib.mesonBool "b_lto" (!stdenv.hostPlatform.isStatic))
+> +      (lib.mesonBool "b_lto" (!stdenv.hostPlatform.isStatic && stdenv.cc.isGNU))
 
-Steps to reproduce the behavior:
-I just updated flake of my working system to current version of nixpkgs unstable and tried to rebuild
-
-### Build log
-
+Now that is a problem.
 ```
-error: builder for '/nix/store/kwq8p25b3hawxphw8lk8n03l1g2mqnmf-python3.11-openusd-24.08.drv' failed with exit code 1;
-       last 25 log lines:
-       > Hunk #1 succeeded at 20 (offset -17 lines).
-       > Hunk #2 succeeded at 39 (offset -17 lines).
-       > Hunk #3 succeeded at 47 (offset -17 lines).
-       > patching file pxr/imaging/plugin/hdEmbree/context.h
-       > Hunk #1 succeeded at 14 (offset -17 lines).
-       > patching file pxr/imaging/plugin/hdEmbree/mesh.cpp
-       > Hunk #1 succeeded at 203 (offset -17 lines).
-       > patching file pxr/imaging/plugin/hdEmbree/mesh.h
-       > Hunk #1 succeeded at 15 (offset -17 lines).
-       > patching file pxr/imaging/plugin/hdEmbree/meshSamplers.h
-       > Hunk #1 succeeded at 12 (offset -17 lines).
-       > patching file pxr/imaging/plugin/hdEmbree/pch.h
-       > Hunk #1 FAILED at 151.
-       > 1 out of 1 hunk FAILED -- saving rejects to file pxr/imaging/plugin/hdEmbree/pch.h.rej
-       > patching file pxr/imaging/plugin/hdEmbree/renderDelegate.h
-       > Hunk #1 succeeded at 14 (offset -17 lines).
-       > patching file pxr/imaging/plugin/hdEmbree/renderParam.h
-       > Hunk #1 succeeded at 11 (offset -17 lines).
-       > patching file pxr/imaging/plugin/hdEmbree/renderer.cpp
-       > Hunk #1 succeeded at 636 (offset -14 lines).
-       > Hunk #2 succeeded at 976 (offset -14 lines).
-       > patching file pxr/imaging/plugin/hdEmbree/renderer.h
-       > Hunk #1 succeeded at 15 (offset -17 lines).
-       > patching file pxr/imaging/plugin/hdEmbree/testenv/testHdEmbree.cpp
-       > Hunk #1 succeeded at 23 (offset -17 lines).
-       For full logs, run 'nix log /nix/store/kwq8p25b3hawxphw8lk8n03l1g2mqnmf-python3.11-openusd-24.08.drv'.
-error: 1 dependencies of derivation '/nix/store/50bzywiz9hpxckyd3fk18zypzf5wgfb1-blender-4.2.3.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/1824la3063y8vv16x5pn3i9brcsmkk2x-blender-4.2.3-fish-completions.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/h11yzm9qz640dyc4mz37clkr7i02qwaf-home-manager-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/wk9ycdfqch3f4qi2h2axaghdalx2mf66-man-paths.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/b740r29swf859i0i7p2d5lb1bkrz5pwq-home-manager-generation.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/a4gv29jx6bv0ni8anq0hvxnfcb7c9x3n-unit-home-manager-rstasta.service.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/8wnszj7mcisvb1jb41z4rbqw1zrfn77b-system-units.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/3dldrsyv8a4z9x797j2imrjpaa13gl88-etc.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/1py75gvi309y20ikmfpq0694p4wrqxvg-nixos-system-nixos-24.11.20241102.7ffd9ae.drv' failed to build
+nix build --impure --expr '(builtins.getFlake "github:nixos/nixpkgs/master").legacyPackages."${builtins.currentSystem}".lix.override {stdenv = (builtins.getFlake "github:nixos/nixpkgs/master").legacyPackages."${builtins.currentSystem}".llvmPackages.libcxxStdenv;}'
 ```
 
-### Additional context
-
-No changes in configuration
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353598
+```log
+[135/486] clang++ -Isrc/libstore/liblixstore.so.p -Isrc/libstore -I../src/libstore -Isrc/libutil -I../src/libutil -flto -fdiagnos>
+FAILED: src/libstore/liblixstore.so.p/platform_linux.cc.o 
+clang++ -Isrc/libstore/liblixstore.so.p -Isrc/libstore -I../src/libstore -Isrc/libutil -I../src/libutil -flto -fdiagnostics-color>
+../src/libstore/platform/linux.cc:743:17: error: use of undeclared identifier 'SYS_seccomp'
+  743 |     if (syscall(SYS_seccomp, SECCOMP_SET_MODE_FILTER, 0, &fprog) != 0)
+      |                 ^
+1 error generated.
+```

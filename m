@@ -1,27 +1,21 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] postgresqlPackages.pljava:init at version 1.6.7
-Date: Mon, 04 Nov 2024 18:55:16 +0000
-Message-ID: <353530.rc1828231619@nixpkgs.nixlore.dev>
-In-Reply-To: <353530.patch.d16484c38660@nixpkgs.nixlore.dev>
-References: <353530@nixpkgs.nixlore.dev> <353530.patch.d16484c38660@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2024 18:56:42 +0000
+Message-ID: <353530.r2413848441@nixpkgs.nixlore.dev>
+In-Reply-To: <353530@nixpkgs.nixlore.dev>
+References: <353530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353530#discussion_r1828231619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353530#pullrequestreview-2413848441
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pljava.nix b/pkgs/servers/sql/postgresql/ext/pljava.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +  mvnParameters = "clean install -Dmaven.test.skip -DskipTests -Dmaven.javadoc.skip=true";
-> +
-> +  mvnHash = "sha256-lcxRduh/nKcPL6YQIVTsNH0L4ga0LgJpQKgX5IPkRzs=";
-> +
-> +  nativeBuildInputs = [ makeWrapper maven openjdk postgresql openssl postgresql gcc libkrb5 pkg-config ];
-> +
-> +  buildInputs = [ stdenv.cc.cc.lib which];
+Changes requested.
 
-Is `which` *really* a run-time dependency? What is PL/Java doing there? :D
+If you're just adding the package - why not add it already formatted? No need for a second nixfmt commit, right?
+
+Also the commit message should be `postgresqlPackages.pljava: init at 1.6.7`.
+
+Also note that the latest version upstream is 1.6.8, let's do that instead?

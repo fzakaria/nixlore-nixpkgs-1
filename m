@@ -1,15 +1,26 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jorikvanveen" <jorikvanveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.h5py-mpi
+Subject: Re: [PATCH 0/5] zellij: 0.40.1 -> 0.41.1
 Date: Mon, 04 Nov 2024 12:28:17 +0000
-Message-ID: <353624.c2454589744@nixpkgs.nixlore.dev>
-In-Reply-To: <353624@nixpkgs.nixlore.dev>
-References: <353624@nixpkgs.nixlore.dev>
+Message-ID: <353630.c2454589759@nixpkgs.nixlore.dev>
+In-Reply-To: <353630@nixpkgs.nixlore.dev>
+References: <353630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353624#issuecomment-2454589744
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353630#issuecomment-2454589759
+X-GitHub-Login: jorikvanveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That `re.match` issue is an upstream issue, but not really harmful. The fix was easy https://github.com/NixOS/nixpkgs/pull/353635 .
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353630`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zellij

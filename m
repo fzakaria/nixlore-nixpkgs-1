@@ -1,19 +1,21 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-extensions.antyos.openscad_1.1.1_?= =?utf-8?q?=E2=86=92_1.3.1?=
-Date: Mon, 04 Nov 2024 16:00:36 +0000
-Message-ID: <353656.r2413469692@nixpkgs.nixlore.dev>
-In-Reply-To: <353656@nixpkgs.nixlore.dev>
-References: <353656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: Set /var/lib/acme permissions to 755
+Date: Mon, 04 Nov 2024 16:01:48 +0000
+Message-ID: <353659.r2413472664@nixpkgs.nixlore.dev>
+In-Reply-To: <353659@nixpkgs.nixlore.dev>
+References: <353659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353656#pullrequestreview-2413469692
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353659#pullrequestreview-2413472664
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks!
+I understand now, thanks for that thorough explanation 🙂 
 
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+@ofborg test acme
+
+Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>

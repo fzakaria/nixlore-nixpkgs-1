@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
-Date: Mon, 04 Nov 2024 09:47:59 +0000
-Message-ID: <348025.rc1827455390@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2024 10:07:27 +0000
+Message-ID: <348025.rc1827480362@nixpkgs.nixlore.dev>
 In-Reply-To: <348025.rc1827407783@nixpkgs.nixlore.dev>
 References: <348025@nixpkgs.nixlore.dev> <348025.rc1827407783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1827455390
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1827480362
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  - [A comparison between both](#versioncheckhook-comparison-testversion).
 > +  - Given the current limitations of Nixpkgs's tooling and CI, `versionCheckHook` fits better than `testers.testVersion` in most of typical situations.
 
-You required to put it on different places, usually before a section to save time and after them to summarize conclusions.
+> You required to put it on different places, usually before a section to save time and after them to summarize conclusions.
+
+It is correct that I stated that there is no choice but to mention it both `passthru.chapter.md` and `testers.chapter.md`, but I think it should be mentioned in the same file twice, in less then 10 lines distance between each mention.

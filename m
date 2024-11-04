@@ -1,29 +1,23 @@
-From: "uzytkownik" <uzytkownik@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some applications in gnome-shell have black border when not maximized
-Date: Mon, 04 Nov 2024 06:55:14 +0000
-Message-ID: <353588.c2453938209@nixpkgs.nixlore.dev>
-In-Reply-To: <353588@nixpkgs.nixlore.dev>
-References: <353588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages: Don't add nix to melpa updater shell
+Date: Mon, 04 Nov 2024 06:58:15 +0000
+Message-ID: <353586.rc1827258513@nixpkgs.nixlore.dev>
+In-Reply-To: <353586.rc1827256068@nixpkgs.nixlore.dev>
+References: <353586@nixpkgs.nixlore.dev> <353586.rc1827256068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353588#issuecomment-2453938209
-X-GitHub-Login: uzytkownik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353586#discussion_r1827258513
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue does not occur on:
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/updater-emacs.nix b/pkgs/applications/editors/emacs/elisp-packages/updater-emacs.nix
+> @@ -36,7 +36,6 @@ let
+>  in pkgs.mkShell {
+>    packages = [
+>      pkgs.git
+> -    pkgs.nix
 
-```
-- system: `"x86_64-linux"`
- - host os: `Linux 6.6.58, NixOS, 24.11 (Vicuna), 24.11pre698755.807e9154dcb1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - channels(root): `"nixos"`
- - channels(mpiechotka): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-
-So it is regression in 47.0
+I don't see why we would want to add it again, and if we would we could revert the commit.
+I prefer not to leave junk around.

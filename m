@@ -1,13 +1,13 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] taisei: 1.3.2 -> 1.4.2; modernize; add myself as maintainer
-Date: Mon, 04 Nov 2024 22:50:02 +0000
-Message-ID: <353696.rc1828499093@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2024 22:54:45 +0000
+Message-ID: <353696.rc1828502607@nixpkgs.nixlore.dev>
 In-Reply-To: <353696.rc1828486571@nixpkgs.nixlore.dev>
 References: <353696@nixpkgs.nixlore.dev> <353696.rc1828486571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353696#discussion_r1828499093
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353696#discussion_r1828502607
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    (lib.mesonEnable "shader_transpiler" false)
 > +  ];
 
-That is indeed better, I will do that.
+I have a local VM set up to test darwin stuff, but before that I just used to rely on OfBorg results (though that might be a bit too much waiting).
 
-As for the darwin build, I'm a bit conservative to unmark it as `broken` as I do not have a darwin system to confirm if it does work. Should I just go forward and see if the CI manage to build the package?
+I'll check if everything's working for this PR.
+
+If things break on darwin in the future, you can just mark the package as broken again if you don't want to bother with it.

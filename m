@@ -1,47 +1,32 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] transmission_4: fix build on Darwin
-Date: Mon, 04 Nov 2024 17:46:06 +0000
-Message-ID: <353676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] transmission_4: update for the new SDK pattern on Darwin
+Date: Mon, 04 Nov 2024 17:46:07 +0000
+Message-ID: <353676.patch.2e99cc48c771@nixpkgs.nixlore.dev>
+In-Reply-To: <353676@nixpkgs.nixlore.dev>
+References: <353676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353676/commits/2e99cc48c7715a036b89f93c3dd297de4b386368
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Transmission detects gettext and tries to enable support on Darwin but fails without this substitution.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/p2p/transmission/4.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353676
-base-commit: a56efbcc09324b4adc0fb56df65ce74b5a361495
+diff --git a/pkgs/applications/networking/p2p/transmission/4.nix b/pkgs/applications/networking/p2p/transmission/4.nix
+index 25296efe6926..bb13d2bcc828 100644
+--- a/pkgs/applications/networking/p2p/transmission/4.nix
++++ b/pkgs/applications/networking/p2p/transmission/4.nix
+@@ -145,8 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals enableQt6 (with qt6Packages; [ qttools qtbase qtsvg ])
+   ++ optionals enableGTK3 [ gtkmm3 xorg.libpthreadstubs ]
+   ++ optionals enableSystemd [ systemd ]
+-  ++ optionals stdenv.hostPlatform.isLinux [ inotify-tools ]
+-  ++ optionals stdenv.hostPlatform.isDarwin [ libiconv Foundation ];
++  ++ optionals stdenv.hostPlatform.isLinux [ inotify-tools ];
+ 
+   postInstall = ''
+     mkdir $apparmor

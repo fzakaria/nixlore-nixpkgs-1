@@ -1,37 +1,48 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "uzytkownik" <uzytkownik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpg123: 1.32.8 -> 1.32.9
-Date: Mon, 04 Nov 2024 06:48:21 +0000
-Message-ID: <353587.patch.87ba2ce02b01@nixpkgs.nixlore.dev>
-In-Reply-To: <353587@nixpkgs.nixlore.dev>
-References: <353587@nixpkgs.nixlore.dev>
+Subject: Some applications in gnome-shell have black border when not maximized
+Date: Mon, 04 Nov 2024 06:52:17 +0000
+Message-ID: <353588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353587/commits/87ba2ce02b0182c9571e448badef96301512a170
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353588
+X-GitHub-Login: uzytkownik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.mpg123.de/#2024-11-02
----
- pkgs/applications/audio/mpg123/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Some applications have thick black border when not maximized
 
-diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
-index f18469f56588..3a8d251d1f7c 100644
---- a/pkgs/applications/audio/mpg123/default.nix
-+++ b/pkgs/applications/audio/mpg123/default.nix
-@@ -22,11 +22,11 @@ assert withConplay -> !libOnly;
- 
- stdenv.mkDerivation rec {
-   pname = "${lib.optionalString libOnly "lib"}mpg123";
--  version = "1.32.8";
-+  version = "1.32.9";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/mpg123/mpg123-${version}.tar.bz2";
--    hash = "sha256-/u4TdMeVQODkBd8LxF/eIK1nARQlw2GidZ4hRolKJ6c=";
-+    hash = "sha256-A7YeQATpYLrPKs2toD7ZTTduaqsnpgFEe9SQjYQHspE=";
-   };
- 
-   outputs = [ "out" "dev" "man" ] ++ lib.optional withConplay "conplay";
+### Steps To Reproduce
+1. Open affected application (console, text-editor, calculator)
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+![Screenshot From 2024-11-03 22-46-07](https://github.com/user-attachments/assets/2ec2bc05-00a8-4b24-b288-46444eb43df2)
+
+### Notify maintainers
+@bobby285271 @hedning @jtojnar @dasj19 
+
+### Metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.59, NixOS, 24.11 (Vicuna), 24.11pre702572.7ffd9ae656ae`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353588

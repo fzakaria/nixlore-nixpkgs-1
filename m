@@ -1,15 +1,22 @@
-From: "m1dugh" <m1dugh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msi-ec: 0-unstable-2024-09-19 -> 0-unstable-2024-11-04
-Date: Mon, 04 Nov 2024 10:54:08 +0000
-Message-ID: <353627.c2454397169@nixpkgs.nixlore.dev>
-In-Reply-To: <353627@nixpkgs.nixlore.dev>
-References: <353627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] sile: 0.14.17 -> 0.15.5
+Date: Mon, 04 Nov 2024 10:54:25 +0000
+Message-ID: <353607.rc1827543760@nixpkgs.nixlore.dev>
+In-Reply-To: <353607.patch.5a37bac414ff@nixpkgs.nixlore.dev>
+References: <353607@nixpkgs.nixlore.dev> <353607.patch.5a37bac414ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353627#issuecomment-2454397169
-X-GitHub-Login: m1dugh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353607#discussion_r1827543760
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know where to add the release notes for `24.11`, any help ?
+> diff --git a/pkgs/by-name/si/sile/package.nix b/pkgs/by-name/si/sile/package.nix
+> @@ -0,0 +1,181 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchzip,
+
+Almost for any package these come first.

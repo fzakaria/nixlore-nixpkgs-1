@@ -1,88 +1,42 @@
-From: "Zhong Jianxin" <azuwis@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rtorrent: Format using nixfmt-rfc-style
+Subject: [PATCH 1/1] python312Packages.pymc: 5.17.0 -> 5.18.0
 Date: Mon, 04 Nov 2024 09:24:50 +0000
-Message-ID: <353614.patch.799ae392daa7@nixpkgs.nixlore.dev>
-In-Reply-To: <353614@nixpkgs.nixlore.dev>
-References: <353614@nixpkgs.nixlore.dev>
+Message-ID: <353615.patch.6f05c66e17f7@nixpkgs.nixlore.dev>
+In-Reply-To: <353615@nixpkgs.nixlore.dev>
+References: <353615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353614/commits/799ae392daa7a111bc29df7a707c7f387b4006e7
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353615/commits/6f05c66e17f7f5ff2002de488a0f037badb3ef92
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rt/rtorrent/package.nix | 48 ++++++++++++++++------------
- 1 file changed, 28 insertions(+), 20 deletions(-)
+Diff: https://github.com/pymc-devs/pymc/compare/refs/tags/v5.17.0...v5.18.0
 
-diff --git a/pkgs/by-name/rt/rtorrent/package.nix b/pkgs/by-name/rt/rtorrent/package.nix
-index b2739defd11b..6feb575febcd 100644
---- a/pkgs/by-name/rt/rtorrent/package.nix
-+++ b/pkgs/by-name/rt/rtorrent/package.nix
-@@ -1,21 +1,22 @@
--{ lib
--, stdenv
--, autoconf-archive
--, autoreconfHook
--, cppunit
--, curl
--, fetchFromGitHub
--, installShellFiles
--, libsigcxx
--, libtool
--, libtorrent
--, ncurses
--, openssl
--, pkg-config
--, xmlrpc_c
--, zlib
--, nixosTests
--, gitUpdater
-+{
-+  lib,
-+  stdenv,
-+  autoconf-archive,
-+  autoreconfHook,
-+  cppunit,
-+  curl,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  libsigcxx,
-+  libtool,
-+  libtorrent,
-+  ncurses,
-+  openssl,
-+  pkg-config,
-+  xmlrpc_c,
-+  zlib,
-+  nixosTests,
-+  gitUpdater,
- }:
+Changelog: https://github.com/pymc-devs/pymc/releases/tag/v5.18.0
+---
+ pkgs/development/python-modules/pymc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
+index b4978a83621d..c1480a273229 100644
+--- a/pkgs/development/python-modules/pymc/default.nix
++++ b/pkgs/development/python-modules/pymc/default.nix
+@@ -22,14 +22,14 @@
  
- stdenv.mkDerivation rec {
-@@ -29,7 +30,10 @@ stdenv.mkDerivation rec {
-     hash = "sha256-G/30Enycpqg/pWC95CzT9LY99kN4tI+S8aSQhnQO+M8=";
+ buildPythonPackage rec {
+   pname = "pymc";
+-  version = "5.17.0";
++  version = "5.18.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pymc-devs";
+     repo = "pymc";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-vElS6f46xVvK+p5/IvjgCI4wMZlBe3Q5ZaQUie1yLJw=";
++    hash = "sha256-XJWAzJ8B5MZlMA6gF8OAUeXUHfPH2/buvoGlthgc+Qw=";
    };
  
--  outputs = [ "out" "man" ];
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
-   passthru = {
-     inherit libtorrent;
-@@ -77,7 +81,11 @@ stdenv.mkDerivation rec {
-     homepage = "https://rakshasa.github.io/rtorrent/";
-     description = "Ncurses client for libtorrent, ideal for use with screen, tmux, or dtach";
-     license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ ebzzry codyopel thiagokokada ];
-+    maintainers = with lib.maintainers; [
-+      ebzzry
-+      codyopel
-+      thiagokokada
-+    ];
-     platforms = lib.platforms.unix;
-     mainProgram = "rtorrent";
-   };
+   postPatch = ''

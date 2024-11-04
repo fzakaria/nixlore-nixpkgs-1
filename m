@@ -1,39 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphviz: 12.1.2 -> 12.2.0
-Date: Mon, 04 Nov 2024 06:59:53 +0000
-Message-ID: <353590.patch.9a023e536d95@nixpkgs.nixlore.dev>
-In-Reply-To: <353590@nixpkgs.nixlore.dev>
-References: <353590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages: Don't add nix to melpa updater shell
+Date: Mon, 04 Nov 2024 07:00:15 +0000
+Message-ID: <353586.merged.1730703615@nixpkgs.nixlore.dev>
+In-Reply-To: <353586@nixpkgs.nixlore.dev>
+References: <353586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353590/commits/9a023e536d952be7d83df05075a83abc4d0ec93b
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353586
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.com/graphviz/graphviz/-/blob/12.2.0/CHANGELOG.md?ref_type=tags
----
- pkgs/tools/graphics/graphviz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
-index dbbe59e7468e..6baac4dc90d9 100644
---- a/pkgs/tools/graphics/graphviz/default.nix
-+++ b/pkgs/tools/graphics/graphviz/default.nix
-@@ -32,13 +32,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "graphviz";
--  version = "12.1.2";
-+  version = "12.2.0";
- 
-   src = fetchFromGitLab {
-     owner = "graphviz";
-     repo = "graphviz";
-     rev = version;
--    hash = "sha256-dRqGqnSGldr1Vb/wzR+jcuXCoAw35pTdm84wqJlA0mA=";
-+    hash = "sha256-BSqCI9nIDjymPbCPWGFdWmqfyjuTkIsL1r0qv+Qjy10=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 28c651c70de6dcc7be531dd96e676d4537422f39.

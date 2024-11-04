@@ -1,24 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portaudio: apple-sdk migration
-Date: Mon, 04 Nov 2024 13:29:39 +0000
-Message-ID: <353078.c2454721481@nixpkgs.nixlore.dev>
-In-Reply-To: <353078@nixpkgs.nixlore.dev>
-References: <353078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] repocheck: 2015-08-05 -> 1.0.0; move from python3Packages
+Date: Mon, 04 Nov 2024 13:29:40 +0000
+Message-ID: <353274.merged.1730726980@nixpkgs.nixlore.dev>
+In-Reply-To: <353274@nixpkgs.nixlore.dev>
+References: <353274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353078#issuecomment-2454721481
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353274
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar  `apple-sdk` is coming from Darwin's `stdenv` itself now, as @emilazy pointed out,  it's an `extraBuildInput` according to this (hopefully I am looking at the right bit):
-
-https://github.com/NixOS/nixpkgs/blob/2f45b7ffd7297dd721a747e8d8399abb84ccf1ab/pkgs/stdenv/darwin/default.nix
-
-In other packages requiring `apple-sdk_11` (i.e. games that require Metal), I add that to the build inputs, and it overrides `apple-sdk`, so I think this approach would work.
-
-Tagging also @reckenrode as he may have more insights - what would be the idiomatic/recommended  way to override the implicit `apple-sdk` with `apple-sdk_11` in derivations?
-
-
-Sorry for the confusion, just trying to understand what the best pattern would be with the new stdenv rewrite.
+Merged into master as 94e73e903d4f466371cd36a59a2d8d177846dfea.

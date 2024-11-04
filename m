@@ -1,71 +1,49 @@
-From: "avanderbergh" <avanderbergh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: jellyfin-ffmpeg
-Date: Mon, 04 Nov 2024 08:24:46 +0000
-Message-ID: <353600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnsdiag: 2.5.0 -> 2.6.0
+Date: Mon, 04 Nov 2024 08:27:03 +0000
+Message-ID: <353601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353600
-X-GitHub-Login: avanderbergh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353601
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Diff: https://github.com/farrokhi/dnsdiag/compare/refs/tags/v2.5.0...v2.6.0
 
-Steps to reproduce the behavior:
-1. build `jellyfin`
+Changelog: https://github.com/farrokhi/dnsdiag/releases/tag/v2.6.0
 
-### Build log
+## Things done
 
-```
-error: builder for '/nix/store/n9vd6qaiyzkyc8jf09ikr07k3vm9wxs2-jellyfin-ffmpeg-7.0.2-5.drv' failed with exit code 2;
-       last 25 log lines:
-       > CC     libavcodec/libvpxenc.o
-       > CC      libavcodec/libwebpenc.o
-       > CC     libavcodec/libwebpenc_animencoder.o
-       > CC libavcodec/libwebpenc_common.o
-       > CC      libavcodec/libx264.o
-       > CC        libavcodec/libx265.o
-       > CC        libavcodec/libxavs.o
-       > CC        libavcodec/libxevd.o
-       > CC        libavcodec/libxeve.o
-       > CC        libavcodec/libxvid.o
-       > CC        libavcodec/libzvbi-teletextdec.o
-       > CC    libavcodec/ljpegenc.o
-       > CC       libavcodec/loco.o
-       > CC   libavcodec/lossless_audiodsp.o
-       > CC      libavcodec/lossless_videodsp.o
-       > libavcodec/libxeve.c: In function 'get_conf':
-       > libavcodec/libxeve.c:199:27: error: incompatible types when assigning to type 'XEVE_RATIONAL' {aka 'struct _XEVE_RATIONAL'} from type 'long int'
-       >   199 |         cdsc->param.fps = lrintf(av_q2d(avctx->framerate));
-       >       |                           ^~~~~~
-       > libavcodec/libxeve.c: In function 'libxeve_encode':
-       > libavcodec/libxeve.c:484:40: error: incompatible types when assigning to type 'int' from type 'XEVE_RATIONAL' {aka 'struct _XEVE_RATIONAL'}
-       >   484 |                 avpkt->time_base.den = xectx->cdsc.param.fps;
-       >       |                                        ^~~~~
-       > make: *** [ffbuild/common.mak:82: libavcodec/libxeve.o] Error 1
-       > make: *** Waiting for unfinished jobs....
-       For full logs, run 'nix log /nix/store/n9vd6qaiyzkyc8jf09ikr07k3vm9wxs2-jellyfin-ffmpeg-7.0.2-5.drv'.
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-
-@justinas 
-
-### Metadata
-
-- system: `"x86_64-linux"`
-- host os: `Linux 6.6.58, NixOS, 24.11 (Vicuna), 24.11.20241025.18536bf`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.24.9`
-- nixpkgs: `/nix/store/wb6agba4kfsxpbnb5hzlq58vkjzvbsk6-source`
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/353600
+GitHub: https://github.com/NixOS/nixpkgs/pull/353601
+base-commit: fe21dd5ab593b2cd974161e462b2e2b0c8e24bae

@@ -1,47 +1,41 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] edge-runtime: 1.53.4 -> 1.60.1
-Date: Mon, 04 Nov 2024 07:45:06 +0000
-Message-ID: <353595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] edge-runtime: move to by-name
+Date: Mon, 04 Nov 2024 07:45:07 +0000
+Message-ID: <353595.patch.64c924e098fb@nixpkgs.nixlore.dev>
+In-Reply-To: <353595@nixpkgs.nixlore.dev>
+References: <353595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353595/commits/64c924e098fb8c2c2055f81317865fb8602c8c66
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ed/edge-runtime/Cargo.lock       | 7119 +++++++++++++++++
+ pkgs/by-name/ed/edge-runtime/librusty_v8.nix  |   22 +
+ pkgs/by-name/ed/edge-runtime/package.nix      |   64 +
+ pkgs/development/web/edge-runtime/Cargo.lock  | 7119 -----------------
+ pkgs/development/web/edge-runtime/default.nix |   64 -
+ .../web/edge-runtime/librusty_v8.nix          |   22 -
+ pkgs/top-level/all-packages.nix               |    2 -
+ 7 files changed, 7205 insertions(+), 7207 deletions(-)
+ create mode 100644 pkgs/by-name/ed/edge-runtime/Cargo.lock
+ create mode 100644 pkgs/by-name/ed/edge-runtime/librusty_v8.nix
+ create mode 100644 pkgs/by-name/ed/edge-runtime/package.nix
+ delete mode 100644 pkgs/development/web/edge-runtime/Cargo.lock
+ delete mode 100644 pkgs/development/web/edge-runtime/default.nix
+ delete mode 100644 pkgs/development/web/edge-runtime/librusty_v8.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 358988 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/by-name/ed/edge-runtime/Cargo.lock b/pkgs/by-name/ed/edge-runtime/Cargo.lock
+diff --git a/pkgs/by-name/ed/edge-runtime/librusty_v8.nix b/pkgs/by-name/ed/edge-runtime/librusty_v8.nix
+diff --git a/pkgs/by-name/ed/edge-runtime/package.nix b/pkgs/by-name/ed/edge-runtime/package.nix
+diff --git a/pkgs/development/web/edge-runtime/Cargo.lock b/pkgs/development/web/edge-runtime/Cargo.lock
+diff --git a/pkgs/development/web/edge-runtime/default.nix b/pkgs/development/web/edge-runtime/default.nix
+diff --git a/pkgs/development/web/edge-runtime/librusty_v8.nix b/pkgs/development/web/edge-runtime/librusty_v8.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353595
-base-commit: fe21dd5ab593b2cd974161e462b2e2b0c8e24bae
+The whole patch: https://github.com/NixOS/nixpkgs/commit/64c924e098fb8c2c2055f81317865fb8602c8c66.patch

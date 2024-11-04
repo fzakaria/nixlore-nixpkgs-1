@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rcodesign: 0.22.0 -> 0.27.0
-Date: Mon, 04 Nov 2024 20:43:58 +0000
-Message-ID: <350374.c2455665234@nixpkgs.nixlore.dev>
-In-Reply-To: <350374@nixpkgs.nixlore.dev>
-References: <350374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] it-tools: init at 2024.10.22-7ca5933
+Date: Mon, 04 Nov 2024 22:33:54 +0000
+Message-ID: <350285.r2414266950@nixpkgs.nixlore.dev>
+In-Reply-To: <350285@nixpkgs.nixlore.dev>
+References: <350285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350374#issuecomment-2455665234
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350285#pullrequestreview-2414266950
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/the-darwin-sdks-have-been-updated/55295/26
+Can't review at the moment due to #353709

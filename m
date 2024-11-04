@@ -1,16 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "KenMacD" <KenMacD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xivlauncher 1.1.0 -> 1.1.1
-Date: Mon, 04 Nov 2024 17:08:15 +0000
-Message-ID: <353151.c2455255903@nixpkgs.nixlore.dev>
-In-Reply-To: <353151@nixpkgs.nixlore.dev>
-References: <353151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plandex-server: add git to path
+Date: Mon, 04 Nov 2024 17:09:01 +0000
+Message-ID: <353390.rc1828081715@nixpkgs.nixlore.dev>
+In-Reply-To: <353390.rc1827130270@nixpkgs.nixlore.dev>
+References: <353390@nixpkgs.nixlore.dev> <353390.rc1827130270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353151#issuecomment-2455255903
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353390#discussion_r1828081715
+X-GitHub-Login: KenMacD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sersorrel merge not permitted (#305350): 
-pr author is not in restricted authors list, in the list are: r-ryantm
+> diff --git a/pkgs/by-name/pl/plandex-server/package.nix b/pkgs/by-name/pl/plandex-server/package.nix
+> @@ -22,8 +23,12 @@ buildGoModule rec {
+>  
+>    postInstall = ''
+>      cp -r migrations $out/migrations
+> +    wrapProgram $out/bin/plandex-server \
+> +      --prefix PATH : ${lib.makeBinPath [ git ]}
+
+ty, updated

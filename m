@@ -1,42 +1,31 @@
-From: =?utf-8?q?=E0=B9=82=E0=B8=97=E0=B8=AA=E0=B8=95=E0=B8=B1=E0=B8=A5?= <toastal@posteo.net>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_lightningcss:_1.27.0_=E2=86=92_1.28.0?=
-Date: Mon, 04 Nov 2024 16:23:36 +0000
-Message-ID: <353667.patch.f9c15bce3249@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lightningcss: enable aarch64-linux builds and set platform to all
+Date: Mon, 04 Nov 2024 16:23:37 +0000
+Message-ID: <353667.patch.0e68d7bdfb16@nixpkgs.nixlore.dev>
 In-Reply-To: <353667@nixpkgs.nixlore.dev>
 References: <353667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353667/commits/f9c15bce32490d67e25aa14fb5a876c65b2f681d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353667/commits/0e68d7bdfb1640f1053cda5fd06be862520064dd
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/lightningcss/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/lightningcss/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/li/lightningcss/package.nix b/pkgs/by-name/li/lightningcss/package.nix
-index cee6f869d3cc..9541ee363502 100644
+index 9541ee363502..21328f109467 100644
 --- a/pkgs/by-name/li/lightningcss/package.nix
 +++ b/pkgs/by-name/li/lightningcss/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lightningcss";
--  version = "1.27.0";
-+  version = "1.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "parcel-bundler";
-     repo = "lightningcss";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-YOTFyIDQIdqnrbXtnnY5U32rk9/fZ+1NcSb3slgkxZU=";
-+    hash = "sha256-nW5tnHD5saY7KnccRg5NsszvrADd/tuoN7SWr7JYBVs=";
+@@ -47,7 +47,6 @@ rustPlatform.buildRustPackage rec {
+     license = lib.licenses.mpl20;
+     maintainers = with lib.maintainers; [ johnrtitor toastal ];
+     mainProgram = "lightningcss";
+-    # never built on aarch64-linux since first introduction in nixpkgs
+-    broken = stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64;
++    platforms = lib.platforms.all;
    };
- 
--  cargoHash = "sha256-nzRvsdW+PfcS1ocg49JtRQ9RmFJ3iz65plH1ToQXSGU=";
-+  cargoHash = "sha256-He5lb5y3Zd1nygWJWZDzBq5avL81ZKoiZMxtxjKkU7I=";
- 
-   patches = [
-     # Backport fix for build error for lightningcss-napi
+ }

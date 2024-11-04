@@ -1,22 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] taisei: 1.3.2 -> 1.4.2; modernize; add myself as maintainer
-Date: Mon, 04 Nov 2024 23:26:17 +0000
-Message-ID: <353696.r2414344545@nixpkgs.nixlore.dev>
-In-Reply-To: <353696@nixpkgs.nixlore.dev>
-References: <353696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.org-xlatex: fix xwidgets dependency
+Date: Mon, 04 Nov 2024 23:27:56 +0000
+Message-ID: <353716.c2455907331@nixpkgs.nixlore.dev>
+In-Reply-To: <353716@nixpkgs.nixlore.dev>
+References: <353716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353696#pullrequestreview-2414344545
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353716#issuecomment-2455907331
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+That would work.  However, I personally prefer adding `withXwidgets` to `passthru` of Emacs, like `withNativeCompilation`, and marking Emacs lisp packages as broken based on that.  Something like `meta.broken = !self.emacs.withXwidgets;`.
 
-LGTM
-
-Runs fine on Linux
-Seems to build and run on Darwin (though it's very slow since I use a VM without hardware acceleration)
-
-Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>
+Feel free to reopen and reuse this PR.

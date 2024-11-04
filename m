@@ -1,186 +1,50 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "Jake Cleary" <shout@jakecleary.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] raycast: move to `pkgs/by-name`
-Date: Mon, 04 Nov 2024 15:55:23 +0000
-Message-ID: <353663.patch.41285948c54d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] raycast: add jakecleary (shout@jakecleary.net) as maintainer
+Date: Mon, 04 Nov 2024 15:55:24 +0000
+Message-ID: <353663.patch.d7cfcf60b79f@nixpkgs.nixlore.dev>
 In-Reply-To: <353663@nixpkgs.nixlore.dev>
 References: <353663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353663/commits/41285948c54dd2def653dd55e0c4ca6fcf044af1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353663/commits/d7cfcf60b79fb7190d4a9aeca0589e10b3f5cf1c
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eff46693028bfae03145c95334f5f3e13560420a)
+(cherry picked from commit e6f9f9d541f4019abf8e984559d8a38807912b00)
 ---
- pkgs/by-name/ra/raycast/package.nix         | 69 +++++++++++++++++++++
- pkgs/os-specific/darwin/raycast/default.nix | 69 ---------------------
- pkgs/top-level/all-packages.nix             |  2 -
- 3 files changed, 69 insertions(+), 71 deletions(-)
- create mode 100644 pkgs/by-name/ra/raycast/package.nix
- delete mode 100644 pkgs/os-specific/darwin/raycast/default.nix
+ maintainers/maintainer-list.nix     | 7 +++++++
+ pkgs/by-name/ra/raycast/package.nix | 1 +
+ 2 files changed, 8 insertions(+)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4107b3050cd0..e21013b803fc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8770,6 +8770,13 @@
+     githubId = 2179419;
+     name = "Arseniy Seroka";
+   };
++  jakecleary = {
++    email = "shout@jakecleary.net";
++    github = "jakecleary";
++    githubId = 4572429;
++    name = "Jake Cleary";
++    keys = [ { fingerprint = "6192 E5CC 28B8 FA7E F5F3  775F 3726 5B1E 496C 92A2"; } ];
++  };
+   jakedevs = {
+     email = "work@jakedevs.net";
+     github = "jakedevs";
 diff --git a/pkgs/by-name/ra/raycast/package.nix b/pkgs/by-name/ra/raycast/package.nix
-new file mode 100644
-index 000000000000..03003c5a4b43
---- /dev/null
+index 03003c5a4b43..794bae4acdfb 100644
+--- a/pkgs/by-name/ra/raycast/package.nix
 +++ b/pkgs/by-name/ra/raycast/package.nix
-@@ -0,0 +1,69 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  writeShellApplication,
-+  curl,
-+  jq,
-+  common-updater-scripts,
-+  undmg,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "raycast";
-+  version = "1.84.8";
-+
-+  src = fetchurl {
-+    name = "Raycast.dmg";
-+    url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=universal";
-+    hash = "sha256-MSxscz2c5eNfdlWxn8sEVtqg2iXlPnIfJHnaiMvwtgY=";
-+  };
-+
-+  dontPatch = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+  dontFixup = true;
-+
-+  nativeBuildInputs = [ undmg ];
-+
-+  sourceRoot = "Raycast.app";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications/Raycast.app
-+    cp -R . $out/Applications/Raycast.app
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = lib.getExe (writeShellApplication {
-+    name = "raycast-update-script";
-+    runtimeInputs = [
-+      curl
-+      jq
-+      common-updater-scripts
-+    ];
-+    text = ''
-+      url=$(curl --silent "https://releases.raycast.com/releases/latest?build=universal")
-+      version=$(echo "$url" | jq -r '.version')
-+      update-source-version raycast "$version" --file=./pkgs/os-specific/darwin/raycast/default.nix
-+    '';
-+  });
-+
-+  meta = {
-+    description = "Control your tools with a few keystrokes";
-+    homepage = "https://raycast.app/";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [
-+      lovesegfault
-+      stepbrobd
-+      donteatoreo
-+    ];
-+    platforms = [
-+      "aarch64-darwin"
-+      "x86_64-darwin"
-+    ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
-diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
-deleted file mode 100644
-index 03003c5a4b43..000000000000
---- a/pkgs/os-specific/darwin/raycast/default.nix
-+++ /dev/null
-@@ -1,69 +0,0 @@
--{
--  lib,
--  stdenvNoCC,
--  fetchurl,
--  writeShellApplication,
--  curl,
--  jq,
--  common-updater-scripts,
--  undmg,
--}:
--
--stdenvNoCC.mkDerivation (finalAttrs: {
--  pname = "raycast";
--  version = "1.84.8";
--
--  src = fetchurl {
--    name = "Raycast.dmg";
--    url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=universal";
--    hash = "sha256-MSxscz2c5eNfdlWxn8sEVtqg2iXlPnIfJHnaiMvwtgY=";
--  };
--
--  dontPatch = true;
--  dontConfigure = true;
--  dontBuild = true;
--  dontFixup = true;
--
--  nativeBuildInputs = [ undmg ];
--
--  sourceRoot = "Raycast.app";
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/Applications/Raycast.app
--    cp -R . $out/Applications/Raycast.app
--
--    runHook postInstall
--  '';
--
--  passthru.updateScript = lib.getExe (writeShellApplication {
--    name = "raycast-update-script";
--    runtimeInputs = [
--      curl
--      jq
--      common-updater-scripts
--    ];
--    text = ''
--      url=$(curl --silent "https://releases.raycast.com/releases/latest?build=universal")
--      version=$(echo "$url" | jq -r '.version')
--      update-source-version raycast "$version" --file=./pkgs/os-specific/darwin/raycast/default.nix
--    '';
--  });
--
--  meta = {
--    description = "Control your tools with a few keystrokes";
--    homepage = "https://raycast.app/";
--    license = lib.licenses.unfree;
--    maintainers = with lib.maintainers; [
--      lovesegfault
--      stepbrobd
--      donteatoreo
--    ];
--    platforms = [
--      "aarch64-darwin"
--      "x86_64-darwin"
--    ];
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b585b161d23a..7b75d327ed76 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37155,8 +37155,6 @@ with pkgs;
- 
-   raylib-games = callPackage ../games/raylib-games { };
- 
--  raycast = callPackage ../os-specific/darwin/raycast { };
--
-   redeclipse = callPackage ../games/redeclipse { };
- 
-   rftg = callPackage ../games/rftg { };
+@@ -59,6 +59,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       lovesegfault
+       stepbrobd
+       donteatoreo
++      jakecleary
+     ];
+     platforms = [
+       "aarch64-darwin"

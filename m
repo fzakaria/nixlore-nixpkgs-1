@@ -1,39 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "viniciuspalma" <viniciuspalma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yabai: refactor new sdk pattern; switch to apple-sdk_15; 7.1.4 -> 7.1.5
-Date: Mon, 04 Nov 2024 15:56:34 +0000
-Message-ID: <352621.c2455085813@nixpkgs.nixlore.dev>
-In-Reply-To: <352621@nixpkgs.nixlore.dev>
-References: <352621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: use makeBinaryWrapper to wrap kitty executable
+Date: Mon, 04 Nov 2024 15:57:31 +0000
+Message-ID: <352795.c2455088222@nixpkgs.nixlore.dev>
+In-Reply-To: <352795@nixpkgs.nixlore.dev>
+References: <352795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352621#issuecomment-2455085813
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352795#issuecomment-2455088222
+X-GitHub-Login: viniciuspalma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Is this the same problem as "the application dock does not have permission to open (null)"?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352621`
-
----
-### `x86_64-linux`
-
----
-### `aarch64-linux`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yabai
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yabai
+I can't open the kitty app that I have installed via home manager, via the dock or via raycast after the update to Sequoia.

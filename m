@@ -1,19 +1,15 @@
-From: "rubenhoenle" <rubenhoenle@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] container-structure-test: 1.19.1 -> 1.19.3
-Date: Mon, 04 Nov 2024 19:44:37 +0000
-Message-ID: <351742.r2413965152@nixpkgs.nixlore.dev>
-In-Reply-To: <351742@nixpkgs.nixlore.dev>
-References: <351742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xppen_{3,4}: init at {3.4.9-240607,4.0.7-250117}; nixos/xppen: init
+Date: Mon, 04 Nov 2024 19:59:01 +0000
+Message-ID: <351647.c2455588107@nixpkgs.nixlore.dev>
+In-Reply-To: <351647@nixpkgs.nixlore.dev>
+References: <351647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351742#pullrequestreview-2413965152
-X-GitHub-Login: rubenhoenle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351647#issuecomment-2455588107
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I think this is redundant to https://github.com/NixOS/nixpkgs/pull/351265
-
-https://github.com/NixOS/nixpkgs/pull/351265 has the advantage that it builds from source :smile:
+@damiankorcz I checked some documentation related to OpenGL and Wayland in nixpkgs and added some dependencies. Can you check if it fixes any of the previous issues, for example the "screen identifier" or the "rotation labels" issue? If it does, would you mind narrowing it down to the specific dependency(ies) that fixed it?

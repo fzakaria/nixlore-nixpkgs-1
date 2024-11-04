@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mock-ssh-server: refactor
-Date: Mon, 04 Nov 2024 08:10:53 +0000
-Message-ID: <353110.merged.1730707853@nixpkgs.nixlore.dev>
-In-Reply-To: <353110@nixpkgs.nixlore.dev>
-References: <353110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.hap-python: 4.9.1 -> 4.9.2
+Date: Mon, 04 Nov 2024 08:13:48 +0000
+Message-ID: <353413.r2412396392@nixpkgs.nixlore.dev>
+In-Reply-To: <353413@nixpkgs.nixlore.dev>
+References: <353413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353110
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353413#pullrequestreview-2412396392
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as deaf8d7c04ef411ab62b83dbd7b338493f419fec.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

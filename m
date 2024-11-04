@@ -1,15 +1,27 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoneminder: 1.36.34 -> 1.36.35
-Date: Mon, 04 Nov 2024 17:21:06 +0000
-Message-ID: <353511.closed.1730740866@nixpkgs.nixlore.dev>
-In-Reply-To: <353511@nixpkgs.nixlore.dev>
-References: <353511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
+Date: Mon, 04 Nov 2024 17:24:35 +0000
+Message-ID: <353513.rc1828102369@nixpkgs.nixlore.dev>
+In-Reply-To: <353513.rc1827427308@nixpkgs.nixlore.dev>
+References: <353513@nixpkgs.nixlore.dev> <353513.rc1827427308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353511
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#discussion_r1828102369
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/nix/nixos-render-docs/src/tests/test_redirects.py b/pkgs/tools/nix/nixos-render-docs/src/tests/test_redirects.py
+> @@ -0,0 +1,184 @@
+> [...]
+> +                'bar': ['index.html'],
+> +            },
+> +            "const redirects = REDIRECTS_PLACEHOLDER;",
+> +        )
+> +
+> +        result = redirects.get_client_redirects("index.html")
+> +        expected_redirects = {'some-section': 'index.html#foo', 'another-section': 'index.html#foo'}
+> +        expected_script = f"const redirects = {json.dumps(expected_redirects)};"
+
+Fair enough.

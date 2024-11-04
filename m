@@ -1,29 +1,31 @@
-From: "aarnphm" <aarnphm@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-10-18 -> 2024-11-04
-Date: Mon, 04 Nov 2024 04:42:15 +0000
-Message-ID: <353494.rc1827185314@nixpkgs.nixlore.dev>
-In-Reply-To: <353494.rc1827105413@nixpkgs.nixlore.dev>
-References: <353494@nixpkgs.nixlore.dev> <353494.rc1827105413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] opennox{,-hd,-server}: init at 1.9.0-alpha13
+Date: Mon, 04 Nov 2024 04:45:30 +0000
+Message-ID: <353088.r2412048468@nixpkgs.nixlore.dev>
+In-Reply-To: <353088@nixpkgs.nixlore.dev>
+References: <353088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353494#discussion_r1827185314
-X-GitHub-Login: aarnphm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353088#pullrequestreview-2412048468
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -163,14 +163,71 @@ in
-> [...]
-> -    dependencies = with self; [
-> -      dressing-nvim
-> -      nui-nvim
-> -      nvim-treesitter
-> -      plenary-nvim
-> -    ];
-> -  };
-> +  avante-nvim =
+I tested the following:
 
-quick context: we have a few bindings in rust, therefore we probably need a `avante-nvim-lib` derivation (similar to what you suggest here)
+```
+postFixup = lib.optional stdenv.hostPlatform.isLinux ''
+    wrapProgram $out/bin/${pname} \
+      --add-flags "--logs ~/.local/state/opennox/logs" \
+      --run "mkdir -p ~/.config/opennox && cd ~/.config/opennox"
+  '';
+```
 
-otherwise I think your suggestion makes sense
+When running from the desktop icon, the logs fail to write since the working dir is read only (at least with home manager) and if run on cmd they fill the current directory, so set the log directory.
+
+opennox.yml also is generated in the working directory via command line or $HOME via home manger, so just creating and changing into the config directory keeps it in one spot.
+
+The path to Nox can be set in opennox.yml, or symlink `$HOME/Nox` or `~/.local/share/Nox` and it will find it without touching the config. there's a few other places it scans as well. However the wrapper breaks running the binary via cmd in your install directory so you'd need to run ``opennox -data /your/full/path``
+
+There's a PR to redo the XDG spec but this works for me

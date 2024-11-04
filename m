@@ -1,13 +1,13 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python312Packages.openusd: fix build
-Date: Mon, 04 Nov 2024 05:04:57 +0000
-Message-ID: <351902.rc1827197577@nixpkgs.nixlore.dev>
-In-Reply-To: <351902.rc1827073433@nixpkgs.nixlore.dev>
-References: <351902@nixpkgs.nixlore.dev> <351902.rc1827073433@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2024 05:06:03 +0000
+Message-ID: <351902.rc1827198063@nixpkgs.nixlore.dev>
+In-Reply-To: <351902.rc1827073331@nixpkgs.nixlore.dev>
+References: <351902@nixpkgs.nixlore.dev> <351902.rc1827073331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351902#discussion_r1827197577
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351902#discussion_r1827198063
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,8 +19,5 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  tost = {
 > +    shortName = "TSL";
-> +    fullName = "Tomorrow Open Source License";
 
-> To date, USD has been distributed under what we called a modified Apache 2.0 License. We now have a new name for our license: the “Tomorrow Open Source License” or “TOST.”
-
-as it is written on there blog. But I agree with you that we should name it after their official LICENSE text
+This defaults to the license attr name, so simply remove it.

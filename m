@@ -1,29 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
-Date: Mon, 04 Nov 2024 08:29:05 +0000
-Message-ID: <353513.rc1827351420@nixpkgs.nixlore.dev>
-In-Reply-To: <353513@nixpkgs.nixlore.dev>
-References: <353513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guix: fix build user takeover patch
+Date: Mon, 04 Nov 2024 08:39:08 +0000
+Message-ID: <353533.r2412465485@nixpkgs.nixlore.dev>
+In-Reply-To: <353533@nixpkgs.nixlore.dev>
+References: <353533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#discussion_r1827351420
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353533#pullrequestreview-2412465485
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/redirects.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/redirects.py
-> @@ -0,0 +1,238 @@
-> [...]
-> +
-> +    def __str__(self):
-> +        missing_list = "\n  - ".join(sorted(self.missing))
-> +        return f"""
-> +**Redirects Missing**
-> +Every identifier present in the source files must have a mapping in the redirects.
-> +
-> +The following identifiers voilate the above rule:
-
-```suggestion
-The following identifiers violate the above rule:
-```
+This looks alright, and I do prefer just getting the patch from debian, but I kinda want to add the check script to the VM tests, I may do that today...

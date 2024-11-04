@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "purepani" <purepani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maid: update dependencies to fix security vulnerability
-Date: Mon, 04 Nov 2024 19:33:48 +0000
-Message-ID: <352628.r2413943889@nixpkgs.nixlore.dev>
-In-Reply-To: <352628@nixpkgs.nixlore.dev>
-References: <352628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itk: Adds RTK remote crate
+Date: Mon, 04 Nov 2024 19:37:44 +0000
+Message-ID: <353018.c2455547124@nixpkgs.nixlore.dev>
+In-Reply-To: <353018@nixpkgs.nixlore.dev>
+References: <353018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352628#pullrequestreview-2413943889
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353018#issuecomment-2455547124
+X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Lgtm
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Hey @bcdarwin what else needs to be done to merge this? (I'm fine with waiting, but it's been a while since I contributed so I don't know if I need to get someone else or if it's in a pipeline somewhere to get merged)

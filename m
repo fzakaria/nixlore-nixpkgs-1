@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.plugwise: 1.4.3 -> 1.5.0
-Date: Mon, 04 Nov 2024 18:23:51 +0000
-Message-ID: <353105.r2413816991@nixpkgs.nixlore.dev>
-In-Reply-To: <353105@nixpkgs.nixlore.dev>
-References: <353105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: run systemd-run with / as the working directory
+Date: Mon, 04 Nov 2024 18:28:31 +0000
+Message-ID: <353079.c2455421696@nixpkgs.nixlore.dev>
+In-Reply-To: <353079@nixpkgs.nixlore.dev>
+References: <353079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353105#pullrequestreview-2413816991
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353079#issuecomment-2455421696
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+https://discourse.nixos.org/t/nixos-rebuild-stuck-in-an-activation-loop/55448/6

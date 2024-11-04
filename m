@@ -1,28 +1,28 @@
-From: "einetuer" <einetuer@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zls: move to by-name
-Date: Mon, 04 Nov 2024 20:32:06 +0000
-Message-ID: <290196.c2455644446@nixpkgs.nixlore.dev>
-In-Reply-To: <290196@nixpkgs.nixlore.dev>
-References: <290196@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2024 22:00:34 +0000
+Message-ID: <290196.rc1828445618@nixpkgs.nixlore.dev>
+In-Reply-To: <290196.patch.b00705196878@nixpkgs.nixlore.dev>
+References: <290196@nixpkgs.nixlore.dev> <290196.patch.b00705196878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290196#issuecomment-2455644446
-X-GitHub-Login: einetuer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290196#discussion_r1828445618
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/zl/zls/package.nix b/pkgs/by-name/zl/zls/package.nix
+> @@ -21,9 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      "-Dversion_data_path=${zig_0_13.src}/doc/langref.html.in"
+>    ];
+>  
+> -  nativeBuildInputs = [
+> -    zig_0_13.hook
+> -  ];
+> +  nativeBuildInputs = [ zig_0_13.hook ];
+> +  buildInputs = [ apple-sdk_11 ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 290196`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- zls
-
-Im very confused by this. Maybe `apple-sdk` only needs to be a dependency on darwin systems?
+```suggestion
+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_11 ];
+```

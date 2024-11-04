@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dissent: fix build by pinning libspelling 0.2.1
-Date: Mon, 04 Nov 2024 18:35:03 +0000
-Message-ID: <353373.merged.1730745303@nixpkgs.nixlore.dev>
-In-Reply-To: <353373@nixpkgs.nixlore.dev>
-References: <353373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: parameterize native compilation patch
+Date: Mon, 04 Nov 2024 18:35:21 +0000
+Message-ID: <353137.rc1828207731@nixpkgs.nixlore.dev>
+In-Reply-To: <353137.patch.e0a0fad44dd6@nixpkgs.nixlore.dev>
+References: <353137@nixpkgs.nixlore.dev> <353137.patch.e0a0fad44dd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353373
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353137#discussion_r1828207731
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26ee724afe56543c54c545aec2f47e20fa9679d3.
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -75,6 +75,9 @@ in
+>      variant = "mainline";
+>      rev = "28.2";
+>      hash = "sha256-4oSLcUDR0MOEt53QOiZSVU8kPJ67GwugmBxdX3F15Ag=";
+> +    templateNativeCompDriverOptionsPatch = builtins.path {
+
+Please add the motivation of `builtins.path` to the comment.

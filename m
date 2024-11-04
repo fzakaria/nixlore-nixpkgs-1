@@ -1,27 +1,17 @@
-From: "jugendhacker" <jugendhacker@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotosocial: 0.17.0 -> 0.17.3
-Date: Mon, 04 Nov 2024 13:38:58 +0000
-Message-ID: <352632.rc1827748591@nixpkgs.nixlore.dev>
-In-Reply-To: <352632@nixpkgs.nixlore.dev>
-References: <352632@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pythonPackages.pyscard
+Date: Mon, 04 Nov 2024 13:58:41 +0000
+Message-ID: <352598.c2454788958@nixpkgs.nixlore.dev>
+In-Reply-To: <352598@nixpkgs.nixlore.dev>
+References: <352598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352632#discussion_r1827748591
-X-GitHub-Login: jugendhacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352598#issuecomment-2454788958
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/web-apps/gotosocial.nix b/nixos/tests/web-apps/gotosocial.nix
-> @@ -7,17 +7,15 @@
-> [...]
->          port = 8081;
-> +        db-type = "sqlite";
->        };
->      };
->    };
->  
->    testScript = ''
-> -    machine.wait_for_unit("gotosocial.service")
+> Unsure why this was closed, still experiencing this on latest unstable?
 
-I think it should still wait for the gotosocial service to start, or?
+currently on `nixos-unstable-small`, but not yet on `nixos-unstable`: https://nixpk.gs/pr-tracker.html?pr=353230

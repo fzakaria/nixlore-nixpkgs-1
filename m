@@ -1,17 +1,19 @@
-From: "jayay" <jayay@users.noreply.github.com>
+From: "rubenhoenle" <rubenhoenle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Linux kernel on riscv64
-Date: Mon, 04 Nov 2024 17:21:31 +0000
-Message-ID: <351811.c2455284825@nixpkgs.nixlore.dev>
-In-Reply-To: <351811@nixpkgs.nixlore.dev>
-References: <351811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] container-structure-test: 1.19.1 -> 1.19.3
+Date: Mon, 04 Nov 2024 19:44:37 +0000
+Message-ID: <351742.r2413965152@nixpkgs.nixlore.dev>
+In-Reply-To: <351742@nixpkgs.nixlore.dev>
+References: <351742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351811#issuecomment-2455284825
-X-GitHub-Login: jayay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351742#pullrequestreview-2413965152
+X-GitHub-Login: rubenhoenle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@skeuchel huh, that's weird. Just to be clear: you're building the kernel from nix on the device itself? 
+Changes requested.
 
-I didn't enable any additional compiler flags, no.
+I think this is redundant to https://github.com/NixOS/nixpkgs/pull/351265
+
+https://github.com/NixOS/nixpkgs/pull/351265 has the advantage that it builds from source :smile:

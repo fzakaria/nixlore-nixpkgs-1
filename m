@@ -1,66 +1,47 @@
-From: "Sirio Balmelli" <sirio@b-ad.ch>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/nebula: add DNS tests
-Date: Mon, 04 Nov 2024 16:15:42 +0000
-Message-ID: <353665.patch.a247dd229ae4@nixpkgs.nixlore.dev>
-In-Reply-To: <353665@nixpkgs.nixlore.dev>
-References: <353665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atkinson-monolegible: init at 0-unstable-2023-02-27
+Date: Mon, 04 Nov 2024 16:17:13 +0000
+Message-ID: <353666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353665/commits/a247dd229ae4dc95b62416008a572884e91eaacd
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353666
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
----
- nixos/tests/nebula.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+Close https://github.com/NixOS/nixpkgs/issues/353640
 
-diff --git a/nixos/tests/nebula.nix b/nixos/tests/nebula.nix
-index b3096424a614..68a48d4c86a2 100644
---- a/nixos/tests/nebula.nix
-+++ b/nixos/tests/nebula.nix
-@@ -14,7 +14,10 @@ import ./make-test-python.nix (
-       lib.mkMerge [
-         {
-           # Expose nebula for doing cert signing.
--          environment.systemPackages = [ pkgs.nebula ];
-+          environment.systemPackages = [
-+            pkgs.dig
-+            pkgs.nebula
-+          ];
-           users.users.root.openssh.authorizedKeys.keys = [ snakeOilPublicKey ];
-           services.openssh.enable = true;
-           networking.firewall.enable = true; # Implicitly true, but let's make sure.
-@@ -51,6 +54,7 @@ import ./make-test-python.nix (
-       lighthouse =
-         { ... }@args:
-         makeNebulaNode args "lighthouse" {
-+          networking.firewall.allowedUDPPorts = [ 53 ];
-           networking.interfaces.eth1.ipv4.addresses = lib.mkForce [
-             {
-               address = "192.168.1.1";
-@@ -77,6 +81,13 @@ import ./make-test-python.nix (
-                 }
-               ];
-             };
-+            lighthouse = {
-+              dns = {
-+                enable = true;
-+                host = "10.0.100.1"; # bind to lighthouse interface
-+                port = 53; # answer on standard DNS port
-+              };
-+            };
-           };
-         };
- 
-@@ -338,6 +349,8 @@ import ./make-test-python.nix (
-         # allowAny can ping the lighthouse, but not allowFromLighthouse because of its inbound firewall
-         allowAny.succeed("ping -c3 10.0.100.1")
-         allowAny.fail("ping -c3 10.0.100.3")
-+        # allowAny can also resolve DNS on lighthouse
-+        allowAny.succeed("dig @10.0.100.1 allowToLighthouse | grep -E 'allowToLighthouse\.\s+[0-9]+\s+IN\s+A\s+10\.0\.100\.4'")
- 
-         # allowFromLighthouse can ping the lighthouse and allowAny
-         allowFromLighthouse.succeed("ping -c3 10.0.100.1")
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353666
+base-commit: a61cd8ff1b45f760bdf142914d517e0ccd31ffed

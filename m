@@ -1,46 +1,39 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.h5py-mpi: fix build by relaxing mpi4py dependency
-Date: Mon, 04 Nov 2024 12:27:06 +0000
-Message-ID: <353635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.h5py-mpi: remove unused patch
+Date: Mon, 04 Nov 2024 12:27:07 +0000
+Message-ID: <353635.patch.cc275e641f1a@nixpkgs.nixlore.dev>
+In-Reply-To: <353635@nixpkgs.nixlore.dev>
+References: <353635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353635/commits/cc275e641f1a0fb82616e84817bf21b65650767d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixup for https://github.com/NixOS/nixpkgs/commit/612942fb97418327a4674d53f4b39e27f283aa6a
 ---
+ .../python-modules/h5py/mpi4py-requirement.patch    | 13 -------------
+ 1 file changed, 13 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/h5py/mpi4py-requirement.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353635
-base-commit: 132c62a32accda51690177c54e3514c8cfbef5c2
+diff --git a/pkgs/development/python-modules/h5py/mpi4py-requirement.patch b/pkgs/development/python-modules/h5py/mpi4py-requirement.patch
+deleted file mode 100644
+index b32e804ebe5f..000000000000
+--- a/pkgs/development/python-modules/h5py/mpi4py-requirement.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/setup.py b/setup.py
+-index b1463422..7f0c7b10 100755
+---- a/setup.py
+-+++ b/setup.py
+-@@ -47,7 +47,7 @@ if setup_configure.mpi_enabled():
+-     # incompatible with newer setuptools.
+-     RUN_REQUIRES.append('mpi4py >=3.1.1')
+-     SETUP_REQUIRES.append("mpi4py ==3.1.1; python_version<'3.11'")
+--    SETUP_REQUIRES.append("mpi4py ==3.1.4; python_version>='3.11'")
+-+    SETUP_REQUIRES.append("mpi4py >=3.1.4; python_version>='3.11'")
+- 
+- # Set the environment variable H5PY_SETUP_REQUIRES=0 if we need to skip
+- # setup_requires for any reason.

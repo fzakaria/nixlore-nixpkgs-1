@@ -1,29 +1,30 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: revise Darwin SDK documentation
-Date: Mon, 04 Nov 2024 07:18:53 +0000
-Message-ID: <353439.rc1827274866@nixpkgs.nixlore.dev>
-In-Reply-To: <353439.patch.b8b4cdc90390@nixpkgs.nixlore.dev>
-References: <353439@nixpkgs.nixlore.dev> <353439.patch.b8b4cdc90390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-10-18 -> 2024-11-04
+Date: Mon, 04 Nov 2024 07:21:46 +0000
+Message-ID: <353494.rc1827277057@nixpkgs.nixlore.dev>
+In-Reply-To: <353494.rc1827105413@nixpkgs.nixlore.dev>
+References: <353494@nixpkgs.nixlore.dev> <353494.rc1827105413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353439#discussion_r1827274866
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353494#discussion_r1827277057
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
-> @@ -59,79 +57,59 @@ Some common issues when packaging software for Darwin:
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -163,14 +163,71 @@ in
 > [...]
-> +- Put it in `depsTargetTargetPropagated` when your compiler is expected to be added to `nativeBuildInputs`. That will ensure the SDK is effectively part of the target derivation’s `buildInputs`.
-> +- If your compiler uses a hook, put it in the hook’s `depsTargetTargetPropagated` instead. The effect should be the same as the above.
-> +- If your package uses the builder pattern, update your builder to add the SDK to the derivation’s `buildInputs`.
-> +
-> +#### What is a “deployment target” (or minimum version)?
->  
-> -- When a package indicates a minimum supported version, also called the deployment target, you can set it in your derivation using `darwinMinVersionHook`. If you need to set a minimum version higher than the default SDK, you should also add the corresponding SDK to your `buildInputs`.
-> +The “deployment target” refers to the minimum version that is expected to run an application. In most cases, the default is fine, and you don’t have to do anything else. If you’re not sure, don’t do anything, and that will probably be fine.
+> -    dependencies = with self; [
+> -      dressing-nvim
+> -      nui-nvim
+> -      nvim-treesitter
+> -      plenary-nvim
+> -    ];
+> -  };
+> +  avante-nvim =
 
-```suggestion
-The “deployment target” refers to the minimum macOS version that is expected to run an application. In most cases, the default is fine, and you don’t have to do anything else. If you’re not sure, don’t do anything, and that will probably be fine.
-```
+> @ttrei, could you go ahead and modify `vim-plugin-names`, `generated.nix` and `overrides.nix` accordingly ?
+
+Here is a proposition: https://github.com/NixOS/nixpkgs/commit/4a7dfbd96f53a57c3f1fc5875911a9fc8c562125
+If everything looks good to you, just pick the changes and update your branch.

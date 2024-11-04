@@ -1,17 +1,32 @@
-From: "Kek5chen" <Kek5chen@users.noreply.github.com>
+From: "Sntx626" <Sntx626@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuxguitar: Update homepage URL
-Date: Mon, 04 Nov 2024 22:09:08 +0000
-Message-ID: <353695.c2455801774@nixpkgs.nixlore.dev>
-In-Reply-To: <353695@nixpkgs.nixlore.dev>
-References: <353695@nixpkgs.nixlore.dev>
+Subject: Package request: TabbyAPI
+Date: Mon, 04 Nov 2024 22:09:26 +0000
+Message-ID: <353718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353695#issuecomment-2455801774
-X-GitHub-Login: Kek5chen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353718
+X-GitHub-Login: Sntx626
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the options all kind of suck because I believe that the homepage should only be set to official homepages. Some "fan-made" sites are cool, but they might go down any time if the author decides that they want to reallocate their server resources. the com.ar seems to be the only one that was at least traceably official. Maybe we just remove it for now so the spam story is out the way? The GitHub repo is pretty informative in itself.
+**Project description**
 
-Unless there's a way to find out which site is from the owner of the repo...
+A FastAPI based application that allows for generating text using an LLM (large language model) using the [Exllamav2 backend](https://github.com/turboderp/exllamav2).
+
+**Metadata**
+
+* homepage URL: https://github.com/theroyallab/tabbyAPI
+* source URL: https://github.com/theroyallab/tabbyAPI
+* license: AGPL-3.0
+* platforms: windows & linux mentioned in docs, potentially darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353718

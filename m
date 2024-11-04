@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portaudio: apple-sdk migration
-Date: Mon, 04 Nov 2024 16:36:30 +0000
-Message-ID: <353078.c2455181746@nixpkgs.nixlore.dev>
-In-Reply-To: <353078@nixpkgs.nixlore.dev>
-References: <353078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyzx: unbreak by relaxing `lark` dep version
+Date: Mon, 04 Nov 2024 16:36:41 +0000
+Message-ID: <353478.merged.1730738201@nixpkgs.nixlore.dev>
+In-Reply-To: <353478@nixpkgs.nixlore.dev>
+References: <353478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353078#issuecomment-2455181746
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353478
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You don't need to do anything fancy. Just use PortAudio as a normal dependency, no overrides, no propagation. The override stuff was hacking around flaws of the old pattern.
+Merged into master as 4fe46b10de6c909eb7cb44dd20c9ca6fd8a02585.

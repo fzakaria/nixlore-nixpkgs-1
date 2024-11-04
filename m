@@ -1,32 +1,17 @@
-From: "Martin Weinelt" <mweinelt@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/misc/vix/default.nix
-Date: Mon, 04 Nov 2024 03:31:48 +0000
-Message-ID: <353569.patch.117a91a9bbba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vix: limit package to x86_64-linux
+Date: Mon, 04 Nov 2024 03:39:53 +0000
+Message-ID: <353569.r2412068389@nixpkgs.nixlore.dev>
 In-Reply-To: <353569@nixpkgs.nixlore.dev>
 References: <353569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353569/commits/117a91a9bbba3942a0ee4bfec47f8c58e7f61bf7
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353569#pullrequestreview-2412068389
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Reno Dakota <paparodeo@proton.me>
----
- pkgs/tools/misc/vix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/vix/default.nix b/pkgs/tools/misc/vix/default.nix
-index 3da61236e067..8b6eeb912fcc 100644
---- a/pkgs/tools/misc/vix/default.nix
-+++ b/pkgs/tools/misc/vix/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ autoreconfHook ];
- 
-   configureFlags = [
--    (lib.enableFeature (!stdenv.isDarwin) "sdltest")
-+    (lib.enableFeature (!stdenv.hostPlatform.isDarwin) "sdltest")
-   ];
- 
-   buildInputs = [ SDL ];
+Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>

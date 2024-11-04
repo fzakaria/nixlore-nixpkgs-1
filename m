@@ -1,50 +1,61 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "adam248" <adam248@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dua: 2.29.2 -> 2.29.4
-Date: Mon, 04 Nov 2024 05:08:17 +0000
-Message-ID: <353580.patch.88108377c668@nixpkgs.nixlore.dev>
-In-Reply-To: <353580@nixpkgs.nixlore.dev>
-References: <353580@nixpkgs.nixlore.dev>
+Subject: Build failure: pureref
+Date: Mon, 04 Nov 2024 05:27:41 +0000
+Message-ID: <353581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353580/commits/88108377c66809016f15dcf2901176bcd3266730
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353581
+X-GitHub-Login: adam248
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Byron/dua-cli/compare/v2.29.2...v2.29.4
-Changelog: https://github.com/Byron/dua-cli/blob/v2.29.4/CHANGELOG.md
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/tools/misc/dua/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/tools/misc/dua/default.nix b/pkgs/tools/misc/dua/default.nix
-index aed4b2d53c88..ab3a28192feb 100644
---- a/pkgs/tools/misc/dua/default.nix
-+++ b/pkgs/tools/misc/dua/default.nix
-@@ -7,13 +7,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "dua";
--  version = "2.29.2";
-+  version = "2.29.4";
- 
-   src = fetchFromGitHub {
-     owner = "Byron";
-     repo = "dua-cli";
-     rev = "v${version}";
--    hash = "sha256-tmlf5heOZ3UyFh8ZfwXXZhQO3vlSWwyvxL9/euQ2Fn4=";
-+    hash = "sha256-TVwRz5bAdJMtmhhzfZZ/NuV+YrLcnuK6d86Oj/JmgW4=";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     postFetch = ''
-@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage rec {
-     '';
-   };
- 
--  cargoHash = "sha256-bqWYXcry+mCUNgYS+7+MWfiV+u+3oZZg1o3Q6Mac+vE=";
-+  cargoHash = "sha256-h4Z0Gb4lf/KXrBxU6gEGcRvuhqjUABsggcv/A+AFclo=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk.frameworks.Foundation
+Steps to reproduce the behavior:
+1. build via `nix-shell -p pureref`
+2. `hash mismatch in fixed-output derivation` error
+
+### Build log
+```
+these 5 derivations will be built:
+  /nix/store/j6l5zssx7qiwan39q5w44k579c4wwflm-PureRef-1.11.1_x64.Appimage.drv
+  /nix/store/31xlc73446ydi4rmhzc225jnjqkcwd0b-pureref-1.11.1-extracted.drv
+  /nix/store/g7h6vi4hrar2zps1wqpxci1syc72p8iv-pureref-1.11.1-init.drv
+  /nix/store/n9hgg845npfgn7fsnm1zmgkf4gv5f79v-pureref-1.11.1-bwrap.drv
+  /nix/store/5p4mjmr2704yks7w8cqdkjv3djqqgq0r-pureref-1.11.1.drv
+building '/nix/store/j6l5zssx7qiwan39q5w44k579c4wwflm-PureRef-1.11.1_x64.Appimage.drv'...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+error: hash mismatch in fixed-output derivation '/nix/store/j6l5zssx7qiwan39q5w44k579c4wwflm-PureRef-1.11.1_x64.Appimage.drv':
+         specified: sha256-da/dH0ruI562JylpvE9f2zMUSJ56+T7Y0xlP/xr3yhY=
+            got:    sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=
+error: 1 dependencies of derivation '/nix/store/31xlc73446ydi4rmhzc225jnjqkcwd0b-pureref-1.11.1-extracted.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/g7h6vi4hrar2zps1wqpxci1syc72p8iv-pureref-1.11.1-init.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/n9hgg845npfgn7fsnm1zmgkf4gv5f79v-pureref-1.11.1-bwrap.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/5p4mjmr2704yks7w8cqdkjv3djqqgq0r-pureref-1.11.1.drv' failed to build
+```
+### Notify maintainers
+
+@ElnuDev
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.1, NixOS, 24.05 (Uakari), 24.05.6122.080166c15633`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"home-manager-24.05.tar.gz, nixos-24.05, nixpkgs, unstable"`
+ - channels(adam): `"nixos-23.05-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353581

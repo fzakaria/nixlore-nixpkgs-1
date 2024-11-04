@@ -1,25 +1,19 @@
-From: "unhitched9271" <unhitched9271@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Atkinson Monolegible Font (Hyperlegible Font for visually impaired persons)
-Date: Mon, 04 Nov 2024 12:52:03 +0000
-Message-ID: <353640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/conduit: wait for network-online.target
+Date: Mon, 04 Nov 2024 13:00:01 +0000
+Message-ID: <353634.r2413003111@nixpkgs.nixlore.dev>
+In-Reply-To: <353634@nixpkgs.nixlore.dev>
+References: <353634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353640
-X-GitHub-Login: unhitched9271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353634#pullrequestreview-2413003111
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Atkinson Monolegible Font - this is an extension of the Atkinson Hyperlegible Font by the Braille Institute, as the original font doesn't display properly when used as a monospace font.
+Simple enough change with good justification :P
 
-**Metadata**
-
-* homepage URL: https://github.com/Hylian/atkinson-monolegible
-* source URL: https://github.com/Hylian/atkinson-monolegible
-* license: SIL OPEN FONT LICENSE Version 1.1 
-* platforms: n/a
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353640
+Reviewed-by: nyabinary <nyabinary@users.noreply.github.com>

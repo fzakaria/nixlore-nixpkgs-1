@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.numcodecs: 0.13.0 -> 0.13.1
-Date: Mon, 04 Nov 2024 15:47:42 +0000
-Message-ID: <352309.merged.1730735262@nixpkgs.nixlore.dev>
-In-Reply-To: <352309@nixpkgs.nixlore.dev>
-References: <352309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] less: Fix withSecure regression
+Date: Mon, 04 Nov 2024 16:28:14 +0000
+Message-ID: <352298.c2455162460@nixpkgs.nixlore.dev>
+In-Reply-To: <352298@nixpkgs.nixlore.dev>
+References: <352298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352309
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352298#issuecomment-2455162460
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfb0dc4a671159f60fadb4ae4464d47ac7fdc855.
+> Looks like `darwin.file_cmds` depends on `less`, and causes massive rebuild, @reckenrode anything we can do to avoid this?
+
+Looks like this was moved to staging, which is what my recommendation would have been. I don’t know why ofborg thinks there are so few Darwin rebuilds if it will rebuild all of `haskellPackages`.

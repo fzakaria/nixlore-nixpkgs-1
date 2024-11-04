@@ -1,19 +1,27 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yalc: migrate from nodePackages
-Date: Mon, 04 Nov 2024 04:20:11 +0000
-Message-ID: <323301.r2412086089@nixpkgs.nixlore.dev>
-In-Reply-To: <323301@nixpkgs.nixlore.dev>
-References: <323301@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_sile:_0.14.17_=E2=86=92_0.15.5?=
+Date: Mon, 04 Nov 2024 08:58:17 +0000
+Message-ID: <323256.rc1827392623@nixpkgs.nixlore.dev>
+In-Reply-To: <323256.patch.778b4f84011e@nixpkgs.nixlore.dev>
+References: <323256@nixpkgs.nixlore.dev> <323256.patch.778b4f84011e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323301#pullrequestreview-2412086089
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323256#discussion_r1827392623
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
+> @@ -1,97 +1,125 @@
+> [...]
+> -, libiconv
+> -, makeFontsConf
+> -, gentium
+> -, runCommand
+> -, sile
+> +{
+> +  # Nix specific packaging and flake tooling
+> +  darwin,
 
-Thank you for this PR!
-
-Feel free to ignore all `Non-blocking:` or `Nitpick:` comments; they exist purely to provide suggestions to improve the maintainability of the package, or are simply stylistic choices.
+This is technically a `buildInputs` item.

@@ -1,15 +1,17 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: soju NixOS module should support ACME
-Date: Mon, 04 Nov 2024 16:30:46 +0000
-Message-ID: <353554.c2455168271@nixpkgs.nixlore.dev>
-In-Reply-To: <353554@nixpkgs.nixlore.dev>
-References: <353554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: 5.1.3 -> 5.1.4
+Date: Mon, 04 Nov 2024 17:09:29 +0000
+Message-ID: <353555.r2413638135@nixpkgs.nixlore.dev>
+In-Reply-To: <353555@nixpkgs.nixlore.dev>
+References: <353555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353554#issuecomment-2455168271
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353555#pullrequestreview-2413638135
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you make a PR implementing your workaround? (i.e. change from DynamicUser to a named system user)
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

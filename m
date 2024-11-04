@@ -1,26 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Kek5chen" <Kek5chen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] taisei: 1.3.2 -> 1.4.2; modernize; add myself as maintainer
-Date: Mon, 04 Nov 2024 19:43:49 +0000
-Message-ID: <353696.c2455557998@nixpkgs.nixlore.dev>
-In-Reply-To: <353696@nixpkgs.nixlore.dev>
-References: <353696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuxguitar: Update homepage URL
+Date: Mon, 04 Nov 2024 19:43:59 +0000
+Message-ID: <353695.c2455558305@nixpkgs.nixlore.dev>
+In-Reply-To: <353695@nixpkgs.nixlore.dev>
+References: <353695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353696#issuecomment-2455557998
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353695#issuecomment-2455558305
+X-GitHub-Login: Kek5chen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 353696`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- taisei
+https://www.tuxguitar.app/ also exists. looks old but it seems up to date. The official github repo only mentions [the com.ar site](https://github.com/helge17/tuxguitar/blob/b95cea5da9662d528ad66f177b40ce709d0d2687/common/TuxGuitar-midi/keyboard-bug/description), although as an archived link.

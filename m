@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Adding some new vim plugins
-Date: Mon, 04 Nov 2024 06:50:59 +0000
-Message-ID: <353253.merged.1730703059@nixpkgs.nixlore.dev>
-In-Reply-To: <353253@nixpkgs.nixlore.dev>
-References: <353253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-10-18 -> 2024-11-04
+Date: Mon, 04 Nov 2024 06:54:23 +0000
+Message-ID: <353494.r2412266519@nixpkgs.nixlore.dev>
+In-Reply-To: <353494@nixpkgs.nixlore.dev>
+References: <353494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353253
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353494#pullrequestreview-2412266519
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4aabce41b2fb2438254208213148dc7958ac03ba.
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>

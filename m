@@ -1,13 +1,13 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python312Packages.openusd: fix build
-Date: Mon, 04 Nov 2024 05:00:21 +0000
-Message-ID: <351902.rc1827195572@nixpkgs.nixlore.dev>
-In-Reply-To: <351902.rc1827073433@nixpkgs.nixlore.dev>
-References: <351902@nixpkgs.nixlore.dev> <351902.rc1827073433@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2024 05:01:31 +0000
+Message-ID: <351902.rc1827196137@nixpkgs.nixlore.dev>
+In-Reply-To: <351902.rc1827073331@nixpkgs.nixlore.dev>
+References: <351902@nixpkgs.nixlore.dev> <351902.rc1827073331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351902#discussion_r1827195572
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351902#discussion_r1827196137
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,5 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  tost = {
 > +    shortName = "TSL";
-> +    fullName = "Tomorrow Open Source License";
 
-Thats not the official name
+Those 3 letters do not appear on that page in that order.

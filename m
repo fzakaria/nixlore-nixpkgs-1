@@ -1,31 +1,23 @@
-From: "ahydronous" <ahydronous@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `iwd` does not follow `networking.usePredictableInterfaceNames` (aka `Namepolicy`)
-Date: Mon, 04 Nov 2024 06:09:17 +0000
-Message-ID: <353583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lix: only use LTO with GCC
+Date: Mon, 04 Nov 2024 06:22:04 +0000
+Message-ID: <353576.rc1827236127@nixpkgs.nixlore.dev>
+In-Reply-To: <353576.rc1827189312@nixpkgs.nixlore.dev>
+References: <353576@nixpkgs.nixlore.dev> <353576.rc1827189312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353583
-X-GitHub-Login: ahydronous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353576#discussion_r1827236127
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`iwd` currently just has its `80-iwd-link` file put in `/etc/systemd/network`, and the file itself contains `NamePolicy=keep kernel`. However, this leads to the system always using the old naming scheme (`wlan0`), instead of the predictable scheme (`wlo1`).
+> diff --git a/pkgs/tools/package-management/lix/common.nix b/pkgs/tools/package-management/lix/common.nix
+> @@ -190,7 +190,7 @@ stdenv.mkDerivation {
+>      [
+>        # Enable LTO, since it improves eval performance a fair amount
+>        # LTO is disabled on static due to strange linking errors
+> -      (lib.mesonBool "b_lto" (!stdenv.hostPlatform.isStatic))
+> +      (lib.mesonBool "b_lto" (!stdenv.hostPlatform.isStatic && stdenv.cc.isGNU))
 
-With `networking.usePredictableInterfaceNames = true` (which it is by default),  the naming policy order should be like it is for `wpa_supplicant`, namely `database onboard slot path mac kernel keep`.
-
-Not sure if this is just a thing on unstable (24.11pre698755.807e9154dcb1) or if it also applies to 24.05.
-
-@dtzWill
-@fpletz
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353583
+Have you tested it? I would suspect it is more likely to be LLVM exposing UB than a Darwin issue. And the Nix derivation uses `isGNU` here.

@@ -1,45 +1,65 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/tftpd: remove with lib, format with nixmft-rfc-style
-Date: Mon, 04 Nov 2024 14:55:38 +0000
-Message-ID: <353658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/tftpd: remove with lib
+Date: Mon, 04 Nov 2024 14:55:39 +0000
+Message-ID: <353658.patch.7e6a0edf647b@nixpkgs.nixlore.dev>
+In-Reply-To: <353658@nixpkgs.nixlore.dev>
+References: <353658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353658/commits/7e6a0edf647b2054b1e198f0921d91446b86f77e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/tftpd.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353658
-base-commit: a86d06940e17a4c236d9ea3cefdd323cad362679
+diff --git a/nixos/modules/services/networking/tftpd.nix b/nixos/modules/services/networking/tftpd.nix
+index c9c0a2b321d5..d8fe87ad8d78 100644
+--- a/nixos/modules/services/networking/tftpd.nix
++++ b/nixos/modules/services/networking/tftpd.nix
+@@ -1,15 +1,13 @@
+ { config, lib, pkgs, ... }:
+ 
+-with lib;
+-
+ {
+ 
+   ###### interface
+ 
+   options = {
+ 
+-    services.tftpd.enable = mkOption {
+-      type = types.bool;
++    services.tftpd.enable = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = ''
+         Whether to enable tftpd, a Trivial File Transfer Protocol server.
+@@ -17,8 +15,8 @@ with lib;
+       '';
+     };
+ 
+-    services.tftpd.path = mkOption {
+-      type = types.path;
++    services.tftpd.path = lib.mkOption {
++      type = lib.types.path;
+       default = "/srv/tftp";
+       description = ''
+         Where the tftp server files are stored.
+@@ -30,11 +28,11 @@ with lib;
+ 
+   ###### implementation
+ 
+-  config = mkIf config.services.tftpd.enable {
++  config = lib.mkIf config.services.tftpd.enable {
+ 
+     services.xinetd.enable = true;
+ 
+-    services.xinetd.services = singleton
++    services.xinetd.services = lib.singleton
+       { name = "tftp";
+         protocol = "udp";
+         server = "${pkgs.netkittftp}/sbin/in.tftpd";

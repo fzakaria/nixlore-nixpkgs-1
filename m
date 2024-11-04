@@ -1,41 +1,47 @@
-From: "Zhong Jianxin" <azuwis@gmail.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grim: Limit meta.platforms to linux
-Date: Mon, 04 Nov 2024 07:43:39 +0000
-Message-ID: <353594.patch.4d45876878f2@nixpkgs.nixlore.dev>
-In-Reply-To: <353594@nixpkgs.nixlore.dev>
-References: <353594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] edge-runtime: 1.53.4 -> 1.60.1
+Date: Mon, 04 Nov 2024 07:45:06 +0000
+Message-ID: <353595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353594/commits/4d45876878f2fa7e25150ff50317c5e2d04dc53c
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353595
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-meta.platforms was changed in PR #342840, which causes darwin build failures.
+## Things done
 
-Also update meta.homepage.
+ZHF: https://github.com/NixOS/nixpkgs/issues/352882
 
-ZHF: #352882
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/gr/grim/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gr/grim/package.nix b/pkgs/by-name/gr/grim/package.nix
-index 9055acb96dd8..72abbb46c7b0 100644
---- a/pkgs/by-name/gr/grim/package.nix
-+++ b/pkgs/by-name/gr/grim/package.nix
-@@ -46,11 +46,11 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   meta = {
--    homepage = "https://github.com/emersion/grim";
-+    homepage = "https://sr.ht/~emersion/grim";
-     description = "Grab images from a Wayland compositor";
-     license = lib.licenses.mit;
-     mainProgram = "grim";
-     maintainers = with lib.maintainers; [ AndersonTorres ];
--    inherit (wayland.meta) platforms;
-+    platforms = lib.platforms.linux;
-   };
- })
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353595
+base-commit: fe21dd5ab593b2cd974161e462b2e2b0c8e24bae

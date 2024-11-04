@@ -1,27 +1,27 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemd-boot: Simpler windows dual booting
-Date: Mon, 04 Nov 2024 21:07:08 +0000
-Message-ID: <344327.rc1828390626@nixpkgs.nixlore.dev>
-In-Reply-To: <344327.rc1825661847@nixpkgs.nixlore.dev>
-References: <344327@nixpkgs.nixlore.dev> <344327.rc1825661847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinentry-kwallet: init at 3.03, kwalletcli: autoformat
+Date: Mon, 04 Nov 2024 22:07:05 +0000
+Message-ID: <344299.rc1828451856@nixpkgs.nixlore.dev>
+In-Reply-To: <344299.patch.ec1df1448a4e@nixpkgs.nixlore.dev>
+References: <344299@nixpkgs.nixlore.dev> <344299.patch.ec1df1448a4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344327#discussion_r1828390626
-X-GitHub-Login: iFreilicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344299#discussion_r1828451856
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-> @@ -409,24 +590,44 @@ in {
+> diff --git a/pkgs/by-name/pi/pinentry-kwallet/package.nix b/pkgs/by-name/pi/pinentry-kwallet/package.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +          '';
-> +        })
-> +      ]
-> +      ++ (mapAttrsToList (winVersion: cfg: {
-> +        "windows_${winVersion}.conf" = ''
-> +          title ${cfg.title}
-> +          efi /${edk2ShellEspPath}
-> +          options -nointerrupt -nomap -noversion ${cfg.efiDeviceHandle}:EFI\Microsoft\Boot\Bootmgfw.efi
+> +    description = "Pinentry program for GnuPG that uses KWallet to store passphrases";
+> +    longDescription = ''
+> +      pinentry-kwallet is a pinentry program for GnuPG that uses KWallet to store passphrases.
+> +      This allows automatically unlocking GnuPG keys on login. This package is a thin wrapper
+> +      that symlinks to the pinentry-kwallet binary in the kwalletcli package to make it compatible
+> +      with the `programs.gnupg.agent.pinentryPackage` option in NixOS.
+> +    '';
+> +    mainProgram = "pinentry-kwallet";
 
-Ah I didn't know that was the case.
+Note to others: this meta value is why another package is required. The module will execute the mainProgram as pinentry.

@@ -1,19 +1,17 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkit: 0.16.0 -> 0.17.0
-Date: Mon, 04 Nov 2024 11:03:16 +0000
-Message-ID: <352573.r2412770838@nixpkgs.nixlore.dev>
-In-Reply-To: <352573@nixpkgs.nixlore.dev>
-References: <352573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/akkoma: Provide cache directory via environment
+Date: Mon, 04 Nov 2024 11:08:18 +0000
+Message-ID: <352706.r2412780428@nixpkgs.nixlore.dev>
+In-Reply-To: <352706@nixpkgs.nixlore.dev>
+References: <352706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352573#pullrequestreview-2412770838
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352706#pullrequestreview-2412780428
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM 🐯
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

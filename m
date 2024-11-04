@@ -1,45 +1,42 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.autopep8: 2.0.4-unstable-2023-10-27 -> 2.3.1
-Date: Mon, 04 Nov 2024 21:14:36 +0000
-Message-ID: <353712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.autopep8: 2.0.4-unstable-2023-10-27 -> 2.3.1
+Date: Mon, 04 Nov 2024 21:14:37 +0000
+Message-ID: <353712.patch.920e5956e347@nixpkgs.nixlore.dev>
+In-Reply-To: <353712@nixpkgs.nixlore.dev>
+References: <353712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353712/commits/920e5956e3473f349274206c36051c8fe8b823a8
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/autopep8/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353712
-base-commit: 08645b482687a97eca97731ac6d24bfaf530741a
+diff --git a/pkgs/development/python-modules/autopep8/default.nix b/pkgs/development/python-modules/autopep8/default.nix
+index 4088b131d4e3..57a377ada235 100644
+--- a/pkgs/development/python-modules/autopep8/default.nix
++++ b/pkgs/development/python-modules/autopep8/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "autopep8";
+-  version = "2.0.4-unstable-2023-10-27";
++  version = "2.3.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -20,8 +20,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "hhatto";
+     repo = "autopep8";
+-    rev = "af7399d90926f2fe99a71f15197a08fa197f73a1";
+-    hash = "sha256-psGl9rXxTQGHyXf1VskJ/I/goVH5hRRP5bUXQdaT/8M=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-znZw9SnnVMN8XZjko11J5GK/LAk+gmRkTgPEO9+ntJ8=";
+   };
+ 
+   build-system = [ setuptools ];

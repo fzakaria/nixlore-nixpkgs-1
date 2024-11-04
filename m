@@ -1,15 +1,15 @@
-From: "hpfr" <hpfr@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/guix: add declarative substituters option
-Date: Mon, 04 Nov 2024 14:38:46 +0000
-Message-ID: <353518.c2454888123@nixpkgs.nixlore.dev>
-In-Reply-To: <353518@nixpkgs.nixlore.dev>
-References: <353518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guix: fix build user takeover patch
+Date: Mon, 04 Nov 2024 14:39:21 +0000
+Message-ID: <353533.merged.1730731161@nixpkgs.nixlore.dev>
+In-Reply-To: <353533@nixpkgs.nixlore.dev>
+References: <353533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353518#issuecomment-2454888123
-X-GitHub-Login: hpfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353533
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah 😕. Realistically, the impact is limited to Guix users and the release hasn’t actually branched yet, so it seems low risk. But if the deadline is hard that’s fine
+Merged into master as 5e333514f8af3c640d1048bb99ee0feacbd38ff4.

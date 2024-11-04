@@ -1,30 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.python-kasa: 0.7.5 -> 0.7.7
-Date: Mon, 04 Nov 2024 18:32:12 +0000
-Message-ID: <353680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kanidm: allow not setting bindaddress
+Date: Mon, 04 Nov 2024 18:40:55 +0000
+Message-ID: <353681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353680
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353681
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-kasa/python-kasa/compare/refs/tags/0.7.5...0.7.7
+As per the upstream [configuration](https://kanidm.github.io/kanidm/master/rustdoc/kanidmd_core/config/struct.ServerConfig.html) the bindaddress should be optional and default to `127.0.0.1:8443`. This also is reflected in the nixos modules where the server Port was supposed to default to 8443.  This could not happen as the if else depended on the value to begin with.
 
-Changelog: https://github.com/python-kasa/python-kasa/blob/0.7.7/CHANGELOG.md
+This fixes that and allows the value to default to being unset without throwing an error.
+
+Should no break anything as it strictly allows an option to be unset and default, without changing anything for people who set the option.
 
 ## Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
   - [ ] `sandbox = relaxed`
   - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
+- [x] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
   - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
@@ -45,5 +47,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/353680
-base-commit: bb0e8d457020af9d20aaef737a41a0650f9fbafb
+GitHub: https://github.com/NixOS/nixpkgs/pull/353681
+base-commit: 959fc90712f99defaa7f3fbc32beeb76cdcecee6

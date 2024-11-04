@@ -1,17 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: fix custom hardening settings when using `__structuredAttrs = true;`
-Date: Mon, 04 Nov 2024 09:24:24 +0000
-Message-ID: <353142.c2454192814@nixpkgs.nixlore.dev>
-In-Reply-To: <353142@nixpkgs.nixlore.dev>
-References: <353142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
+Date: Mon, 04 Nov 2024 09:26:33 +0000
+Message-ID: <353513.rc1827427308@nixpkgs.nixlore.dev>
+In-Reply-To: <353513@nixpkgs.nixlore.dev>
+References: <353513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353142#issuecomment-2454192814
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#discussion_r1827427308
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> fyi that there will be a fat rebuild on staging that needs to land in 24.11.
+> diff --git a/pkgs/tools/nix/nixos-render-docs/src/tests/test_redirects.py b/pkgs/tools/nix/nixos-render-docs/src/tests/test_redirects.py
+> @@ -0,0 +1,184 @@
+> [...]
+> +                'bar': ['index.html'],
+> +            },
+> +            "const redirects = REDIRECTS_PLACEHOLDER;",
+> +        )
+> +
+> +        result = redirects.get_client_redirects("index.html")
+> +        expected_redirects = {'some-section': 'index.html#foo', 'another-section': 'index.html#foo'}
+> +        expected_script = f"const redirects = {json.dumps(expected_redirects)};"
 
-Rebuilding everything is fine.  I think we had a stdenv rebuild in `master..staging` already anyway.  Now it's primarily being careful about possible regressions ;-)
+Either `sort_keys=True` or read back the JSON into a dict. Or even better: let `get_client_redirects()` return a dict, and serialize that to JSON at the call site.

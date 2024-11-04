@@ -1,26 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stress-ng: 0.18.05 -> 0.18.06
-Date: Mon, 04 Nov 2024 16:53:02 +0000
-Message-ID: <353515.c2455219881@nixpkgs.nixlore.dev>
-In-Reply-To: <353515@nixpkgs.nixlore.dev>
-References: <353515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.58.0 -> 1.60.0
+Date: Mon, 04 Nov 2024 16:56:22 +0000
+Message-ID: <353458.merged.1730739382@nixpkgs.nixlore.dev>
+In-Reply-To: <353458@nixpkgs.nixlore.dev>
+References: <353458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353515#issuecomment-2455219881
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353458
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 353515`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- stress-ng
+Merged into master as df24f71632e0044ba0a813fbb33d5b7ef48b5762.

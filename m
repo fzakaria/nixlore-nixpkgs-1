@@ -1,21 +1,27 @@
-From: "SergioRibera" <SergioRibera@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swayosd: 0-unstable-2024-04-15 -> 0.1.0
-Date: Mon, 04 Nov 2024 19:20:38 +0000
-Message-ID: <353591.r2413921088@nixpkgs.nixlore.dev>
-In-Reply-To: <353591@nixpkgs.nixlore.dev>
-References: <353591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiortm: 0.9.22 -> 0.9.24
+Date: Mon, 04 Nov 2024 19:21:18 +0000
+Message-ID: <353690.c2455517374@nixpkgs.nixlore.dev>
+In-Reply-To: <353690@nixpkgs.nixlore.dev>
+References: <353690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353591#pullrequestreview-2413921088
-X-GitHub-Login: SergioRibera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353690#issuecomment-2455517374
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thank you very much for your contribution, I don't see anything particularly strange and it looks good, maybe the 2 commits should be one, but I understand why there are 2.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-As far as I'm concerned there is no problem
+Command: `nixpkgs-review pr 353690`
 
-Reviewed-by: SergioRibera <SergioRibera@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.aiortm
+- python312Packages.aiortm.dist

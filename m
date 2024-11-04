@@ -1,17 +1,17 @@
-From: "Gigahawk" <Gigahawk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clps2c-compiler: init at 1.0.1
-Date: Mon, 04 Nov 2024 01:21:33 +0000
-Message-ID: <339716.c2453677606@nixpkgs.nixlore.dev>
-In-Reply-To: <339716@nixpkgs.nixlore.dev>
-References: <339716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/languages-frameworks/python: Reword section to make commit rules a bit clearer
+Date: Mon, 04 Nov 2024 21:59:37 +0000
+Message-ID: <339643.c2455786328@nixpkgs.nixlore.dev>
+In-Reply-To: <339643@nixpkgs.nixlore.dev>
+References: <339643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339716#issuecomment-2453677606
-X-GitHub-Login: Gigahawk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339643#issuecomment-2455786328
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Gigahawk could you squash the second commit into the first?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Sorry yea I had meant to do that but pulling the new commit was taking a while and I had to step away. I'll try to get it done tonight
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4801

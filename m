@@ -1,27 +1,27 @@
-From: "d4rk" <d4rk@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vulkan-hdr-layer-kwin6: init at 0-unstable-2024-10-19
-Date: Sun, 03 Nov 2024 23:57:28 +0000
-Message-ID: <345805.rc1827097317@nixpkgs.nixlore.dev>
-In-Reply-To: <345805.rc1826940704@nixpkgs.nixlore.dev>
-References: <345805@nixpkgs.nixlore.dev> <345805.rc1826940704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libratbag: 0.17 -> 0.18; piper: 0.7 -> 0.8; format with nixfmt
+Date: Mon, 04 Nov 2024 01:06:10 +0000
+Message-ID: <345782.rc1827111682@nixpkgs.nixlore.dev>
+In-Reply-To: <345782.r2411997029@nixpkgs.nixlore.dev>
+References: <345782@nixpkgs.nixlore.dev> <345782.r2411997029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345805#discussion_r1827097317
-X-GitHub-Login: d4rk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345782#discussion_r1827111682
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4696,6 +4696,12 @@
+> diff --git a/pkgs/os-specific/linux/libratbag/default.nix b/pkgs/os-specific/linux/libratbag/default.nix
+> @@ -1,36 +1,72 @@
 > [...]
->      githubId = 34611103;
->    };
-> +  d4rk = {
-> +    name = "Anoop Menon";
-> +    email = "d4rk@blackvoltage.org";
-> +    github = "d4rk";
-> +    githubId = 22163;
-> +  };
+> -    homepage    = "https://github.com/libratbag/libratbag";
+> -    license     = licenses.mit;
+> -    maintainers = with maintainers; [ mvnetbiz ];
+> -    platforms   = platforms.linux;
+> +    homepage = "https://github.com/libratbag/libratbag";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ mvnetbiz ];
+> +    platforms = lib.platforms.linux;
 
-Ah sorry, split the two and reworded the other one.
+Please separate any refactors from the auto format.

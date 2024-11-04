@@ -1,59 +1,45 @@
-From: "Sascha Grunert" <sgrunert@redhat.com>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runc: 1.1.15 -> 1.3.0
-Date: Mon, 04 Nov 2024 09:03:55 +0000
-Message-ID: <353610.patch.473f4fef08a9@nixpkgs.nixlore.dev>
-In-Reply-To: <353610@nixpkgs.nixlore.dev>
-References: <353610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Cleanup helsinki maintainer
+Date: Mon, 04 Nov 2024 09:05:45 +0000
+Message-ID: <353611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353610/commits/473f4fef08a9543c39ec2f5041df45bd531d772e
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353611
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
----
- pkgs/by-name/ru/runc/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ru/runc/package.nix b/pkgs/by-name/ru/runc/package.nix
-index e478f91e80c4..f5986ade70e6 100644
---- a/pkgs/by-name/ru/runc/package.nix
-+++ b/pkgs/by-name/ru/runc/package.nix
-@@ -9,19 +9,20 @@
-   libapparmor,
-   libseccomp,
-   libselinux,
-+  runtimeShell,
-   makeWrapper,
-   nixosTests,
- }:
- 
- buildGoModule rec {
-   pname = "runc";
--  version = "1.1.15";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "opencontainers";
-     repo = "runc";
--    rev = "v${version}";
--    hash = "sha256-y8TcMyNRkVfmNkumhohBoyiU6GM8/yLXT/CTFPmXlU4=";
-+    tag = "v${version}";
-+    hash = "sha256-oXoDio3l23Z6UyAhb9oDMo1O4TLBbFyLh9sRWXnfLVY=";
-   };
- 
-   vendorHash = null;
-@@ -44,7 +45,10 @@ buildGoModule rec {
-     libapparmor
-   ];
- 
--  makeFlags = [ "BUILDTAGS+=seccomp" ];
-+  makeFlags = [
-+    "BUILDTAGS+=seccomp"
-+    "SHELL=${runtimeShell}"
-+  ];
- 
-   buildPhase = ''
-     runHook preBuild
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353611
+base-commit: b0d81cb9c6833ef5aa10f9e9eec1907925916c03

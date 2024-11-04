@@ -1,17 +1,17 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "helsinki-Jo" <helsinki-Jo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update entry for kloenk
-Date: Mon, 04 Nov 2024 11:45:21 +0000
-Message-ID: <353631.r2412852510@nixpkgs.nixlore.dev>
-In-Reply-To: <353631@nixpkgs.nixlore.dev>
-References: <353631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Cleanup helsinki maintainer
+Date: Mon, 04 Nov 2024 11:49:49 +0000
+Message-ID: <353611.r2412861012@nixpkgs.nixlore.dev>
+In-Reply-To: <353611@nixpkgs.nixlore.dev>
+References: <353611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353631#pullrequestreview-2412852510
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353611#pullrequestreview-2412861012
+X-GitHub-Login: helsinki-Jo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: griffi-gh <griffi-gh@users.noreply.github.com>
+Reviewed-by: helsinki-Jo <helsinki-Jo@users.noreply.github.com>

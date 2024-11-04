@@ -1,15 +1,22 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbpf: 1.4.6 -> 1.4.7
-Date: Mon, 04 Nov 2024 16:29:26 +0000
-Message-ID: <352349.c2455165114@nixpkgs.nixlore.dev>
-In-Reply-To: <352349@nixpkgs.nixlore.dev>
-References: <352349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.easy-thumbnails: 2.8.5 -> 2.10.0
+Date: Mon, 04 Nov 2024 18:11:08 +0000
+Message-ID: <352059.c2455387583@nixpkgs.nixlore.dev>
+In-Reply-To: <352059@nixpkgs.nixlore.dev>
+References: <352059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352349#issuecomment-2455165114
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352059#issuecomment-2455387583
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah tracee has been busted for a bit. I've tried fixing it and updating for ZHF but the way they load libbpf has changed quite significantly meaning my patch to load our libbpf needs to change significantly :cry:
+Result of `nixpkgs-review pr 352059` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.easy-thumbnails
+- python311Packages.easy-thumbnails.dist
+- python312Packages.easy-thumbnails
+- python312Packages.easy-thumbnails.dist

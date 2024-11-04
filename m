@@ -1,53 +1,127 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dua: 2.29.2 -> 2.29.4
-Date: Mon, 04 Nov 2024 08:35:22 +0000
-Message-ID: <353603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dua: move to by-name
+Date: Mon, 04 Nov 2024 08:35:23 +0000
+Message-ID: <353603.patch.1ad791cca79c@nixpkgs.nixlore.dev>
+In-Reply-To: <353603@nixpkgs.nixlore.dev>
+References: <353603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353603/commits/1ad791cca79ca630d81e27b222e5a54a5a5447f8
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changelog: https://github.com/Byron/dua-cli/blob/v2.29.4/CHANGELOG.md
-
-- **dua: move to by-name**
-- **dua: format**
-- **dua: 2.29.2 -> 2.29.4**
-
-cc @killercup @figsoda
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/du/dua/package.nix | 40 +++++++++++++++++++++++++++++++++
+ pkgs/tools/misc/dua/default.nix | 40 ---------------------------------
+ pkgs/top-level/all-packages.nix |  2 --
+ 3 files changed, 40 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/by-name/du/dua/package.nix
+ delete mode 100644 pkgs/tools/misc/dua/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353603
-base-commit: fe6dfbe5529a85a26b737ce0a09e01bfbd4ca6b9
+diff --git a/pkgs/by-name/du/dua/package.nix b/pkgs/by-name/du/dua/package.nix
+new file mode 100644
+index 000000000000..67a897403bd7
+--- /dev/null
++++ b/pkgs/by-name/du/dua/package.nix
+@@ -0,0 +1,40 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, stdenv
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "dua";
++  version = "2.29.3";
++
++  src = fetchFromGitHub {
++    owner = "Byron";
++    repo = "dua-cli";
++    rev = "v${version}";
++    hash = "sha256-cxMims1b4zOmpRZSn9rovUCnUT66omgNYjDJWuIDnSk=";
++    # Remove unicode file names which leads to different checksums on HFS+
++    # vs. other filesystems because of unicode normalisation.
++    postFetch = ''
++      rm -r $out/tests/fixtures
++    '';
++  };
++
++  cargoHash = "sha256-/7A1XW6EbOQpXeAlsOe1YoY6MdBQ3kC98TTBMs3Zfy8=";
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.apple_sdk.frameworks.Foundation
++  ];
++
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Tool to conveniently learn about the disk usage of directories";
++    homepage = "https://github.com/Byron/dua-cli";
++    changelog = "https://github.com/Byron/dua-cli/blob/v${version}/CHANGELOG.md";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ figsoda killercup ];
++    mainProgram = "dua";
++  };
++}
+diff --git a/pkgs/tools/misc/dua/default.nix b/pkgs/tools/misc/dua/default.nix
+deleted file mode 100644
+index 67a897403bd7..000000000000
+--- a/pkgs/tools/misc/dua/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, stdenv
+-, darwin
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "dua";
+-  version = "2.29.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "Byron";
+-    repo = "dua-cli";
+-    rev = "v${version}";
+-    hash = "sha256-cxMims1b4zOmpRZSn9rovUCnUT66omgNYjDJWuIDnSk=";
+-    # Remove unicode file names which leads to different checksums on HFS+
+-    # vs. other filesystems because of unicode normalisation.
+-    postFetch = ''
+-      rm -r $out/tests/fixtures
+-    '';
+-  };
+-
+-  cargoHash = "sha256-/7A1XW6EbOQpXeAlsOe1YoY6MdBQ3kC98TTBMs3Zfy8=";
+-
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk.frameworks.Foundation
+-  ];
+-
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "Tool to conveniently learn about the disk usage of directories";
+-    homepage = "https://github.com/Byron/dua-cli";
+-    changelog = "https://github.com/Byron/dua-cli/blob/v${version}/CHANGELOG.md";
+-    license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ figsoda killercup ];
+-    mainProgram = "dua";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 55968eed1355..f1ec0d5c3280 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4704,8 +4704,6 @@ with pkgs;
+ 
+   dtrx = callPackage ../tools/compression/dtrx { };
+ 
+-  dua = callPackage ../tools/misc/dua { };
+-
+   duf = callPackage ../tools/misc/duf { };
+ 
+   dum = callPackage ../development/tools/dum { };

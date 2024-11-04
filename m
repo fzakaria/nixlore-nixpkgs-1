@@ -1,31 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "x86pup" <x86pup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ssh-mitm: 4.1.1 -> 5.0.0, python312Packages.appimage: init at 1.0.0
-Date: Mon, 04 Nov 2024 20:42:51 +0000
-Message-ID: <353704.c2455663331@nixpkgs.nixlore.dev>
-In-Reply-To: <353704@nixpkgs.nixlore.dev>
-References: <353704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/conduwuit: init
+Date: Mon, 04 Nov 2024 20:44:30 +0000
+Message-ID: <353651.rc1828359930@nixpkgs.nixlore.dev>
+In-Reply-To: <353651.patch.5161dce85569@nixpkgs.nixlore.dev>
+References: <353651@nixpkgs.nixlore.dev> <353651.patch.5161dce85569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353704#issuecomment-2455663331
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353651#discussion_r1828359930
+X-GitHub-Login: x86pup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/matrix/conduwuit.nix b/nixos/modules/services/matrix/conduwuit.nix
+> @@ -0,0 +1,165 @@
+> [...]
+> +          "AF_INET6"
+> +        ];
+> +        RestrictNamespaces = true;
+> +        RestrictRealtime = true;
+> +        SystemCallArchitectures = "native";
+> +        SystemCallFilter = [
+> +          "@system-service"
+> +          "~@privileged"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I recommend this syscall filter which is more secure, and I've identified `@resources` to be required as well. (from https://github.com/girlbossceo/conduwuit/blob/main/debian/conduwuit.service#L45-L47)
 
-Command: `nixpkgs-review pr 353704`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python311Packages.appimage
-- python311Packages.appimage.dist
-- python312Packages.appimage
-- python312Packages.appimage.dist
-- ssh-mitm
-- ssh-mitm.dist
+```
+SystemCallArchitectures=native
+SystemCallFilter=@system-service @resources
+SystemCallFilter=~@clock @debug @module @mount @reboot @swap @cpu-emulation @obsolete @timer @chown @setuid @privileged @keyring @ipc
+```

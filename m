@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_2: 3.2.4 -> 3.2.5
-Date: Mon, 04 Nov 2024 19:27:55 +0000
-Message-ID: <352560.merged.1730748475@nixpkgs.nixlore.dev>
-In-Reply-To: <352560@nixpkgs.nixlore.dev>
-References: <352560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal: 8 -> 9
+Date: Mon, 04 Nov 2024 19:28:47 +0000
+Message-ID: <352922.c2455530552@nixpkgs.nixlore.dev>
+In-Reply-To: <352922@nixpkgs.nixlore.dev>
+References: <352922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352922#issuecomment-2455530552
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f42eff1defa62cd751cba0988069b9e08dc475f.
+Oh nose, sorry about that. Let me know if you want me to revert this.

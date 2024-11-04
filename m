@@ -1,52 +1,29 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bruno: switch to apple-sdk_11
-Date: Mon, 04 Nov 2024 22:32:56 +0000
-Message-ID: <353723.patch.a685fde6db96@nixpkgs.nixlore.dev>
-In-Reply-To: <353723@nixpkgs.nixlore.dev>
-References: <353723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.org-xlatex: fix xwidgets dependency
+Date: Mon, 04 Nov 2024 22:34:05 +0000
+Message-ID: <353716.r2414267172@nixpkgs.nixlore.dev>
+In-Reply-To: <353716@nixpkgs.nixlore.dev>
+References: <353716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353723/commits/a685fde6db96c5cc91484b123e71bb514030ff23
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353716#pullrequestreview-2414267172
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/bruno/package.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
-index 5fab6f71d493..72d8c643b40c 100644
---- a/pkgs/by-name/br/bruno/package.nix
-+++ b/pkgs/by-name/br/bruno/package.nix
-@@ -14,17 +14,10 @@
-   cairo,
-   pango,
-   npm-lockfile-fix,
--  overrideSDK,
--  darwin,
-+  apple-sdk_11,
- }:
- 
--let
--  # fix for: https://github.com/NixOS/nixpkgs/issues/272156
--  buildNpmPackage' = buildNpmPackage.override {
--    stdenv = if stdenv.hostPlatform.isDarwin then overrideSDK stdenv "11.0" else stdenv;
--  };
--in
--buildNpmPackage' rec {
-+buildNpmPackage rec {
-   pname = "bruno";
-   version = "1.34.0";
- 
-@@ -59,7 +52,8 @@ buildNpmPackage' rec {
-       pango
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      darwin.apple_sdk_11_0.frameworks.CoreText
-+      # fix for: https://github.com/NixOS/nixpkgs/issues/272156
-+      apple-sdk_11
-     ];
- 
-   desktopItems = [
+Thanks for you contribution!
+
+---
+
+Like Haskell and Python, each Emacs favor has its own Emacs lisp package set which can be accessed by the `.pkgs` attrubute.  For example, the Emacs package set for `pkgs.emacs` is `pkgs.emacs.pkgs` and the Emacs package set for `pkgs.emacs-nox` is `pkgs.emacs-nox.pkgs`.
+
+Each package set is built bythe corresponding Emacs favor.  For example, packages in `pkgs.emacs-nox.pkgs` are all built by `pkgs.emacs-nox`.
+
+Currently, only one specific Emacs lisp package set is built on hydra, that is `pkgs.emacs.pkgs`.  `pkgs.emacs` does not enable Xwidgets, so `org-xlatex` fails.  This failure is intended and should not be "fixed".
+
+---
+
+One possible improvement is to automatically mark those affected packages as broken.  It is easy to do.  I have not done it because currently it is not a big issue because only `org-xlatex` is affected.

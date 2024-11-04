@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] git-fast-export: 221024 -> 231118
-Date: Mon, 04 Nov 2024 12:12:19 +0000
-Message-ID: <353612.r2412905456@nixpkgs.nixlore.dev>
-In-Reply-To: <353612@nixpkgs.nixlore.dev>
-References: <353612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grim: Limit meta.platforms to linux
+Date: Mon, 04 Nov 2024 12:13:40 +0000
+Message-ID: <353594.r2412908065@nixpkgs.nixlore.dev>
+In-Reply-To: <353594@nixpkgs.nixlore.dev>
+References: <353594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353612#pullrequestreview-2412905456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353594#pullrequestreview-2412908065
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

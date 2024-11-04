@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt6ct not detecting installed qt styles
-Date: Sun, 03 Nov 2024 22:23:28 +0000
-Message-ID: <350514.c2453598823@nixpkgs.nixlore.dev>
-In-Reply-To: <350514@nixpkgs.nixlore.dev>
-References: <350514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloudPackages.apps.files_mindmap: init at 0.0.30
+Date: Mon, 04 Nov 2024 00:12:42 +0000
+Message-ID: <350493.merged.1730679162@nixpkgs.nixlore.dev>
+In-Reply-To: <350493@nixpkgs.nixlore.dev>
+References: <350493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350514#issuecomment-2453598823
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350493
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/kde-qt-theming-doesnt-work-on-sway/55455/1
+Merged into master as 79ab1685e0477c1c6dfe42d620b91046a625764a.

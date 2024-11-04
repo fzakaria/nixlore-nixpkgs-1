@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {bintools-wrapper,cc-wrapper}: factor out Darwin SDK logic, allow paths relative to the Darwin SDK
-Date: Mon, 04 Nov 2024 20:44:01 +0000
-Message-ID: <351315.c2455665312@nixpkgs.nixlore.dev>
-In-Reply-To: <351315@nixpkgs.nixlore.dev>
-References: <351315@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_bintools-wrapper:_fix_late=E2=80=90bound_comman?= =?utf-8?q?d_references?=
+Date: Mon, 04 Nov 2024 20:44:02 +0000
+Message-ID: <351531.c2455665334@nixpkgs.nixlore.dev>
+In-Reply-To: <351531@nixpkgs.nixlore.dev>
+References: <351531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351315#issuecomment-2455665312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351531#issuecomment-2455665334
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

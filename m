@@ -1,30 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
-Date: Mon, 04 Nov 2024 09:10:32 +0000
-Message-ID: <353513.rc1827407150@nixpkgs.nixlore.dev>
-In-Reply-To: <353513@nixpkgs.nixlore.dev>
-References: <353513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bump signal export to 3.2.2
+Date: Mon, 04 Nov 2024 09:16:05 +0000
+Message-ID: <353086.r2412538086@nixpkgs.nixlore.dev>
+In-Reply-To: <353086@nixpkgs.nixlore.dev>
+References: <353086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#discussion_r1827407150
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353086#pullrequestreview-2412538086
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-render-docs/src/tests/test_redirects.py b/pkgs/tools/nix/nixos-render-docs/src/tests/test_redirects.py
-> @@ -0,0 +1,184 @@
-> [...]
-> +            "const redirects = REDIRECTS_PLACEHOLDER;",
-> +        )
-> +
-> +        self.assertEqual(redirects.get_client_redirects("index.html"), "const redirects = {};")
-> +
-> +        result = redirects.get_client_redirects("foo.html")
-> +        expected_redirects = {'some-section': 'foo.html#foo'}
-> +        expected_script = f"const redirects = {json.dumps(expected_redirects)};"
+Approved.
 
-```suggestion
-        expected_script = f"const redirects = {json.dumps(expected_redirects)};"
-        self.assertEqual(result, expected_script)
-```
+Reviewed-by: phaer <phaer@users.noreply.github.com>

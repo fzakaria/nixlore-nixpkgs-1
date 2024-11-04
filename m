@@ -1,37 +1,30 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] perlPackages.SysVirt: 10.2.0 -> 10.9.0
-Date: Mon, 04 Nov 2024 19:12:07 +0000
-Message-ID: <353684.patch.df6ffb01522b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] virt-manager: disable testCLI0263virt_xml
+Date: Mon, 04 Nov 2024 19:12:08 +0000
+Message-ID: <353684.patch.a96052fe5ffb@nixpkgs.nixlore.dev>
 In-Reply-To: <353684@nixpkgs.nixlore.dev>
 References: <353684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353684/commits/df6ffb01522b802fc69c4550bbf240baac2e92c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353684/commits/a96052fe5ffbfdf15287c8d5632947571b2402a4
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/virtualization/virt-manager/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6b709ce625f0..fa15b777e3a5 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -24077,12 +24077,12 @@ with self; {
+diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
+index 8546f64a55b0..d7e07ed311a3 100644
+--- a/pkgs/applications/virtualization/virt-manager/default.nix
++++ b/pkgs/applications/virtualization/virt-manager/default.nix
+@@ -97,6 +97,7 @@ python3.pkgs.buildPythonApplication rec {
+     "test_misc_nonpredicatble_generate"
+     "test_disk_dir_searchable"  # does something strange with permissions
+     "testCLI0001virt_install_many_devices"  # expects /var to exist
++    "testCLI0263virt_xml"  # depends on a specific libvirt version
+   ];
  
-   SysVirt = buildPerlModule rec {
-     pname = "Sys-Virt";
--    version = "10.2.0";
-+    version = "10.9.0";
-     src = fetchFromGitLab {
-       owner = "libvirt";
-       repo = "libvirt-perl";
-       rev = "v${version}";
--      hash = "sha256-xpgZeXk9QefqbBMsvcMh/Cg/XFGEiVi3FbU/jBbSIr0=";
-+      hash = "sha256-g2HH9Ep5cAa4qXo9/MKJmxeive6oqHQEX9C8qY+u2g4=";
-     };
-     nativeBuildInputs = [ pkgs.pkg-config ];
-     buildInputs = [ pkgs.libvirt CPANChanges TestPod TestPodCoverage XMLXPath ];
+   preCheck = ''

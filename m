@@ -1,64 +1,62 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.cached-property: 1.5.2 -> 2.0.1
-Date: Mon, 04 Nov 2024 14:18:20 +0000
-Message-ID: <353650.patch.048a4c555680@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.cached-property: refactor
+Date: Mon, 04 Nov 2024 14:18:21 +0000
+Message-ID: <353650.patch.dea67ca8b004@nixpkgs.nixlore.dev>
 In-Reply-To: <353650@nixpkgs.nixlore.dev>
 References: <353650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353650/commits/048a4c555680f2151a28ebc99b6188cb885bec7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353650/commits/dea67ca8b004a7a874075b5294e7572817f6591d
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pydanny/cached-property/compare/refs/tags/1.5.2...2.0.1
-
-Changelog: https://github.com/pydanny/cached-property/releases/tag/2.0.1
 ---
- .../python-modules/cached-property/default.nix   | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ .../python-modules/cached-property/default.nix         | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cached-property/default.nix b/pkgs/development/python-modules/cached-property/default.nix
-index aab264724162..9d09b6b675e6 100644
+index 9d09b6b675e6..26b483e48c4d 100644
 --- a/pkgs/development/python-modules/cached-property/default.nix
 +++ b/pkgs/development/python-modules/cached-property/default.nix
-@@ -2,7 +2,6 @@
+@@ -2,6 +2,7 @@
    lib,
    buildPythonPackage,
    fetchFromGitHub,
--  fetchpatch,
++  setuptools,
    pytestCheckHook,
    freezegun,
    pythonOlder,
-@@ -10,27 +9,18 @@
- 
+@@ -10,18 +11,20 @@
  buildPythonPackage rec {
    pname = "cached-property";
--  version = "1.5.2";
-+  version = "2.0.1";
-   format = "setuptools";
+   version = "2.0.1";
+-  format = "setuptools";
++  pyproject = true;
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
      owner = "pydanny";
-     repo = pname;
+-    repo = pname;
++    repo = "cached-property";
      rev = "refs/tags/${version}";
--    hash = "sha256-DGI8FaEjFd2bDeBDKcA0zDCE+5I6meapVNZgycE1gzs=";
-+    hash = "sha256-sOThFJs18DR9aBgIpqkORU4iRmhCVKehyM3DLYUt/Wc=";
+     hash = "sha256-sOThFJs18DR9aBgIpqkORU4iRmhCVKehyM3DLYUt/Wc=";
    };
  
--  patches = [
--    # Don't use asyncio.coroutine if it's not available, https://github.com/pydanny/cached-property/pull/267
--    (fetchpatch {
--      name = "asyncio-coroutine.patch";
--      url = "https://github.com/pydanny/cached-property/commit/297031687679762849dedeaf24aa3a19116f095b.patch";
--      hash = "sha256-qolrUdaX7db4hE125Lt9ICmPNYsD/uBmQrdO4q5NG3c=";
--    })
--  ];
--
-   checkInputs = [
+-  checkInputs = [
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [
      pytestCheckHook
      freezegun
+   ];
+@@ -38,7 +41,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/pydanny/cached-property";
+     changelog = "https://github.com/pydanny/cached-property/releases/tag/${version}";
+     license = licenses.bsd3;
+-    platforms = platforms.unix;
+     maintainers = with maintainers; [ ericsagnes ];
+   };
+ }

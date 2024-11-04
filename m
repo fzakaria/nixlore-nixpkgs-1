@@ -1,15 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqbit: 6.0.0 -> 7.0.1
-Date: Mon, 04 Nov 2024 16:22:12 +0000
-Message-ID: <350989.c2455148418@nixpkgs.nixlore.dev>
-In-Reply-To: <350989@nixpkgs.nixlore.dev>
-References: <350989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.openrazer: 3.8.0 -> 3.9.0
+Date: Mon, 04 Nov 2024 16:51:43 +0000
+Message-ID: <350920.merged.1730739103@nixpkgs.nixlore.dev>
+In-Reply-To: <350920@nixpkgs.nixlore.dev>
+References: <350920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350989#issuecomment-2455148418
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350920
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cafkafk Wanna try and approve as well?
+Merged into master as 8b845050fd4b9a96223e712e25fdd6a7f80b3040.

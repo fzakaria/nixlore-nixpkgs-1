@@ -1,27 +1,27 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: revise Darwin SDK documentation
-Date: Mon, 04 Nov 2024 23:08:01 +0000
-Message-ID: <353439.rc1828517363@nixpkgs.nixlore.dev>
-In-Reply-To: <353439.rc1827027918@nixpkgs.nixlore.dev>
-References: <353439@nixpkgs.nixlore.dev> <353439.rc1827027918@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2024 23:37:53 +0000
+Message-ID: <353439.rc1828539096@nixpkgs.nixlore.dev>
+In-Reply-To: <353439.rc1827028476@nixpkgs.nixlore.dev>
+References: <353439@nixpkgs.nixlore.dev> <353439.rc1827028476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353439#discussion_r1828517363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353439#discussion_r1828539096
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
-> @@ -2,21 +2,22 @@
+> @@ -59,79 +57,59 @@ Some common issues when packaging software for Darwin:
 > [...]
-> +To reiterate: you usually don’t have to worry about this stuff. Start with writing your derivation as if everything is already set up for you (because in most cases it already is). If you run into issues or failures, continue reading below for how to deal with the most common issues you may encounter.
-> +
-> +### Darwin Issue Troubleshooting
+> -- Multiple SDKs are available for use in nixpkgs. Each platform has a default SDK (10.12.2 for x86_64-darwin and 11.3 for aarch64-darwin), which is available as the `apple-sdk` package.
+> +#### Package requires a non-default SDK or fails to build due to missing frameworks or symbols
 >  
-> -- On Darwin, libraries are linked using absolute paths, libraries are resolved by their `install_name` at link time. Sometimes packages won’t set this correctly causing the library lookups to fail at runtime. This can be fixed by adding extra linker flags or by running `install_name_tool -id` during the `fixupPhase`.
-> +#### Library install name issues
-> +
-> +Libraries on Darwin are usually linked with absolute paths. This is determiend by something called an “install name”, which is resolved at link time. Sometimes packages will not set this correctly, causing binaries linking to it not to find their libraries at runtime. This can be fixed by adding extra linker flags or by using `install_name_tool` to set it in `fixupPhase`.
+> -  The SDK provides the necessary headers and text-based stubs to link common frameworks and libraries (such as libSystem, which is effectively Darwin’s libc). Projects will sometimes indicate which SDK to use by the Xcode version. As a rule of thumb, subtract one from the Xcode version to get the available SDK in nixpkgs.
+> +In some cases, you may have to use a non-default SDK. This can happen when a package requires APIs that are not present in the default SDK. For example, Metal Performance Shaders were added in macOS 12. If the default SDK is 11.3, then a package that requires Metal Performance Shaders will fail to build due to missing frameworks and symbols.
+>  
+> -  The `DEVELOPER_DIR` variable in the build environment has the path to the SDK in the build environment. The `SDKROOT` variable there contains a sysroot with the framework, header, and library paths. You can reference an SDK’s sysroot from Nix using the `sdkroot` attribute on the SDK package. Note that it is preferable to use `SDKROOT` because the latter will be resolved to the highest SDK version of any available to your derivation.
+> +To use a non-default SDK, add it to your derivation’s `buildInputs`. If your derivation needs a non-default SDK at build time (e.g., for a `depsBuildBuild` compiler), see the cross-compilation documentation for which input you should use.
 
-I added a mention of `fixDarwinDylibNames` to the documentation in the install name section, which I moved to the end of the troubleshooting section.
+I added an example for the normal SDK override.

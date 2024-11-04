@@ -1,34 +1,22 @@
-From: "Sam Rose" <samuel@supabase.io>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: request to join postgres team
-Date: Mon, 04 Nov 2024 17:08:32 +0000
-Message-ID: <353673.patch.bae40fde999b@nixpkgs.nixlore.dev>
-In-Reply-To: <353673@nixpkgs.nixlore.dev>
-References: <353673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.subliminal: mark as not broken
+Date: Mon, 04 Nov 2024 17:12:25 +0000
+Message-ID: <353672.c2455265071@nixpkgs.nixlore.dev>
+In-Reply-To: <353672@nixpkgs.nixlore.dev>
+References: <353672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353673/commits/bae40fde999b2553b2d7711db5c858d3d71d8779
-X-GitHub-Login: samrose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353672#issuecomment-2455265071
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 3b041aab6d0c..8c13341ace6a 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -845,7 +845,10 @@ with lib.maintainers;
-   };
- 
-   postgres = {
--    members = [ thoughtpolice ];
-+    members = [
-+      samrose
-+      thoughtpolice
-+    ];
-     scope = "Maintain the PostgreSQL package and plugins along with the NixOS module.";
-     shortName = "PostgreSQL";
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353672`
+
+---
+### `x86_64-linux`

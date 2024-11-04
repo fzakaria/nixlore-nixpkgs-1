@@ -1,15 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] raycast: 1.84.2 -> 1.84.8, move to pkgs/by-name
-Date: Mon, 04 Nov 2024 15:55:41 +0000
-Message-ID: <352954.closed.1730735741@nixpkgs.nixlore.dev>
-In-Reply-To: <352954@nixpkgs.nixlore.dev>
-References: <352954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bubblewrap: 0.10.0 -> 0.11.0
+Date: Mon, 04 Nov 2024 15:55:53 +0000
+Message-ID: <352564.c2455084104@nixpkgs.nixlore.dev>
+In-Reply-To: <352564@nixpkgs.nixlore.dev>
+References: <352564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352954
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352564#issuecomment-2455084104
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build xdg-desktop-portal-gtk

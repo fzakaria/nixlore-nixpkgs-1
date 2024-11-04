@@ -1,89 +1,59 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3Packages.hikari
-Date: Mon, 04 Nov 2024 19:25:07 +0000
-Message-ID: <353691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/stdenv/freebsd: update x86_64-unknown-freebsd bootstrap-files
+Date: Mon, 04 Nov 2024 19:25:16 +0000
+Message-ID: <353692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353691
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353692
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+@rhelmot told me to upload new tarballs so they include fixes not present in the current version.
 
-Steps to reproduce the behavior:
-1.  get a recent master
-2. nix build .#python3Packages.hikari
+sha256sum of files to be uploaded:
 
-### Build log
-See https://hydra.nixos.org/build/276680955
-```
-[...]
-============================= test session starts ==============================
-platform linux -- Python 3.11.10, pytest-8.3.3, pluggy-1.5.0
-Using --randomly-seed=2222187566
-rootdir: /build/source
-configfile: pyproject.toml
-plugins: asyncio-0.23.8, cov-nixpkgs-stub-1.0.0, pytest_randomly-3.13.0
-asyncio: mode=Mode.STRICT
-collected 3563 items                                                           
-INTERNALERROR> Traceback (most recent call last):
-INTERNALERROR>   File "/nix/store/bbvmyfhblj6ilf2yiik2cch5ark4imry-python3.11-pytest-8.3.3/lib/python3.11/site-packages/_pytest/main.py", line 283, in wrap_session
-INTERNALERROR>     session.exitstatus = doit(config, session) or 0
-INTERNALERROR>                          ^^^^^^^^^^^^^^^^^^^^^
-INTERNALERROR>   File "/nix/store/bbvmyfhblj6ilf2yiik2cch5ark4imry-python3.11-pytest-8.3.3/lib/python3.11/site-packages/_pytest/main.py", line 336, in _main
-INTERNALERROR>     config.hook.pytest_collection(session=session)
-INTERNALERROR>   File "/nix/store/4salglmd2wxr0giw6f48qrqm15srrkzj-python3.11-pluggy-1.5.0/lib/python3.11/site-packages/pluggy/_hooks.py", line 513, in __call__
-INTERNALERROR>     return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
-INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-INTERNALERROR>   File "/nix/store/4salglmd2wxr0giw6f48qrqm15srrkzj-python3.11-pluggy-1.5.0/lib/python3.11/site-packages/pluggy/_manager.py", line 120, in _hookexec
-INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
-INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-INTERNALERROR>   File "/nix/store/4salglmd2wxr0giw6f48qrqm15srrkzj-python3.11-pluggy-1.5.0/lib/python3.11/site-packages/pluggy/_callers.py", line 139, in _multicall
-INTERNALERROR>     raise exception.with_traceback(exception.__traceback__)
-INTERNALERROR>   File "/nix/store/4salglmd2wxr0giw6f48qrqm15srrkzj-python3.11-pluggy-1.5.0/lib/python3.11/site-packages/pluggy/_callers.py", line 122, in _multicall
-INTERNALERROR>     teardown.throw(exception)  # type: ignore[union-attr]
-INTERNALERROR>     ^^^^^^^^^^^^^^^^^^^^^^^^^
-INTERNALERROR>   File "/nix/store/bbvmyfhblj6ilf2yiik2cch5ark4imry-python3.11-pytest-8.3.3/lib/python3.11/site-packages/_pytest/logging.py", line 790, in pytest_collection
-INTERNALERROR>     return (yield)
-INTERNALERROR>             ^^^^^
-INTERNALERROR>   File "/nix/store/4salglmd2wxr0giw6f48qrqm15srrkzj-python3.11-pluggy-1.5.0/lib/python3.11/site-packages/pluggy/_callers.py", line 122, in _multicall
-INTERNALERROR>     teardown.throw(exception)  # type: ignore[union-attr]
-INTERNALERROR>     ^^^^^^^^^^^^^^^^^^^^^^^^^
-INTERNALERROR>   File "/nix/store/bbvmyfhblj6ilf2yiik2cch5ark4imry-python3.11-pytest-8.3.3/lib/python3.11/site-packages/_pytest/warnings.py", line 121, in pytest_collection
-INTERNALERROR>     return (yield)
-INTERNALERROR>             ^^^^^
-INTERNALERROR>   File "/nix/store/4salglmd2wxr0giw6f48qrqm15srrkzj-python3.11-pluggy-1.5.0/lib/python3.11/site-packages/pluggy/_callers.py", line 124, in _multicall
-INTERNALERROR>     teardown.send(result)  # type: ignore[union-attr]
-INTERNALERROR>     ^^^^^^^^^^^^^^^^^^^^^
-INTERNALERROR>   File "/nix/store/bbvmyfhblj6ilf2yiik2cch5ark4imry-python3.11-pytest-8.3.3/lib/python3.11/site-packages/_pytest/config/__init__.py", line 1419, in pytest_collection
-INTERNALERROR>     self._validate_config_options()
-INTERNALERROR>   File "/nix/store/bbvmyfhblj6ilf2yiik2cch5ark4imry-python3.11-pytest-8.3.3/lib/python3.11/site-packages/_pytest/config/__init__.py", line 1441, in _validate_config_options
-INTERNALERROR>     self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
-INTERNALERROR>   File "/nix/store/bbvmyfhblj6ilf2yiik2cch5ark4imry-python3.11-pytest-8.3.3/lib/python3.11/site-packages/_pytest/config/__init__.py", line 1480, in _warn_or_fail_if_strict
-INTERNALERROR>     self.issue_config_time_warning(PytestConfigWarning(message), stacklevel=3)
-INTERNALERROR>   File "/nix/store/bbvmyfhblj6ilf2yiik2cch5ark4imry-python3.11-pytest-8.3.3/lib/python3.11/site-packages/_pytest/config/__init__.py", line 1532, in issue_config_time_warning
-INTERNALERROR>     warnings.warn(warning, stacklevel=stacklevel)
-INTERNALERROR>   File "/build/source/tests/hikari/__init__.py", line 80, in warn
-INTERNALERROR>     _warn(*args, **kwargs)
-INTERNALERROR> pytest.PytestConfigWarning: Unknown config option: asyncio_default_fixture_loop_scope
-```
-### Additional context
+$ sha256sum /nix/store/yy36y5s9i4wl768imwfn112sb7w3pyk8-build/on-server/* a072dd769596c1efe2c58b9fde141f986ac6ba2c45dfe1bc1c29be07b8370b36  /nix/store/yy36y5s9i4wl768imwfn112sb7w3pyk8-build/on-server/bootstrap-tools.tar.xz 71ff3ba54f0741355948f403db95f2c54ae3b69dd39f991fdad17ae5ab623a77  /nix/store/yy36y5s9i4wl768imwfn112sb7w3pyk8-build/on-server/unpack.nar.xz
 
-Add any other context about the problem here.
+Suggested commands to upload files to 'tarballs.nixos.org':
 
-### Notify maintainers
-@tomodachi94  @sigmanificient
+    $ nix-store --realize /nix/store/yy36y5s9i4wl768imwfn112sb7w3pyk8-build
+    $ aws s3 cp --recursive --acl public-read /nix/store/yy36y5s9i4wl768imwfn112sb7w3pyk8-build/on-server/ s3://nixpkgs-tarballs/stdenv/x86_64-unknown-freebsd/b92edf1104c47016385e85c87c2d953cf5cd2f98
+    $ aws s3 cp --recursive s3://nixpkgs-tarballs/stdenv/x86_64-unknown-freebsd/b92edf1104c47016385e85c87c2d953cf5cd2f98 ./
+    $ sha256sum bootstrap-tools.tar.xz unpack.nar.xz
+    $ sha256sum /nix/store/yy36y5s9i4wl768imwfn112sb7w3pyk8-build/on-server/*
 
-### Metadata
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/353691
+GitHub: https://github.com/NixOS/nixpkgs/pull/353692
+base-commit: 05e26cb37392ea4f706b3220ef7b017a7a4aa57d

@@ -1,17 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] less: Fix withSecure regression
-Date: Mon, 04 Nov 2024 16:28:14 +0000
-Message-ID: <352298.c2455162460@nixpkgs.nixlore.dev>
-In-Reply-To: <352298@nixpkgs.nixlore.dev>
-References: <352298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: 1.4.6 -> 1.4.7
+Date: Mon, 04 Nov 2024 16:29:26 +0000
+Message-ID: <352349.c2455165114@nixpkgs.nixlore.dev>
+In-Reply-To: <352349@nixpkgs.nixlore.dev>
+References: <352349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352298#issuecomment-2455162460
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352349#issuecomment-2455165114
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like `darwin.file_cmds` depends on `less`, and causes massive rebuild, @reckenrode anything we can do to avoid this?
-
-Looks like this was moved to staging, which is what my recommendation would have been. I don’t know why ofborg thinks there are so few Darwin rebuilds if it will rebuild all of `haskellPackages`.
+yeah tracee has been busted for a bit. I've tried fixing it and updating for ZHF but the way they load libbpf has changed quite significantly meaning my patch to load our libbpf needs to change significantly :cry:

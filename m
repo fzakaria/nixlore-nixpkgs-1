@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portaudio: apple-sdk migration
-Date: Mon, 04 Nov 2024 07:12:38 +0000
-Message-ID: <353078.c2453960514@nixpkgs.nixlore.dev>
-In-Reply-To: <353078@nixpkgs.nixlore.dev>
-References: <353078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: revise Darwin SDK documentation
+Date: Mon, 04 Nov 2024 07:14:32 +0000
+Message-ID: <353439.rc1827271784@nixpkgs.nixlore.dev>
+In-Reply-To: <353439.patch.b8b4cdc90390@nixpkgs.nixlore.dev>
+References: <353439@nixpkgs.nixlore.dev> <353439.patch.b8b4cdc90390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353078#issuecomment-2453960514
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353439#discussion_r1827271784
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI is not green. Errors seem to be related to musescore after all..
+> diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
+> @@ -59,79 +57,59 @@ Some common issues when packaging software for Darwin:
+> [...]
+> -    '';
+> -  }
+> -  ```
+> +When determining whether to use a non-default SDK, consider the following:
+>  
+> -  The following is a list of Xcode versions, the SDK version in nixpkgs, and the attribute to use to add it. Generally, only the last SDK release for a major version is packaged (each _x_ in 10._x_ until 10.15 is considered a major version).
+> +- Try building your derivation with the default SDK. If it works, you’re done.
+> +- If the package specifies a specific version, use that. See below for how to map Xcode version to SDK version.
+
+Maybe some hints for the most common ways/places a project defines the SDK version?

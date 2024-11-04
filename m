@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_jdk_21_=E2=86=92_23?=
-Date: Mon, 04 Nov 2024 02:08:01 +0000
-Message-ID: <345220.closed.1730686081@nixpkgs.nixlore.dev>
-In-Reply-To: <345220@nixpkgs.nixlore.dev>
-References: <345220@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_oh-my-posh_23.12.0_=E2=86=92_23.20.3?=
+Date: Mon, 04 Nov 2024 06:41:30 +0000
+Message-ID: <345221.c2453923775@nixpkgs.nixlore.dev>
+In-Reply-To: <345221@nixpkgs.nixlore.dev>
+References: <345221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345220
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345221#issuecomment-2453923775
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Saw it got updated by #351256, closing because it resolves this issue!

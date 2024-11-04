@@ -1,33 +1,48 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] license-compliance-hook: init
-Date: Mon, 04 Nov 2024 22:04:58 +0000
-Message-ID: <353697.c2455794846@nixpkgs.nixlore.dev>
-In-Reply-To: <353697@nixpkgs.nixlore.dev>
-References: <353697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] obsidian: 1.7.4 -> 1.7.5
+Date: Mon, 04 Nov 2024 22:08:20 +0000
+Message-ID: <353717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353697#issuecomment-2455794846
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353717
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes it does:
-> 
-> ```nix
->   includeLicenses = {
->     MIT = "LICENSE";
->   };
-> ```
+- https://obsidian.md/changelog/2024-11-04-desktop-v1.7.5/
+- addresses a deprecation warning omitted due usage of to `convert`
 
-In that case, I‘m not sure how this is meant to really be better than `postInstall = "cp LICENSE $out";`, which indeed would handle the majority of packages, which is why `stdenv` should probably do something like (a more sophisticated version of) it. OTOH, it would not do anything about shipping 500 copies of the GPL on every system, which I thought was the aim here.
+## Things done
 
-> If `meta.licenses` can scale, so can this.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-It doesn’t really: our licence information is frequently inaccurate and even when it’s not outright inaccurate we usually miss many licences from big projects that mix a lot of code from different sources together. That’s why checking the two against each other would be a big benefit.
+---
 
-> Also, this isn't designed to be a permanent solution. This is just designed to be a means to achieve licence compliance until more automated tools can be used to replace it.
+Add a :+1: [reaction] to [pull requests you find important].
 
-I think that the risk any individual package without an actively hostile upstream poses is very minimal; FOSS is generally based on goodwill, and few developers have the desire to take legal action against a Linux distribution making a good‐faith effort to distribute their code. It’s only when you start thinking about the whole tree that the situation looks dodgy, which is why we need solutions that can scale. I really think this is the wrong way to go about approaching the problem.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-FWIW, `lib.licenses.publicDomain` is definitely incorrect for a package of licence texts, which are not machine‐generated at all…
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353717
+base-commit: 3b0d22ff3f442404955ecab1bd614675216f181a

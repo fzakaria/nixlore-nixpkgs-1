@@ -1,17 +1,30 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] license-compliance-hook: init
-Date: Mon, 04 Nov 2024 19:57:34 +0000
-Message-ID: <353697.c2455585712@nixpkgs.nixlore.dev>
-In-Reply-To: <353697@nixpkgs.nixlore.dev>
-References: <353697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.monzopy: 1.3.2 -> 1.4.2
+Date: Mon, 04 Nov 2024 19:57:43 +0000
+Message-ID: <353699.c2455585972@nixpkgs.nixlore.dev>
+In-Reply-To: <353699@nixpkgs.nixlore.dev>
+References: <353699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353697#issuecomment-2455585712
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353699#issuecomment-2455585972
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pattern does not work for what is probably the most common case: a `LICENSE` file containing stock licence text like MIT but with the copyright line replaced.
+## `nixpkgs-review` result
 
-I am also not sure that manual per‐package work and specification here will scale. I think what we need to be aiming for is something more like a tool that can detect common licence text, split out the copyright notice lines, and assemble an SBOM‐type document with a link to the appropriate licence text. We could then check this and `meta.licenses` against each other in CI. All the parts for this already exist, but we may have to wire it together somewhat on our end.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353699`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.monzo
+- python311Packages.monzopy
+- python311Packages.monzopy.dist
+- python312Packages.monzopy
+- python312Packages.monzopy.dist

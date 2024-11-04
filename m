@@ -1,22 +1,49 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] playwright: download browsers for darwin
-Date: Mon, 04 Nov 2024 11:15:09 +0000
-Message-ID: <349469.c2454440228@nixpkgs.nixlore.dev>
-In-Reply-To: <349469@nixpkgs.nixlore.dev>
-References: <349469@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2024 11:24:29 +0000
+Message-ID: <349469.rc1827579201@nixpkgs.nixlore.dev>
+In-Reply-To: <349469.rc1821108009@nixpkgs.nixlore.dev>
+References: <349469@nixpkgs.nixlore.dev> <349469.rc1821108009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349469#issuecomment-2454440228
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349469#discussion_r1827579201
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for me on both, `x86_64-linux` and `aarch64-darwin` :tada: (after a tiny rebase)
+> diff --git a/pkgs/development/python-modules/playwright/update.sh b/pkgs/development/python-modules/playwright/update.sh
+> @@ -30,18 +30,38 @@ replace_sha() {
+> [...]
+>  
+>  update_browser() {
+>      name="$1"
+> -    suffix="$2"
+> -    arm64_suffix="${3:-$2-arm64}"
+> +    platform="$2"
+> +    stripRoot="false"
+> +    if [ "$platform" = "darwin" ]; then
 
-Still think `revisionOverrides` would be a good addition, but that could be done in an follow up PR. Another thing we should consider is to wrap `python3.pkgs.playwright` with `PLAYWRIGHT_BROWSERS_PATH` by default. I currently have to specify those manually, i.e.:
+> The current, impure playwright install probably handles revisionOverrides correctly, i.e. downloads a different binary on older macos releases.
 
+Only if nixpkgs binary cache is not used, otherwise browser build for os from nix build machine will be downloaded. 
+
+For now revision overrides really used only for webkit on eol macos versions 
 ```
-export PLAYWRIGHT_BROWSERS_PATH=$(nix build --no-link --print-out-paths .\#legacyPackages.x86_64-linux.playwright-driver.browsers)
-nix run .\#legacyPackages.x86_64-linux.python3.pkgs.playwright -- open nixos.org -b ff
+    "webkit": {
+      "revision": "2083",
+      "revisionOverrides": {
+        "mac10.14": "1446",
+        "mac10.15": "1616",
+        "mac11": "1816",
+        "mac11-arm64": "1816",
+        "mac12": "2009",
+        "mac12-arm64": "2009"
+      },
+      "browserVersion": "18.0"
+    },
 ```
+
+In this pr browser build for macos-14 is used that's why I said that implementing support in the pr won't make any difference. For now I don't even know how to make builds for different macos versions in nix, so supporting overrides for something that can't be built in nixpkgs doesn't make much sense to me.
+
+If you think we should make this deriviation depend on host machine macos version (and know how to implement this) then please let me know, I may consider adding support for this along with revisionOverrides.

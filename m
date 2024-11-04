@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-10-18 -> 2024-11-04
-Date: Mon, 04 Nov 2024 09:35:21 +0000
-Message-ID: <353494.c2454214637@nixpkgs.nixlore.dev>
-In-Reply-To: <353494@nixpkgs.nixlore.dev>
-References: <353494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/stdenv/linux: update armv7l-unknown-linux-gnueabihf bootstrap-files
+Date: Mon, 04 Nov 2024 09:38:15 +0000
+Message-ID: <353425.c2454220514@nixpkgs.nixlore.dev>
+In-Reply-To: <353425@nixpkgs.nixlore.dev>
+References: <353425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353494#issuecomment-2454214637
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353425#issuecomment-2454220514
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, you have conflicts in `vim-plugin-names`.
+> cc @Mic92 for upload, I believe?
+
+Done.

@@ -1,17 +1,26 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portaudio: apple-sdk migration
-Date: Mon, 04 Nov 2024 15:51:29 +0000
-Message-ID: <353078.c2455073089@nixpkgs.nixlore.dev>
-In-Reply-To: <353078@nixpkgs.nixlore.dev>
-References: <353078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyfxa: fix build, add missing dependencies
+Date: Mon, 04 Nov 2024 15:53:21 +0000
+Message-ID: <353315.rc1827966563@nixpkgs.nixlore.dev>
+In-Reply-To: <353315.patch.7d3e3f0d6161@nixpkgs.nixlore.dev>
+References: <353315@nixpkgs.nixlore.dev> <353315.patch.7d3e3f0d6161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353078#issuecomment-2455073089
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353315#discussion_r1827966563
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unlike the old SDK pattern, there’s no risk from having multiple SDKs in your inputs. In fact, the SDK is designed with that situation in mind (because it turns out that it’s impossible to avoid in the general case). If there are multiple ones (from the `stdenv`, propagation, your inputs, etc), the highest version is chosen.
+> diff --git a/pkgs/development/python-modules/pyfxa/default.nix b/pkgs/development/python-modules/pyfxa/default.nix
+> @@ -28,7 +30,10 @@ buildPythonPackage rec {
+>      hash = "sha256-dTsWFWaqX6YypNJz9WSlcxJlYOstmTu2ZgOG3RPSViw=";
+>    };
+>  
+> -  build-system = [ setuptools ];
+> +  build-system = [
+> +    setuptools
 
-So is it possible (as in the musescore case) to build a package using an old SDK and building the dependencies of it with the same old SDK?
+```suggestion
+```
+I don't see that at https://github.com/mozilla/PyFxA/blob/main/pyproject.toml

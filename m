@@ -1,27 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-10-18 -> 2024-11-04
-Date: Mon, 04 Nov 2024 00:59:20 +0000
-Message-ID: <353494.rc1827110237@nixpkgs.nixlore.dev>
-In-Reply-To: <353494.rc1827105413@nixpkgs.nixlore.dev>
-References: <353494@nixpkgs.nixlore.dev> <353494.rc1827105413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: add librist
+Date: Mon, 04 Nov 2024 01:03:38 +0000
+Message-ID: <353473.r2411996240@nixpkgs.nixlore.dev>
+In-Reply-To: <353473@nixpkgs.nixlore.dev>
+References: <353473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353494#discussion_r1827110237
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353473#pullrequestreview-2411996240
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -163,14 +163,71 @@ in
-> [...]
-> -    dependencies = with self; [
-> -      dressing-nvim
-> -      nui-nvim
-> -      nvim-treesitter
-> -      plenary-nvim
-> -    ];
-> -  };
-> +  avante-nvim =
+Approved.
 
-If the lib is built from the same source as the vimPlugin then you could just have the main plugin source get updated in generated.nix and the overrideAttrs in here could do the `avante-nvim-lib` build for the postInstall.
+Sounds good to me then.
+
+The only thing left is to target staging because this will cause a ton of rebuilds as mentioned previously. I confirmed that the merge-base is in staging already, so no rebases are necessary. I'll simply switch it over for you.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

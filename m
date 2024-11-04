@@ -1,17 +1,27 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mihomo: 1.18.9 -> 1.18.10
-Date: Mon, 04 Nov 2024 12:06:39 +0000
-Message-ID: <353480.r2412893937@nixpkgs.nixlore.dev>
-In-Reply-To: <353480@nixpkgs.nixlore.dev>
-References: <353480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] localsend: 1.15.4-unstable-2024-10-26 -> 1.16.1
+Date: Mon, 04 Nov 2024 12:17:01 +0000
+Message-ID: <353481.rc1827640959@nixpkgs.nixlore.dev>
+In-Reply-To: <353481.patch.606ea3756ea7@nixpkgs.nixlore.dev>
+References: <353481@nixpkgs.nixlore.dev> <353481.patch.606ea3756ea7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353480#pullrequestreview-2412893937
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353481#discussion_r1827640959
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/lo/localsend/package.nix b/pkgs/by-name/lo/localsend/package.nix
+> @@ -11,27 +11,57 @@
+> [...]
+> +            mkdir $out
+> +            cp -a ./* $out/
+> +            runHook postInstall
+> +          '';
+> +        };
+> +    };
+> +
+> +    cargoDeps = rustPlatform.importCargoLock {
 
-Reviewed-by: oluceps <oluceps@users.noreply.github.com>
+Please use fetchCargoTarball here.

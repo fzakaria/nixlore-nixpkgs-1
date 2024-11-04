@@ -1,17 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "RedEtherbloom" <RedEtherbloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lazysql: fix incorrect version output
-Date: Mon, 04 Nov 2024 16:02:17 +0000
-Message-ID: <353654.r2413473826@nixpkgs.nixlore.dev>
-In-Reply-To: <353654@nixpkgs.nixlore.dev>
-References: <353654@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-extensions.antyos.openscad_1.1.1_?= =?utf-8?q?=E2=86=92_1.3.1?=
+Date: Mon, 04 Nov 2024 16:06:26 +0000
+Message-ID: <353656.c2455110162@nixpkgs.nixlore.dev>
+In-Reply-To: <353656@nixpkgs.nixlore.dev>
+References: <353656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353654#pullrequestreview-2413473826
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353656#issuecomment-2455110162
+X-GitHub-Login: RedEtherbloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Thanks!
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+Your welcome!

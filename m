@@ -1,15 +1,17 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to open link in plex-desktop
-Date: Mon, 04 Nov 2024 02:47:59 +0000
-Message-ID: <349158.c2453735669@nixpkgs.nixlore.dev>
-In-Reply-To: <349158@nixpkgs.nixlore.dev>
-References: <349158@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_darwin.apple=5Fsdk=5F11=5F0.callPackage:_fix_ev?= =?utf-8?q?al_on_non=E2=80=90Darwin?=
+Date: Mon, 04 Nov 2024 20:44:00 +0000
+Message-ID: <349117.c2455665267@nixpkgs.nixlore.dev>
+In-Reply-To: <349117@nixpkgs.nixlore.dev>
+References: <349117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349158#issuecomment-2453735669
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349117#issuecomment-2455665267
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for confirming! Yeah, I think I would open an issue there. It's not easy to spot so it'd be nice to have it fixed or documented that you can't mix the two and expect the same result.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/the-darwin-sdks-have-been-updated/55295/26

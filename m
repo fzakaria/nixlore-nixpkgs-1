@@ -1,17 +1,15 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: soju NixOS module should support ACME
-Date: Mon, 04 Nov 2024 20:19:21 +0000
-Message-ID: <353554.c2455623239@nixpkgs.nixlore.dev>
-In-Reply-To: <353554@nixpkgs.nixlore.dev>
-References: <353554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: 5.1.3 -> 5.1.4
+Date: Mon, 04 Nov 2024 21:22:41 +0000
+Message-ID: <353555.c2455728814@nixpkgs.nixlore.dev>
+In-Reply-To: <353555@nixpkgs.nixlore.dev>
+References: <353555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353554#issuecomment-2455623239
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353555#issuecomment-2455728814
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-huh, I'm not currently using the ACME nixos module but IIRC the perms should be acme:acme by default: https://search.nixos.org/options?channel=unstable&show=security.acme.defaults.group&from=0&size=50&sort=relevance&type=packages&query=acme+group
-With acme:nginx I think no service except nginx would be able to access the certs. there might be some other issue in your config...
-(in any case this isn't really relevant to the soju module)
+@NixOS/nixpkgs-merge-bot merge

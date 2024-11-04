@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: How to deal with license compliance?
-Date: Sun, 03 Nov 2024 21:40:43 +0000
-Message-ID: <342570.c2453586341@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2024 03:12:56 +0000
+Message-ID: <342570.c2453752742@nixpkgs.nixlore.dev>
 In-Reply-To: <342570@nixpkgs.nixlore.dev>
 References: <342570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342570#issuecomment-2453586341
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342570#issuecomment-2453752742
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please keep it on topic, this issue is not about wrong licenses in `meta`. There's nothing to discuss there, it just needs to be fixed.
+> to `$outputDoc/copyright`, and have a `common-licenses` packages that can be symlinked to?
+
+A specific `$outputLicense/copyright` is better, since it can be injected without modifying currently installed packages.

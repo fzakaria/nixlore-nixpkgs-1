@@ -1,47 +1,49 @@
 From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kubelogin-oidc: 1.30.1 -> 1.31.0
-Date: Mon, 04 Nov 2024 04:43:58 +0000
-Message-ID: <353577.patch.4d089cffa925@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kubelogin-oidc: switch to recommended pattern for implicit attr defaults
+Date: Mon, 04 Nov 2024 04:43:59 +0000
+Message-ID: <353577.patch.9b6dabf3f2ff@nixpkgs.nixlore.dev>
 In-Reply-To: <353577@nixpkgs.nixlore.dev>
 References: <353577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353577/commits/4d089cffa9252954bb66efb72013307b46eff2e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353577/commits/9b6dabf3f2ff52ae420390f481424319aa646dcf
 X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ku/kubelogin-oidc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ku/kubelogin-oidc/package.nix | 4 ++--
+ pkgs/top-level/all-packages.nix            | 2 ++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ku/kubelogin-oidc/package.nix b/pkgs/by-name/ku/kubelogin-oidc/package.nix
-index efc658aae6a8..82fd6f72af7d 100644
+index 82fd6f72af7d..a5fde3f9f365 100644
 --- a/pkgs/by-name/ku/kubelogin-oidc/package.nix
 +++ b/pkgs/by-name/ku/kubelogin-oidc/package.nix
-@@ -6,13 +6,13 @@
+@@ -1,10 +1,10 @@
+ {
+   lib,
+-  buildGo123Module,
++  buildGoModule,
+   fetchFromGitHub,
+ }:
  
- buildGo123Module rec {
+-buildGo123Module rec {
++buildGoModule rec {
    pname = "kubelogin";
--  version = "1.30.1";
-+  version = "1.31.0";
+   version = "1.31.0";
  
-   src = fetchFromGitHub {
-     owner = "int128";
-     repo = "kubelogin";
-     rev = "v${version}";
--    hash = "sha256-aoLPT3lX+q426QlxAPsjeQyTZMnmqMGh85jJPU7lQVU=";
-+    hash = "sha256-IEKP5mHxJyGzlxNL4h0MR/Ge7g1kKidIjinYr+bL6as=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 38019396a035..3577d2543f0f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14852,6 +14852,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
    };
  
-   subPackages = [ "." ];
-@@ -22,7 +22,7 @@ buildGo123Module rec {
-     "-X main.version=v${version}"
-   ];
++  kubelogin-oidc = callPackage ../by-name/ku/kubelogin-oidc/package.nix { buildGoModule = buildGo123Module; };
++
+   kthxbye = callPackage ../servers/monitoring/prometheus/kthxbye.nix { };
  
--  vendorHash = "sha256-gr+SsC7MiLj/MZ8kca5Hcfge+7Pm4y963TfwyKHEhBY=";
-+  vendorHash = "sha256-3hNc16zpazm9YqDx2M/RafCBLev2S8TzJzClGRkKydg=";
- 
-   # test all packages
-   preCheck = ''
+   linkerd = callPackage ../applications/networking/cluster/linkerd { };

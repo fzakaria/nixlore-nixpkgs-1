@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.bittorrent: Fix pkgs scope
-Date: Sun, 15 Sep 2024 09:09:34 +0000
-Message-ID: <293562.merged.1726391374@nixpkgs.nixlore.dev>
-In-Reply-To: <293562@nixpkgs.nixlore.dev>
-References: <293562@nixpkgs.nixlore.dev>
+Subject: Re: guix: declare substituters
+Date: Mon, 04 Nov 2024 19:43:42 +0000
+Message-ID: <293742.closed.1730749422@nixpkgs.nixlore.dev>
+In-Reply-To: <293742@nixpkgs.nixlore.dev>
+References: <293742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293562
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293742
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c45a2954a58b78c55e7bf5173be602fe266dbbbc.
+Closed.

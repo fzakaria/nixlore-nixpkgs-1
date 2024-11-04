@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.stdenv: avoid building a second Python just for locales
-Date: Mon, 04 Nov 2024 20:43:57 +0000
-Message-ID: <351501.c2455665189@nixpkgs.nixlore.dev>
-In-Reply-To: <351501@nixpkgs.nixlore.dev>
-References: <351501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {bintools-wrapper,cc-wrapper}: factor out Darwin SDK logic, allow paths relative to the Darwin SDK
+Date: Mon, 04 Nov 2024 20:44:01 +0000
+Message-ID: <351315.c2455665312@nixpkgs.nixlore.dev>
+In-Reply-To: <351315@nixpkgs.nixlore.dev>
+References: <351315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351501#issuecomment-2455665189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351315#issuecomment-2455665312
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

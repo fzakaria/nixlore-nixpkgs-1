@@ -1,27 +1,63 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
-Date: Mon, 04 Nov 2024 09:26:33 +0000
-Message-ID: <353513.rc1827427308@nixpkgs.nixlore.dev>
-In-Reply-To: <353513@nixpkgs.nixlore.dev>
-References: <353513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] portaudio: apple-sdk migration
+Date: Mon, 04 Nov 2024 09:28:03 +0000
+Message-ID: <353078.c2454199756@nixpkgs.nixlore.dev>
+In-Reply-To: <353078@nixpkgs.nixlore.dev>
+References: <353078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#discussion_r1827427308
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353078#issuecomment-2454199756
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-render-docs/src/tests/test_redirects.py b/pkgs/tools/nix/nixos-render-docs/src/tests/test_redirects.py
-> @@ -0,0 +1,184 @@
-> [...]
-> +                'bar': ['index.html'],
-> +            },
-> +            "const redirects = REDIRECTS_PLACEHOLDER;",
-> +        )
-> +
-> +        result = redirects.get_client_redirects("index.html")
-> +        expected_redirects = {'some-section': 'index.html#foo', 'another-section': 'index.html#foo'}
-> +        expected_script = f"const redirects = {json.dumps(expected_redirects)};"
+[According to the docs,](https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/platform-notes.chapter.md) if I add another `apple-sdk_*` to the build inputs, the highest SDK is selected.
 
-Either `sort_keys=True` or read back the JSON into a dict. Or even better: let `get_client_redirects()` return a dict, and serialize that to JSON at the call site.
+Would this patch do for `musescore`?
+
+```patch
+diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+index 6f28bf98a1b1..64fd9456da22 100644
+--- a/pkgs/applications/audio/musescore/default.nix
++++ b/pkgs/applications/audio/musescore/default.nix
+@@ -31,24 +31,14 @@
+ , qtnetworkauth
+ , qttools
+ , nixosTests
+-, darwin
++, apple-sdk_11
+ }:
+ 
+ let
+-  stdenv' = if stdenv.hostPlatform.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+-  # portaudio propagates Darwin frameworks. Rebuild it using the 11.0 stdenv
+-  # from Qt and the 11.0 SDK frameworks.
+-  portaudio' = if stdenv.hostPlatform.isDarwin then portaudio.override {
+-    stdenv = stdenv';
+-    inherit (darwin.apple_sdk_11_0.frameworks)
+-      AudioUnit
+-      AudioToolbox
+-      CoreAudio
+-      CoreServices
+-      Carbon
+-    ;
+-  } else portaudio;
+-in stdenv'.mkDerivation (finalAttrs: {
++  portaudio' = if stdenv.hostPlatform.isDarwin then portaudio.overrideAttrs(oldAttrs: {
++    buildInputs = oldAttrs.buildInputs ++ [ apple-sdk_11 ];
++  }) else portaudio;
++in stdenv.mkDerivation (finalAttrs: {
+   pname = "musescore";
+   version = "4.4.2";
+ 
+@@ -145,7 +135,7 @@ in stdenv'.mkDerivation (finalAttrs: {
+     alsa-lib
+     qtwayland
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk_11_0.frameworks.Cocoa
++    apple-sdk_11
+   ];
+ 
+   postInstall = ''
+```

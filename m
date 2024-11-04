@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some applications in gnome-shell have black border when not maximized
-Date: Mon, 04 Nov 2024 16:34:05 +0000
-Message-ID: <353588.c2455175924@nixpkgs.nixlore.dev>
-In-Reply-To: <353588@nixpkgs.nixlore.dev>
-References: <353588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] guix: fix build user takeover patch
+Date: Mon, 04 Nov 2024 16:36:15 +0000
+Message-ID: <353653.merged.1730738175@nixpkgs.nixlore.dev>
+In-Reply-To: <353653@nixpkgs.nixlore.dev>
+References: <353653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353588#issuecomment-2455175924
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353653
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly this upstream issue: https://gitlab.gnome.org/GNOME/gtk/-/issues/6890
+Merged into release-24.05 as 93aae9db9bdf6fd53533ca9b021f710effde3f66.

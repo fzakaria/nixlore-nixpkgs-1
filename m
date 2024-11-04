@@ -1,17 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam crashes
-Date: Mon, 04 Nov 2024 13:43:07 +0000
-Message-ID: <353405.c2454752002@nixpkgs.nixlore.dev>
-In-Reply-To: <353405@nixpkgs.nixlore.dev>
-References: <353405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygreat: 2019.5.1.dev0 -> 2024.0.2
+Date: Mon, 04 Nov 2024 13:43:11 +0000
+Message-ID: <353406.rc1827754710@nixpkgs.nixlore.dev>
+In-Reply-To: <353406.patch.345b20f15fcc@nixpkgs.nixlore.dev>
+References: <353406@nixpkgs.nixlore.dev> <353406.patch.345b20f15fcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353405#issuecomment-2454752002
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353406#discussion_r1827754710
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It partially worked. Steam still doesn't run if I open it normally. But now it does run if I open it through nvidia-offload.
+> diff --git a/pkgs/development/python-modules/pygreat/default.nix b/pkgs/development/python-modules/pygreat/default.nix
+> @@ -1,41 +1,52 @@
+> [...]
+> +    pythonRelaxDepsHook
+> +  ];
+> +
+> +  pythonRemoveDeps = [
+> +    "backports.functools-lru-cache"
+> +  ];
+> +
+>    propagatedBuildInputs = [
 
-The biggest issue with this method is that my Nvidia GPU tends to shut down sometimes. Like, completely shut down. But this can be fixed with a reboot.
+```suggestion
+  dependencies = [
+```

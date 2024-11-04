@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cnemo-cenic" <cnemo-cenic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] darwin: set the minimum version to macOS 11.3; nixos/doc/rl-2505: announce macOS version support policy
-Date: Mon, 04 Nov 2024 20:43:59 +0000
-Message-ID: <352129.c2455665255@nixpkgs.nixlore.dev>
-In-Reply-To: <352129@nixpkgs.nixlore.dev>
-References: <352129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulumi: 3.122.0 -> 3.137.0
+Date: Mon, 04 Nov 2024 21:37:31 +0000
+Message-ID: <352221.c2455752913@nixpkgs.nixlore.dev>
+In-Reply-To: <352221@nixpkgs.nixlore.dev>
+References: <352221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129#issuecomment-2455665255
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352221#issuecomment-2455752913
+X-GitHub-Login: cnemo-cenic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hitting github rate limits with this branch
 
-https://discourse.nixos.org/t/the-darwin-sdks-have-been-updated/55295/26
+```
+E1104 19:45:57.155501   56647 plugins.go:484] GitHub rate limit exceeded for https://api.github.com/repos/pulumi/pulumi-pkgA/releases/latest, try again in 59m58.844528s. You can set GITHUB_TOKEN to make an authenticated request with a higher ra>
+E1104 19:45:57.157077   56647 plugins.go:484] GitHub rate limit exceeded for https://api.github.com/repos/pulumi/pulumi-TestLanguage/releases/latest, try again in 59m58.842938s. You can set GITHUB_TOKEN to make an authenticated request with a h>
+E1104 19:45:57.159455   56647 plugins.go:484] GitHub rate limit exceeded for https://api.github.com/repos/pulumi/pulumi-pkgA/releases/tags/v1.0.0, try again in 59m58.840573s. You can set GITHUB_TOKEN to make an authenticated request with a high>
+E1104 19:45:57.159497   56647 plugins.go:484] GitHub rate limit exceeded for https://api.github.com/repos/pulumi/pulumi-TestLanguage/releases/latest, try again in 59m58.840515s. You can set GITHUB_TOKEN to make an authenticated request with a h>
+E1104 19:45:57.159920   56647 plugins.go:484] GitHub rate limit exceeded for https://api.github.com/repos/pulumi/pulumi-pkgA/releases/tags/v1.0.0, try again in 59m58.840092s. You can set GITHUB_TOKEN to make an authenticated request with a high>
+E1104 19:45:57.167416   56647 plugins.go:484] GitHub rate limit exceeded for https://api.github.com/repos/pulumi/pulumi-TestLanguage/releases/latest, try again in 59m58.832606s. You can set GITHUB_TOKEN to make an authenticated request with a h>
+panic: test timed out after 10m0s```

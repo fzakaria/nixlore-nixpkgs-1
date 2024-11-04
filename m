@@ -1,20 +1,23 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/guix: add declarative substituters option
-Date: Mon, 04 Nov 2024 19:14:50 +0000
-Message-ID: <353518.c2455505958@nixpkgs.nixlore.dev>
-In-Reply-To: <353518@nixpkgs.nixlore.dev>
-References: <353518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imagemagick: include configure.xml (#353169)
+Date: Mon, 04 Nov 2024 19:15:05 +0000
+Message-ID: <353197.rc1828255147@nixpkgs.nixlore.dev>
+In-Reply-To: <353197.patch.884f71f7d8ba@nixpkgs.nixlore.dev>
+References: <353197@nixpkgs.nixlore.dev> <353197.patch.884f71f7d8ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353518#issuecomment-2455505958
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353197#discussion_r1828255147
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 353518` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+> @@ -122,7 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      (cd "$dev/include" && ln -s ImageMagick* ImageMagick)
+>      moveToOutput "bin/*-config" "$dev"
+>      moveToOutput "lib/ImageMagick-*/config-Q16HDRI" "$dev" # includes configure params
+> -    cp $src/www/source/configure.xml $out/share/ImageMagick-*/
+> +    grep -v '/nix/store' $dev/lib/ImageMagick-*/config-Q16HDRI/configure.xml > $out/share/ImageMagick-7/configure.xml
 
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+Are you sure that path stays the same?

@@ -1,28 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "iFreilicht" <iFreilicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] NixOS `apply` script
-Date: Mon, 04 Nov 2024 13:11:29 +0000
-Message-ID: <344407.rc1827709283@nixpkgs.nixlore.dev>
-In-Reply-To: <344407.rc1827524797@nixpkgs.nixlore.dev>
-References: <344407@nixpkgs.nixlore.dev> <344407.rc1827524797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemd-boot: Simpler windows dual booting
+Date: Mon, 04 Nov 2024 20:27:08 +0000
+Message-ID: <344327.rc1828338424@nixpkgs.nixlore.dev>
+In-Reply-To: <344327.rc1825661847@nixpkgs.nixlore.dev>
+References: <344327@nixpkgs.nixlore.dev> <344327.rc1825661847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344407#discussion_r1827709283
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344327#discussion_r1828338424
+X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -841,12 +840,56 @@ else # [ -n "$rollback" ]
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+> @@ -409,24 +590,44 @@ in {
 > [...]
-> +    targetHostSudoCmd "${cmd[@]}"
-> +elif [[ "$action" = switch || "$action" = boot || "$action" = test || "$action" = dry-activate ]]; then
-> +    # Legacy, without apply script, NixOS < 24.11
-> +
-> +    if [[ "$action" = switch || "$action" = boot ]]; then
-> +        if [[ -z "$rollback" ]]; then
-> +            : # We've already switched it so that hasApplyScript would check the right $pathToConfig
-> +        else
+> +          '';
+> +        })
+> +      ]
+> +      ++ (mapAttrsToList (winVersion: cfg: {
+> +        "windows_${winVersion}.conf" = ''
+> +          title ${cfg.title}
+> +          efi /${edk2ShellEspPath}
+> +          options -nointerrupt -nomap -noversion ${cfg.efiDeviceHandle}:EFI\Microsoft\Boot\Bootmgfw.efi
 
-I think you're right. I've done some testing yesterday, and I couldn't reproduce it with a VM using the new workflow, and indeed this mistake would only show any real effect on "legacy" configs without `apply`, because `apply switch` always sets the profile.
-I then got bogged down in https://github.com/NixOS/nix/issues/11791. I might just have to skip that issue, even though it seems to add minutes to the test.
+If you add `boot.loader.systemd-boot.edk2-uefi-shell.enable = true;` to your config and boot into the edk2 shell, and then run `map -c` first and then for each of the device handles run  `ls HD0c1:\EFI`, do the paths show up as case-sensitive then?

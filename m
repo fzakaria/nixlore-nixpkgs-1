@@ -1,12 +1,12 @@
 From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: 1.18 -> 1.18.2
-Date: Mon, 04 Nov 2024 11:00:50 +0000
-Message-ID: <352807.r2412766113@nixpkgs.nixlore.dev>
-In-Reply-To: <352807@nixpkgs.nixlore.dev>
-References: <352807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: 0.16.0 -> 0.17.0
+Date: Mon, 04 Nov 2024 11:03:16 +0000
+Message-ID: <352573.r2412770838@nixpkgs.nixlore.dev>
+In-Reply-To: <352573@nixpkgs.nixlore.dev>
+References: <352573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352807#pullrequestreview-2412766113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352573#pullrequestreview-2412770838
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

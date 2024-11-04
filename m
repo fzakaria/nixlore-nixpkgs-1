@@ -1,103 +1,49 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/fusion: add tests
-Date: Mon, 04 Nov 2024 09:28:21 +0000
-Message-ID: <353616.patch.03138ec3a960@nixpkgs.nixlore.dev>
-In-Reply-To: <353616@nixpkgs.nixlore.dev>
-References: <353616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apachetomcatscanner: add missing dependencies
+Date: Mon, 04 Nov 2024 09:47:38 +0000
+Message-ID: <353617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353616/commits/03138ec3a9603495c55fb42feccaf1bb51417227
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353617
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix          |  1 +
- nixos/tests/fusion.nix             | 33 ++++++++++++++++++++++++++++++
- pkgs/by-name/fu/fusion/package.nix | 10 ++++++++-
- 3 files changed, 43 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/fusion.nix
+- relax requests and urllib3
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index cea2865718d8..0adbb2734437 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -366,6 +366,7 @@ in {
-   fsck = handleTest ./fsck.nix {};
-   fsck-systemd-stage-1 = handleTest ./fsck.nix { systemdStage1 = true; };
-   ft2-clone = handleTest ./ft2-clone.nix {};
-+  fusion = handleTest ./fusion.nix {};
-   legit = handleTest ./legit.nix {};
-   mimir = handleTest ./mimir.nix {};
-   gancio = handleTest ./gancio.nix {};
-diff --git a/nixos/tests/fusion.nix b/nixos/tests/fusion.nix
-new file mode 100644
-index 000000000000..5ddd807f216e
---- /dev/null
-+++ b/nixos/tests/fusion.nix
-@@ -0,0 +1,33 @@
-+import ./make-test-python.nix (
-+  let
-+    password = "much-secure-so-password";
-+  in
-+  { lib, ... }:
-+  {
-+    name = "fusion";
-+    meta.maintainers = with lib.maintainers; [ pluiedev ];
-+
-+    nodes.machine =
-+      { pkgs, ... }:
-+      {
-+        networking.firewall.enable = false;
-+        networking.useDHCP = false;
-+
-+        services.fusion = {
-+          enable = true;
-+
-+          # WARNING: Never EVER do this in production.
-+          passwordFile = pkgs.writeText "fusion-test-password" password;
-+        };
-+      };
-+
-+    testScript = ''
-+      machine.wait_for_unit("network-online.target")
-+      machine.wait_for_open_port(8080)
-+
-+      # Try logging in
-+      machine.succeed('curl -X POST -H "Content-Type: application/json" --data \'{"password":"${password}"}\' 127.0.0.1:8080/api/sessions')
-+      machine.wait_for_console_text('"status":201')
-+    '';
-+  }
-+)
-diff --git a/pkgs/by-name/fu/fusion/package.nix b/pkgs/by-name/fu/fusion/package.nix
-index 57db6b10c5d2..e003e8e2bc50 100644
---- a/pkgs/by-name/fu/fusion/package.nix
-+++ b/pkgs/by-name/fu/fusion/package.nix
-@@ -1,9 +1,11 @@
- {
-   lib,
-+  stdenv,
-   fetchFromGitHub,
-   buildNpmPackage,
-   buildGoModule,
-   mockgen,
-+  nixosTests,
-   nix-update-script,
- }:
- buildGoModule rec {
-@@ -55,7 +57,13 @@ buildGoModule rec {
-     mv $out/bin/server $out/bin/fusion
-   '';
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+      inherit (nixosTests) fusion;
-+    };
-+
-+    updateScript = nix-update-script { };
-+  };
- 
-   meta = {
-     description = "Lightweight, self-hosted friendly RSS aggregator and reader";
+ZHF: #352882
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353617
+base-commit: 14e770eef73f088e1fda9d05c2259553165bd411

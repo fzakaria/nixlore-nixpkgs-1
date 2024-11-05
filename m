@@ -1,33 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-tado: 0.17.6 -> 0.17.7
-Date: Tue, 05 Nov 2024 12:18:52 +0000
-Message-ID: <353809.c2457023557@nixpkgs.nixlore.dev>
-In-Reply-To: <353809@nixpkgs.nixlore.dev>
-References: <353809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hof: 0.6.9-beta.1 -> 0.6.9
+Date: Tue, 05 Nov 2024 12:20:26 +0000
+Message-ID: <353785.r2415470164@nixpkgs.nixlore.dev>
+In-Reply-To: <353785@nixpkgs.nixlore.dev>
+References: <353785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353809#issuecomment-2457023557
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353785#pullrequestreview-2415470164
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 353809`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- home-assistant-component-tests.tado
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.python-tado
-- python311Packages.python-tado.dist
-- python312Packages.python-tado
-- python312Packages.python-tado.dist
+Reviewed-by: jfvillablanca <jfvillablanca@users.noreply.github.com>

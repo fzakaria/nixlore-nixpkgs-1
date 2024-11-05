@@ -1,15 +1,30 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Emacs: use --replace-warn instead of deprecated --replace
-Date: Mon, 04 Nov 2024 17:36:46 +0000
-Message-ID: <341656.r2413696880@nixpkgs.nixlore.dev>
-In-Reply-To: <341656@nixpkgs.nixlore.dev>
-References: <341656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcipy: init at 0.6.0
+Date: Tue, 05 Nov 2024 15:20:22 +0000
+Message-ID: <341906.rc1829545267@nixpkgs.nixlore.dev>
+In-Reply-To: <341906.patch.aa5a815549e1@nixpkgs.nixlore.dev>
+References: <341906@nixpkgs.nixlore.dev> <341906.patch.aa5a815549e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341656#pullrequestreview-2413696880
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341906#discussion_r1829545267
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/hcipy/default.nix b/pkgs/development/python-modules/hcipy/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [ "hcipy" ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest
+> +    pytest-cov
+
+```suggestion
+    pytest-cov-stub
+```
+We don't need coverage information.

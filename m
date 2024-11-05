@@ -1,15 +1,33 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clairvoyant: 3.1.7 -> 3.1.8
-Date: Tue, 05 Nov 2024 20:58:41 +0000
-Message-ID: <352683.merged.1730840321@nixpkgs.nixlore.dev>
-In-Reply-To: <352683@nixpkgs.nixlore.dev>
-References: <352683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueutil: use the new apple-sdk
+Date: Tue, 05 Nov 2024 20:58:52 +0000
+Message-ID: <352660.c2458139532@nixpkgs.nixlore.dev>
+In-Reply-To: <352660@nixpkgs.nixlore.dev>
+References: <352660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352660#issuecomment-2458139532
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d3034c8eacfc1e64d550f175a852c1d507a48d4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352660`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- blueutil
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- blueutil

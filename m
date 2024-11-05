@@ -1,47 +1,66 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "Steffen Vogel" <post@steffenvogel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chirpstack-udp-forwarder: init at 4.1.8
-Date: Tue, 05 Nov 2024 22:11:06 +0000
-Message-ID: <353918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chirpstack-udp-forwarder: init at 4.1.8
+Date: Tue, 05 Nov 2024 22:11:07 +0000
+Message-ID: <353918.patch.1c6e710aa32a@nixpkgs.nixlore.dev>
+In-Reply-To: <353918@nixpkgs.nixlore.dev>
+References: <353918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353918/commits/1c6e710aa32af5b59742314a393f13dd222f4559
 X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package UDP packet-forwarder for the ChirpStack Concentratord.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ch/chirpstack-udp-forwarder/package.nix   | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353918
-base-commit: a929772d7863b6c91d4979838548253f4c7c5308
+diff --git a/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix b/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix
+new file mode 100644
+index 000000000000..dce9c9fdbbfd
+--- /dev/null
++++ b/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  stdenv,
++  darwin,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++  versionCheckHook,
++  protobuf,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "chirpstack-udp-forwarder";
++  version = "4.1.8";
++
++  src = fetchFromGitHub {
++    owner = "chirpstack";
++    repo = "chirpstack-udp-forwarder";
++    rev = "v${version}";
++    hash = "sha256-Snj5nKyFsq8WJJNw1d8O/YX/dZ/tCTVBw5R8kXJvsa4=";
++  };
++
++  cargoHash = "sha256-7ugrIVT4SYrqPqF0CrLU+/Ep/p9H7/on3hkZ5JzY9AE=";
++
++  nativeBuildInputs = [ protobuf ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++  versionCheckProgramArg = "--version";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "UDP packet-forwarder for the ChirpStack Concentratord";
++    homepage = "https://www.chirpstack.io/";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.stv0g ];
++    mainProgram = "chirpstack-udp-forwarder";
++  };
++}

@@ -1,25 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "lhanson" <lhanson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cargo-gra: init at 0.6.0; karlender: 0.9.2 -> 0.10.4, refactor
-Date: Tue, 05 Nov 2024 16:13:58 +0000
-Message-ID: <353793.r2416097727@nixpkgs.nixlore.dev>
-In-Reply-To: <353793@nixpkgs.nixlore.dev>
-References: <353793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuxguitar: Update homepage URL
+Date: Tue, 05 Nov 2024 16:16:09 +0000
+Message-ID: <353695.c2457609392@nixpkgs.nixlore.dev>
+In-Reply-To: <353695@nixpkgs.nixlore.dev>
+References: <353695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353793#pullrequestreview-2416097727
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353695#issuecomment-2457609392
+X-GitHub-Login: lhanson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I think the options all kind of suck because I believe that the homepage should only be set to official homepages. Some "fan-made" sites are cool, but they might go down any time if the author decides that they want to reallocate their server resources. the com.ar seems to be the only one that was at least traceably official. Maybe we just remove it for now so the spam story is out the way? The GitHub repo is pretty informative in itself.
+> 
+> Unless there's a way to find out which site is from the owner of the repo...
 
-Changes LGTM, tested on x86_64-linux!
-
-Maybe it would be easier to keep the cargo-gra init commit in this PR and close https://github.com/NixOS/nixpkgs/pull/353801?
-
-Yesterday I also attempted to fix it in https://github.com/gepbird/nixpkgs/tree/karlender-fix-build but didn't have time to skip the problematic test and submit it.
-
-I upstreamed this patch in https://gitlab.com/floers/calendar-stuff/karlender/-/merge_requests/43.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Should we just use https://github.com/helge17/tuxguitar as the homepage? That's the most official source of info and is less likely to go out of date or disappear.

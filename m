@@ -1,19 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.tokenizers: 0.20.1 -> 0.20.2
-Date: Tue, 05 Nov 2024 12:29:36 +0000
-Message-ID: <353766.r2415489921@nixpkgs.nixlore.dev>
-In-Reply-To: <353766@nixpkgs.nixlore.dev>
-References: <353766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-signal: fix build with goolm, enable checks & version test
+Date: Tue, 05 Nov 2024 12:33:08 +0000
+Message-ID: <353730.rc1829275253@nixpkgs.nixlore.dev>
+In-Reply-To: <353730.rc1829088015@nixpkgs.nixlore.dev>
+References: <353730@nixpkgs.nixlore.dev> <353730.rc1829088015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353766#pullrequestreview-2415489921
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353730#discussion_r1829275253
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
+> @@ -32,16 +35,30 @@ buildGoModule rec {
+> [...]
+> +      # must match the version used in https://github.com/mautrix/signal/tree/main/pkg/libsignalgo
+> +      # see https://github.com/mautrix/signal/issues/401
+> +      libsignal-ffi
+> +    ];
+> +
+>    tags = lib.optional withGoolm "goolm";
+>  
+> +  CGO_LDFLAGS = [ "-lstdc++" ];
 
-waiting for eval
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+This is also needed by the libolm-variant, as well as the goolm, at least with `doCheck = true` - otherwise, the tests fail to link to `libstdc++`.

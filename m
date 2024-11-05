@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stopmotion: 0.8.5 -> 0.8.7
-Date: Tue, 05 Nov 2024 17:36:59 +0000
-Message-ID: <352955.merged.1730828219@nixpkgs.nixlore.dev>
-In-Reply-To: <352955@nixpkgs.nixlore.dev>
-References: <352955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.duckdb-engine: 0.13.2 -> 0.13.4
+Date: Tue, 05 Nov 2024 18:17:40 +0000
+Message-ID: <352852.c2457867960@nixpkgs.nixlore.dev>
+In-Reply-To: <352852@nixpkgs.nixlore.dev>
+References: <352852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352955
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352852#issuecomment-2457867960
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adaa8dade54a17cb27e347a06bc30c40563d12c0.
+I've put in a request for the committers. They normally catch packages as they're approved, unless they're a few days back like this one.

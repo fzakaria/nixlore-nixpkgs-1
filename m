@@ -1,17 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pymc: 5.17.0 -> 5.18.0
-Date: Tue, 05 Nov 2024 07:57:57 +0000
-Message-ID: <353615.c2456474313@nixpkgs.nixlore.dev>
-In-Reply-To: <353615@nixpkgs.nixlore.dev>
-References: <353615@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_geolite-legacy:_20230901_=E2=86=92_20240720?=
+Date: Tue, 05 Nov 2024 08:00:17 +0000
+Message-ID: <353668.rc1828890424@nixpkgs.nixlore.dev>
+In-Reply-To: <353668.patch.e395252057a9@nixpkgs.nixlore.dev>
+References: <353668@nixpkgs.nixlore.dev> <353668.patch.e395252057a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353615#issuecomment-2456474313
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353668#discussion_r1828890424
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The bump itself LGTM
+> diff --git a/pkgs/data/misc/geolite-legacy/default.nix b/pkgs/data/misc/geolite-legacy/default.nix
+> @@ -1,27 +1,28 @@
+> -{ lib, stdenv, fetchurl, zstd }:
+> +{ lib, stdenv, fetchzip, zstd }:
 
-Thank you for the insight. I think that this should be fine.
+I notice it wasn't formatted according to nixfmt-rfc-style yet before.
+
+But can you add a second commit where you run nixfmt on the file?

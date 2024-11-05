@@ -1,17 +1,26 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.org-xlatex: mark as broken without xwidgets
-Date: Tue, 05 Nov 2024 17:09:17 +0000
-Message-ID: <353758.r2416239565@nixpkgs.nixlore.dev>
-In-Reply-To: <353758@nixpkgs.nixlore.dev>
-References: <353758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanoboyadvance: Build the Darwin app bundle
+Date: Tue, 05 Nov 2024 17:09:57 +0000
+Message-ID: <353773.rc1829724082@nixpkgs.nixlore.dev>
+In-Reply-To: <353773.rc1829718841@nixpkgs.nixlore.dev>
+References: <353773@nixpkgs.nixlore.dev> <353773.rc1829718841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353758#pullrequestreview-2416239565
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353773#discussion_r1829724082
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/na/nanoboyadvance/package.nix b/pkgs/by-name/na/nanoboyadvance/package.nix
+> @@ -33,6 +34,11 @@ stdenv.mkDerivation (finalAttrs: {
+>          hash = "sha256-Ba7nbd0DxDHfNXXu9DLfnxTQTiJIQYSES9CP5Bfq4K0=";
+>        };
+>      })
+> +    (fetchpatch {
+> +      name = "fix-darwin-bundle-install-path.patch";
+> +      url = "https://github.com/nba-emu/NanoBoyAdvance/commit/bd07a261141cd1f67b828d20f6d01a97adf91c16.patch";
+> +      hash = "sha256-Nqz35PGfPBZ3Lg6szez4k3R/NkgObNndvbxY8JCY40Y";
+> +    })
 
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+Should be fine then.

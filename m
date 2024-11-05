@@ -1,133 +1,39 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] asleap: move to by-name
-Date: Tue, 05 Nov 2024 01:35:51 +0000
-Message-ID: <353744.patch.67c5af53ba46@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] asleap: add meta.platforms; modernize; move to by-name
+Date: Tue, 05 Nov 2024 01:54:33 +0000
+Message-ID: <353744.c2456060744@nixpkgs.nixlore.dev>
 In-Reply-To: <353744@nixpkgs.nixlore.dev>
 References: <353744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353744/commits/67c5af53ba46f760b42bd25eeec7e512e1420b0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353744#issuecomment-2456060744
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/asleap/package.nix       | 43 ++++++++++++++++++++++++
- pkgs/tools/networking/asleap/default.nix | 43 ------------------------
- pkgs/top-level/all-packages.nix          |  2 --
- 3 files changed, 43 insertions(+), 45 deletions(-)
- create mode 100644 pkgs/by-name/as/asleap/package.nix
- delete mode 100644 pkgs/tools/networking/asleap/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/as/asleap/package.nix b/pkgs/by-name/as/asleap/package.nix
-new file mode 100644
-index 000000000000..d488537665b6
---- /dev/null
-+++ b/pkgs/by-name/as/asleap/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  openssl,
-+  libpcap,
-+  libxcrypt,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "asleap";
-+  version = "unstable-2021-06-20";
-+
-+  src = fetchFromGitHub {
-+    owner = "zackw";
-+    repo = "asleap";
-+    rev = "eb3bd42098cba42b65f499c9d8c73d890861b94f";
-+    sha256 = "sha256-S6jS0cg9tHSfmP6VHyISkXJxczhPx3HDdxT46c+YmE8=";
-+  };
-+
-+  buildInputs = [
-+    openssl
-+    libpcap
-+    libxcrypt
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 asleap $out/bin/asleap
-+    install -Dm755 genkeys $out/bin/genkeys
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/zackw/asleap";
-+    description = "Recovers weak LEAP and PPTP passwords";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ pyrox0 ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/tools/networking/asleap/default.nix b/pkgs/tools/networking/asleap/default.nix
-deleted file mode 100644
-index d488537665b6..000000000000
---- a/pkgs/tools/networking/asleap/default.nix
-+++ /dev/null
-@@ -1,43 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  openssl,
--  libpcap,
--  libxcrypt,
--}:
--
--stdenv.mkDerivation {
--  pname = "asleap";
--  version = "unstable-2021-06-20";
--
--  src = fetchFromGitHub {
--    owner = "zackw";
--    repo = "asleap";
--    rev = "eb3bd42098cba42b65f499c9d8c73d890861b94f";
--    sha256 = "sha256-S6jS0cg9tHSfmP6VHyISkXJxczhPx3HDdxT46c+YmE8=";
--  };
--
--  buildInputs = [
--    openssl
--    libpcap
--    libxcrypt
--  ];
--
--  installPhase = ''
--    runHook preInstall
--
--    install -Dm755 asleap $out/bin/asleap
--    install -Dm755 genkeys $out/bin/genkeys
--
--    runHook postInstall
--  '';
--
--  meta = {
--    homepage = "https://github.com/zackw/asleap";
--    description = "Recovers weak LEAP and PPTP passwords";
--    license = lib.licenses.gpl2Only;
--    maintainers = with lib.maintainers; [ pyrox0 ];
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 324161235eb4..a35335737183 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1634,8 +1634,6 @@ with pkgs;
- 
-   askalono = callPackage ../tools/misc/askalono { };
- 
--  asleap = callPackage ../tools/networking/asleap { };
--
-   awsbck = callPackage ../tools/backup/awsbck {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353744`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- asleap
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- asleap
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

@@ -1,30 +1,20 @@
-From: "Bruno Rodrigues" <bruno.rodrigues@mesr.etat.lu>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.OpenCL: fix build
-Date: Tue, 05 Nov 2024 10:39:36 +0000
-Message-ID: <353790.patch.c8b3472f1c59@nixpkgs.nixlore.dev>
-In-Reply-To: <353790@nixpkgs.nixlore.dev>
-References: <353790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] linuxPackages.nvidiaPackages.legacy_535: 535.154.05 -> 535.216.01
+Date: Tue, 05 Nov 2024 10:40:50 +0000
+Message-ID: <353791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353790/commits/c8b3472f1c59dcda1072a6a8cda7f77d34d7469a
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353791
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-24.05`, triggered by a label in #352468.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 4689a1e95ac3..a1e676c36175 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -670,6 +670,7 @@ let
-     Cairo = [ pkgs.pkg-config ];
-     CLVTools = [ pkgs.gsl ];
-     excursions = [ pkgs.gsl ];
-+    OpenCL = with pkgs; [ opencl-clhpp ocl-icd ];
-     gpuMagic = [ pkgs.ocl-icd ];
-     JMcmprsk = [ pkgs.gsl ];
-     KSgeneral = [ pkgs.fftw.dev ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353791
+base-commit: 12d2bf6310b6b71b4a76ae9c5f2ebec4e3f60bdb

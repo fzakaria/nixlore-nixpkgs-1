@@ -1,27 +1,19 @@
-From: "DominicWrege" <DominicWrege@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: 131.0.3 -> 132.0.1
-Date: Tue, 05 Nov 2024 19:15:56 +0000
-Message-ID: <353484.c2457968209@nixpkgs.nixlore.dev>
-In-Reply-To: <353484@nixpkgs.nixlore.dev>
-References: <353484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux_xanmod, linux_xanmod_latest: 2024-11-01
+Date: Tue, 05 Nov 2024 19:52:26 +0000
+Message-ID: <353508.r2416562138@nixpkgs.nixlore.dev>
+In-Reply-To: <353508@nixpkgs.nixlore.dev>
+References: <353508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353484#issuecomment-2457968209
-X-GitHub-Login: DominicWrege
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353508#pullrequestreview-2416562138
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Posting from it
 
-Command: `nixpkgs-review pr 353484`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- librewolf-unwrapped
-- librewolf-unwrapped.debug
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains-toolbox: 2.4.1.32573 -> 2.5.1.34629
-Date: Tue, 05 Nov 2024 09:59:47 +0000
-Message-ID: <347704.r2415157181@nixpkgs.nixlore.dev>
-In-Reply-To: <347704@nixpkgs.nixlore.dev>
-References: <347704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/image/repart: unsafeDiscardReferences.out = true
+Date: Tue, 05 Nov 2024 14:49:51 +0000
+Message-ID: <347702.c2457378310@nixpkgs.nixlore.dev>
+In-Reply-To: <347702@nixpkgs.nixlore.dev>
+References: <347702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347704#pullrequestreview-2415157181
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347702#issuecomment-2457378310
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+@ofborg test appliance-repart-image

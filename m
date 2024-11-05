@@ -1,15 +1,33 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_geolite-legacy:_20230901_=E2=86=92_20240720?=
-Date: Tue, 05 Nov 2024 12:18:26 +0000
-Message-ID: <353668.merged.1730809106@nixpkgs.nixlore.dev>
-In-Reply-To: <353668@nixpkgs.nixlore.dev>
-References: <353668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-tado: 0.17.6 -> 0.17.7
+Date: Tue, 05 Nov 2024 12:18:52 +0000
+Message-ID: <353809.c2457023557@nixpkgs.nixlore.dev>
+In-Reply-To: <353809@nixpkgs.nixlore.dev>
+References: <353809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353668
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353809#issuecomment-2457023557
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a868dd5685834aabc2bd6079240c939348f62b9a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353809`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.tado
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.python-tado
+- python311Packages.python-tado.dist
+- python312Packages.python-tado
+- python312Packages.python-tado.dist

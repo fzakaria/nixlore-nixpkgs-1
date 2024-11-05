@@ -1,21 +1,32 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conduwuit: fix x86_64-darwin
-Date: Tue, 05 Nov 2024 22:20:23 +0000
-Message-ID: <352911.c2458257431@nixpkgs.nixlore.dev>
-In-Reply-To: <352911@nixpkgs.nixlore.dev>
-References: <352911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allmark: fix build
+Date: Tue, 05 Nov 2024 22:39:42 +0000
+Message-ID: <352579.r2416837944@nixpkgs.nixlore.dev>
+In-Reply-To: <352579@nixpkgs.nixlore.dev>
+References: <352579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352911#issuecomment-2458257431
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352579#pullrequestreview-2416837944
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just curious is this something we should/can add to our [flake](https://github.com/girlbossceo/conduwuit/blob/main/nix/pkgs/main/default.nix#L138-L147)?
+> Maybe apply patch from PR is the best solution.
 
-You may have to update your lockfile first (I'm not sure if your currently two-weeks old nixpkgs-unstable reference already contains the new SDK pattern), but yes, then you can also make use of the new macOS SDK pattern. Basically the new `apple-sdk` derivations replace the prior need to specify every macOS framework separately. There also was an older pattern for specifying a newer SDK than the default one, but the new one reads a lot nicer and is less error prone.
+Ideally @urandom2 would have some insight on this.
 
-Conduwuit's flake will currently not build on x86_64-darwin for the same reason described in this PR (x86_64-darwin defaults to the 10.13 SDK, which does not include CommonCrypto).
+Otherwise @luftmensch-luftmensch as maintainer and @Aleksanaa can probably better decide :man_shrugging:
 
-Edit: I can test Mac builds and provide a potential PR towards conduwuit this weekend.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352579`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- allmark

@@ -1,17 +1,29 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-signal: fix build with goolm, enable checks & version test
-Date: Tue, 05 Nov 2024 14:04:49 +0000
-Message-ID: <353730.r2415728047@nixpkgs.nixlore.dev>
-In-Reply-To: <353730@nixpkgs.nixlore.dev>
-References: <353730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postgresql: change option `enableTCPIP` to actually mean TCP/IP.
+Date: Tue, 05 Nov 2024 14:06:24 +0000
+Message-ID: <353707.rc1829415043@nixpkgs.nixlore.dev>
+In-Reply-To: <353707.patch.2b3a2f48942f@nixpkgs.nixlore.dev>
+References: <353707@nixpkgs.nixlore.dev> <353707.patch.2b3a2f48942f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353730#pullrequestreview-2415728047
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353707#discussion_r1829415043
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -361,12 +361,25 @@ in
+> [...]
+> +
+> +      listenAddresses = mkOption {
+> +        type = types.str;
+> +        default = "localhost";
+> +        description = ''
+> +          The TCP/IP address(es) on which the server is to listen for connections from client applications.
+> +          The value takes the form of a comma-separated list of host names and/or numeric IP addresses.
+> +          The special entry * corresponds to all available IP interfaces.
 
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+```suggestion
+          The special entry `*` corresponds to all available IP interfaces.
+```

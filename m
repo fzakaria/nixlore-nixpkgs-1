@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] various: switch to apple-sdk_11
-Date: Tue, 05 Nov 2024 00:46:53 +0000
-Message-ID: <352554.merged.1730767613@nixpkgs.nixlore.dev>
-In-Reply-To: <352554@nixpkgs.nixlore.dev>
-References: <352554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] paperless-ngx: 2.12.1 -> 2.13.2 -> 2.13.4
+Date: Tue, 05 Nov 2024 00:50:10 +0000
+Message-ID: <352231.merged.1730767810@nixpkgs.nixlore.dev>
+In-Reply-To: <352231@nixpkgs.nixlore.dev>
+References: <352231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352554
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352231
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e8f6c00e85cf1beb457917ccd9a14d064f4bd41.
+Merged into master as 654de9387a9d0e888ce8474426ba6ba356a0bf50.

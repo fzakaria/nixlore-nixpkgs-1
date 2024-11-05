@@ -1,27 +1,27 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yandex-browser: 24.7.1.1120-1 -> 24.12.1.712-1
-Date: Tue, 05 Nov 2024 08:54:49 +0000
-Message-ID: <351447.rc1828964309@nixpkgs.nixlore.dev>
-In-Reply-To: <351447@nixpkgs.nixlore.dev>
-References: <351447@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2024 08:56:53 +0000
+Message-ID: <351447.rc1828967404@nixpkgs.nixlore.dev>
+In-Reply-To: <351447.patch.a44ae3632dcd@nixpkgs.nixlore.dev>
+References: <351447@nixpkgs.nixlore.dev> <351447.patch.a44ae3632dcd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351447#discussion_r1828964309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351447#discussion_r1828967404
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/yandex-browser/default.nix b/pkgs/applications/networking/browsers/yandex-browser/default.nix
-> @@ -147,29 +167,49 @@ in stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/ya/yandex-ffmpeg-codecs/package.nix b/pkgs/by-name/ya/yandex-ffmpeg-codecs/package.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +                 --add-flags "--disable-gpu-compositing" \
-> +                 --add-flags "--in-process-gpu" \
-> +                 --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
-> +                 --set-default FONTCONFIG_FILE "${fontconfig.out}/etc/fonts/fonts.conf" \
-> +                 --set-default FONTCONFIG_PATH "${fontconfig.out}/etc/fonts" \
-> +                 --set-default LIBGL_DRIVERS_PATH "${mesa.drivers}/lib:${mesa.drivers}/lib/dri" \
-> +                 --set-default LIBVA_DRIVERS_PATH "${mesa.drivers}/lib:${mesa.drivers}/lib/dri" \
-> +                 --prefix XDG_DATA_DIRS : ${gtk3}/share/gsettings-schemas/${gtk3.name} \
+> +
+> +  dontStrip = true;
+> +  stripDebugList = [ "." ];
+> +
+> +  unpackPhase = ''
+> +    mkdir $TMP/ffmpeg-codecs/ $out/lib/ -p
+> +    unzip -X -d $TMP/ffmpeg-codecs/ $src
+> +  '';
 
-You can use `wrapGAppsHook3` here
+When you add unzip to `nativeBuildInputs`, it should unpack this automatically.

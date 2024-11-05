@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
-Date: Tue, 05 Nov 2024 00:58:45 +0000
-Message-ID: <348025.rc1828587330@nixpkgs.nixlore.dev>
-In-Reply-To: <348025.rc1827430169@nixpkgs.nixlore.dev>
-References: <348025@nixpkgs.nixlore.dev> <348025.rc1827430169@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2024 01:06:24 +0000
+Message-ID: <348025.rc1828591895@nixpkgs.nixlore.dev>
+In-Reply-To: <348025.rc1827418529@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev> <348025.rc1827418529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1828587330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1828591895
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,14 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +| Package breakage awareness             | Loud and clear as soon as the hook is reached, since it is a phase running during the build time of the package.                                              | Requires specific command to be noticed, e.g. `nix-build -A pkg.tests.version`, since it is a derivation dependent on the package                                                                           |
 > +| Transitive package breakage            | Never ever goes unnoticed by `nixpkgs-review`, since the tool executes the transitive dependencies.                                                           | Since human beings are prone to forget the duty of running passthru tests and `nixpkgs-review` has no support for running it, it certainly goes unnoticed.                                                  |
 
-> but it is not exactly clear what does "breakage" mean
-
-Breakage is any event that triggers the respective tool.
-
-> , in which context? In Nixpkgs PRs? Or in a user's NixOS system? Or in Hydra?
-
-It does not matter who is the one that triggers the event.
-
-`versionCheckHook` is triggered by anyone that tries to build the package containing it, whether it is a `nixos-rebuild  switch` executed by a GitHub Action or a user running commands in a Powershell instance.
-
-The same can be said about `passthru.tests.version` _mutatis mutandis_.
+I will remove references to less-than-omniscient things in the next iteration.

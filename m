@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmus: 2.11.0 -> 2.12.0
-Date: Tue, 05 Nov 2024 21:16:17 +0000
-Message-ID: <351432.merged.1730841377@nixpkgs.nixlore.dev>
-In-Reply-To: <351432@nixpkgs.nixlore.dev>
-References: <351432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snyk: 1.1293.1 -> 1.1294.0
+Date: Tue, 05 Nov 2024 21:30:38 +0000
+Message-ID: <351173.merged.1730842238@nixpkgs.nixlore.dev>
+In-Reply-To: <351173@nixpkgs.nixlore.dev>
+References: <351173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351173
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b35250f192aa22c9ea32795961b1b733307412b.
+Merged into master as b7a205f797509057a5c9cce7ef0869cd08069c1a.

@@ -1,48 +1,19 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tamatool: format with nixpkgs-rfc-style
-Date: Tue, 05 Nov 2024 20:30:59 +0000
-Message-ID: <353904.patch.94f930a1969b@nixpkgs.nixlore.dev>
-In-Reply-To: <353904@nixpkgs.nixlore.dev>
-References: <353904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {segger-jlink,nrfconnect,nrf-command-line-tools}: drop
+Date: Tue, 05 Nov 2024 20:32:26 +0000
+Message-ID: <353880.c2458100237@nixpkgs.nixlore.dev>
+In-Reply-To: <353880@nixpkgs.nixlore.dev>
+References: <353880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353904/commits/94f930a1969bae5b9b2fee1f63763cf0cdbe61b7
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353880#issuecomment-2458100237
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emulators/tamatool/default.nix            | 21 ++++++++++---------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+> I'm happy to make the warnings even more severe and annoying for both for users and nixpkgs developers. Maybe also make a big capital comment telling people not to go include QT4 packages for any reason, and note why it's a special exception. But I do not think the lessened security risk and maintenance cost that comes with the removal outweighs the amount of people who use this package on a daily basis.
 
-diff --git a/pkgs/applications/emulators/tamatool/default.nix b/pkgs/applications/emulators/tamatool/default.nix
-index 4276e11ac96b..254d1b8a036b 100644
---- a/pkgs/applications/emulators/tamatool/default.nix
-+++ b/pkgs/applications/emulators/tamatool/default.nix
-@@ -1,14 +1,15 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, zip
--, copyDesktopItems
--, libpng
--, SDL2
--, SDL2_image
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  zip,
-+  copyDesktopItems,
-+  libpng,
-+  SDL2,
-+  SDL2_image,
- 
--# Optionally bundle a ROM file
--, rom ? null
-+  # Optionally bundle a ROM file
-+  rom ? null,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
+The ideal solution is to do the exact opposite: users should have as little trouble as possible installing the packages they need, but Nixpkgs forces unfree and insecure packages to have gates, thus making a third-party repo with these warnings disabled an appealing option, despite the lower discoverability.
+
+It could also be argued that Nixpkgs' discoverability isn't as good as it's claimed to be, considering this package was left alone for months before someone noticed that it contains Qt 4. There are plenty of packages in the tree that are just forgotten.

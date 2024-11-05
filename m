@@ -1,47 +1,70 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "Steffen Vogel" <post@steffenvogel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] chirpstack-concentratord: init at 4.4.2
-Date: Tue, 05 Nov 2024 22:16:39 +0000
-Message-ID: <353921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libloragw-sx1301: init at 5.0.1r2
+Date: Tue, 05 Nov 2024 22:16:40 +0000
+Message-ID: <353921.patch.d80e22380801@nixpkgs.nixlore.dev>
+In-Reply-To: <353921@nixpkgs.nixlore.dev>
+References: <353921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353921/commits/d80e223808012642c8a4532c402d5237d37d580c
 X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package Chirpstack Concentrator HAL daemon for LoRa gateways and related libraries.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libloragw-sx1301/package.nix | 45 ++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/li/libloragw-sx1301/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353921
-base-commit: 5f78560fca1c79f5c08c01efd7c1576646120184
+diff --git a/pkgs/by-name/li/libloragw-sx1301/package.nix b/pkgs/by-name/li/libloragw-sx1301/package.nix
+new file mode 100644
+index 000000000000..71b40fe42fdb
+--- /dev/null
++++ b/pkgs/by-name/li/libloragw-sx1301/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  gitUpdater,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libloragw-sx1301";
++  version = "5.0.1r4";
++
++  src = fetchFromGitHub {
++    owner = "brocaar";
++    repo = "lora_gateway";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-YxnFWJhH5iUR+6zA0Pf7a+VxFwYkw84CeoQmd01efqU=";
++  };
++
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
++  makeFlags = [
++    "-e"
++    "-C"
++    "libloragw"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{lib,include/libloragw-sx1301}
++    cp libloragw/libloragw.a $out/lib/libloragw-sx1301.a
++    cp libloragw/inc/* $out/include/libloragw-sx1301
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Driver/HAL to build a gateway using a concentrator board based on Semtech SX1301 multi-channel modem and SX1257/SX1255 RF transceivers";
++    license = [
++      lib.licenses.bsd3
++      lib.licenses.mit
++    ];
++    maintainers = [ lib.maintainers.stv0g ];
++    platforms = lib.platforms.linux;
++  };
++})

@@ -1,27 +1,25 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "Kek5chen" <Kek5chen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postgresql: change option `enableTCPIP` to actually mean TCP/IP.
-Date: Tue, 05 Nov 2024 10:42:25 +0000
-Message-ID: <353707.rc1829128158@nixpkgs.nixlore.dev>
-In-Reply-To: <353707.rc1828393031@nixpkgs.nixlore.dev>
-References: <353707@nixpkgs.nixlore.dev> <353707.rc1828393031@nixpkgs.nixlore.dev>
+Subject: Re: GNU-cobol is not providing binaries
+Date: Tue, 05 Nov 2024 10:43:26 +0000
+Message-ID: <353642.c2456832729@nixpkgs.nixlore.dev>
+In-Reply-To: <353642@nixpkgs.nixlore.dev>
+References: <353642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353707#discussion_r1829128158
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353642#issuecomment-2456832729
+X-GitHub-Login: Kek5chen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -361,12 +361,25 @@ in
-> [...]
-> +        default = "localhost";
-> +        description = ''
-> +          The TCP/IP address(es) on which the server is to listen for connections from client applications.
-> +          The value takes the form of a comma-separated list of host names and/or numeric IP addresses.
-> +          The special entry * corresponds to all available IP interfaces.
-> +
-> +          See the PostgreSQL documentation on [listen_address](https://www.postgresql.org/docs/16/runtime-config-connection.html#GUC-LISTEN-ADDRESSES).
->          '';
+Looks good. It seems the gnu-cobol package is a bit finicky with its outputs for the reason mentioned in the source. Try specifying the build output directly:
 
-I would prefer update this branch with a list of strings (or IP addresses if there is a type for that)  if that is compatible with the Nixpkgs policy.
+```nix
+nativeBuildInputs = [ gnu-cobol.bin ];
+```
+
+You can do the same in a shell
+
+```bash
+nix-shell -p gnu-cobol.bin
+```

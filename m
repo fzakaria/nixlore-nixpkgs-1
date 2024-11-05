@@ -1,15 +1,27 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] materia-theme-transparent: init at 0-unstable-2024-03-22
-Date: Tue, 05 Nov 2024 12:43:55 +0000
-Message-ID: <343373.r2415518530@nixpkgs.nixlore.dev>
-In-Reply-To: <343373@nixpkgs.nixlore.dev>
-References: <343373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] widevine-cdm: add aarch64 support
+Date: Tue, 05 Nov 2024 14:02:30 +0000
+Message-ID: <343393.rc1829409027@nixpkgs.nixlore.dev>
+In-Reply-To: <343393.patch.447999e1ae0f@nixpkgs.nixlore.dev>
+References: <343393@nixpkgs.nixlore.dev> <343393.patch.447999e1ae0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343373#pullrequestreview-2415518530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343393#discussion_r1829409027
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/browsers/misc/widevine-cdm.nix b/pkgs/applications/networking/browsers/misc/widevine-cdm.nix
+> @@ -1,34 +1,92 @@
+> [...]
+> +  python3,
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: {
+>    pname = "widevine-cdm";
+>    version = "4.10.2830.0";
+> +  lacrosVersion = "120.0.6098.0";
+
+For future updates: where are new versions announced?

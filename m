@@ -1,43 +1,27 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "m1dugh" <m1dugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SDL_gpu: Fix build on clang 16
-Date: Tue, 05 Nov 2024 10:31:01 +0000
-Message-ID: <353747.c2456805198@nixpkgs.nixlore.dev>
-In-Reply-To: <353747@nixpkgs.nixlore.dev>
-References: <353747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postgresql: change option `enableTCPIP` to actually mean TCP/IP.
+Date: Tue, 05 Nov 2024 10:33:08 +0000
+Message-ID: <353707.rc1829114544@nixpkgs.nixlore.dev>
+In-Reply-To: <353707.rc1828393031@nixpkgs.nixlore.dev>
+References: <353707@nixpkgs.nixlore.dev> <353707.rc1828393031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353747#issuecomment-2456805198
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353707#discussion_r1829114544
+X-GitHub-Login: m1dugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -361,12 +361,25 @@ in
+> [...]
+> +        default = "localhost";
+> +        description = ''
+> +          The TCP/IP address(es) on which the server is to listen for connections from client applications.
+> +          The value takes the form of a comma-separated list of host names and/or numeric IP addresses.
+> +          The special entry * corresponds to all available IP interfaces.
+> +
+> +          See the PostgreSQL documentation on [listen_address](https://www.postgresql.org/docs/16/runtime-config-connection.html#GUC-LISTEN-ADDRESSES).
+>          '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 353747`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- SDL_gpu
-- SDL_gpu.dev
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- SDL_gpu
-- SDL_gpu.dev
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- SDL_gpu
-- SDL_gpu.dev
+I think it you want to keep it like this, I suggest you change the type from string to `lib.types.commas` which are comma separated strings, which provide an additional check that the definition is valid (see nixos manual).

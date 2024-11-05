@@ -1,17 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] imagemagick: include configure.xml (#353169)
-Date: Tue, 05 Nov 2024 17:12:08 +0000
-Message-ID: <353197.c2457739999@nixpkgs.nixlore.dev>
-In-Reply-To: <353197@nixpkgs.nixlore.dev>
-References: <353197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.facedancer: 2019.3.2 -> 3.0.4
+Date: Tue, 05 Nov 2024 17:21:08 +0000
+Message-ID: <353404.c2457759077@nixpkgs.nixlore.dev>
+In-Reply-To: <353404@nixpkgs.nixlore.dev>
+References: <353404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353197#issuecomment-2457739999
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353404#issuecomment-2457759077
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm afraid I don't know how to undo that mistake.
+Result of `nixpkgs-review pr 353404` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-`git rebase -i HEAD~2` and remove the offending commit
+  4 packages built:
+
+- python311Packages.facedancer
+- python311Packages.facedancer.dist
+- python312Packages.facedancer
+- python312Packages.facedancer.dist

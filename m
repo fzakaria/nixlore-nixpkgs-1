@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "teburd" <teburd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages: Plasma 6.2.2 -> 6.2.3
-Date: Tue, 05 Nov 2024 18:23:53 +0000
-Message-ID: <353866.c2457878712@nixpkgs.nixlore.dev>
-In-Reply-To: <353866@nixpkgs.nixlore.dev>
-References: <353866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {segger-jlink,nrfconnect,nrf-command-line-tools}: drop
+Date: Tue, 05 Nov 2024 18:24:19 +0000
+Message-ID: <353880.c2457879410@nixpkgs.nixlore.dev>
+In-Reply-To: <353880@nixpkgs.nixlore.dev>
+References: <353880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353866#issuecomment-2457878712
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353880#issuecomment-2457879410
+X-GitHub-Login: teburd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review completed but doesn't want to post a comment for some reason.
+Please, stop removing these incredibly useful tools.

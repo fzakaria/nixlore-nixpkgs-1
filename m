@@ -1,124 +1,123 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xcbuild: look in system toolchain for binaries on `/usr/bin`
-Date: Tue, 05 Nov 2024 19:41:00 +0000
-Message-ID: <353893.patch.c8df66973b39@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xcbuild: suppress warnings for unknown keys
+Date: Tue, 05 Nov 2024 19:41:01 +0000
+Message-ID: <353893.patch.7ae8a1e519de@nixpkgs.nixlore.dev>
 In-Reply-To: <353893@nixpkgs.nixlore.dev>
 References: <353893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353893/commits/c8df66973b396186ced7e81f0dd3e475bf77d3b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353893/commits/7ae8a1e519de8d316830a73f119c2e19234d7a58
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropping `/usr/bin` from the search path of `xcrun` breaks running
-system binaries from dev shells. This approach looks them up while
-avoiding the recursive `xcrun` issue.
+Newer SDKs have keys that xcbuild doesn’t recognize. These warnings
+generate a lot of noise, especially when `xcrun` is used in an
+interactive session, so suppress them.
 ---
- pkgs/by-name/xc/xcbuild/package.nix           |  4 +-
- .../Use-system-toolchain-for-usr-bin.patch    | 80 +++++++++++++++++++
- 2 files changed, 82 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch
+ pkgs/by-name/xc/xcbuild/package.nix           |  2 +
+ ...ork-bomb-when-searching-system-paths.patch | 47 -------------------
+ .../Suppress-unknown-key-warnings.patch       | 26 ++++++++++
+ 3 files changed, 28 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/by-name/xc/xcbuild/patches/Avoid-fork-bomb-when-searching-system-paths.patch
+ create mode 100644 pkgs/by-name/xc/xcbuild/patches/Suppress-unknown-key-warnings.patch
 
 diff --git a/pkgs/by-name/xc/xcbuild/package.nix b/pkgs/by-name/xc/xcbuild/package.nix
-index 7b574aa91994..8b8571d4a039 100644
+index 8b8571d4a039..fc5e79830664 100644
 --- a/pkgs/by-name/xc/xcbuild/package.nix
 +++ b/pkgs/by-name/xc/xcbuild/package.nix
-@@ -80,8 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     # Add missing header for `abort`
+@@ -82,6 +82,8 @@ stdenv.mkDerivation (finalAttrs: {
      ./patches/includes.patch
--    # Prevent xcrun from recursively invoking itself
--    ./patches/Avoid-fork-bomb-when-searching-system-paths.patch
-+    # Prevent xcrun from recursively invoking itself but still find native toolchain binaries
-+    ./patches/Use-system-toolchain-for-usr-bin.patch
+     # Prevent xcrun from recursively invoking itself but still find native toolchain binaries
+     ./patches/Use-system-toolchain-for-usr-bin.patch
++    # Suppress warnings due to newer SDKs with unknown keys
++    ./patches/Suppress-unknown-key-warnings.patch
    ];
  
    prePatch = ''
-diff --git a/pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch b/pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch
+diff --git a/pkgs/by-name/xc/xcbuild/patches/Avoid-fork-bomb-when-searching-system-paths.patch b/pkgs/by-name/xc/xcbuild/patches/Avoid-fork-bomb-when-searching-system-paths.patch
+deleted file mode 100644
+index bad8621e4b8c..000000000000
+--- a/pkgs/by-name/xc/xcbuild/patches/Avoid-fork-bomb-when-searching-system-paths.patch
++++ /dev/null
+@@ -1,47 +0,0 @@
+-diff --git a/Libraries/xcsdk/Tools/xcrun.cpp b/Libraries/xcsdk/Tools/xcrun.cpp
+-index 9d6d4576d7..7400267c2b 100644
+---- a/Libraries/xcsdk/Tools/xcrun.cpp
+-+++ b/Libraries/xcsdk/Tools/xcrun.cpp
+-@@ -23,6 +23,8 @@
+- #include <process/DefaultUser.h>
+- #include <pbxsetting/Type.h>
+- 
+-+#include <algorithm>
+-+
+- using libutil::DefaultFilesystem;
+- using libutil::Filesystem;
+- using libutil::FSUtil;
+-@@ -398,6 +400,8 @@
+-             fprintf(stderr, "\n");
+-         }
+- 
+-+        std::unordered_map<std::string, std::string> environment = processContext->environmentVariables();
+-+
+-         /*
+-          * Collect search paths for the tool.
+-          * Can be in toolchains, target (if one is provided), developer root,
+-@@ -408,6 +412,15 @@
+-         executablePaths.insert(executablePaths.end(), defaultExecutablePaths.begin(), defaultExecutablePaths.end());
+- 
+-         /*
+-+         * Don’t look for tools in `/usr/bin` because it can cause an infinite recursion when `xcrun` finds a shim
+-+         * that tries to invoke `xcrun` to run the tool.
+-+         */
+-+        executablePaths.erase(
+-+            std::remove(executablePaths.begin(), executablePaths.end(), "/usr/bin"),
+-+            executablePaths.end()
+-+        );
+-+
+-+        /*
+-          * Find the tool to execute.
+-          */
+-         ext::optional<std::string> executable = filesystem->findExecutable(*options.tool(), executablePaths);
+-@@ -428,8 +441,6 @@
+-         } else {
+-             /* Run is the default. */
+- 
+--            std::unordered_map<std::string, std::string> environment = processContext->environmentVariables();
+--
+-             if (target != nullptr) {
+-                 /*
+-                  * Update effective environment to include the target path.
+diff --git a/pkgs/by-name/xc/xcbuild/patches/Suppress-unknown-key-warnings.patch b/pkgs/by-name/xc/xcbuild/patches/Suppress-unknown-key-warnings.patch
 new file mode 100644
-index 000000000000..9e8314235709
+index 000000000000..c101e9ca722e
 --- /dev/null
-+++ b/pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch
-@@ -0,0 +1,80 @@
-+diff --git a/Libraries/xcsdk/Tools/xcrun.cpp b/Libraries/xcsdk/Tools/xcrun.cpp
-+index 9d6d4576d7..73aabc3d42 100644
-+--- a/Libraries/xcsdk/Tools/xcrun.cpp
-++++ b/Libraries/xcsdk/Tools/xcrun.cpp
-+@@ -23,10 +23,14 @@
-+ #include <process/DefaultUser.h>
-+ #include <pbxsetting/Type.h>
++++ b/pkgs/by-name/xc/xcbuild/patches/Suppress-unknown-key-warnings.patch
+@@ -0,0 +1,26 @@
++diff --git a/Libraries/xcsdk/Sources/SDK/Product.cpp b/Libraries/xcsdk/Sources/SDK/Product.cpp
++index f291d475c7..bc339f567c 100644
++--- a/Libraries/xcsdk/Sources/SDK/Product.cpp
+++++ b/Libraries/xcsdk/Sources/SDK/Product.cpp
++@@ -33,7 +33,7 @@
++     auto PBV  = unpack.cast <plist::String> ("ProductBuildVersion");
++     auto PC   = unpack.cast <plist::String> ("ProductCopyright");
 + 
-++#include <algorithm>
-++
-+ using libutil::DefaultFilesystem;
-+ using libutil::Filesystem;
-+ using libutil::FSUtil;
++-    if (!unpack.complete(true)) {
+++    if (!unpack.complete(false)) {
++         fprintf(stderr, "%s", unpack.errorText().c_str());
++     }
 + 
-++#define SYSTEM_DEVELOPER_DIR "/private/var/select/developer_dir"
-++
-+ class Options {
-+ private:
-+     ext::optional<bool>        _help;
-+@@ -398,6 +402,8 @@
-+             fprintf(stderr, "\n");
-+         }
++diff --git a/Libraries/xcsdk/Sources/SDK/Target.cpp b/Libraries/xcsdk/Sources/SDK/Target.cpp
++index 523c1e4cbd..2197b1d6d1 100644
++--- a/Libraries/xcsdk/Sources/SDK/Target.cpp
+++++ b/Libraries/xcsdk/Sources/SDK/Target.cpp
++@@ -86,7 +86,7 @@
++     /* Ignored: seems to be a typo. */
++     (void)unpack.cast <plist::String> ("isBaseSDK");
 + 
-++        std::unordered_map<std::string, std::string> environment = processContext->environmentVariables();
-++
-+         /*
-+          * Collect search paths for the tool.
-+          * Can be in toolchains, target (if one is provided), developer root,
-+@@ -408,10 +414,42 @@
-+         executablePaths.insert(executablePaths.end(), defaultExecutablePaths.begin(), defaultExecutablePaths.end());
++-    if (!unpack.complete(true)) {
+++    if (!unpack.complete(false)) {
++         fprintf(stderr, "%s", unpack.errorText().c_str());
++     }
 + 
-+         /*
-++         * Remove `/usr/bin` from the search paths to avoid infinite recursions from stubs that try to invoke `xcrun`.
-++         */
-++        const auto originalSize = executablePaths.size();
-++        auto result = executablePaths.erase(
-++            std::remove(executablePaths.begin(), executablePaths.end(), "/usr/bin"),
-++            executablePaths.end()
-++        );
-++
-++        /*
-+          * Find the tool to execute.
-+          */
-+         ext::optional<std::string> executable = filesystem->findExecutable(*options.tool(), executablePaths);
-+         if (!executable) {
-++            /*
-++             * However, check for the system developer dir and look there if the binaries can’t be found in the store.
-++             * This is done only if a binary is not found in the store to ensure those always take priority.
-++             * Fixes https://github.com/NixOS/nixpkgs/issues/353875.
-++             */
-++            std::vector<std::string> toolchainPaths = { };
-++            if (executablePaths.size() < originalSize && filesystem->exists(SYSTEM_DEVELOPER_DIR)) {
-++                auto linkTarget = filesystem->readSymbolicLinkCanonical(SYSTEM_DEVELOPER_DIR);
-++                if (linkTarget) {
-++                    auto usrBinPath = FSUtil::NormalizePath(*linkTarget + "/usr/bin");
-++                    if (filesystem->exists(usrBinPath)) {
-++                        toolchainPaths.push_back(usrBinPath);
-++                    }
-++                    auto toolchainUsrBinPath = FSUtil::NormalizePath(*linkTarget + "/Toolchains/XcodeDefault.xctoolchain/usr/bin");
-++                    if (filesystem->exists(toolchainUsrBinPath)) {
-++                        toolchainPaths.push_back(toolchainUsrBinPath);
-++                    }
-++                }
-++            }
-++            executable = filesystem->findExecutable(*options.tool(), toolchainPaths);
-++        }
-++
-++        if (!executable) {
-+             fprintf(stderr, "error: tool '%s' not found\n", options.tool()->c_str());
-+             return 1;
-+         }
-+@@ -428,8 +466,6 @@
-+         } else {
-+             /* Run is the default. */
-+ 
-+-            std::unordered_map<std::string, std::string> environment = processContext->environmentVariables();
-+-
-+             if (target != nullptr) {
-+                 /*
-+                  * Update effective environment to include the target path.

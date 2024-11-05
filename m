@@ -1,17 +1,19 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "aarnphm" <aarnphm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_cataclysm-dda:_0.G_=E2=86=92_0.H,_clean_up_buil?= =?utf-8?q?dInputs,_fix_curses_build?=
-Date: Tue, 05 Nov 2024 01:42:50 +0000
-Message-ID: <353372.r2414470485@nixpkgs.nixlore.dev>
-In-Reply-To: <353372@nixpkgs.nixlore.dev>
-References: <353372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-10-18 -> 2024-11-04
+Date: Tue, 05 Nov 2024 02:02:44 +0000
+Message-ID: <353494.r2414485912@nixpkgs.nixlore.dev>
+In-Reply-To: <353494@nixpkgs.nixlore.dev>
+References: <353494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353372#pullrequestreview-2414470485
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353494#pullrequestreview-2414485912
+X-GitHub-Login: aarnphm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: rardiol <rardiol@users.noreply.github.com>
+LGTM
+
+Reviewed-by: aarnphm <aarnphm@users.noreply.github.com>

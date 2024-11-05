@@ -1,16 +1,29 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prometheus-nvidia-gpu-exporter: initial version 1.2.1
-Date: Fri, 01 Nov 2024 20:14:50 +0000
-Message-ID: <308231.c2452526486@nixpkgs.nixlore.dev>
-In-Reply-To: <308231@nixpkgs.nixlore.dev>
-References: <308231@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2024 16:02:12 +0000
+Message-ID: <308231.rc1829617257@nixpkgs.nixlore.dev>
+In-Reply-To: <308231.patch.51e21c8bca77@nixpkgs.nixlore.dev>
+References: <308231@nixpkgs.nixlore.dev> <308231.patch.51e21c8bca77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308231#issuecomment-2452526486
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308231#discussion_r1829617257
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvidia-smi has to be provided by the operating system, to stay compatible with the installed driver. Example:
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/coolercontrol.nix#L54
+> diff --git a/pkgs/by-name/pr/prometheus-nvidia-gpu-exporter/package.nix b/pkgs/by-name/pr/prometheus-nvidia-gpu-exporter/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    description = "Nvidia GPU exporter for prometheus using nvidia-smi binary";
+> +    homepage = "https://github.com/utkuozdemir/nvidia_gpu_exporter";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ ck3d ];
+> +    mainProgram = "nvidia-gpu-exporter";
+
+```suggestion
+    mainProgram = "nvidia_gpu_exporter";
+```

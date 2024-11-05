@@ -1,25 +1,51 @@
-From: "tylerjl" <tylerjl@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.org-xlatex: mark as broken without xwidgets
-Date: Tue, 05 Nov 2024 17:30:37 +0000
-Message-ID: <353758.rc1829754386@nixpkgs.nixlore.dev>
-In-Reply-To: <353758.rc1829733303@nixpkgs.nixlore.dev>
-References: <353758@nixpkgs.nixlore.dev> <353758.rc1829733303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] multivnc: init at 2.8.1
+Date: Tue, 05 Nov 2024 17:34:26 +0000
+Message-ID: <353877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353758#discussion_r1829754386
-X-GitHub-Login: tylerjl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353877
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-> @@ -1381,6 +1381,13 @@ let
->          # TODO report to upstream
->          org-kindle = addPackageRequires super.org-kindle [ self.dash ];
->  
-> +        # Requires xwidgets compiled into emacs, so mark this package
-> +        # as broken if emacs hasn't been compiled with the flag.
-> +        org-xlatex =
-> +          if self.emacs.passthru.withXwidgets
+[MultiVNC](https://github.com/bk138/multivnc) is a mult-platform VNC client. Its claim to fame is that it supports multicast-enabled VNC and also input macro record/replay.
 
-Wasn't aware that's how `passthru` works; agreed it's cleaner :+1: Will update
+My main concern about this package is that it seemed to require explicitly listing a lot of transitive dependencies, otherwise you get errors from pkg-config. I think there may be some misconfigurations in the dependencies, or perhaps I'm configuring the package wrong...?
+
+Upstream vendors a lot of dependencies as submodules. I was able to remove all of them and replace them with the nixpkgs equivalents (see nixpkgs.patch) except for libwxservdisc, which doesn't seem to have any dependents other than this project.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353877
+base-commit: a46925097143c5535a814c0d9ca53b29fb2a5d1d

@@ -1,15 +1,26 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles-unwrapped: 51.11 -> 2022.12.14.1
-Date: Sun, 03 Nov 2024 21:11:20 +0000
-Message-ID: <295958.closed.1730668280@nixpkgs.nixlore.dev>
-In-Reply-To: <295958@nixpkgs.nixlore.dev>
-References: <295958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-japanese: init at 0-unstable-2023-08-02
+Date: Tue, 05 Nov 2024 11:24:33 +0000
+Message-ID: <295849.c2456915676@nixpkgs.nixlore.dev>
+In-Reply-To: <295849@nixpkgs.nixlore.dev>
+References: <295849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295958
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295849#issuecomment-2456915676
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 295849`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rime-japanese

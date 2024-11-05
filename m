@@ -1,15 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] sile: 0.14.17 -> 0.15.5
-Date: Tue, 05 Nov 2024 05:43:48 +0000
-Message-ID: <353607.merged.1730785428@nixpkgs.nixlore.dev>
-In-Reply-To: <353607@nixpkgs.nixlore.dev>
-References: <353607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml: build defaultentry not bootstrap
+Date: Tue, 05 Nov 2024 05:48:47 +0000
+Message-ID: <353753.rc1828761161@nixpkgs.nixlore.dev>
+In-Reply-To: <353753@nixpkgs.nixlore.dev>
+References: <353753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353607
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353753#discussion_r1828761161
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4aa36568d413aca0ea84a1684d2d46f55dbabad7.
+> diff --git a/pkgs/development/compilers/ocaml/Makefile.nixpkgs b/pkgs/development/compilers/ocaml/Makefile.nixpkgs
+> @@ -12,5 +12,5 @@ nixpkgs_world:
+>  
+>  nixpkgs_world_bootstrap_world_opt:
+>  	$(MAKE) world
+
+```suggestion
+```

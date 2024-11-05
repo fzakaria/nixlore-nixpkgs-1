@@ -1,17 +1,20 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: use makeBinaryWrapper to wrap kitty executable
-Date: Tue, 05 Nov 2024 10:22:29 +0000
-Message-ID: <352795.r2415211771@nixpkgs.nixlore.dev>
-In-Reply-To: <352795@nixpkgs.nixlore.dev>
-References: <352795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: remove `refs/tags/` from github release `meta.changelog`
+Date: Tue, 05 Nov 2024 10:53:33 +0000
+Message-ID: <353000.c2456853241@nixpkgs.nixlore.dev>
+In-Reply-To: <353000@nixpkgs.nixlore.dev>
+References: <353000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352795#pullrequestreview-2415211771
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353000#issuecomment-2456853241
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I left forgejo with `lib.removePrefix` since `rev` is provided as an input to `callPackage`
 
-Reviewed-by: XYenon <XYenon@users.noreply.github.com>
+`version` is used and required in multiple places in this internal abstraction (`generic.nix`) of Forgejo.
+Please change it to `v${version}`, just like you did with all the other packages.
+
+Thanks :)

@@ -1,47 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
-Date: Tue, 05 Nov 2024 05:30:11 +0000
-Message-ID: <348025.rc1828747510@nixpkgs.nixlore.dev>
-In-Reply-To: <348025.rc1827430169@nixpkgs.nixlore.dev>
-References: <348025@nixpkgs.nixlore.dev> <348025.rc1827430169@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2024 05:52:17 +0000
+Message-ID: <348025.rc1828763605@nixpkgs.nixlore.dev>
+In-Reply-To: <348025.rc1827406731@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev> <348025.rc1827406731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1828747510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1828763605
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
-> @@ -16,20 +22,67 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +| Execution environment                  | The hook uses `env --ignore-environment --chdir=/` to run the executables in an environment as clean as possible, but there is no way to change its behavior. | The tester executes in an identical environment of a consumer, independent from the building environment.                                                                                                   |
-> +| Rebuild after modification             | The hook rebuilds the package when the hook is modified, since it is a phase running during the build time of the package.                                    | The tester does not require rebuilding the package, since it is a derivation.                                                                                                                               |
-> +| Overhead during package building       | Negligible. Although running during the build time of the package, the hook is lean and executes few commands.                                                | Zero, since the tester is a derivation that runs after package building.                                                                                                                                    |
-> +| Content-addressed-derivation awareness | Since it runs during the building, the hook does not deal with failures happening after building, like rewritings that happen post installation.              | Since it runs after the building, the tester detects failures at this time.                                                                                                                                 |
-> +| Execution by OfBorg CI tool            | Yes, since the hook is a phase running during the build time of the package.                                                                                  | OfBorg does run the tester for _directly affected packages only_; transitive dependencies are ignored by default, requiring extra commands like `@ofborg build dependency1.tests dependency2.tests ...`.    |
-> +| Execution by `nixpkgs-review` tool     | Yes, since the hook is a phase running during the build time of the package.                                                                                  | No, since the tool has no support for executing `passthru.tests`. [^1]                                                                                                                                      |
-> +| Package breakage awareness             | Loud and clear as soon as the hook is reached, since it is a phase running during the build time of the package.                                              | Requires specific command to be noticed, e.g. `nix-build -A pkg.tests.version`, since it is a derivation dependent on the package                                                                           |
-> +| Transitive package breakage            | Never ever goes unnoticed by `nixpkgs-review`, since the tool executes the transitive dependencies.                                                           | Since human beings are prone to forget the duty of running passthru tests and `nixpkgs-review` has no support for running it, it certainly goes unnoticed.                                                  |
+> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+> @@ -169,15 +169,24 @@ The build will fail if `shellcheck` finds any issues.
+>  
+>  Checks that the output from running a command contains the specified version string in it as a whole word.
+>  
+> -NOTE: In most cases, [`versionCheckHook`](#versioncheckhook) should be preferred, but this function is provided and documented here anyway. The motivation for adding either tests would be:
+> +Note: Given the current limitations of Nixpkgs's tooling and CI, `versionCheckHook` fits better than `testers.testVersion` in most of typical situations.
 
-> > but it is not exactly clear what does "breakage" mean
+> [You recognized the limitations of the tooling](https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1827418529), at least indirectly:
 > 
-> Breakage is any event that triggers the respective tool.
+> > My opinion is that no one should be blamed for not doing something that **our tooling doesn't allow them to easily do**.
 
-The respective tool is nixpkgs-review or ofborg? Or the package itself?
-
-> > , in which context? In Nixpkgs PRs? Or in a user's NixOS system? Or in Hydra?
-> 
-> It does not matter who is the one that triggers the event.
-
-I disagree, because in any of the above contexts there are different chances of a package with `versionCheckHook` or a package's `passthru.tests.version` derivation to be built. This distinction is a very important point for comparison, and the first column of these 2 lines don't make it clear to which context you are referring to.
- 
-> `versionCheckHook` is triggered by anyone that tries to build the package containing it, whether it is a `nixos-rebuild switch` executed by a GitHub Action or a user running commands in a Powershell instance.
-
-Thanks for adding to the list of possible contexts :). To summarize, the possible contexts I see are:
-
-- A user builds locally packages in a modified Nixpkgs checkout.
-- `nixpkgs-review` in a PR.
-- Someone running `@ofborg build` in a PR.
-- A user running `nixos-rebuild`.
-- A GitHub action running `nixos-rebuild`, and possibly other checks if configured to do so.
+I agree that these are "limitations", that also don't allow us to easily run `passthru.tests` of packages automatically etc., but I don't necessarily think that these limitations should be solved at some point. I'd say that calling this a limitation might even be an overstatement, at least for some tools. It'd be very nice if `nixpkgs-review` would have built `passthru.tests` automatically, but I wouldn't say that ofborg is not that well designed. Not only that, even if `nixpkgs-review` would have run it, I'd still claim that `versionCheckHook` is better, because running `nixpkgs-review` is not mandatory, and silent breakages can still rot in your system.

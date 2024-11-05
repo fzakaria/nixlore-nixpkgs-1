@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] marytts: init at 5.2.1-unstable-2024-10-09, nixos/marytts: init
-Date: Tue, 05 Nov 2024 12:39:33 +0000
-Message-ID: <351933.c2457063878@nixpkgs.nixlore.dev>
-In-Reply-To: <351933@nixpkgs.nixlore.dev>
-References: <351933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gjs: 1.82.0 -> 1.82.1
+Date: Tue, 05 Nov 2024 12:39:49 +0000
+Message-ID: <351817.merged.1730810389@nixpkgs.nixlore.dev>
+In-Reply-To: <351817@nixpkgs.nixlore.dev>
+References: <351817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351933#issuecomment-2457063878
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351817
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn't bother too much about the folder for the module. I could see those disappearing similar to `pkgs/by-name`
+Merged into staging as a186ca087ab8484e3dc760f257a4fa0f4c841624.

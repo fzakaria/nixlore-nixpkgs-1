@@ -1,44 +1,34 @@
 From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] SDL_gpu: Format using nixfmt-rfc-style
-Date: Tue, 05 Nov 2024 02:04:22 +0000
-Message-ID: <353747.patch.c06d108c2769@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] SDL_gpu: Fix build on clang 16
+Date: Tue, 05 Nov 2024 02:04:23 +0000
+Message-ID: <353747.patch.083d0095e65a@nixpkgs.nixlore.dev>
 In-Reply-To: <353747@nixpkgs.nixlore.dev>
 References: <353747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353747/commits/c06d108c276991ee56c2cca9a84d813a7c66b1c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353747/commits/083d0095e65a6608d3cb8375d72d0e38a10b512e
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/SDL_gpu/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/sd/SDL_gpu/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/sd/SDL_gpu/package.nix b/pkgs/by-name/sd/SDL_gpu/package.nix
-index 5165099d4488..2b0d9865f7bd 100644
+index 2b0d9865f7bd..5e9cb88687fa 100644
 --- a/pkgs/by-name/sd/SDL_gpu/package.nix
 +++ b/pkgs/by-name/sd/SDL_gpu/package.nix
-@@ -37,7 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "SDL_gpu_BUILD_TESTS" false)
+@@ -30,6 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
+     libGLU
    ];
  
--  outputs = [ "out" "dev" ];
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
- 
-   strictDeps = true;
- 
-@@ -45,8 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Library for high-performance, modern 2D graphics with SDL written in C";
-     homepage = "https://grimfang4.github.io/sdl-gpu";
-     license = lib.licenses.mit;
--    maintainers = lib.teams.sdl.members
--                  ++ (with lib.maintainers; [ ]);
-+    maintainers = lib.teams.sdl.members ++ (with lib.maintainers; [ ]);
-     inherit (SDL2.meta) platforms;
-   };
- })
++  # error: incompatible function pointer types assigning to 'GPU_Image *(*)(GPU_Renderer *, SDL_Surface *, GPU_Rect *)'...
++  env.NIX_CFLAGS_COMPILE = lib.optionalString (
++    stdenv.cc.isClang && lib.versionAtLeast stdenv.cc.version "16"
++  ) "-Wno-error=incompatible-function-pointer-types";
++
+   cmakeFlags = [
+     (lib.cmakeBool "SDL_gpu_BUILD_DEMOS" false)
+     (lib.cmakeBool "SDL_gpu_BUILD_TOOLS" false)

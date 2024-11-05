@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synchrony: init at 2.4.5
-Date: Tue, 05 Nov 2024 07:23:30 +0000
-Message-ID: <352833.c2456418100@nixpkgs.nixlore.dev>
-In-Reply-To: <352833@nixpkgs.nixlore.dev>
-References: <352833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evremap: init at 0-unstable-2024-06-17, nixos/evremap: init module
+Date: Tue, 05 Nov 2024 07:23:31 +0000
+Message-ID: <352720.c2456418142@nixpkgs.nixlore.dev>
+In-Reply-To: <352720@nixpkgs.nixlore.dev>
+References: <352720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352833#issuecomment-2456418100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352720#issuecomment-2456418142
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

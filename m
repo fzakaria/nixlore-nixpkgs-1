@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: libfprint supporting 2808:a658
-Date: Tue, 05 Nov 2024 15:57:09 +0000
-Message-ID: <353860.c2457563393@nixpkgs.nixlore.dev>
-In-Reply-To: <353860@nixpkgs.nixlore.dev>
-References: <353860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.timeless: fixed build
+Date: Tue, 05 Nov 2024 15:58:15 +0000
+Message-ID: <353706.r2416056585@nixpkgs.nixlore.dev>
+In-Reply-To: <353706@nixpkgs.nixlore.dev>
+References: <353706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353860#issuecomment-2457563393
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353706#pullrequestreview-2416056585
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/request-for-libfprint-port-for-2808-a658/55474/9
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

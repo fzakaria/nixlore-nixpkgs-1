@@ -1,15 +1,28 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel 6.6.57+ io_uring stall ("yarn install takes indefinitely")
-Date: Tue, 05 Nov 2024 15:47:18 +0000
-Message-ID: <353709.c2457528387@nixpkgs.nixlore.dev>
-In-Reply-To: <353709@nixpkgs.nixlore.dev>
-References: <353709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postgresql: change option `enableTCPIP` to actually mean TCP/IP.
+Date: Tue, 05 Nov 2024 15:47:42 +0000
+Message-ID: <353707.rc1829591595@nixpkgs.nixlore.dev>
+In-Reply-To: <353707.rc1829420030@nixpkgs.nixlore.dev>
+References: <353707@nixpkgs.nixlore.dev> <353707.rc1829420030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353709#issuecomment-2457528387
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353707#discussion_r1829591595
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@datafoo when was your last known good commit?
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -361,12 +361,25 @@ in
+> [...]
+> +          domain socket.
+> +          A value of 'null' defaults to 'true'.
+> +        '';
+> +      };
+> +
+> +      listenAddresses = mkOption {
+> +        type = types.str;
+> +        default = "localhost";
+
+According to the PostgreSQL documentation:
+> The default value is localhost, which allows only local TCP/IP “loopback” connections to be made.

@@ -1,50 +1,45 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mne-python: unbreak tests
-Date: Tue, 05 Nov 2024 19:06:29 +0000
-Message-ID: <353888.patch.9e9e6c58b75e@nixpkgs.nixlore.dev>
-In-Reply-To: <353888@nixpkgs.nixlore.dev>
-References: <353888@nixpkgs.nixlore.dev>
+Subject: Package kanidm minor versions separately
+Date: Tue, 05 Nov 2024 19:07:23 +0000
+Message-ID: <353889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353888/commits/9e9e6c58b75ef05f32fbe947233eefbca400af62
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353889
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mne-python/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+### Describe the bug
+Similar to PostgreSQL, Kanidm has a manual upgrade process to move between minor versions (e.g. 1.3 -> 1.4), and can only upgrade one minor version at a time. Hence, upgrading NixOS packages might invariably break Kanidm (especially on NixOS unstable). It would be great to be able to pin Kanidm to a minor version (i.e. services.kanidm.package = kanidm_1_4) to be able to avoid breakage.
 
-diff --git a/pkgs/development/python-modules/mne-python/default.nix b/pkgs/development/python-modules/mne-python/default.nix
-index 8199b8a874e2..3493806d5fe4 100644
---- a/pkgs/development/python-modules/mne-python/default.nix
-+++ b/pkgs/development/python-modules/mne-python/default.nix
-@@ -40,12 +40,12 @@ buildPythonPackage rec {
-       --replace-fail "--cov-branch" ""
-   '';
- 
--  nativeBuildInputs = [
-+  build-system = [
-     hatchling
-     hatch-vcs
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     numpy
-     scipy
-     matplotlib
-@@ -74,8 +74,10 @@ buildPythonPackage rec {
-   '';
- 
-   disabledTests = [
--    # Fails due to changes in Numpy types
--    "mne.stats._adjacency.combine_adjacency"
-+    # requires qtbot which is unmaintained/not in Nixpkgs:
-+    "test_plotting_scalebars"
-+    # tries to write a datetime object to hdf5, which fails:
-+    "test_hitachi_basic"
-   ];
- 
-   pythonImportsCheck = [ "mne" ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Update NixOS
+2. Kanidm no longer starts because it was upgraded to a version that needs manual intervention
+
+### Expected behavior
+Like other databases, Kanidm should be explicitly pinned to a specific version to avoid this.
+
+### Notify maintainers
+
+@adamcstephens @Flakebi
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.59, NixOS, 24.11 (Vicuna), 24.11.20241103.b47af37`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353889

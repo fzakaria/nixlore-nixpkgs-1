@@ -1,26 +1,17 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hof: 0.6.9-beta.1 -> 0.6.9
-Date: Tue, 05 Nov 2024 08:49:41 +0000
-Message-ID: <346747.c2456575506@nixpkgs.nixlore.dev>
-In-Reply-To: <346747@nixpkgs.nixlore.dev>
-References: <346747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bleep: 0.0.7 -> 0.0.9
+Date: Tue, 05 Nov 2024 08:55:07 +0000
+Message-ID: <346909.c2456586925@nixpkgs.nixlore.dev>
+In-Reply-To: <346909@nixpkgs.nixlore.dev>
+References: <346909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346747#issuecomment-2456575506
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346909#issuecomment-2456586925
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 346747`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- hof
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4803

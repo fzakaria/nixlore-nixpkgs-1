@@ -1,52 +1,68 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.flax: 0.9.0 -> 0.10.1
-Date: Tue, 05 Nov 2024 15:41:59 +0000
-Message-ID: <353862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.flax: 0.9.0 -> 0.10.1
+Date: Tue, 05 Nov 2024 15:42:00 +0000
+Message-ID: <353862.patch.2dbcd7381822@nixpkgs.nixlore.dev>
+In-Reply-To: <353862@nixpkgs.nixlore.dev>
+References: <353862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353862/commits/2dbcd73818222ca6c53093c18c1fac232847fc93
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/google/flax/compare/refs/tags/v0.9.0...v0.10.1
 
 Changelog: https://github.com/google/flax/releases/tag/v0.10.1
-
-- **python312Packages.flax: 0.9.0 -> 0.10.1**
-- **python312Packages.flaxlib: init at 0.0.1a1**
-
-cc @ndl
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/flax/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353862
-base-commit: be1866a8dbce4d3d64addbcc38eb8c5088481f6b
+diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
+index 4f93bd4f8ea5..92f95f3aef7d 100644
+--- a/pkgs/development/python-modules/flax/default.nix
++++ b/pkgs/development/python-modules/flax/default.nix
+@@ -21,9 +21,11 @@
+   # checks
+   cloudpickle,
+   einops,
++  flaxlib,
+   keras,
+-  pytest-xdist,
+   pytestCheckHook,
++  pytest-xdist,
++  sphinx,
+   tensorflow,
+   treescope,
+ 
+@@ -33,14 +35,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "flax";
+-  version = "0.9.0";
++  version = "0.10.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "flax";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-iDWuUJKO7V4QrbVsS4ALgy6fbllOC43o7W4mhjtZ9xc=";
++    hash = "sha256-+URbQGnmqmSNgucEyWvI5DMnzXjpmJzLA+Pho2lX+S4=";
+   };
+ 
+   build-system = [
+@@ -69,9 +71,11 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     cloudpickle
+     einops
++    flaxlib
+     keras
+-    pytest-xdist
+     pytestCheckHook
++    pytest-xdist
++    sphinx
+     tensorflow
+     treescope
+   ];

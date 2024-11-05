@@ -1,62 +1,26 @@
-From: "lomenzel" <lomenzel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3.12-markdownify-0.13.1
-Date: Tue, 05 Nov 2024 15:18:26 +0000
-Message-ID: <353855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: automatically enable services.displayManager
+Date: Tue, 05 Nov 2024 15:19:17 +0000
+Message-ID: <353848.rc1829543404@nixpkgs.nixlore.dev>
+In-Reply-To: <353848.patch.0a785f6f426b@nixpkgs.nixlore.dev>
+References: <353848@nixpkgs.nixlore.dev> <353848.patch.0a785f6f426b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353855
-X-GitHub-Login: lomenzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353848#discussion_r1829543404
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+> @@ -147,6 +147,9 @@ in
+>  
+>      services.displayManager =
+>        {
+> +        # Enable desktop session data
+> +        enable = lib.mkDefault true;
 
-Steps to reproduce the behavior:
-1. Build MatrixZulipBridge
-
-### Build log
+```suggestion
+        enable = true;
 ```
-       > Executing pytestCheckPhase
-       > ============================= test session starts ==============================
-       > platform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0
-       > rootdir: /build/markdownify-0.13.1
-       > configfile: pyproject.toml
-       > collected 0 items                                                              
-       >
-       > ============================ no tests ran in 0.01s =============================
-
-```
-### Additional context
-
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@McSinyx
-
-### Metadata
-```
-leonard@desktop: /home/leonard  
-➜   nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.5, NixOS, 24.11 (Vicuna), 24.11.20241025.18536bf`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/store/wb6agba4kfsxpbnb5hzlq58vkjzvbsk6-source`
-
-leonard@desktop: /home/leonard  
-➜   
-
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353855
+otherwise things don't work as you already seen

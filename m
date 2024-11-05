@@ -1,47 +1,81 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ats2: fix darwin build; move to by-name
-Date: Tue, 05 Nov 2024 01:56:09 +0000
-Message-ID: <353745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ats2: format
+Date: Tue, 05 Nov 2024 01:56:10 +0000
+Message-ID: <353745.patch.3de54e3d7408@nixpkgs.nixlore.dev>
+In-Reply-To: <353745@nixpkgs.nixlore.dev>
+References: <353745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353745/commits/3de54e3d7408cc69ac80a8668edfcdb7986ca4f3
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-ZHF: #352882
-https://hydra.nixos.org/build/276824368/nixlog/1
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ats2/default.nix | 32 ++++++++++++---------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353745
-base-commit: 1c835f9736e1518add9d1e33b661123e51a12466
+diff --git a/pkgs/development/compilers/ats2/default.nix b/pkgs/development/compilers/ats2/default.nix
+index 2dad47c08abc..b475eab689c5 100644
+--- a/pkgs/development/compilers/ats2/default.nix
++++ b/pkgs/development/compilers/ats2/default.nix
+@@ -1,6 +1,11 @@
+-{ lib, stdenv, fetchurl, gmp
+-, withEmacsSupport ? true
+-, withContrib ? true }:
++{
++  lib,
++  stdenv,
++  fetchurl,
++  gmp,
++  withEmacsSupport ? true,
++  withContrib ? true,
++}:
+ 
+ let
+   versionPkg = "0.4.2";
+@@ -10,15 +15,13 @@ let
+     hash = "sha256-m0hfBLsaNiLaIktcioK+ZtWUsWht3IDSJ6CzgJmS06c=";
+   };
+ 
+-  postInstallContrib = lib.optionalString withContrib
+-  ''
++  postInstallContrib = lib.optionalString withContrib ''
+     local contribDir=$out/lib/ats2-postiats-*/ ;
+     mkdir -p $contribDir ;
+     tar -xzf "${contrib}" --strip-components 1 -C $contribDir ;
+   '';
+ 
+-  postInstallEmacs = lib.optionalString withEmacsSupport
+-  ''
++  postInstallEmacs = lib.optionalString withEmacsSupport ''
+     local siteLispDir=$out/share/emacs/site-lisp/ats2 ;
+     mkdir -p $siteLispDir ;
+     install -m 0644 -v ./utils/emacs/*.el $siteLispDir ;
+@@ -53,16 +56,19 @@ stdenv.mkDerivation rec {
+     let
+       hookFiles = [ ./setup-hook.sh ] ++ lib.optional withContrib ./setup-contrib-hook.sh;
+     in
+-      builtins.toFile "setupHook.sh"
+-      (lib.concatMapStringsSep "\n" builtins.readFile hookFiles);
++    builtins.toFile "setupHook.sh" (lib.concatMapStringsSep "\n" builtins.readFile hookFiles);
+ 
+   postInstall = postInstallContrib + postInstallEmacs;
+ 
+   meta = with lib; {
+     description = "Functional programming language with dependent types";
+-    homepage    = "http://www.ats-lang.org";
+-    license     = licenses.gpl3Plus;
+-    platforms   = platforms.unix;
+-    maintainers = with maintainers; [ thoughtpolice ttuegel bbarker ];
++    homepage = "http://www.ats-lang.org";
++    license = licenses.gpl3Plus;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [
++      thoughtpolice
++      ttuegel
++      bbarker
++    ];
+   };
+ }

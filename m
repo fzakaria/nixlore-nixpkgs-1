@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "tylerjl" <tylerjl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_lightningcss:_1.27.0_=E2=86=92_1.28.0?=
-Date: Tue, 05 Nov 2024 04:20:03 +0000
-Message-ID: <353667.merged.1730780403@nixpkgs.nixlore.dev>
-In-Reply-To: <353667@nixpkgs.nixlore.dev>
-References: <353667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.org-xlatex: fix xwidgets dependency
+Date: Tue, 05 Nov 2024 04:38:28 +0000
+Message-ID: <353716.c2456217270@nixpkgs.nixlore.dev>
+In-Reply-To: <353716@nixpkgs.nixlore.dev>
+References: <353716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353667
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353716#issuecomment-2456217270
+X-GitHub-Login: tylerjl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd52e79ae101c3237228e374b2d044d35a75de3a.
+@jian-lin that's a great suggestion, thank you :pray: will revisit this PR with your input.

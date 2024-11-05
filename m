@@ -1,47 +1,85 @@
-From: "Kek5chen" <Kek5chen@users.noreply.github.com>
+From: "Kek5chen" <kx@imkx.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.terminaltables3: init at 4.0.0
-Date: Tue, 05 Nov 2024 22:47:52 +0000
-Message-ID: <353928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terminaltables3: init at 4.0.0
+Date: Tue, 05 Nov 2024 22:47:53 +0000
+Message-ID: <353928.patch.0000a5db7fe4@nixpkgs.nixlore.dev>
+In-Reply-To: <353928@nixpkgs.nixlore.dev>
+References: <353928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353928/commits/0000a5db7fe4407131daf88e1485ad5476ab8bba
 X-GitHub-Login: Kek5chen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-terminaltables3 package as discussed in #353771.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../terminaltables3/default.nix               | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/terminaltables3/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353928
-base-commit: a46925097143c5535a814c0d9ca53b29fb2a5d1d
+diff --git a/pkgs/development/python-modules/terminaltables3/default.nix b/pkgs/development/python-modules/terminaltables3/default.nix
+new file mode 100644
+index 000000000000..a241159ac4b1
+--- /dev/null
++++ b/pkgs/development/python-modules/terminaltables3/default.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  pytestCheckHook,
++  pythonOlder,
++  python312Packages,
++}:
++
++buildPythonPackage rec {
++  pname = "terminaltables3";
++  version = "4.0.0";
++  pyproject = true;
++  disabled = pythonOlder "3.8";
++
++  build-system = [
++    poetry-core
++  ];
++
++  src = fetchFromGitHub {
++    owner = "matthewdeanmartin";
++    repo = "terminaltables3";
++    rev = "f1c465b36eb9b91a984d8864b21376e7c37075b8"; # Untagged commit 4.0.0
++    hash = "sha256-UcEovh1Eb4QNPwLGDjCphPlJSSkOdhCJ2fK3tuSWOTc=";
++  };
++
++  pythonImportsCheck = [ "terminaltables3" ];
++
++  # Tests are broken upstream
++  doCheck = false;
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    python312Packages.colorama
++    python312Packages.colorclass
++    python312Packages.termcolor
++  ];
++
++  meta = with lib; {
++    description = "Display simple tables in terminals";
++    homepage = "https://github.com/matthewdeanmartin/terminaltables3";
++    license = licenses.mit;
++    maintainers = with maintainers; [ kekschen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a7111bf884db..63d8313d1dc9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15608,6 +15608,8 @@ self: super: with self; {
+ 
+   terminaltables = callPackage ../development/python-modules/terminaltables { };
+ 
++  terminaltables3 = callPackage ../development/python-modules/terminaltables3 { };
++
+   terminaltexteffects = callPackage ../development/python-modules/terminaltexteffects { };
+ 
+   termplotlib = callPackage ../development/python-modules/termplotlib { };

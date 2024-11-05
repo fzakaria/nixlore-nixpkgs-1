@@ -1,13 +1,13 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sdl3: init at 3.1.8
-Date: Mon, 04 Nov 2024 16:58:15 +0000
-Message-ID: <326699.rc1828066400@nixpkgs.nixlore.dev>
-In-Reply-To: <326699.patch.f8db37f3a1bb@nixpkgs.nixlore.dev>
-References: <326699@nixpkgs.nixlore.dev> <326699.patch.f8db37f3a1bb@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2024 00:41:57 +0000
+Message-ID: <326699.rc1828577194@nixpkgs.nixlore.dev>
+In-Reply-To: <326699.rc1828066400@nixpkgs.nixlore.dev>
+References: <326699@nixpkgs.nixlore.dev> <326699.rc1828066400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326699#discussion_r1828066400
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326699#discussion_r1828577194
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  # testautomation & testautomation-no-simd fail
 
-They run successfully on my machine with the current version.
+Thanks, I hadn't tested since the update

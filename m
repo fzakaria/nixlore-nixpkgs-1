@@ -1,51 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ats2: fix darwin build; move to by-name
-Date: Tue, 05 Nov 2024 02:24:26 +0000
-Message-ID: <353745.c2456091077@nixpkgs.nixlore.dev>
-In-Reply-To: <353745@nixpkgs.nixlore.dev>
-References: <353745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rio: fix darwin build by providing libutil
+Date: Tue, 05 Nov 2024 02:24:38 +0000
+Message-ID: <353597.r2414504471@nixpkgs.nixlore.dev>
+In-Reply-To: <353597@nixpkgs.nixlore.dev>
+References: <353597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353745#issuecomment-2456091077
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353597#pullrequestreview-2414504471
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 353745`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ats-acc
-- ats2
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ats-acc
-- ats2
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- ats-acc
-- ats2
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- ats-acc
-- ats2
+Reviewed-by: tjni <tjni@users.noreply.github.com>

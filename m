@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.xarray: 2024.09.0 -> 2024.10.0
-Date: Tue, 05 Nov 2024 21:45:56 +0000
-Message-ID: <353062.c2458210121@nixpkgs.nixlore.dev>
-In-Reply-To: <353062@nixpkgs.nixlore.dev>
-References: <353062@nixpkgs.nixlore.dev>
+Subject: Re: Android avdmanager Using Wrong Java Version
+Date: Tue, 05 Nov 2024 21:55:26 +0000
+Message-ID: <353444.c2458223436@nixpkgs.nixlore.dev>
+In-Reply-To: <353444@nixpkgs.nixlore.dev>
+References: <353444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353062#issuecomment-2458210121
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353444#issuecomment-2458223436
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I think this should be good to go when CI is green.
+please review https://github.com/NixOS/nixpkgs/pull/353914

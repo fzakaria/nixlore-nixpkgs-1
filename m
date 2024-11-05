@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hof: 0.6.9-beta.1 -> 0.6.9
-Date: Tue, 05 Nov 2024 22:48:47 +0000
-Message-ID: <353785.c2458298725@nixpkgs.nixlore.dev>
-In-Reply-To: <353785@nixpkgs.nixlore.dev>
-References: <353785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 2.3.2 -> 2.4.4, drop inactive maintainers
+Date: Tue, 05 Nov 2024 22:48:49 +0000
+Message-ID: <353835.merged.1730846929@nixpkgs.nixlore.dev>
+In-Reply-To: <353835@nixpkgs.nixlore.dev>
+References: <353835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353785#issuecomment-2458298725
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353835
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Someone have done the same thing.
+Merged into master as 8635d98ed78d77080a55e703c7102e724e41d829.

@@ -1,49 +1,124 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xcbuild: look in native toolchain when `/usr/bin` is in path
-Date: Tue, 05 Nov 2024 19:40:59 +0000
-Message-ID: <353893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xcbuild: look in system toolchain for binaries on `/usr/bin`
+Date: Tue, 05 Nov 2024 19:41:00 +0000
+Message-ID: <353893.patch.c8df66973b39@nixpkgs.nixlore.dev>
+In-Reply-To: <353893@nixpkgs.nixlore.dev>
+References: <353893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353893/commits/c8df66973b396186ced7e81f0dd3e475bf77d3b8
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix for infinite recursions prevents system `git` and other binaries from working if they are on the path. This change searches the native toolchain if no binary is found in store paths.
-
-Fixes #353875.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Dropping `/usr/bin` from the search path of `xcrun` breaks running
+system binaries from dev shells. This approach looks them up while
+avoiding the recursive `xcrun` issue.
 ---
+ pkgs/by-name/xc/xcbuild/package.nix           |  4 +-
+ .../Use-system-toolchain-for-usr-bin.patch    | 80 +++++++++++++++++++
+ 2 files changed, 82 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353893
-base-commit: e4b106ec0873e2c851f03bee98e85b850e13738f
+diff --git a/pkgs/by-name/xc/xcbuild/package.nix b/pkgs/by-name/xc/xcbuild/package.nix
+index 7b574aa91994..8b8571d4a039 100644
+--- a/pkgs/by-name/xc/xcbuild/package.nix
++++ b/pkgs/by-name/xc/xcbuild/package.nix
+@@ -80,8 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # Add missing header for `abort`
+     ./patches/includes.patch
+-    # Prevent xcrun from recursively invoking itself
+-    ./patches/Avoid-fork-bomb-when-searching-system-paths.patch
++    # Prevent xcrun from recursively invoking itself but still find native toolchain binaries
++    ./patches/Use-system-toolchain-for-usr-bin.patch
+   ];
+ 
+   prePatch = ''
+diff --git a/pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch b/pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch
+new file mode 100644
+index 000000000000..9e8314235709
+--- /dev/null
++++ b/pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch
+@@ -0,0 +1,80 @@
++diff --git a/Libraries/xcsdk/Tools/xcrun.cpp b/Libraries/xcsdk/Tools/xcrun.cpp
++index 9d6d4576d7..73aabc3d42 100644
++--- a/Libraries/xcsdk/Tools/xcrun.cpp
+++++ b/Libraries/xcsdk/Tools/xcrun.cpp
++@@ -23,10 +23,14 @@
++ #include <process/DefaultUser.h>
++ #include <pbxsetting/Type.h>
++ 
+++#include <algorithm>
+++
++ using libutil::DefaultFilesystem;
++ using libutil::Filesystem;
++ using libutil::FSUtil;
++ 
+++#define SYSTEM_DEVELOPER_DIR "/private/var/select/developer_dir"
+++
++ class Options {
++ private:
++     ext::optional<bool>        _help;
++@@ -398,6 +402,8 @@
++             fprintf(stderr, "\n");
++         }
++ 
+++        std::unordered_map<std::string, std::string> environment = processContext->environmentVariables();
+++
++         /*
++          * Collect search paths for the tool.
++          * Can be in toolchains, target (if one is provided), developer root,
++@@ -408,10 +414,42 @@
++         executablePaths.insert(executablePaths.end(), defaultExecutablePaths.begin(), defaultExecutablePaths.end());
++ 
++         /*
+++         * Remove `/usr/bin` from the search paths to avoid infinite recursions from stubs that try to invoke `xcrun`.
+++         */
+++        const auto originalSize = executablePaths.size();
+++        auto result = executablePaths.erase(
+++            std::remove(executablePaths.begin(), executablePaths.end(), "/usr/bin"),
+++            executablePaths.end()
+++        );
+++
+++        /*
++          * Find the tool to execute.
++          */
++         ext::optional<std::string> executable = filesystem->findExecutable(*options.tool(), executablePaths);
++         if (!executable) {
+++            /*
+++             * However, check for the system developer dir and look there if the binaries can’t be found in the store.
+++             * This is done only if a binary is not found in the store to ensure those always take priority.
+++             * Fixes https://github.com/NixOS/nixpkgs/issues/353875.
+++             */
+++            std::vector<std::string> toolchainPaths = { };
+++            if (executablePaths.size() < originalSize && filesystem->exists(SYSTEM_DEVELOPER_DIR)) {
+++                auto linkTarget = filesystem->readSymbolicLinkCanonical(SYSTEM_DEVELOPER_DIR);
+++                if (linkTarget) {
+++                    auto usrBinPath = FSUtil::NormalizePath(*linkTarget + "/usr/bin");
+++                    if (filesystem->exists(usrBinPath)) {
+++                        toolchainPaths.push_back(usrBinPath);
+++                    }
+++                    auto toolchainUsrBinPath = FSUtil::NormalizePath(*linkTarget + "/Toolchains/XcodeDefault.xctoolchain/usr/bin");
+++                    if (filesystem->exists(toolchainUsrBinPath)) {
+++                        toolchainPaths.push_back(toolchainUsrBinPath);
+++                    }
+++                }
+++            }
+++            executable = filesystem->findExecutable(*options.tool(), toolchainPaths);
+++        }
+++
+++        if (!executable) {
++             fprintf(stderr, "error: tool '%s' not found\n", options.tool()->c_str());
++             return 1;
++         }
++@@ -428,8 +466,6 @@
++         } else {
++             /* Run is the default. */
++ 
++-            std::unordered_map<std::string, std::string> environment = processContext->environmentVariables();
++-
++             if (target != nullptr) {
++                 /*
++                  * Update effective environment to include the target path.

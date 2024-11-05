@@ -1,15 +1,34 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "DebasishBarai" <DebasishBarai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rio: fix darwin build by providing libutil
-Date: Tue, 05 Nov 2024 11:23:16 +0000
-Message-ID: <353597.merged.1730805796@nixpkgs.nixlore.dev>
-In-Reply-To: <353597@nixpkgs.nixlore.dev>
-References: <353597@nixpkgs.nixlore.dev>
+Subject: Package request: spl-token-cli
+Date: Tue, 05 Nov 2024 11:25:30 +0000
+Message-ID: <353802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353597
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353802
+X-GitHub-Login: DebasishBarai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3535622b960baa846a7d7681a48843a46671adc9.
+**Project description**
+
+SPL Token program command-line utility
+
+A basic command-line for creating and using SPL Tokens
+
+**Metadata**
+
+* homepage URL: https://spl.solana.com/token
+* source URL: https://github.com/solana-labs/solana-program-library
+* license: Apache License
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353802

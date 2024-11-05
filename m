@@ -1,15 +1,23 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.duckdb-engine: 0.13.2 -> 0.13.4
-Date: Tue, 05 Nov 2024 12:52:56 +0000
-Message-ID: <352852.c2457090807@nixpkgs.nixlore.dev>
-In-Reply-To: <352852@nixpkgs.nixlore.dev>
-References: <352852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin.libpcap: disable condition on PRIVATE to expose symbol; mullvad: fix darwin build
+Date: Tue, 05 Nov 2024 13:02:32 +0000
+Message-ID: <352747.c2457111038@nixpkgs.nixlore.dev>
+In-Reply-To: <352747@nixpkgs.nixlore.dev>
+References: <352747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352852#issuecomment-2457090807
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352747#issuecomment-2457111038
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec Any chance you'd be willing to merge this?
+I'm not very familiar with how C symbols work: using `nm` I determined that `libpcap.dylib` built the `_pcap_set_want_pktap` symbol as a non-exported symbol (marked with lower case `t` by `nm`). After applying the patch, it became an exported symbol (marked with upper case `T`)
+
+Though, I'm also curious which symbols the non-nixpkgs `libpcap` exports.
+
+I'll look into it a bit more later.
+
+https://github.com/mullvad/mullvadvpn-app/blob/main/talpid-core/src/split_tunnel/macos/generate-bindings.sh
+https://github.com/mullvad/mullvadvpn-app/blob/main/talpid-core/src/split_tunnel/macos/include/bindings.h
+^ This seems to set `PRIVATE` before `#include`-ing...

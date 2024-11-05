@@ -1,15 +1,15 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.watchdog: 4.0.2 -> 6.0.0
-Date: Tue, 05 Nov 2024 07:29:57 +0000
-Message-ID: <353510.c2456427675@nixpkgs.nixlore.dev>
-In-Reply-To: <353510@nixpkgs.nixlore.dev>
-References: <353510@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_{qt6Packages,libsForQt5}.*:_don=E2=80=99t_propa?= =?utf-8?q?gate_Darwin_version_inputs?=
+Date: Tue, 05 Nov 2024 07:39:12 +0000
+Message-ID: <353256.c2456442428@nixpkgs.nixlore.dev>
+In-Reply-To: <353256@nixpkgs.nixlore.dev>
+References: <353256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353510#issuecomment-2456427675
-X-GitHub-Login: Conni2461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353256#issuecomment-2456442428
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-have to wait for ofborg to verify darwin. cant do that myself
+Successfully built `qalculate-qt` and `moonlight-qt` on `x86_64-darwin`. There will surely be at least a handful of regressions but the fixes will be trivial and there’s no great way to identify them with certainty.

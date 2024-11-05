@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bleep: 0.0.7 -> 0.0.9
-Date: Tue, 05 Nov 2024 08:55:07 +0000
-Message-ID: <346909.c2456586925@nixpkgs.nixlore.dev>
-In-Reply-To: <346909@nixpkgs.nixlore.dev>
-References: <346909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colmena: pin to nix 2.18
+Date: Tue, 05 Nov 2024 11:41:42 +0000
+Message-ID: <346816.c2456948189@nixpkgs.nixlore.dev>
+In-Reply-To: <346816@nixpkgs.nixlore.dev>
+References: <346816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346909#issuecomment-2456586925
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346816#issuecomment-2456948189
+X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Unfortunately, pinning nix to 2.18 breaks the using of unsupported experimental features such as `pipe-operator`.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4803
+FYI: To use colmena with nix 2.24, `--impure` is needed.

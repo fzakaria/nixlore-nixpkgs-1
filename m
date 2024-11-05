@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talosctl: 1.8.1 -> 1.8.2
-Date: Tue, 05 Nov 2024 20:43:07 +0000
-Message-ID: <351908.c2458116192@nixpkgs.nixlore.dev>
-In-Reply-To: <351908@nixpkgs.nixlore.dev>
-References: <351908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] structorizer: 3.32-22 -> 3.32-23
+Date: Tue, 05 Nov 2024 21:22:17 +0000
+Message-ID: <351701.merged.1730841737@nixpkgs.nixlore.dev>
+In-Reply-To: <351701@nixpkgs.nixlore.dev>
+References: <351701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351908#issuecomment-2458116192
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351701
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4804
+Merged into master as 0f94967ec40ce86a5f2fbf34bef9efd4e8f20540.

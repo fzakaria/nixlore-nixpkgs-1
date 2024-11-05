@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] visp: init at 3.6.0
-Date: Sat, 02 Nov 2024 17:13:08 +0000
-Message-ID: <333473.rc1826604094@nixpkgs.nixlore.dev>
-In-Reply-To: <333473.rc1826573085@nixpkgs.nixlore.dev>
-References: <333473@nixpkgs.nixlore.dev> <333473.rc1826573085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] perlPackages.CryptArgon2: 0.019 -> 0.029
+Date: Tue, 05 Nov 2024 18:46:39 +0000
+Message-ID: <333265.c2457917804@nixpkgs.nixlore.dev>
+In-Reply-To: <333265@nixpkgs.nixlore.dev>
+References: <333265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333473#discussion_r1826604094
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333265#issuecomment-2457917804
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/visp/package.nix b/pkgs/by-name/vi/visp/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "visp";
-> +  version = "3.6.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "lagadic";
-> +    repo = "visp";
-> +    rev = "v${finalAttrs.version}";
-
-If there is a branch with the same name, the fetch would fail.
+This could probably be undrafted again now?

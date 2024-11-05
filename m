@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vtsls: init at 0.2.6
-Date: Tue, 05 Nov 2024 09:27:56 +0000
-Message-ID: <347284.c2456662370@nixpkgs.nixlore.dev>
-In-Reply-To: <347284@nixpkgs.nixlore.dev>
-References: <347284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] persepolis: 4.0.1 -> 5.0.1
+Date: Tue, 05 Nov 2024 12:46:00 +0000
+Message-ID: <347117.r2415525518@nixpkgs.nixlore.dev>
+In-Reply-To: <347117@nixpkgs.nixlore.dev>
+References: <347117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347284#issuecomment-2456662370
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347117#pullrequestreview-2415525518
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2083
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

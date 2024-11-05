@@ -1,153 +1,47 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyqt6: 6.8.0.dev2410141303 -> 6.8.0.dev2410211537
-Date: Tue, 05 Nov 2024 05:59:22 +0000
-Message-ID: <353694.c2456301398@nixpkgs.nixlore.dev>
-In-Reply-To: <353694@nixpkgs.nixlore.dev>
-References: <353694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] project-lemonlime: add missing patch for non FHS env
+Date: Tue, 05 Nov 2024 06:17:39 +0000
+Message-ID: <353761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353694#issuecomment-2456301398
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353761
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Some function was broken before that because it try to exec bwrap from `/usr/bin`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 353694`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- hydrus
-- hydrus.doc
-- python311Packages.pvextractor
-- python311Packages.pvextractor.dist
-- python312Packages.pvextractor
-- python312Packages.pvextractor.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 119 packages built:
-
-- activitywatch
-- anki
-- anki.dist
-- anki.doc
-- anki.man
-- aw-qt
-- aw-qt.dist
-- backintime
-- calibre
-- electrum
-- electrum.dist
-- gnss-sdr
-- gnuradio
-- gnuradioMinimal
-- gnuradioPackages.osmosdr
-- gnuradioPackages.osmosdr.dev
-- gqrx
-- gqrx-gr-audio
-- gqrx-portaudio
-- hifiscan
-- hifiscan.dist
-- inkcut
-- inkcut.dist
-- inkscape-extensions.inkcut
-- ki
-- ki.dist
-- labelle
-- labelle.dist
-- lenovo-legion
-- lenovo-legion.dist
-- leo-editor
-- linien-gui
-- linien-gui.dist
-- maestral-gui
-- maestral-gui.dist
-- manim-slides
-- manim-slides.dist
-- mnemosyne
-- mnemosyne.dist
-- nagstamon
-- nagstamon.dist
-- nanovna-saver
-- nanovna-saver.dist
-- opcua-client-gui
-- opcua-client-gui.dist
-- openusd
-- polychromatic
-- python311Packages.binwalk-full
-- python311Packages.binwalk-full.dist
-- python311Packages.echo
-- python311Packages.echo.dist
-- python311Packages.enamlx
-- python311Packages.enamlx.dist
-- python311Packages.glueviz
-- python311Packages.glueviz.dist
-- python311Packages.guidata
-- python311Packages.guidata.dist
-- python311Packages.orange-widget-base
-- python311Packages.orange-widget-base.dist
-- python311Packages.orange3
-- python311Packages.orange3.dist
-- python311Packages.plotpy
-- python311Packages.plotpy.dist
-- python311Packages.pyqt6
-- python311Packages.pyqt6-charts
-- python311Packages.pyqt6-charts.dist
-- python311Packages.pyqt6-webengine
-- python311Packages.pyqt6-webengine.dev
-- python311Packages.pyqt6-webengine.dist
-- python311Packages.pyqt6.dev
-- python311Packages.pyqt6.dist
-- python311Packages.pyqtgraph
-- python311Packages.pyqtgraph.dist
-- python311Packages.pythonqwt
-- python311Packages.pythonqwt.dist
-- python311Packages.stytra
-- python311Packages.stytra.dist
-- python312Packages.binwalk-full
-- python312Packages.binwalk-full.dist
-- python312Packages.echo
-- python312Packages.echo.dist
-- python312Packages.enamlx
-- python312Packages.enamlx.dist
-- python312Packages.glueviz
-- python312Packages.glueviz.dist
-- python312Packages.guidata
-- python312Packages.guidata.dist
-- python312Packages.orange-widget-base
-- python312Packages.orange-widget-base.dist
-- python312Packages.orange3
-- python312Packages.orange3.dist
-- python312Packages.plotpy
-- python312Packages.plotpy.dist
-- python312Packages.pyqt6
-- python312Packages.pyqt6-charts
-- python312Packages.pyqt6-charts.dist
-- python312Packages.pyqt6-webengine
-- python312Packages.pyqt6-webengine.dev
-- python312Packages.pyqt6-webengine.dist
-- python312Packages.pyqt6.dev
-- python312Packages.pyqt6.dist
-- python312Packages.pyqtgraph
-- python312Packages.pyqtgraph.dist
-- python312Packages.pythonqwt
-- python312Packages.pythonqwt.dist
-- python312Packages.stytra
-- python312Packages.stytra.dist
-- qutebrowser
-- qutebrowser.dist
-- retext
-- retext.dist
-- time-decode
-- time-decode.dist
-- tribler
-- unbook
-- vorta
-- vorta.dist
-- zapzap
-- zapzap.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353761
+base-commit: 713641477339d0ee903760164305e8aca71dfe8f

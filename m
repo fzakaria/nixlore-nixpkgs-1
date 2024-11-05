@@ -1,19 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmolcas: fix shebangs in python scripts
-Date: Tue, 05 Nov 2024 10:07:01 +0000
-Message-ID: <353641.r2415174473@nixpkgs.nixlore.dev>
-In-Reply-To: <353641@nixpkgs.nixlore.dev>
-References: <353641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] asleap: add meta.platforms; modernize; move to by-name
+Date: Tue, 05 Nov 2024 10:12:02 +0000
+Message-ID: <353744.c2456763040@nixpkgs.nixlore.dev>
+In-Reply-To: <353744@nixpkgs.nixlore.dev>
+References: <353744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353641#pullrequestreview-2415174473
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353744#issuecomment-2456763040
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Hu? At which point did this happen? I was pretty sure that the shebang patching was originally supposed to avoid exactly this problem.
-
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+Just a question, why is this package using a fork that has no extra commits or stars Instead of the original by [joswr1ght](https://github.com/joswr1ght)?

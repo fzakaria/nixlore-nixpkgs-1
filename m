@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-web: switch to apple-sdk_11
-Date: Tue, 05 Nov 2024 13:04:40 +0000
-Message-ID: <352923.c2457115408@nixpkgs.nixlore.dev>
-In-Reply-To: <352923@nixpkgs.nixlore.dev>
-References: <352923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.opensearch-py: disable broken tests
+Date: Tue, 05 Nov 2024 13:05:07 +0000
+Message-ID: <352871.c2457116282@nixpkgs.nixlore.dev>
+In-Reply-To: <352871@nixpkgs.nixlore.dev>
+References: <352871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352923#issuecomment-2457115408
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352871#issuecomment-2457116282
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,23 +16,30 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 352923`
+Command: `nixpkgs-review pr 352871`
 
 ---
-### `x86_64-darwin`
+### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :fast_forward: 4 packages marked as broken and skipped:
 
-- jellyfin
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
 
-  :white_check_mark: 1 package built:
+  :x: 2 packages failed to build:
 
-- jellyfin-web
+- parsedmarc
+- parsedmarc.dist
 
----
-### `aarch64-darwin`
+  :white_check_mark: 8 packages built:
 
-  :white_check_mark: 2 packages built:
-
-- jellyfin
-- jellyfin-web
+- python311Packages.awswrangler
+- python311Packages.awswrangler.dist
+- python311Packages.opensearch-py
+- python311Packages.opensearch-py.dist
+- python312Packages.awswrangler
+- python312Packages.awswrangler.dist
+- python312Packages.opensearch-py
+- python312Packages.opensearch-py.dist

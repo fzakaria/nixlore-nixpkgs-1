@@ -1,53 +1,36 @@
-From: "eymeric" <eymericdechelette@gmail.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] antares: fix desktop icon
-Date: Tue, 05 Nov 2024 18:36:13 +0000
-Message-ID: <353884.patch.3457141a2c3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] antares: remove redundant Electron override
+Date: Tue, 05 Nov 2024 18:36:14 +0000
+Message-ID: <353884.patch.1010211a1ca9@nixpkgs.nixlore.dev>
 In-Reply-To: <353884@nixpkgs.nixlore.dev>
 References: <353884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353884/commits/3457141a2c3e0579434a3edc72f75085fb3d1d91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353884/commits/1010211a1ca958273b444c503a7814d902ba77f6
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 22073608236de87f89c28e03cac287303a0a73a3)
----
- pkgs/by-name/an/antares/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+As far as I'm concerned all (currently) available Electron versions are supported, so we can remove the override. Should an issue arise, the override can be added back.
 
-diff --git a/pkgs/by-name/an/antares/package.nix b/pkgs/by-name/an/antares/package.nix
-index e4d468c85774..5c23c18588a8 100644
---- a/pkgs/by-name/an/antares/package.nix
-+++ b/pkgs/by-name/an/antares/package.nix
-@@ -6,6 +6,7 @@
-   nodejs,
-   makeDesktopItem,
-   copyDesktopItems,
-+  icoutils,
- }:
+(cherry picked from commit eef5536acb98956019ae3c5a8e8b205d99822cef)
+---
+ pkgs/top-level/all-packages.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7b75d327ed76..efb79e2b9614 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17914,10 +17914,6 @@ with pkgs;
  
- buildNpmPackage rec {
-@@ -30,7 +31,10 @@ buildNpmPackage rec {
+   ansible-lint = callPackage ../tools/admin/ansible/lint.nix { };
  
-   buildInputs = [ nodejs ];
- 
--  nativeBuildInputs = [ copyDesktopItems ];
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    icoutils
-+  ];
- 
-   npmBuildScript = "compile";
- 
-@@ -45,7 +49,8 @@ buildNpmPackage rec {
- 
-     # Install icon files
-     mkdir -pv $out/share/icon/
--    cp assets/icon.ico $out/share/icon/antares.ico
-+    icotool -x assets/icon.ico
-+    cp icon_1_256x256x32.png $out/share/icon/antares.png
-   '';
- 
-   npmFlags = [ "--legacy-peer-deps" ];
+-  antares = callPackage ../by-name/an/antares/package.nix {
+-    electron = electron_30;
+-  };
+-
+   antlr2 = callPackage ../development/tools/parsing/antlr/2.7.7.nix { };
+   antlr3_4 = callPackage ../development/tools/parsing/antlr/3.4.nix { };
+   antlr3_5 = callPackage ../development/tools/parsing/antlr/3.5.nix { };

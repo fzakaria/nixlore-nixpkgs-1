@@ -1,18 +1,616 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] libtensorflow: 2.13.0 -> 2.14.0
-Date: Tue, 05 Nov 2024 07:52:10 +0000
-Message-ID: <272838.c2456464464@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2024 14:32:18 +0000
+Message-ID: <272838.c2457335090@nixpkgs.nixlore.dev>
 In-Reply-To: <272838@nixpkgs.nixlore.dev>
 References: <272838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272838#issuecomment-2456464464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272838#issuecomment-2457335090
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks, learned something new. I "enabled" `cudaSupport` by building `tensorflowWithCuda` before, which did not trigger this. Should be fixed now.
+## `nixpkgs-review` result
 
-Yes, they are slightly different.
-`tensorflowWithCuda` only overrides the `cudaSupport` argument for the `tensorflow` package, while enabling `cudaSupport` globally will affect the entire `nixpkgs` package set.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 272838`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 28 packages marked as broken and skipped:
+
+- python311Packages.dm-sonnet
+- python311Packages.dm-sonnet.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.mhcflurry
+- python311Packages.mhcflurry.dist
+- python311Packages.objax
+- python311Packages.objax.dist
+- python311Packages.tensorflow-datasets
+- python311Packages.tensorflow-datasets.dist
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+- python311Packages.treex
+- python311Packages.treex.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :x: 86 packages failed to build:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- python311Packages.ale-py
+- python311Packages.ale-py.dist
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.deepface
+- python311Packages.deepface.dist
+- python311Packages.distrax
+- python311Packages.distrax.dist
+- python311Packages.dm-haiku
+- python311Packages.dm-haiku.dist
+- python311Packages.evosax
+- python311Packages.evosax.dist
+- python311Packages.flax
+- python311Packages.flax.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python311Packages.gymnasium
+- python311Packages.gymnasium.dist
+- python311Packages.minari
+- python311Packages.minari.dist
+- python311Packages.mtcnn
+- python311Packages.mtcnn.dist
+- python311Packages.oryx
+- python311Packages.oryx.dist
+- python311Packages.pettingzoo
+- python311Packages.pettingzoo.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+- python311Packages.retinaface
+- python311Packages.retinaface.dist
+- python311Packages.rlax
+- python311Packages.rlax.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.distrax
+- python312Packages.distrax.dist
+- python312Packages.dm-haiku
+- python312Packages.dm-haiku.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.oryx
+- python312Packages.oryx.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+
+  :white_check_mark: 49 packages built:
+
+- gpt2tc
+- libtensorflow (libtensorflow.python)
+- python311Packages.baselines
+- python311Packages.baselines.dist
+- python311Packages.cleanlab
+- python311Packages.cleanlab.dist
+- python311Packages.edward
+- python311Packages.edward.dist
+- python311Packages.gpt-2-simple
+- python311Packages.gpt-2-simple.dist
+- python311Packages.imgcat
+- python311Packages.imgcat.dist
+- python311Packages.keras
+- python311Packages.keras.dist
+- python311Packages.tensorflow (python311Packages.tensorflow-build ,python311Packages.tensorflowWithoutCuda)
+- python311Packages.tensorflow.dist (python311Packages.tensorflow-build.dist ,python311Packages.tensorflowWithoutCuda.dist)
+- python311Packages.tensorflow-probability
+- python311Packages.tensorflow-probability.dist
+- python311Packages.tensorflowWithCuda
+- python311Packages.tensorflowWithCuda.dist
+- python311Packages.tf-keras
+- python311Packages.tf-keras.dist
+- python311Packages.tflearn
+- python311Packages.tflearn.dist
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.gpt-2-simple
+- python312Packages.gpt-2-simple.dist
+- python312Packages.imgcat
+- python312Packages.imgcat.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.tensorflow (python312Packages.tensorflow-build ,python312Packages.tensorflowWithoutCuda)
+- python312Packages.tensorflow.dist (python312Packages.tensorflow-build.dist ,python312Packages.tensorflowWithoutCuda.dist)
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.tensorflowWithCuda
+- python312Packages.tensorflowWithCuda.dist
+- python312Packages.tf-keras
+- python312Packages.tf-keras.dist
+- python312Packages.tflearn
+- python312Packages.tflearn.dist
+- tests.pkg-config.defaultPkgConfigPackages.tensorflow
+- witnessme
+- witnessme.dist
+- wyoming-openwakeword
+- wyoming-openwakeword.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 28 packages marked as broken and skipped:
+
+- python311Packages.dm-sonnet
+- python311Packages.dm-sonnet.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.mhcflurry
+- python311Packages.mhcflurry.dist
+- python311Packages.objax
+- python311Packages.objax.dist
+- python311Packages.tensorflow-datasets
+- python311Packages.tensorflow-datasets.dist
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+- python311Packages.treex
+- python311Packages.treex.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :x: 90 packages failed to build:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- python311Packages.ale-py
+- python311Packages.ale-py.dist
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.deepface
+- python311Packages.deepface.dist
+- python311Packages.distrax
+- python311Packages.distrax.dist
+- python311Packages.dm-haiku
+- python311Packages.dm-haiku.dist
+- python311Packages.evosax
+- python311Packages.evosax.dist
+- python311Packages.flax
+- python311Packages.flax.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python311Packages.gymnasium
+- python311Packages.gymnasium.dist
+- python311Packages.minari
+- python311Packages.minari.dist
+- python311Packages.mtcnn
+- python311Packages.mtcnn.dist
+- python311Packages.oryx
+- python311Packages.oryx.dist
+- python311Packages.pettingzoo
+- python311Packages.pettingzoo.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+- python311Packages.retinaface
+- python311Packages.retinaface.dist
+- python311Packages.rlax
+- python311Packages.rlax.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.tensorflowWithCuda
+- python311Packages.tensorflowWithCuda.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.distrax
+- python312Packages.distrax.dist
+- python312Packages.dm-haiku
+- python312Packages.dm-haiku.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.oryx
+- python312Packages.oryx.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.tensorflowWithCuda
+- python312Packages.tensorflowWithCuda.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+
+  :white_check_mark: 44 packages built:
+
+- libtensorflow (libtensorflow.python)
+- python311Packages.baselines
+- python311Packages.baselines.dist
+- python311Packages.cleanlab
+- python311Packages.cleanlab.dist
+- python311Packages.edward
+- python311Packages.edward.dist
+- python311Packages.gpt-2-simple
+- python311Packages.gpt-2-simple.dist
+- python311Packages.imgcat
+- python311Packages.imgcat.dist
+- python311Packages.keras
+- python311Packages.keras.dist
+- python311Packages.tensorflow (python311Packages.tensorflow-build ,python311Packages.tensorflowWithoutCuda)
+- python311Packages.tensorflow.dist (python311Packages.tensorflow-build.dist ,python311Packages.tensorflowWithoutCuda.dist)
+- python311Packages.tensorflow-probability
+- python311Packages.tensorflow-probability.dist
+- python311Packages.tf-keras
+- python311Packages.tf-keras.dist
+- python311Packages.tflearn
+- python311Packages.tflearn.dist
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.gpt-2-simple
+- python312Packages.gpt-2-simple.dist
+- python312Packages.imgcat
+- python312Packages.imgcat.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.tensorflow (python312Packages.tensorflow-build ,python312Packages.tensorflowWithoutCuda)
+- python312Packages.tensorflow.dist (python312Packages.tensorflow-build.dist ,python312Packages.tensorflowWithoutCuda.dist)
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.tf-keras
+- python312Packages.tf-keras.dist
+- python312Packages.tflearn
+- python312Packages.tflearn.dist
+- tests.pkg-config.defaultPkgConfigPackages.tensorflow
+- witnessme
+- witnessme.dist
+- wyoming-openwakeword
+- wyoming-openwakeword.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 71 packages marked as broken and skipped:
+
+- libtensorflow
+- libtensorflow.python
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.cleanlab
+- python311Packages.cleanlab.dist
+- python311Packages.dm-sonnet
+- python311Packages.dm-sonnet.dist
+- python311Packages.mhcflurry
+- python311Packages.mhcflurry.dist
+- python311Packages.objax
+- python311Packages.objax.dist
+- python311Packages.oryx
+- python311Packages.oryx.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+- python311Packages.tensorflow-datasets
+- python311Packages.tensorflow-datasets.dist
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.gpt-2-simple
+- python312Packages.gpt-2-simple.dist
+- python312Packages.imgcat
+- python312Packages.imgcat.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.oryx
+- python312Packages.oryx.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.tensorflow
+- python312Packages.tensorflow-build
+- python312Packages.tensorflow-build.dist
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.tensorflow.dist
+- python312Packages.tensorflowWithoutCuda
+- python312Packages.tensorflowWithoutCuda.dist
+- python312Packages.tf-keras
+- python312Packages.tf-keras.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.tflearn
+- python312Packages.tflearn.dist
+- tests.pkg-config.defaultPkgConfigPackages.tensorflow
+- witnessme
+- witnessme.dist
+- wyoming-openwakeword
+- wyoming-openwakeword.dist
+
+  :x: 24 packages failed to build:
+
+- python311Packages.baselines
+- python311Packages.baselines.dist
+- python311Packages.deepface
+- python311Packages.deepface.dist
+- python311Packages.edward
+- python311Packages.edward.dist
+- python311Packages.gpt-2-simple
+- python311Packages.gpt-2-simple.dist
+- python311Packages.imgcat
+- python311Packages.imgcat.dist
+- python311Packages.keras
+- python311Packages.keras.dist
+- python311Packages.mtcnn
+- python311Packages.mtcnn.dist
+- python311Packages.retinaface
+- python311Packages.retinaface.dist
+- python311Packages.tensorflow (python311Packages.tensorflow-build ,python311Packages.tensorflowWithoutCuda)
+- python311Packages.tensorflow.dist (python311Packages.tensorflow-build.dist ,python311Packages.tensorflowWithoutCuda.dist)
+- python311Packages.tensorflow-probability
+- python311Packages.tensorflow-probability.dist
+- python311Packages.tf-keras
+- python311Packages.tf-keras.dist
+- python311Packages.tflearn
+- python311Packages.tflearn.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 89 packages marked as broken and skipped:
+
+- libtensorflow
+- libtensorflow.python
+- python311Packages.cleanlab
+- python311Packages.cleanlab.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.dm-sonnet
+- python311Packages.dm-sonnet.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.mhcflurry
+- python311Packages.mhcflurry.dist
+- python311Packages.objax
+- python311Packages.objax.dist
+- python311Packages.tensorflow-datasets
+- python311Packages.tensorflow-datasets.dist
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+- python311Packages.treex
+- python311Packages.treex.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.distrax
+- python312Packages.distrax.dist
+- python312Packages.dm-haiku
+- python312Packages.dm-haiku.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.gpt-2-simple
+- python312Packages.gpt-2-simple.dist
+- python312Packages.imgcat
+- python312Packages.imgcat.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.oryx
+- python312Packages.oryx.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
+- python312Packages.tensorflow
+- python312Packages.tensorflow-build
+- python312Packages.tensorflow-build.dist
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.tensorflow.dist
+- python312Packages.tensorflowWithoutCuda
+- python312Packages.tensorflowWithoutCuda.dist
+- python312Packages.tf-keras
+- python312Packages.tf-keras.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.tflearn
+- python312Packages.tflearn.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- tests.pkg-config.defaultPkgConfigPackages.tensorflow
+- witnessme
+- witnessme.dist
+- wyoming-openwakeword
+- wyoming-openwakeword.dist
+
+  :x: 46 packages failed to build:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.baselines
+- python311Packages.baselines.dist
+- python311Packages.deepface
+- python311Packages.deepface.dist
+- python311Packages.distrax
+- python311Packages.distrax.dist
+- python311Packages.dm-haiku
+- python311Packages.dm-haiku.dist
+- python311Packages.edward
+- python311Packages.edward.dist
+- python311Packages.evosax
+- python311Packages.evosax.dist
+- python311Packages.flax
+- python311Packages.flax.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python311Packages.gpt-2-simple
+- python311Packages.gpt-2-simple.dist
+- python311Packages.imgcat
+- python311Packages.imgcat.dist
+- python311Packages.keras
+- python311Packages.keras.dist
+- python311Packages.mtcnn
+- python311Packages.mtcnn.dist
+- python311Packages.oryx
+- python311Packages.oryx.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+- python311Packages.retinaface
+- python311Packages.retinaface.dist
+- python311Packages.rlax
+- python311Packages.rlax.dist
+- python311Packages.tensorflow (python311Packages.tensorflow-build ,python311Packages.tensorflowWithoutCuda)
+- python311Packages.tensorflow.dist (python311Packages.tensorflow-build.dist ,python311Packages.tensorflowWithoutCuda.dist)
+- python311Packages.tensorflow-probability
+- python311Packages.tensorflow-probability.dist
+- python311Packages.tf-keras
+- python311Packages.tf-keras.dist
+- python311Packages.tflearn
+- python311Packages.tflearn.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist

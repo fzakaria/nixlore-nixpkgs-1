@@ -1,48 +1,79 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rbenv: 1.2.0 -> 1.3.0 and migrate to pkgs/by-name and format using nixfmt
-Date: Tue, 05 Nov 2024 15:07:09 +0000
-Message-ID: <353850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rbenv: format using nixfmt and minor improvements
+Date: Tue, 05 Nov 2024 15:07:10 +0000
+Message-ID: <353850.patch.498e5e982113@nixpkgs.nixlore.dev>
+In-Reply-To: <353850@nixpkgs.nixlore.dev>
+References: <353850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353850/commits/498e5e982113fe5319e7ae0d81e9d8c671345d04
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/rbenv/rbenv/releases/tag/v1.3.0
-Diff: https://github.com/rbenv/rbenv/compare/v1.2.0...v1.3.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* Use finalAttrs rather than rec
+* Improve meta.description
 ---
+ pkgs/by-name/rb/rbenv/package.nix | 29 +++++++++++++++++------------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353850
-base-commit: effe68307bf3d891d069293b88a0d8910276b2bb
+diff --git a/pkgs/by-name/rb/rbenv/package.nix b/pkgs/by-name/rb/rbenv/package.nix
+index 6c080f4f2181..1ff5d6cd9ab4 100644
+--- a/pkgs/by-name/rb/rbenv/package.nix
++++ b/pkgs/by-name/rb/rbenv/package.nix
+@@ -1,6 +1,11 @@
+-{ lib, stdenv, fetchFromGitHub, installShellFiles }:
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  installShellFiles,
++}:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "rbenv";
+   version = "1.2.0";
+ 
+@@ -9,13 +14,13 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "rbenv";
+     repo = "rbenv";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-m/Yy5EK8pLTBFcsgKCrNvQrPFFIlYklXXZbjN4Nmm9c=";
+   };
+ 
+   postPatch = ''
+-     patchShebangs src/configure
+-     pushd src
++    patchShebangs src/configure
++    pushd src
+   '';
+ 
+   installPhase = ''
+@@ -27,16 +32,16 @@ stdenv.mkDerivation rec {
+     installShellCompletion completions/rbenv.{bash,zsh}
+   '';
+ 
+-  meta = with lib; {
+-    description = "Groom your app’s Ruby environment";
+-    mainProgram = "rbenv";
++  meta = {
++    description = "Version manager tool for the Ruby programming language on Unix-like systems";
+     longDescription = ''
+       Use rbenv to pick a Ruby version for your application and guarantee that your development environment matches production.
+       Put rbenv to work with Bundler for painless Ruby upgrades and bulletproof deployments.
+     '';
+     homepage = "https://github.com/rbenv/rbenv";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fzakaria ];
+-    platforms = platforms.all;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fzakaria ];
++    mainProgram = "rbenv";
++    platforms = lib.platforms.all;
+   };
+-}
++})

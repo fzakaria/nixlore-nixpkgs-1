@@ -1,27 +1,36 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flashlabel-yxwl: init at 1.2.1
-Date: Tue, 05 Nov 2024 20:59:17 +0000
-Message-ID: <350375.rc1829993525@nixpkgs.nixlore.dev>
-In-Reply-To: <350375.rc1829991809@nixpkgs.nixlore.dev>
-References: <350375@nixpkgs.nixlore.dev> <350375.rc1829991809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monado: backport reproducibility fix
+Date: Tue, 05 Nov 2024 21:55:52 +0000
+Message-ID: <350271.c2458224055@nixpkgs.nixlore.dev>
+In-Reply-To: <350271@nixpkgs.nixlore.dev>
+References: <350271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350375#discussion_r1829993525
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350271#issuecomment-2458224055
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flashlabel-a80/package.nix b/pkgs/by-name/fl/flashlabel-a80/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir --parents $out/lib/cups/filter
-> +    mv {A80,A80H} $out/lib/cups/filter
+## `nixpkgs-review` result
 
-Yes. I like the idea of adding an assertion that no remain after the move but wasn’t sure if that’s common practice.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 350271`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- monado
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- monado
+
+---
+### `aarch64-darwin`

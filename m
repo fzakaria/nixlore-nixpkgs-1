@@ -1,17 +1,15 @@
-From: "joaocandre" <joaocandre@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Changing GNOME extension's settings logs me out
-Date: Tue, 05 Nov 2024 19:48:53 +0000
-Message-ID: <352917.c2458027659@nixpkgs.nixlore.dev>
-In-Reply-To: <352917@nixpkgs.nixlore.dev>
-References: <352917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akkoma-frontends: use finalAttrs pattern
+Date: Tue, 05 Nov 2024 20:03:43 +0000
+Message-ID: <352964.merged.1730837023@nixpkgs.nixlore.dev>
+In-Reply-To: <352964@nixpkgs.nixlore.dev>
+References: <352964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352917#issuecomment-2458027659
-X-GitHub-Login: joaocandre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352964
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@4r7if3x that is rather weird, unsure what could be causing, it never happened to me (I've only tested in Arch, but that shouldn't make a difference)
-
-The particular implementation is in [here](https://github.com/joaocandre/sticky-notes-integration/blob/c9f6c324b0defd33ee0065229d6753f8f0daeb9f/shell/stickyNotesIndicator.js#L182) and was mostly inspired by [Arch Linux Updates Indicator](https://github.com/RaphaelRochet/arch-update/blob/81aeb42635ea40362470d34ace6523f9a53afee8/extension.js#L204); you could try to install that extension and check if moving the indicator also logs you out.
+Merged into master as 050ccc335b726abfc28efeac18e285c7d1640b24.

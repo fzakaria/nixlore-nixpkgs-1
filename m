@@ -1,51 +1,45 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] palemoon-bin: 33.4.0.1 -> 33.4.1
-Date: Tue, 05 Nov 2024 23:08:26 +0000
-Message-ID: <353932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palemoon-bin: 33.4.0.1 -> 33.4.1
+Date: Tue, 05 Nov 2024 23:08:27 +0000
+Message-ID: <353932.patch.59424d21244d@nixpkgs.nixlore.dev>
+In-Reply-To: <353932@nixpkgs.nixlore.dev>
+References: <353932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353932/commits/59424d21244d6ac485ddfa5999590640299dcffd
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.palemoon.org/releasenotes.shtml
-
-![image](https://github.com/user-attachments/assets/721c47da-8015-4df3-9ead-802409bc3050)
-
-![image](https://github.com/user-attachments/assets/d7c16cc3-522d-44d0-b5ef-dd46fa3862f7)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353932
-base-commit: c70f82a320d025561060c7145a62cd796c9c8da2
+diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
+index 7f70a49e1a06..3733d0c5ccbc 100644
+--- a/pkgs/applications/networking/browsers/palemoon/bin.nix
++++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
+@@ -20,7 +20,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "palemoon-bin";
+-  version = "33.4.0.1";
++  version = "33.4.1";
+ 
+   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
+ 
+@@ -158,11 +158,11 @@ stdenv.mkDerivation (finalAttrs: {
+     in {
+       gtk3 = fetchzip {
+         urls = urlRegionVariants "gtk3";
+-        hash = "sha256-34x9L0L42KO7mUDaW41I71ln5xyHGAKBoAJ6HcDC//g=";
++        hash = "sha256-pjOzU8atFNzYujxxoVihn0Cvq4Xvh7U2auSznE29Wpc=";
+       };
+       gtk2 = fetchzip {
+         urls = urlRegionVariants "gtk2";
+-        hash = "sha256-TRIgfqKsJxueZ/Oazw7kTLjVyxdh+IUiR+XDaemow9A=";
++        hash = "sha256-ikgO0vVTySw3I6gdSu5k2e35xZ95bJY4f18Fjh+c0rA=";
+       };
+     };
+ 

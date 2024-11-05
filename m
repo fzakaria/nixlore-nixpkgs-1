@@ -1,17 +1,26 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {segger-jlink,nrfconnect,nrf-command-line-tools}: drop
-Date: Tue, 05 Nov 2024 20:46:09 +0000
-Message-ID: <353880.c2458120885@nixpkgs.nixlore.dev>
-In-Reply-To: <353880@nixpkgs.nixlore.dev>
-References: <353880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.84.10 -> 1.84.12
+Date: Tue, 05 Nov 2024 20:48:19 +0000
+Message-ID: <353822.c2458124036@nixpkgs.nixlore.dev>
+In-Reply-To: <353822@nixpkgs.nixlore.dev>
+References: <353822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353880#issuecomment-2458120885
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353822#issuecomment-2458124036
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I value discoverability over ease of use. This ideal solution is just as subjectively ideal as the current implementation.
+## `nixpkgs-review` result
 
-Fair enough! My main fear is that including "UX exceptions" such as SEGGER software in Nixpkgs could cause users to get the wrong idea of how Nixpkgs should be used. New users would be more inclined to enable broken or vulnerable software system-wide if they saw that there is actively maintained software gated behind the warnings, thus rendering them useless.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353822`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- raycast

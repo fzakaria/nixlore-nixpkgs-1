@@ -1,30 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.sagemaker: relax attrs dependency to fix build
-Date: Tue, 05 Nov 2024 06:57:48 +0000
-Message-ID: <353766.patch.73befd559eab@nixpkgs.nixlore.dev>
-In-Reply-To: <353766@nixpkgs.nixlore.dev>
-References: <353766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.universal-remote-card: 4.1.2 -> 4.1.3
+Date: Tue, 05 Nov 2024 06:59:03 +0000
+Message-ID: <353765.merged.1730789943@nixpkgs.nixlore.dev>
+In-Reply-To: <353765@nixpkgs.nixlore.dev>
+References: <353765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353766/commits/73befd559eabd53c289e21364c39d01eb0a6dea6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353765
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sagemaker/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
-index 6903f1261079..6f437dd9f219 100644
---- a/pkgs/development/python-modules/sagemaker/default.nix
-+++ b/pkgs/development/python-modules/sagemaker/default.nix
-@@ -53,6 +53,7 @@ buildPythonPackage rec {
-   ];
- 
-   pythonRelaxDeps = [
-+    "attrs"
-     "boto3"
-     "cloudpickle"
-     "importlib-metadata"
+Merged into master as 4880c5571e97a29056e63920c4a4a327ce4a0f11.

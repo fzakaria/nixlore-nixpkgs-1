@@ -1,45 +1,77 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] limesctl: drop
-Date: Tue, 05 Nov 2024 10:17:02 +0000
-Message-ID: <353788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] limesctl: drop
+Date: Tue, 05 Nov 2024 10:17:03 +0000
+Message-ID: <353788.patch.e9d417cdd14b@nixpkgs.nixlore.dev>
+In-Reply-To: <353788@nixpkgs.nixlore.dev>
+References: <353788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353788/commits/e9d417cdd14b2bf9dcd09d0a396d6489f898958b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/limesctl/default.nix | 25 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ pkgs/top-level/all-packages.nix             |  2 --
+ 3 files changed, 1 insertion(+), 27 deletions(-)
+ delete mode 100644 pkgs/applications/misc/limesctl/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353788
-base-commit: b7546315457a024bdd2471417bdf8690423c58fb
+diff --git a/pkgs/applications/misc/limesctl/default.nix b/pkgs/applications/misc/limesctl/default.nix
+deleted file mode 100644
+index 00323a259db2..000000000000
+--- a/pkgs/applications/misc/limesctl/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
+-
+-buildGoModule rec {
+-  pname = "limesctl";
+-  version = "3.3.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "sapcc";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-UYQe2C50tB1uc5ij8oh+RBaFg9UYWwPmJ77LCJ11Ml4=";
+-  };
+-
+-  vendorHash = null;
+-
+-  subPackages = [ "." ];
+-
+-  meta = with lib; {
+-    description = "CLI for Limes";
+-    homepage = "https://github.com/sapcc/limesctl";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ SuperSandro2000 ];
+-    mainProgram = "limesctl";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index f655cc081273..41d724e11bb6 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -637,6 +637,7 @@ mapAliases {
+   libyamlcpp_0_3 = yaml-cpp_0_3; # Added 2023-01-29
+   lightdm_gtk_greeter = lightdm-gtk-greeter; # Added 2022-08-01
+   lightstep-tracer-cpp = throw "lightstep-tracer-cpp is deprecated since 2022-08-29; the upstream recommends migration to opentelemetry projects.";
++  limesctl = throw "limesctl has been removed because it is insignificant."; # Added 2024-11-05
+   linux_wallpaperengine = throw "linux_wallpaperengine was removed due to freeimage dependency"; # Added 2024-07-19
+   lispPackages_new = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   lispPackages = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 93b3328646d7..04573f9624d8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29392,8 +29392,6 @@ with pkgs;
+     withPortAudio = stdenv.hostPlatform.isDarwin;
+   };
+ 
+-  limesctl = callPackage ../applications/misc/limesctl { };
+-
+   linssid = libsForQt5.callPackage ../applications/networking/linssid { };
+ 
+   linvstmanager = qt5.callPackage ../applications/audio/linvstmanager { };

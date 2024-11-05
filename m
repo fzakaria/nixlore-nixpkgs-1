@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: `tpm-fido`
-Date: Tue, 05 Nov 2024 10:33:17 +0000
-Message-ID: <351391.closed.1730802797@nixpkgs.nixlore.dev>
-In-Reply-To: <351391@nixpkgs.nixlore.dev>
-References: <351391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Package.{fabric,paramiko}: modernize and fix compilation
+Date: Tue, 05 Nov 2024 11:23:03 +0000
+Message-ID: <351372.r2415352107@nixpkgs.nixlore.dev>
+In-Reply-To: <351372@nixpkgs.nixlore.dev>
+References: <351372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351391
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351372#pullrequestreview-2415352107
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Changes LGTM
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

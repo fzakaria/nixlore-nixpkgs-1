@@ -1,22 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FightCade flatpak not working on Nixos + Hyprland
-Date: Tue, 05 Nov 2024 22:18:39 +0000
-Message-ID: <353821.c2458255168@nixpkgs.nixlore.dev>
-In-Reply-To: <353821@nixpkgs.nixlore.dev>
-References: <353821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.flax: 0.9.0 -> 0.10.1
+Date: Tue, 05 Nov 2024 22:18:56 +0000
+Message-ID: <353862.rc1830073983@nixpkgs.nixlore.dev>
+In-Reply-To: <353862.rc1829611001@nixpkgs.nixlore.dev>
+References: <353862@nixpkgs.nixlore.dev> <353862.rc1829611001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353821#issuecomment-2458255168
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353862#discussion_r1830073983
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working alright for me on KDE Plasma:
+> diff --git a/pkgs/development/python-modules/flaxlib/default.nix b/pkgs/development/python-modules/flaxlib/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "flaxlib";
+> +  version = "0.0.1a1";
+> +  pyproject = true;
+> +
+> +  inherit (flax) src;
 
-![image](https://github.com/user-attachments/assets/2e6c23ed-89c8-4bc3-b3a0-a49effbdba4f)
-
-These are my flatpak permissions:
-![image](https://github.com/user-attachments/assets/e0faa033-1a34-45b1-bf4d-91f374ff7b55)
-
-I have it installed as a user flatpak, not system.
+At list it cannot silently fail, which is the most important I guess.

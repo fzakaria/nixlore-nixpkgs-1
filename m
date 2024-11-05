@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] redmine: Update vulnerable gems where possible
-Date: Tue, 05 Nov 2024 00:12:35 +0000
-Message-ID: <352318.merged.1730765555@nixpkgs.nixlore.dev>
-In-Reply-To: <352318@nixpkgs.nixlore.dev>
-References: <352318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] various: switch to apple-sdk_11
+Date: Tue, 05 Nov 2024 00:46:53 +0000
+Message-ID: <352554.merged.1730767613@nixpkgs.nixlore.dev>
+In-Reply-To: <352554@nixpkgs.nixlore.dev>
+References: <352554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352318
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352554
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 20638fc713eba0765ede79a2dcedb414187c9343.
+Merged into master as 8e8f6c00e85cf1beb457917ccd9a14d064f4bd41.

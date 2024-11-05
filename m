@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ndppd: 0.2.5 -> 0.2.5.43
-Date: Mon, 04 Nov 2024 22:56:51 +0000
-Message-ID: <352258.c2455869628@nixpkgs.nixlore.dev>
-In-Reply-To: <352258@nixpkgs.nixlore.dev>
-References: <352258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] redmine: Update vulnerable gems where possible
+Date: Tue, 05 Nov 2024 00:12:35 +0000
+Message-ID: <352318.merged.1730765555@nixpkgs.nixlore.dev>
+In-Reply-To: <352318@nixpkgs.nixlore.dev>
+References: <352318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352258#issuecomment-2455869628
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352318
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping for review: @fadenb
+Merged into release-24.05 as 20638fc713eba0765ede79a2dcedb414187c9343.

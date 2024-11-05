@@ -1,15 +1,17 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "henkery" <henkery@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lunatask: 2.0.11 -> 2.0.12
-Date: Tue, 05 Nov 2024 11:05:32 +0000
-Message-ID: <353792.c2456878361@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2024 11:05:58 +0000
+Message-ID: <353792.r2415315149@nixpkgs.nixlore.dev>
 In-Reply-To: <353792@nixpkgs.nixlore.dev>
 References: <353792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353792#issuecomment-2456878361
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353792#pullrequestreview-2415315149
+X-GitHub-Login: henkery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, done :+1:
+Approved.
+
+Reviewed-by: henkery <henkery@users.noreply.github.com>

@@ -1,17 +1,18 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] gallery-dl: 1.27.6 -> 1.27.7
-Date: Tue, 05 Nov 2024 14:48:23 +0000
-Message-ID: <353839.c2457374914@nixpkgs.nixlore.dev>
-In-Reply-To: <353839@nixpkgs.nixlore.dev>
-References: <353839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.muren-nvim: init at 2023-08-26
+Date: Tue, 05 Nov 2024 14:48:41 +0000
+Message-ID: <353828.c2457375601@nixpkgs.nixlore.dev>
+In-Reply-To: <353828@nixpkgs.nixlore.dev>
+References: <353828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353839#issuecomment-2457374914
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353828#issuecomment-2457375601
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval 
+> seems like the plugin doesn't need a setup function.
 
-@ofborg build gallery-dl
+Are you sure ?
+Isn't the [config = true](https://github.com/AckslD/muren.nvim?tab=readme-ov-file#installation) automatically calling the `setup` function ?

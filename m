@@ -1,23 +1,29 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailspin: Patch the test binary path for the integration tests
-Date: Tue, 05 Nov 2024 12:24:46 +0000
-Message-ID: <353457.rc1829263571@nixpkgs.nixlore.dev>
-In-Reply-To: <353457.patch.bbd152f680a3@nixpkgs.nixlore.dev>
-References: <353457@nixpkgs.nixlore.dev> <353457.patch.bbd152f680a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] contour: 0.4.3.6442 -> 0.5.1.7247
+Date: Tue, 05 Nov 2024 12:31:03 +0000
+Message-ID: <353255.rc1829272538@nixpkgs.nixlore.dev>
+In-Reply-To: <353255.patch.b1fa370d51ae@nixpkgs.nixlore.dev>
+References: <353255@nixpkgs.nixlore.dev> <353255.patch.b1fa370d51ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353457#discussion_r1829263571
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353255#discussion_r1829272538
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tailspin/package.nix b/pkgs/by-name/ta/tailspin/package.nix
-> @@ -16,6 +16,11 @@ rustPlatform.buildRustPackage rec {
->  
->    cargoHash = "sha256-ohfza2ti7Ar/9TV/WoTL5g6CPaONrxtr7nW0qmLdB/8=";
->  
-> +  postPatch = ''
-> +    substituteInPlace tests/utils.rs --replace \
+> diff --git a/pkgs/by-name/gl/glaze/package.nix b/pkgs/by-name/gl/glaze/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    owner = "stephenberry";
+> +    repo = "glaze";
+> +    rev = "v${final.version}";
+> +    hash = "sha256-zaGKYEnYTyAhtP0Hywxp8Y33wvjB1RkEoOGF41CaVnY";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +  cmakeFlags = [ "-Dglaze_ENABLE_AVX2=${if avx2 then "ON" else "OFF"}" ];
 
-`--replace` by itself is deprecated. use `--replace-fail` for instance
+```suggestion
+  cmakeFlags = [ (lib.cmakeBool "glaze_ENABLE_AVX2" enableAvx2) ];
+```

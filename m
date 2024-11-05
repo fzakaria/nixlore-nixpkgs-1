@@ -1,25 +1,19 @@
-From: "Keyhoh" <Keyhoh@users.noreply.github.com>
+From: "henkery" <henkery@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: NOTONOTO
-Date: Tue, 05 Nov 2024 10:57:50 +0000
-Message-ID: <353795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lunatask: 2.0.11 -> 2.0.12
+Date: Tue, 05 Nov 2024 10:58:20 +0000
+Message-ID: <353792.c2456863125@nixpkgs.nixlore.dev>
+In-Reply-To: <353792@nixpkgs.nixlore.dev>
+References: <353792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353795
-X-GitHub-Login: Keyhoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353792#issuecomment-2456863125
+X-GitHub-Login: henkery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> @henkery do you approve and would you mind if I add myself as maintainer?
 
-NOTONOTO is a programming font that combines Noto Sans Mono and Noto Sans JP, which are part of the Noto series.
+Yes, in fact you can take over entirely as maintainer and remove me if you wish as I no longer use this software
 
-**Metadata**
-
-* homepage URL: https://github.com/yuru7/NOTONOTO
-* source URL: https://github.com/yuru7/NOTONOTO
-* license: SIL OPEN FONT LICENSE Version 1.1
-* platforms: all
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353795
+Before I can approve this PR please add yourself as maintainer

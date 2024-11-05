@@ -1,26 +1,30 @@
-From: "eymeric" <eymericdechelette@gmail.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] antares: 0.7.28 -> 0.7.29
-Date: Tue, 05 Nov 2024 18:36:09 +0000
-Message-ID: <353884.patch.7262fb23bb80@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] antares: remove unused input fetchPatch
+Date: Tue, 05 Nov 2024 18:36:10 +0000
+Message-ID: <353884.patch.aa17d314d0ab@nixpkgs.nixlore.dev>
 In-Reply-To: <353884@nixpkgs.nixlore.dev>
 References: <353884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353884/commits/7262fb23bb8026829429df9aee7ede7495ac01d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353884/commits/aa17d314d0abf7594a1bb2abf130a58c369c0fe0
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d918a8a4acee86a5ffadca37bd07787c41ad9059)
 ---
- pkgs/by-name/an/antares/npm-lock.patch | 29615 +++++++++++++++--------
- pkgs/by-name/an/antares/package.nix    |     9 +-
- 2 files changed, 20138 insertions(+), 9486 deletions(-)
+ pkgs/by-name/an/antares/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-[nixlore: this patch is 1463266 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/by-name/an/antares/npm-lock.patch b/pkgs/by-name/an/antares/npm-lock.patch
 diff --git a/pkgs/by-name/an/antares/package.nix b/pkgs/by-name/an/antares/package.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/7262fb23bb8026829429df9aee7ede7495ac01d9.patch
+index 3372ca456e3b..eea89f2ff8dd 100644
+--- a/pkgs/by-name/an/antares/package.nix
++++ b/pkgs/by-name/an/antares/package.nix
+@@ -4,7 +4,6 @@
+   buildNpmPackage,
+   electron,
+   nodejs,
+-  fetchpatch,
+ }:
+ 
+ buildNpmPackage rec {

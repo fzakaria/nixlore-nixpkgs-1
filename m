@@ -1,17 +1,19 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml: build defaultentry not bootstrap
-Date: Tue, 05 Nov 2024 06:37:28 +0000
-Message-ID: <353753.c2456356024@nixpkgs.nixlore.dev>
-In-Reply-To: <353753@nixpkgs.nixlore.dev>
-References: <353753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacon: 3.0.0 -> 3.2.0
+Date: Tue, 05 Nov 2024 06:47:36 +0000
+Message-ID: <353733.r2414750849@nixpkgs.nixlore.dev>
+In-Reply-To: <353733@nixpkgs.nixlore.dev>
+References: <353733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353753#issuecomment-2456356024
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353733#pullrequestreview-2414750849
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this would have to be gated on OCaml version. `defaultentry` only works as of recently
+Approved.
 
-ok. everything older than 5.2 uses `world; bootstrap; world.opt` and 5.2 and newer will use `defaultentry`.
+LGTM thanks !
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

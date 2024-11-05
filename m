@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "TheMuso" <TheMuso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux_xanmod, linux_xanmod_latest: 2024-11-01
-Date: Tue, 05 Nov 2024 19:57:36 +0000
-Message-ID: <353508.c2458042268@nixpkgs.nixlore.dev>
-In-Reply-To: <353508@nixpkgs.nixlore.dev>
-References: <353508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostree: 2024.4 -> 2024.8
+Date: Tue, 05 Nov 2024 19:58:05 +0000
+Message-ID: <353087.c2458043061@nixpkgs.nixlore.dev>
+In-Reply-To: <353087@nixpkgs.nixlore.dev>
+References: <353087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353508#issuecomment-2458042268
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353087#issuecomment-2458043061
+X-GitHub-Login: TheMuso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/353899
+This PR can be closed. PR #353599 was merged containing the update.

@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] flashlabel-yxwl: init at 1.2.1
-Date: Tue, 05 Nov 2024 20:57:35 +0000
-Message-ID: <350375.rc1829991809@nixpkgs.nixlore.dev>
-In-Reply-To: <350375@nixpkgs.nixlore.dev>
-References: <350375@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2024 20:59:17 +0000
+Message-ID: <350375.rc1829993525@nixpkgs.nixlore.dev>
+In-Reply-To: <350375.rc1829991809@nixpkgs.nixlore.dev>
+References: <350375@nixpkgs.nixlore.dev> <350375.rc1829991809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350375#discussion_r1829991809
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350375#discussion_r1829993525
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir --parents $out/lib/cups/filter
 > +    mv {A80,A80H} $out/lib/cups/filter
 
-Are these the only filters?
+Yes. I like the idea of adding an assertion that no remain after the move but wasn’t sure if that’s common practice.

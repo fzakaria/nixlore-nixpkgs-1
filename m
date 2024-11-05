@@ -1,27 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] widevine-cdm: add aarch64 support
-Date: Tue, 05 Nov 2024 14:08:57 +0000
-Message-ID: <343393.rc1829419223@nixpkgs.nixlore.dev>
-In-Reply-To: <343393.rc1829409027@nixpkgs.nixlore.dev>
-References: <343393@nixpkgs.nixlore.dev> <343393.rc1829409027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meteo-qt: init at 3.4
+Date: Tue, 05 Nov 2024 15:37:36 +0000
+Message-ID: <343502.rc1829573989@nixpkgs.nixlore.dev>
+In-Reply-To: <343502.patch.377462189133@nixpkgs.nixlore.dev>
+References: <343502@nixpkgs.nixlore.dev> <343502.patch.377462189133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343393#discussion_r1829419223
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343502#discussion_r1829573989
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/misc/widevine-cdm.nix b/pkgs/applications/networking/browsers/misc/widevine-cdm.nix
-> @@ -1,34 +1,92 @@
+> diff --git a/pkgs/by-name/me/meteo-qt/package.nix b/pkgs/by-name/me/meteo-qt/package.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +  python3,
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (finalAttrs: {
->    pname = "widevine-cdm";
->    version = "4.10.2830.0";
-> +  lacrosVersion = "120.0.6098.0";
+> +    pyqt5
+> +  ];
+> +
+> +  pythonImportsCheck = [ "meteo_qt" ];
+> +
+> +  makeWrapperArgs = [ "\${qtWrapperArgs[@]}" ];
+> +
+> +  meta = {
 
-It seems we might just have to look at the widevine installer repo from Asahi Linux, I cannot figure out where officially to find new versions.
+Please set either platforms = linux or platforms = unix, depending on where the program can run.

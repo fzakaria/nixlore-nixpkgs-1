@@ -1,376 +1,280 @@
 From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pluginupdate.py: reformat with ruff
-Date: Tue, 05 Nov 2024 10:01:05 +0000
-Message-ID: <353786.patch.8b503ec432ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pluginupdate.py: fix bugs and add improvements
+Date: Tue, 05 Nov 2024 10:01:06 +0000
+Message-ID: <353786.patch.a6fe798a015a@nixpkgs.nixlore.dev>
 In-Reply-To: <353786@nixpkgs.nixlore.dev>
 References: <353786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353786/commits/8b503ec432ce2f3d00fa12429de8d814b6ebb2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353786/commits/a6fe798a015a105a0f2f71fd16c3c592626f587e
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ruff - an extremely fast Python linter and code formatter, written in Rust.
+I fixed many hidden bugs and made some small improvements. The main
+reason this was separated from #336137 is to fix the sorting issue.
+
+Before this commit, sorting for Vim plugins was broken and worked by
+what was fetched first. This is because the sorting was done by empty
+strings (the default value in CSV is not None but an empty string). This
+PR fixes it and also moves sorting from the user to the library (from
+`vim/plugins/update.py` to `pluginupdate.py`) to prevent such weird
+issues and duplication of code.
 ---
- .../scripts/pluginupdate-py/pluginupdate.py   | 25 +++++----
- .../editors/kakoune/plugins/update.py         | 52 ++++++++++++-------
- .../editors/vim/plugins/update.py             | 48 +++++++++--------
- .../lu/luarocks-packages-updater/updater.py   | 30 +++++------
- 4 files changed, 84 insertions(+), 71 deletions(-)
+ .../scripts/pluginupdate-py/pluginupdate.py   | 76 ++++++++++---------
+ .../editors/kakoune/plugins/update.py         |  6 +-
+ .../editors/vim/plugins/update.py             |  8 +-
+ 3 files changed, 43 insertions(+), 47 deletions(-)
 
 diff --git a/maintainers/scripts/pluginupdate-py/pluginupdate.py b/maintainers/scripts/pluginupdate-py/pluginupdate.py
-index afe60069dd29..f0bbaf9dc77c 100644
+index f0bbaf9dc77c..e37e82fef3e7 100644
 --- a/maintainers/scripts/pluginupdate-py/pluginupdate.py
 +++ b/maintainers/scripts/pluginupdate-py/pluginupdate.py
-@@ -4,7 +4,7 @@
- # - pkgs/development/lua-modules/updater/updater.py
+@@ -142,7 +142,7 @@ class Repo:
+         return loaded
  
- # format:
--# $ nix run nixpkgs#black maintainers/scripts/pluginupdate.py
-+# $ nix run nixpkgs#ruff maintainers/scripts/pluginupdate.py
- # type-check:
- # $ nix run nixpkgs#python3.pkgs.mypy maintainers/scripts/pluginupdate.py
- # linted:
-@@ -195,7 +195,7 @@ class RepoGitHub(Repo):
-             xml = req.read()
+     def prefetch(self, ref: Optional[str]) -> str:
+-        print("Prefetching %s", self.uri)
++        log.info("Prefetching %s", self.uri)
+         loaded = self._prefetch(ref)
+         return loaded["sha256"]
  
-             # Filter out illegal XML characters
--            illegal_xml_regex = re.compile(b"[\x00-\x08\x0B-\x0C\x0E-\x1F\x7F]")
-+            illegal_xml_regex = re.compile(b"[\x00-\x08\x0b-\x0c\x0e-\x1f\x7f]")
-             xml = illegal_xml_regex.sub(b"", xml)
+@@ -256,13 +256,7 @@ class PluginDesc:
  
-             root = ET.fromstring(xml)
-@@ -328,12 +328,11 @@ def load_plugins_from_csv(
-     return plugins
- 
- 
+     @property
+     def name(self):
+-        if self.alias is None:
+-            return self.repo.name
+-        else:
+-            return self.alias
 -
- def run_nix_expr(expr, nixpkgs: str, **args):
--    '''
-+    """
-     :param expr nix expression to fetch current plugins
-     :param nixpkgs Path towards a nixpkgs checkout
--    '''
-+    """
-     with CleanEnvironment(nixpkgs) as nix_path:
-         cmd = [
-             "nix",
-@@ -624,7 +623,7 @@ def print_download_error(plugin: PluginDesc, ex: Exception):
+-    def __lt__(self, other):
+-        return self.repo.name < other.repo.name
++        return self.alias or self.repo.name
  
- 
- def check_results(
--    results: List[Tuple[PluginDesc, Union[Exception, Plugin], Optional[Repo]]]
-+    results: List[Tuple[PluginDesc, Union[Exception, Plugin], Optional[Repo]]],
- ) -> Tuple[List[Tuple[PluginDesc, Plugin]], Redirects]:
-     """ """
-     failures: List[Tuple[PluginDesc, Exception]] = []
-@@ -792,9 +791,11 @@ def update_plugins(editor: Editor, args):
- 
-     log.info("Start updating plugins")
-     if args.proc > 1 and args.github_token == None:
--        log.warning("You have enabled parallel updates but haven't set a github token.\n"
--        "You may be hit with `HTTP Error 429: too many requests` as a consequence."
--        "Either set --proc=1 or --github-token=YOUR_TOKEN. ")
-+        log.warning(
-+            "You have enabled parallel updates but haven't set a github token.\n"
-+            "You may be hit with `HTTP Error 429: too many requests` as a consequence."
-+            "Either set --proc=1 or --github-token=YOUR_TOKEN. "
+     @staticmethod
+     def load_from_csv(config: FetchConfig, row: Dict[str, str]) -> "PluginDesc":
+@@ -270,7 +264,12 @@ class PluginDesc:
+         branch = row["branch"]
+         repo = make_repo(row["repo"], branch.strip())
+         repo.token = config.github_token
+-        return PluginDesc(repo, branch.strip(), row["alias"])
++        return PluginDesc(
++            repo,
++            branch.strip(),
++            # alias is usually an empty string
++            row["alias"] if row["alias"] else None,
 +        )
  
-     fetch_config = FetchConfig(args.proc, args.github_token)
-     update = editor.get_update(args.input_file, args.outfile, fetch_config)
-@@ -810,11 +811,9 @@ def update_plugins(editor: Editor, args):
-     if autocommit:
-         try:
-             repo = git.Repo(os.getcwd())
--            updated = datetime.now(tz=UTC).strftime('%Y-%m-%d')
-+            updated = datetime.now(tz=UTC).strftime("%Y-%m-%d")
-             print(args.outfile)
--            commit(repo,
--                   f"{editor.attr_path}: update on {updated}", [args.outfile]
--                   )
-+            commit(repo, f"{editor.attr_path}: update on {updated}", [args.outfile])
-         except git.InvalidGitRepositoryError as e:
-             print(f"Not in a git repository: {e}", file=sys.stderr)
-             sys.exit(1)
+     @staticmethod
+     def load_from_string(config: FetchConfig, line: str) -> "PluginDesc":
+@@ -381,16 +380,14 @@ class Editor:
+         fetch_config = FetchConfig(args.proc, args.github_token)
+         editor = self
+         for plugin_line in args.add_plugins:
+-            log.debug("using plugin_line", plugin_line)
++            log.debug("using plugin_line %s", plugin_line)
+             pdesc = PluginDesc.load_from_string(fetch_config, plugin_line)
+-            log.debug("loaded as pdesc", pdesc)
++            log.debug("loaded as pdesc %s", pdesc)
+             append = [pdesc]
+             editor.rewrite_input(
+                 fetch_config, args.input_file, editor.deprecated, append=append
+             )
+-            plugin, _ = prefetch_plugin(
+-                pdesc,
+-            )
++            plugin, _ = prefetch_plugin(pdesc)
+             autocommit = not args.no_commit
+             if autocommit:
+                 commit(
+@@ -405,9 +402,9 @@ class Editor:
+     # Expects arguments generated by 'update' subparser
+     def update(self, args):
+         """CSV spec"""
+-        print("the update member function should be overriden in subclasses")
++        print("the update member function should be overridden in subclasses")
+ 
+-    def get_current_plugins(self, nixpkgs) -> List[Plugin]:
++    def get_current_plugins(self, nixpkgs: str) -> List[Plugin]:
+         """To fill the cache"""
+         data = run_nix_expr(self.get_plugins, nixpkgs)
+         plugins = []
+@@ -439,6 +436,7 @@ class Editor:
+ 
+             plugins, redirects = check_results(results)
+ 
++            plugins = sorted(plugins, key=lambda v: v[1].normalized_name)
+             self.generate_nix(plugins, outfile)
+ 
+             return redirects
+@@ -558,6 +556,7 @@ class Editor:
+         parser = self.create_parser()
+         args = parser.parse_args()
+         command = args.command or "update"
++        logging.basicConfig()
+         log.setLevel(LOG_LEVELS[args.debug])
+         log.info("Chose to run command: %s", command)
+         self.nixpkgs = args.nixpkgs
+@@ -590,25 +589,24 @@ def prefetch_plugin(
+     p: PluginDesc,
+     cache: "Optional[Cache]" = None,
+ ) -> Tuple[Plugin, Optional[Repo]]:
+-    repo, branch, alias = p.repo, p.branch, p.alias
+-    name = alias or p.repo.name
+     commit = None
+-    log.info(f"Fetching last commit for plugin {name} from {repo.uri}@{branch}")
+-    commit, date = repo.latest_commit()
++    log.info(f"Fetching last commit for plugin {p.name} from {p.repo.uri}@{p.branch}")
++    commit, date = p.repo.latest_commit()
++
+     cached_plugin = cache[commit] if cache else None
+     if cached_plugin is not None:
+-        log.debug("Cache hit !")
+-        cached_plugin.name = name
++        log.debug(f"Cache hit for {p.name}!")
++        cached_plugin.name = p.name
+         cached_plugin.date = date
+-        return cached_plugin, repo.redirect
++        return cached_plugin, p.repo.redirect
+ 
+-    has_submodules = repo.has_submodules()
+-    log.debug(f"prefetch {name}")
+-    sha256 = repo.prefetch(commit)
++    has_submodules = p.repo.has_submodules()
++    log.debug(f"prefetch {p.name}")
++    sha256 = p.repo.prefetch(commit)
+ 
+     return (
+-        Plugin(name, commit, has_submodules, sha256, date=date),
+-        repo.redirect,
++        Plugin(p.name, commit, has_submodules, sha256, date=date),
++        p.repo.redirect,
+     )
+ 
+ 
+@@ -641,10 +639,9 @@ def check_results(
+ 
+     print(f"{len(results) - len(failures)} plugins were checked", end="")
+     if len(failures) == 0:
+-        print()
+         return plugins, redirects
+     else:
+-        print(f", {len(failures)} plugin(s) could not be downloaded:\n")
++        log.error(f", {len(failures)} plugin(s) could not be downloaded:\n")
+ 
+         for plugin, exception in failures:
+             print_download_error(plugin, exception)
+@@ -737,10 +734,7 @@ def rewrite_input(
+     append: List[PluginDesc] = [],
+ ):
+     log.info("Rewriting input file %s", input_file)
+-    plugins = load_plugins_from_csv(
+-        config,
+-        input_file,
+-    )
++    plugins = load_plugins_from_csv(config, input_file)
+ 
+     plugins.extend(append)
+ 
+@@ -752,15 +746,25 @@ def rewrite_input(
+             deprecations = json.load(f)
+         # TODO parallelize this step
+         for pdesc, new_repo in redirects.items():
+-            log.info("Rewriting input file %s", input_file)
++            log.info("Resolving deprecated plugin %s -> %s", pdesc.name, new_repo.name)
+             new_pdesc = PluginDesc(new_repo, pdesc.branch, pdesc.alias)
++
+             old_plugin, _ = prefetch_plugin(pdesc)
+             new_plugin, _ = prefetch_plugin(new_pdesc)
++
+             if old_plugin.normalized_name != new_plugin.normalized_name:
+                 deprecations[old_plugin.normalized_name] = {
+                     "new": new_plugin.normalized_name,
+                     "date": cur_date_iso,
+                 }
++
++            # remove plugin from index file, so we won't add it to deprecations again
++            for i, plugin in enumerate(plugins):
++                if plugin.name == pdesc.name:
++                    plugins.pop(i)
++                    break
++            plugins.append(new_pdesc)
++
+         with open(deprecated, "w") as f:
+             json.dump(deprecations, f, indent=4, sort_keys=True)
+             f.write("\n")
+@@ -771,7 +775,7 @@ def rewrite_input(
+         fieldnames = ["repo", "branch", "alias"]
+         writer = csv.DictWriter(f, fieldnames, dialect="unix", quoting=csv.QUOTE_NONE)
+         writer.writeheader()
+-        for plugin in sorted(plugins):
++        for plugin in sorted(plugins, key=lambda x: x.name):
+             writer.writerow(asdict(plugin))
+ 
+ 
 diff --git a/pkgs/applications/editors/kakoune/plugins/update.py b/pkgs/applications/editors/kakoune/plugins/update.py
-index 5e0ca51727c1..fb1a2d5579ee 100755
+index fb1a2d5579ee..333c96807dd4 100755
 --- a/pkgs/applications/editors/kakoune/plugins/update.py
 +++ b/pkgs/applications/editors/kakoune/plugins/update.py
-@@ -2,47 +2,63 @@
- #!nix-shell update-shell.nix -i python3
+@@ -50,7 +50,7 @@ in
+ lib.filterAttrs (n: v: v != null) checksums
+ )"""
  
- # format:
--# $ nix run nixpkgs.python3Packages.black -c black update.py
-+# $ nix run nixpkgs#python3Packages.ruff -- update.py
- # type-check:
--# $ nix run nixpkgs.python3Packages.mypy -c mypy update.py
-+# $ nix run nixpkgs#python3Packages.mypy -- update.py
- # linted:
--# $ nix run nixpkgs.python3Packages.flake8 -c flake8 --ignore E501,E265,E402 update.py
-+# $ nix run nixpkgs#python3Packages.flake8 -- --ignore E501,E265,E402 update.py
+-HEADER = "# This file has been generated by ./pkgs/applications/editors/kakoune/plugins/update.py. Do not edit!"
++HEADER = "# This file has been @generated by ./pkgs/applications/editors/kakoune/plugins/update.py. Do not edit!"
  
- import inspect
- import os
- import sys
--from typing import List, Tuple
- from pathlib import Path
-+from typing import List, Tuple
  
- # Import plugin update library from maintainers/scripts/pluginupdate.py
--ROOT = Path(os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))) # type: ignore
-+ROOT = Path(os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe()))))  # type: ignore
- sys.path.insert(
-     0, os.path.join(ROOT.parent.parent.parent.parent.parent, "maintainers", "scripts")
- )
- import pluginupdate
- 
--GET_PLUGINS = f"""(with import <localpkgs> {{}};
-+GET_PLUGINS = f"""(
-+with import <localpkgs> {{ }};
- let
--  inherit (kakouneUtils.override {{}}) buildKakounePluginFrom2Nix;
-+  inherit (kakouneUtils.override {{ }}) buildKakounePluginFrom2Nix;
-   generated = callPackage {ROOT}/generated.nix {{
-     inherit buildKakounePluginFrom2Nix;
-   }};
--  hasChecksum = value: lib.isAttrs value && lib.hasAttrByPath ["src" "outputHash"] value;
--  getChecksum = name: value:
--    if hasChecksum value then {{
--      submodules = value.src.fetchSubmodules or false;
--      sha256 = value.src.outputHash;
--      rev = value.src.rev;
--    }} else null;
-+  hasChecksum =
-+    value:
-+    lib.isAttrs value
-+    && lib.hasAttrByPath [
-+      "src"
-+      "outputHash"
-+    ] value;
-+  getChecksum =
-+    name: value:
-+    if hasChecksum value then
-+      {{
-+        submodules = value.src.fetchSubmodules or false;
-+        sha256 = value.src.outputHash;
-+        rev = value.src.rev;
-+      }}
-+    else
-+      null;
-   checksums = lib.mapAttrs getChecksum generated;
--in lib.filterAttrs (n: v: v != null) checksums)"""
-+in
-+lib.filterAttrs (n: v: v != null) checksums
-+)"""
- 
- HEADER = "# This file has been generated by ./pkgs/applications/editors/kakoune/plugins/update.py. Do not edit!"
- 
--class KakouneEditor(pluginupdate.Editor):
- 
+ class KakouneEditor(pluginupdate.Editor):
+@@ -59,8 +59,6 @@ class KakouneEditor(pluginupdate.Editor):
+         plugins: List[Tuple[pluginupdate.PluginDesc, pluginupdate.Plugin]],
+         outfile: str,
+     ):
+-        sorted_plugins = sorted(plugins, key=lambda v: v[1].name.lower())
 -
--    def generate_nix(self, plugins: List[Tuple[pluginupdate.PluginDesc, pluginupdate.Plugin]], outfile: str):
-+class KakouneEditor(pluginupdate.Editor):
-+    def generate_nix(
-+        self,
-+        plugins: List[Tuple[pluginupdate.PluginDesc, pluginupdate.Plugin]],
-+        outfile: str,
-+    ):
-         sorted_plugins = sorted(plugins, key=lambda v: v[1].name.lower())
- 
          with open(outfile, "w+") as f:
+             f.write(HEADER)
+             f.write(
+@@ -70,7 +68,7 @@ let
+ packages = ( self:
+ {"""
+             )
+-            for pluginDesc, plugin in sorted_plugins:
++            for pluginDesc, plugin in plugins:
+                 f.write(
+                     f"""
+   {plugin.normalized_name} = buildKakounePluginFrom2Nix {{
 diff --git a/pkgs/applications/editors/vim/plugins/update.py b/pkgs/applications/editors/vim/plugins/update.py
-index a8525b9018b5..4356d868ede1 100755
+index 4356d868ede1..37c0adb6bb29 100755
 --- a/pkgs/applications/editors/vim/plugins/update.py
 +++ b/pkgs/applications/editors/vim/plugins/update.py
-@@ -3,7 +3,7 @@
- # run with:
- # $ nix run .\#vimPluginsUpdater
- # format:
--# $ nix run nixpkgs#python3Packages.black -- update.py
-+# $ nix run nixpkgs#python3Packages.ruff -- update.py
- # type-check:
- # $ nix run nixpkgs#python3Packages.mypy -- update.py
- # linted:
-@@ -19,14 +19,13 @@
- #
- 
- import inspect
--import os
--import logging
--import textwrap
- import json
-+import logging
-+import os
- import subprocess
--from typing import List, Tuple
-+import textwrap
- from pathlib import Path
--
-+from typing import List, Tuple
+@@ -29,11 +29,6 @@ from typing import List, Tuple
  
  log = logging.getLogger("vim-updater")
  
-@@ -37,12 +36,12 @@ log.addHandler(sh)
- 
+-sh = logging.StreamHandler()
+-formatter = logging.Formatter("%(name)s:%(levelname)s: %(message)s")
+-sh.setFormatter(formatter)
+-log.addHandler(sh)
+-
  # Import plugin update library from maintainers/scripts/pluginupdate.py
  ROOT = Path(os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe()))))
--import pluginupdate
  import importlib
--from pluginupdate import run_nix_expr, PluginDesc
- 
--treesitter = importlib.import_module('nvim-treesitter.update')
-+import pluginupdate
-+from pluginupdate import PluginDesc, run_nix_expr
- 
-+treesitter = importlib.import_module("nvim-treesitter.update")
- 
- 
- HEADER = (
-@@ -56,9 +55,7 @@ class VimEditor(pluginupdate.Editor):
-     nvim_treesitter_updated = False
- 
-     def generate_nix(
--        self,
--        plugins: List[Tuple[PluginDesc, pluginupdate.Plugin]],
--        outfile: str
-+        self, plugins: List[Tuple[PluginDesc, pluginupdate.Plugin]], outfile: str
+@@ -58,7 +53,6 @@ class VimEditor(pluginupdate.Editor):
+         self, plugins: List[Tuple[PluginDesc, pluginupdate.Plugin]], outfile: str
      ):
          log.info("Generating nix code")
-         sorted_plugins = sorted(plugins, key=lambda v: v[0].name.lower())
-@@ -66,7 +63,7 @@ class VimEditor(pluginupdate.Editor):
+-        sorted_plugins = sorted(plugins, key=lambda v: v[0].name.lower())
+         log.debug("Loading nvim-treesitter revision from nix...")
          nvim_treesitter_rev = pluginupdate.run_nix_expr(
              "(import <localpkgs> { }).vimPlugins.nvim-treesitter.src.rev",
-             self.nixpkgs,
--            timeout=10
-+            timeout=10,
-         )
- 
-         GET_PLUGINS_LUA = """
-@@ -109,8 +106,9 @@ class VimEditor(pluginupdate.Editor):
-             f.write("\n}\n")
-         print(f"updated {outfile}")
- 
--    def plugin2nix(self, pdesc: PluginDesc, plugin: pluginupdate.Plugin, isNeovim: bool) -> str:
--
-+    def plugin2nix(
-+        self, pdesc: PluginDesc, plugin: pluginupdate.Plugin, isNeovim: bool
-+    ) -> str:
-         repo = pdesc.repo
- 
-         content = f"  {plugin.normalized_name} = "
-@@ -138,19 +136,25 @@ class VimEditor(pluginupdate.Editor):
-         if self.nvim_treesitter_updated:
-             print("updating nvim-treesitter grammars")
-             cmd = [
--                "nix", "build",
--                "vimPlugins.nvim-treesitter.src", "-f", self.nixpkgs
--                , "--print-out-paths"
-+                "nix",
-+                "build",
-+                "vimPlugins.nvim-treesitter.src",
-+                "-f",
-+                self.nixpkgs,
-+                "--print-out-paths",
-             ]
-             log.debug("Running command: %s", " ".join(cmd))
--            nvim_treesitter_dir = subprocess.check_output(cmd, text=True, timeout=90).strip()
-+            nvim_treesitter_dir = subprocess.check_output(
-+                cmd, text=True, timeout=90
-+            ).strip()
- 
-             generated = treesitter.update_grammars(nvim_treesitter_dir)
-             treesitter_generated_nix_path = os.path.join(
--                NIXPKGS_NVIMTREESITTER_FOLDER,
--                "generated.nix"
-+                NIXPKGS_NVIMTREESITTER_FOLDER, "generated.nix"
-+            )
-+            open(os.path.join(args.nixpkgs, treesitter_generated_nix_path), "w").write(
-+                generated
+@@ -95,7 +89,7 @@ class VimEditor(pluginupdate.Editor):
+                 """
+                 )
              )
--            open(os.path.join(args.nixpkgs, treesitter_generated_nix_path), "w").write(generated)
- 
-             if self.nixpkgs_repo:
-                 index = self.nixpkgs_repo.index
-diff --git a/pkgs/by-name/lu/luarocks-packages-updater/updater.py b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
-index 91194879b875..2471e46f5f42 100755
---- a/pkgs/by-name/lu/luarocks-packages-updater/updater.py
-+++ b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
-@@ -1,26 +1,26 @@
- #!/usr/bin/env python
- # format:
--# $ nix run nixpkgs#python3Packages.black -- update.py
-+# $ nix run nixpkgs#python3Packages.ruff -- update.py
- # type-check:
- # $ nix run nixpkgs#python3Packages.mypy -- update.py
- # linted:
- # $ nix run nixpkgs#python3Packages.flake8 -- --ignore E501,E265,E402 update.py
- 
-+import csv
- import inspect
-+import logging
- import os
--import tempfile
- import shutil
--from dataclasses import dataclass
- import subprocess
--import csv
--import logging
-+import tempfile
- import textwrap
-+from dataclasses import dataclass
- from multiprocessing.dummy import Pool
--import pluginupdate
--from pluginupdate import update_plugins, FetchConfig
--
--from typing import List, Tuple, Optional
- from pathlib import Path
-+from typing import List, Optional, Tuple
-+
-+import pluginupdate
-+from pluginupdate import FetchConfig, update_plugins
- 
- log = logging.getLogger()
- log.addHandler(logging.StreamHandler())
-@@ -35,9 +35,7 @@ HEADER = """/* {GENERATED_NIXFILE} is an auto-generated file -- DO NOT EDIT!
- Regenerate it with: nix run nixpkgs#luarocks-packages-updater
- You can customize the generated packages in pkgs/development/lua-modules/overrides.nix
- */
--""".format(
--    GENERATED_NIXFILE=GENERATED_NIXFILE
--)
-+""".format(GENERATED_NIXFILE=GENERATED_NIXFILE)
- 
- FOOTER = """
- }
-@@ -71,7 +69,6 @@ class LuaPlugin:
- 
- # rename Editor to LangUpdate/ EcosystemUpdater
- class LuaEditor(pluginupdate.Editor):
--
-     def create_parser(self):
-         parser = super().create_parser()
-         parser.set_defaults(proc=1)
-@@ -173,10 +170,7 @@ def generate_pkg_nix(plug: LuaPlugin):
- 
-     if plug.rockspec != "":
-         if plug.ref or plug.version:
--            msg = (
--                "'version' and 'ref' will be ignored as the rockspec is hardcoded for package %s"
--                % plug.name
--            )
-+            msg = "'version' and 'ref' will be ignored as the rockspec is hardcoded for package %s" % plug.name
-             log.warning(msg)
- 
-         log.debug("Updating from rockspec %s", plug.rockspec)
-@@ -193,7 +187,7 @@ def generate_pkg_nix(plug: LuaPlugin):
- 
-     if plug.luaversion:
-         cmd.append(f"--lua-version={plug.luaversion}")
--        luaver = plug.luaversion.replace('.', '')
-+        luaver = plug.luaversion.replace(".", "")
-         if luaver := os.getenv(f"LUA_{luaver}"):
-             cmd.append(f"--lua-dir={luaver}")
- 
+-            for pdesc, plugin in sorted_plugins:
++            for pdesc, plugin in plugins:
+                 content = self.plugin2nix(pdesc, plugin, _isNeovimPlugin(plugin))
+                 f.write(content)
+                 if (

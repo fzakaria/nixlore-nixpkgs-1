@@ -1,19 +1,23 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] icloudpd: 1.24.0 -> 1.24.3
-Date: Tue, 05 Nov 2024 15:54:38 +0000
-Message-ID: <353782.r2416047021@nixpkgs.nixlore.dev>
-In-Reply-To: <353782@nixpkgs.nixlore.dev>
-References: <353782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libamplsolver: mark cross-compile as broken
+Date: Tue, 05 Nov 2024 15:55:04 +0000
+Message-ID: <353865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353782#pullrequestreview-2416047021
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353865
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The build system generates `arith.h` by executing a small C "script".
 
-LGTM
+## Things done
 
-Reviewed-by: anpin <anpin@users.noreply.github.com>
+- Did not build on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353865
+base-commit: 3f1b3cc9854cf73adaccad1f323cfc6af48f6e32

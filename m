@@ -1,27 +1,19 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-signal: fix build with goolm, enable checks & version test
-Date: Tue, 05 Nov 2024 10:23:54 +0000
-Message-ID: <353730.rc1829099960@nixpkgs.nixlore.dev>
-In-Reply-To: <353730.rc1829090858@nixpkgs.nixlore.dev>
-References: <353730@nixpkgs.nixlore.dev> <353730.rc1829090858@nixpkgs.nixlore.dev>
+Subject: Re: GNU-cobol is not providing binaries
+Date: Tue, 05 Nov 2024 10:27:18 +0000
+Message-ID: <353642.c2456796116@nixpkgs.nixlore.dev>
+In-Reply-To: <353642@nixpkgs.nixlore.dev>
+References: <353642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353730#discussion_r1829099960
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353642#issuecomment-2456796116
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
-> @@ -32,16 +35,30 @@ buildGoModule rec {
-> [...]
-> +  preCheck = ''
-> +    # Needed by the tests to be able to find libstdc++
-> +    export LD_LIBRARY_PATH="${stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH"
-> +  '';
-> +
-> +  passthru.tests.version = testers.testVersion {
-> +    package = mautrix-signal;
-> +  };
+> That's because the package has multiple outputs and the binaries are in the `bin` output. If you put it in `nativeBuildInputs` instead of `buildInputs` it should work.
 
-`versionCheckProgram` can actually be omitted as it defaults to `${placeholder "out"}/bin/${pname}`
+Thanks for your response. Switching `buildInputs` with `nativeBuildInputs` just causes the `nix-build`command to freeze with no additional output. ![Bildschirmfoto vom 2024-11-05 11-24-36](https://github.com/user-attachments/assets/636259c9-9ee3-49ee-b539-38d3a9bc742d)
+
+Very odd behavior. And having the cobol compiler in my shell session would be very helpful.

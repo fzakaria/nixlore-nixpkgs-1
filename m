@@ -1,15 +1,25 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "Keyhoh" <Keyhoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lunatask: 2.0.11 -> 2.0.12
-Date: Tue, 05 Nov 2024 10:55:33 +0000
-Message-ID: <353792.c2456857544@nixpkgs.nixlore.dev>
-In-Reply-To: <353792@nixpkgs.nixlore.dev>
-References: <353792@nixpkgs.nixlore.dev>
+Subject: Package request: NOTONOTO
+Date: Tue, 05 Nov 2024 10:57:50 +0000
+Message-ID: <353795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353792#issuecomment-2456857544
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353795
+X-GitHub-Login: Keyhoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@henkery do you approve and would you mind if I add myself as maintainer?
+**Project description**
+
+NOTONOTO is a programming font that combines Noto Sans Mono and Noto Sans JP, which are part of the Noto series.
+
+**Metadata**
+
+* homepage URL: https://github.com/yuru7/NOTONOTO
+* source URL: https://github.com/yuru7/NOTONOTO
+* license: SIL OPEN FONT LICENSE Version 1.1
+* platforms: all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353795

@@ -1,23 +1,25 @@
-From: "akgrant43" <akgrant43@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] imagemagick: include configure.xml (#353169)
-Date: Tue, 05 Nov 2024 17:35:32 +0000
-Message-ID: <353197.c2457789430@nixpkgs.nixlore.dev>
-In-Reply-To: <353197@nixpkgs.nixlore.dev>
-References: <353197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
+Date: Tue, 05 Nov 2024 18:04:12 +0000
+Message-ID: <353513.c2457844384@nixpkgs.nixlore.dev>
+In-Reply-To: <353513@nixpkgs.nixlore.dev>
+References: <353513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353197#issuecomment-2457789430
-X-GitHub-Login: akgrant43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#issuecomment-2457844384
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'm afraid I don't know how to undo that mistake.
+> > Do we have any options to not commit a 70k lines json? 😅
 > 
-> `git rebase -i HEAD~2` and remove the offending commit
+> It seems like the content is trivial too. Could it be possible to compute the content as good as possible during the build if this file is needed. I guess it is there for maintaining custom redirects. But it should be possible to only maintain what actually needs to be customized.
 
-Thanks for the explanation!  I've removed the offending commit and force-pushed.  The repository shows the branch as being one commit ahead of NixOS/nixpkgs/master, but this PR hasn't updated, presumably because it is closed (and I can't reopen it).
+I don't love that we're adding huge files when nixpkgs size is a growing concern; this is why a lot of effort went into making sure we have the most minimum diff.
 
-![2024-11-05_18-29](https://github.com/user-attachments/assets/f5778e65-ce02-436a-a6d1-40a6a385e0c5)
+We're compelled to storing all identifiers as its static data we cannot infer in the NRD's build process itself. One way to do it would be to check the base/parent commit, but that has its own issues; some that I can remember off the top of my head:
+- Non-trivial overhead to contributors who'll have to run external command(s) after each change.
+- Unsure how feasible is it to develop a CI check for this; and if there isn't one, contributors and reviewers are certainly going to forget to run such a command if there's no error to yell at them.
 
-https://github.com/NixOS/nixpkgs/pull/353842 has the same changes.
+An alternative that was considered was storing each identifier as a file instead of a key in a JSON. We chose not to go that route as it would lead to having 20,000+ files as of 24.05.

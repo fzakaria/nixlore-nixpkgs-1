@@ -1,29 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
-Date: Tue, 05 Nov 2024 12:04:30 +0000
-Message-ID: <353513.rc1829236224@nixpkgs.nixlore.dev>
-In-Reply-To: <353513.rc1829181598@nixpkgs.nixlore.dev>
-References: <353513@nixpkgs.nixlore.dev> <353513.rc1829181598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: 0.78.0 -> 0.78.1, fix darwin build
+Date: Tue, 05 Nov 2024 12:06:59 +0000
+Message-ID: <353204.r2415441062@nixpkgs.nixlore.dev>
+In-Reply-To: <353204@nixpkgs.nixlore.dev>
+References: <353204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#discussion_r1829236224
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353204#pullrequestreview-2415441062
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-render-docs/src/tests/test_redirects.py b/pkgs/tools/nix/nixos-render-docs/src/tests/test_redirects.py
-> @@ -0,0 +1,228 @@
-> [...]
-> +        )
-> +        self.assert_redirect_error({"divergent_redirects": ["old-foo.html"]}, md)
-> +
-> +    def test_client_path_with_server_redirect(self):
-> +        """Test for client paths with server redirects."""
-> +        md = self.setup_test(
-> +            sources={"foo.md": "# Foo {#foo}"},
-> +            raw_redirects={"foo": ["foo.html", "bar.html", "bar.html#foo"]}
+Approved.
 
-> That's certainly possible, with little effort too I think. It should be as simple as modifying get_client_redirects() to check if its redirection_target exists as a destination path of some server-side redirect, and pull in all the client-side redirects that originate from its the source path.
-
-Yes, sounds about right. Again, this is for a follow-up.
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

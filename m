@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shairport-sync: enable additional features
-Date: Tue, 05 Nov 2024 15:31:24 +0000
-Message-ID: <353219.c2457484836@nixpkgs.nixlore.dev>
-In-Reply-To: <353219@nixpkgs.nixlore.dev>
-References: <353219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei-templates: 10.0.2 -> 10.0.3
+Date: Tue, 05 Nov 2024 15:36:13 +0000
+Message-ID: <353289.r2415991122@nixpkgs.nixlore.dev>
+In-Reply-To: <353289@nixpkgs.nixlore.dev>
+References: <353289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353219#issuecomment-2457484836
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353289#pullrequestreview-2415991122
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will your change significantly increase the closure size?
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

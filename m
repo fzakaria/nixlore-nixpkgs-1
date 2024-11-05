@@ -1,16 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: 4.9.2 -> 4.10.2
-Date: Tue, 05 Nov 2024 19:12:24 +0000
-Message-ID: <345425.c2457962539@nixpkgs.nixlore.dev>
-In-Reply-To: <345425@nixpkgs.nixlore.dev>
-References: <345425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] unblob: init at 25.1.8
+Date: Tue, 05 Nov 2024 23:16:37 +0000
+Message-ID: <345554.rc1830198580@nixpkgs.nixlore.dev>
+In-Reply-To: <345554.patch.90b1a0b35395@nixpkgs.nixlore.dev>
+References: <345554@nixpkgs.nixlore.dev> <345554.patch.90b1a0b35395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345425#issuecomment-2457962539
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345554#discussion_r1830198580
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #353891
+> diff --git a/pkgs/development/python-modules/pyfatfs/default.nix b/pkgs/development/python-modules/pyfatfs/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    repo = "pyfatfs";
+> +    rev = "v${version}";
+> +    hash = "sha256-26b4EV3WERUqJ10VkYov3PDFhSBcfxCF79P8Eg5xpoM=";
+> +  };
+> +
+> +  doCheck = false;
+> +
+> +  nativeBuildInputs = [
+
+```suggestion
+  build-system = [
+```

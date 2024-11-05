@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.uiprotect: 6.3.2 -> 6.4.0
-Date: Tue, 05 Nov 2024 15:01:13 +0000
-Message-ID: <353810.c2457406981@nixpkgs.nixlore.dev>
-In-Reply-To: <353810@nixpkgs.nixlore.dev>
-References: <353810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: automatically enable services.displayManager
+Date: Tue, 05 Nov 2024 15:03:05 +0000
+Message-ID: <353848.c2457411633@nixpkgs.nixlore.dev>
+In-Reply-To: <353848@nixpkgs.nixlore.dev>
+References: <353848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353810#issuecomment-2457406981
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353848#issuecomment-2457411633
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 353810`
+Command: `nixpkgs-review pr 353848`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 7 packages built:
+  :fast_forward: 1 package blacklisted:
 
-- home-assistant-component-tests.unifiprotect
-- python311Packages.uiprotect
-- python311Packages.uiprotect.dist
-- python312Packages.uiprotect
-- python312Packages.uiprotect.dist
-- unifi-protect-backup
-- unifi-protect-backup.dist
+- nixos-install-tools
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

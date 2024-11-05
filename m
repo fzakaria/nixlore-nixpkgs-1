@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plandex-server: add git to path
-Date: Tue, 05 Nov 2024 05:20:17 +0000
-Message-ID: <353390.merged.1730784017@nixpkgs.nixlore.dev>
-In-Reply-To: <353390@nixpkgs.nixlore.dev>
-References: <353390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 2024-10-18 -> 2024-11-04
+Date: Tue, 05 Nov 2024 06:53:14 +0000
+Message-ID: <353494.merged.1730789594@nixpkgs.nixlore.dev>
+In-Reply-To: <353494@nixpkgs.nixlore.dev>
+References: <353494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353390
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353494
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82717b44a4a66e6f9baa4a075ffd62ae83fa1f5d.
+Merged into master as 2280d540bcb47a26d4d3e0acaed8dd391cd1941e.

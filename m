@@ -1,49 +1,153 @@
-From: "baduhai" <baduhai@users.noreply.github.com>
+From: "William" <baduhai@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Cemu: 2.0-92 -> 2.2
-Date: Tue, 05 Nov 2024 16:46:52 +0000
-Message-ID: <353870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cemu: 2.0-92 -> 2.2
+Date: Tue, 05 Nov 2024 16:46:53 +0000
+Message-ID: <353870.patch.bbc04afa9fcc@nixpkgs.nixlore.dev>
+In-Reply-To: <353870@nixpkgs.nixlore.dev>
+References: <353870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353870/commits/bbc04afa9fcce4ec572708f06878ff4f7276a833
 X-GitHub-Login: baduhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Continuation of #350100
-
-Updated cemu from 2.0-92 to 2.2 and changed my name in the maintainer list
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../0000-spirv-tools-opt-cmakelists.patch     |  4 +-
+ .../ce/cemu/0001-glslang-cmake-target.patch   | 13 +++++
+ pkgs/by-name/ce/cemu/package.nix              | 53 ++++++++++++-------
+ 3 files changed, 48 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/by-name/ce/cemu/0001-glslang-cmake-target.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353870
-base-commit: 037d89d14391df402f64b42ce7cc15880fe67736
+diff --git a/pkgs/by-name/ce/cemu/0000-spirv-tools-opt-cmakelists.patch b/pkgs/by-name/ce/cemu/0000-spirv-tools-opt-cmakelists.patch
+index a337484277ef..755d16cd8c7f 100644
+--- a/pkgs/by-name/ce/cemu/0000-spirv-tools-opt-cmakelists.patch
++++ b/pkgs/by-name/ce/cemu/0000-spirv-tools-opt-cmakelists.patch
+@@ -1,8 +1,8 @@
+ diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 4b2b789..48d9be0 100644
++index 54e2012..a9b6b0e 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -92,6 +92,7 @@ find_package(pugixml REQUIRED)
++@@ -149,6 +149,7 @@ find_package(pugixml REQUIRED)
+  find_package(RapidJSON REQUIRED)
+  find_package(Boost COMPONENTS program_options filesystem nowide REQUIRED)
+  find_package(libzip REQUIRED)
+diff --git a/pkgs/by-name/ce/cemu/0001-glslang-cmake-target.patch b/pkgs/by-name/ce/cemu/0001-glslang-cmake-target.patch
+new file mode 100644
+index 000000000000..af0426bf7d60
+--- /dev/null
++++ b/pkgs/by-name/ce/cemu/0001-glslang-cmake-target.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/Cafe/CMakeLists.txt.orig b/src/Cafe/CMakeLists.txt
++index 91d257b..cff779a 100644
++--- a/src/Cafe/CMakeLists.txt
+++++ b/src/Cafe/CMakeLists.txt
++@@ -545,7 +545,7 @@ target_link_libraries(CemuCafe PRIVATE
++	Boost::nowide
++	CURL::libcurl
++	fmt::fmt
++-	glslang::SPIRV
+++	glslang::glslang
++	ih264d
++	OpenSSL::Crypto
++	OpenSSL::SSL
+diff --git a/pkgs/by-name/ce/cemu/package.nix b/pkgs/by-name/ce/cemu/package.nix
+index bc99ee2eeb64..061ff28069c9 100644
+--- a/pkgs/by-name/ce/cemu/package.nix
++++ b/pkgs/by-name/ce/cemu/package.nix
+@@ -47,15 +47,16 @@ let
+       hash = "sha256-gf47uLeNiXQic43buB5ZnMqiotlUfIyAsP+3H7yJuFg=";
+     };
+   };
+-in stdenv.mkDerivation (finalAttrs: {
++in
++stdenv.mkDerivation (finalAttrs: {
+   pname = "cemu";
+-  version = "2.0-92";
++  version = "2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "cemu-project";
+     repo = "Cemu";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-bjt+2RzmG8iKcdyka4HsHM5NEzCwGah4s9eiywSHXbw=";
++    hash = "sha256-d4FMAj99SPj5S1p5nAUFNo386ZJvWxOKD9iGxHJYVBI=";
+   };
+ 
+   patches = [
+@@ -63,6 +64,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     # > The following imported targets are referenced, but are missing:
+     # > SPIRV-Tools-opt
+     ./0000-spirv-tools-opt-cmakelists.patch
++    ./0001-glslang-cmake-target.patch
+   ];
+ 
+   nativeBuildInputs = [
+@@ -113,15 +115,20 @@ in stdenv.mkDerivation (finalAttrs: {
+ 
+   strictDeps = true;
+ 
+-  preConfigure = let
+-    tag = lib.last (lib.splitString "-" finalAttrs.version);
+-  in ''
+-    rm -rf dependencies/imgui
+-    # cemu expects imgui source code, not just header files
+-    ln -s ${imgui'.src} dependencies/imgui
+-    substituteInPlace src/Common/version.h --replace-fail " (experimental)" "-${tag} (experimental)"
+-    substituteInPlace dependencies/gamemode/lib/gamemode_client.h --replace-fail "libgamemode.so.0" "${gamemode.lib}/lib/libgamemode.so.0"
+-  '';
++  preConfigure =
++    let
++      tag = lib.splitString "." (lib.last (lib.splitString "-" finalAttrs.version));
++      majorv = builtins.elemAt tag 0;
++      minorv = builtins.elemAt tag 1;
++    in
++    ''
++      rm -rf dependencies/imgui
++      # cemu expects imgui source code, not just header files
++      ln -s ${imgui'.src} dependencies/imgui
++      substituteInPlace CMakeLists.txt --replace-fail "EMULATOR_VERSION_MAJOR \"0\"" "EMULATOR_VERSION_MAJOR \"${majorv}\""
++      substituteInPlace CMakeLists.txt --replace-fail "EMULATOR_VERSION_MINOR \"0\"" "EMULATOR_VERSION_MINOR \"${minorv}\""
++      substituteInPlace dependencies/gamemode/lib/gamemode_client.h --replace-fail "libgamemode.so.0" "${gamemode.lib}/lib/libgamemode.so.0"
++    '';
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -139,13 +146,15 @@ in stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  preFixup = let
+-    libs = [ vulkan-loader ] ++ cubeb.passthru.backendLibs;
+-  in ''
+-    gappsWrapperArgs+=(
+-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath libs}"
+-    )
+-  '';
++  preFixup =
++    let
++      libs = [ vulkan-loader ] ++ cubeb.passthru.backendLibs;
++    in
++    ''
++      gappsWrapperArgs+=(
++        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath libs}"
++      )
++    '';
+ 
+   passthru = {
+     updateScript = nix-update-script { };
+@@ -161,7 +170,11 @@ in stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://cemu.info";
+     license = lib.licenses.mpl20;
+     mainProgram = "cemu";
+-    maintainers = with lib.maintainers; [ zhaofengli baduhai AndersonTorres ];
++    maintainers = with lib.maintainers; [
++      zhaofengli
++      baduhai
++      AndersonTorres
++    ];
+     platforms = [ "x86_64-linux" ];
+   };
+ })

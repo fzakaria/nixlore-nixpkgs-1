@@ -1,38 +1,15 @@
-From: "SeungheonOh" <SeungheonOh@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: expressvpnd-fhsenv-rootfs
-Date: Tue, 05 Nov 2024 14:45:38 +0000
-Message-ID: <353844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtdeclarative: backport a patch fixing crashes in Kirigami apps
+Date: Tue, 05 Nov 2024 14:45:49 +0000
+Message-ID: <353767.merged.1730817949@nixpkgs.nixlore.dev>
+In-Reply-To: <353767@nixpkgs.nixlore.dev>
+References: <353767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353844
-X-GitHub-Login: SeungheonOh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353767
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. build expressvpnd-fhsenv-rootfs
-
-### Build log
-```
-conf $ nix log /nix/store/1gyqacwz41bhydifsnrgi993wn1881fz-expressvpnd-fhsenv-rootfs.drv
-warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/1gyqacwz41bhydifsnrgi993wn1881fz-expressvpnd-fhsenv-rootfs.drv^*'
-structuredAttrs is enabled
-chmod: cannot access 'sbin': No such file or directory
-```
-### Additional context
-### Notify maintainers
-
-### Metadata
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353844
+Merged into master as 6883e10073e9a289b70b07b5a45addc188b093e4.

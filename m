@@ -1,29 +1,29 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "RaHoni" <honisuess@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] factorio-experimental: 2.0.9 -> 2.0.10
-Date: Tue, 05 Nov 2024 11:26:37 +0000
-Message-ID: <353803.patch.36e27c3cffbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] factorio: 2.0.9 -> 2.0.10
+Date: Tue, 05 Nov 2024 11:26:38 +0000
+Message-ID: <353803.patch.9afc5061e68f@nixpkgs.nixlore.dev>
 In-Reply-To: <353803@nixpkgs.nixlore.dev>
 References: <353803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353803/commits/36e27c3cffbdfef1b158f1c6c5ff73d340e707d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353803/commits/9afc5061e68fb730bc08ccdd7a75c61e13e50383
 X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 33892f852d6e7ae02495a15008a725359fce11d3)
+(cherry picked from commit 6db8aafdc32b2bb6d84cd5991d0e59e6f32dca37)
 ---
  pkgs/by-name/fa/factorio/versions.json | 32 +++++++++++++-------------
  1 file changed, 16 insertions(+), 16 deletions(-)
 
 diff --git a/pkgs/by-name/fa/factorio/versions.json b/pkgs/by-name/fa/factorio/versions.json
-index 6389b381e74a..701052130b5d 100644
+index 701052130b5d..12c9da35eecb 100644
 --- a/pkgs/by-name/fa/factorio/versions.json
 +++ b/pkgs/by-name/fa/factorio/versions.json
-@@ -3,14 +3,14 @@
-     "alpha": {
-       "experimental": {
+@@ -14,14 +14,14 @@
+       },
+       "stable": {
          "candidateHashFilenames": [
 -          "factorio_linux_2.0.9.tar.xz"
 +          "factorio_linux_2.0.10.tar.xz"
@@ -38,12 +38,12 @@ index 6389b381e74a..701052130b5d 100644
 -        "version": "2.0.9"
 +        "url": "https://factorio.com/get-download/2.0.10/alpha/linux64",
 +        "version": "2.0.10"
+       }
+     },
+     "demo": {
+@@ -62,14 +62,14 @@
        },
        "stable": {
-         "candidateHashFilenames": [
-@@ -51,14 +51,14 @@
-     "expansion": {
-       "experimental": {
          "candidateHashFilenames": [
 -          "factorio-space-age_linux_2.0.9.tar.xz"
 +          "factorio-space-age_linux_2.0.10.tar.xz"
@@ -58,12 +58,12 @@ index 6389b381e74a..701052130b5d 100644
 -        "version": "2.0.9"
 +        "url": "https://factorio.com/get-download/2.0.10/expansion/linux64",
 +        "version": "2.0.10"
+       }
+     },
+     "headless": {
+@@ -87,15 +87,15 @@
        },
        "stable": {
-         "candidateHashFilenames": [
-@@ -75,15 +75,15 @@
-     "headless": {
-       "experimental": {
          "candidateHashFilenames": [
 -          "factorio-headless_linux_2.0.9.tar.xz",
 -          "factorio_headless_x64_2.0.9.tar.xz"
@@ -80,6 +80,6 @@ index 6389b381e74a..701052130b5d 100644
 -        "version": "2.0.9"
 +        "url": "https://factorio.com/get-download/2.0.10/headless/linux64",
 +        "version": "2.0.10"
-       },
-       "stable": {
-         "candidateHashFilenames": [
+       }
+     }
+   }

@@ -1,15 +1,15 @@
-From: "tylerjl" <tylerjl@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.org-xlatex: mark as broken without xwidgets
-Date: Tue, 05 Nov 2024 17:35:47 +0000
-Message-ID: <353758.c2457789923@nixpkgs.nixlore.dev>
-In-Reply-To: <353758@nixpkgs.nixlore.dev>
-References: <353758@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openvdb (dependency of bambu-studio, incompatible boost versions)
+Date: Tue, 05 Nov 2024 17:41:01 +0000
+Message-ID: <353863.c2457800854@nixpkgs.nixlore.dev>
+In-Reply-To: <353863@nixpkgs.nixlore.dev>
+References: <353863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353758#issuecomment-2457789923
-X-GitHub-Login: tylerjl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353863#issuecomment-2457800854
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed fixes into [408bb50](https://github.com/NixOS/nixpkgs/pull/353758/commits/408bb50eb1f0a0404a4b325cef9b4a6e1781d8a3)
+It builds on `master` and probably unstable too. Are you using any overrides?

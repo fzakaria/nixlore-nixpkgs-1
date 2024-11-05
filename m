@@ -1,74 +1,70 @@
 From: "Steffen Vogel" <post@steffenvogel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libloragw-2g4: init at 1.1.0
-Date: Tue, 05 Nov 2024 22:16:42 +0000
-Message-ID: <353921.patch.6bd22a9174b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] chirpstack-concentratord: init at 4.4.5
+Date: Tue, 05 Nov 2024 22:16:43 +0000
+Message-ID: <353921.patch.430bc942dae9@nixpkgs.nixlore.dev>
 In-Reply-To: <353921@nixpkgs.nixlore.dev>
 References: <353921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353921/commits/6bd22a9174b1bad5ca4c0cc17fd2caf1ef0be34c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353921/commits/430bc942dae912e1fd99b0e10a9e697fadc588e1
 X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libloragw-2g4/package.nix | 49 +++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/li/libloragw-2g4/package.nix
+ .../ch/chirpstack-concentratord/package.nix   | 45 +++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/ch/chirpstack-concentratord/package.nix
 
-diff --git a/pkgs/by-name/li/libloragw-2g4/package.nix b/pkgs/by-name/li/libloragw-2g4/package.nix
+diff --git a/pkgs/by-name/ch/chirpstack-concentratord/package.nix b/pkgs/by-name/ch/chirpstack-concentratord/package.nix
 new file mode 100644
-index 000000000000..820b6185ebb0
+index 000000000000..33ed88b0e13f
 --- /dev/null
-+++ b/pkgs/by-name/li/libloragw-2g4/package.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/ch/chirpstack-concentratord/package.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
-+  stdenv,
++  rustPlatform,
 +  fetchFromGitHub,
-+  gitUpdater,
++  nix-update-script,
++  protobuf,
++  libloragw-2g4,
++  libloragw-sx1301,
++  libloragw-sx1302,
 +}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libloragw-2g4";
-+  version = "1.1.0";
++rustPlatform.buildRustPackage rec {
++  pname = "chirpstack-concentratord";
++  version = "4.4.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "Lora-net";
-+    repo = "gateway_2g4_hal";
-+    rev = "refs/tags/V${finalAttrs.version}";
-+    hash = "sha256-EvsYCkZ55nEdZXhxp7AjCw954+uUIoi2Fc3xhaIjZys=";
++    owner = "chirpstack";
++    repo = "chirpstack-concentratord";
++    rev = "v${version}";
++    hash = "sha256-UbUtNJuz8zfhHzyOiT/mRNtNRmdoNnuszrVSbLoVGK8=";
 +  };
 +
-+  passthru.updateScript = gitUpdater { rev-prefix = "V"; };
++  cargoHash = "sha256-JXIyrbBRGJR9mjvawU46mBfGYxZPpYl9aB9k3WBA/co=";
 +
-+  makeFlags = [
-+    "-e"
-+    "-C"
-+    "libloragw"
++  buildInputs = [
++    libloragw-2g4
++    libloragw-sx1301
++    libloragw-sx1302
 +  ];
 +
-+  preBuild = ''
-+    make -C libtools
-+  '';
++  nativeBuildInputs = [
++    protobuf
++    rustPlatform.bindgenHook
++  ];
 +
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/{lib,include/libloragw-2g4}
-+    cp libloragw/libloragw.a $out/lib/libloragw-2g4.a
-+    cp libloragw/inc/* $out/include/libloragw-2g4
-+
-+    runHook postInstall
-+  '';
++  updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "LoRa 2.4Ghz Gateway - Linux host Hardware Abstraction Layer, and tools (Packet Forwarder...)";
-+    license = [
-+      lib.licenses.bsd3
-+      lib.licenses.mit
-+    ];
++    description = "Concentrator HAL daemon for LoRa gateways";
++    homepage = "https://www.chirpstack.io/";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.stv0g ];
 +    platforms = lib.platforms.linux;
++    mainProgram = "chirpstack-concentratord";
 +  };
-+})
++}

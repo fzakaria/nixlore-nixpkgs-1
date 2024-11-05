@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.yaspin: fix build, set pyproject = true
-Date: Tue, 05 Nov 2024 22:27:53 +0000
-Message-ID: <353838.merged.1730845673@nixpkgs.nixlore.dev>
-In-Reply-To: <353838@nixpkgs.nixlore.dev>
-References: <353838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.irc: enable local networking, unbreak on darwin
+Date: Tue, 05 Nov 2024 22:28:09 +0000
+Message-ID: <353894.merged.1730845689@nixpkgs.nixlore.dev>
+In-Reply-To: <353894@nixpkgs.nixlore.dev>
+References: <353894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353838
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353894
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c4476cd149d8a6d75a876be7d497de4f297dca2.
+Merged into master as 02dadff685162e9ba5795651f88d5ddf3e5ea5c9.
